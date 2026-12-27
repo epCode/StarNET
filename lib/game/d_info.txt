@@ -1,402 +1,204 @@
-# $Id$
-# File: d_info.txt
-
-
-# This file is used to initialize the "lib/raw/d_info.raw" file, which is
-# used to initialize the "dungeon type" information for the Angband game.
-
-# Do not modify this file unless you know exactly what you are doing,
-# unless you wish to risk possible system crashes and broken savefiles.
-
-# Some store indexes are defined in "defines.h", and must not be
-# changed.
-
-# NOTE: Changed L and A to permille instead of percent after increasing arrays from 3 to 5. - C. Blue
-# NOTE: Indices are hardcoded in defines.h, do not change.
-
-# N:<index>:<name>
-# D:<3 letter short name>:<long name>
-# W:<min depth>:<max depth>:<min player level>:<next dungeon>:<min alloc>:<max alloc chance>
-# L:<floor1>:<%1>:<floor2>:<%2>:<floor3>:<%3>:<floor4>:<%4>:<floor5>:<%5>
-# L:<%end1>:<%end2>:<%end3>:<%end4>:<%end5>
-# A:<wall1>:<%1>:<wall2>:<%2>:<wall3>:<%3>:<wall4>:<%4>:<wall5>:<%5>:<outer wall>:<inner wall>
-# A:<%end1>:<%end2>:<%end3>:<%end4>:<%end5>
-# O:<%treasure>:<%combat>:<%magic>:<%tools>
-# E:<dices>d<sides>:<frequency>:<attack type>
-# F:<flags>
-# R:<percent>:<flags mode>
-# M:<monster flags>
-# S:<monster spells>
-
-# Note for <flags mode> :
-# 0 = No restriction
-# 1 = AND
-# 2 = NAND
-# 3 = OR
-# 4 = NOR
-
-# Note:
-# FLoor/Filltype fields 4 and 5 are now (ab)used for IRONDEEPDIVE_MIXED_TYPES exclusively.
-
-# Version stamp (required)
+# StarNET dungeon types (d_info.txt)
+# See the end of this file for the format.
 
 V:4.0.0
 
-### Wilderness(purely cosmetic, never used) ###
-# (actually, not used but often refered)
-
-N:0:The Wilderness
-D:Wil:a way to the Wilderness
+N:0:The Desert
+D:Wil:a way into the desert
 W:0:0:0:0:0:14:500
-L:89:800:199:200:1:0:0:0:0:0
-A:96:1000:56:0:56:0:0:0:0:0:57:58
+L:91:800:88:200:1:0:0:0:0:0
+A:98:1000:56:0:56:0:0:0:0:0:57:58
 O:20:20:20:20
 F:FLAT | NO_RECALL | STREAMERS | WALL_STREAMERS
 R:100:0
 
-### The principal dungeons, they were created by spliting the vanilla dungeon ###
-
-N:1:Mirkwood
-D:Mkw:a way to the Mirkwood Forest.
+N:1:Jundland Caves
+D:JCv:a crack in the rock that leads into the Jundland Caves.
 B:81
-W:11:34:5:0:14:160
-#L:89:950:199:50:88:0:0:0:0:0
-#IDDC
-L:89:950:199:50:88:0:89:317:89:317
-#A:96:1000:97:0:56:0:0:0:0:0:202:96
-#IDDC
-A:96:1000:97:0:56:0:96:333:96:333:202:96
+W:12:30:8:0:14:160
+L:88:900:91:100:1:0:88:300:91:100
+A:97:700:56:300:56:0:97:250:56:100:57:97
 O:20:20:20:20
-F:NO_DOORS | NO_DESTROY | FLAT
-F:FILL_METHOD_0 | FINAL_GUARDIAN_1155 | FINAL_OBJECT_7
-F:WILD_FOREST | WILD_DENSEFOREST | STREAMERS | WALL_STREAMERS
-R:90:1
-M:SPIDER
-R:10:0
+F:CAVE | NO_DESTROY
+F:FILL_METHOD_0 | FINAL_GUARDIAN_1155 | FINAL_ARTIFACT_88
+F:WILD_MOUNTAIN | WILD_FOREST | WILD_DENSEFOREST | STREAMERS | WALL_STREAMERS
+R:70:0
+R:30:3
+M:SPIDER | ANIMAL
 
-N:2:Mordor
-D:Mdr:a door to the Land of Mordor.
-W:34:66:15:0:14:160
-B:81
-#L:88:667:93:333:1:0:0:0:0:0
-#IDDC
-L:88:667:93:333:1:0:88:333:93:166
-L:0:1000:0:0:0
-#A:97:500:56:500:56:0:0:0:0:0:57:97
-#IDDC
-A:97:500:56:500:56:0:97:250:56:250:57:97
-A:0:1000:0:0:0
-O:20:20:20:20
-F:LAVA_RIVER | CAVERN | WALL_STREAMERS
-F:FILL_METHOD_2
-R:100:0
+N:2:The Imperial Garrison
+D:ImG:the blast door of an Imperial garrison.
+W:45:66:20:0:14:160
+B:22
+L:1:1000:1:0:1:0:1:333:1:166
+A:56:1000:56:0:56:0:56:250:56:250:57:58
+O:20:30:20:20
+F:FILL_METHOD_1 | NOT_WATERY
+F:FINAL_GUARDIAN_1034 | FINAL_ARTIFACT_213
+F:WILD_GRASSLAND | WILD_WASTELAND | WILD_DESERT
+R:65:3
+M:DEMON | R_CHAR_U | R_CHAR_u
+R:20:3
+M:UNDEAD | NONLIVING
+R:15:0
 
-N:3:Angband
-D:Ang:an entrance to the Pits of Angband.
-W:67:127:30:0:14:160
-#L:1:1000:1:0:1:0:0:0:0:0
-#IDDC
-L:1:1000:1:0:1:0:1:333:1:333
-#A:56:1000:56:0:56:0:0:0:0:0:57:58
-#IDDC
+N:3:Jabba's Palace
+D:JPa:the great gate of Jabba's Palace.
+W:40:100:20:0:14:160
+L:1:900:88:100:1:0:1:333:88:100
 A:56:1000:56:0:56:0:56:333:56:333:57:58
 O:20:20:20:20
-F:CAVERN
-F:ADJUST_LEVEL_1_2 | ADJUST_LEVEL_1
-F:FILL_METHOD_0 | STREAMERS | WALL_STREAMERS
-R:100:0
+F:FILL_METHOD_1 | STREAMERS | WALL_STREAMERS
+F:WILD_DESERT
+R:60:0
+R:40:3
+M:R_CHAR_T | R_CHAR_p | R_CHAR_h | R_CHAR_O | R_CHAR_P | R_CHAR_V | R_CHAR_H
 
-N:4:Barrow-Downs
-D:BDw:a way to the Barrow-Downs.
+N:4:Moisture Farm Cellars
+D:MFC:a ladder into some moisture farm cellars.
 B:81
-# tmp. Made deeper (consider building Mirkwood near Bree)
-# instantiated the Wight-King, who holds a cheaper, still funny art ;) The Stone of Lore
-#W:1:10:1:0:14:160
-W:1:35:1:0:14:160
-#L:88:780:89:180:199:40:0:0:0:0
-#IDDC
-L:88:780:89:180:199:40:88:390:89:90
-L:0:950:50:0:0
-#A:96:290:97:610:219:100:0:0:0:0:57:97
-#IDDC
-A:96:290:97:610:219:100:96:145:97:305:57:97
-A:1000:0:0:0:0
+W:1:12:1:0:14:160
+L:88:900:91:100:1:0:88:300:91:100
+A:98:600:56:400:56:0:98:200:56:150:57:98
 O:20:20:20:20
-F:FLAT
 F:FILL_METHOD_3 | STREAMERS | WALL_STREAMERS
-F:FINAL_GUARDIAN_971 | FINAL_ARTIFACT_15
-R:25:1
-M:UNDEAD
-R:75:0
+F:FINAL_GUARDIAN_873 | FINAL_ARTIFACT_15
+R:80:0
+R:20:3
+M:UNDEAD | ANIMAL
 
-# The Additional dungeons
-
-# Mount Doom
-# Levels 85-99
-# finally meet Sauron here, now exclusively
-N:5:Mount Doom
-D:MDm:a way to the top of the Mount Doom.
-B:81
-W:85:99:38:0:14:160
-#L:86:900:205:100:1:0:0:0:0:0
-#IDDC
-L:86:900:205:100:1:0:86:300:86:300
-#eek! pits with essentially no walls? - adam
-#A:177:1000:0:0:0:0:85:87
-#changed to sandwall instead
-#A:177:1000:0:0:0:0:0:0:0:0:85:98
-#IDDC
-A:177:1000:0:0:0:0:177:344:177:344:85:98
-O:10:10:30:30
-E:2d10:10:FIRE
-F:CAVE | LAVA_RIVER | NO_RECALL | NOT_WATERY | HOT_PLACE
-F:FILL_METHOD_0 | WALL_STREAMERS
-F:FINAL_GUARDIAN_860
-F:WILD_MOUNTAIN | WILD_VOLCANO
-R:100:1
-M:IM_FIRE
-
-# Nether Realm
-# Levels 166-196
-# guarded by Zu-Aon, w/ Ring of Phasing, which opens the last gate to Valinor
-# HARDCODING-WARNINGS: netherrealm_bottom/netherrealm_level/special stores depend on NR going from dlev 166 to 166 + 30
-N:6:The Nether Realm
-D:Nth:a magical portal to the Nether Realm.
+N:6:The Death Star
+D:DSt:a hangar of the Death Star.
 B:80
-#W:666:696:40:0:14:160
-W:166:196:40:0:14:160
-L:102:800:86:150:85:50:0:0:0:0
-A:85:800:87:200:87:0:0:0:0:0:57:85
-#A:86:800:210:200:210:0:57:85
-A:500:500:0:0:0
+W:166:180:48:0:14:160
+L:1:1000:1:0:1:0:0:0:0:0
+A:56:1000:56:0:56:0:0:0:0:0:57:58
 O:25:25:25:25
-E:10d10:3:NETHER
-F:NO_RECALL_INTO | BIG | NOT_WATERY
-F:ADJUST_LEVEL_2 | FILL_METHOD_9
+F:UNLISTED | NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO
+F:BIG | NOT_WATERY
+F:ADJUST_LEVEL_2 | FILL_METHOD_1
 F:NO_MAGIC_MAP | FINAL_GUARDIAN_1097 | FINAL_ARTIFACT_203
-#F:LAVA_RIVER
-R:5:0
-R:95:3
-M:RES_NETH | R_CHAR_G | R_CHAR_W | R_CHAR_U | R_CHAR_x | R_CHAR_N
+R:30:0
+R:70:3
+M:RES_NETH | R_CHAR_G | R_CHAR_W | R_CHAR_U | R_CHAR_x | R_CHAR_N | DEMON
 
-# The Lost Land of Numenor
-# levels 35-50
-# guarded by Ar-Pharazon the Golden, who has the stone "Toris Mejistos".
-N:7:Submerged Ruins
-D:Num:a submerged way to the lost land of Numenor.
-#W:35:51:15:0:14:160
-#W:35:42:15:0:14:160 for Ar-Pharazon level consistency again:
-W:35:51:15:0:14:160
-#L:84:950:187:50:1:0:0:0:0:0  changed to deep water, for druids
-#L:187:1000:84:0:1:0:0:0:0:0
-#IDDC
-L:187:1000:84:0:1:0:187:333:187:333
-#A:187:900:84:90:56:10:0:0:0:0:57:187
-#IDDC
-A:187:900:84:90:56:10:187:300:187:300:57:187
+N:7:The Underground Lake
+D:ULk:a wet shaft down to the underground lake.
+W:32:44:16:0:14:160
+L:187:800:84:150:1:50:187:333:84:200
+A:97:900:84:90:56:10:97:300:187:100:57:97
 A:600:0:400:0:0
 O:30:30:10:10
-E:1d1:1:ACID
 F:FILL_METHOD_3 | WALL_STREAMERS
-F:FINAL_GUARDIAN_980 | FINAL_ARTIFACT_204
-F:SHORT_IDDC | SALT_WATER
-F:WILD_SHORE1 | WILD_SHORE2 | WILD_OCEANBED1 | WILD_OCEANBED2 | WILD_OCEAN | WILD_COAST
+F:FINAL_GUARDIAN_517 | FINAL_ARTIFACT_119
+F:SHORT_IDDC
 R:20:0
 R:80:3
 M:AQUATIC | CAN_SWIM | CAN_FLY
 
-# Used for astral mode
-N:8:The Halls of Mandos
-D:HMa:*A BUG*
-#W:1:98:1:0:14:160
-W:1:100:1:0:14:160
-#L:1:1000:1:0:1:0:0:0:0:0
-#IDDC
-L:1:1000:1:0:1:0:1:333:1:333
-#A:56:1000:56:0:56:0:0:0:0:0:57:58
-#A:56:1000:56:0:56:0:56:333:56:333:57:58
-#A:26:1000:26:0:26:0:26:0:26:0:56:56  -- granite-walled vaults have no tunneable entrance now
-A:26:1000:56:0:56:0:56:0:56:0:57:58
-O:20:20:20:20
-#F:RANDOM_TOWNS | NO_RECALL | NO_SHAFT
-F:RANDOM_TOWNS | NO_SHAFT | IRON | NO_DUNGEON_BONUS | EXP_20
-F:MISC_STORES | HIDDENLIB | DEEPSUPPLY
-F:FILL_METHOD_0 | BIG
-#actually apply the experimental flags that aren't used elsewhere, good niche:
-F:NO_TELE | NO_SUMMON | LIMIT_ESP
-R:100:2
-M:UNIQUE
-R:100:0
-
-# Cirith Ungol
-# levels 25-50
-# guarded by Shelob, who guards Sting. (As an artifact which gains levels, it's
-# a worthwhile reward...)
-N:9:Cirith Ungol
-D:CUg:an entrance to Cirith Ungol.
+N:9:Inside the Sarlacc
+D:Sar:the open mouth of the great Sarlacc.
 B:81
-W:25:51:10:0:14:160
-#L:87:50:88:650:16:300:0:0:0:0
-#IDDC
-L:87:50:88:650:16:300:88:217:88:217
-#A:97:900:16:100:56:0:0:0:0:0:16:58
-#IDDC
-A:97:900:16:100:56:0:97:300:97:300:16:58
+W:55:72:28:0:14:160
+L:94:700:88:250:84:50:94:300:88:100
+A:97:900:94:100:56:0:97:300:97:300:97:97
 O:30:30:30:10
-E:4d4:20:POISON
-F:FINAL_GUARDIAN_481 | FINAL_ARTIFACT_88
-F:CIRCULAR_ROOMS | STREAMERS | WALL_STREAMERS
+E:4d4:20:ACID
+F:FINAL_GUARDIAN_754 | FINAL_ARTIFACT_78
+F:CIRCULAR_ROOMS | NO_DOORS | CAVE
 F:FILL_METHOD_2
-F:MANY_MONSTERS | SHORT_IDDC | EMPTY | DARK
-#F:WILD_MOUNTAIN  --in theory, dunno if we really want that.
-R:2:0
-R:90:1
-M:SPIDER
-R:8:3
-M:ORC | RES_DARK | RES_POIS
-S:BR_POIS | BR_DARK
-
-# The Heart of the Earth
-# levels 25-36
-# guarded by Golgarach, the Living Rock, with the Anchor of Space-Time
-N:10:The Heart of the Earth
-D:HoE:a passage leading into the very heart of the world.
-B:81
-W:25:37:10:0:14:160
-#L:1:1000:1:0:1:0:0:0:0:0
-#IDDC
-#L:1:1000:1:0:1:0:1:333:1:333
-L:1:1000:86:0:88:200:1:333:1:333
-L:0:200:1000:0:0
-#A:56:1000:56:0:56:0:0:0:0:0:57:58
-#IDDC
-#A:56:1000:56:0:56:0:56:333:56:333:57:58
-A:50:1000:177:0:97:0:50:333:50:333:57:58
-A:0:300:300:0:0
-O:40:10:10:20
-F:LIFE_LEVEL | EVOLVE | NO_RECALL | FINAL_GUARDIAN_1035 | FINAL_ARTIFACT_14
-F:STREAMERS | WALL_STREAMERS | HOT_PLACE
+F:SHORT_IDDC | EMPTY | DARK
+F:WILD_DESERT
 R:40:3
-M:R_CHAR_# | R_CHAR_X | R_CHAR_g | R_CHAR_E |
-R:30:3
-M:PASS_WALL | KILL_WALL | HURT_ROCK
+M:R_CHAR_M | R_CHAR_w | R_CHAR_j | R_CHAR_m | R_CHAR_e
+R:25:3
+M:ANIMAL | WEIRD_MIND
+R:35:0
+S:BR_ACID | BR_POIS
+
+N:10:The Spice Den
+D:SpD:the back door of a spice den.
+W:38:52:18:0:14:160
+L:1:900:88:100:1:0:1:333:88:50
+A:56:900:98:100:56:0:56:300:98:100:57:58
+O:40:20:20:20
+F:FINAL_GUARDIAN_980 | FINAL_ARTIFACT_135
+F:FILL_METHOD_1 | RANDOM_TOWNS
+R:50:3
+M:R_CHAR_p | R_CHAR_h | R_CHAR_T | R_CHAR_O
+R:20:3
+M:WEIRD_MIND | R_CHAR_m | R_CHAR_v
 R:30:0
 
-
-# HOLE: 11-15
-
-
-# The Paths of the Dead
-# levels 40-70
-# Feagwath is there, guarding Doomcaller
-N:16:The Paths of the Dead
-D:PoD:the entrance to the Paths of the Dead.
-W:40:70:20:0:24:100
-#L:88:850:84:150:1:0:0:0:0:0
-#IDDC
-L:88:850:84:150:1:0:88:283:88:283
-#A:56:750:87:250:56:0:0:0:0:0:57:58
-#IDDC
-A:56:750:87:250:56:0:56:375:87:125:57:58
-O:30:30:30:2
-E:1d1:20:RAISE
-F:FINAL_GUARDIAN_804 | FINAL_ARTIFACT_91
-F:FILL_METHOD_3 | STREAMERS | WALL_STREAMERS
-R:5:0
-R:10:3
-M:R_CHAR_p
-R:85:3
+N:16:Wrecked Sandcrawler
+D:WSc:the open ramp of a wrecked sandcrawler.
+W:10:20:7:0:24:100
+L:1:900:88:100:1:0:1:300:88:100
+A:56:1000:57:0:56:0:56:375:57:125:57:58
+O:20:20:40:30
+F:FINAL_GUARDIAN_1007 | FINAL_ARTIFACT_136
+F:FILL_METHOD_1 | SMALL
+F:WILD_DESERT | WILD_WASTELAND | WILD_GRASSLAND
+R:30:0
+R:40:3
+M:R_CHAR_k | R_CHAR_z | R_CHAR_s | R_CHAR_g
+R:30:3
 M:UNDEAD | NONLIVING
 
-# The Illusory Castle
-# levels 35-52
-# Guarded by The Glass Golem guarding The Helm of Knowledge -> now The King in Yellow
-N:17:The Illusory Castle
-D:Ill:an entrance to the Illusory Castle.
-W:35:52:10:0:24:100
-#L:1:980:188:20:1:0:0:0:0:0
-#IDDC
-L:1:980:188:20:1:0:1:327:1:327
-#A:56:500:189:500:56:0:0:0:0:0:57:58
-#IDDC
-A:56:500:189:500:56:0:56:250:189:250:57:58
-O:50:10:20:20
-E:6d2:6:CONFUSION
+N:17:Buried Shipwreck
+D:BSh:a hole in the hull of a buried ship.
+W:32:48:16:0:24:100
+L:1:980:88:20:1:0:1:327:1:327
+A:56:950:50:50:56:0:56:250:50:50:57:58
+O:20:30:20:20
+E:6d2:20:ELEC
 F:RANDOM_TOWNS | NOT_WATERY
 F:FINAL_GUARDIAN_735 | FINAL_ARTIFACT_160
-F:FILL_METHOD_1 | TOWER
-R:30:0
-R:70:3
-M:STUPID | WEIRD_MIND | SHAPECHANGER | ATTR_MULTI | CHAR_MULTI | RAND_25 |
-M:RAND_50 | EMPTY_MIND | INVISIBLE | PASS_WALL | KILL_WALL
-M:MULTIPLY
-S:BR_CONF | BR_CHAO | BA_CHAO | CONF | FORGET | TRAPS
+F:FILL_METHOD_1
+R:40:0
+R:60:3
+M:UNDEAD | NONLIVING | EMPTY_MIND | INVISIBLE | R_CHAR_j
 
-# The Maze
-# Levels 25-37
-# Guarded by The Minotaur of the Labyrinth with the Steel Helm of Hammerhand
-N:18:The Maze
-D:Maz:a small tunnel leading to a maze of twisty little passages, all alike.
+N:18:Podrace Arena Tunnels
+D:PAT:a service tunnel below the podrace arena.
 W:25:38:15:0:20:160
-#L:1:1000:1:0:1:0:0:0:0:0
-#IDDC
 L:1:1000:1:0:1:0:1:333:1:333
-#A:56:980:48:20:56:0:0:0:0:0:57:58
-#IDDC
 A:56:980:48:20:56:0:56:327:56:327:57:58
-O:2:40:10:40
-#Note that MAZE inhibits any (wall) streamers
-F:MAZE | SMALLEST | FORGET
-F:FINAL_GUARDIAN_1029 | FINAL_ARTIFACT_38
+O:20:40:10:30
+F:MAZE | SMALLEST
+F:FINAL_GUARDIAN_1029 | FINAL_ARTIFACT_238
 F:SHORT_IDDC
-R:80:0
-R:20:3
-M:R_CHAR_p
+R:60:0
+R:40:3
+M:R_CHAR_p | R_CHAR_h | R_CHAR_g
 
-# The Orc Cave
-# levels 10-22
-# There is Azog with the Wand of Thrain at the bottom
-N:19:The Orc Cave
-D:Orc:a dark tunnel leading to an Orc Cave.
+N:19:Fort Tusken
+D:FTu:the broken gate of Fort Tusken.
 B:81
-W:10:23:3:0:35:200
-#L:88:1000:1:0:1:0:0:0:0:0
-#IDDC
-L:88:1000:1:0:1:0:88:333:88:333
-#A:97:1000:56:0:56:0:0:0:0:0:57:97
-#IDDC
-A:97:1000:56:0:56:0:97:333:97:333:57:97
+W:15:28:9:0:35:200
+L:88:700:91:300:1:0:88:300:91:100
+A:97:500:56:500:56:0:97:200:56:200:57:97
 O:5:50:10:25
 F:RANDOM_TOWNS | STREAMERS | WALL_STREAMERS
-#65 is wand-tval, 810 was k_info-idx of his wand
-#F:FINAL_OBJECT_65
-F:FINAL_GUARDIAN_373 | CAVE |
+F:FINAL_GUARDIAN_373 | FINAL_ARTIFACT_75
 F:FILL_METHOD_0
-R:30:3
-M:TROLL
-R:20:0
-R:50:3
-M:ORC | R_CHAR_k | R_CHAR_o | R_CHAR_O
+R:55:3
+M:ORC | R_CHAR_o
+R:20:3
+M:R_CHAR_C | R_CHAR_q | TROLL
+R:25:0
 
-# Erebor
-# levels 60-72
-# Glaurung (715) guards Nauglamir -> Smaug (697) guards Arkenstone
-N:20:Erebor
-D:Ere:a tunnel leading into depths of the Lonely Mountain.
+N:20:The Krayt Dragon Lair
+D:KDL:a huge cave full of old bones.
 B:104
-W:50:61:35:0:20:140
-#L:88:1000:1:0:1:0:0:0:0:0
-#IDDC
-L:88:1000:1:0:1:0:88:333:88:333
-#A:97:900:87:100:56:0:0:0:0:0:57:97
-#IDDC
-A:97:900:87:100:56:0:97:300:97:300:57:97
+W:52:66:26:0:20:140
+L:91:700:88:300:1:0:91:333:88:150
+A:97:900:98:100:56:0:97:300:98:200:57:97
 O:40:40:40:40
-F:BIG | LAVA_RIVER | CAVERN | FORCE_DOWN | WALL_STREAMERS
-F:CAVE | DOUBLE | FINAL_GUARDIAN_697 | FINAL_ARTIFACT_3
+F:BIG | CAVERN | WALL_STREAMERS
+F:CAVE | DOUBLE | FINAL_GUARDIAN_697 | FINAL_ARTIFACT_6
 F:FILL_METHOD_2
-#F:WILD_MOUNTAIN | WILD_GRASSLAND | WILD_WASTELAND --hmm, probably not wasteland though
-#R:10:0
+F:WILD_MOUNTAIN | WILD_DESERT
 R:60:1
 M:DRAGON | R_CHAR_D
 R:30:1
@@ -405,200 +207,102 @@ R:100:4
 M:R_CHAR_A
 R:10:0
 
-# The Old Forest
-# levels 13-25
-# Old Man Willow protects it, with the Boomerang of Beor.
-N:21:The Old Forest
-D:OFr:a path into the Old Forest.
-B:81
-W:13:26:5:0:15:100
-#L:88:760:84:160:199:80:0:0:0:0
-#IDDC
-L:88:760:84:160:199:80:88:253:88:253
-L:680:160:160:0:0
-#A:96:1000:56:0:56:0:0:0:0:0:202:96
-#IDDC
-A:96:1000:56:0:56:0:96:333:96:333:202:96
-O:20:5:15:30
-F:WATER_RIVERS | NO_DOORS | NO_DESTROY | FLAT
-F:RANDOM_TOWNS | FINAL_GUARDIAN_206 | FINAL_ARTIFACT_128
-F:FILL_METHOD_3
-F:WILD_FOREST | WILD_DENSEFOREST
-R:30:0
-R:40:3
-M:ANIMAL
-R:30:3
-M:UNDEAD | R_CHAR_h
-
-# The Mines of Moria
-# levels 30-50
-# There is the Balrog of Moria with The Quarterstaff of Olorin
-N:22:The Mines of Moria
-D:MoM:a stone door leading to the Mines of Moria.
+N:22:The Old Mines
+D:OMi:the entrance of an old mine.
 B:81
 W:30:50:15:0:40:40
-#L:88:995:49:5:1:0:0:0:0:0
-#IDDC
-L:88:995:49:5:1:0:88:332:88:332
-#A:97:1000:56:0:56:0:0:0:0:0:57:97
-#IDDC
-A:97:1000:56:0:56:0:97:333:97:333:57:97
-O:30:50:10:5
-F:WATER_RIVER | BIG | WALL_STREAMERS | WALL_STREAMER_ADD | RANDOM_VEINS
-F:FORCE_DOWN | FINAL_GUARDIAN_872 | FINAL_ARTIFACT_120
+L:88:950:49:50:1:0:88:332:88:332
+A:97:600:56:400:56:0:97:200:56:200:57:97
+O:50:20:10:20
+F:BIG | WALL_STREAMERS | WALL_STREAMER_ADD | RANDOM_VEINS
+F:FINAL_GUARDIAN_872 | FINAL_ARTIFACT_3
 F:RANDOM_TOWNS
-F:WILD_45_30__44_37
 F:FILL_METHOD_0
 F:WILD_MOUNTAIN
-R:40:3
-M:ORC
-R:30:3
-M:TROLL | GIANT
 R:20:3
-M:DEMON
-R:10:0
-
-# The tower of Dol Guldur
-# Levels 57-70
-# The Necromancer (weak sauron) at the bottom, with the Ring of Durin
-N:23:Dol Guldur
-D:TDG:a gate leading to the tower of Dol Guldur.
-W:57:71:28:0:24:160
-#L:1:800:174:200:1:0:0:0:0:0
-#IDDC
-L:1:800:174:200:1:0:1:400:174:100
-#A:56:1000:56:0:56:0:0:0:0:0:57:58
-#IDDC
-A:56:1000:56:0:56:0:56:333:56:333:57:58
-O:20:1:70:9
-F:SMALL | FINAL_GUARDIAN_819 | FINAL_ARTIFACT_205
-F:FILL_METHOD_3 | TOWER
+M:UNDEAD | NONLIVING
 R:30:3
-M:R_CHAR_p | R_CHAR_P
-R:10:3
-M:ORC | TROLL
+M:TROLL | GIANT | ORC
 R:20:3
-M:UNDEAD
-R:30:3
-M:DEMON | DRAGON
-R:10:0
+M:DEMON | R_CHAR_h
+R:30:0
 
-# Dungeons from Variaz
-
-# The Small Water Cave
-# levels 32-34
-# The Watcher in the Water at the bottom guarding the Trident of Wrath
-N:24:The Small Water Cave
-D:SWC:the entrance to a small water cave.
-B:81
-W:32:35:15:0:14:160
-#L:84:1000:84:0:84:0:0:0:0:0  changed to deep water, for druids
-#L:187:1000:84:0:84:0:0:0:0:0
-#IDDC
-L:187:1000:84:0:84:0:187:333:187:333
-#A:97:1000:56:0:56:0:0:0:0:0:57:58
-#IDDC
-A:97:1000:56:0:56:0:97:333:97:333:57:58
-O:10:10:30:30
-E:1d1:20:ACID
-F:FINAL_GUARDIAN_517 | FINAL_ARTIFACT_107 | STREAMERS | WALL_STREAMERS
-F:FILL_METHOD_0 | NO_RECALL | SMALL | NO_DOORS
-R:10:0
-R:10:3
-M:AQUATIC
-R:40:1
-M:IM_COLD
-S:BA_WATE
-R:40:3
-M:IM_COLD
-
-# The Land of Mountains
-# T'ron the rebel Dragonrider is hiding here, with his suit of
-# dragonrider armour.
-# Levels 45-70
-N:25:The Sacred Land of Mountains
-D:LoM:the way to The Sacred Land of Mountains.
-B:104
-W:40:45:20:0:14:160
-#L:89:1000:89:0:89:0:0:0:0:0
-#IDDC
-L:89:1000:89:0:89:0:89:333:89:333
-#A:97:1000:56:0:56:0:0:0:0:0:97:97
-#IDDC
-A:97:1000:56:0:56:0:97:333:97:333:97:97
+N:23:The Tusken Stronghold
+D:TuS:the bone gate of the Tusken stronghold.
+W:50:62:24:0:24:160
+L:88:700:91:300:1:0:88:300:91:100
+A:97:900:98:100:56:0:97:300:98:100:57:97
 O:20:20:20:20
-F:RANDOM_TOWNS | FLAT | RANDOM_VEINS
-F:FINAL_GUARDIAN_789 | FINAL_ARTIFACT_27
+F:FINAL_GUARDIAN_789 | FINAL_ARTIFACT_269
+F:FILL_METHOD_3
+F:WILD_MOUNTAIN | WILD_DESERT
+R:35:3
+M:ORC | DRAGONRIDER | R_CHAR_o
+R:30:3
+M:R_CHAR_C | R_CHAR_q | R_CHAR_d | R_CHAR_D | ANIMAL
+R:35:0
+
+N:24:Mos Eisley Sewers
+D:MES:a rusty grate above the Mos Eisley sewers.
+B:81
+W:8:20:6:0:14:160
+L:1:700:84:150:94:150:1:250:94:80
+A:56:1000:56:0:56:0:56:333:56:333:57:58
+O:20:20:20:20
+F:FINAL_GUARDIAN_177 | FINAL_ARTIFACT_122 | STREAMERS | WALL_STREAMERS
+F:FILL_METHOD_0 | WATER_RIVER
+R:60:0
+R:40:3
+M:R_CHAR_j | R_CHAR_i | R_CHAR_m | R_CHAR_r | R_CHAR_p | R_CHAR_c
+
+N:25:The Gladiator Pits
+D:GlP:the gate of the gladiator pits.
+B:104
+W:40:55:20:0:14:160
+L:91:900:88:100:89:0:91:333:88:100
+A:97:700:56:300:56:0:97:250:56:100:97:97
+O:20:30:10:20
+F:RANDOM_TOWNS | RANDOM_VEINS
+F:FINAL_GUARDIAN_730 | FINAL_ARTIFACT_113
 F:FILL_METHOD_0
 F:SHORT_IDDC
-F:WILD_MOUNTAIN
-R:100:0
-#really correct @ CAN_FLY? I guess, since lore-wise T'ron is supposed to hide
-# there, as someone who can actually fly.. or something.
-R:60:2
-M:CAN_FLY
-R:100:4
-M:R_CHAR_A
+R:50:3
+M:R_CHAR_p | R_CHAR_P | R_CHAR_H | R_CHAR_T | R_CHAR_O | R_CHAR_f
+R:30:3
+M:ANIMAL | GIANT
+R:20:0
 
-# The Land of Rhun
-# levels 26-40
-# Guarded by Ulfang the Black, Morgoth's first Easterling follower.
-# He has Careth Asdriag (an heirloom of Rhun according to its description.)
-N:26:The Land of Rhun
-D:LoR:a way to the the Land of Rhun.
-W:26:41:13:0:14:160
-#L:89:1000:1:0:1:0:0:0:0:0
-#IDDC
-L:89:1000:1:0:1:0:89:334:89:334
-#A:89:500:96:250:84:250:0:0:0:0:57:58
-#IDDC
-A:89:500:96:250:84:250:89:250:96:125:57:58
+N:26:Smugglers' Tunnels
+D:SmT:a hidden hatch to the smugglers' tunnels.
+W:22:36:13:0:14:160
+L:1:800:88:200:1:0:1:334:88:100
+A:56:900:98:100:56:0:56:300:98:100:57:58
 O:20:20:20:20
-F:RANDOM_TOWNS | FLAT | FINAL_GUARDIAN_990 | FINAL_ARTIFACT_87
+F:RANDOM_TOWNS | FINAL_GUARDIAN_990 | FINAL_ARTIFACT_215
 F:FILL_METHOD_1
-#F:WILD_... just not at sea I guess, and not mountains this time either
-R:30:3
-M:R_CHAR_p | R_CHAR_h
-R:30:3
-M:ANIMAL
-R:40:0
+R:55:3
+M:R_CHAR_p | R_CHAR_h | R_CHAR_O
+R:45:0
 
-# The Sandworm's Lair
-# level 22-30
-# guarded by the Sandworm Queen (and her children), who will drop her armour
-N:27:The Sandworm lair
-D:SwL:a sandhole.
+N:27:Womp Rat Dens
+D:WRD:a stinking hole in the wall of Beggar's Canyon.
 B:81
-W:22:30:12:0:5:200
-#L:91:850:94:100:93:50:0:0:0:0
-#IDDC
-L:91:850:94:100:93:50:91:284:91:284
-#A:98:1000:96:0:84:0:0:0:0:0:94:94
-#IDDC
-A:98:1000:96:0:84:0:98:333:98:333:94:94
+W:5:15:4:0:10:200
+L:91:850:88:150:93:0:91:284:88:100
+A:98:1000:97:0:84:0:98:333:97:100:94:94
 O:15:5:60:20
-F:NO_DOORS | SAND_VEIN | STREAMERS | WALL_STREAMERS
-F:FINAL_GUARDIAN_1030 | FINAL_ARTIFACT_153
+F:NO_DOORS | SAND_VEIN | STREAMERS | WALL_STREAMERS | CAVE
+F:FINAL_GUARDIAN_1006 | FINAL_ARTIFACT_128
 F:FILL_METHOD_0
-F:SHORT_IDDC | MANY_MONSTERS | VMANY_MONSTERS
-F:WILD_DESERT
-#DERARE_MONSTERS |
-R:90:3
-M:R_CHAR_w
-R:10:3
-M:MULTIPLY
-#S:MULTIPLY
+F:SHORT_IDDC | MANY_MONSTERS
+F:WILD_FOREST | WILD_DENSEFOREST | WILD_MOUNTAIN
+R:70:3
+M:R_CHAR_r | R_CHAR_w | R_CHAR_R
+R:30:0
 
-# Used by the death fate
-# Note: The TomeNET Guide actually speaks of
-#       'nigh unsurpassable mountain chains that arose in the midst of forests'
-#       and the initial server dungeon generation will ensure this.
-N:28:The Death Fate
-D:Dth:a fated death.
+N:28:The Dark Hole
+D:Hol:a dark hole.
 W:1:1:1:0:30:255
-# Use basic 'floor'?
-#L:1:1000:1:0:1:0:0:0:0:0
-# Instead use 'ash'?
 L:93:1000:1:0:1:0:0:0:0:0
 A:1:1000:1:0:1:0:0:0:0:0:1:1
 O:1:1:1:1
@@ -609,54 +313,22 @@ F:FILL_METHOD_0
 F:WILD_FOREST | WILD_DENSEFOREST
 R:100:0
 
-# The Grinding Ice
-# levels 20-40
-# Guarded by the White Balrog guarding The Pike 'Til-i-arc'
-N:29:The Helcaraxe
-D:Ice:the entrance to the Grinding Ice of the Helcaraxe.
-W:20:41:10:0:14:160
-#L:90:0:88:700:84:300:0:0:0:0
-#IDDC
-L:90:0:88:700:84:300:88:350:84:150
-L:900:0:100:0:0
-#A:95:0:56:1000:56:0:0:0:0:0:57:58
-#IDDC
-A:95:0:56:1000:56:0:56:333:56:333:57:58
-A:1000:0:0:0:0
+N:29:Slot Canyons
+D:SCa:a narrow way into the slot canyons.
+W:20:35:12:0:14:160
+L:91:700:88:300:1:0:91:300:88:150
+A:97:900:98:100:56:0:97:300:98:100:57:97
 O:20:20:20:20
-E:1d4:15:COLD
-F:DOUBLE | WATER_RIVER | CAVERN | RANDOM_VEINS | COLD_PLACE
-F:FINAL_GUARDIAN_1034 | FINAL_ARTIFACT_96
+F:DOUBLE | CAVERN | RANDOM_VEINS | NO_DOORS
+F:FINAL_GUARDIAN_468 | FINAL_ARTIFACT_96
 F:FILL_METHOD_2
-F:WILD_ICE
-R:100:1
-M:IM_COLD
+F:WILD_MOUNTAIN | WILD_DENSEFOREST | WILD_FOREST
+R:50:0
+R:50:3
+M:ANIMAL | DRAGON | ORC
 
-# The Training Tower
-# levels 1-2
-N:30:The Training Tower
-D:Nwb:A tower for newbies.
-$ARCADE_SERVER!W:1:2:1:0:14:160
-$ARCADE_SERVER$W:1:98:1:0:14:160
-#L:1:800:174:200:1:0:0:0:0:0
-#IDDC
-L:1:800:174:200:1:0:1:400:174:100
-#A:56:1000:56:0:56:0:0:0:0:0:57:58
-#IDDC
-A:56:1000:56:0:56:0:56:334:56:334:57:58
-O:20:20:20:20
-F:TOWER | EMPTY | NO_DEATH
-F:FILL_METHOD_3
-R:25:1
-M:ANIMAL
-R:75:0
-
-
-# For the Ring of Phasing's activation:
-#
-# levels 1-2
-N:31:The Shores of Valinor
-D:SOV:Valinor, for retirement.
+N:31:The Quiet Oasis
+D:Oas:a quiet oasis, for retirement.
 B:104
 W:200:200:1:0:14:160
 L:89:1000:0:0:0:0:0:0:0:0
@@ -667,34 +339,124 @@ F:FILL_METHOD_0 | NOT_WATERY | NO_RECALL_INTO
 F:NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT
 #no monsters allowed (R:0)
 
-
-# Experimental post-king dungeon to close gap between Angband and Nether Realm:
-#
-# levels 130-149
-N:32:The Cloud Planes
-D:TCP:the planes in the skies.
+N:32:Bespin
+D:Bes:the walkways of Cloud City.
 B:108
-W:130:149:40:0:14:160
+W:122:135:48:0:14:160
 L:82:1000:0:0:0:0:0:0:0:0
-#A:106:1000:0:0:0:0:0:0:0:0:95:95
 A:107:1000:0:0:0:0:0:0:0:0:95:95
-O:0:0:0:0
-F:TOWER | FILL_METHOD_3 | FLAT | FINAL_GUARDIAN_1147 | NO_DESTROY
-F:NOT_WATERY | BIG | NOT_EMPTY | COLD_PLACE
-F:NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO | NO_DOORS
-#F:FEW_ROOMS
-F:WILD_ICE
-#doesn't HAVE to be WILD_ICE, but it's a nice touch
+O:20:20:20:20
+F:UNLISTED | NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO
+F:TOWER | FILL_METHOD_3 | FLAT | FINAL_GUARDIAN_1147 | FINAL_ARTIFACT_268 | NO_DESTROY
+F:NOT_WATERY | BIG | NOT_EMPTY | COLD_PLACE | NO_DOORS
 R:100:1
-M:RES_ELEC | RES_COLD
-R:100:1
-M:CAN_FLY | RES_COLD
+M:CAN_FLY
 R:100:4
-M:UNDEAD | DEMON | MULTIPLY | R_CHAR_j | R_CHAR_m
-#R:25:4
-R:100:4
-M:R_CHAR_Z
+M:R_CHAR_j | R_CHAR_m
 
+N:33:Hoth
+D:Hot:the frozen wastes of Hoth.
+B:104
+W:90:101:40:0:14:160
+L:83:800:90:200:1:0:83:300:90:100
+A:95:700:97:300:56:0:95:250:97:100:97:95
+O:20:20:20:20
+E:2d6:25:COLD
+F:UNLISTED | NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO
+F:FILL_METHOD_0 | CAVE | COLD_PLACE | NO_DOORS | FINAL_GUARDIAN_856 | FINAL_ARTIFACT_82
+R:70:3
+M:IM_COLD | DEMON | R_CHAR_Y
+R:30:0
+
+N:34:Endor
+D:End:the forests of Endor.
+B:81
+W:90:101:40:0:14:160
+L:89:900:88:100:199:0:89:317:88:100
+A:96:1000:97:0:56:0:96:333:96:333:202:96
+O:20:20:20:20
+F:UNLISTED | NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO
+F:NO_DOORS | FLAT | FILL_METHOD_3 | FINAL_GUARDIAN_839 | FINAL_ARTIFACT_169
+R:50:3
+M:DEMON | R_CHAR_h | R_CHAR_p
+R:50:0
+
+N:35:Kashyyyk
+D:Kas:the Shadowlands of Kashyyyk.
+B:81
+W:95:107:42:0:14:160
+L:89:600:88:300:84:100:89:300:88:100
+A:96:1000:56:0:56:0:96:333:202:200:202:96
+O:20:20:20:20
+F:UNLISTED | NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO
+F:NO_DOORS | DARK | FILL_METHOD_3 | FINAL_GUARDIAN_808 | FINAL_ARTIFACT_152
+R:60:3
+M:SPIDER | ANIMAL | R_CHAR_S
+R:40:0
+
+N:36:Dagobah
+D:Dag:the swamps of Dagobah.
+B:81
+W:95:107:42:0:14:160
+L:94:500:84:300:89:200:94:250:84:200
+A:96:900:202:100:56:0:96:333:202:200:202:96
+O:20:20:20:20
+F:UNLISTED | NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO
+F:NO_DOORS | FLAT | FILL_METHOD_3 | FINAL_GUARDIAN_854 | FINAL_ARTIFACT_127
+R:60:3
+M:ANIMAL | R_CHAR_J | R_CHAR_M | R_CHAR_w | R_CHAR_R | CAN_SWIM
+R:40:0
+
+N:37:Geonosis
+D:Geo:the hives of Geonosis.
+B:81
+W:100:113:44:0:14:160
+L:88:700:207:300:1:0:88:300:207:100
+A:97:900:98:100:56:0:97:300:97:300:57:97
+O:20:20:20:20
+F:UNLISTED | NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO
+F:CAVERN | FILL_METHOD_2 | FINAL_GUARDIAN_817 | FINAL_ARTIFACT_120
+R:60:3
+M:UNDEAD | NONLIVING | R_CHAR_a | R_CHAR_I | R_CHAR_K
+R:40:0
+
+N:38:Mustafar
+D:Mus:the lava fields of Mustafar.
+B:81
+W:105:117:46:0:14:160
+L:109:800:86:150:93:50:109:300:86:100
+A:177:300:97:700:56:0:177:100:97:300:97:97
+O:20:20:20:20
+E:2d10:20:FIRE
+F:UNLISTED | NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO
+F:CAVE | LAVA_RIVER | NOT_WATERY | HOT_PLACE | FILL_METHOD_0 | FINAL_GUARDIAN_831 | FINAL_ARTIFACT_236
+R:100:3
+M:IM_FIRE | DEMON
+
+N:39:Coruscant
+D:Cor:the lower levels of Coruscant.
+W:110:121:47:0:14:160
+B:22
+L:200:800:1:200:1:0:200:300:1:100
+A:56:1000:56:0:56:0:56:333:56:333:57:58
+O:30:20:20:20
+F:UNLISTED | NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO
+F:BIG | RANDOM_TOWNS | FILL_METHOD_1 | FINAL_GUARDIAN_851 | FINAL_ARTIFACT_17
+R:60:3
+M:DEMON | R_CHAR_p | R_CHAR_h | R_CHAR_V | R_CHAR_U
+R:40:0
+
+N:40:Korriban
+D:Kor:the tombs of Korriban.
+W:110:121:47:0:14:160
+L:88:900:93:100:1:0:88:300:93:50
+A:97:500:56:500:56:0:97:200:56:200:57:97
+O:20:20:20:20
+F:UNLISTED | NO_ENTRY_STAIR | NO_ENTRY_WOR | NO_ENTRY_PROB | NO_ENTRY_FLOAT | NO_RECALL_INTO
+F:DARK | FILL_METHOD_3 | FINAL_GUARDIAN_857 | FINAL_ARTIFACT_279
+R:50:3
+M:EVIL
+R:50:0
 
 # N:<index>:<name>
 # D:<3 letter short name>:<long name>

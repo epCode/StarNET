@@ -10283,6 +10283,9 @@ void dungeon(void) {
 			continue;
 		}
 
+		/* Leaving another world, or entering Jabba's throne room? */
+		planet_check_arrival(i);
+
 		/* Process any wpos-change of player */
 		process_player_change_wpos(i);
 	}
@@ -12459,14 +12462,14 @@ static void cloud_move(int i, bool newly_created) {
 				/* define weather situation accordingly */
 				switch (w_ptr->type) {
 				case WILD_ICE:
-					w_ptr->weather_type = 2; /* always snow in icy waste */
+					w_ptr->weather_type = 3;
 					break;
 				case WILD_DESERT:
 					w_ptr->weather_type = 3; /* always sandstorm in desert */
 					break;
 				default:
 					/* depends on season */
-					w_ptr->weather_type = (season == SEASON_WINTER ? 2 : 1);
+					w_ptr->weather_type = 3; /* sandstorms, everywhere */
 				}
  #ifdef TEST_SERVER
 //s_printf("weather_type debug: wt=%d, x,y=%d,%d.\n", w_ptr->weather_type, x, y);

@@ -4540,6 +4540,8 @@ static bool make_artifact_special(struct worldpos *wpos, object_type *o_ptr, u32
 
 		/* Allow non-dropchosen/specialgene winner arts */
 		if (winner_arts_only && !(a_ptr->flags5 & TR5_WINNERS_ONLY)) continue;
+		/* ..and the others stay on their own worlds */
+		if (!(resf & RESF_WINNER) && (a_ptr->flags5 & TR5_WINNERS_ONLY)) continue;
 
 		/* Sauron-slayers and players currently in Mt Doom can't find The One Ring (anymore) */
 		if (i == ART_POWER && (resf & RESF_SAURON)) continue;
@@ -4648,6 +4650,8 @@ static bool make_artifact(struct worldpos *wpos, object_type *o_ptr, u32b resf) 
 
 			/* Allow non-dropchosen/specialgene winner arts */
 			if (winner_arts_only && !(a_ptr->flags5 & TR5_WINNERS_ONLY)) continue;
+			/* ..and the others stay on their own worlds */
+			if (!(resf & RESF_WINNER) && (a_ptr->flags5 & TR5_WINNERS_ONLY)) continue;
 
 			/* Must have the correct fields */
 			if (a_ptr->tval != o_ptr->tval) continue;
@@ -13187,9 +13191,12 @@ u32b make_resf(player_type *p_ptr) {
 	if (p_ptr == NULL) return(f);
 
 	/* winner handling */
-	if (p_ptr->total_winner) {
-		f |= RESF_WINNER; /* allow generation of WINNERS_ONLY items */
-		f |= RESF_LIFE; /* allowed to find +LIFE artifacts; hack: and WINNERS_ONLY artifacts too */
+	if (p_ptr->total_winner || p_ptr->once_winner) {
+		/* About half of all special gear can only be found on other worlds */
+		if (on_planet(&p_ptr->wpos)) {
+			f |= RESF_WINNER; /* allow generation of WINNERS_ONLY items */
+			f |= RESF_LIFE; /* allowed to find +LIFE artifacts; hack: and WINNERS_ONLY artifacts too */
+		}
 		if (cfg.kings_etiquette) f |= RESF_NOTRUEART; /* player is currently a winner? Then don't find true arts! */
 	}
 

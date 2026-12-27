@@ -7146,15 +7146,15 @@ int Send_depth(int Ind, struct worldpos *wpos) {
 						break;
 					case TOWN_GONDOLIN:
 						invcopy(&forge, lookup_kind(TV_POTION, SV_POTION_HEALING));
-						forge.number = 99;
+						forge.number = 3;
 						break;
 					case TOWN_MINAS_ANOR:
 						invcopy(&forge, lookup_kind(TV_SCROLL, SV_SCROLL_TELEPORT));
-						forge.number = 99;
+						forge.number = 5;
 						break;
 					case TOWN_LOTHLORIEN:
 						invcopy(&forge, lookup_kind(TV_POTION, SV_POTION_RESISTANCE));
-						forge.number = 99;
+						forge.number = 5;
 						break;
 					case TOWN_KHAZADDUM:
 						invcopy(&forge, lookup_kind(TV_LITE, SV_LITE_DWARVEN));

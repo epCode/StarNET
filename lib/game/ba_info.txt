@@ -74,7 +74,7 @@ N:7:Listen for rumors
 C:0:0:0
 I:19:0:u:0
 
-N:8:Presage fate
+N:8:Read your cards
 C:600:500:480
 I:42:0:l:0
 
@@ -111,7 +111,7 @@ N:16:Noteworthy occurances
 C:0:0:0
 I:3:0:n:0
 
-N:17:Look at busts of Kings
+N:17:Look at holos of champions
 C:0:0:0
 I:5:0:l:0
 
@@ -140,11 +140,11 @@ N:23:Compare weapons
 C:220:200:180
 I:21:0:c:128
 
-N:24:Enchant weapon
+N:24:Upgrade weapon
 C:40000:37000:34000
 I:23:0:w:0
 
-N:25:Enchant armour
+N:25:Upgrade armour
 C:29000:26000:23000
 I:24:0:a:0
 
@@ -156,7 +156,7 @@ N:27:Identify possessions
 C:2200:1900:1600
 I:26:0:D:0
 
-N:28:Healing prayer
+N:28:Bacta treatment
 C:600:400:200
 I:28:0:h:0
 
@@ -164,52 +164,52 @@ N:29:Restoration
 C:6000:5000:4000
 I:29:0:r:0
 
-N:30:Get share of stolen gold
+N:30:Get share of stolen credits
 C:0:0:0
 I:7:2:g:0
 
-N:31:Enchant ammo
+N:31:Upgrade power packs
 C:180000:170000:160000
 I:30:0:a:0
 
-N:32:Enchant bow
+N:32:Upgrade blaster
 #double price because these don't get damaged
 C:84000:78000:72000
 I:31:0:n:0
 
-N:33:Recall to dungeon
+N:33:Speeder to a dungeon
 C:300:200:100
 I:33:0:r:0
 
-N:34:Teleport to dungeon-level
+N:34:Speeder to a dungeon level
 C:15000:10000:5000
 I:34:0:t:0
 
-N:35:Get an extermination order
+N:35:Get a bounty contract
 C:0:0:0
 I:6:0:x:0
 
 #	--unused
 # Restrict to liked/normal
-N:36:Get an extermination order
+N:36:Get a bounty contract
 C:0:0:0
 I:47:1:x:0
 
 #	--unused
-N:37:Get an extermination order
+N:37:Get a bounty contract
 C:0:0:0
 I:48:0:x:0
 
 #	--unused
-N:38:Get an extermination order
+N:38:Get a bounty contract
 C:0:0:0
 I:49:0:x:0
 
-N:39:Herbal Healing
+N:39:Cure wasting sickness
 C:15000:10000:7500
 I:50:0:h:0
 
-N:40:Song of Lore
+N:40:Song of the Dunes
 C:2600:2200:1800
 I:26:0:D:0
 
@@ -217,14 +217,14 @@ N:41:Distribute earnings
 C:0:0:0
 I:7:2:d:0
 
-N:42:Morph restoration
+N:42:Undo mutation
 #C:3000:1500:1000
 #C:6000:5000:4000
 C:12000:10000:8000
 I:37:0:r:0
 
 #for The Mirror
-N:43:View fate
+N:43:Read the cards
 C:500:500:500
 I:42:0:v:0
 
@@ -254,23 +254,23 @@ C:6200:5000:4000
 I:29:0:r:0
 
 #for Sea-Dome
-N:49:Morph restoration
+N:49:Undo mutation
 #C:1500:1500:1500
 C:5000:5000:5000
 I:37:0:r:0
 
 #for The Golden Flower
-N:50:Enchant ammo
+N:50:Upgrade power packs
 C:170000:160000:150000
 I:30:0:a:0
 
 #for The Golden Flower
-N:51:Enchant bow
+N:51:Upgrade blaster
 C:44000:41000:38000
 I:31:0:n:0
 
 #for The Fountain
-N:52:Enchant armour
+N:52:Upgrade armour
 C:33000:29000:25000
 I:24:0:a:0
 
@@ -304,11 +304,11 @@ N:59:Donate an item
 C:0:0:0
 I:43:0:d:2
 
-N:60:Deposit gold
+N:60:Deposit credits
 C:0:0:0
 I:54:0:d:4
 
-N:61:Withdraw gold
+N:61:Withdraw credits
 C:0:0:0
 I:55:0:w:4
 
@@ -316,7 +316,7 @@ N:62:Extend the house
 C:0:0:0
 I:56:0:h:0
 
-N:63:Public cheeze records
+N:63:Records
 C:0:0:0
 I:57:0:c:0
 
@@ -324,7 +324,7 @@ N:64:Redeem deed for an item
 C:0:0:0
 I:58:0:t:2
 
-N:65:Redeem deed for a blessing
+N:65:Redeem deed for a favor
 C:0:0:0
 I:59:0:r:2
 
@@ -332,7 +332,7 @@ N:66:Go challenge
 C:0:0:0
 I:60:0:g:0
 
-N:67:Instant resurrection
+N:67:Instant revival
 C:0:0:0
 I:61:0:r:0
 
@@ -349,7 +349,7 @@ C:0:0:0
 I:64:0:f:0
 
 #SOLO_REKING
-N:71:Donate gold and pray to the gods
+N:71:Tip the droid
 C:0:0:0
 I:65:0:d:0
 
@@ -367,7 +367,7 @@ N:74:Send item
 C:0:0:0
 I:68:0:t:2
 
-N:75:Send gold
+N:75:Send credits
 C:0:0:0
 I:69:0:g:4
 
@@ -388,10 +388,10 @@ C:0:0:0
 I:73:0:s:0
 
 #RESET_SKILL
-N:80:Lose memories I
+N:80:Memory wipe I
 C:0:0:0
 I:74:0:l:0
-N:81:Lose memories II
+N:81:Memory wipe II
 C:0:0:0
 I:75:0:L:0
 

@@ -3289,6 +3289,9 @@ if (PMO_DEBUG == r_idx) s_printf("PMO_DEBUG 6a\n");
 			}
 		}
 
+		/* Jabba, Boba Fett and the lieutenants never leave the palace */
+		if (((r_ptr->flags7 & RF7_NAZGUL) || r_idx == RI_SAURON || r_idx == RI_MORGOTH) && !in_palace(wpos)) return(27);
+
 		/* Hack: Bahamut is restricted to Cloud Planes only, upper levels only */
 		if (r_idx == RI_BAHAMUT && (dlev < 144 || dlev > 149)) return(53); //(DI_CLOUD_PLANES + depth restriction)
 

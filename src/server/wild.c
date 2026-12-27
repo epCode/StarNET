@@ -113,11 +113,11 @@ int world_index(int world_x, int world_y) {
 #ifdef SIMPLE_BLEED
 static void bleed_warn_feat(int wild_type, cave_type *c_ptr) {
 	switch (wild_type) {
-	case WILD_SWAMP: c_ptr->feat = FEAT_BUSH; break;
+	case WILD_SWAMP: c_ptr->feat = FEAT_DEAD_TREE; break;
 	//case WILD_SHORE1: case WILD_SHORE2: case WILD_COAST:
 	case WILD_LAKE: case WILD_RIVER:
 	case WILD_OCEANBED1: case WILD_OCEANBED2:
-	case WILD_OCEAN: c_ptr->feat = FEAT_SHAL_WATER; break;
+	case WILD_OCEAN: c_ptr->feat = FEAT_SAND; break;
 	case WILD_MOUNTAIN: c_ptr->feat = FEAT_MOUNTAIN; break;
 	case WILD_VOLCANO: c_ptr->feat = FEAT_SHAL_LAVA; break;
 	}
@@ -400,15 +400,16 @@ bool wild_spawn_towns(bool lowdun_near_Bree) {
 				break;
 		if (j != TOWNS) continue;
 
-		/* Don't put The Orc Caves, Old Forest and Mirkwood too far away from Bree. */
+		/* Don't put the beginners' dungeons too far away from Anchorhead. */
 		if (lowdun_near_Bree) {
 			/* Assume (as in a few other places too) that Bree (town[usually 0].type is 1) is always at cfg.town_x/y */
 
 			/* Hack: x distance is longer than y distance, since sectors are about twice as wide as they are high! */
 			switch (i) {
-			case DI_THE_ORC_CAVE:
-			case DI_OLD_FOREST:
-			case DI_MIRKWOOD:
+			case 16: /* Wrecked Sandcrawler */
+			case 27: /* Womp Rat Dens */
+			case DI_THE_ORC_CAVE: /* Fort Tusken */
+			case DI_MIRKWOOD: /* Jundland Caves */
 				if (distance(y, x * 2, cfg.town_y, cfg.town_x * 2) > 20) continue;
 			}
 		}
@@ -654,17 +655,8 @@ static bool wild_monst_aux_wasteland(int r_idx) {
 static bool wild_monst_aux_desert(int r_idx) {
 	monster_race *r_ptr = &r_info[r_idx];
 
-	if (r_ptr->flags8 & RF8_WILD_DESERT) return(TRUE);
-
-	/* borrow from wasteland monsters */
-	//if (r_ptr->flags8 & RF8_WILD_WASTE) return(TRUE);
-
-	/* no aquatic life here */
 	if (r_ptr->flags7 & RF7_AQUATIC) return(FALSE);
-
-	/* monsters that don't mind dry environment */
-	if (strchr("acsuwBCFIJKRS", r_ptr->d_char)) return(TRUE);
-
+	if (r_ptr->flags8 & (RF8_WILD_DESERT | RF8_WILD_WASTE | RF8_WILD_GRASS | RF8_WILD_MOUNTAIN | RF8_WILD_EASY | RF8_WILD_TOO)) return(TRUE);
 	return(FALSE);
 }
 
@@ -2425,18 +2417,17 @@ static u16b terrain_spot(terrain_type * terrain) {
 	u16b feat = FEAT_DIRT;
 	u32b tmp_seed;
 
-	if (rand_int(1000) < terrain->grass) feat = FEAT_GRASS;
+	if (rand_int(1000) < terrain->grass) feat = FEAT_SAND;
 #ifndef __DISABLE_NEW
 	if (rand_int(1000) < terrain->sand) feat = FEAT_SAND;
 	if (rand_int(1000) < terrain->ice) feat = magik(90) ? FEAT_SNOW : (magik(75) ? FEAT_ICE : FEAT_ICE_WALL);
 #endif
 #if 1
 	if (rand_int(1000) < terrain->tree) {
-		/* actually it's cool that whether it's a grown tree or a small bush
-		   isn't determined by the consistent wilderness seed */
+		/* rocks and dried-out shrubs, which are not determined by the consistent wilderness seed */
 		tmp_seed = Rand_value; /* save RNG */
 		Rand_value = seed_wild_extra;
-		feat = get_seasonal_tree();
+		feat = magik(75) ? FEAT_SANDWALL : FEAT_DEAD_TREE;
 		seed_wild_extra = Rand_value; /* don't reset but remember */
 		Rand_value = tmp_seed;
 	}
@@ -2446,7 +2437,7 @@ static u16b terrain_spot(terrain_type * terrain) {
 #ifdef __DISABLE_NEW
 	if (rand_int(1000) < terrain->deadtree) feat = FEAT_DEAD_TREE;
 #endif
-	if (rand_int(1000) < terrain->water) feat = FEAT_DEEP_WATER;
+	/* there is no open water on Tatooine */
 	if (rand_int(1000) < terrain->mud) feat = FEAT_MUD;
 	if (rand_int(1000) < terrain->mountain) feat = FEAT_MOUNTAIN;
 	if (rand_int(1000) < terrain->lava) feat = magik(30) ? FEAT_DEEP_LAVA : FEAT_SHAL_LAVA;
@@ -2561,8 +2552,9 @@ static void wild_add_hotspot(struct worldpos *wpos) {
 	case WILD_DESERT:
 		/* sometimes an oasis */
 		if (rand_int(100) < 80) {
-			hot_terrain.tree = 1000;
-			hot_terrain.water = rand_int(100) + 900;
+			/* rocks sticking out of the dunes */
+			hot_terrain.sand = 1000;
+			hot_terrain.tree = rand_int(200) + 100;
 		}
 		/* otherwise some dried out trees */
 		else {
@@ -2580,7 +2572,6 @@ static void wild_add_hotspot(struct worldpos *wpos) {
 		else {
 			hot_terrain.deadtree = rand_int(100) + 150;
 			hot_terrain.mountain = rand_int(300) + 250;
-			hot_terrain.ice = 1000;
 		}
 		break;
 	case WILD_LAKE:
@@ -4541,6 +4532,25 @@ void genwild(bool all_terrains, bool dry_Bree) {
 	}
 
 
+	/* This is Tatooine: no seas, no rivers, no ice, no real forests */
+	for (j = 0; j < MAX_WILD_Y; j++)
+	for (i = 0; i < MAX_WILD_X; i++) {
+		switch (wild_info[j][i].type) {
+		/* The Dune Sea */
+		case WILD_OCEAN: case WILD_OCEANBED1: case WILD_OCEANBED2:
+		case WILD_SHORE1: case WILD_SHORE2: case WILD_COAST:
+			wild_info[j][i].type = WILD_DESERT;
+			break;
+		/* Salt flats */
+		case WILD_RIVER: case WILD_LAKE: case WILD_SWAMP: case WILD_ICE:
+			wild_info[j][i].type = WILD_WASTELAND;
+			break;
+		case WILD_VOLCANO:
+			wild_info[j][i].type = WILD_MOUNTAIN;
+			break;
+		}
+	}
+
 	/* Restore random generator */
 	Rand_quick = rand_old;
 	Rand_value = old_seed;
@@ -4728,15 +4738,16 @@ void wild_add_new_dungeons(int Ind, bool lowdun_near_Bree) {
 				break;
 		if (j != TOWNS) continue;
 
-		/* Don't put The Orc Caves, Old Forest and Mirkwood too far away from Bree. */
+		/* Don't put the beginners' dungeons too far away from Anchorhead. */
 		if (lowdun_near_Bree) {
 			/* Assume (as in a few other places too) that Bree (town[usually 0].type is 1) is always at cfg.town_x/y */
 
 			/* Hack: x distance is longer than y distance, since sectors are about twice as wide as they are high! */
 			switch (i) {
-			case DI_THE_ORC_CAVE:
-			case DI_OLD_FOREST:
-			case DI_MIRKWOOD:
+			case 16: /* Wrecked Sandcrawler */
+			case 27: /* Womp Rat Dens */
+			case DI_THE_ORC_CAVE: /* Fort Tusken */
+			case DI_MIRKWOOD: /* Jundland Caves */
 				if (distance(y, x * 2, cfg.town_y, cfg.town_x * 2) > 20) continue;
 			}
 		}

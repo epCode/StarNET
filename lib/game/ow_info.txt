@@ -18,451 +18,451 @@
 
 V:4.0.0
 
-N:0:Bilbo the Friendly(Hobbit)
+N:0:Old Tam the Friendly(Human)
 I:20000:170:108:5:15
 C:120:100:80
-L:Maia | Elf | Half-Elf | High-Elf | Dunadan | Hobbit | Dwarf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Togruta | Twi'lek | Chiss | Zabrak | Ewok | Ugnaught
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:1:Uldrik(Human)
+N:1:Wuhr the Barkeep(Human)
 I:20000:170:108:1:1
 C:120:100:80
-L:Maia | Dunadan | Hobbit | Human |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Zabrak | Ewok | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
-N:2:Otick(Human)
+N:2:Otik(Human)
 I:100:170:108:4:10
 C:120:100:80
-L:Maia | Dunadan | Hobbit | Human |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Zabrak | Ewok | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
-N:3:Merana(Human)
+N:3:Merra(Human)
 I:0:170:108:1:1
 C:200:100:95
-L:Maia | Human
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
-N:4:Mirimbar(High-Elf)
+N:4:Mirra Sohl(Chiss)
 I:20000:170:108:1:1
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:5:Raistlin the Chicken(Human)
+N:5:Fixer Lonozoner(Human)
 I:20000:175:108:4:12
 C:120:100:80
-L:Maia | Human
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:6:Sultan the Midget(Gnome)
+N:6:Little Nebit(Jawa)
 I:30000:170:107:5:15
 C:120:100:80
-L:Maia | Gnome | Dwarf
-H:Half-Orc | Half-Troll | Dark-Elf | Vampire
+L:Miraluka | Sullustan | Ugnaught
+H:Weequay | Gamorrean | Umbaran | Droid
 
-N:7:Lyar-el the Comely(Elf)
+N:7:Lyra the Comely(Twi'lek)
 I:30000:165:107:6:18
 C:120:100:80
-L:Maia | Elf | Half-Elf | High-Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Togruta | Twi'lek | Chiss
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:8:Kon-Dar the Ugly(Half-Orc)
+N:8:Konn-Dar the Ugly(Weequay)
 I:5000:210:115:5:7
 C:120:100:80
-L:Maia | Half-Orc | Half-Troll | Goblin
-H:Gnome | Dwarf | Human | Elf | Half-Elf | High-Elf | Vampire | Dunadan
+L:Miraluka | Weequay | Gamorrean | Rodian
+H:Sullustan | Ugnaught | Human | Togruta | Twi'lek | Chiss | Droid | Zabrak
 
-N:9:Darg-Low the Grim(Human)
+N:9:Darg the Grim(Human)
 I:10000:190:111:4:9
 C:120:100:80
-L:Maia | Human
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:10:Decado the Handsome(Dunadan)
+N:10:Decko the Handsome(Zabrak)
 I:25000:200:112:4:10
 C:120:100:80
-L:Maia | Human | Dunadan
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Human | Zabrak
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:11:Wieland the Smith(Dwarf)
+N:11:Ujohl the Smith(Ugnaught)
 I:30000:200:112:4:5
 C:120:100:80
-L:Maia | Gnome | Dwarf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Sullustan | Ugnaught
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:12:Arnold the Beastly(Barbarian)
+N:12:Arrn the Beastly(Wookiee)
 I:5000:210:115:6:6
 C:120:100:80
-H:Vampire
+H:Droid
 
-N:13:Arndal Beast-Slayer(Elf)
+N:13:Arnda Beast-Slayer(Togruta)
 I:10000:185:110:5:9
 C:120:100:80
-L:Maia | Elf | Half-Elf | High-Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Togruta | Twi'lek | Chiss
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:14:Eddie Beast-Master(Half-Orc)
+N:14:Eddo Beast-Master(Weequay)
 I:25000:190:115:5:7
 C:120:100:80
-L:Maia | Half-Orc | Half-Troll | Goblin
-H:Gnome | Dwarf | Human | Elf | Half-Elf | High-Elf | Vampire | Dunadan
+L:Miraluka | Weequay | Gamorrean | Rodian
+H:Sullustan | Ugnaught | Human | Togruta | Twi'lek | Chiss | Droid | Zabrak
 
-N:15:Oglign Dragon-Slayer(Dwarf)
+N:15:Oglin Krayt-Slayer(Ugnaught)
 I:30000:195:112:4:8
 C:120:100:80
-L:Maia | Gnome | Dwarf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Sullustan | Ugnaught
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:16:Aragorn(Dunadan)
+N:16:Aro Kaan(Zabrak)
 I:20000:200:112:4:10
 C:120:100:80
-L:Maia | Human | Dunadan
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Human | Zabrak
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 N:17:Sondar(Human)
 I:0:200:112:4:10
 C:120:100:80
-H:Vampire
+H:Droid
 
-N:18:Celebor(Half-Elf)
+N:18:Celbo(Twi'lek)
 I:100:170:108:4:10
 C:120:100:80
-L:Maia | Dunadan | Hobbit | Human |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Zabrak | Ewok | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
 N:19:Sharra(Human)
 I:25000:200:112:4:10
 C:120:100:80
-L:Maia | Human | Dunadan
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Human | Zabrak
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:20:Hjolgar(Barbarian)
+N:20:Hjol the Loud(Wookiee)
 I:15000:210:115:6:6
 C:120:100:80
 #L:Warrior |
-H:Vampire
+H:Droid
 
-N:21:Tanistil(Elf)
+N:21:Tani Steel(Togruta)
 I:5000:210:115:6:6
 C:120:100:80
 #L:Mage | Sorcerer | Thaumaturgist
 #H:Warrior |
-H:Vampire
+H:Droid
 
-N:22:Eldore(Human)
+N:22:Eldo(Human)
 I:5000:210:115:6:6
 C:120:100:80
 #L:Priest
 #H:Necromancer
-H:Vampire
+H:Droid
 
-N:23:Vilios(Human)
+N:23:Vilo(Human)
 I:5000:210:115:6:6
 C:120:100:80
 #L:Paladin
 #H:Necromancer
-H:Vampire
+H:Droid
 
-N:24:Angros(Elf)
+N:24:Angor Ros(Togruta)
 I:5000:210:115:6:6
 C:120:100:80
 #L:Ranger
-H:Vampire
+H:Droid
 
-N:25:Palano(Draconian)
+N:25:Palaank(Trandoshan)
 I:0:210:115:6:6
 C:120:100:80
-L:Maia | Draconian
-H:Vampire
+L:Miraluka | Trandoshan
+H:Droid
 
-N:26:Ludwig the Humble(Dwarf)
+N:26:Lud the Humble(Ugnaught)
 I:5000:175:109:6:15
 C:120:100:80
-L:Maia | Gnome | Dwarf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Sullustan | Ugnaught
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:27:Gunnar the Paladin(Half-Troll)
+N:27:Gunn the Guard(Gamorrean)
 I:10000:185:110:5:23
 C:120:100:80
-L:Maia | Half-Orc | Half-Troll | Goblin
-H:Gnome | Dwarf | Human | Elf | Half-Elf | High-Elf
+L:Miraluka | Weequay | Gamorrean | Rodian
+H:Sullustan | Ugnaught | Human | Togruta | Twi'lek | Chiss
 
-N:28:Torin the Chosen(High-Elf)
+N:28:Torin the Chosen(Chiss)
 I:25000:180:107:6:20
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:29:Sarastro the Wise(Human)
+N:29:Doc Sarro(Human)
 I:30000:185:109:5:15
 C:120:100:80
-L:Maia | Dunadan | Hobbit | Human |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Zabrak | Ewok | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
-N:30:Mauser the Chemist(Half-Elf)
+N:30:Mauzo the Chemist(Twi'lek)
 I:10000:190:111:5:8
 C:120:100:80
-L:Maia | Dunadan | Hobbit | Human |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Zabrak | Ewok | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
-N:31:Wizzle the Chaotic(Hobbit)
+N:31:Wizz the Unsteady(Ewok)
 I:10000:190:110:6:8
 C:120:100:80
-L:Maia | Elf | Half-Elf | High-Elf | Dunadan | Hobbit | Dwarf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Togruta | Twi'lek | Chiss | Zabrak | Ewok | Ugnaught
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
-N:32:Midas the Greedy(Gnome)
+N:32:Midas the Greedy(Sullustan)
 I:15000:200:116:6:9
 C:120:100:80
-L:Maia | Gnome | Dwarf
-H:Half-Orc | Half-Troll | Dark-Elf | Vampire
+L:Miraluka | Sullustan | Ugnaught
+H:Weequay | Gamorrean | Umbaran | Droid
 
-N:33:Ja-Far the Alchemist(Elf)
+N:33:Jafan the Mixer(Togruta)
 I:15000:220:111:4:9
 C:120:100:80
-L:Maia | Elf | Half-Elf | High-Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Togruta | Twi'lek | Chiss
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:34:Ariel the Sorceress(Half-Elf)
+N:34:Ariela Voss(Twi'lek)
 I:20000:200:110:7:8
 C:120:100:80
-L:Maia | Dunadan | Hobbit | Human |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Zabrak | Ewok | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
-N:35:Buggerby the Great(Gnome)
+N:35:Bugg the Great(Sullustan)
 I:20000:215:113:6:10
 C:120:100:80
-L:Maia | Gnome | Dwarf
-H:Half-Orc | Half-Troll | Dark-Elf | Vampire
+L:Miraluka | Sullustan | Ugnaught
+H:Weequay | Gamorrean | Umbaran | Droid
 
-N:36:Inglorian the Mage(Human)
+N:36:Ingo Lorr(Human)
 I:30000:200:110:7:10
 C:120:100:80
-L:Maia | Dunadan | Hobbit | Human |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Zabrak | Ewok | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
-N:37:Luthien Starshine(High-Elf)
+N:37:Luthen Starr(Chiss)
 I:30000:175:110:5:11
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:38:Gary Gygaz(Half-Troll)
+N:38:Garg Gyaz(Gamorrean)
 I:30000:200:120:10:5
 C:120:100:80
 #L:Rogue
-L:Maia | Half-Orc | Half-Troll | Goblin
-H:Gnome | Dwarf | Human | Elf | Half-Elf | High-Elf
+L:Miraluka | Weequay | Gamorrean | Rodian
+H:Sullustan | Ugnaught | Human | Togruta | Twi'lek | Chiss
 
 #XBM owner 1/4: was 220/125 greed
-N:39:Histor the Goblin(Goblin)
+N:39:Hizto the Rodian(Rodian)
 I:20000:250:150:10:5
 C:120:100:80
 #L:Rogue
 #H:Gnome
-H:Dwarf | Human | Elf | Half-Elf | High-Elf | Vampire
+H:Ugnaught | Human | Togruta | Twi'lek | Chiss | Droid
 
 #XBM owner 2/4: was 220/125 greed
-N:40:Zorak the Smart(Dwarf)
+N:40:Zorak the Smart(Ugnaught)
 I:30000:250:150:10:5
 C:120:100:80
 #L:Rogue
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 #XBM owner 3/4: was 200/115 greed
-N:41:Tipo the Fair(Human)
+N:41:Tippo the Fair(Human)
 I:30000:250:150:10:5
 C:120:100:80
 #L:Rogue
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
 N:42:Dolaf the Greedy(Human)
 I:10000:175:108:4:12
 C:120:100:80
-L:Maia | Dunadan | Hobbit | Human |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Zabrak | Ewok | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 
-N:43:Odnar the Sage(High-Elf)
+N:43:Odnar the Sage(Miraluka)
 I:15000:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:44:Gandar the Neutral(Dark-Elf)
+N:44:Gando the Neutral(Umbaran)
 I:25000:120:110:7:19
 C:120:100:80
-L:Maia | Dark-Elf
-H:High-Elf | Half-Elf | Elf
+L:Miraluka | Umbaran
+H:Chiss | Twi'lek | Togruta
 #H:Half-Orc | Half-Troll
 
-N:45:Ro-sha the Patient(Elf)
+N:45:Rosha the Patient(Togruta)
 I:30000:140:105:6:12
 C:120:100:80
-L:Maia | Elf | Half-Elf | High-Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Togruta | Twi'lek | Chiss
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:46:N'rak the Summoner(Human)
+N:46:Nerak the Dealer(Human)
 I:10000:175:108:4:12
 C:120:100:80
-L:Maia | Human | Dunadan
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Human | Zabrak
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:47:Esperion the Beastlover(High-Elf)
+N:47:Espero the Beastlover(Zabrak)
 I:15000:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:48:Flarim the Shopkeeper(Dunadan)
+N:48:Flarrim the Shopkeeper(Zabrak)
 I:25000:120:110:7:19
 C:120:100:80
-L:Maia | Human | Dunadan
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Human | Zabrak
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:49:Tril-akheb the Supreme(Elf)
+N:49:Trilla the Supreme(Twi'lek)
 I:30000:140:105:6:12
 C:120:100:80
-L:Maia | Elf | Half-Elf | High-Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Togruta | Twi'lek | Chiss
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:50:Dorchel(Elf)
+N:50:Dorchel(Togruta)
 I:30000:140:105:6:12
 C:120:100:80
-L:Maia | Elf | Half-Elf | High-Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Togruta | Twi'lek | Chiss
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:51:Galadriel(High-Elf)
+N:51:Madam Galla(Twi'lek)
 I:15000:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:52:Celeborn(High-Elf)
+N:52:Overseer Kelborn(Human)
 I:15000:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:53:Aulendil(Elf)
+N:53:Aldin(Togruta)
 I:30000:140:105:6:12
 C:120:100:80
 #L:Warrior |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:54:Valceronwe(Elf)
+N:54:Valcer(Miraluka)
 I:30000:140:105:6:12
 C:120:100:80
 #L:Mage | Thaumaturgist | Sorcerer
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:55:Voronwe(Elf)
+N:55:Voro(Miraluka)
 I:30000:140:105:6:12
 C:120:100:80
 #L:Priest | Paladin
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:56:Celegail(Elf)
+N:56:Celga(Togruta)
 I:30000:140:105:6:12
 C:120:100:80
 #L:Ranger
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:57:Turgon(High-Elf)
+N:57:Commander Turgo(Human)
 I:30000:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:58:Pengolodh(High-Elf)
+N:58:Pengo the Archivist(Sullustan)
 I:20000:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:59:Aerandir(High-Elf)
+N:59:Aeran(Chiss)
 I:0:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:60:Celebrimbor(High-Elf)
+N:60:Brimo the Tinkerer(Ugnaught)
 I:0:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
+L:Miraluka | Chiss | Twi'lek | Togruta
 #L:Warrior |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:61:Lomelosse(High-Elf)
+N:61:Lomel(Miraluka)
 I:0:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:62:Arlindel(High-Elf)
+N:62:Arlin the Singer(Twi'lek)
 I:0:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
+L:Miraluka | Chiss | Twi'lek | Togruta
 #L:Harper | Ranger
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:63:Sulraen(High-Elf)
+N:63:Sulra(Chiss)
 I:0:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
+L:Miraluka | Chiss | Twi'lek | Togruta
 #L:Mage | Sorcerer
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:64:Firiel(High-Elf)
+N:64:Firiel the Medic(Togruta)
 I:0:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:65:Earendur(High-Elf)
+N:65:Captain Earen(Human)
 I:0:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf | Elf
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Chiss | Twi'lek | Togruta
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:66:Glorfindel(High-Elf)
+N:66:Florin(Zabrak)
 I:0:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf
+L:Miraluka | Chiss | Twi'lek
 #L:Ranger
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:67:Ecthelion(High-Elf)
+N:67:Ecthel(Chiss)
 I:0:120:105:6:16
 C:120:100:80
-L:Maia | High-Elf | Half-Elf
+L:Miraluka | Chiss | Twi'lek
 #L:Paladin
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
-N:68:Kanris(Human)
+N:68:Kanrik(Human)
 I:15000:210:115:6:6
 C:120:100:80
-H:Vampire
+H:Droid
 
-N:69:Barliman Butterbur(Human)
+N:69:Barl Butterby(Human)
 I:100:170:108:4:10
 C:120:100:80
-L:Maia | Dunadan | Hobbit | Human |
-H:Half-Orc | Half-Troll | Goblin | Dark-Elf | Vampire
+L:Miraluka | Zabrak | Ewok | Human
+H:Weequay | Gamorrean | Rodian | Umbaran | Droid
 
 #added a truly neutral one.. - C. Blue
 #XBM owner 4/4: 200/120 greed
-N:70:Garaic the Neutral (Draconian)
+N:70:Garrak the Neutral(Trandoshan)
 I:25000:250:150:10:5
 C:120:100:80
 

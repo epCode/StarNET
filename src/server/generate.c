@@ -9765,6 +9765,9 @@ static void cave_gen(struct worldpos *wpos, player_type *p_ptr) {
 	for (i = i + k; i > 0; i--)
 		(void)alloc_monster(wpos, 0, TRUE);
 
+	/* Jabba and his people */
+	palace_place_bosses(wpos, p_ptr);
+
 #ifdef ENABLE_MAIA
 	/* Place a Sith for a Jedi, or a Jedi for a Sith, who still has to
 	 * pass their trial.

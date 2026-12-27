@@ -8211,6 +8211,9 @@ bool monster_death(int Ind, int m_idx) {
 						drop_near(TRUE, 0, qq_ptr, -1, wpos, y, x);
 					}
 				}
+			} else if (r_idx == RI_SAURON) {
+				a_idx = 171; /* the EE-3 of Boba Fett */
+				chance = 75;
 			} else if (r_idx == RI_GORLIM) {
 				a_idx = ART_GORLIM;
 				chance = 50;

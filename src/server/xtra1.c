@@ -11721,6 +11721,10 @@ void handle_request_return_num(int Ind, int id, int num) {
 	if (RTYPE_NUM != p_ptr->request_type) return;
 
 	switch (id) {
+	case RID_PLANET:
+		planet_fly(Ind, num);
+		break;
+
 	case RID_SPIN_WHEEL: {
 		bool win = FALSE;
 		char tmp_str[80];

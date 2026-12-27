@@ -4412,7 +4412,7 @@ W:20:0:10:0
 P:0:1d1:0:0:0
 F:INSTA_ART
 
-N:675:& Palantir~
+N:675:& Holoscope~
 G:~:y
 I:39:104:0
 W:75:0:200:75000
@@ -7286,7 +7286,7 @@ D:Freezes and slows whatever it hits. It holds 40 shots.
 
 N:1199:& Explosive Power Pack~
 G:{:o
-I:16:9:26
+I:16:9:90
 W:30:0:8:650
 A:30/8:50/8
 P:0:2d5:0:0:0

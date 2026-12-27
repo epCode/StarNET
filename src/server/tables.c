@@ -3743,15 +3743,14 @@ cptr month_name[9] = {
  * they're simply used to match the necessity
  */
 town_extra town_profile[6]= {
-	/* Vanilla */
 	{
 		"Town",
-		FEAT_GRASS,
-		FEAT_GRASS,
+		FEAT_SAND,
+		FEAT_SAND,
 		90,
 		WILD_GRASSLAND,
 		{
-			0,	/* No dungeon unless admin creates one */
+			0,
 			0,
 		},
 
@@ -3761,17 +3760,15 @@ town_extra town_profile[6]= {
 		0L,
 		0L,
 	},
-
-	/* Bree */
 	{
-		"Bree",
-		FEAT_TREE,
-		FEAT_GRASS,
-		98,
-		WILD_FOREST,
+		"Anchorhead",
+		FEAT_SAND,
+		FEAT_DEAD_TREE,
+		99,
+		WILD_GRASSLAND,
 		{
-			4,	/* Barrow-Downs */
-			30,	/* Training Tower */
+			4,
+			0,
 		},
 
 		1,
@@ -3780,82 +3777,74 @@ town_extra town_profile[6]= {
 		0L,
 		0L,
 	},
-
-	/* Gondolin */
 	{
-		"Gondolin",
-		FEAT_GRASS,
+		"Tosche Station",
+		FEAT_SAND,
 		FEAT_DIRT,
-		70,
+		80,
 		WILD_GRASSLAND,
 		{
-			2,	/* Mordor */
+			26,
 			0,
 		},
 
-		20,
+		12,
 		80,
 		FALSE,
 		0L,
 		0L,
 	},
-
-	/* Minas Anor */
 	{
-		"Minas Anor",
-		FEAT_MOUNTAIN,
+		"Mos Eisley",
 		FEAT_SAND,
+		FEAT_DIRT,
 		90,
-		WILD_MOUNTAIN,
+		WILD_GRASSLAND,
 		{
-			16,	/* Paths of the Dead */
+			24,
 			0,
 		},
 
-		40,
-		80,
-		TRUE,
-		0L,
-		0L,
-	},
-
-	/* Lothlorien */
-	{
-		"Lothlorien",
-		FEAT_DEEP_WATER,
-		FEAT_SHAL_WATER,
-		80,
-		WILD_RIVER,
-		{
-			3,	/* Angband */
-			0,
-		},
-
-		60,
+		22,
 		80,
 		FALSE,
 		0L,
 		0L,
 	},
-
-	/* Khazad-dum */
 	{
-		"Khazad-dum",
-		FEAT_MOUNTAIN,
-		FEAT_ASH,
-		70,
-		WILD_MOUNTAIN,
+		"Jawa Trading Camp",
+		FEAT_SAND,
+		FEAT_DEAD_TREE,
+		97,
+		WILD_DESERT,
 		{
-			3,	/* Angband (lazy :) */
+			17,
 			0,
 		},
 
+		35,
 		80,
+		FALSE,
+		0L,
+		0L,
+	},
+	{
+		"Mos Espa",
+		FEAT_SAND,
+		FEAT_DIRT,
+		85,
+		WILD_DESERT,
+		{
+			18,
+			0,
+		},
+
+		48,
 		120,
-		TRUE,
+		FALSE,
 		0L,
 		0L,
-	}
+	},
 };
 
 

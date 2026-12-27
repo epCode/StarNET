@@ -1543,6 +1543,16 @@
 #define DI_HELCARAXE		29
 #define DI_VALINOR		31
 #define DI_CLOUD_PLANES		32
+/* StarNET dungeons */
+#define DI_PALACE		3	/* Jabba's Palace */
+#define DI_HOTH			33
+#define DI_ENDOR		34
+#define DI_KASHYYYK		35
+#define DI_DAGOBAH		36
+#define DI_GEONOSIS		37
+#define DI_MUSTAFAR		38
+#define DI_CORUSCANT		39
+#define DI_KORRIBAN		40
 
 /* Monster race indices (r_idx) hardcoded from r_info.txt file.
    Note -- the following code parts still use hard-coded numbers:
@@ -2854,6 +2864,7 @@
 #define FEAT_PROTECT		210	/* Stables, AMC arena */
 #define FEAT_DECO_WATER		211
 #define FEAT_BUSH		219
+#define FEAT_VAPORATOR		139	/* moisture vaporator */
 //
 #define FEAT_SEALED_DOOR	224	/* for pvp-arena, like Andur suggested */
 #define FEAT_UNSEALED_DOOR	225
@@ -9334,6 +9345,9 @@ extern int PlayerUID;
 /* MAX_BA_IDX for TomeNET	- Jir - */
 #define BACT_LIST_GUILDS		77
 #define BACT_IDENT_ONE			78
+#define BACT_LOOK_AROUND		79	/* StarNET: docking bay */
+#define BACT_FLY			80	/* StarNET: docking bay, winners only */
+#define BA_FLY				87	/* index in ba_info.txt */
 
 
 #define BACT_F_NOTHING		0x0000
@@ -9770,6 +9784,7 @@ extern int PlayerUID;
 #define RID_CONTACT_OWNER	22
 #define RID_SPIN_WHEEL		23	//casino
 #define RID_CRAPS		24	//casino
+#define RID_PLANET		25	/* choosing where to fly */
 
 #define RID_QUEST		100	/* this is a broadband RID, going from its value up to value+MAX_Q_IDX-1 */
 #define RID_QUEST_ACQUIRE	(RID_QUEST + MAX_Q_IDX)	/* this is a broadband RID, going from its value up to value+MAX_Q_IDX-1 */

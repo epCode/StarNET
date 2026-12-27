@@ -104,6 +104,11 @@ void show_building(int Ind, store_type *s_ptr) {
 			Send_store_action(Ind, i, 0, 0, "", TERM_DARK, '.', 0, 0);
 			continue;
 		}
+		/* the docking bay looks dead to everyone who hasn't beaten Jabba */
+		if (st_ptr->actions[i] == BA_FLY && !p_ptr->total_winner && !p_ptr->once_winner && !is_admin(p_ptr)) {
+			Send_store_action(Ind, i, 0, 0, "", TERM_DARK, '.', 0, 0);
+			continue;
+		}
 #ifndef GLOBAL_DUNGEON_KNOWLEDGE
 		if (st_ptr->actions[i] == 73) { //BACT_DUNGEONS
 			Send_store_action(Ind, i, 0, 0, "", TERM_DARK, '.', 0, 0);
@@ -2752,6 +2757,13 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 #else
 			msg_print(Ind, "\377oInstant Resurrection has not been enabled on this server.");
 #endif
+			break;
+		case BACT_LOOK_AROUND:
+			if (p_ptr->total_winner || p_ptr->once_winner) msg_print(Ind, "Jabba's old freighter stands in the bay. A droid is loading fuel.");
+			else msg_print(Ind, "The bay is empty. Sand blows in through a hole in the roof.");
+			break;
+		case BACT_FLY:
+			planet_menu(Ind);
 			break;
 		case BACT_EXPLORATIONS:
 			view_exploration_records(Ind);
