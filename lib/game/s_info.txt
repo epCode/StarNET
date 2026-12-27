@@ -174,8 +174,8 @@ D:Leaps, dashes and bursts of speed.
 A:11:Use a power
 I:1000:111
 
-N:49:Force Potency
-D:Your powers act as if they were higher level.
+N:49:Potency
+D:Your powers and charges act as if they were higher level.
 I:1000:0
 
 N:50:Telekinesis
@@ -328,12 +328,12 @@ T:The Force:Light Side
 T:The Force:Dark Side
 T:The Force:Explosives
 T:The Force:Holo-Disguise
+T:The Force:Potency
 T:The Force:Gadgets
 T:Force Powers:Telekinesis
 T:Force Powers:Force Speed
 T:Force Powers:Mind Tricks
 T:Force Powers:Force Sense
-T:Force Powers:Force Potency
 T:Light Side:Healing
 T:Light Side:Protection
 T:Light Side:Jedi Mastery
@@ -385,7 +385,7 @@ f:Sniper Rifles:Combat%15
 f:Throwing Discs:Combat%15
 f:Unarmed Combat:Combat%20
 f:Gadgets:The Force%7
-f:Force Potency:The Force%20
+f:Potency:The Force%20
 f:Holo-Disguise:The Force%7
 f:Stealth:Sneakiness%15
 f:Traps:Sneakiness%20
@@ -420,7 +420,7 @@ E:The Force:Force Resistance
 E:Force Powers:Force Resistance
 E:Light Side:Force Resistance
 E:Dark Side:Force Resistance
-E:Force Potency:Force Resistance
+E:Potency:Force Resistance
 E:Holo-Disguise:Force Resistance
 E:Telekinesis:Force Resistance
 E:Force Speed:Force Resistance

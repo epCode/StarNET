@@ -5197,7 +5197,7 @@ void check_experience(int Ind) {
 			if (old_lev < 10 && p_ptr->lev >= 10)
 				msg_format(Ind, "\374\377yTo become a %s Master, defeat a %s before you reach level 20.", jedi ? "Jedi" : "Sith", jedi ? "Sith" : "Jedi");
 			if (old_lev < 15 && p_ptr->lev >= 15)
-				msg_format(Ind, "\374\377yYou still have to face a %s. They hide in dungeons, 600 to 1000 ft down.", jedi ? "Sith" : "Jedi");
+				msg_format(Ind, "\374\377yYou still have to face a %s. They hide on dungeon levels 12 to 20 (press ~ and 8 for a list).", jedi ? "Sith" : "Jedi");
 			if (old_lev < 19 && p_ptr->lev >= 19)
 				msg_format(Ind, "\374\377oThis is your last chance to defeat a %s and earn the rank of Master!", jedi ? "Sith" : "Jedi");
 			if (old_lev < 20 && p_ptr->lev >= 20 && p_ptr->max_plv <= p_ptr->lev)
@@ -6217,7 +6217,7 @@ bool monster_death(int Ind, int m_idx) {
 		if (is_Sauron) {
 			if (d_ptr->type == DI_MT_DOOM) {
 				l_ptr->flags1 |= LF1_IRON_RECALL;
-				floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense a energy barrier here!");
+				floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense an energy barrier here!");
 			}
 		}
 
@@ -7078,19 +7078,14 @@ bool monster_death(int Ind, int m_idx) {
 			/* Allow exceptional recalling.. */
 			l_ptr->flags1 |= LF1_IRON_RECALL;
 			/* ..and notify everyone on the level about it */
-			floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense a energy barrier here!");
+			floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense an energy barrier here!");
 		}
 	}
 	else if (is_Sauron) {
-		/* If player killed Sauron, also mark the Shadow (formerly Necromancer) of Dol Guldur as killed!
-		   This is required since we now need a dungeon boss for Dol Guldur again =)
-		   So always kill the Shadow first, if you want his loot. - C. Blue */
-		p_ptr->r_killed[RI_DOL_GULDUR] = 1;
-
 		/* If Sauron is killed in Mt Doom, allow the player to recall! */
 		if (d_ptr->type == DI_MT_DOOM) {
 			l_ptr->flags1 |= LF1_IRON_RECALL;
-			floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense a energy barrier here!");
+			floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense an energy barrier here!");
 		}
 
 		/* for The One Ring.. */

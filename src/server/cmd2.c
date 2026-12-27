@@ -657,12 +657,12 @@ void do_cmd_go_up(int Ind) {
 		if (surface || tower) {
 			if (wild_info[wpos->wy][wpos->wx].tower->flags2 & (DF2_IRON
 			    | (p_ptr->ghost ? DF2_NO_DEATH : 0))) { //hack: don't ghost into the training tower (might confuse newbies who return from barrow-downs)
-				msg_print(Ind, "There is a energy barrier blocking your attempt.");
+				msg_print(Ind, "There is an energy barrier blocking your attempt.");
 				if (!is_admin(p_ptr)) return;
 			}
 		} else {
 			if (wild_info[wpos->wy][wpos->wx].dungeon->flags2 & DF2_IRON) {
-				msg_print(Ind, "There is a energy barrier blocking your attempt.");
+				msg_print(Ind, "There is an energy barrier blocking your attempt.");
 				if (!is_admin(p_ptr)) return;
 			}
 		}
@@ -1630,12 +1630,12 @@ void do_cmd_go_down(int Ind) {
 		if (surface || dungeon) {
 			if (wild_info[wpos->wy][wpos->wx].dungeon->flags2 & (DF2_IRON
 			    | (p_ptr->ghost ? DF2_NO_DEATH : 0))) { //hack: don't ghost into the training tower (might confuse newbies who return from barrow-downs)
-				msg_print(Ind, "There is a energy barrier blocking your attempt.");
+				msg_print(Ind, "There is an energy barrier blocking your attempt.");
 				if (!is_admin(p_ptr)) return;
 			}
 		} else {
 			if (wild_info[wpos->wy][wpos->wx].tower->flags2 & DF2_IRON) {
-				msg_print(Ind, "There is a energy barrier blocking your attempt.");
+				msg_print(Ind, "There is an energy barrier blocking your attempt.");
 				if (!is_admin(p_ptr)) return;
 			}
 		}

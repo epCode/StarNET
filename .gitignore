@@ -52,3 +52,11 @@ src/updater/TomeNET-Updater.64b
 core
 *.log
 lib/save/*
+
+# Files that the client writes while you play
+lib/user/*.dna
+lib/user/*-death_*
+lib/user/*-victory_*
+build.log
+server.log
+client.log

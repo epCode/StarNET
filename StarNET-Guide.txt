@@ -72,7 +72,7 @@ things up.
   w   t                 put something on / take it off
   F1                    fire your blaster at the nearest enemy
   F2                    use your first Force power on the nearest enemy
-  F3                    use the stim that is marked @q1 (your bacta at the start)
+  F3                    use the stim marked @q1 (your first bacta)
   F6                    read the chip that is marked @r1 (your Short Hop)
   f                     fire: then a direction, or * and t to aim, or - for the
                         enemy you aimed at before
@@ -83,8 +83,8 @@ things up.
   b                     browse a holocron
   G                     spend skill points
   I                     look at an item closely
-  l   *                 look around / aim at an enemy (* for the next, t to take it)
-  {                     mark an item, for example with @q1 or @r1, for the F keys
+  l   *                 look around / aim at an enemy (* next one, t take it)
+  {                     mark an item for the F keys, for example with @q1
   M   L                 map
   C                     your character
   ~                     what you know: monsters, items, towns, dungeons
@@ -101,8 +101,8 @@ things up.
 -------------------------------------------------------------------------------
 
   * You start in Anchorhead, a small and safe town. The numbers are shops: 1
-    General Store, 2 Armoury, 3 Weapon Shop, 4 Med Clinic, 5 Medicine Shop, 6
-    Gadget Shop, 7 Black Market, 8 your home if you own one.
+    General Store, 2 Armour Shop, 3 Weapon Shop, 4 Med Clinic, 5 Pharmacy, 6
+    Gadget Shop, 7 Black Market, 8 Cantina, 9 Holocron Dealer.
   * Put on everything you have ('w'), the glow rod too, and load a power pack:
     packs are worn, just like the blaster.
   * Buy two or three stims of Light Bacta and a few datachips of Short Hop. If
@@ -539,8 +539,8 @@ than a Soldier. Some skills raise related skills a little.
 .Force Speed
     Leaps, dashes and bursts of speed.
 
-.Force Potency
-    Your powers act as if they were higher level.
+.Potency
+    Your powers and charges act as if they were higher level.
 
 .Telekinesis
     Push, pull and throw things with the Force.

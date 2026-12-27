@@ -1592,6 +1592,8 @@ void prt_basic(void) {
 	c = p_ptr->cp_ptr->title;
 
 	prt_field((char *)r, ROW_RACE, COL_RACE);
+	/* the sidebar is 13 characters wide */
+	if (!strncmp(c, "Jedi Temple", 11)) c += 5;
 	prt_field((char *)c, ROW_CLASS, COL_CLASS);
 }
 

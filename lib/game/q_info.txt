@@ -185,7 +185,7 @@ Y:0:0:-:*buy*:-:255
 y:-1:-1:-:*shop*
 yY:*buy*
 yR:-:The General Store (1) has food and light, the Weapon Shop (3) has blasters
-yR:-:and packs, the Medicine Shop (5) has stims and chips, the Med Clinic (4)
+yR:-:and packs, the Pharmacy (5) has stims and chips, the Med Clinic (4)
 yR:-:patches you up. Do not leave town without a stim and a Short Hop chip.
 
 Y:0:0:-:*blaster*:-:255

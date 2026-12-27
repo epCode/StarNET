@@ -70,7 +70,7 @@ guide_skill = {
     ".Traps",
     ".Lightsaber Forms",
     ".Force Speed",
-    ".Force Potency",
+    ".Potency",
     ".Telekinesis",
     ".Lightning",
     ".Force Sense",
