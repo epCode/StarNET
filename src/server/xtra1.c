@@ -8649,7 +8649,7 @@ int start_global_event(int Ind, int getype, char *parm) {
 		strcpy(ge->description[1], format(" '\377U/evsign %d <Monster Name>\377w' and you'll have a chance to challenge  ", n + 1));
 		strcpy(ge->description[2], " it for an illusion death match in Anchorhead's old yard.  ");
 		strcpy(ge->description[3], " Neither the monster nor you will really die in person, just illusions ");
-		strcpy(ge->description[4], " of you, created by the Force users of 'Arena Monster Challenge (tm)' will ");
+		strcpy(ge->description[4], " of you, created by the masters of 'Arena Monster Challenge (tm)' will ");
 		strcpy(ge->description[5], " actually do the fighting. For the duration of the power it will seem  ");
 		strcpy(ge->description[6], " completely real to you though, and you can even use and consume items!");
 		strcpy(ge->description[7], " (PvP-mode characters are an exception and will actually die for real!)");
@@ -9064,7 +9064,7 @@ void global_event_signup(int Ind, int n, cptr parm) {
 		}
 #ifdef GE_ARENA_ALLOW_EGO
 		if (re_impossible) {
-			msg_print(Ind, "\377ySorry, that ego creature is beyond the Force users' abilities.");
+			msg_print(Ind, "\377ySorry, that ego creature is beyond the arena masters' abilities.");
 			return;
 		}
 		/* if we didn't find a race+ego combo, we at least found a raw race, use it */
@@ -9084,7 +9084,7 @@ void global_event_signup(int Ind, int n, cptr parm) {
 		    (r_info[r_found].flags7 & (RF7_NO_DEATH | RF7_PET | RF7_NEUTRAL | RF7_FRIENDLY)) ||
 		    (r_info[r_found].flags8 & (RF8_GENO_NO_THIN | RF8_JOKEANGBAND)) ||
 		    (r_info[r_found].rarity == 255))) {
-			msg_print(Ind, "\377ySorry, that creature is beyond the Force users' abilities.");
+			msg_print(Ind, "\377ySorry, that creature is beyond the arena masters' abilities.");
 			return;
 		}
 
@@ -9931,7 +9931,7 @@ static void process_global_event(int ge_id) {
 					Players[i]->recall_pos.wx = wpos.wx;
 					Players[i]->recall_pos.wy = wpos.wy;
 					Players[i]->recall_pos.wz = 0;
-					recall_player(i, "\377yThe arena Force users move you out of here!");
+					recall_player(i, "\377yThe arena guards move you out of here!");
 				}
 			if (getcave(&wpos)) /* check that the level is allocated - mikaelh */
 				dealloc_dungeon_level(&wpos);
@@ -9996,7 +9996,7 @@ static void process_global_event(int ge_id) {
 						Players[i]->recall_pos.wx = wpos.wx;
 						Players[i]->recall_pos.wy = wpos.wy;
 						Players[i]->recall_pos.wz = 0;
-						recall_player(i, "\377yThe arena Force users move you out of here!");
+						recall_player(i, "\377yThe arena guards move you out of here!");
 #ifdef USE_SOUND_2010
 						sound(i, "failure", NULL, SFX_TYPE_MISC, FALSE);
 #endif

@@ -12,6 +12,9 @@
 #define SERVER
 
 #include "angband.h"
+#include <signal.h>
+
+extern volatile sig_atomic_t quit_requested;
 #include "externs.h"
 
 /* chance of townie respawning like other monsters, rand_int(chance)==0 means respawn */
@@ -8320,6 +8323,9 @@ static void process_various(void) {
 static void process_world(void) {
 	int i, j, n = 0;
 	player_type *p_ptr;
+
+	/* Somebody pressed Ctrl+C, or play.sh is done */
+	if (quit_requested) set_runlevel(-1);
 
 	if (cfg.runlevel < 6 && time(NULL) - cfg.closetime > 120)
 		set_runlevel(cfg.runlevel - 1);

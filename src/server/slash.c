@@ -5922,7 +5922,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				return;
 			} else if (p_ptr->admin_wiz) {
 				p_ptr->privileged = 3;
-				msg_print(Ind, "Relinquished admin (Force user) status till next login or /ta usage.");
+				msg_print(Ind, "Relinquished admin status till next login or /ta usage.");
 				p_ptr->admin_wiz = 0;
 				return;
 			}
@@ -5937,7 +5937,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					p_ptr->admin_dm = 1;
 					p_ptr->privileged = 0;
 				} else if (p_ptr->privileged == 3) {
-					msg_print(Ind, "Regained relinquished admin (Force user) state.");
+					msg_print(Ind, "Regained relinquished admin state.");
 					p_ptr->admin_wiz = 1;
 					p_ptr->privileged = 0;
 				} else msg_print(Ind, "No valid admin state remembered.");

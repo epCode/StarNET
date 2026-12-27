@@ -2605,7 +2605,7 @@ void do_cmd_check_server_settings(int Ind) {
 	} else {
 		fprintf(fff, "Inactive characters will be deleted after %d days.\n", CHARACTER_EXPIRY_DAYS);
 		fprintf(fff, "Player accounts without characters will be deleted after %d days.\n", ACCOUNT_EXPIRY_DAYS);
-		if (is_admin(p_ptr) && cfg.admins_never_expire) fprintf(fff, "\377UAdmin characters (dungeon masters/Force users) never expire, however.!\n");
+		if (is_admin(p_ptr) && cfg.admins_never_expire) fprintf(fff, "\377UAdmin characters (dungeon masters) never expire, however.!\n");
 #ifdef SAFETY_BACKUP_PLAYER
 		fprintf(fff, "Characters that are at least level %d will be backed up (houses included).\n", SAFETY_BACKUP_PLAYER);
 #endif

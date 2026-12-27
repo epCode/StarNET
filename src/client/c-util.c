@@ -5777,10 +5777,10 @@ void interact_macros(void) {
 
 		/* Selections */
 		l = 2;
-		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377yz\377B) Invoke macro Force user         *** Recommended ***");
+		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377yz\377B) Invoke macro helper         *** Recommended ***");
 		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377ys\377B/\377yS\377B/\377yF\377B/\377yA\377B) Save macros to named / global.prf / form-named / class pref file");
 		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yl\377w/\377yL\377w) Load macros from a pref file / load current class-specific pref file");
-		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377yZ\377w) Invoke macro Force user and implicitely choose macro-set creation.");
+		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377yZ\377w) Invoke macro helper and implicitely choose macro-set creation.");
 		l++;
 		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yd\377w) Delete a macro from a key   (restores a key's normal behaviour)");
 		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yI\377w) Reinitialize all macros     (discards all unsaved macros)");
@@ -7181,7 +7181,7 @@ void interact_macros(void) {
 #define mw_fileset 'S'
 
 			/* Invoke wizard to create a macro step-by-step as easy as possible  */
-			Term_putstr(0, l, -1, TERM_L_GREEN, "Command: Invoke macro Force user");
+			Term_putstr(0, l, -1, TERM_L_GREEN, "Command: Invoke macro helper");
 
 			/* initialise macro-chaining */
 			chain_macro_buf[0] = 0;
@@ -7193,7 +7193,7 @@ Chain_Macro:
 			Term_clear();
 
 			/* Describe */
-			Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+			Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 			//Term_putstr(25, 22, -1, TERM_L_UMBER, "[Press ESC to exit anytime]");
 			Term_putstr(1, 4, -1, TERM_L_DARK, "Don't forget to save your macros with 's' when you are back in the macro menu!");
 			Term_putstr(19, 5, -1, TERM_L_UMBER, "----------------------------------------");
@@ -7272,7 +7272,7 @@ Chain_Macro:
 							/* specialty: allow chatting from within here (only in macro wizard step 1) */
 							cmd_message();
 							/* Restore top line */
-							Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+							Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 							continue;
 						case KTRL('T'):
 							/* Take a screenshot */
@@ -7424,7 +7424,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7488,7 +7488,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7553,7 +7553,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 								break;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7648,7 +7648,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7791,7 +7791,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7849,7 +7849,7 @@ Chain_Macro:
 								case ':': /* Allow chatting */
 									cmd_message();
 									/* Restore top line */
-									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 									continue;
 								case KTRL('T'):
 									/* Take a screenshot */
@@ -7879,7 +7879,7 @@ Chain_Macro:
 								case ':': /* Allow chatting */
 									cmd_message();
 									/* Restore top line */
-									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 									continue;
 								case KTRL('T'):
 									/* Take a screenshot */
@@ -7947,7 +7947,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7991,7 +7991,7 @@ Chain_Macro:
 									case ':': /* Allow chatting */
 										cmd_message();
 										/* Restore top line */
-										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 										continue;
 									case KTRL('T'):
 										/* Take a screenshot */
@@ -8062,7 +8062,7 @@ Chain_Macro:
 									case ':': /* Allow chatting */
 										cmd_message();
 										/* Restore top line */
-										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 										continue;
 									case KTRL('T'):
 										/* Take a screenshot */
@@ -8129,7 +8129,7 @@ Chain_Macro:
 									case ':': /* Allow chatting */
 										cmd_message();
 										/* Restore top line */
-										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 										continue;
 									case KTRL('T'):
 										/* Take a screenshot */
@@ -8248,7 +8248,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -8311,7 +8311,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -9385,7 +9385,7 @@ Chain_Macro:
 									cmd_message();
 									inkey_msg = TRUE; /* And suppress macros again.. */
 									/* Restore top line */
-									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 									continue;
 								case KTRL('T'):
 									/* Take a screenshot */
@@ -9438,7 +9438,7 @@ Chain_Macro:
 									case ':': /* Allow chatting */
 										cmd_message();
 										/* Restore top line */
-										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
+										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 										continue;
 									case KTRL('T'):
 										/* Take a screenshot */
@@ -10573,7 +10573,7 @@ void display_account_information(void) {
 	c_prt(TERM_WHITE, "Account-based character information:", l, 0);
 	l += 2;
 	if (p_ptr->admin_dm) c_prt(TERM_BLUE, 			"Dungeon Master                 ", l, 2);
-	else if (p_ptr->admin_wiz) c_prt(TERM_BLUE, 		"Dungeon Force user                 ", l, 2);
+	else if (p_ptr->admin_wiz) c_prt(TERM_BLUE, 		"Dungeonmaster                     ", l, 2);
 #if 0 /* display account flags as character info */
 	else if (p_ptr->restricted == 2) c_prt(TERM_ORANGE, 	"Extra-restricted player account", l, 2);
 	else if (p_ptr->restricted == 1) c_prt(TERM_YELLOW, 	"Restricted player account      ", l, 2);

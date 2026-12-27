@@ -1,0 +1,239 @@
+  [StarNET 4.9.3 @ localhost Character Dump]
+
+ Name : Rook                     Age         :     16        STR:     10        
+ Sex  : Male                     Height      :     58        INT:     17        
+ Race : Human                    Weight      :    192        WIS:     17        
+ Class: Gunslinger               Social Class:     65        DEX:     16        
+ Body : Player                                               CON:     11        
+                                                             CHR:     10        
+ Mode : Normal (5 of 5 lives left)                                              
+                                                                                
+ +To Melee Hit       4    Level               20    Hit Points       -1/ 137    
+ +To Melee Damage    0    Experience        5200    MP (Energy)        -        
+ +To Ranged Hit     15    Max Exp           5200    Stamina          10/  10    
+ +To Ranged Damage   8    Exp to Adv.       5400    Sanity             Sound    
+ Total AC           12    Credits            529    Status              DEAD    
+                                                                                
+ Fighting    : Good         Perception  : Excellent    Blows/Round:  1          
+ Blasters    : Heroic       Searching   : Fair         Shots/Round:  3          
+ Saving Throw: Good         Disarming   : Fair                                  
+ Stealth     : Fair         Gadget:       Poor         Infra-Vision: 0 feet     
+                                                                                
+          You are at -100 ft in Fort Tusken.                                    
+                                                                                
+                                                                                
+          You grew up on a moisture farm outside of Anchorhead. You             
+          owned a skiff and paid your taxes. Then the well ran dry.             
+                                                                                
+                                                                                
+Fire:...............Fear:...............Spd :...............Spid:...............
+Cold:...............Para:...............Slth:...............Anim:...............
+Elec:...............HLif:...............Srch:...............Tusk:...............
+Acid:...............Tele:...............Infr:...............Gamo:...............
+Pois:...............FFal:...............Lite:......3........Gian:...............
+Blnd:...............Lvtn:...............Tunn:...............Kray:...............
+Lite:...............Clmb:...............Blow:...............Impe:...............
+Dark:...............SInv:...............Crit:...............Drds:...............
+Soun:...............Invs:...............Shot:..............2Evil:...............
+Shrd:...............Refl:...............Mght:...............Dgri:...............
+Puls:...............Phas:...............MxHP:...............Good:...............
+Radi:...............RgHP:...............MxMP:...............Nonl:...............
+Conf:...............RgMP:...............Luck:...............Uniq:...............
+Plas:...............Food:...............STR :...............Fire:...............
+Disr:...............Vamp:...............INT :...............Cold:...............
+Watr:...............AuID:...............WIS :...............Elec:...............
+Time:...............AMSh:...............DEX :...............Acid:...............
+Ener:...............AMFi:...............CON :...............Pois:...............
+Mind:...............Aggr:...............CHR :...............Vorp:...............
+     | }   ~(    { @     | }   ~(    { @     | }   ~(    { @     | }   ~(    { @
+                                                                                
+
+  [Skill Chart]
+
+Skills (points left: 46)
+ - Combat                                         27.325 [1.500]
+     - Melee Weapons                              00.000 [0.450]
+         o Vibroblades                            00.000 [0.400]
+         . Lightsaber Forms                       00.000 [0.150]
+         . Batons and Clubs                       00.000 [0.400]
+         . Polearms                               00.000 [0.300]
+     . Interception                               01.000 [-----]
+     - Marksmanship                               24.776 [1.050]
+         . Blaster Pistols                        22.700 [1.150]
+         . Blaster Rifles                         00.000 [0.700]
+         . Heavy Blasters                         00.000 [0.600]
+         . Sniper Rifles                          00.000 [0.550]
+     . Throwing Discs                             00.000 [0.600]
+     . Gadgets                                    01.000 [0.700]
+ . Force Resistance                               00.000 [0.500]
+ - Sneakiness                                     01.000 [0.600]
+     . Stealth                                    01.000 [0.600]
+     . Dodging                                    01.000 [0.800]
+     . Calmness                                   00.000 [1.100]
+     . Traps                                      00.000 [0.600]
+ - Health                                         01.000 [1.000]
+     . Swimming                                   00.000 [0.100]
+     . Climbing                                   00.000 [0.115]
+     . Digging                                    00.000 [0.900]
+
+
+  [Character Equipment]
+
+a) a Vibroknife {+,0} (1d4) (+0,+0)
+b) (shield)
+c) a RG-4D Blaster Pistol {+,0} (x2) (+1,+2)
+d) (cuff)
+e) (cuff)
+f) (pendant)
+g) Fusion Lantern of Brightness {+,0}(6722t){unsalable}
+h) Hide Scale Armour {+,0} (-1) [11,+0]
+i) (cloak)
+j) (hat)
+k) (gloves)
+l) (boots)
+m) 6 Power Packs {+,0} (1d6) (240 charges) (+0,+0) {!L}
+n) (tool)
+
+
+  [Character Inventory]
+
+a) 6 Ration Bars {+,0}
+b) 5 Fuel Canisters {+,0}
+c) 2 Yellow Stims of Light Bacta {+,0}
+d) 2 Datachips "jahbar a nes" of Short Hop {+,0}
+e) a Note - Traveller's Guide to Tatooine ['r' to read] {+,0}
+
+
+  [Character Subinventory]
+
+
+
+  [Last Messages]
+
+
+The attack is fully deflected by an energy shield. (x2)
+You miss the B1-pattern War howler.
+The B1-pattern War howler claws you for 2 damage. (x2)
+The B1-pattern War howler misses you.
+The B1-pattern War howler claws you for 3 damage. (x2)
+The B1-pattern War howler misses you.
+You hit the B1-pattern War howler for 2 damage.
+You hit the B1-pattern War howler for 3 damage.
+The B1-pattern War howler misses you.
+The B1-pattern War howler claws you for 2 damage.
+The B1-pattern War howler bites you for 1 damage.
+The Droid-converted Cave Tusken hits you for 4 damage.
+The B1-pattern War howler misses you.
+The B1-pattern War howler claws you for 3 damage.
+The B1-pattern War howler bites you for 3 damage.
+You miss the B1-pattern War howler.
+The B1-pattern War howler claws you for 3 damage.
+The B1-pattern War howler claws you for 1 damage.
+The B1-pattern War howler bites you for 5 damage.
+The B1-pattern War howler claws you for 3 damage.
+The B1-pattern War howler claws you for 2 damage.
+The B1-pattern War howler bites you for 3 damage.
+You dodge the Droid-converted Cave Tusken's attack!
+You miss the B1-pattern War howler.
+The B1-pattern War howler claws you for 1 damage.
+The B1-pattern War howler claws you for 2 damage.
+The B1-pattern War howler bites you for 1 damage.
+The B1-pattern War howler misses you.
+The B1-pattern War howler claws you for 3 damage.
+The B1-pattern War howler bites you for 4 damage.
+You hit the B1-pattern War howler for 1 damage.
+The B1-pattern War howler claws you for 2 damage. (x2)
+The B1-pattern War howler misses you.
+The Droid-converted Cave Tusken hits you for 4 damage.
+The B1-pattern War howler claws you for 1 damage.
+You parry the B1-pattern War howler's attack.
+The B1-pattern War howler misses you.
+You miss the B1-pattern War howler.
+The B1-pattern War howler claws you for 1 damage.
+The B1-pattern War howler misses you.
+The B1-pattern War howler bites you for 1 damage.
+The B1-pattern War howler misses you.
+The B1-pattern War howler claws you for 3 damage.
+The B1-pattern War howler bites you for 5 damage.
+The Cave Tusken Thief picks up green glass beads.
+You hit the B1-pattern War howler for 2 damage.
+The Droid-converted Cave Tusken hits you for 1 damage.
+The Cave Tusken Thief picks up 2 Broken Bones of Vex {-,0}.
+The B1-pattern War howler claws you for 3 damage.
+The B1-pattern War howler claws you for 1 damage.
+The B1-pattern War howler bites you for 3 damage.
+You miss the B1-pattern War howler.
+The B1-pattern War howler claws you for 3 damage.
+You dodge the B1-pattern War howler's attack!
+The B1-pattern War howler bites you for 5 damage.
+You have been given a graze.
+The Cave Tusken Thief picks up 4 Ration Bars {-,0}.
+You are no longer bleeding.
+You miss the B1-pattern War howler.
+The Cave Tusken Thief picks up 3 Datachips "jahbar a nes" of Short Hop {-,0}.
+The B1-pattern War howler claws you for 3 damage. (x2)
+The B1-pattern War howler misses you.
+The Droid-converted Cave Tusken misses you.
+The B1-pattern War howler claws you for 3 damage. (x2)
+The B1-pattern War howler misses you.
+The Cave Tusken Thief picks up Padded Vest {-,0} [4,+0].
+You hit the B1-pattern War howler for 3 damage.
+The B1-pattern War howler claws you for 2 damage.
+The B1-pattern War howler claws you for 1 damage.
+The B1-pattern War howler bites you for 1 damage.
+The B1-pattern War howler claws you for 3 damage. (x2)
+The B1-pattern War howler bites you for 2 damage.
+The Cave Tusken Thief picks up 2 Auto-Blaster Trap Kits {-,0} (+0,+0) {!=}.
+The Droid-converted Cave Tusken hits you for 7 damage.
+You miss the B1-pattern War howler.
+The Cave Tusken Thief picks up a Note - Traveller's Guide to Tatooine ['r' to 
+ read] {-,0}.
+The B1-pattern War howler claws you for 1 damage.
+The B1-pattern War howler claws you for 3 damage.
+The B1-pattern War howler bites you for 3 damage.
+The B1-pattern War howler claws you for 3 damage. (x2)
+The B1-pattern War howler bites you for 5 damage.
+The Cave Tusken Thief picks up a Glow Rod {-,0} (with 1596 turns of light).
+You hit the B1-pattern War howler for 4 damage.
+The B1-pattern War howler misses you.
+The B1-pattern War howler claws you for 1 damage.
+The B1-pattern War howler bites you for 2 damage.
+The War howler misses you.
+The War howler claws you for 4 damage.
+You die.
+Oops.
+You have been killed by a War howler.
+
+
+  [Surroundings]
+
+Human                           ..............                                 
+Gunslinger                      .............                                  
+Pistoleer                       ooo.........                                   
+LEVEL     20                    oooo.......                                    
+XP ########-                    #..o......                                     
+CR       529     ..             #oo.....q                                      
+                ......         ##ooo....                                       
+[+---------]    ........      ##.......                                        
+STR:      10   .............###.......                                         
+INT:      17   ..................!.!.                                          
+WIS:      17  ..................?zss                                           
+DEX:      16  ..................$q@^                                           
+CON:      11  ...######..########?o^                                           
+CHR:      10          ^         #~,^                                           
+SN:    Sound                    #..#                                           
+AC:       12                    #..#                                           
+HP:  -1/ 137                    #..#                                           
+MP:   -/   -                    #..#                                           
+ST:  10/  10                    #..#                                           
+                                +..^                                           
+[*********-]                    +..#                                           
+                                ...#                                           
+                                                              1 BpR   -100ft   
+
+
+  [Unique Monsters]
+
+You have not slain any unique monsters yourself.
+
+

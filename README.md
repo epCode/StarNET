@@ -1,11 +1,60 @@
-TomeNET
-=======
+# StarNET
 
-TomeNET is an online multiplayer roguelike role-playing game, derived from MAngband (Multiplayer-Angband).
+A roguelike set on Tatooine, for one player or many. You are nobody, you have a
+cheap weapon, and Jabba the Hutt owns the planet. Change that.
 
-More information
-----------------
+StarNET is made out of [TomeNET](https://www.tomenet.eu/) 4.9.3.
 
-1. Check out the [TomeNET website](https://www.tomenet.eu/).
+## Start it (Linux)
 
-2. Read the [TomeNET Guide](https://tomenet.eu/guide.php). The guide is also available as a text file [here](TomeNET-Guide.txt).
+1. Install what it needs.
+
+   Arch:
+
+       sudo pacman -S --needed base-devel clang ncurses libx11 libxcrypt xorg-xset
+
+   Debian or Ubuntu:
+
+       sudo apt install build-essential clang libncurses-dev libx11-dev libcrypt-dev x11-xserver-utils
+
+2. Run this in the StarNET folder:
+
+       ./play.sh
+
+   The first time it builds the game, which takes about a minute. After that it
+   starts right away. It runs the server in the background and opens the game.
+   When you quit, the server saves everything and stops.
+
+3. Type any account name and password. That creates your account. Then press `N`
+   for a new character.
+
+Press `?` twice in the game to read the guide, or open `StarNET-Guide.txt`. The
+guide has a chapter about what comes after the victory, with a warning in front.
+
+## Play with friends
+
+One person runs `./play.sh server`. The others run `./play.sh ADDRESS`, for
+example `./play.sh 192.168.1.20`. The port is 18348 (UDP and TCP).
+
+The account named `Dungeonmaster` is the administrator, so create that one first
+if other people can reach your server.
+
+## Useful to know
+
+- Run `./play.sh text` to play inside the terminal, without a window.
+- `./play.sh build` builds the game again after you changed the source.
+- Characters are in `lib/save`, the server settings in `lib/config/starnet.cfg`,
+  the window settings in `~/.starnetrc`.
+- To start over with a new world, delete everything in `lib/save` except
+  `delete.me`.
+- Most of the game is data: monsters, items, dungeons and towns are text files in
+  `lib/game`, Force powers are Lua files in `lib/scpt`.
+
+## Licence and thanks
+
+TomeNET was made by C. Blue, Mikael, Kurzel, the_sandman, Evileye, Jir, DarkGod
+and many others, and goes back to MAngband, PernAngband, Angband and Moria. Their
+licence is in `COPYING`: you may copy and change this game, but not sell it.
+
+This is a fan project. Star Wars belongs to Lucasfilm, and nobody here is
+connected to them.

@@ -8501,7 +8501,7 @@ void do_cmd_fire(int Ind, int dir) {
 
 	if (warn) {
 		msg_print(Ind, "\374\377oHINT: Create a '\377Rmacro\377o' aka hotkey to fire your ranged weapon with a single");
-		msg_print(Ind, "\374\377o      keypress: Press '\377R%\377o' and then '\377Rz\377o' to invoke the macro Force user!");
+		msg_print(Ind, "\374\377o      keypress: Press '\377R%\377o' and then '\377Rz\377o' to invoke the macro helper!");
 		p_ptr->warning_macros = 1;
 		s_printf("warning_macros (fire): %s\n", p_ptr->name);
 	}

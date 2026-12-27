@@ -2982,6 +2982,15 @@ static void handle_signal_suspend(int sig) {
  * everyone's character and the server info, which is probably nicer
  * than killing everybody. --KLJ--
  */
+/* StarNET: Ctrl+C and 'kill' ask the server to save everything and stop. dungeon() does it at the next turn. */
+volatile sig_atomic_t quit_requested = 0;
+static void handle_signal_quit(int sig) {
+	/* Nothing to save yet, or it does not react: just quit */
+	if (!server_generated || server_saved || quit_requested >= 3) quit(NULL);
+	quit_requested++;
+	(void)signal(sig, handle_signal_quit);
+}
+
 static void handle_signal_simple(int sig) {
 	/* Disable handler */
 	(void)signal(sig, SIG_IGN);
@@ -3081,7 +3090,7 @@ void signals_init(void) {
 #endif
 
 #ifdef SIGINT
-	(void)signal(SIGINT, handle_signal_simple);
+	(void)signal(SIGINT, handle_signal_quit);
 #endif
 
 #ifdef SIGQUIT
@@ -3117,7 +3126,7 @@ void signals_init(void) {
 #endif
 
 #ifdef SIGTERM
-	(void)signal(SIGTERM, handle_signal_abort);
+	(void)signal(SIGTERM, handle_signal_quit);
 #endif
 
 #ifdef SIGPIPE
