@@ -197,7 +197,7 @@ F:TAKE_ITEM | OPEN_DOOR | BASH_DOOR |
 F:EVIL | MORTAL | BASEANGBAND | HAS_LITE
 D:He "finds" new wares for the black market, usually in your pockets.
 
-N:15:Singing, happy drunk
+N:15:Singing, happy Drunk
 G:t:y
 I:110:2d3:10:1:0
 $HALLOWEEN!W:0:1:1100:0
@@ -6440,7 +6440,7 @@ S:1_IN_5 |
 S:SCARE | BA_POIS
 D:A sarlacc offshoot with five poisonous tentacles.
 
-N:441:Barney the Purple Dune Tyrant
+N:441:Barnok the Purple Dune Tyrant
 G:R:v
 I:120:94d9:10:90:20
 W:29:2:5000:500
@@ -6607,7 +6607,7 @@ S:1_IN_3 |
 S:BLIND | HOLD | SCARE | MIND_BLAST | BRAIN_SMASH | FORGET
 D:One look and your head is full of fog.
 
-N:451:The Ultimate Dungeon Cleaner
+N:451:The Ultimate Cleaning Droid
 G:g:D
 I:120:60d12:10:80:12
 W:28:2:0:555
@@ -6879,7 +6879,7 @@ F:IM_COLD | IM_POIS |
 F:NO_CONF | NO_SLEEP | NO_FEAR | ZANGBAND | NO_CUT
 D:A huge walking machine built around a dune tyrant's skeleton.
 
-N:467:Borr, the Shape-Changer
+N:467:Zam, the Shape-Changer
 G:q:D
 I:120:17d70:25:60:25
 W:28:3:0:1000
@@ -7952,7 +7952,7 @@ F:IM_FIRE | IM_COLD | IM_ELEC | IM_POIS | RES_ACID | NO_STUN |
 F:NO_CONF | NO_SLEEP | NO_FEAR | NONLIVING | BASEANGBAND | NO_CUT
 D:A slow giant made from blast doors.
 
-N:531:Little Boy
+N:531:Little Boom
 G:{:D
 I:120:10d12:10:80:12
 W:35:2:0:200
@@ -9329,7 +9329,7 @@ S:1_IN_3 |
 S:BO_PLAS
 D:A two-legged Imperial walker with a heavy gun.
 
-N:610:Scylla of the Lake
+N:610:Mother of the Lake
 G:M:B
 I:125:85d20:20:100:70
 W:42:1:15000:13000
@@ -9637,7 +9637,7 @@ F:CAN_SWIM | NO_CONF | NO_SLEEP | CTHANGBAND | NO_CUT
 F:MULTIPLY
 D:Something grew in the bottom of the spice vat.
 
-N:627:Fat Man
+N:627:Big Boom
 G:{:D
 I:120:12d14:10:80:12
 W:40:2:0:200
@@ -10039,7 +10039,7 @@ S:BLIND | CONF | SCARE | CURSE | FORGET |
 S:S_DEMON
 D:Small, cloaked and full of poison needles.
 
-N:650:Giganto, the Gargantuan
+N:650:The Gargantuan Worrt
 G:~:s
 I:110:68d10:20:75:30
 W:38:6:8000:1750
@@ -10113,7 +10113,7 @@ S:1_IN_6
 S:SCARE | BA_NUKE | BLIND
 D:It is a loading droid without a head. It does not need one.
 
-N:654:Judge Fire
+N:654:Judge Pyre
 G:s:R
 I:120:15d100:90:70:0
 W:41:3:0:12000
@@ -10151,7 +10151,7 @@ F:COLD_BLOOD | OPEN_DOOR | BASH_DOOR | KILL_BODY |
 F:EVIL | SUSCEP_FIRE | IM_COLD | IM_POIS | CTHANGBAND | NO_CUT
 D:The slime from which all others crawled.
 
-N:656:Judge Mortis
+N:656:Judge Karn
 G:z:G
 I:120:15d100:90:70:0
 W:41:3:0:13000
@@ -10493,7 +10493,7 @@ F:FRIENDS | DROP_CORPSE |
 F:BASH_DOOR | ANIMAL | MORTAL | BASEANGBAND
 D:A herd of them. Run.
 
-N:674:Judge Fear
+N:674:Judge Dread-Mask
 G:W:D
 I:120:15d100:90:70:0
 W:43:4:0:12000
@@ -10723,7 +10723,7 @@ F:IM_ACID | IM_FIRE | IM_POIS | IM_COLD | IM_ELEC | RES_TELE
 F:CTHANGBAND | HAS_LITE | NO_CUT
 D:A mass of eyes and mouths.
 
-N:686:Judge Death
+N:686:Judge Mors
 G:W:D
 I:120:38d50:90:90:0
 W:43:3:0:14000
@@ -10900,7 +10900,7 @@ S:TELE_TO | BLIND | HOLD | CONF | CURSE | DRAIN_MANA |
 S:MIND_BLAST | BA_NETH | RAISE_DEAD
 D:It walks through walls without slowing down.
 
-N:695:Zothmog
+N:695:The Black Uhvak
 G:R:v
 I:120:21d100:12:50:50
 W:45:4:0:18000
@@ -10938,7 +10938,7 @@ S:1_IN_2 |
 S:BLINK | TPORT | TELE_TO | CONF | TRAPS | ARROW_1
 D:He could steal the sand from the desert.
 
-N:697:Smog the Golden
+N:697:The Golden Krayt
 G:D:R
 I:130:41d100:30:150:80
 W:70:2:230000:23000
@@ -11175,7 +11175,7 @@ F:EVIL | GIANT | MALE | ZANGBAND | HAS_LITE | NO_CUT | NO_CONF
 F:IM_FIRE | RES_COLD | IM_ELEC | IM_ACID | IM_POIS | NO_SLEEP
 D:The biggest one the keepers ever had to chain.
 
-N:710:Itan the Fire Krayt
+N:710:Ettan the Fire Krayt
 G:D:R
 I:120:19d100:30:120:70
 W:47:2:220000:20000
@@ -11210,7 +11210,7 @@ F:EVIL | IM_ACID | RES_FIRE | RES_COLD | RES_ELEC | IM_POIS | RES_WATE |
 F:NO_CONF | NO_SLEEP | NO_FEAR | BASEANGBAND | NO_CUT
 D:It is the deadliest mold there is. Do not touch.
 
-N:712:Fafna the Krayt
+N:712:Faff the Krayt
 G:D:G
 I:120:21d110:30:130:80
 W:48:2:170000:20000
@@ -11268,7 +11268,7 @@ F:SMART | TAKE_ITEM | KILL_WALL | BASH_DOOR |
 F:GOOD | PET | BASEANGBAND | NO_CUT
 D:He is hasty, for a plant.
 
-N:715:Glaur, Father of the Krayts
+N:715:Glurr, Father of the Krayts
 G:D:R
 I:140:102d100:20:125:70
 W:70:2:300000:50000
@@ -11545,7 +11545,7 @@ F:EVIL | TROLL | IM_POIS | NO_CONF | NO_SLEEP |
 F:IM_ELEC | IM_COLD | IM_FIRE | BASEANGBAND
 D:The strongest Gamorrean alive.
 
-N:730:Baphor, the Bull of the Arena
+N:730:Baff, the Bull of the Arena
 G:H:v
 I:130:30d100:30:120:30
 W:58:4:16000:18000
@@ -11585,7 +11585,7 @@ S:BLIND | SCARE | CURSE | BA_NETH | BA_FIRE | BO_PLAS
 S:S_MONSTERS | S_DEMON
 D:He was a Jedi once. The Empire changed that.
 
-N:732:Bull Gates
+N:732:Baron Gatts, the Software Smuggler
 G:p:D
 I:140:21d100:40:90:0
 W:52:3:1600:20000
@@ -11605,7 +11605,7 @@ S:1_IN_6 |
 S:TRAPS | S_BUG
 D:He sells programs that crash. He has more credits than Jabba.
 
-N:733:Life Day Claus
+N:733:Life Day Santhra
 G:h:r
 I:150:21d400:90:100:10
 W:52:3:2600:45000
@@ -11628,7 +11628,7 @@ S:S_UNDEAD | S_HI_UNDEAD | S_HI_DRAGONS | S_UNIQUE |
 S:BA_NETH | FORGET | TRAPS | BRAIN_SMASH | TELE_AWAY
 D:He brings presents. You were naughty.
 
-N:734:Eihor, the Thing in the Maze
+N:734:The Thing in the Maze
 G:j:R
 I:120:28d100:50:90:10
 W:53:3:0:25000
@@ -11991,7 +11991,7 @@ S:BR_DARK | BR_SOUN | BR_CONF | BR_CHAO | BR_SHAR | BR_NETH |
 S:BR_WALL | BR_INER | BR_TIME | BR_GRAV | BR_PLAS | BR_NEXU
 D:You cannot tell what it will throw at you next.
 
-N:753:Nidhogg, the Tunnel Krayt
+N:753:Niddik, the Tunnel Krayt
 G:D:D
 I:130:33d111:20:133:70
 W:55:2:260000:25000
@@ -12072,7 +12072,7 @@ S:BLIND | CONF | SCARE |
 S:BR_FIRE
 D:An immense red krayt dragon wrapped in flame.
 
-N:757:Hastur the Unspeakable
+N:757:The Unspeakable
 G:H:b
 I:120:47d95:20:150:10
 W:55:4:0:23000
@@ -12124,7 +12124,7 @@ S:BLINK | TPORT |
 S:S_DRAGON
 D:It plays the krayt mating call. Very loudly.
 
-N:760:Nyogg, the Thing that Should not Be
+N:760:The Thing that Should Not Be
 G:j:D
 I:130:47d99:20:120:20
 W:56:2:0:20000
@@ -12208,7 +12208,7 @@ S:1_IN_6 |
 S:BR_POIS | BR_ACID | S_DEMON | BLIND | CONF | ARROW_4
 D:A huge Imperial walker filled with acid.
 
-N:764:Uriel, Blade of the Order
+N:764:Uriss, Blade of the Order
 G:A:R
 I:130:47d100:40:160:10
 W:61:3:3400:25000
@@ -12232,7 +12232,7 @@ S:BR_FIRE | BR_PLAS |
 S:S_ANGEL
 D:A Jedi warrior whose blade burns like the suns.
 
-N:765:Azriel, Shadow of the Order
+N:765:Azrak, Shadow of the Order
 G:A:D
 I:130:51d100:40:170:10
 W:62:3:3400:30000
@@ -12255,7 +12255,7 @@ S:BR_NETH |
 S:S_ANGEL
 D:The quiet Jedi they send when nothing else has worked.
 
-N:766:Ancalagon the Black Krayt
+N:766:Ankalgon the Black Krayt
 G:D:D
 I:140:153d100:40:170:70
 W:90:1:330000:55000
@@ -12278,7 +12278,7 @@ S:S_HI_DRAGONS | S_KIN
 D:The largest krayt dragon that ever lived. The canyons were made by its
 D:tail.
 
-N:767:Daol, the Veil Machine
+N:767:The Veil Machine
 G:U:s
 I:120:61d100:20:125:10
 W:58:3:33000:27500
@@ -12318,7 +12318,7 @@ S:BLIND | SCARE | BRAIN_SMASH |
 S:BO_MANA | BO_NETH | BA_NETH | S_UNDEAD
 D:A huge black droid that walks out of the night.
 
-N:769:Gabriel, Voice of the Order
+N:769:Gabrek, Voice of the Order
 G:A:w
 I:130:64d100:40:180:10
 W:64:3:3500:35000
@@ -12340,7 +12340,7 @@ S:TELE_TO | BLIND | BO_MANA |
 S:S_ANGEL | S_KIN
 D:A Jedi Master who speaks softly.
 
-N:770:Artsi, the Champion of Chaos
+N:770:Arakk, the Chaos Droid
 G:h:v
 I:130:9d666:25:175:10
 W:59:2:1600:20000
@@ -12359,7 +12359,7 @@ S:1_IN_4 |
 S:BA_FIRE | BA_CHAO | CONF | TPORT | S_DEMON | BR_CHAO | BA_MANA
 D:He wins every fight, and nobody knows whose side he is on.
 
-N:771:Count Sarn of Many Colours
+N:771:Baron Sarn of Many Colours
 G:p:v
 I:120:60d100:100:100:0
 W:60:1:1600:35000
@@ -12539,7 +12539,7 @@ S:1_IN_5 |
 S:BR_CHAO
 D:A drone that fires a bit of everything.
 
-N:780:Vlad, the Prince of Hunters
+N:780:Vladd, the Prince of Hunters
 G:V:D
 I:130:60d100:20:166:10
 W:76:4:1800:33333
@@ -12759,7 +12759,7 @@ S:BR_POIS | BR_ELEC | BR_ACID | BR_FIRE | BR_COLD |
 S:CONF | SCARE | BLIND
 D:A colossal krayt with five breaths and no mercy.
 
-N:791:Mardra, Rider of the Golden Krayt
+N:791:Maddra, Rider of the Golden Krayt
 G:D:y
 I:130:85d85:100:100:50
 W:75:1:420000:35000
@@ -12780,7 +12780,7 @@ S:SCARE | BLIND | TPORT | BLINK | TELE_AWAY | TELE_TO |
 S:BR_FIRE | BA_MANA | S_DRAGONRIDER
 D:A proud Tusken who rides a howling krayt.
 
-N:792:Tselak, the Dreadlord
+N:792:Tsellak, the Dreadlord
 G:G:R
 I:130:55d100:20:150:0
 W:68:2:1000:35000
@@ -13048,7 +13048,7 @@ S:BA_DARK | BO_MANA | BA_NETH | BA_ACID | BA_FIRE | BA_COLD |
 S:S_KIN | UNMAGIC
 D:The king of the sensor eyes.
 
-N:806:Tsath, the Sleeper of the Deep
+N:806:The Sleeper of the Deep
 G:R:D
 I:130:56d100:30:80:100
 W:74:4:0:16500
@@ -13198,7 +13198,7 @@ S:S_HI_DEMONS | S_HI_DRAGONS | BR_FIRE | BR_POIS | BR_CHAO | BA_CHAO |
 S:SCARE | BA_FIRE | CURSE
 D:Fire, blade and fear.
 
-N:813:The Serpent of Chaos
+N:813:The Serpent of the Deep Sand
 G:J:v
 I:130:56d200:30:180:150
 W:75:2:0:45000
@@ -13221,7 +13221,7 @@ S:BR_CHAO | BR_DISI | BA_CHAO | BR_NETH | BR_MANA |
 S:S_MONSTERS | S_HI_DEMONS | S_HI_DRAGONS
 D:A huge snake with one missing eye.
 
-N:814:Yigg, Father of Serpents
+N:814:Yikk, Father of Serpents
 G:J:b
 I:130:94d60:100:100:15
 W:76:1:2300:37500
@@ -13278,7 +13278,7 @@ S:1_IN_4 |
 S:ROCKET
 D:Two legs, one rocket launcher, no mercy.
 
-N:817:Karina the Great
+N:817:Karin the Great
 G:p:G
 I:130:110d100:60:110:10
 W:113:3:8000:45000
@@ -13333,7 +13333,7 @@ S:1_IN_2 |
 S:CURSE | TELE_TO | HOLD | DRAIN_MANA | BO_ELEC | BA_ELEC | BR_ELEC | BA_MANA | S_HI_UNDEAD
 D:An elegant old swordsman who commands lightning.
 
-N:820:Lessa, Rider of the Great Golden Krayt
+N:820:Lyssa, Rider of the Great Golden Krayt
 G:D:y
 I:130:55d100:100:100:15
 W:78:1:420000:35500
@@ -13403,7 +13403,7 @@ S:1_IN_4 |
 S:BR_FIRE | S_KIN
 D:A burning tower that hates everything cool.
 
-N:824:F'lar, Rider of the Bronze Krayt
+N:824:F'rar, Rider of the Bronze Krayt
 G:D:U
 I:130:60d100:100:100:15
 W:79:1:400000:38500
@@ -13488,7 +13488,7 @@ S:1_IN_3 |
 S:MIND_BLAST | BO_ELEC | BO_MANA | BA_ELEC | S_HI_DEMONS
 D:He commands the skies over the desert.
 
-N:828:Ithaq the Windwalker
+N:828:The Windwalker
 G:Y:B
 I:140:47d100:40:125:10
 W:82:2:0:32500
@@ -13569,7 +13569,7 @@ S:S_DEMON | S_HI_UNDEAD | S_UNDEAD |
 S:BR_FIRE | BR_NETH | S_HI_DEMONS | RAISE_DEAD
 D:He knows how Jedi fight, and how they break.
 
-N:832:Godzilla
+N:832:The Zillo Beast
 G:R:v
 I:130:72d100:50:185:20
 W:84:2:900000:35000
@@ -13674,7 +13674,7 @@ S:BR_FIRE | TPORT | S_MONSTERS | BRAIN_SMASH | BR_NETH |
 S:HEAL | MIND_BLAST | BA_NUKE | RAISE_DEAD
 D:A squid-headed giant grown in a tank.
 
-N:837:Surt, the Fire Gundark
+N:837:Surr, the Fire Gundark
 G:P:r
 I:130:73d110:50:160:20
 W:71:2:0:32500
@@ -13694,7 +13694,7 @@ S:BR_FIRE | BR_PLAS | BLIND | TELE_TO | S_KIN |
 S:TELE_AWAY | S_HI_DEMONS
 D:He was raised in a smelter. It shows.
 
-N:838:The Tarrasque
+N:838:The Terentatek
 G:R:v
 I:130:110d100:50:185:20
 W:84:2:50000:35000
@@ -13818,7 +13818,7 @@ S:1_IN_3 |
 S:ROCKET | S_HI_DEMONS
 D:Bigger legs, bigger rockets.
 
-N:844:Vecna, the Emperor's Droid
+N:844:Proxy, the Emperor's Droid
 G:L:v
 I:130:68d100:100:100:0
 W:92:3:0:45000
@@ -13842,7 +13842,7 @@ S:BA_MANA | BO_MANA | BA_FIRE | BA_NETH |
 S:S_MONSTERS | S_HI_DEMONS | S_HI_UNDEAD | S_KIN | RAISE_DEAD
 D:A master tactical droid with one missing hand.
 
-N:845:Yogg, the All-in-One
+N:845:The All-in-One
 G:j:v
 I:130:56d99:100:100:20
 W:90:3:0:45000
@@ -13908,7 +13908,7 @@ S:BR_TIME | BR_INER | BR_GRAV | BR_SHAR | BR_PLAS |
 S:BR_WALL | BR_MANA | BR_DISI
 D:The largest kind of krayt dragon. The other krayts run from it.
 
-N:848:Shubb, Black Ronto of the Wastes
+N:848:The Black Ronto of the Wastes
 G:U:D
 I:130:55d99:100:100:20
 W:91:3:6800:47500
@@ -13929,7 +13929,7 @@ S:CURSE | HEAL | BR_CHAO | BR_CONF | BR_POIS | BR_NUKE |
 S:BA_CHAO | S_HI_DEMONS | S_HI_UNDEAD | S_UNIQUE | RAISE_DEAD
 D:The great horned beast with a thousand young.
 
-N:849:Nodd, Lord of the Great Abyss
+N:849:Nodd, Lord of the Great Pit
 G:P:W
 I:130:64d99:100:100:20
 W:81:3:0:48000
@@ -14017,7 +14017,7 @@ S:1_IN_5 |
 S:S_DEMON | BR_CHAO | BR_DISE | BR_MANA | BA_WATE | BR_DISI
 D:A mindless storm at the centre of the desert.
 
-N:853:Huan, the Faithful Massiff
+N:853:Hoan, the Faithful Massiff
 G:C:W
 I:130:76d100:50:160:10
 W:85:2:3400:40000
@@ -14189,7 +14189,7 @@ S:TELE_TO | TRAPS | HOLD | S_HI_MONSTERS | S_NAZGUL | S_HI_UNIQUE
 D:The best bounty hunter there is. He stands between you and Jabba, and he
 D:is not paid to talk.
 
-N:861:DarkGod, the Mighty Coder
+N:861:The Mighty Coder
 G:P:B
 I:155:153d100:111:175:0
 W:127:1:1600:66666
@@ -14306,7 +14306,7 @@ S:1_IN_8 |
 S:ARROW_1
 D:The best of the best, wrapped in captured armour.
 
-N:867:The Philosophy Teacher
+N:867:The Boring Protocol Droid
 G:p:r
 I:120:42d100:30:50:0
 W:56:1:1900:20000
@@ -14325,7 +14325,7 @@ S:BR_CONF | BR_SOUN | BR_CHAO | BR_TIME |
 S:HOLD | SCARE | SLOW | CONF | FORGET
 D:He asks questions until you fall over.
 
-N:868:The Variant Maintainer
+N:868:The Droid Maintainer
 G:p:B
 I:160:8d10:30:50:0
 W:10:1:1700:3000
@@ -15104,7 +15104,7 @@ S:1_IN_4 |
 S:BR_NETH | BR_DISE | BR_TIME | BR_NEXU | BR_POIS
 D:A robot ray that drains power.
 
-N:922:Moby, the White Whale
+N:922:The White Whaladon
 G:~:w
 I:120:85d25:200:80:70
 W:50:2:10000:2500
@@ -15196,7 +15196,7 @@ S:1_IN_6
 S:HEAL | SCARE | CURSE | BLIND | FORGET | HASTE
 D:It drains you through your boots.
 
-N:928:Mathi, the Science Student
+N:928:The Science Student
 G:h:y
 I:110:220d100:40:10:3
 W:0:4:1100:0
@@ -15765,7 +15765,7 @@ S:1_IN_2 |
 S:CURSE | BO_WATE | BO_MANA
 D:He gave up his friends for his freedom and got neither.
 
-N:962:The Blubbering idiot, agent of black market, Simon the weak
+N:962:Simon the Weak, Blubbering Agent of the Black Market
 G:t:W
 I:110:5d11:10:16:0
 W:5:1:1500:50
@@ -15897,7 +15897,7 @@ F:NEVER_MOVE | NEVER_BLOW | GOOD | NO_TARGET | NO_AUTORET
 F:MORTAL | BASEANGBAND | UNIQUE | PET | NO_DEATH
 D:He took a wrong turn at the last moisture farm.
 
-N:971:The Droid General of the Barrow Dunes
+N:971:The Droid General of the Dune Sea
 G:W:v
 I:120:32d22:30:45:0
 W:35:1:0:10000
@@ -16018,7 +16018,7 @@ F:NO_CONF | NO_SLEEP | NO_FEAR |
 F:MORTAL | WYRM_PROTECT | ONLY_DEPTH | JOKEANGBAND | NO_CUT
 D:It would never hurt anyone.
 
-N:979:The Physics Teacher
+N:979:The Droid Instructor
 G:p:w
 I:120:55d100:30:120:15
 W:62:3:100000:13500
@@ -16057,7 +16057,7 @@ S:1_IN_6 |
 S:HEAL | HASTE | TELE_AWAY | S_MONSTERS | S_KIN
 D:A spice king with golden armour and a golden army.
 
-N:982:Marylin the Heartbreaker
+N:982:Maryll the Heartbreaker
 G:P:W
 I:155:170d120:155:175:0
 W:127:1:1600:66666
@@ -16084,7 +16084,7 @@ S:HEAL | TPORT | TELE_TO | CURSE | BLIND |
 S:CONF | SLOW | HOLD | S_ANGEL | S_UNIQUE
 D:She has ended more men than Jabba.
 
-N:983:The Greater Lag Monster
+N:983:The Greater Static Monster
 G:U:v
 I:110:51d100:40:10:3
 W:95:4:730:0
@@ -16578,7 +16578,7 @@ S:1_IN_6
 S:BR_FIRE | HOLD | CONF | SCARE | MIND_BLAST
 D:A cloaked droid wrapped in flame.
 
-N:1010:The Insane Player
+N:1010:The Mad Slicer
 G:p:v
 I:120:15d100:25:100:10
 W:36:2:1500:1200
@@ -16792,7 +16792,7 @@ S:BR_ELEC | BR_PLAS | BR_MANA | BLIND | TELE_TO | S_KIN | S_HI_DRAGONS |
 S:TELE_AWAY
 D:Thunder follows him.
 
-N:1022:Hypno, Lord of Sleep
+N:1022:The Lord of Sleep Gas
 G:p:G
 I:130:43d99:20:150:10
 W:67:2:5000:36000
@@ -17050,7 +17050,7 @@ F:NONLIVING
 S:1_IN_10 | S_KIN | BO_ACID | BA_FIRE
 D:A mountain that got up.
 
-N:1036:Atlas, the Great Rancor
+N:1036:Atta, the Great Rancor
 G:P:s
 I:130:85d100:30:180:15
 W:76:3:70000:37000
@@ -17070,7 +17070,7 @@ S:1_IN_5
 S:BOULDER
 D:He could hold up the sky. He prefers to throw it.
 
-N:1037:Kron, Lord of the Rancors
+N:1037:Kronn, Lord of the Rancors
 G:P:v
 I:130:110d100:30:200:15
 W:87:3:80000:42000
@@ -17106,7 +17106,7 @@ F:NONLIVING | IM_COLD | MORTAL | BASEANGBAND | NO_CUT | NO_STUN | IM_WATER
 S:1_IN_5 | BR_WATER
 D:A drone with a high-pressure water jet.
 
-N:1039:Improv, the mighty MoLD
+N:1039:The Mighty Mould
 G:m:v
 I:150:144d100:40:140:0
 W:127:2:3000:50000
@@ -17130,7 +17130,7 @@ S:S_HI_DRAGONS | S_KIN | BR_DISI | HEAL | TPORT |
 S:TELE_LEVEL | TELE_TO
 D:It improvises.
 
-N:1040:Emperor of Booby Traps
+N:1040:The Baron of Booby Traps
 G:m:y
 I:120:42d50:30:60:100
 W:40:3:100:9000
@@ -17163,7 +17163,7 @@ F:NEVER_MOVE | NEVER_BLOW | GOOD | NO_TARGET | NO_AUTORET
 F:MORTAL | BASEANGBAND | UNIQUE | NEUTRAL | NO_DEATH
 D:She is looking for Merto.
 
-N:1042:Thrain, the Last Mine Lord
+N:1042:Thrann, the Last Mine Lord
 G:h:B
 I:110:1d1:40:250:3
 W:60:1:730:0
@@ -17449,7 +17449,7 @@ S:1_IN_8 |
 S:SHRIEK
 D:A screaming root.
 
-N:1063:Zeus, the Thunder Rancor
+N:1063:Zuss, the Thunder Rancor
 G:P:W
 I:140:85d100:111:175:0
 W:70:40:1600:777
@@ -17497,7 +17497,7 @@ F:EMPTY_MIND | ATTR_MULTI |
 F:NO_FEAR | NO_CONF | NO_SLEEP | NONLIVING | BASEANGBAND | HAS_LITE | NO_CUT
 D:It shows you colours that do not exist.
 
-N:1066:Tiamat, the Five-Headed Krayt
+N:1066:The Five-Headed Krayt
 G:D:v
 I:140:85d115:20:125:70
 W:70:4:0:45000
@@ -17679,7 +17679,7 @@ S:BR_DISE
 S:TELE_TO
 D:A legend of the Jedi Order with a purple blade.
 
-N:1075:Jubei, the Legendary Swordsman
+N:1075:Jubek, the Legendary Duelist
 G:p:u
 I:130:42d100:40:500:8
 W:72:3:2000:20000
@@ -18595,7 +18595,7 @@ F:RES_TELE | RES_NEXU | IM_TELE | RES_LITE | RES_DARK | RES_SOUND
 F:ALLOW_RUNNING | GENO_PERSIST | GENO_NO_THIN
 D:Hit it harder.
 
-N:1146:Bahamut, the Platinum Krayt
+N:1146:Bahamm, the Platinum Krayt
 G:D:q
 I:140:128d150:60:250:0
 W:127:4:350000:65000

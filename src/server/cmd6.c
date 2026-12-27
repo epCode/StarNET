@@ -439,7 +439,7 @@ bool eat_food(int Ind, int sval, object_type *o_ptr, bool *keep) {
 					msg_format_near(Ind, "\377w%s hiccups!", p_ptr->name);
 				}
 				msg_print(Ind, "\377wYou drank the liquior of the Hutts");
-				if (!rand_int(3)) msg_format_near(Ind, "\377wYou look enviously as %s took a sip of The Ale", p_ptr->name);
+				if (!rand_int(3)) msg_format_near(Ind, "\377wYou look enviously as %s took a sip of the good stuff", p_ptr->name);
 				switch (randint(10)) {
 				case 1:
 				case 2:
@@ -1196,16 +1196,16 @@ bool quaff_potion(int Ind, int tval, int sval, int pval) {
 				if (p_ptr->body_monster) do_mimic_change(Ind, 0, TRUE);
 				msg_print(Ind, "You have been turned into a fruit bat!");
 				if (!msg) {
-					strcpy(p_ptr->died_from, "a stim of Chauve-Souris");
-					strcpy(p_ptr->really_died_from, "a stim of Chauve-Souris");
+					strcpy(p_ptr->died_from, "a stim of the Hawk-Bat");
+					strcpy(p_ptr->really_died_from, "a stim of the Hawk-Bat");
 					p_ptr->died_from_ridx = 0;
 				} else if (msg == 1) {
-					strcpy(p_ptr->died_from, "a fountain of Chauve-Souris");
-					strcpy(p_ptr->really_died_from, "a fountain of Chauve-Souris");
+					strcpy(p_ptr->died_from, "a fountain of the Hawk-Bat");
+					strcpy(p_ptr->really_died_from, "a fountain of the Hawk-Bat");
 					p_ptr->died_from_ridx = 0;
 				} else {
-					strcpy(p_ptr->died_from, "Chauve-Souris");
-					strcpy(p_ptr->really_died_from, "Chauve-Souris");
+					strcpy(p_ptr->died_from, "the Hawk-Bat");
+					strcpy(p_ptr->really_died_from, "the Hawk-Bat");
 					p_ptr->died_from_ridx = 0;
 				}
 				p_ptr->fruit_bat = -1;
@@ -1262,16 +1262,16 @@ bool quaff_potion(int Ind, int tval, int sval, int pval) {
 				if (p_ptr->body_monster) do_mimic_change(Ind, 0, TRUE);
 				msg_print(Ind, "You have been turned into a fruit bat!");
 				if (!msg) {
-					strcpy(p_ptr->died_from, "a stim of Chauve-Souris");
-					strcpy(p_ptr->really_died_from, "a stim of Chauve-Souris");
+					strcpy(p_ptr->died_from, "a stim of the Hawk-Bat");
+					strcpy(p_ptr->really_died_from, "a stim of the Hawk-Bat");
 					p_ptr->died_from_ridx = 0;
 				} else if (msg == 1) {
-					strcpy(p_ptr->died_from, "a fountain of Chauve-Souris");
-					strcpy(p_ptr->really_died_from, "a fountain of Chauve-Souris");
+					strcpy(p_ptr->died_from, "a fountain of the Hawk-Bat");
+					strcpy(p_ptr->really_died_from, "a fountain of the Hawk-Bat");
 					p_ptr->died_from_ridx = 0;
 				} else {
-					strcpy(p_ptr->died_from, "Chauve-Souris");
-					strcpy(p_ptr->really_died_from, "Chauve-Souris");
+					strcpy(p_ptr->died_from, "the Hawk-Bat");
+					strcpy(p_ptr->really_died_from, "the Hawk-Bat");
 					p_ptr->died_from_ridx = 0;
 				}
 				p_ptr->fruit_bat = -1;
@@ -2763,11 +2763,11 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 
 			monster_race_desc(Ind, m_name, k, 0x88);
 			monster_race_desc(Ind, m_name_real, k, 0x188);
-			msg_format(Ind, "\377oYou conjure %s!", m_name);
+			msg_format(Ind, "\377oYou pull out %s!", m_name);
 			msg_print_near_monvar(Ind, -1,
-			    format("\377o%s conjures %s", p_ptr->name, m_name_real),
-			    format("\377o%s conjures %s", p_ptr->name, m_name),
-			    format("\377o%s conjures some entity", p_ptr->name));//(unused)
+			    format("\377o%s pulls out %s", p_ptr->name, m_name_real),
+			    format("\377o%s pulls out %s", p_ptr->name, m_name),
+			    format("\377o%s pulls out something", p_ptr->name));//(unused)
 
 			/* clone to avoid heavy mimic cheeze (and maybe exp cheeze) */
 			if (!place_monster_one(&p_ptr->wpos, p_ptr->py, p_ptr->px, k, FALSE, FALSE, FALSE, 100, 100)) ident = TRUE;
@@ -2894,7 +2894,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 		case SV_SCROLL_ENCHANT_ARMOR:
 			if (!o_ptr) break;
 
-			msg_print(Ind, "This is a Datachip of Modify Armour.");
+			msg_print(Ind, "This is a Datachip of Armour Plating.");
 			ident = TRUE;
 			(void)enchant_spell(Ind, 0, 0, 1, o_ptr->discount == 100 ? ENCH_STOLEN : 0);
 			*used_up = FALSE;
@@ -2904,7 +2904,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 		case SV_SCROLL_ENCHANT_WEAPON_TO_HIT:
 			if (!o_ptr) break;
 
-			msg_print(Ind, "This is a Datachip of Modify Weapon To-Hit.");
+			msg_print(Ind, "This is a Datachip of Weapon Calibration.");
 			(void)enchant_spell(Ind, 1, 0, 0, o_ptr->discount == 100 ? ENCH_STOLEN : 0);
 			*used_up = FALSE;
 			p_ptr->using_up_item = item;
@@ -2914,7 +2914,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 		case SV_SCROLL_ENCHANT_WEAPON_TO_DAM:
 			if (!o_ptr) break;
 
-			msg_print(Ind, "This is a Datachip of Modify Weapon To-Dam.");
+			msg_print(Ind, "This is a Datachip of Weapon Overclocking.");
 			(void)enchant_spell(Ind, 0, 1, 0, o_ptr->discount == 100 ? ENCH_STOLEN : 0);
 			*used_up = FALSE;
 			p_ptr->using_up_item = item;
@@ -2924,7 +2924,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 		case SV_SCROLL_STAR_ENCHANT_ARMOR:
 			if (!o_ptr) break;
 
-			msg_print(Ind, "This is a Datachip of *Modify Armour*.");
+			msg_print(Ind, "This is a Datachip of *Armour Tuning*.");
 			(void)enchant_spell(Ind, 0, 0, randint(3) + 3, o_ptr->discount == 100 ? ENCH_STOLEN : 0);
 			*used_up = FALSE;
 			p_ptr->using_up_item = item;
@@ -2934,7 +2934,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 		case SV_SCROLL_STAR_ENCHANT_WEAPON:
 			if (!o_ptr) break;
 
-			msg_print(Ind, "This is a Datachip of *Modify Weapon*.");
+			msg_print(Ind, "This is a Datachip of *Weapon Tuning*.");
 			(void)enchant_spell(Ind, 1 + randint(2), 1 + randint(2), 0, o_ptr->discount == 100 ? ENCH_STOLEN : 0);
 			*used_up = FALSE;
 			p_ptr->using_up_item = item;
@@ -2957,7 +2957,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 			if (p_ptr->prace == RACE_VAMPIRE && !p_ptr->resist_lite) {
 				dam = damroll(10, 3);
 				msg_format(Ind, "You are hit by bright light for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, o_ptr ? "a Datachip of Light" : "a flash of light", 0);
+				take_hit(Ind, dam, o_ptr ? "a Datachip of Flare" : "a flash of light", 0);
 				//if (p_ptr->suscep_lite && !p_ptr->resist_lite && !p_ptr->resist_blind)
 			}
 			if (p_ptr->prace == RACE_VAMPIRE && !p_ptr->resist_lite && !p_ptr->resist_blind)
@@ -3002,7 +3002,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 			//if (p_ptr->prace == RACE_VAMPIRE) {
 				dam = damroll(5, 3);
 				msg_format(Ind, "You are hit by a tuning for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, o_ptr ? "a Datachip of Tuning" : "a tuning", 0);
+				take_hit(Ind, dam, o_ptr ? "a Datachip of Battle Tactics" : "a tuning", 0);
 			} else if (p_ptr->blessed_power <= 6) {
 				p_ptr->blessed_power = 6;
 				if (set_blessed(Ind, randint(12) + 6, FALSE)) ident = TRUE; /* removed stacking */
@@ -3014,7 +3014,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 			//if (p_ptr->prace == RACE_VAMPIRE) {
 				dam = damroll(10, 3);
 				msg_format(Ind, "You are hit by a tuning for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, o_ptr ? "a Datachip of Righteous Chant" : "a chant", 0);
+				take_hit(Ind, dam, o_ptr ? "a Datachip of Advanced Battle Tactics" : "a chant", 0);
 			} else if (p_ptr->blessed_power <= 10) {
 				p_ptr->blessed_power = 10;
 				if (set_blessed(Ind, randint(24) + 12, FALSE)) ident = TRUE; /* removed stacking */
@@ -3026,7 +3026,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 			//if (p_ptr->prace == RACE_VAMPIRE) {
 				dam = damroll(30, 3);
 				msg_format(Ind, "You are hit by a tuning for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, o_ptr ? "a Datachip of Righteous Power" : "a righteous power", 0);
+				take_hit(Ind, dam, o_ptr ? "a Datachip of Master Battle Tactics" : "a righteous power", 0);
 			} else if (p_ptr->blessed_power <= 16) {
 				p_ptr->blessed_power = 16;
 				if (set_blessed(Ind, randint(48) + 24, FALSE)) ident = TRUE; /* removed stacking */
@@ -3051,7 +3051,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 			//if (p_ptr->prace == RACE_VAMPIRE) {
 				dam = damroll(10, 3);
 				msg_format(Ind, "You are hit by dispelling powers for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, o_ptr ? "a Datachip of Protection from Evil" : "a repelling field", 0);
+				take_hit(Ind, dam, o_ptr ? "a Datachip of Villain Deterrent" : "a repelling field", 0);
 			} else {
 				if (set_protevil(Ind, randint(15) + 30, FALSE)) ident = TRUE; /* removed stacking */
 			}
@@ -3078,7 +3078,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 			//if (p_ptr->prace == RACE_VAMPIRE) {
 				dam = damroll(30, 3);
 				msg_format(Ind, "You are hit by dispelling powers for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, o_ptr ? "a Datachip of Dispel Droids" : "anti-droid energy", 0);
+				take_hit(Ind, dam, o_ptr ? "a Datachip of Droid Shutdown" : "anti-droid energy", 0);
 			}
 			break;
 
@@ -3133,7 +3133,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 				dam = 100 + randint(100);
 				msg_format(Ind, "You are hit by fire for \377o%d \377wdamage!", dam);
 				//take_hit(Ind, 50 + randint(50) + (p_ptr->suscep_fire) ? 20 : 0, "a Scroll of Fire", 0);
-				take_hit(Ind, dam, o_ptr ? "a Datachip of Fire" : "fire", 0);
+				take_hit(Ind, dam, o_ptr ? "a Datachip of Firebombing" : "fire", 0);
 			}
 			ident = TRUE;
 			break;
@@ -3144,7 +3144,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 			if (!(p_ptr->oppose_cold || p_ptr->resist_cold || p_ptr->immune_cold)) {
 				dam = 100 + randint(100);
 				msg_format(Ind, "You are hit by frost for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, o_ptr ? "a Datachip of Ice" : "ice", 0);
+				take_hit(Ind, dam, o_ptr ? "a Datachip of Freezing Gas" : "ice", 0);
 			}
 			ident = TRUE;
 			break;
@@ -3155,7 +3155,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 			if (!p_ptr->resist_chaos) {
 				dam = 100 + randint(100);
 				msg_format(Ind, "You are hit by plasma for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, o_ptr ? "a Datachip of Plasma" : "chaos", 0);
+				take_hit(Ind, dam, o_ptr ? "a Datachip of Overload" : "chaos", 0);
 			}
 			ident = TRUE;
 			break;
@@ -3793,7 +3793,7 @@ bool use_staff(int Ind, int sval, int rad, bool msg, bool *use_charge) {
 		if (p_ptr->suscep_good) {
 			dam = damroll(30, 3);
 			msg_format(Ind, "You are hit by dispelling powers for \377o%d \377wdamage!", dam);
-			take_hit(Ind, dam, msg ? "a field generator of dispel evil" : "a stunning wave", 0);
+			take_hit(Ind, dam, msg ? "a field generator of Villain Suppression" : "a stunning wave", 0);
 			ident = TRUE;
 		}
 		break;
@@ -3816,7 +3816,7 @@ bool use_staff(int Ind, int sval, int rad, bool msg, bool *use_charge) {
 		    ) {
 			dam = damroll(50, 3);
 			msg_format(Ind, "You are hit by dispelling powers for \377o%d \377wdamage!", dam);
-			take_hit(Ind, dam, msg ? "a field generator of holiness" : "righteous aura", 0);
+			take_hit(Ind, dam, msg ? "a field generator of Sanctuary" : "righteous aura", 0);
 			ident = TRUE;
 		} else {
 			k = get_skill_scale(p_ptr, SKILL_DEVICE, 25);
@@ -4604,28 +4604,28 @@ void do_cmd_aim_wand(int Ind, int item, int dir) {
 	case SV_WAND_DRAGON_BREATH:
 		switch (randint(5)) {
 		case 1:
-			msg_format_near(Ind, "%s shoots krayt dragon lightning!", p_ptr->name);
-			sprintf(p_ptr->attacker, " shoots krayt dragon lightning for");
+			msg_format_near(Ind, "%s shoots krayt lightning!", p_ptr->name);
+			sprintf(p_ptr->attacker, " shoots krayt lightning for");
 			fire_ball(Ind, GF_ELEC, dir, 320 + get_skill_scale(p_ptr, SKILL_DEVICE, MDEV_POWER + NONROD_POWER_BONUS), 3, p_ptr->attacker);
 			break;
 		case 2:
-			msg_format_near(Ind, "%s shoots krayt dragon frost!", p_ptr->name);
-			sprintf(p_ptr->attacker, " shoots krayt dragon frost for");
+			msg_format_near(Ind, "%s shoots krayt frost!", p_ptr->name);
+			sprintf(p_ptr->attacker, " shoots krayt frost for");
 			fire_ball(Ind, GF_COLD, dir, 320 + get_skill_scale(p_ptr, SKILL_DEVICE, MDEV_POWER + NONROD_POWER_BONUS), 3, p_ptr->attacker);
 			break;
 		case 3:
-			msg_format_near(Ind, "%s shoots krayt dragon fire!", p_ptr->name);
-			sprintf(p_ptr->attacker, " shoots krayt dragon fire for");
+			msg_format_near(Ind, "%s shoots krayt fire!", p_ptr->name);
+			sprintf(p_ptr->attacker, " shoots krayt fire for");
 			fire_ball(Ind, GF_FIRE, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, MDEV_POWER + NONROD_POWER_BONUS), 3, p_ptr->attacker);
 			break;
 		case 4:
-			msg_format_near(Ind, "%s shoots krayt dragon acid!", p_ptr->name);
-			sprintf(p_ptr->attacker, " shoots krayt dragon acid for");
+			msg_format_near(Ind, "%s shoots krayt acid!", p_ptr->name);
+			sprintf(p_ptr->attacker, " shoots krayt acid for");
 			fire_ball(Ind, GF_ACID, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, MDEV_POWER + NONROD_POWER_BONUS), 3, p_ptr->attacker);
 			break;
 		default:
-			msg_format_near(Ind, "%s shoots krayt dragon poison!", p_ptr->name);
-			sprintf(p_ptr->attacker, " shoots krayt dragon poison for");
+			msg_format_near(Ind, "%s shoots krayt poison!", p_ptr->name);
+			sprintf(p_ptr->attacker, " shoots krayt poison for");
 			fire_ball(Ind, GF_POIS, dir, 240 + get_skill_scale(p_ptr, SKILL_DEVICE, MDEV_POWER + NONROD_POWER_BONUS), 3, p_ptr->attacker);
 			break;
 		}
@@ -6629,12 +6629,12 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			o_ptr->recharging = 5;
 			break;
 		case ART_RINGIL:
-			msg_print(Ind, "Your sword glows an intense blue...");
+			msg_print(Ind, "Your blade glows an intense blue...");
 			p_ptr->current_activation = item;
 			get_aim_dir(Ind);
 			return;
 		case ART_ANDURIL:
-			msg_print(Ind, "Your sword glows an intense red...");
+			msg_print(Ind, "Your blade glows an intense red...");
 			p_ptr->current_activation = item;
 			get_aim_dir(Ind);
 			return;
@@ -6703,7 +6703,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			o_ptr->recharging = 999 - get_skill_scale(p_ptr, SKILL_DEVICE, 777);
 			break;
 		case ART_ARUNRUTH:
-			msg_print(Ind, "Your sword glows a pale blue...");
+			msg_print(Ind, "Your blade glows a pale blue...");
 			p_ptr->current_activation = item;
 			get_aim_dir(Ind);
 			return;
@@ -7131,7 +7131,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			o_ptr->recharging = 35 - get_skill_scale(p_ptr, SKILL_DEVICE, 20);
 			break;
 		case ART_ERU:
-			msg_print(Ind, "Your sword glows an intense white...");
+			msg_print(Ind, "Your blade glows an intense white...");
 			hp_player(Ind, 1000, FALSE, FALSE);
 			heal_insanity(Ind, 50);
 			set_blind(Ind, 0);
@@ -7201,7 +7201,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 #if 0	// needing pet code
 			if (randint(3) == 1) {
 				if (summon_specific(py, px, ((plev * 3) / 2), SUMMON_DRAGONRIDER, 0, 1)) {
-					msg_print(Ind, "A DragonRider comes from the BETWEEN!");
+					msg_print(Ind, "A krayt rider comes out of the sand!");
 					msg_print(Ind, "'I will burn you!'");
  #ifdef USE_SOUND_2010
 					sound_near_site(py, px, wpos, 0, "summon", NULL, SFX_TYPE_COMMAND, FALSE);
@@ -7210,7 +7210,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			} else {
 				if (summon_specific_friendly(py, px, ((plev * 3) / 2),
 				    SUMMON_DRAGONRIDER, (bool)(plev == 50 ? TRUE : FALSE))) {
-					msg_print(Ind, "A DragonRider comes from the BETWEEN!");
+					msg_print(Ind, "A krayt rider comes out of the sand!");
 					msg_print(Ind, "'I will help you in your difficult task.'");
  #ifdef USE_SOUND_2010
 					sound_near_site(py, px, wpos, 0, "summon", NULL, SFX_TYPE_COMMAND, FALSE);
@@ -7223,7 +7223,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			if (p_ptr->prace == RACE_DRACONIAN || (p_ptr->body_monster && (r_info[p_ptr->body_monster].flags3 & (RF3_DRAGON | RF3_DRAGONRIDER)))) {
 				dam = damroll(100, 3);
 				msg_format(Ind, "You are hit by dispelling powers for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, "The Dragonrider Coat of Mardra", 0);
+				take_hit(Ind, dam, "The Krayt Rider's Coat", 0);
 			}
  #endif
 #endif
@@ -7936,7 +7936,7 @@ void do_cmd_activate_dir(int Ind, int dir) {
 			o_ptr->recharging = randint(10) + 20 - get_skill_scale(p_ptr, SKILL_DEVICE, 15);
 			break;
 		case ART_HELLFIRE:
-			sprintf(p_ptr->attacker, " conjures up baradium fire for");
+			sprintf(p_ptr->attacker, " sets off baradium fire for");
 			fire_ball(Ind, GF_HELLFIRE, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, 200), 3, p_ptr->attacker);
 			o_ptr->recharging = randint(10) + 30;
 			break;

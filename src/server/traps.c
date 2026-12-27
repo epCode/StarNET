@@ -1261,7 +1261,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 					msg_print(Ind, "You remember having a nightmare!");
 				else {
 					if (set_afraid(Ind, p_ptr->afraid + 3 + randint(40)))
-						msg_print(Ind, "You have a vision of a powerful enemy.");
+						msg_print(Ind, "You get the feeling that something powerful is near.");
 				}
 			}
 			break;
@@ -2486,7 +2486,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 
 				ident |= (place_monster_aux(wpos, cy, cx,
 				    race_index(trap == TRAP_OF_DEATH_MOLDS ?
-				    "Death mold" : "Death sword"), FALSE, FALSE, FALSE, 0) == 0 &&
+				    "Death mold" : "Spring blade"), FALSE, FALSE, FALSE, 0) == 0 &&
 				    player_has_los_bold(Ind, cy, cx));
 			}
 			if (ident) msg_print(Ind, "You suddenly see a siege of malice!");
@@ -3362,12 +3362,12 @@ void generic_activate_trap_type(struct worldpos *wpos, s16b y, s16b x, object_ty
 #if 0 //todo
 				ident |= (place_monster_aux(wpos, cy, cx,
 				    race_index(trap == TRAP_OF_DEATH_MOLDS ?
-				    "Death mold" : "Death sword"), FALSE, FALSE, FALSE, 0) == 0 &&
+				    "Death mold" : "Spring blade"), FALSE, FALSE, FALSE, 0) == 0 &&
 				    player_has_los_bold(Ind, cy, cx));
 #else
 				ident |= (place_monster_aux(wpos, cy, cx,
 				    race_index(trap == TRAP_OF_DEATH_MOLDS ?
-				    "Death mold" : "Death sword"), FALSE, FALSE, FALSE, 0));
+				    "Death mold" : "Spring blade"), FALSE, FALSE, FALSE, 0));
 #endif
 			}
 			break;

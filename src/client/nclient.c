@@ -746,7 +746,7 @@ void Receive_login(void) {
 	s16b c_race, c_class, level;
 
 	/* un-hardcode character amount limits */
-	int max_ded_pvp_chars = 1, max_ded_iddc_chars = 2;
+	int max_ded_pvp_chars = 0, max_ded_iddc_chars = 0;
 	int offset, total_cpa;
 
 	bool new_ok = TRUE, exclusive_ok = TRUE;
@@ -826,12 +826,12 @@ void Receive_login(void) {
 		max_cpa = max_chars_per_account = (sflags3 & 0xFF);
 
 	if (!(sflags3 & 0xFF00) && !(sflags3 & 0xFF))
-		max_ded_iddc_chars = 2; //backward compatibility, no need for version check ;)
+		max_ded_iddc_chars = 0; //backward compatibility, no need for version check ;)
 	else
 		max_ded_iddc_chars = (sflags3 & 0xFF00) >> 8;
 
 	if (!(sflags3 & 0xFF0000) && !(sflags3 & 0xFF))
-		max_ded_pvp_chars = 1; //backward compatibility, no need for version check ;)
+		max_ded_pvp_chars = 0; //backward compatibility, no need for version check ;)
 	else
 		max_ded_pvp_chars = (sflags3 & 0xFF0000) >> 16;
 
@@ -1050,7 +1050,7 @@ void Receive_login(void) {
 			}
 		}
 		c_put_str(TERM_SLATE, "<free slot>", offset + i + n - 1, COL_CHARS);
-		create_character_ok_pvp = create_character_ok_iddc = TRUE;
+		create_character_ok_pvp = create_character_ok_iddc = (max_cpa_plus != 0);
 	}
 
 	offset += max_cpa + 1;
@@ -2561,9 +2561,9 @@ char *equipment_slot_names[] = {
 	"(weapon)",
 	"(weapon / shield)",
 	"(shooter)",
-	"(ring)",
-	"(ring)",
-	"(amulet)",
+	"(cuff)",
+	"(cuff)",
+	"(pendant)",
 	"(light source)",
 	"(body armour)",
 	"(cloak)",

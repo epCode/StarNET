@@ -117,7 +117,7 @@ true_art_activation = {
 --case ART_ULMO:--108
 {108, "teleporting away every 50..150 turns"},
 --case ART_AVAVIR:--109
-{109, "word of recall every 100..200 turns"},
+{109, "Speeder Recall every 100..200 turns"},
 --case ART_DAWN:--110
 {110, "banishing droids (100..130) every 100..500+d100 turns"},
 --[[

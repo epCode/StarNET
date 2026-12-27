@@ -160,267 +160,92 @@ V:1.0.0
 
 
 # for testing purpose
-N:0:testquesAR:C. Blue:Test Quest:-1:0:0
-C:0
-I:1:1:1:100:FFFFF:FFFF:1:1:1:0:0:1
-T:1:1:1:1:1:1:1:1:1:-1:-1
-Q:1:0:37:0:0:37:T:-1:-1:Blind Bat:0
-#L:2:0:1:-1:-1:-1:0:98:39:0:-:0:0
-L:0:0:0:63:63:0:0:98:39:0:-:0:0
-F:0:1:1:0:1:0:0
-U:0:0:0
-W:0:0:0:-:Hello, $$N!
-W:0:0:0:-:Would you like some [[ale]] or rather a [[solid ration]]?
-Y:0:0:-:ale:-:1
-Y:0:0:-:ration:-:2
-Y:0:0:-:solid ration:-:2
-x:0:-:You haven't decided upon the request yet..
-W:0:1:0:-:Well then, visit the shop keeper of the general store!
-x:1:-:You accepted the request to get some ale.
-W:0:2:0:-:Well then, visit the shop keeper of the general store..
-x:2:-:You accepted the request to get some food.
-#position 105:40 for actual Bree's general store entrance:
-M:1:1:-1:32:32:0:0:105:40:0:-:0:0
-M:2:1:-1:32:32:0:0:105:40:0:-:0:0
-G:1:3:1
-G:2:4:1
-O:3:0:0
-X:3:-:The shop keeper hands you a pint of fine ale!
-O:4:1:0
-X:4:-:The shop keeper hands you a ration of food!
-R:3:80:38:0:0:0:0:0:0:0:0:0:4:2:0
-R:4:80:35:0:0:0:0:0:0:0:0:0:3:1:0
-
-
-
-# for testing purpose
-N:1:testquestM:C. Blue:Minimal Test Quest:-1:0:0
-# note: only purpose of I-line is to restrict it to privileged users/admins
-I:1:1:1:100:FFFFF:FFFF:1:1:1:0:0:1
-#Q:1:0:37:0:0:37:n:-1:-1:-1:-1:-1:Fast Bat:0
-Q:3:0:22:30:0:0:0:0:0:0:0:0:P:0:Sharp..Bat..of Slicing?:0
-L:0:0:0:63:63:0:0:100:39:0:-:0:0
-W:0:0:1:-:Hello, $$T! Wanna visit the General Store for me?
-Y:0:0:-:y:-:1
-Y:0:0:-:n:-:2
-W:0:1:0:-:Thanks!
-M:1:1:-1:32:32:0:0:105:40:0:-:0:0
-G:1:3:1
-X:3:-:The shop keeper hands you a pint of fine ale!
-R:3:80:38:0:0:0:0:0:0:0:0:0:1:1:0
-
-
-
-# for testing purpose
-N:2:testquesKR:C. Blue:Kill/Retrieve Test Quest:-1:0:0
-I:1:1:1:100:FFFFF:FFFF:1:1:1:0:0:1
-Q:1:0:37:0:0:37:N:-1:-1:Goalkeeper Bat:0
-L:0:0:0:63:63:0:0:99:35:0:-:0:0
-W:0:0:0:-:'Sup, yo $$r! [[Kill]] shit or [[retrieve]] stuff for me.
-W:0:0:0:-:So what do you prefer, buddy?
-Y:0:-1:-:sup:-:255
-y:0:-1:-:sup
-yR:-:Yo!
-Y:0:-1:-:yo:-:255
-y:0:-1:-:yo
-yR:-:Sup!
-x:0:-:You haven't decided upon the request yet..
-
-Y:0:0:-:kill:-:1
-#W:0:1:0:-:Slay two dogs or wolves, they deserve it. Report to the general store's keeper!
-W:0:1:0:-:Slay two dogs or wolves, they deserve it. Let me know when you're done.
-W:0:1:0:-:..oh and also, maybe this bat comes in handy. DON'T LOSE IT!
-x:1:-:You accepted the request to kill two dogs or wolves.
-B:1:0:\:u:40:0:& Bat~
-Bl:1:0:0:0:0:0:0:0:0:0:0:0:-:0:0
-r:1:3:0:1:0
-rI:1:3:127:2
-#rV:1:3:-9999:-9999:-:-1:-1:-1
-k:1:1:0:0:2
-kV:1:1:C:-
-#kI:1:1:r_idx...
-#M:1:2:32:32:0:0:105:40:0:-:0:0
-#M:1:2:-1:63:63:0:0:99:35:1:-:0:0
-M:1:2:0:63:63:0:0:99:35:1:-:0:0
-G:1:3:1:2:3
-X:3:-:The Goalkeeper Bat seems very satisfied.
-R:3:80:38:0:0:0:0:0:0:0:0:0:2:2:0
-
-Y:0:0:-:retrieve:-:2
-W:0:2:0:-:Dude where's muh potions.. I had two red potions I'm sure.
-#W:0:2:0:-:Anyway, if you find them, just bring them to the general store's keeper, ok?
-x:2:-:You accepted the request to retrieve two red potions.
-r:2:1:0:2:0
-#note: since tval/sval aren't defined here, any other red item would work too (rings!) ;)
-rV:2:1:-9999:-9999:r:-1:-1:-1:-9999:-9999:R:-1:-1:-1:
-#M:2:2:32:32:0:0:105:40:0:-:0:0
-#M:2:2:-1:63:63:0:0:99:35:1:-:0:0
-M:2:2:0:63:63:0:0:99:35:1:-:0:0
-G:2:4:1:2
-X:4:-:The Goalkeeper Bat seems very satisfied.
-R:4:80:38:0:0:0:0:0:1:1:0:0:2:2:0
-
-
-
-N:3:testCastle:C. Blue:Treasure Depository Breach:-1:0:0
-I:1:1:1:100:FFFFF:FFFF:1:1:1:0:0:1
-
-Q:1:1:1059:0:0:1059:u:-1:-1:Guard:0
-L:0:0:0:63:63:0:0:150:30:0:tq_testcastle.txt:143:22
-W:0:0:0:-:Hold it right there! What is the password?
-Wr:0:0:$$Q That's not the right password, $$r!
-Y:0:-1:-:suxen:-:1
-y:0:-1:-:suxen
-yR:-:You may enter!
-Y:0:-1:-:$$p1:-:1
-y:0:-1:-:$$p1
-yR:-:You may enter!
-J:1:0:-1:-1:-1:-1:-1:-1:-1:-1:151:28:0:0:0:0:0
-
-Q:1:1:1059:0:0:1059:u:-1:-1:Guard:0
-L:0:0:0:63:63:0:0:152:30:0:-:0:0
-W:1:0:0:-:Hold it right there! What is the password?
-Y:1:-1:-:suxen:-:1
-y:1:-1:-:suxen
-yR:-:You may enter!
-J:1:1:-1:-1:-1:-1:-1:-1:-1:-1:151:28:0:0:0:0:0
-
-$TEST_SERVER$Q:1:0:15:0:0:15:y:-1:-1:Dozing drunk:0
-$TEST_SERVER$L:0:0:0:63:63:0:0:149:24:0:-:0:0
-$TEST_SERVER$W:2:0:0:-:Washhup? Hic..
-
-$TEST_SERVER$r:0:1:0:1:1
-$TEST_SERVER$rI:0:1:80:38:80:39
-$TEST_SERVER$M:0:1:2:-1:-1:-1:0:0:0:0:-:0:0
-$TEST_SERVER$G:0:2:1
-$TEST_SERVER$W:2:2:0:-:Ohhdshankyou! Hic..
-
-$TEST_SERVER$r:2:1:0:1:1
-$TEST_SERVER$rI:2:1:80:38:80:39
-$TEST_SERVER$M:2:1:2:-1:-1:-1:0:0:0:0:-:0:0
-$TEST_SERVER$G:2:3:1
-$TEST_SERVER$W:2:3:0:-:Ohhdshankyou! Hic..
-
-$TEST_SERVER$r:3:1:0:1:1
-$TEST_SERVER$rI:3:1:80:38:80:39
-$TEST_SERVER$M:3:1:2:-1:-1:-1:0:0:0:0:-:0:0
-$TEST_SERVER$G:3:4:1
-$TEST_SERVER$W:2:4:0:-:Ohhdshankyou! Watshout that Nexus won't arresht you! Hic..
-
-
-
-N:4:towneltalk:C. Blue:Town Elder Talk:-1:3:1
+N:0:oldfarmer:StarNET:Talk to Old Huff:-1:3:1
 C:0
 I:0:1:1:100:FFFFF:FFFF:1:1:1:0:0:1
 T:1:1:1:1:1:1:1:1:1:-1:-1
-Q:1:1:15:15:0:15:v:-1:-1:the Town Elder:4
-#L:0:0:0:32:32:0:0:95:35:0:-:0:0
-#L:0:0:0:32:32:0:0:120:39:0:-:0:0
+Q:1:1:15:15:0:15:u:-1:-1:Old Huff the moisture farmer:4
 L:0:0:0:32:32:0:0:120:40:0:-:0:0
 F:0:1:1:0:1:0:0
 U:0:0:0
-W:0:0:0:-:Stay awhile and listen, $$T!
-W:0:0:0:-:In the game you can press '?' key for a list of command keys.
-W:0:0:0:-:Would you like to visit the training [[tower]] first or venture into this
-W:0:0:0:-:town's [[dungeon]], named Barrow-Downs, right away?
-W:0:0:0:-:Or do you seek [[advice]], perhaps to [[prepare]] or [[equip]] properly?
-W:0:0:0:-:The training tower is a safe place where you won't die for real,
-W:0:0:0:-:Experience gain is pretty limited however, and it only has two floors.
-W:0:0:0:-:If you go to the dungeon, don't forget to bring a light source!
+W:0:0:0:-:New here, $$T? Sit down, it is too hot to stand.
+W:0:0:0:-:I can tell you about the [[cellars]], the [[shops]], your [[blaster]]
+W:0:0:0:-:or the other [[towns]]. Press '?' if you forget which key does what.
 
-Y:0:0:-:*tower*:-:255
-Y:0:0:-:*training*:-:255
-y:-1:-1:-:*tower*
-yY:*training*
-yR:-:Take the south-eastern path out of the town centre,
-yR:-:it leads to the training tower. The entrance is a green '<' symbol.
-yR:-:You can press SHIFT+L to locate it on the map.
-
+Y:0:0:-:*cellar*:-:255
 Y:0:0:-:*dungeon*:-:255
-Y:0:0:-:*barrow*:-:255
-y:-1:-1:-:*dungeon*
-yY:*barrow*
-yR:-:Take the western path out of the town centre,
-yR:-:it leads to the somewhat hidden entrance to barrow-downs.
-yR:-:The entrance is a white '>' symbol.
-yR:-:You can press SHIFT+L to locate it on the map.
-yR:-:You should bring some torches or a lantern, except if you're a vampire I guess.
-#yR:-:You can also buy lights and lamp oil in the general store in this town.
+y:-1:-1:-:*cellar*
+yY:*dungeon*
+yR:-:The farm cellars start just outside of town. Follow the path to the west
+yR:-:until you see the '>'. Something has moved in down there: rats, snakes,
+yR:-:old droids. It is a good place to learn. Take a light with you.
 
-Y:0:0:-:*light*:-:255
-Y:0:0:-:*lamp*:-:255
-Y:0:0:-:*torch*:-:255
-y:-1:-1:-:*light*
-yY:*lamp*:*torch*
-yR:-:Except for vampires everyone usually brings a light source along.
-yR:-:You can also buy lights and lamp oil in the general store in this town.
+Y:0:0:-:*shop*:-:255
+Y:0:0:-:*buy*:-:255
+y:-1:-1:-:*shop*
+yY:*buy*
+yR:-:The General Store (1) has food and light, the Weapon Shop (3) has blasters
+yR:-:and packs, the Medicine Shop (5) has stims and chips, the Med Clinic (4)
+yR:-:patches you up. Do not leave town without a stim and a Short Hop chip.
 
-Y:0:0:-:*thank*:-:1
-Y:0:0:-:*dank*:-:1
-y:-1:-1:-:*thank*
-yY:*dank*
-#bug: too many keywords apparently :/ but should accept up to 100 really..
-#yY:thanks:thank you:thankyou:thanks you:thx:merci:danke:gracias:grazie:arigato:arigatou:xiexie:xie xie:spacibo:spasibo
-yR:-:You are welcome!
-
-Y:0:0:-:*cafe*:-:255
-y:-1:-1:-:*cafe*
-yR:-:Thanks, but I prefer tea.
-
-Y:0:0:-:*help*:-:255
-y:-1:-1:-:*help*
-yR:-:Have you come to seek [[advice]]? I might be able to tell you something.
-
-Y:0:0:-:*advice*:-:255
-Y:0:0:-:*advise*:-:255
-y:-1:-1:-:*advice*
-yY:*advise*
-yR:-://quest_towneltalk("$$c", -1)
-#yR:-:Hm hm, what do you need advice on?  --moved to quest_towneltalk() actually, as it depends on above function call to sound proper.
-#yR:-:Honing your [[skills]]?
-#yR:-:You might also be interested in forming a [[party]] with fellow
-#yR:-:adventurers, as it tends to increase chances of survival!
-yR:-:How to properly [[prepare]] yourself for venturing into the unknown?
-yR:-:Choosing a fitting dungeon to [[explore]]? Or are you wondering about
-yR:-:the public [[events]] that are taking place from time to time? Participate!
-yR:-:I could also check on your [[equipment]] or [[status]] of your well-being.
-
-Y:0:0:-:*prep*:-:255
-Y:0:0:-:*inv*:-:255
+Y:0:0:-:*blaster*:-:255
+Y:0:0:-:*gun*:-:255
 Y:0:0:-:*pack*:-:255
-y:-1:-1:-:*prep*
-yY:*inv*:*pack*
-yR:-://quest_towneltalk("$$c", 0)
+y:-1:-1:-:*blaster*
+yY:*gun*:*pack*
+yR:-:Point it at them, not at you. Load it before you go. Every shot drains the
+yR:-:pack, and the big ones drain it faster. Keep a spare one.
 
-Y:0:0:-:*eq*:-:255
-y:-1:-1:-:*eq*
-yR:-://quest_towneltalk("$$c", 1)
+Y:0:0:-:*jabba*:-:255
+Y:0:0:-:*hutt*:-:255
+y:-1:-1:-:*jabba*
+yY:*hutt*
+yR:-:Not so loud! He owns this rock and everyone on it. His palace is out in the
+yR:-:desert, and people who go in do not come out. If somebody ever got rid of
+yR:-:him, every farmer here would drink to them for a year.
 
-Y:0:0:-:*skil*:-:255
-y:-1:-1:-:*skil*
-yR:-://quest_towneltalk("$$c", 2)
+Y:0:0:-:*force*:-:255
+Y:0:0:-:*jedi*:-:255
+Y:0:0:-:*sith*:-:255
+y:-1:-1:-:*force*
+yY:*jedi*:*sith*
+yR:-:My father told stories about people like that. There is an old hermit who
+yR:-:moves things without touching them, they say. I say he is crazy.
 
-Y:0:0:-:*stat*:-:255
-y:-1:-1:-:*stat*
-yR:-://quest_towneltalk("$$c", 3)
+Y:0:0:-:*town*:-:255
+Y:0:0:-:*mos*:-:255
+Y:0:0:-:*tosche*:-:255
+y:-1:-1:-:*town*
+yY:*mos*:*tosche*
+yR:-:Tosche Station is close, and safe enough. Mos Eisley is big and full of
+yR:-:crooks. The Jawas have a camp behind the canyons. And Mos Espa has the
+yR:-:races. The farther you go, the worse the neighbours.
 
-Y:0:0:-:*part*:-:255
-y:-1:-1:-:*part*
-yR:-://quest_towneltalk("$$c", 4)
+Y:0:0:-:*tusken*:-:255
+Y:0:0:-:*sand*:-:255
+y:-1:-1:-:*tusken*
+yY:*sand*
+yR:-:Sand People. They walk in a line so that you cannot count them. If you see
+yR:-:one, there are more. Be home when the second sun goes down.
 
-Y:0:0:-:*exp*:-:255
-y:-1:-1:-:*exp*
-yR:-://quest_towneltalk("$$c", 5)
+Y:0:0:-:*water*:-:255
+Y:0:0:-:*farm*:-:255
+y:-1:-1:-:*water*
+yY:*farm*
+yR:-:Forty years of vaporators, and my knees creak louder than the machines.
 
-Y:0:0:-:*ev*:-:255
-y:-1:-1:-:*ev*
-yR:-://quest_towneltalk("$$c", 6)
+Y:0:0:-:*fett*:-:255
+Y:0:0:-:*bounty*:-:255
+y:-1:-1:-:*fett*
+yY:*bounty*
+yR:-:If you see green armour and a rocket on his back, run.
 
-#for admin testing
-Y:0:0:-:~adminall:-:255
-y:-1:-1:-:adminall
-yR:-://quest_towneltalk("$$c", -2)
+Y:0:0:-:*thank*:-:255
+Y:0:0:-:*bye*:-:255
+y:-1:-1:-:*thank*
+yY:*bye*
+yR:-:Drink enough. And come back alive.
 
-
-#Talk to a roaming guard who patrols Menegroth
-#N5:menegguard:C. Blue:Menegroth Patrol:-1:3:1
+Y:0:0:-:*name*:-:255
+y:-1:-1:-:*name*
+yR:-:Everybody calls me Old Huff. I was here before the town was.

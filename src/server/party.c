@@ -607,38 +607,15 @@ bool GetAccount(struct account *c_acc, cptr name, char *pass, bool leavepass, ch
 	WIPE(c_acc, struct account);
 	c_acc->id = new_accid();
 	if (c_acc->id != 0L) {
-		if (c_acc->id == 1)
-			c_acc->flags = (ACC_ADMIN | ACC_NOSCORE);
+		/* StarNET: Only the account named in starnet.cfg is an administrator. Everybody else is welcome right away. */
+		if (!strcasecmp(name, cfg.admin_wizard)) c_acc->flags = (ACC_ADMIN | ACC_NOSCORE);
 		else {
-			int i;
-
-			c_acc->flags = (ACC_TRIAL | ACC_NOSCORE);
+			c_acc->flags = 0x0;
 			if (hostname) strcpy(c_acc->hostname, hostname);
 			if (addr) strcpy(c_acc->addr, addr);
 
 			/* Log new account creation in the log file (for auto-coloring in do_cmd_help_aux() (when invoking /log command)) */
 			s_printf("(%s) ACCOUNT_CREATED: <%s@%s>(%s) with flags %d\n", showtime(), name, hostname ? hostname : "<NULLHOST>", addr ? addr : "<NULLADDR>", c_acc->flags);
-
-			/* Potentially add to "new players that need validation" list aka 'list-invalid.txt'. */
-			for (i = 0; i < MAX_LIST_INVALID; i++) {
-				if (!list_invalid_name[i][0]) {
-					time_t ct = time(NULL);
-					struct tm* ctl = localtime(&ct);
-					//static char day_names[7][4] = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" };
-					//, day_names[ctl->tm_wday]
-
-					/* add accountname to the list */
-					strcpy(list_invalid_name[i], name);
-					if (hostname) strcpy(list_invalid_host[i], hostname); else strcpy(list_invalid_host[i], "<NULLHOST>");
-					if (addr) strcpy(list_invalid_addr[i], addr); else strcpy(list_invalid_addr[i], "<NULLADDR>");
-					strcpy(list_invalid_date[i], format("%04d/%02d/%02d - %02d:%02d:%02dh", 1900 + ctl->tm_year, ctl->tm_mon + 1, ctl->tm_mday, ctl->tm_hour, ctl->tm_min, ctl->tm_sec));
-					break;
-				}
-				if (strcmp(list_invalid_name[i], name)) continue;
-				/* accountname is already on the list */
-				break;
-			}
-			if (i == MAX_LIST_INVALID) s_printf("Warning: list-invalid is full.\n");
 		}
 
 		strncpy(c_acc->name, name, ACCFILE_NAME_LEN - 1);
@@ -739,10 +716,8 @@ bool GetcaseAccount(struct account *c_acc, cptr name, char *correct_name, bool l
 	WIPE(c_acc, struct account);
 	c_acc->id = new_accid();
 	if (c_acc->id != 0L) {
-		if (c_acc->id == 1)
-			c_acc->flags = (ACC_ADMIN | ACC_NOSCORE);
-		else
-			c_acc->flags = (ACC_TRIAL | ACC_NOSCORE);
+		if (!strcasecmp(name, cfg.admin_wizard)) c_acc->flags = (ACC_ADMIN | ACC_NOSCORE);
+		else c_acc->flags = 0x0;
 
 		strncpy(c_acc->name, name, ACCFILE_NAME_LEN - 1);
 		c_acc->name[ACCFILE_NAME_LEN - 1] = '\0';

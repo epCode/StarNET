@@ -1204,7 +1204,7 @@ void do_mimic_power_aux(int Ind, int dir) {
 // RF5_BO_MANA			0x00800000	/* Mana Bolt */
     case 55:
 	sprintf(p_ptr->attacker, " casts an energy bolt for");
-	msg_print(Ind, "You cast a mana bolt.");
+	msg_print(Ind, "You throw an energy bolt.");
 	fire_bolt(Ind, GF_MANA, dir, randint(rlev * 7 / 4) + 50 + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_BO_PLAS			0x01000000	/* Plasma Bolt */
@@ -1276,7 +1276,7 @@ void do_mimic_power_aux(int Ind, int dir) {
 /* RF0_BO_DISE */
     case 96 + 3:
 	sprintf(p_ptr->attacker, " casts a disruptor fire bolt for");
-	msg_print(Ind, "You cast a disenchantment bolt.");
+	msg_print(Ind, "You throw a disruptor bolt.");
 	//fire_bolt(Ind, GF_DISENCHANT, dir, damroll(7, 8) + (rlev / 3) + rlev_bonus / 3, p_ptr->attacker);
 	fire_bolt(Ind, GF_DISENCHANT, dir, 25 + damroll(4, 5) + (rlev * 3) / 2 + rlev_bonus / 3, p_ptr->attacker);
 	break;

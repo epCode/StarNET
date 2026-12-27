@@ -1546,8 +1546,8 @@ bool set_tim_wraith(int Ind, int v) {
 				msg_print(Ind, "You feel different for a moment.");
 				v = 0;
 			} else {
-				msg_format_near(Ind, "%s turns into a wraith!", p_ptr->name);
-				msg_print(Ind, "You turn into a wraith!");
+				msg_format_near(Ind, "%s fades into a phase field!", p_ptr->name);
+				msg_print(Ind, "You fade into a phase field!");
 				notice = TRUE;
 
 				p_ptr->wraith_in_wall = TRUE;
@@ -1601,8 +1601,8 @@ bool set_tim_wraith(int Ind, int v) {
 				}
 				/* We don't have a permanent source */
 				if (v != 10000) {
-					msg_format_near(Ind, "%s loses %s wraith powers.", p_ptr->name, p_ptr->male ? "his":"her");
-					msg_print(Ind, "You lose your wraith powers.");
+					msg_format_near(Ind, "%s drops out of %s phase field.", p_ptr->name, p_ptr->male ? "his":"her");
+					msg_print(Ind, "You drop out of the phase field.");
 					p_ptr->redraw |= PR_BPR_WRAITH;
 					notice = TRUE;
 
@@ -1724,7 +1724,7 @@ bool set_blind(int Ind, int v) { /* bad status effect */
 			notice = TRUE;
 
 			if (!p_ptr->warning_status_blindness) {
-				msg_print(Ind, "\374\377yHINT:\377w One way to cure \377yblindness\377w are stims of cure serious wounds (or better).");
+				msg_print(Ind, "\374\377yHINT:\377w One way to cure \377yblindness\377w are stims of Bacta (or better).");
 				p_ptr->warning_status_blindness = 1;
 				s_printf("warning_status_blindness: %s\n", p_ptr->name);
 			}
@@ -1863,7 +1863,7 @@ bool set_confused(int Ind, int v) { /* bad status effect */
 			notice = TRUE;
 
 			if (!p_ptr->warning_status_confusion) {
-				msg_print(Ind, "\374\377yHINT:\377w One way to cure \377yconfusion\377w are stims of cure serious wounds (or better).");
+				msg_print(Ind, "\374\377yHINT:\377w One way to cure \377yconfusion\377w are stims of Bacta (or better).");
 				p_ptr->warning_status_confusion = 1;
 				s_printf("warning_status_confusion: %s\n", p_ptr->name);
 			}
@@ -2369,7 +2369,7 @@ bool set_shield(int Ind, int v, int p, s16b o, s16b d1, s16b d2) {
 				msg_print(Ind, "You are shielded by searing plasma!");
 				break;
 			default:
-				msg_print(Ind, "A mystic shield forms around your body!");
+				msg_print(Ind, "An energy shield forms around your body!");
 				break;
 			}
 			notice = TRUE;
@@ -2393,7 +2393,7 @@ bool set_shield(int Ind, int v, int p, s16b o, s16b d1, s16b d2) {
 				msg_print(Ind, "\377WYou are no longer shielded by \377Rplasma\377W.");
 				break;
 			default:
-				msg_print(Ind, "\377WYour mystic shield crumbles away.");
+				msg_print(Ind, "\377WYour energy shield crumbles away.");
 				break;
 			}
 			notice = TRUE;
@@ -2867,7 +2867,7 @@ bool set_martyr(int Ind, int v) {
 	/* Open */
 	if (v) {
 		if (!p_ptr->martyr) {
-			msg_print(Ind, "\377vYou feel the heavens grant your their powers.");
+			msg_print(Ind, "\377vYou go all in!");
 
 			/* Cancel all DoTs initially */
 			set_cut(Ind, 0, 0);
@@ -3415,7 +3415,7 @@ bool set_stun_raw(int Ind, int v) { /* bad status effect */
 		notice = TRUE;
 
 		if (!p_ptr->warning_status_stun && !old_aux) {
-			msg_print(Ind, "\374\377yHINT:\377w One way to cure \377ystun\377w are stims of cure critical wounds (or better).");
+			msg_print(Ind, "\374\377yHINT:\377w One way to cure \377ystun\377w are stims of Strong Bacta (or better).");
 			p_ptr->warning_status_stun = 1;
 			s_printf("warning_status_stun: %s\n", p_ptr->name);
 		}
@@ -3532,7 +3532,7 @@ bool set_stun(int Ind, int v) { /* bad status effect */
 		notice = TRUE;
 
 		if (!p_ptr->warning_status_stun && !old_aux) {
-			msg_print(Ind, "\374\377yHINT:\377w One way to cure \377ystun\377w are stims of cure critical wounds (or better).");
+			msg_print(Ind, "\374\377yHINT:\377w One way to cure \377ystun\377w are stims of Strong Bacta (or better).");
 			p_ptr->warning_status_stun = 1;
 			s_printf("warning_status_stun: %s\n", p_ptr->name);
 		}
@@ -4353,7 +4353,7 @@ bool set_food(int Ind, int v) {
 					msg_print(Ind, "\374\377R         (\377oSHIFT+r\377R) on earth/dirt/grass/water floor tiles for a while.");
 				} else {
 					msg_print(Ind, "\374\377RWARNING: You are 'weak' from hunger. Press \377oSHIFT+e\377R to eat something");
-					msg_print(Ind, "\374\377R         or read a 'datachip of satisfy hunger' if you have one.");
+					msg_print(Ind, "\374\377R         or read a 'datachip of Ration Drop' if you have one.");
 				}
 				s_printf("warning_hungry(weak): %s\n", p_ptr->name);
 			}
@@ -4372,7 +4372,7 @@ bool set_food(int Ind, int v) {
 					msg_print(Ind, "\374\377o         (\377RSHIFT+r\377o) on earth/dirt/grass/water floor tiles for a while.");
 				} else {
 					msg_print(Ind, "\374\377oWARNING: Your character is 'hungry'. Press \377RSHIFT+e\377o to eat something");
-					msg_print(Ind, "\374\377o         or read a 'datachip of satisfy hunger' if you have one.");
+					msg_print(Ind, "\374\377o         or read a 'datachip of Ration Drop' if you have one.");
 				}
 				s_printf("warning_hungry(hungry): %s\n", p_ptr->name);
 			}
@@ -4880,7 +4880,7 @@ void check_experience(int Ind) {
 				found_items = TRUE;
 		}
 		if (!found_items) {
-			msg_print(Ind, "\374\377yHINT: You can use datachips of \377Rword-of-recall\377y to move out of a dungeon");
+			msg_print(Ind, "\374\377yHINT: You can use datachips of \377RSpeeder Recall\377y to move out of a dungeon");
 			msg_print(Ind, "\374\377y      or back into it, making the tedious search for stairs obsolete!");
 			s_printf("warning_wor: %s\n", p_ptr->name);
 		}
@@ -4925,7 +4925,7 @@ void check_experience(int Ind) {
 		if (!found_items)
 #endif
 		{
-			msg_print(Ind, "\374\377oHINT: Buy stims of cure wounds from the \377Rmed clinic\377o in Anchorhead. They will");
+			msg_print(Ind, "\374\377oHINT: Buy stims of Bacta from the \377Rmed clinic\377o in Anchorhead. They will");
 			msg_print(Ind, "\374\377o      restore your hit points, ensuring your survival in critical situations.");
 			msg_print(Ind, "\374\377o      Ideally, create a \377Rmacro\377o for using them by a single key press!");
 			s_printf("warning_potions: %s\n", p_ptr->name);
@@ -4985,8 +4985,8 @@ void check_experience(int Ind) {
 		if (!found_items)
 #endif
 		{
-			msg_print(Ind, "\374\377oHINT: Buy datachips of transit from the \377RBlack Market\377o or a field generator");
-			msg_print(Ind, "\374\377o      of transit from the \377RGadget Shop\377o to get out of trouble!");
+			msg_print(Ind, "\374\377oHINT: Buy datachips of Escape Route from the \377RBlack Market\377o or a field generator");
+			msg_print(Ind, "\374\377o      of Escape Routes from the \377RGadget Shop\377o to get out of trouble!");
 			msg_print(Ind, "\374\377o      Ideally, create a \377Rmacro\377o for using them by a single key press.");
 			s_printf("warning_tele: %s\n", p_ptr->name);
 		}
@@ -5005,12 +5005,12 @@ void check_experience(int Ind) {
 		if (old_lev < 15 && p_ptr->lev >= 15) msg_print(Ind, "\374\377GYou learn to telepathically sense Tuskens!");
 		if (old_lev < 20 && p_ptr->lev >= 20) msg_print(Ind, "\374\377GYou learn to telepathically sense Gamorreans!");
 	if (old_lev < 25 && p_ptr->lev >= 25) msg_print(Ind, "\374\377GYou learn to telepathically sense giants!");
-		if (old_lev < 30 && p_ptr->lev >= 30) msg_print(Ind, "\374\377GYou learn to telepathically sense krayt dragons!");
+		if (old_lev < 30 && p_ptr->lev >= 30) msg_print(Ind, "\374\377GYou learn to sense krayt dragons from far away!");
 		if (old_lev < 40 && p_ptr->lev >= 40) msg_print(Ind, "\374\377GYou learn to telepathically sense Imperials!");
 		if (old_lev < 50 && p_ptr->lev >= 50) msg_print(Ind, "\374\377GYou learn to telepathically sense evil!");
 	break;
 	case RACE_DRACONIAN:
-		if (old_lev < 5 && p_ptr->lev >= 5) msg_print(Ind, "\374\377GYou learn to telepathically sense krayt dragons!");
+		if (old_lev < 5 && p_ptr->lev >= 5) msg_print(Ind, "\374\377GYou learn to sense krayt dragons from far away!");
 #ifndef ENABLE_DRACONIAN_TRAITS
 		if (old_lev < 10 && p_ptr->lev >= 10) msg_print(Ind, "\374\377GYou become more resistant to fire!");
 		if (old_lev < 15 && p_ptr->lev >= 15) msg_print(Ind, "\374\377GYou become more resistant to cold!");
@@ -9192,7 +9192,7 @@ void player_death(int Ind) {
 	//int inven_sort_map[INVEN_TOTAL];
 	//wilderness_type *wild;
 	bool hell = TRUE, secure = FALSE, ge_secure = FALSE, pvp = ((p_ptr->mode & MODE_PVP) != 0), erase = FALSE, penalty = FALSE;
-	bool insanity = streq(p_ptr->died_from, "insanity"), divine_wrath = streq(p_ptr->died_from, "divine wrath");
+	bool insanity = streq(p_ptr->died_from, "insanity"), divine_wrath = streq(p_ptr->died_from, "a power surge");
 	char titlebuf[MAX_CHARS], logtitlebuf[MAX_CHARS];
 	int death_type = DEATH_NONE; /* keep track of the way (s)he died, for buffer_account_for_event_deed() */
 #ifdef TOMENET_WORLDS
@@ -9719,7 +9719,7 @@ void player_death(int Ind) {
  #endif
 
 		/* Divine wrath is meant to kill people */
-		if (streq(p_ptr->died_from, "divine wrath"))
+		if (streq(p_ptr->died_from, "a power surge"))
 			instant_res_possible = FALSE;
 
 		/* Check that the player has enough money */
@@ -16023,7 +16023,7 @@ bool imprison(int Ind, u16b time, char *reason) {
 			id = TRUE;
 		}
 	}
-	if (id) msg_format(Ind, "\376\377oThe jailer confiscates your word-of-recall datachip%s.", i ? "" : "s");
+	if (id) msg_format(Ind, "\376\377oThe jailer confiscates your Speeder Recall datachip%s.", i ? "" : "s");
 #endif
 
 	everyone_lite_spot(&p_ptr->wpos, p_ptr->py, p_ptr->px);

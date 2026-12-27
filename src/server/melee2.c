@@ -3721,7 +3721,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_DRAGONRIDER, 1, clone_summoning);
-		HANDLE_SUMMON("something", "a dragonrider")
+		HANDLE_SUMMON("something", "a krayt rider")
 		break;
 
 	/* RF6_XXX7X6 */
@@ -3759,7 +3759,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		for (k = 0; k < 8; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON2("You feel hellish auras appear nearby.", "greater Imperials")
+		HANDLE_SUMMON2("You hear heavy boots nearby.", "greater Imperials")
 		break;
 
 	/* RF6_S_MONSTER */
@@ -3828,7 +3828,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON("something", "a hellish adversary")
+		HANDLE_SUMMON("something", "an Imperial")
 		break;
 
 	/* RF6_S_UNDEAD */
@@ -3944,7 +3944,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 		for (k = 0; k < 6; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON("something", "a hellish adversary")
+		HANDLE_SUMMON("something", "an Imperial")
 		break;
 
 	/* RF0_S_DRAGONS */
@@ -3961,7 +3961,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON2("You feel a hellish aura appear nearby.", "greater Imperial")
+		HANDLE_SUMMON2("You hear heavy boots nearby.", "greater Imperial")
 		break;
 
 	/* RF0_S_HI_DRAGON */
@@ -5957,7 +5957,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_DRAGONRIDER, 1, clone_summoning);
-		HANDLE_SUMMON("something", "a dragonrider")
+		HANDLE_SUMMON("something", "a krayt rider")
 		break;
 
 	/* RF6_XXX7X6 */
@@ -5995,7 +5995,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 
 		for (k = 0; k < 8; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON2("You feel hellish auras appear nearby.", "greater Imperials")
+		HANDLE_SUMMON2("You hear heavy boots nearby.", "greater Imperials")
 		break;
 
 	/* RF6_S_MONSTER */
@@ -6064,7 +6064,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON("something", "a hellish adversary")
+		HANDLE_SUMMON("something", "an Imperial")
 		break;
 
 	/* RF6_S_UNDEAD */
@@ -6180,7 +6180,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 		for (k = 0; k < 6; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON("something", "a hellish adversary")
+		HANDLE_SUMMON("something", "an Imperial")
 		break;
 
 	/* RF0_S_DRAGONS */
@@ -6197,7 +6197,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON2("You feel a hellish aura appear nearby.", "greater Imperial")
+		HANDLE_SUMMON2("You hear heavy boots nearby.", "greater Imperial")
 		break;
 
 	/* RF0_S_HI_DRAGON */

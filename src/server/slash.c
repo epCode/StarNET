@@ -1576,7 +1576,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 								/* If so then use it */
 								spell = o_ptr->pval;
 							} else {
-								/* "No recall spell found in this book!" */
+								/* "No recall power found in this holocron!" */
 								//continue;
 								/* Be severe and point out the wrong inscription: */
 								msg_print(Ind, "\377oThe inscribed Force crystal isn't a recall power.");
@@ -1632,7 +1632,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				case TV_SCROLL:
 #ifdef R_REQUIRES_AWARE
 					if (o_ptr->sval != SV_SCROLL_WORD_OF_RECALL) {
-						msg_print(Ind, "\377oThat is not a datachip of word of recall.");
+						msg_print(Ind, "\377oThat is not a datachip of Speeder Recall.");
 						return;
 					}
 #endif
@@ -1661,11 +1661,11 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						return;
 					}
 					if (!item_activation(o_ptr)) { //paranoia
-						msg_print(Ind, "\377oThe item does not activate for word of recall.");
+						msg_print(Ind, "\377oThe item does not activate for Speeder Recall.");
 						return;
 					}
-					if (!strstr(item_activation(o_ptr), "word of recall")) {
-						msg_print(Ind, "\377oThe item does not activate for word of recall.");
+					if (!strstr(item_activation(o_ptr), "Speeder Recall")) {
+						msg_print(Ind, "\377oThe item does not activate for Speeder Recall.");
 						return;
 					}
 #endif
@@ -1904,7 +1904,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			msg_print(Ind, "\374--------------------------------------------------------------------------------");
 			msg_print(Ind, "\374\377s The StarNET guide is available in three places:");
 			msg_print(Ind, "\374 1) On the StarNET website where you can search it online or download it.");
-			msg_print(Ind, "\374 2) In your installed TomeNET folder, it's the file 'StarNET-Guide.txt'.");
+			msg_print(Ind, "\374 2) In your StarNET folder, it's the file 'StarNET-Guide.txt'.");
 			msg_print(Ind, "\374    If you used the installer it has placed a Guide shortcut on your desktop!");
 			msg_print(Ind, "\374 3) In-game: Press \377y~ g\377w or \377y? ?\377w in the game to invoke the guide, then \377y?\377w for help.");
 			msg_print(Ind, "\374\377s To update the guide, either download it manually and place it into your");
@@ -2515,9 +2515,9 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			case 8: strcpy(temp, "Eight"); break;
 			case 9: strcpy(temp, "Nine"); break;
 			case 10: strcpy(temp, "Ten"); break;
-			case 11: strcpy(temp, "Jack"); break;
-			case 12: strcpy(temp, "Queen"); break;
-			case 13: strcpy(temp, "King"); break;
+			case 11: strcpy(temp, "Commander"); break;
+			case 12: strcpy(temp, "Mistress"); break;
+			case 13: strcpy(temp, "Master"); break;
 			default: strcpy(temp, "joker ^^"); break;
 			}
 			switch (flower) {
@@ -2654,9 +2654,9 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			case 7: value = "Eight"; break;
 			case 8: value = "Nine"; break;
 			case 9: value = "Ten"; break;
-			case 10: value = "Jack"; break;
-			case 11: value = "Queen"; break;
-			case 12: value = "King"; break;
+			case 10: value = "Commander"; break;
+			case 11: value = "Mistress"; break;
+			case 12: value = "Master"; break;
 			case 13: value = "Joker"; break;
 			case 14: value = "Joker"; break;
 			case 15: value = "Joker"; break;
@@ -2714,7 +2714,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 
 			/* we cannot cast 'martyr' spell at all? */
 			if (exec_lua(0, format("return get_level(%d, HMARTYR, 50, 0)", Ind)) < 1) {
-				msg_print(Ind, "You know not how to open the heavens.");
+				msg_print(Ind, "You do not know how to go all in.");
 				return;
 			}
 
@@ -2724,14 +2724,14 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				if (l_ptr) lflags2 = l_ptr->flags2;
 			}
 			if (lflags2 & LF2_NO_MARTYR) {
-				msg_print(Ind, "\377yThe heavens will not grant you martyrium here.");
+				msg_print(Ind, "\377yYou cannot go all in here.");
 				return;
 			}
 
 			if (Players[Ind]->martyr_timeout)
-				msg_print(Ind, "\377yThe heavens are not yet willing to accept your martyrium.");
+				msg_print(Ind, "\377yYou are not ready to go all in again.");
 			else
-				msg_print(Ind, "The heavens are willing to accept your martyrium.");
+				msg_print(Ind, "You are ready to go all in.");
 			return;
 		}
 #if defined(ENABLE_HELLKNIGHT) || defined(ENABLE_CPRIEST)
@@ -4725,7 +4725,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				msg_format(Ind, "\377oExample:  /subclass Jedi");
 				msg_print(Ind, "\377RWARNING: The experience penalty for subclassing is +200%!");
 				msg_print(Ind, "\377RWARNING: Each class contributes 2/3 of their skill ratios.");
-				msg_print(Ind, "\377RWARNING: Race mods are doubled! Maia cannot subclass.");
+				msg_print(Ind, "\377RWARNING: Race mods are doubled!");
 				msg_print(Ind, "\377xBETA: Your account must be very-privileged to test this feature!");
 				return;
 			}

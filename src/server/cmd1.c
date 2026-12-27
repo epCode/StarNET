@@ -6915,9 +6915,9 @@ void py_touch_zap_player(int Ind, int Ind2) {
 		/* force shield */
 		if (!p_ptr->death && (q_ptr->shield_opt & SHIELD_COUNTER)) {
 			aura_damage = damroll(q_ptr->shield_power_opt, q_ptr->shield_power_opt2);
-			msg_format(Ind, "You get bashed by a mystic shield for \377w%d\377w!", aura_damage);
+			msg_format(Ind, "You get bashed by an energy shield for \377w%d\377w!", aura_damage);
 			aura_damage = (aura_damage + PVP_AURA_DAM_REDUCTION - 1) / PVP_AURA_DAM_REDUCTION;
-			take_hit(Ind, aura_damage, "a mystic shield", Ind2);
+			take_hit(Ind, aura_damage, "an energy shield", Ind2);
 			handle_stuff(Ind);
 		}
 		/* fire shield */
@@ -7422,8 +7422,8 @@ bool player_can_enter(int Ind, u16b feature, bool comfortably) {
 		p_ptr->tim_wraithstep &= ~0xF0;
 		p_ptr->tim_wraith = 1;
 		p_ptr->redraw |= PR_BPR_WRAITH;
-		msg_format_near(Ind, "%s turns into a wraith!", p_ptr->name);
-		msg_print(Ind, "You turn into a wraith!");
+		msg_format_near(Ind, "%s fades into a phase field!", p_ptr->name);
+		msg_print(Ind, "You fade into a phase field!");
 		return(TRUE);
 	}
 
@@ -7511,19 +7511,19 @@ static void moved_player(int Ind, player_type *p_ptr, cave_type **zcave, int ox,
 				if (d_ptr->flags2 & DF2_IRON) {
 					msg_print(Ind, "\374\377oWARNING: \377yThe dark grey staircase indicates an 'Ironman' dungeon!");
 					msg_print(Ind, "\374\377y         That means that you cannot escape until you reach the bottom and");
-					msg_print(Ind, "\374\377y         read a datachip of word-of-recall there! Also, death is \377opermanent\377y!");
+					msg_print(Ind, "\374\377y         read a datachip of Speeder Recall there! Also, death is \377opermanent\377y!");
 					s_printf("warning_staircase_oneway(iron): %s\n", p_ptr->name);
 					p_ptr->warning_staircase_oneway = 1;
 				} else if (d_ptr->flags1 & DF1_NO_UP) {
 					msg_print(Ind, "\374\377oWARNING: \377yThe orange staircase indicates a 'No-up' dungeon!");
 					msg_print(Ind, "\374\377y         That means that you cannot take a staircase back up. You can");
-					msg_print(Ind, "\374\377y         only escape by reading a datachip of word-of-recall!");
+					msg_print(Ind, "\374\377y         only escape by reading a datachip of Speeder Recall!");
 					s_printf("warning_staircase_oneway(no_up): %s\n", p_ptr->name);
 					p_ptr->warning_staircase_oneway = 1;
 				} else if (d_ptr->flags1 & DF1_FORCE_DOWN) {
 					msg_print(Ind, "\374\377oWARNING: \377yThe light red staircase indicates a 'Force-down' dungeon!");
 					msg_print(Ind, "\374\377y         That means that you cannot escape until you reach the bottom and");
-					msg_print(Ind, "\374\377y         read a datachip of word-of-recall there!");
+					msg_print(Ind, "\374\377y         read a datachip of Speeder Recall there!");
 					s_printf("warning_staircase_oneway(force_down): %s\n", p_ptr->name);
 					p_ptr->warning_staircase_oneway = 1;
 				}

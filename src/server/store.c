@@ -7466,7 +7466,7 @@ void view_exploration_history(int Ind) {
 
  #ifdef DUNFOUND_REWARDS_NORMAL
 	if (!none && dun_total_normal - dun_total_normal_known)
-		fprintf(fff, "\377U    - The Mathom House heard rumours about further undiscovered dungeons! -\n");
+		fprintf(fff, "\377U    - People talk about more places out there that nobody has found yet! -\n");
  #endif
 
 	my_fclose(fff);

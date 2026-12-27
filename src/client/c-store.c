@@ -1043,7 +1043,7 @@ void c_store_prt_gold(void) {
 	/* 2024-07-09: Support up to 9 store actions in ba_info.txt maybe -> no empty spacer line between stock and gold? */
 	//spacer--;
 
-	prt("Credits Remaining: ", y + 16 + spacer, x);
+	prt("Credits left:  ", y + 16 + spacer, x);
 
 	if (c_cfg.colourize_bignum) colour_bignum(p_ptr->au, -1, out_val, 0, TRUE);
 	else sprintf(out_val, "%10d", p_ptr->au);

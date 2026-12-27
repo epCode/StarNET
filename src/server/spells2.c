@@ -1472,7 +1472,7 @@ void self_knowledge(int Ind) {
 #if 0
 	if (p_ptr->protgood) fprintf(fff, "You are protected from good.\n");
 #endif	// 0
-	if (p_ptr->shield) fprintf(fff, "You are protected by a mystic shield.\n");
+	if (p_ptr->shield) fprintf(fff, "You are protected by an energy shield.\n");
 	if (p_ptr->invuln) fprintf(fff, "You are temporarily invulnerable.\n");
 	if (p_ptr->confusing) fprintf(fff, "Your hands are glowing dull red.\n");
 	if (p_ptr->stunning) fprintf(fff, "Your hands are very heavy.\n");
@@ -4524,7 +4524,7 @@ static bool recharge_antiriad(int Ind, int item, int num) {
 	if (p_ptr->using_up_item < 0) return(FALSE); //paranoia
 	if (p_ptr->inventory[p_ptr->using_up_item].tval != TV_JUNK || p_ptr->inventory[p_ptr->using_up_item].sval != SV_ENERGY_CELL) return(FALSE); //paranoia?
 
-	msg_print(Ind, "The Sacred Armour of Antiriad is reenergized!");
+	msg_print(Ind, "The old battle armour is reenergized!");
 	inven_item_increase(Ind, p_ptr->using_up_item, -1);
 	inven_item_describe(Ind, p_ptr->using_up_item);
 	inven_item_optimize(Ind, p_ptr->using_up_item);
@@ -10033,7 +10033,7 @@ s16b mix_chemicals(int Ind, int item) {
 	switch (o2_ptr->tval) {
 	case TV_SCROLL:
 		if (o2_ptr->sval != SV_SCROLL_LIGHT && o2_ptr->sval != SV_SCROLL_FIRE) {
-			msg_print(Ind, "Only datachips of light or of fire can be used for ignition.");
+			msg_print(Ind, "Only datachips of Flare or Firebombing can be used for ignition.");
 			return(-1);
 		}
 	case TV_CHEMICAL: case TV_POTION: case TV_FLASK: break;

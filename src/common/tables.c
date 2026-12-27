@@ -430,67 +430,67 @@ magic_type innate_powers[128] = {
 };
 
 monster_spell_type monster_spells4[32] = {
-  {"Shriek", FALSE},
-  {"Stop powers", FALSE},
+  {"Alarm", FALSE},
+  {"Stop Powers", FALSE},
   {"XXX", TRUE},
   {"Fire Rocket", TRUE},
 
-  {"Arrow", TRUE},
-  {"Shot", TRUE},
-  {"Bolt", TRUE},
-  {"Missile", TRUE},
+  {"Dart", TRUE},
+  {"Stone Shot", TRUE},
+  {"Blaster Bolt", TRUE},
+  {"Rifle Bolt", TRUE},
 
-  {"Breathe Acid", TRUE},
-  {"Breathe Lightning", TRUE},
-  {"Breathe Fire", TRUE},
-  {"Breathe Cold", TRUE},
+  {"Spray Acid", TRUE},
+  {"Discharge Lightning", TRUE},
+  {"Spray Fire", TRUE},
+  {"Spray Cryo Gas", TRUE},
 
-  {"Breathe Poison", TRUE},
-  {"Breathe Radiation", TRUE},
-  {"Breathe Light", TRUE},
-  {"Breathe Darkness", TRUE},
+  {"Spray Poison", TRUE},
+  {"Radiation Wave", TRUE},
+  {"Blinding Flash", TRUE},
+  {"Smoke Cloud", TRUE},
 
-  {"Breathe Confusion", TRUE},
-  {"Breathe Sound", TRUE},
-  {"Breathe Plasma", TRUE},
-  {"Breathe Disruptor fire", TRUE},
+  {"Stun Gas Cloud", TRUE},
+  {"Sonic Roar", TRUE},
+  {"Flame Plasma", TRUE},
+  {"Disruptor Wave", TRUE},
 
-  {"Breathe Pulse", TRUE},
-  {"Breathe Time", TRUE},
-  {"Breathe Inertia", TRUE},
-  {"Breathe Gravity", TRUE},
+  {"Pulse Wave", TRUE},
+  {"Stasis Wave", TRUE},
+  {"Glue Spray", TRUE},
+  {"Gravity Wave", TRUE},
 
-  {"Breathe Shards", TRUE},
-  {"Breathe Plasma", TRUE},
-  {"Breathe Force", TRUE},
-  {"Breathe Energy", TRUE},
+  {"Shrapnel Blast", TRUE},
+  {"Flame Plasma", TRUE},
+  {"Shockwave", TRUE},
+  {"Energy Wave", TRUE},
 
-  {"Breathe Disintegration", TRUE},
-  {"Breathe Toxic Waste", TRUE},
-  {"Ghastly Moan", FALSE},
+  {"Disintegrate", TRUE},
+  {"Spray Toxic Waste", TRUE},
+  {"Horrible Moan", FALSE},
   {"Throw Boulder", TRUE},      /* "XXX", */
 };
 
 monster_spell_type monster_spells5[32] = {
-  {"Acid Ball", TRUE},
-  {"Lightning Ball", TRUE},
-  {"Fire Ball", TRUE},
-  {"Cold Ball", TRUE},
+  {"Acid Grenade", TRUE},
+  {"Ion Grenade", TRUE},
+  {"Fire Grenade", TRUE},
+  {"Cryo Grenade", TRUE},
 
-  {"Poison Ball", TRUE},
-  {"Radiation Ball", TRUE},
-  {"Water Ball", TRUE},
-  {"Energy Storm", TRUE},
+  {"Gas Grenade", TRUE},
+  {"Radiation Grenade", TRUE},
+  {"Water Burst", TRUE},
+  {"Thermal Detonator", TRUE},
 
-  {"Darkness Storm", TRUE},
+  {"Smoke Storm", TRUE},
   {"Drain Energy", TRUE},
   {"Mind Blast", TRUE},
   {"Brain Smash", TRUE},
 
-  {"Cause Wounds", TRUE},
+  {"Wound", TRUE},
   {"XXX", TRUE},
-  {"Toxic Waste Ball", TRUE},
-  {"Raw plasma", TRUE},
+  {"Toxic Grenade", TRUE},
+  {"Plasma Grenade", TRUE},
 
   {"Acid Bolt", TRUE},
   {"Lightning Bolt", TRUE},
@@ -504,7 +504,7 @@ monster_spell_type monster_spells5[32] = {
 
   {"Plasma Bolt", TRUE},
   {"Ice Bolt", TRUE},
-  {"Energy dart", TRUE},
+  {"Stun Dart", TRUE},
   {"Scare", TRUE},
 
   {"Blind", TRUE},
@@ -514,23 +514,23 @@ monster_spell_type monster_spells5[32] = {
 };
 
 monster_spell_type monster_spells6[32] = {
-  {"Haste Self", FALSE},
-  {"Hand of Doom", TRUE},
+  {"Adrenaline", FALSE},
+  {"Crushing Grip", TRUE},
   {"Heal", FALSE},
   {"XXX", TRUE},
 
-  {"Blink", FALSE},
-  {"Teleport", FALSE},
+  {"Dodge Away", FALSE},
+  {"Escape", FALSE},
   {"XXX", TRUE},
   {"XXX", TRUE},
 
-  {"Move To", TRUE},
-  {"Move Away", TRUE},
-  {"Move Level", FALSE},
+  {"Drag Closer", TRUE},
+  {"Throw Away", TRUE},
+  {"Change Floor", FALSE},
   {"XXX", TRUE},
 
-  {"Darkness", FALSE},
-  {"Trap Creation", FALSE},
+  {"Lights Out", FALSE},
+  {"Set Traps", FALSE},
   {"Cause Amnesia", TRUE},
   /* Summons follow, but players can't summon */
   {"XXX", TRUE},
@@ -565,22 +565,22 @@ monster_spell_type monster_spells0[32] = {
   {"XXX", TRUE},
   {"XXX", TRUE},
   {"XXX", TRUE},
-  {"Disruptor fire Bolt", TRUE},
+  {"Disruptor Bolt", TRUE},
 
-  {"Disruptor fire Ball", TRUE},
-  {"XXX", TRUE},
-  {"XXX", TRUE},
-  {"XXX", TRUE},
-
-  {"XXX", TRUE},
+  {"Disruptor Grenade", TRUE},
   {"XXX", TRUE},
   {"XXX", TRUE},
   {"XXX", TRUE},
 
   {"XXX", TRUE},
   {"XXX", TRUE},
-  {"Breathe Ice", TRUE},
-  {"Breathe Water", TRUE},
+  {"XXX", TRUE},
+  {"XXX", TRUE},
+
+  {"XXX", TRUE},
+  {"XXX", TRUE},
+  {"Ice Wave", TRUE},
+  {"Water Wave", TRUE},
 
   {"XXX", TRUE},
   {"XXX", TRUE},

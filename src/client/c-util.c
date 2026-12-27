@@ -7308,7 +7308,7 @@ Chain_Macro:
 						Term_putstr(5, l++, -1, TERM_GREEN, "Please enter a distinctive part of the stim's name or inscription.");
 						//Term_putstr(5, l++, -1, TERM_GREEN, "and pay attention to upper-case and lower-case letters!");
 						Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GCritical Wounds");
-						Term_putstr(5, l++, -1, TERM_GREEN, "if you want to inject a 'Stim of Cure Critical Wounds'.");
+						Term_putstr(5, l++, -1, TERM_GREEN, "if you want to inject a 'stim of Strong Bacta'.");
 						l += 3;
 						Term_putstr(5, l++, -1, TERM_L_GREEN, "Enter partial stim name or inscription:");
 						break;
@@ -7316,8 +7316,8 @@ Chain_Macro:
 					case mw_read:
 						Term_putstr(5, l++, -1, TERM_GREEN, "Please enter a distinctive part of the datachip's name or inscription.");
 						//Term_putstr(5, l++, -1, TERM_GREEN, "and pay attention to upper-case and lower-case letters!");
-						Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GPhase Door");
-						Term_putstr(5, l++, -1, TERM_GREEN, "if you want to read a 'Datachip of Phase Door'.");
+						Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GShort Hop");
+						Term_putstr(5, l++, -1, TERM_GREEN, "if you want to read a 'Datachip of Short Hop'.");
 						l += 3;
 						Term_putstr(5, l++, -1, TERM_L_GREEN, "Enter partial datachip name or inscription:");
 						should_wait = TRUE; /* recharge scrolls mostly; id/enchant scrolls.. */
@@ -7696,13 +7696,13 @@ Chain_Macro:
 						Term_putstr(5, l++, -1, TERM_GREEN, "inscription.");// and pay attention to upper-case and lower-case letters!");
 						switch (choice) {
 						case 'a': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GEnergy Da");
-							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Emitter of Energy dart'.");
+							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Emitter of Energy Darts'.");
 							break;
 						case 'b': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GTelep");
-							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Field generator of Transit'.");
+							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Field generator of Escape Routes'.");
 							break;
 						case 'c': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GTrap Loc");
-							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Module of Trap Location'.");
+							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Module of Trap Scanning'.");
 							break;
 						case 'd': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GLightn");
 							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Module of Lightning Bolts'.");
@@ -7920,7 +7920,7 @@ Chain_Macro:
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "a) reply to last incoming whisper                            :+:");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "b) repeat previous chat command or message                   :^P\\r");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "c) toggle AFK state                                          :/afk\\r");
-						Term_putstr(2, l++, -1, TERM_L_GREEN, "d) word-of-recall (datachip/module/holocron must be inscribed '@R')");
+						Term_putstr(2, l++, -1, TERM_L_GREEN, "d) Speeder Recall (datachip/module/holocron must be inscribed '@R')");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "e) cough (reduces sleep of monsters nearby)                  :/cough\\r");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "f) shout (breaks sleep of monsters nearby)                   :/shout\\r");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "g) shooting, power packs, trapping, throwing");
@@ -7974,9 +7974,9 @@ Chain_Macro:
 							while (TRUE) {
 								clear_from(ystart);
 								l = ystart + 2;
-								Term_putstr(1, l++, -1, TERM_GREEN, "Please choose a type of word-of-recall:");
+								Term_putstr(1, l++, -1, TERM_GREEN, "Please choose a type of Speeder Recall:");
 								l++;
-								Term_putstr(1, l++, -1, TERM_L_GREEN, "a) just basic word-of-recall (in to max depth / back out again)  :/rec\\r");
+								Term_putstr(1, l++, -1, TERM_L_GREEN, "a) just basic Speeder Recall (in to max depth / back out again)  :/rec\\r");
 								Term_putstr(1, l++, -1, TERM_L_GREEN, "b) recall to a specific, fixed depth (or back out again)         :/rec d\\r");
 								Term_putstr(1, l++, -1, TERM_L_GREEN, "c) world-travel recall, ie recall across the world surface       :/rec x y\\r");
 								Term_putstr(1, l++, -1, TERM_L_GREEN, "d) world-travel recall, specifically to Anchorhead, aka (32,32)        :/rec 32 32\\r");
@@ -13760,7 +13760,7 @@ void c_close_game(cptr reason) {
 		/* Dump */
 		else if ((k == 'f') || (k == 'F')) {
 			strnfmt(tmp, MAX_CHARS - 1, "%s.txt", cname);
-			if (get_string("Filename(you can post it to http://angband.oook.cz/): ", tmp, MAX_CHARS - 1)) {
+			if (get_string("Filename: ", tmp, MAX_CHARS - 1)) {
 				if (tmp[0] && (tmp[0] != ' ')) {
 					file_character(tmp, FALSE);
 					break;

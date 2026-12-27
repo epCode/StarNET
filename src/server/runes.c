@@ -211,7 +211,7 @@ void cast_rune_spell (int Ind, int dir) {
 
 			break;
 		default:
-			msg_print(Ind, "\377rTrying to use a non runic item.");
+			msg_print(Ind, "\377rTrying to use an item that is no component.");
 			msg_print(Ind, "\377rOr not yet implemented.");
 			return;
 			break;
@@ -359,7 +359,7 @@ void cast_rune_spell (int Ind, int dir) {
 						if (p_ptr->rune_IV) {
 							p_ptr->rune_IV = 0;
 							p_ptr->rune_num_of_buffs--;
-							what = "Half Heat vision power";
+							what = "Half heat vision";
 						/* Set */
 						} else {
 							p_ptr->rune_IV = 7;
@@ -374,7 +374,7 @@ void cast_rune_spell (int Ind, int dir) {
 						p_ptr->redraw |= PR_MAP;
 						break;
 					case SV_RUNE2_ARMAGEDDON:
-						what = "Highway to Hell";
+						what = "Highway to nowhere";
 						if (magik(50)) transform_level(Ind, FEAT_QUARTZ, rune_dmg);
 						else transform_level(Ind, FEAT_MAGMA, rune_dmg);
 						p_ptr->redraw |= PR_MAP;
@@ -386,7 +386,7 @@ void cast_rune_spell (int Ind, int dir) {
 			break;
 		}//CASE SV_RUNE1_SELF:
 		default:
-			msg_print(Ind, "\377rTrying to use a non runic item.");
+			msg_print(Ind, "\377rTrying to use an item that is no component.");
 			return;
 			break;
 	}

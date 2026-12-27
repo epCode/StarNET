@@ -2264,7 +2264,7 @@ void cmd_character(void) {
 			case 11: cmd_the_guide(3, 0, "Charisma (CHR)"); break;
 
 			case 12: cmd_the_guide(3, 0, "FIGHTING$$"); break;
-			case 13: cmd_the_guide(3, 0, "BOWS/THROW$$"); break;
+			case 13: cmd_the_guide(3, 0, "BLASTERS/THROW$$"); break;
 			case 14: cmd_the_guide(3, 0, "SAVING THROW$$"); break;
 			case 15: cmd_the_guide(3, 0, "STEALTH$$"); break;
 
@@ -2290,7 +2290,7 @@ void cmd_character(void) {
 		case 'f': case 'F':
 			/* Dump */
 			strnfmt(tmp, MAX_CHARS - 1, "%s.txt", cname);
-			if (get_string("Filename(you can post it to http://angband.oook.cz/): ", tmp, MAX_CHARS - 1)) {
+			if (get_string("Filename: ", tmp, MAX_CHARS - 1)) {
 				if (tmp[0] && (tmp[0] != ' ')) {
 					/* add '.ins' extension if not already existing */
 					if (strlen(tmp) > 4) {
@@ -2540,7 +2540,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 		else if (((!strcasecmp(buf, "form") || !strcasecmp(buf, "forms")) && p_ptr->pclass == CLASS_DRUID)||
 		    (my_strcasestr(buf, "form") && my_strcasestr(buf, "druid"))) {
 			init_search_type = 3;
-			strcpy(init_search_string, "Beast trainer forms");
+			strcpy(init_search_string, "Beast forms");
 		}
 		/* race / class stats tables */
 		else if (my_strcasestr(buf, "race") && my_strcasestr(buf, "tab")) {

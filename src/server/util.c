@@ -6382,7 +6382,7 @@ void toggle_afk(int Ind, char *msg)
 		/* Since Mark's mimic died in front of Minas XBM due to this.. - C. Blue */
 		if (p_ptr->tim_wraith) {
 			p_ptr->paging = 6;
-			msg_print(Ind, "\374\377RWARNING: Going AFK in wraithform is very dangerous because wraithform impairs auto-retaliation!");
+			msg_print(Ind, "\374\377RWARNING: Going AFK in a phase field is very dangerous because it impairs auto-retaliation!");
 		}
 	}
 
@@ -10141,8 +10141,8 @@ void grid_affects_player(int Ind, int ox, int oy) {
 #endif
 
 		if (p_ptr->tim_wraith) {
-			msg_format_near(Ind, "%s loses %s wraith powers.", p_ptr->name, p_ptr->male ? "his" : "her");
-			msg_print(Ind, "You lose your wraith powers.");
+			msg_format_near(Ind, "%s drops out of %s phase field.", p_ptr->name, p_ptr->male ? "his" : "her");
+			msg_print(Ind, "You drop out of the phase field.");
 
 			/* Automatically disable permanent wraith form (set_tim_wraith) */
 			p_ptr->tim_wraith = 0; //avoid duplicate message

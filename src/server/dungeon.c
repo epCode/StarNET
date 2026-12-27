@@ -664,7 +664,7 @@ static void sense_inventory(int Ind) {
 
 		if (!p_ptr->warning_id && (streq(feel, "good") || streq(feel, "excellent") || streq(feel, "special"))) {
 			msg_print(Ind, "\374\377yHINT: If you sense that an unknown item you found is 'good' or even better, make");
-			msg_print(Ind, "\374\377y      sure to identify it, eg with a \377oDatachip of Identify\377y from the chemist shop!");
+			msg_print(Ind, "\374\377y      sure to identify it, eg with a \377oDatachip of Analysis\377y from the chemist shop!");
 			s_printf("warning_id: %s\n", p_ptr->name);
 			p_ptr->warning_id = 1;
 		}
@@ -5921,7 +5921,7 @@ static bool process_player_end_aux(int Ind) {
 		(void)set_martyr(Ind, p_ptr->martyr - 1);
 	if (p_ptr->martyr_timeout) {
 		p_ptr->martyr_timeout--;
-		if (!p_ptr->martyr_timeout) msg_print(Ind, "\376The heavens are ready to accept your martyrium.");
+		if (!p_ptr->martyr_timeout) msg_print(Ind, "\376The stims are ready again. You can go all in once more.");
 	}
 #endif
 
@@ -6521,7 +6521,7 @@ static bool process_player_end_aux(int Ind) {
 			if (rand_int(2))
 			(void)do_dec_stat(Ind, rand_int(6), STAT_DEC_NORMAL);
 			else if (!p_ptr->keep_life) lose_exp(Ind, (p_ptr->exp / 100) * MON_DRAIN_LIFE);
-			/* take_xp_hit(Ind, 1 + p_ptr->lev / 5 + p_ptr->max_exp / 50000L, "an ancient foul curse", TRUE, TRUE, TRUE, 0); */
+			/* take_xp_hit(Ind, 1 + p_ptr->lev / 5 + p_ptr->max_exp / 50000L, "an old booby trap", TRUE, TRUE, TRUE, 0); */
 #else
 			(void)do_dec_stat(Ind, rand_int(6), STAT_DEC_NORMAL);
 #endif
@@ -6958,17 +6958,17 @@ static bool process_player_end_aux(int Ind) {
 		if (zcave[p_ptr->py][p_ptr->px].info & CAVE_STCK) {
 			p_ptr->tim_wraith = 0;
 			p_ptr->tim_wraithstep &= ~0x1; //hack: mark as normal wraithform, to distinguish from wraithstep
-			msg_print(Ind, "You lose your wraith powers.");
+			msg_print(Ind, "You drop out of the phase field.");
 			p_ptr->redraw |= PR_BPR_WRAITH;
-			msg_format_near(Ind, "%s loses %s wraith powers.", p_ptr->name, p_ptr->male ? "his":"her");
+			msg_format_near(Ind, "%s drops out of %s phase field.", p_ptr->name, p_ptr->male ? "his":"her");
 		}
 		/* No wraithform on NO_MAGIC levels - C. Blue */
 		else if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
 			p_ptr->tim_wraith = 0;
 			p_ptr->tim_wraithstep &= ~0x1; //hack: mark as normal wraithform, to distinguish from wraithstep
-			msg_print(Ind, "You lose your wraith powers.");
+			msg_print(Ind, "You drop out of the phase field.");
 			p_ptr->redraw |= PR_BPR_WRAITH;
-			msg_format_near(Ind, "%s loses %s wraith powers.", p_ptr->name, p_ptr->male ? "his":"her");
+			msg_format_near(Ind, "%s drops out of %s phase field.", p_ptr->name, p_ptr->male ? "his":"her");
 		}
 	}
 
@@ -7355,7 +7355,7 @@ static void process_player_end(int Ind) {
 					msg_print(Ind, "\376The maelstrom of plasma is ready to accept your sacrifice.");
 				else
 #endif
-				msg_print(Ind, "\376The heavens are ready to accept your martyrium.");
+				msg_print(Ind, "\376The stims are ready again. You can go all in once more.");
 			}
 		}
 
@@ -9916,7 +9916,7 @@ void process_player_change_wpos(int Ind) {
 				msg_print(Ind, "\374\377y    Warriors should try either a knife, electro-whip, spear or light mace.");
 				break;
 			case CLASS_PALADIN:
-				msg_print(Ind, "\374\377y    Temple Guards should try either a knife, electro-whip, spear or light mace.");
+				msg_print(Ind, "\374\377y    Temple Guards should try either a light lightsaber, knife, electro-whip or spear.");
 				break;
 #ifdef ENABLE_DEATHKNIGHT
 			case CLASS_DEATHKNIGHT:
@@ -9933,10 +9933,10 @@ void process_player_change_wpos(int Ind) {
 				msg_print(Ind, "\374\377y    Infiltrators should try either a knife, electro-whip, spear or light mace.");
 				break;
 			case CLASS_ROGUE:
-				msg_print(Ind, "\374\377y    Smugglers should try dual-wielding two knife or parrying knives.");
+				msg_print(Ind, "\374\377y    Smugglers should try dual-wielding two knives or parrying knives.");
 				break;
 			case CLASS_RANGER:
-				msg_print(Ind, "\374\377y    Bounty Hunters should try dual-wielding two knife or sword & knife.");
+				msg_print(Ind, "\374\377y    Bounty Hunters should try dual-wielding two knives or a blade and a knife.");
 				break;
 			}
 			s_printf("warning_bpr23: %s\n", p_ptr->name);
@@ -10063,7 +10063,7 @@ void process_player_change_wpos(int Ind) {
 				p_ptr->recall_pos.wy = p_ptr->wpos.wy;
 				//set_recall_timer(Ind, 1);
 				p_ptr->word_recall = 1;
-				msg_print(Ind, "\377yYou have sudden visions of a bawking chicken while being recalled!");
+				msg_print(Ind, "\377yYou think of a clucking chicken on the way!");
 			}
 		}
 	}
@@ -10103,7 +10103,7 @@ void process_player_change_wpos(int Ind) {
 				found_items = TRUE;
 		}
 		if (!found_items) {
-			msg_print(Ind, "\374\377yHINT: You can use datachips of \377Rword-of-recall\377y to move out of a dungeon");
+			msg_print(Ind, "\374\377yHINT: You can use datachips of \377RSpeeder Recall\377y to move out of a dungeon");
 			msg_print(Ind, "\374\377y      or back into it, making the tedious search for stairs obsolete!");
 			s_printf("warning_wor2: %s\n", p_ptr->name);
 		}
@@ -10111,8 +10111,8 @@ void process_player_change_wpos(int Ind) {
 	}
 
 	if (!p_ptr->warning_elder && p_ptr->wpos.wx == cfg.town_x && p_ptr->wpos.wy == cfg.town_y && p_ptr->wpos.wz == 0 && p_ptr->max_plv >= 5) {
-		msg_print(Ind, "\374\377yHINT: You can ask the town elder in Anchorhead from time to time about \"\377Uadvice\377y\"!");
-		msg_print(Ind, "\374\377y      Based on your level, skills, items she might have life-saving suggestions.");
+		msg_print(Ind, "\374\377yHINT: Old Huff, the moisture farmer in Anchorhead, has good \377Uadvice\377y for beginners.");
+		msg_print(Ind, "\374\377y      Walk into him to talk to him.");
 		s_printf("warning_elder: %s\n", p_ptr->name);
 		p_ptr->warning_elder = 1;
 	}

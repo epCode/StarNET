@@ -4099,6 +4099,9 @@ void init_firework_dungeon(void) {
 			/* exclude town dungeons? */
 			if (i == 4 || i == 26 || i == 24 || i == 17 || i == 18 || i == DI_PALACE)
 				continue;
+			/* other planets are a secret */
+			if (i == 6 || (i >= 28 && i <= 40))
+				continue;
 
 			d_ok_num++;
 			d_ok[d_ok_num] = i;

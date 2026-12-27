@@ -99,9 +99,9 @@ things up.
     Gadget Shop, 7 Black Market, 8 your home if you own one.
   * Put on everything you have ('w'), the glow rod too, and load a power pack:
     packs are worn, just like the blaster.
-  * Buy two stims of Bacta and a datachip of Transit. If you have credits
-    left, buy a datachip of Speeder Recall. It brings you from a dungeon to
-    town and back.
+  * Buy two or three stims of Light Bacta and a few datachips of Short Hop. If
+    you have credits left, buy a datachip of Speeder Recall. It brings you
+    from a dungeon to town and back.
   * The farm cellars below Anchorhead are the first dungeon. Look for the '>'
     and press '>' on it.
   * After each level press 'G' and spend your skill points. Pick two or three
@@ -114,8 +114,8 @@ things up.
 -------------------------------------------------------------------------------
 
   * Never fight at less than half of your health if you can leave.
-  * Datachips of Transit jump you a few steps, Teleportation far away. Always
-    carry both.
+  * A datachip of Short Hop jumps you a few steps, one of Escape Route takes
+    you far away. Always carry both.
   * Do not go down faster than your own level at the beginning.
   * Droids do not feel pain, do not sleep and do not bleed. Ion weapons and
     ion packs hurt them most.
@@ -178,7 +178,7 @@ When you leave a planet you land in Mos Eisley again.
   Endor                      levels  90 - 101   Commander Igar
   Kashyyyk                   levels  95 - 107   The Webweaver Queen
   Dagobah                    levels  95 - 107   The Great Dragonsnake
-  Geonosis                   levels 100 - 113   Karina the Great
+  Geonosis                   levels 100 - 113   Karin the Great
   Mustafar                   levels 105 - 117   The Grand Inquisitor
   Coruscant                  levels 110 - 121   Grand Admiral Thrawn
   Korriban                   levels 110 - 121   Darth Krayt
@@ -1037,8 +1037,7 @@ yours, you cannot use it yet. Items that you find are yours.
 Better items have a name after them, for example a blaster 'of Accuracy'.
 Legendary items exist only once, and the best ones are guarded by bosses.
 
-Sabotaged items are worse than they look. A datachip of Repair Sabotage can
-help.
+Sabotaged items are worse than they look. A datachip of Bug Removal can help.
 
 
 ===============================================================================
@@ -1095,10 +1094,10 @@ guard something special.
   Buried Shipwreck           levels  32 -  48   The Commander in Yellow
   The Underground Lake       levels  32 -  44   The Dianoga in the Water
   The Spice Den              levels  38 -  52   Ar-Phaz the Golden Baron
-  The Gladiator Pits         levels  40 -  55   Baphor
+  The Gladiator Pits         levels  40 -  55   Baff
   The Imperial Garrison      levels  45 -  66   Moff Jerjer
   The Tusken Stronghold      levels  50 -  62   T'ron
-  The Krayt Dragon Lair      levels  52 -  66   Smog the Golden
+  The Krayt Dragon Lair      levels  52 -  66   The Golden Krayt
   Inside the Sarlacc         levels  55 -  72   The Heart of the Sarlacc
   Jabba's Palace             levels  40 - 100   
 

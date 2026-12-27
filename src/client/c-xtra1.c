@@ -3605,11 +3605,11 @@ void display_player(int hist) {
 		else if (p_ptr->mode & MODE_NO_GHOST)
 			c_put_str(TERM_L_DARK, "Unworldly (one life)", y_rowmode, FIRST_COL);
 		else if (p_ptr->mode & MODE_HARD) {
-			if (p_ptr->lives == -1) c_put_str(TERM_SLATE, "Hard (extra hard, 3 lives)", y_rowmode, FIRST_COL);
-			else c_put_str(TERM_SLATE, format("Hard (extra hard, %d of 3 lives left)", p_ptr->lives), y_rowmode, FIRST_COL);
+			if (p_ptr->lives == -1) c_put_str(TERM_SLATE, "Hard (extra hard, 5 lives)", y_rowmode, FIRST_COL);
+			else c_put_str(TERM_SLATE, format("Hard (extra hard, %d of 5 lives left)", p_ptr->lives), y_rowmode, FIRST_COL);
 		} else {/* !(p_ptr->mode & MODE_MASK) aka MODE_NORMAL */
-			if (p_ptr->lives == -1) c_put_str(TERM_WHITE, "Normal (3 lives)", y_rowmode, FIRST_COL);
-			else c_put_str(TERM_WHITE, format("Normal (%d of 3 lives left)", p_ptr->lives), y_rowmode, FIRST_COL);
+			if (p_ptr->lives == -1) c_put_str(TERM_WHITE, "Normal (5 lives)", y_rowmode, FIRST_COL);
+			else c_put_str(TERM_WHITE, format("Normal (%d of 5 lives left)", p_ptr->lives), y_rowmode, FIRST_COL);
 		}
 
 		/* Age, Height, Weight, Social */
@@ -3710,7 +3710,7 @@ void display_player(int hist) {
 			desc = likert(p_ptr->skill_thn, 120, 0);
 			c_put_str(likert_color, desc, y_row3, 15);
 
-			put_str("Blasters/Throw  :", y_row3 + 1, 1);
+			put_str("Blasters    :", y_row3 + 1, 1);
 			desc = likert(p_ptr->skill_thb, 120, 0);
 			c_put_str(likert_color, desc, y_row3 + 1, 15);
 
@@ -3749,7 +3749,7 @@ void display_player(int hist) {
 			put_str("Shots/Round:", y_row3 + 1, 55);
 			c_put_str(TERM_L_GREEN, format("%d", p_ptr->num_fire), y_row3 + 1, 69);
 #if 0
-			put_str("Spells/Round:", y_row3 + 2, 55);
+			put_str("Powers/Round:", y_row3 + 2, 55);
 			c_put_str(TERM_L_GREEN, format("%d", p_ptr->num_spell), y_row3 + 2, 69);
 #endif
 			put_str("Infra-Vision:", y_row3 + 3, 55);
@@ -3804,7 +3804,7 @@ void display_player(int hist) {
 		} else {
 			prt_lnum("Exp to Adv.", exp_adv, y_row2 + 3, SECOND2_COL, TERM_L_GREEN);
 		}
-		prt_lnum("Gold (cr)  ", p_ptr->au, y_row2 + 4, SECOND2_COL, p_ptr->au < PY_MAX_GOLD ? TERM_L_GREEN : TERM_L_UMBER);
+		prt_lnum("Credits    ", p_ptr->au, y_row2 + 4, SECOND2_COL, p_ptr->au < PY_MAX_GOLD ? TERM_L_GREEN : TERM_L_UMBER);
 #ifndef NEW_COMPRESSED_DUMP_AC
  #ifdef HIDE_UNAVAILABLE_TRAIT
 		if (trait != 0)
@@ -4438,14 +4438,14 @@ void display_player(int hist) {
 			c_put_str(header_color[0][7], "Dark:", row++,  0);
 			c_put_str(header_color[0][8], "Soun:", row++,  0);
 			c_put_str(header_color[0][9], "Shrd:", row++,  0);
-			c_put_str(header_color[0][10], "Nexu:", row++,  0);
-			c_put_str(header_color[0][11], "Neth:", row++,  0);
+			c_put_str(header_color[0][10], "Puls:", row++,  0);
+			c_put_str(header_color[0][11], "Radi:", row++,  0);
 			c_put_str(header_color[0][12], "Conf:", row++,  0);
-			c_put_str(header_color[0][13], "Chao:", row++,  0);
-			c_put_str(header_color[0][14], "Dise:", row++,  0);
+			c_put_str(header_color[0][13], "Plas:", row++,  0);
+			c_put_str(header_color[0][14], "Disr:", row++,  0);
 			c_put_str(header_color[0][15], "Watr:", row++,  0);
 			c_put_str(header_color[0][16], "Time:", row++,  0);
-			c_put_str(header_color[0][17], "Energy:", row++,  0);
+			c_put_str(header_color[0][17], "Ener:", row++,  0);
 			c_put_str(header_color[0][18], "Mind:", row++,  0);
 
 			row = 1;
@@ -4459,7 +4459,7 @@ void display_player(int hist) {
 			c_put_str(header_color[1][7], "SInv:", row++,  20);
 			c_put_str(header_color[1][8], "Invs:", row++,  20);
 			c_put_str(header_color[1][9], "Refl:", row++,  20);
-			c_put_str(header_color[1][10], "Wrth:", row++,  20);
+			c_put_str(header_color[1][10], "Phas:", row++,  20);
 			c_put_str(header_color[1][11], "RgHP:", row++,  20);
 			c_put_str(header_color[1][12], "RgMP:", row++,  20);
 			c_put_str(header_color[1][13], "Food:", row++,  20);
@@ -4493,13 +4493,13 @@ void display_player(int hist) {
 			row = 1;
 			c_put_str(header_color[3][0], "Spid:", row++,  60);
 			c_put_str(header_color[3][1], "Anim:", row++,  60);
-			c_put_str(header_color[3][2], "Tuskens:", row++,  60);
-			c_put_str(header_color[3][3], "Trol:", row++,  60);
+			c_put_str(header_color[3][2], "Tusk:", row++,  60);
+			c_put_str(header_color[3][3], "Gamo:", row++,  60);
 			c_put_str(header_color[3][4], "Gian:", row++,  60);
-			c_put_str(header_color[3][5], "Drgn:", row++,  60);
-			c_put_str(header_color[3][6], "Demn:", row++,  60);
-			c_put_str(header_color[3][7], "Undd:", row++,  60);
-			c_put_str(header_color[3][8], "Villains:", row++,  60);
+			c_put_str(header_color[3][5], "Kray:", row++,  60);
+			c_put_str(header_color[3][6], "Impe:", row++,  60);
+			c_put_str(header_color[3][7], "Drds:", row++,  60);
+			c_put_str(header_color[3][8], "Evil:", row++,  60);
 			c_put_str(header_color[3][9], "Dgri:", row++,  60);
 			c_put_str(header_color[3][10], "Good:", row++,  60);
 			c_put_str(header_color[3][11], "Nonl:", row++,  60);
@@ -5050,12 +5050,12 @@ void display_player(int hist) {
 
 			c_put_str_vert(header_color[0][19 * 3 + 0], "Spid", (row = (row + 1) % 6), ++col + x_offset);
 			c_put_str_vert(header_color[0][19 * 3 + 1], "Anim", (row = (row + 1) % 6), ++col + x_offset);
-			c_put_str_vert(header_color[0][19 * 3 + 2], "Orcs", (row = (row + 1) % 6), ++col + x_offset);
-			c_put_str_vert(header_color[0][19 * 3 + 3], "Trol", (row = (row + 1) % 6), ++col + x_offset);
+			c_put_str_vert(header_color[0][19 * 3 + 2], "Tusk", (row = (row + 1) % 6), ++col + x_offset);
+			c_put_str_vert(header_color[0][19 * 3 + 3], "Gamo", (row = (row + 1) % 6), ++col + x_offset);
 			c_put_str_vert(header_color[0][19 * 3 + 4], "Gian", (row = (row + 1) % 6), ++col + x_offset);
-			c_put_str_vert(header_color[0][19 * 3 + 5], "Drgn", (row = (row + 1) % 6), ++col + x_offset);
-			c_put_str_vert(header_color[0][19 * 3 + 6], "Demn", (row = (row + 1) % 6), ++col + x_offset);
-			c_put_str_vert(header_color[0][19 * 3 + 7], "Undd", (row = (row + 1) % 6), ++col + x_offset);
+			c_put_str_vert(header_color[0][19 * 3 + 5], "Kray", (row = (row + 1) % 6), ++col + x_offset);
+			c_put_str_vert(header_color[0][19 * 3 + 6], "Impe", (row = (row + 1) % 6), ++col + x_offset);
+			c_put_str_vert(header_color[0][19 * 3 + 7], "Drds", (row = (row + 1) % 6), ++col + x_offset);
 			c_put_str_vert(header_color[0][19 * 3 + 8], "Evil", (row = (row + 1) % 6), ++col + x_offset);
 			c_put_str_vert(header_color[0][19 * 3 + 9], "Dgri", (row = (row + 1) % 6), ++col + x_offset);
 			c_put_str_vert(header_color[0][19 * 3 + 10], "Good", (row = (row + 1) % 6), ++col + x_offset);

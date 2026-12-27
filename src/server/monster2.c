@@ -2110,7 +2110,7 @@ static void sanity_blast(int Ind, int m_idx, bool necro) {
 		}
 #endif	// 0
 	}
-	else msg_print(Ind, "Your sanity is shaken by reading the Necronomicon!");
+	else msg_print(Ind, "Your sanity is shaken by what you read!");
 
 	if (randint(power) < p_ptr->skill_sav) { /* Mind blast */
 		if (!p_ptr->resist_conf)

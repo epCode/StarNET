@@ -21,7 +21,7 @@
  1. Press 'w' to put on each of your starting items. Load a power pack into your
     blaster by wearing it, too. Then put the light into your light slot.
  2. Look around with 'l' and at yourself with 'C'.
- 3. Buy a stim or two and a datachip of transit. Shops are the numbers.
+ 3. Buy a stim or two and a datachip of Short Hop. Shops are the numbers.
  4. The farm cellars start right outside of town, at the '>'. Go down with '>'.
  5. Fire at things with 'f' and then ' or Enter for a target. Or walk into them.
  6. Come back before you are dead. Read a datachip of Speeder Recall.

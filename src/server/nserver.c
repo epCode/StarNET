@@ -937,7 +937,7 @@ bool forbidden_name(char *cname) {
 
 	/* special death causes */
 	if (!strcmp(name, "insanity")) return(TRUE);
-	if (!strcmp(name, "divine wrath")) return(TRUE);
+	if (!strcmp(name, "a power surge")) return(TRUE);
 #ifdef ENABLE_MAIA
 	if (!strcmp(name, "indecisiveness")) return(TRUE);
 #endif
@@ -1545,7 +1545,7 @@ static void Delete_player(int Ind) {
 			cptr title = "";
 
 			if (p_ptr->admin_dm) title = p_ptr->male ? "Dungeon Master " : "Dungeon Mistress ";
-			else if (p_ptr->admin_wiz) title = "Dungeon Force user ";
+			else if (p_ptr->admin_wiz) title = "Dungeonmaster ";
 			else if (p_ptr->mode & MODE_PVP) title = "Gladiator ";
 			else if (p_ptr->total_winner) {
 				if (p_ptr->mode & (MODE_HARD | MODE_NO_GHOST))
@@ -1572,7 +1572,7 @@ static void Delete_player(int Ind) {
 			cptr title = "";
 
 			if (p_ptr->admin_dm) title = (p_ptr->male) ? "Dungeon Master " : "Dungeon Mistress ";
-			if (p_ptr->admin_wiz) title = "Dungeon Force user ";
+			if (p_ptr->admin_wiz) title = "Dungeonmaster ";
 #if 0 /* Don't show admins in the list!! Reenable this when 'quiet' flag got reworked into 'dm' flag or sth. */
 #ifdef TOMENET_WORLDS
 			world_player(p_ptr->id, p_ptr->name, FALSE, TRUE); /* last flag is 'quiet' mode -> no public msg */
@@ -4022,7 +4022,7 @@ static int Handle_login(int ind) {
 	/* Prepare title for possibly telling others about our new player (or admin) */
 	title = "";
 	if (p_ptr->admin_dm) title = (p_ptr->male) ? "Dungeon Master " : "Dungeon Mistress ";
-	else if (p_ptr->admin_wiz) title = "Dungeon Force user ";
+	else if (p_ptr->admin_wiz) title = "Dungeonmaster ";
 	else if (p_ptr->mode & MODE_PVP) title = "Gladiator ";
 	else if (p_ptr->total_winner) {
 		if (p_ptr->iron_winner) title = p_ptr->male ? "Iron Daimyo" : "Iron Daimyo";
@@ -7111,6 +7111,7 @@ int Send_depth(int Ind, struct worldpos *wpos) {
 			if (town[i].x == wpos->wx && town[i].y == wpos->wy) {
 				desc = town_profile[town[i].type].name;
 				/* Hack: 'Discover' the town, for Mathom's House's exploration history */
+				if (town[i].type == TOWN_BREE) town[i].flags |= TF_KNOWN; /* StarNET: everybody knows Anchorhead */
 				if (!(town[i].flags & TF_KNOWN) && !is_admin(p_ptr)) {
 #ifdef TOWNFOUND_REWARDS
 					object_type forge;
@@ -7175,7 +7176,7 @@ int Send_depth(int Ind, struct worldpos *wpos) {
  #if 1 /* Auto-pick it up? */
 					slot = inven_carry(Ind, &forge);
 					if (slot != -1 ) {
-						msg_format(Ind, "The Mathom House sends you a gift to support your exploration efforts!");
+						msg_format(Ind, "A mapmaker sends you a gift for the location.");
 						msg_format(Ind, "You have %s (%c).", o_name, index_to_label(slot));
 					}
  #else /* Just drop it at our feet? */

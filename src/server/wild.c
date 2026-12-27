@@ -5306,7 +5306,7 @@ void dunfound_reward(int Ind, dungeon_type *d_ptr) {
 		slot = inven_carry(Ind, &forge);
 		if (slot != -1 ) {
 			//msg_format(Ind, "You notice %s lying on the ground!", o_name);
-			msg_format(Ind, "The Mathom House sends you a gift to support your exploration efforts!");
+			msg_format(Ind, "A mapmaker sends you a gift for the location.");
 			msg_format(Ind, "You have %s (%c).", o_name, index_to_label(slot));
 		}
    #else /* Just drop it at our feet? */
@@ -5314,9 +5314,9 @@ void dunfound_reward(int Ind, dungeon_type *d_ptr) {
 		msg_format(Ind, "You notice %s lying on the ground!", o_name);
    #endif
   #else /* Monetary reward */
-		reward = dam_roll(4000, 50);
+		reward = 100 + d_ptr->baselevel * 75 + rand_int(50);
    #ifndef DUNFOUND_REWARDS_MONEY_DROP /* Auto-pick it up? */
-		msg_format(Ind, "The Mathom House sends %d credits to support your exploration efforts!", reward);
+		msg_format(Ind, "A mapmaker pays you %d credits for the location.", reward);
 		(void)gain_au(Ind, reward, FALSE, FALSE);
    #else
 		invcopy(&forge, lookup_kind(TV_GOLD, 1));
@@ -5361,7 +5361,7 @@ void dunfound_reward(int Ind, dungeon_type *d_ptr) {
 	slot = inven_carry(Ind, &forge);
 	if (slot != -1 ) {
 		//msg_format(Ind, "You notice %s lying on the ground!", o_name);
-		msg_format(Ind, "The Mathom House sends you a gift to support your exploration efforts!");
+		msg_format(Ind, "A mapmaker sends you a gift for the location.");
 		msg_format(Ind, "You have %s (%c).", o_name, index_to_label(slot));
 	}
   #else /* Just drop it at our feet? */
@@ -5372,9 +5372,10 @@ void dunfound_reward(int Ind, dungeon_type *d_ptr) {
 	//reward = 80646 * (1 + 30 / ((dun_total_normal - dun_total_normal_known + 1) / 2 + 0)); // scales from 242k (none of 27 found) to 2.5M (last two remaining of 27)
 	//reward = 67568 * (1 + 36 / (((dun_total_normal - dun_total_normal_known) * 2 + 1) / 3)); // scales from 203k (none of 27 found) to 2.5M (last two remaining of 27)
 	//reward = 55556 * (1 + 44 / (((dun_total_normal - dun_total_normal_known) * 5 + 1) / 6)); // scales from 167k (none of 27 found) to 2.5M (last two remaining of 27)
-	reward = 34247 * (1 + 72 / (((dun_total_normal - dun_total_normal_known) * 9 + 1) / 10)); // scales from 137k (none of 27 found) to 2.5M (last two remaining of 27)
+	/* StarNET: a small thank-you that fits the danger of the place */
+	reward = 100 + d_ptr->baselevel * 75 + rand_int(50);
   #ifndef DUNFOUND_REWARDS_MONEY_DROP /* Auto-pick it up? */
-	msg_format(Ind, "The Mathom House sends %d credits to support your exploration efforts!", reward);
+	msg_format(Ind, "A mapmaker pays you %d credits for the location.", reward);
 	(void)gain_au(Ind, reward, FALSE, FALSE);
   #else
 	invcopy(&forge, lookup_kind(TV_GOLD, 1));

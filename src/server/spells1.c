@@ -11214,7 +11214,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 	case GF_WRAITH_PLAYER:
 		if (fuzzy) msg_print(Ind, "You feel less constant!");
-		else msg_format(Ind, "%^s turns you into a wraith!", killer);
+		else msg_format(Ind, "%^s puts you into a phase field!", killer);
 		set_tim_wraith(Ind, dam);
 		dam = 0;
 		break;

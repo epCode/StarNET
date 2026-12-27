@@ -770,9 +770,9 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			if (q_ptr->admin_dm) {
 				if (q_ptr->male) fprintf(fff, "\377bDungeon Master ");
 				else fprintf(fff, "\377bDungeon Mistress ");
-			} else if (q_ptr->admin_wiz) fprintf(fff, "\377bDungeon Force user ");
+			} else if (q_ptr->admin_wiz) fprintf(fff, "\377bDungeonmaster ");
 			else if (q_ptr->mode & MODE_PVP) fprintf(fff, "\377%cGladiator ", COLOUR_MODE_PVP);
-			else if (q_ptr->ghost) fprintf(fff, "\377rGhost ");
+			else if (q_ptr->ghost) fprintf(fff, "\377rMed drone ");
 			else if (q_ptr->total_winner) {
 				fprintf(fff, "\377v%s ",
 				    q_ptr->iron_winner ? (q_ptr->male ? "Iron Daimyo" : "Iron Daimyo") :
@@ -906,9 +906,9 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			if (q_ptr->admin_dm) {
 				if (q_ptr->male) fprintf(fff, "\377bDungeon Master ");
 				else fprintf(fff, "\377bDungeon Mistress ");
-			} else if (q_ptr->admin_wiz) fprintf(fff, "\377bDungeon Force user ");
+			} else if (q_ptr->admin_wiz) fprintf(fff, "\377bDungeonmaster ");
 			else if (q_ptr->mode & MODE_PVP) fprintf(fff, "\377%cGladiator ", COLOUR_MODE_PVP);
-			else if (q_ptr->ghost) fprintf(fff, "\377rGhost ");
+			else if (q_ptr->ghost) fprintf(fff, "\377rMed drone ");
 			else if (q_ptr->total_winner) {
 				fprintf(fff, "\377v%s ",
 				    q_ptr->iron_winner ? (q_ptr->male ? "Iron Daimyo" : "Iron Daimyo") :
@@ -1455,16 +1455,16 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			case 4: if (q_ptr->male) fprintf(fff, "\377bDungeon Master\377U ");
 				else fprintf(fff, "\377bDungeon Mistress\377U ");
 				break; //Server Admin
-			case 5: if (q_ptr->male) fprintf(fff, "\377bDungeon Force user\377U ");
-				else fprintf(fff, "\377bDungeon Force user\377U ");
+			case 5: if (q_ptr->male) fprintf(fff, "\377bDungeonmaster\377U ");
+				else fprintf(fff, "\377bDungeonmaster\377U ");
 				break; //Server Admin
 			default: fprintf(fff, "%s",
-				    q_ptr->ghost ? "\377rGhost\377U " :
+				    q_ptr->ghost ? "\377rMed drone\377U " :
 				    (q_ptr->total_winner ?
 				    (q_ptr->iron_winner ? (q_ptr->male ? "\377DIron Daimyo" : "\377DIron Daimyo") :
 				    ((q_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) ?
-				    (q_ptr->male ? "\377vEmperor\377U " : "\377vEmpress\377U ") :
-				    (q_ptr->male ? "\377vKing\377U " : "\377vQueen\377U "))) :
+				    (q_ptr->male ? "\377vDaimyo\377U " : "\377vDaimyo\377U ") :
+				    (q_ptr->male ? "\377vDaimyo\377U " : "\377vDaimyo\377U "))) :
 				    (q_ptr->iron_winner ? "\377DIron Champion " :
 				    (q_ptr->male ? "Male " : "Female "))));
 				break;

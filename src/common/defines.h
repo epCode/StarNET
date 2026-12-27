@@ -197,8 +197,8 @@
 
 /* Maximum number of different characters one player account may hold - C. Blue */
 #define MAX_CHARS_PER_ACCOUNT	12
-#define MAX_DED_IDDC_CHARS	2	/* additional iddc-only characters (needs ALLOW_DED_IDDC_MODE) */
-#define MAX_DED_PVP_CHARS	1	/* additional pvp-only characters (needs ALLOW_DED_PVP_MODE) */
+#define MAX_DED_IDDC_CHARS	0	/* additional iddc-only characters (needs ALLOW_DED_IDDC_MODE) */
+#define MAX_DED_PVP_CHARS	0	/* additional pvp-only characters (needs ALLOW_DED_PVP_MODE) */
 
 #define C_ATTRIBUTES	6	/* Number of base stats: str, int, wis, con, dex, chr */
 

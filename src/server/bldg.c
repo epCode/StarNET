@@ -153,15 +153,15 @@ void show_building(int Ind, store_type *s_ptr) {
 				} else if (is_state(Ind, s_ptr, STORE_LIKED)) {
 					action_color = TERM_L_GREEN;
 					cost = ba_ptr->costs[STORE_LIKED];
-					strnfmt(buff, 20, "(%dgp)", cost);
+					strnfmt(buff, 20, "(%dcr)", cost);
 				} else if (is_state(Ind, s_ptr, STORE_HATED)) {
 					action_color = TERM_RED;
 					cost = ba_ptr->costs[STORE_HATED];
-					strnfmt(buff, 20, "(%dgp)", cost);
+					strnfmt(buff, 20, "(%dcr)", cost);
 				} else {
 					action_color = TERM_YELLOW;
 					cost = ba_ptr->costs[STORE_NORMAL];
-					strnfmt(buff, 20, "(%dgp)", cost);
+					strnfmt(buff, 20, "(%dcr)", cost);
 				}
 #else /* just use neutral white for everything? */
 				action_color = TERM_WHITE;
@@ -169,13 +169,13 @@ void show_building(int Ind, store_type *s_ptr) {
 					buff[0] = '\0';
 				} else if (is_state(Ind, s_ptr, STORE_LIKED)) {
 					cost = ba_ptr->costs[STORE_LIKED];
-					strnfmt(buff, 20, "(%dgp)", cost);
+					strnfmt(buff, 20, "(%dcr)", cost);
 				} else if (is_state(Ind, s_ptr, STORE_HATED)) {
 					cost = ba_ptr->costs[STORE_HATED];
-					strnfmt(buff, 20, "(%dgp)", cost);
+					strnfmt(buff, 20, "(%dcr)", cost);
 				} else {
 					cost = ba_ptr->costs[STORE_NORMAL];
-					strnfmt(buff, 20, "(%dgp)", cost);
+					strnfmt(buff, 20, "(%dcr)", cost);
 				}
 #endif
 			} else if (ba_ptr->action_restr == 1) {
@@ -191,7 +191,7 @@ void show_building(int Ind, store_type *s_ptr) {
 					action_color = TERM_WHITE;
 #endif
 					cost = ba_ptr->costs[STORE_LIKED];
-					strnfmt(buff, 20, "(%dgp)", cost);
+					strnfmt(buff, 20, "(%dcr)", cost);
 				} else if (is_state(Ind, s_ptr, STORE_HATED)) {
 					action_color = TERM_L_DARK;
 					strnfmt(buff, 20, "(closed)");
@@ -202,7 +202,7 @@ void show_building(int Ind, store_type *s_ptr) {
 					action_color = TERM_WHITE;
 #endif
 					cost = ba_ptr->costs[STORE_NORMAL];
-					strnfmt(buff, 20, "(%dgp)", cost);
+					strnfmt(buff, 20, "(%dcr)", cost);
 				}
 			} else {
 				if (is_state(Ind, s_ptr, STORE_LIKED) && (ba_ptr->costs[STORE_LIKED] == 0)) {
@@ -215,7 +215,7 @@ void show_building(int Ind, store_type *s_ptr) {
 					action_color = TERM_WHITE;
 #endif
 					cost = ba_ptr->costs[STORE_LIKED];
-					strnfmt(buff, 20, "(%dgp)", cost);
+					strnfmt(buff, 20, "(%dcr)", cost);
 				} else {
 					action_color = TERM_L_DARK;
 					strnfmt(buff, 20, "(closed)");
@@ -946,7 +946,7 @@ static bool inn_comm(int Ind, int cmd) {
 
 		/* Vampires rest during daytime */
 		if (vampire && night_surface) {
-			msg_print(Ind, "The rooms are available only at daylight for the Undeads.");
+			msg_print(Ind, "Droids can only recharge here at daylight.");
 			msg_print(Ind, NULL);
 			return(FALSE);
 		}
@@ -1547,7 +1547,7 @@ static bool repair_item(int Ind, int i, bool iac, u16b flags) {
 
 			t = gettown(Ind);
 			if (t != 1 && t != 3) {
-				msg_print(Ind, "\374'Hmm, this broken sword seems special..");
+				msg_print(Ind, "\374'Hmm, this broken blade seems special..");
 				msg_print(Ind, "\374 I have to admit it is beyond my abilities to repair this item!");
 				msg_print(Ind, "\374 You might try to find a famous Togruta smith in one of their cities.'");
 				return(FALSE);
@@ -1556,13 +1556,13 @@ static bool repair_item(int Ind, int i, bool iac, u16b flags) {
 			st_ptr = &town[t].townstore[p_ptr->store_num];
 			ot_ptr = &ow_info[st_ptr->owner];
 			if (!strstr(ow_name + ot_ptr->name, "Elf)")) {
-				msg_print(Ind, "\374'Hmm, I must admit it is beyond my ability to repair this sword.");
+				msg_print(Ind, "\374'Hmm, I must admit it is beyond my ability to repair this blade.");
 				msg_print(Ind, "\374 But fret not, you have come to the right place!");
 				msg_print(Ind, "\374 Just wait for a Togruta smith I share shifts with, to look at this.'");
 				return(FALSE);
 			}
 
-			msg_print(Ind, "'That is a quite special broken sword you have there!'");
+			msg_print(Ind, "'That is a quite special broken blade you have there!'");
 
 			/* Cost should be the a_info.txt cost diff between those two! [70000] */
 			Send_request_cfr(Ind, RID_REPAIR_WEAPON, format("'That'll cost %d cr to repair, accept?'", a_info[ART_ANDURIL].cost - a_info[ART_NARSIL].cost), 0);
@@ -1691,7 +1691,7 @@ bool repair_item_aux(int Ind, int i, bool iac) {
 #ifdef USE_SOUND_2010
 			sound(Ind, "store_repair", NULL, SFX_TYPE_MISC, FALSE);
 #endif
-			msg_format(Ind, "Your sword looks as good as new again!");
+			msg_format(Ind, "Your blade looks as good as new again!");
 
 			s_printf("BACT_REPAIR: %s reforged Narsil into Anduril\n", p_ptr->name);
 
@@ -2510,8 +2510,8 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 				p_ptr->chp -= 1000;
 				if (p_ptr->chp <= 0) p_ptr->chp = 1;
 			} else {
-				msg_print(Ind, "Hum .. you are NOT a DragonRider, "
-						"you need a krayt dragon to go between!");
+				msg_print(Ind, "Hum .. you are not a krayt rider, "
+						"you need a krayt dragon for that!");
 			}
 			break;
 #endif	// 0

@@ -3627,7 +3627,7 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_CASPANION:
 		return("door and trap destruction every 4..10 turns");
 	case ART_AVAVIR:
-		return("word of recall every 100..200 turns");
+		return("Speeder Recall every 100..200 turns");
 	case ART_TARATOL:
 		return("haste self (20+d20 turns) every 30..100+d50 turns");
 	case ART_ERIRIL:
@@ -3750,7 +3750,7 @@ cptr item_activation(object_type *o_ptr) {
 		return("healing and curing wasting sickness every 100..200 turns");
 	case ART_MARDRA:
 		//return("summon a dragonrider every 1000 turns");
-		return("banishing krayt dragons (100..130) every 500..1000 turns");
+		return("driving off krayt dragons (100..130) every 500..1000 turns");
 	case ART_PALANTIR_ITHIL:
 	case ART_PALANTIR_ORTHANC:
 		return("clairvoyance every 200..1000+d150 turns");
@@ -3798,7 +3798,7 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_HELLFIRE:
 		return("invoking baradium fire (400..600) every 30+d10 turns");
 	case ART_SPIRITSHARD:
-		return("turning into a wraith every 50..100+d50 turns");
+		return("phasing every 50..100+d50 turns");
 	case ART_PHASING:
 		return("opening the final gate to the Quiet Oasis every 1000 turns");
 	case ART_LEBOHAUM:
@@ -3838,7 +3838,7 @@ cptr item_activation(object_type *o_ptr) {
 	if (is_ego_p(o_ptr, EGO_NOLDOR))
 		return("detecting treasure every 5..20+d10 turns");
 	if (is_ego_p(o_ptr, EGO_SPECTRAL))
-		return("wraithform every 25..50+d50 turns");
+		return("phasing every 25..50+d50 turns");
 
 	if (is_ego_p(o_ptr, EGO_CLOAK_LORDLY_RES))
 		return("temporary resistance every 50..150+d20 turns");
@@ -3986,7 +3986,7 @@ cptr item_activation(object_type *o_ptr) {
 
 #if 0
 	if (o_ptr->tval == TV_PARCHMENT && o_ptr->sval == SV_PARCHMENT_DEATH)
-		return("Spiritual recall");
+		return("Recall");
 #endif
 
 	if (o_ptr->tval == TV_BOOK && is_custom_tome(o_ptr->sval))
@@ -4541,7 +4541,7 @@ static void output_ammo_dam(int Ind, FILE *fff, object_type *o_ptr, int mult, in
 }
 
 /*
- * Outputs the damage we do/would do with the current bow and this ammo
+ * Outputs the damage we do/would do with the current blaster and this ammo
  */
 /* TODO: tell something about boomerangs */
 static void display_ammo_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f1, u32b bow_f1) {
@@ -5296,7 +5296,7 @@ void observe_aux(int Ind, object_type *o_ptr) {
 	case TV_POLEARM:
 		msg_print(Ind, "\377s  It's a polearm."); break;
 	case TV_SWORD:
-		msg_print(Ind, "\377s  It's a sword-type weapon."); break;
+		msg_print(Ind, "\377s  It's a blade."); break;
 	case TV_AXE:
 		msg_print(Ind, "\377s  It's a lightsaber-type weapon."); break;
 	}
@@ -5804,7 +5804,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 			fprintf(fff, "\377GBaradium fire brand has been applied to it temporarily.\n");
 			break;
 		case TBRAND_VAMPIRIC:
-			fprintf(fff, "\377GVampirism brand has been applied to it temporarily.\n");
+			fprintf(fff, "\377GA life-draining coating has been applied to it temporarily.\n");
 			break;
 		//other brands are unused atm (possibly not fully implemented even)
 		}
@@ -5866,7 +5866,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	case TV_POLEARM:
 		fprintf(fff, "\377%cIt's a%s polearm%s.\377w\n", a, ca_ptr, timeleft); break;
 	case TV_SWORD:
-		fprintf(fff, "\377%cIt's a%s sword-type weapon%s.\377w\n", a, ca_ptr, timeleft); break;
+		fprintf(fff, "\377%cIt's a%s blade%s.\377w\n", a, ca_ptr, timeleft); break;
 	case TV_AXE:
 		fprintf(fff, "\377%cIt's a%s lightsaber-type weapon%s.\377w\n", a, ca_ptr, timeleft); break;
 	default:
@@ -6196,7 +6196,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	else {
 		if (f2 & TRAP2_AUTOMATIC_5) fprintf(fff, "It can rearm itself.\n");
 		if (f2 & TRAP2_AUTOMATIC_99) fprintf(fff, "It rearms itself.\n");
-		if (f2 & TRAP2_KILL_GHOST) fprintf(fff, "It can affect wraithed creatures too.\n");
+		if (f2 & TRAP2_KILL_GHOST) fprintf(fff, "It can hit phased creatures too.\n");
 		if (f2 & TRAP2_TELEPORT_TO) fprintf(fff, "It can move monsters to you.\n");
 		if (f2 & TRAP2_ONLY_DRAGON) fprintf(fff, "It can only be set off by krayt dragons.\n");
 		if (f2 & TRAP2_ONLY_DEMON) fprintf(fff, "It can only be set off by Imperials.\n");
@@ -6372,12 +6372,12 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	am = (am == INVEN_HEAD || am == INVEN_HANDS);
 	if (j >= k) switch (j) {
 		case 1: fprintf(fff, "\377oIts power is adverse to droids, draining your %s.\n", am ? "energy" : "health"); break;
-		case 2: //fprintf(fff, "\377oIts power is adverse to undead, preventing your %s from regenerating.\n", am ? "mana" : "health"); break;
+		case 2: //fprintf(fff, "\377oIts power is adverse to droids, preventing your %s from regenerating.\n", am ? "mana" : "health"); break;
 			fprintf(fff, "\377oIts power is adverse to droids, hampering your %s regeneration.\n", am ? "energy" : "health"); break;
 		}
 	else switch (k) {
 		case 1: fprintf(fff, "\377oIts power is adverse to Imperials, draining your %s.\n", am ? "energy" : "health"); break;
-		case 2: //fprintf(fff, "\377oIts power is adverse to demons, preventing your %s from regenerating.\n", am ? "mana" : "health"); break;
+		case 2: //fprintf(fff, "\377oIts power is adverse to Imperials, preventing your %s from regenerating.\n", am ? "mana" : "health"); break;
 			fprintf(fff, "\377oIts power is adverse to Imperials, hampering your %s regeneration.\n", am ? "energy" : "health"); break;
 	}
 

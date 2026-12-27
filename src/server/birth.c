@@ -1672,21 +1672,6 @@ static void player_outfit(int Ind) {
 		}
 	}
 
-	if (!strcmp(p_ptr->name, "Moltor")) {
-		invcopy(o_ptr, lookup_kind(TV_FOOD, SV_FOOD_PINT_OF_ALE));
-		o_ptr->name2 = EGO_BUDWEISER;	// Bud ;)
-		o_ptr->number = 9;
-		apply_magic_depth(0, o_ptr, -1, TRUE, TRUE, TRUE, FALSE, make_resf(p_ptr));
-		o_ptr->discount = 72;
-		o_ptr->owner = p_ptr->id;
-		o_ptr->mode = p_ptr->mode;
-		o_ptr->level = 1;
-		object_known(o_ptr);
-		object_aware(Ind, o_ptr);
-		o_ptr->ident |= ID_MENTAL;
-		(void)inven_carry(Ind, o_ptr);
-	}
-
 #if 0
  #ifdef TEST_SERVER
 	invcopy(o_ptr, lookup_kind(TV_POTION, SV_POTION_DEATH));

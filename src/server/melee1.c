@@ -3247,8 +3247,8 @@ bool make_attack_melee(int Ind, int m_idx) {
 					int d = damroll(p_ptr->shield_power_opt, p_ptr->shield_power_opt2);
 
 					if (r_idx == RI_MIRROR) d = (d * MIRROR_REDUCE_DAM_TAKEN_AURA + 99) / 100;
-					msg_format(Ind, "%^s gets bashed by your mystic shield!", m_name);
-					if (mon_take_hit(Ind, m_idx, d, &fear, " is bashed by your mystic shield")) {
+					msg_format(Ind, "%^s gets bashed by your energy shield!", m_name);
+					if (mon_take_hit(Ind, m_idx, d, &fear, " is bashed by your energy shield")) {
 						blinked = FALSE;
 						alive = FALSE;
 					}

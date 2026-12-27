@@ -4211,7 +4211,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 			if (Ind && !quiet_full) {
 				if (!quiet_borer && !p_ptr->warning_tunnel4 && o_ptr->k_idx && o_ptr->tval == TV_DIGGING) {
 					/* Don't display hint if digging tool is already so highly enchanted that it was probably done manually -> player seems to know */
-					if (o_ptr->to_h < 8 || o_ptr->to_d < 8) msg_print(Ind, "\374\377yHINT: Further strengthen your digging tool by enchanting it to-hit and to-dam!");
+					if (o_ptr->to_h < 8 || o_ptr->to_d < 8) msg_print(Ind, "\374\377yHINT: Further strengthen your digging tool by upgrading it to-hit and to-dam!");
 					s_printf("warning_tunnel4: %s\n", p_ptr->name);
 					p_ptr->warning_tunnel4 = 1;
 				}

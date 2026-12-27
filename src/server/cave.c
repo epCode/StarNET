@@ -840,11 +840,11 @@ void check_Morgoth(int Ind) {
 				else if (num_on_depth > 1) {
 					/* tell a message to the player */
 					if (p_ptr->total_winner) {
-						sprintf(msg, "\377sA hellish force drives you out of this dungeon!");
+						sprintf(msg, "\377sAn alarm drives you out of this dungeon!");
 						/* log */
 						s_printf("Morgoth recalled winner %s\n", p_ptr->name);
 					} else if (p_ptr->mode & MODE_PVP) {
-						sprintf(msg, "\377sA hellish force drives you out of this dungeon!");
+						sprintf(msg, "\377sAn alarm drives you out of this dungeon!");
 						/* log */
 						s_printf("Morgoth recalled MODE_PVP %s\n", p_ptr->name);
 					} else {
@@ -3238,7 +3238,7 @@ void map_info(int Ind, int y, int x, byte *ap, char32_t *cp, bool palanim) {
 				}
 			}
 
-			/* Hack to display "runes of warding" which are coloured by GF_TYPE */
+			/* Hack to display "shield markers" which are coloured by GF_TYPE */
 			/* Illusory wall masks everythink */
 			if ((cs_ptr = GetCS(c_ptr, CS_RUNE)) && c_ptr->feat != FEAT_ILLUS_WALL) {
 				/* PvP: Hide hostile rune unless detected */

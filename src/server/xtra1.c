@@ -1631,9 +1631,9 @@ void calc_mana(int Ind) {
 	if (p_ptr->old_cumber_helm != p_ptr->cumber_helm) {
 		/* Message */
 		if (p_ptr->cumber_helm)
-			msg_print(Ind, "\377oYour heavy headgear feels unsuitable for mindcrafting.");
+			msg_print(Ind, "\377oYour heavy headgear feels unsuitable for using the Force.");
 		else
-			msg_print(Ind, "\377gYour headgear feels more suitable for mindcrafting.");
+			msg_print(Ind, "\377gYour headgear feels more suitable for using the Force.");
 
 		/* Save it */
 		p_ptr->old_cumber_helm = p_ptr->cumber_helm;
@@ -5662,15 +5662,15 @@ void calc_boni(int Ind) {
 	/* Obtain the "hold" value */
 	hold = adj_str_hold[p_ptr->stat_ind[A_STR]];
 
-	/* Examine the "current bow" */
+	/* Examine the "current blaster" */
 	o_ptr = &p_ptr->inventory[INVEN_BOW];
 
 	/* Assume not heavy */
 	p_ptr->heavy_shoot = FALSE;
 
-	/* It is hard to carholdry a heavy bow */
+	/* It is hard to carholdry a heavy blaster */
 	if (o_ptr->k_idx && hold < o_ptr->weight / 10) {
-		/* Hard to wield a heavy bow */
+		/* Hard to wield a heavy blaster */
 		p_ptr->to_h += 2 * (hold - o_ptr->weight / 10);
 		p_ptr->dis_to_h += 2 * (hold - o_ptr->weight / 10);
 
@@ -6855,7 +6855,7 @@ void calc_boni(int Ind) {
 		p_ptr->old_heavy_shield = p_ptr->heavy_shield;
 	}
 
-	/* Take note when "heavy bow" changes */
+	/* Take note when "heavy blaster" changes */
 	if (p_ptr->old_heavy_shoot != p_ptr->heavy_shoot) {
 		/* Message */
 		if (p_ptr->heavy_shoot)
@@ -7634,7 +7634,7 @@ void calc_boni(int Ind) {
 				msg_print(Ind, "\374\377y    Warriors should try either a knife, electro-whip, spear or light mace.");
 				break;
 			case CLASS_PALADIN:
-				msg_print(Ind, "\374\377y    Temple Guards should try either a knife, electro-whip, spear or light mace.");
+				msg_print(Ind, "\374\377y    Temple Guards should try either a light lightsaber, knife, electro-whip or spear.");
 				break;
 #ifdef ENABLE_DEATHKNIGHT
 			case CLASS_DEATHKNIGHT:
@@ -7651,10 +7651,10 @@ void calc_boni(int Ind) {
 				msg_print(Ind, "\374\377y    Infiltrators should try either a knife, electro-whip, spear or light mace.");
 				break;
 			case CLASS_ROGUE:
-				msg_print(Ind, "\374\377y    Smugglers should try dual-wielding two knife or parrying knives.");
+				msg_print(Ind, "\374\377y    Smugglers should try dual-wielding two knives or parrying knives.");
 				break;
 			case CLASS_RANGER:
-				msg_print(Ind, "\374\377y    Bounty Hunters should try dual-wielding two knife or sword & knife.");
+				msg_print(Ind, "\374\377y    Bounty Hunters should try dual-wielding two knives or a blade and a knife.");
 				break;
 			}
 			s_printf("warning_bpr23: %s\n", p_ptr->name);
@@ -8647,7 +8647,7 @@ int start_global_event(int Ind, int getype, char *parm) {
 		strcpy(ge->title, "Arena Monster Challenge");
 		strcpy(ge->description[0], " During the duration of Anchorhead's Arena Monster Challenge, you just type  ");
 		strcpy(ge->description[1], format(" '\377U/evsign %d <Monster Name>\377w' and you'll have a chance to challenge  ", n + 1));
-		strcpy(ge->description[2], " it for an illusion death match in Anchorhead's upper Training Yard floor.  ");
+		strcpy(ge->description[2], " it for an illusion death match in Anchorhead's old yard.  ");
 		strcpy(ge->description[3], " Neither the monster nor you will really die in person, just illusions ");
 		strcpy(ge->description[4], " of you, created by the Force users of 'Arena Monster Challenge (tm)' will ");
 		strcpy(ge->description[5], " actually do the fighting. For the duration of the power it will seem  ");
@@ -8675,7 +8675,7 @@ int start_global_event(int Ind, int getype, char *parm) {
 		strcpy(ge->description[0], " Characters up to level 14 are eligible to sign up for this race for your life, ");
 		strcpy(ge->description[1], " through a labyrinth that is guarded by the Horned Reaper! Enforced rules are:  ");
 		strcpy(ge->description[2], "  \377yRunning, teleporting, healing, detection, maps and speed boni do NOT work.    ");
-		strcpy(ge->description[3], " You don't need any items for this event, except for a brass lantern which you  ");
+		strcpy(ge->description[3], " You don't need any items for this event, except for a fusion lantern which you  ");
 		strcpy(ge->description[4], " can buy from town store '\377U1\377w'. Your goal is to find one of the self-illuminated  ");
 		strcpy(ge->description[5], " escape beacons '\377G>\377w' (always at the center of a room, they are hard to miss) in  ");
 		strcpy(ge->description[6], " time before the horned reaper finds you or the dungeon is flooded with lava!   ");
@@ -8890,7 +8890,7 @@ void global_event_signup(int Ind, int n, cptr parm) {
 #else /* need to be in Bree or in the training tower? */
 		if (!in_bree(&p_ptr->wpos) && !in_trainingtower(&p_ptr->wpos)
 		    && !is_admin(p_ptr)) {
-			msg_print(Ind, "\377yYou have to be in Anchorhead or in the Training Yard to sign up for this event!");
+			msg_print(Ind, "\377yYou have to be in Anchorhead to sign up for this event!");
 #endif
 			return;
 		}
@@ -10842,7 +10842,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 
 		/* hack: allow ordering very specific spell scrolls */
 		strncpy(str2, str, 40);
-		if (!strncasecmp(str2, "spell crystals", 14)) {
+		if (!strncasecmp(str2, "Force crystals", 14)) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 18) {
 				strcpy(str2, str + 18);
@@ -10852,7 +10852,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 				return;
 				//*str2 = 0;
 			}
-		} else if (!strncasecmp(str2, "prayer scrolls", 14)) {
+		} else if (!strncasecmp(str2, "datachips", 14)) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 18) {
 				strcpy(str2, str + 18);
@@ -10862,7 +10862,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 				return;
 				//*str2 = 0;
 			}
-		} else if (!strncasecmp(str2, "spell scrolls", 13)) {
+		} else if (!strncasecmp(str2, "datachips", 13)) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 17) {
 				strcpy(str2, str + 17);
@@ -10872,7 +10872,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 				return;
 				//*str2 = 0;
 			}
-		} else if (!strncasecmp(str2, "spell crystal", 13)) {
+		} else if (!strncasecmp(str2, "Force crystal", 13)) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 17) {
 				strcpy(str2, str + 17);
@@ -10882,7 +10882,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 				return;
 				//*str2 = 0;
 			}
-		} else if (!strncasecmp(str2, "prayer scroll", 13)) {
+		} else if (!strncasecmp(str2, "datachip", 13)) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 17) {
 				strcpy(str2, str + 17);
@@ -10892,7 +10892,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 				return;
 				//*str2 = 0;
 			}
-		} else if (!strncasecmp(str2, "spell scroll", 12)) {
+		} else if (!strncasecmp(str2, "datachip", 12)) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 16) {
 				strcpy(str2, str + 16);
