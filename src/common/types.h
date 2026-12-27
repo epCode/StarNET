@@ -2793,6 +2793,23 @@ struct player_race {
  * Player class info
  */
 
+/* What a blaster does, apart from the usual item stats */
+typedef struct gun_type gun_type;
+struct gun_type {
+	byte sval;
+	byte mult;		/* Damage multiplier: this is the voltage */
+	byte drain;		/* Charges used up per shot */
+	byte shots;		/* Extra shots per turn */
+	byte range;		/* Range, or 0 for the usual one */
+};
+
+/* What a power pack holds */
+typedef struct pack_type pack_type;
+struct pack_type {
+	byte charges;		/* Charges in a fresh pack */
+	byte drain;		/* Percentage of the usual drain */
+};
+
 typedef struct player_class player_class;
 struct player_class {
 	cptr title;			/* Type of class */

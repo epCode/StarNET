@@ -42,65 +42,93 @@
  * Player race constants (hard-coded by save-files, arrays, etc)
  */
 #define RACE_HUMAN	0
-#define RACE_HALF_ELF	1
-#define RACE_ELF	2
-#define RACE_HOBBIT	3
-#define RACE_GNOME	4
-#define RACE_DWARF	5
-#define RACE_HALF_ORC	6
-#define RACE_HALF_TROLL	7
-#define RACE_DUNADAN	8
-#define RACE_HIGH_ELF	9
-#define RACE_YEEK	10
-#define RACE_GOBLIN	11
-#define RACE_ENT	12
-#define RACE_DRACONIAN	13
-#ifdef ENABLE_KOBOLD
- #define RACE_KOBOLD	14
- #define RACE_DARK_ELF	15
- #define RACE_VAMPIRE	16
- //#ifdef ENABLE_MAIA
- #define RACE_MAIA	17
- //#endif
-#else
- #define RACE_DARK_ELF	14
- #define RACE_VAMPIRE	15
- //#ifdef ENABLE_MAIA
- #define RACE_MAIA	16
- //#endif
-#endif
-/* (or simply replace all those defines with p_info.txt) */
+#define RACE_TWILEK	1
+#define RACE_TOGRUTA	2
+#define RACE_EWOK	3
+#define RACE_SULLUSTAN	4
+#define RACE_UGNAUGHT	5
+#define RACE_WEEQUAY	6
+#define RACE_GAMORREAN	7
+#define RACE_ZABRAK	8
+#define RACE_CHISS	9
+#define RACE_GUNGAN	10
+#define RACE_RODIAN	11
+#define RACE_WOOKIEE	12
+#define RACE_TRANDOSHAN	13
+#define RACE_JAWA	14
+#define RACE_UMBARAN	15
+#define RACE_DROID	16
+#define RACE_MIRALUKA	17
+
+/* TomeNET's names for the species that kept their special rules */
+#define RACE_HALF_ELF	RACE_TWILEK
+#define RACE_ELF	RACE_TOGRUTA
+#define RACE_HOBBIT	RACE_EWOK
+#define RACE_GNOME	RACE_SULLUSTAN
+#define RACE_DWARF	RACE_UGNAUGHT
+#define RACE_HALF_ORC	RACE_WEEQUAY
+#define RACE_HALF_TROLL	RACE_GAMORREAN
+#define RACE_DUNADAN	RACE_ZABRAK
+#define RACE_HIGH_ELF	RACE_CHISS
+#define RACE_YEEK	RACE_GUNGAN
+#define RACE_GOBLIN	RACE_RODIAN
+#define RACE_KOBOLD	RACE_JAWA
+#define RACE_DARK_ELF	RACE_UMBARAN
+
+/* Retired TomeNET races. No character can have these values, so the rules
+   that belong to them never apply. */
+#define RACE_ENT	200
+#define RACE_DRACONIAN	201
+#define RACE_VAMPIRE	202
+#define RACE_MAIA	203
+
 
 /*
  * Player class constants (hard-coded by save-files, arrays, etc)
  */
-#define CLASS_WARRIOR		0
-#define CLASS_MAGE		1
-#define CLASS_PRIEST		2
-#define CLASS_ROGUE		3
-#define CLASS_MIMIC		4
-#define CLASS_ARCHER		5
-#define CLASS_PALADIN		6
-#define CLASS_RANGER		7
+#define CLASS_SOLDIER		0
+#define CLASS_JEDI		1
+#define CLASS_SMUGGLER		3
+#define CLASS_INFILTRATOR	4
+#define CLASS_GUNSLINGER	5
+#define CLASS_TEMPLE_GUARD	6
+#define CLASS_BOUNTY_HUNTER	7
 #define CLASS_ADVENTURER	8
-//#define CLASS_BARD		9
-#define CLASS_DRUID		9
-#define CLASS_SHAMAN		10
-#define CLASS_RUNEMASTER	11
-#define CLASS_MINDCRAFTER	12
+#define CLASS_SPECIALIST	9
+#define CLASS_SITH		10
+#define CLASS_DEMOLITIONIST	11
+
+/* TomeNET's names for the classes that kept their special rules */
+#define CLASS_WARRIOR		CLASS_SOLDIER
+#define CLASS_MAGE		CLASS_JEDI
+#define CLASS_ROGUE		CLASS_SMUGGLER
+#define CLASS_MIMIC		CLASS_INFILTRATOR
+#define CLASS_ARCHER		CLASS_GUNSLINGER
+#define CLASS_PALADIN		CLASS_TEMPLE_GUARD
+#define CLASS_RANGER		CLASS_BOUNTY_HUNTER
+#define CLASS_RUNEMASTER	CLASS_DEMOLITIONIST
+
+/* Retired TomeNET classes. No character can have these values, so the rules
+   that belong to them never apply. */
+#define CLASS_PRIEST		200
+#define CLASS_DRUID		201
+#define CLASS_SHAMAN		202
+#define CLASS_MINDCRAFTER	203
 #ifdef ENABLE_DEATHKNIGHT
- #define CLASS_DEATHKNIGHT	13
-#endif
-#ifdef ENABLE_HELLKNIGHT
- #define CLASS_HELLKNIGHT	14
-#endif
-#ifdef ENABLE_CPRIEST
- #define CLASS_CPRIEST		15
+ #define CLASS_DEATHKNIGHT	204
+ #ifdef ENABLE_HELLKNIGHT
+  #define CLASS_HELLKNIGHT	205
+  #ifdef ENABLE_CPRIEST
+   #define CLASS_CPRIEST	206
+  #endif
+ #endif
 #endif
 
 
 /* for spell-casting */
-#define TRAIT_ENLIGHTENED	14	/* Maiar */
+#define TRAIT_JEDI_MASTER	14
+#define TRAIT_SITH_MASTER	15
+#define TRAIT_ENLIGHTENED	14
 #define TRAIT_CORRUPTED		15
 
 
@@ -151,6 +179,23 @@
 #define SKILL_CALMNESS		35
 #define SKILL_SWIM		36
 #define SKILL_MARTIAL_ARTS	37
+/* StarNET names for the skills */
+#define SKILL_PISTOL		8
+#define SKILL_RIFLE		9
+#define SKILL_HEAVY		10
+#define SKILL_SNIPER		38
+#define SKILL_SABER		47
+#define SKILL_FORCE_SPEED	48
+#define SKILL_TELEKINESIS	50
+#define SKILL_LIGHTNING		52
+#define SKILL_FORCE_SENSE	56
+#define SKILL_SITH_MASTERY	57
+#define SKILL_RAGE		58
+#define SKILL_MIND_TRICKS	59
+#define SKILL_CHOKE		60
+#define SKILL_PROTECTION	71
+#define SKILL_HEALING		72
+#define SKILL_JEDI_MASTERY	73
 #define SKILL_RICOCHET		38
 #define SKILL_BOOMERANG		39
 #define SKILL_TRAINING		40

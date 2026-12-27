@@ -9766,11 +9766,13 @@ static void cave_gen(struct worldpos *wpos, player_type *p_ptr) {
 		(void)alloc_monster(wpos, 0, TRUE);
 
 #ifdef ENABLE_MAIA
-	/* Force a pair of darkling and candlebearer when there is at least
-	 * one divine on level that needs it.
+	/* Place a Sith for a Jedi, or a Jedi for a Sith, who still has to
+	 * pass their trial.
 	 */
 	if (dun_lev >= (in_irondeepdive(wpos) ? 10 : 12) && dun_lev <= 20 &&
-	    p_ptr && p_ptr->prace == RACE_MAIA && !p_ptr->ptrait) {
+	    p_ptr && !p_ptr->ptrait && p_ptr->max_plv < 20 &&
+	    ((p_ptr->pclass == CLASS_JEDI && !p_ptr->r_killed[RI_DARKLING]) ||
+	    (p_ptr->pclass == CLASS_SITH && !p_ptr->r_killed[RI_CANDLEBEARER]))) {
 		//5 + randint(dun->row_rooms - 5), x1 = randint(dun->col_rooms - 5);
 		int tries = 2000;
 
@@ -9786,8 +9788,7 @@ static void cave_gen(struct worldpos *wpos, player_type *p_ptr) {
 			y = y1;
 		}
 
-		if (rand_int(2) == 1) place_monster_one(wpos, y, x, RI_CANDLEBEARER, FALSE, FALSE, FALSE, 0, 0);
-		else place_monster_one(wpos, y, x, RI_DARKLING, FALSE, FALSE, FALSE, 0, 0);
+		place_monster_one(wpos, y, x, p_ptr->pclass == CLASS_SITH ? RI_CANDLEBEARER : RI_DARKLING, FALSE, FALSE, FALSE, 0, 0);
 	}
 #endif
 

@@ -1103,7 +1103,7 @@ errr get_obj_num_prep(u32b resf) {
 		//force generation of a mage staff:
 		if ((resf & RESF_CONDF_MSTAFF) && tval != TV_MSTAFF) p = 0;
 		//force generation of a sling or sling-ammo, if generating a combat item at all
-		if ((resf & RESF_COND_SLING) && which_theme(tval) == TC_COMBAT && (tval != TV_BOW || sval != SV_SLING) && tval != TV_SHOT) p = 0;
+		if ((resf & RESF_COND_SLING) && which_theme(tval) == TC_COMBAT && (tval != TV_BOW || sval > SV_GUN_PISTOL_END) && tval != TV_SHOT) p = 0;
 		//force generation of a ranged weapon or ammo, if generating a combat item at all
 		if ((resf & RESF_COND_RANGED) && which_theme(tval) == TC_COMBAT && !is_ranged_weapon(tval) && !is_ammo(tval)) p = 0;
 		//force generation of a rune, if generating a magic item at all
@@ -1149,7 +1149,7 @@ errr get_obj_num_prep(u32b resf) {
 				else p = 10000;
 			}
 			if (resf & RESF_COND_SLING) { //force generation of a sling (or ammo)
-				if (tval != TV_BOW || sval != SV_SLING) p = 0;
+				if (tval != TV_BOW || sval > SV_GUN_PISTOL_END) p = 0;
 				else if (tval == TV_SHOT) p = 3000;
 				else p = 10000; //sling
 			}
@@ -1204,7 +1204,7 @@ errr get_obj_num_prep(u32b resf) {
 			}
 			//force generation of a sling or sling-ammo, if generating any weapon or ammo (note: focusses on ranged weapons when clearing)
 			if ((resf & RESF_COND_SLING) && (is_weapon(tval) || is_ammo(tval))) {
-				if ((tval != TV_BOW || sval != SV_SLING) && tval != TV_SHOT) p = 0;
+				if ((tval != TV_BOW || sval > SV_GUN_PISTOL_END) && tval != TV_SHOT) p = 0;
 				else if (tval == TV_SHOT) p = 10000;
 				else p = 10000; //sling
 			}
@@ -4117,6 +4117,8 @@ void object_absorb(int Ind, object_type *o_ptr, object_type *j_ptr) {
 	}
 
 	/* Add together the item counts */
+	if (o_ptr->tval == TV_SHOT) set_pack_charges(o_ptr, pack_charges(o_ptr) + pack_charges(j_ptr));
+	else
 	o_ptr->number = ((total < MAX_STACK_SIZE) ? total : (MAX_STACK_SIZE - 1));
 
 	/* ('Max') QoL hack for amassing empty bottles, mainly via keep_bottle option.
@@ -8267,7 +8269,8 @@ void place_object(int Ind, struct worldpos *wpos, int y, int x, bool good, bool 
 		case TV_SHOT:
 		case TV_ARROW:
 		case TV_BOLT:
-			forge.number = (forge.sval == SV_AMMO_MAGIC) ? 1 : damroll(6, 7);
+			/* Power packs last for many shots, so they come in small numbers */
+			forge.number = forge.sval == SV_PACK_EXPLOSIVE ? 1 : (forge.sval <= SV_PACK_STANDARD ? randint(3) : randint(2));
 			/* Stacks of ethereal ammo are smaller */
 			if (forge.name2 == EGO_ETHEREAL || forge.name2b == EGO_ETHEREAL) forge.number /= ETHEREAL_AMMO_REDUCTION;
 			if (!forge.number) forge.number = 1;
@@ -8413,7 +8416,7 @@ void place_object(int Ind, struct worldpos *wpos, int y, int x, bool good, bool 
 	if ((resf & RESF_COND_BLUNT) && forge.tval == TV_BLUNT) place_object_restrictor |= RESF_COND_BLUNT;
 	if ((resf & RESF_CONDF_NOSWORD) && is_melee_weapon(forge.tval) && forge.tval != TV_SWORD) place_object_restrictor |= RESF_CONDF_NOSWORD; //note: only melee weapons can clear this, not ranged weapons
 	if ((resf & RESF_CONDF_MSTAFF) && forge.tval == TV_MSTAFF) place_object_restrictor |= RESF_CONDF_MSTAFF;
-	if ((resf & RESF_COND_SLING) && forge.tval == TV_BOW && forge.sval == SV_SLING) place_object_restrictor |= RESF_COND_SLING; //note: sling ammo can't clear it, need an actual sling
+	if ((resf & RESF_COND_SLING) && forge.tval == TV_BOW && forge.sval <= SV_GUN_PISTOL_END) place_object_restrictor |= RESF_COND_SLING; //note: sling ammo can't clear it, need an actual sling
 #if 0
 	if ((resf & RESF_COND_RANGED) && is_ranged_weapon(forge.tval)) place_object_restrictor |= RESF_COND_RANGED; //note: ammo can't clear it, need a ranged weapon
 #else
@@ -8582,7 +8585,7 @@ void generate_object(int Ind, object_type *o_ptr, struct worldpos *wpos, bool go
 		case TV_SHOT:
 		case TV_ARROW:
 		case TV_BOLT:
-			o_ptr->number = (o_ptr->sval == SV_AMMO_MAGIC) ? 1 : damroll(6, 7);
+			o_ptr->number = o_ptr->sval == SV_PACK_EXPLOSIVE ? 1 : (o_ptr->sval <= SV_PACK_STANDARD ? randint(3) : randint(2));
 			/* Stacks of ethereal ammo are smaller */
 			if (o_ptr->name2 == EGO_ETHEREAL || o_ptr->name2b == EGO_ETHEREAL) o_ptr->number /= ETHEREAL_AMMO_REDUCTION;
 			if (!o_ptr->number) o_ptr->number = 1;
@@ -8982,9 +8985,10 @@ void create_reward(int Ind, object_type *o_ptr, int min_lv, int max_lv, bool gre
 	case 2: reward_tval = TV_BOW;
 		reward_maxweight = maxweight_ranged;
 		switch (ranged_choice) {
-		case 1: if (magik(50)) reward_sval = SV_SHORT_BOW; else reward_sval = SV_LONG_BOW; break;
-		case 2: if (magik(50) || maxweight_ranged < 200) reward_sval = SV_LIGHT_XBOW; else reward_sval = SV_HEAVY_XBOW; break;
-		case 3: reward_sval = SV_SLING; break;
+		/* a rifle, a heavy blaster or a pistol that fits the character's level */
+		case 1: reward_sval = p_ptr->lev >= 40 ? 32 : (p_ptr->lev >= 30 ? 28 : (p_ptr->lev >= 20 ? 26 : 22)); break;
+		case 2: reward_sval = p_ptr->lev >= 40 ? 46 : (p_ptr->lev >= 30 ? 44 : (p_ptr->lev >= 20 ? 42 : 40)); break;
+		case 3: reward_sval = p_ptr->lev >= 40 ? 17 : (p_ptr->lev >= 30 ? 12 : (p_ptr->lev >= 20 ? 9 : 5)); break;
 		case 4: reward_tval = TV_BOOMERANG; break;
 		}
 		break;
@@ -10991,6 +10995,12 @@ void divide_charged_item(object_type *onew_ptr, object_type *o_ptr, int amt) {
 	/* Paranoia */
 	if (o_ptr->number < amt) return;
 
+	/* The pack that is in use stays with the old stack, unless all of them go */
+	if (o_ptr->tval == TV_SHOT) {
+		if (onew_ptr) onew_ptr->pval2 = (amt < o_ptr->number) ? 0 : o_ptr->pval2;
+		return;
+	}
+
 	if (o_ptr->tval == TV_WAND
 #ifdef NEW_MDEV_STACKING
 	    || o_ptr->tval == TV_STAFF
@@ -12076,7 +12086,7 @@ void inven_carry_equip(int Ind, object_type *o_ptr) {
 		if (p_ptr->inventory[INVEN_BOW].tval) {
 			switch (o_ptr->tval) { /* No need to check INVEN_BOW for tval actually */
 			case TV_SHOT:
-				if (p_ptr->inventory[INVEN_BOW].sval != SV_SLING) return;
+				if (p_ptr->inventory[INVEN_BOW].tval != TV_BOW) return;
 				break;
 			case TV_ARROW:
 				if (p_ptr->inventory[INVEN_BOW].sval != SV_SHORT_BOW && p_ptr->inventory[INVEN_BOW].sval != SV_LONG_BOW) return;

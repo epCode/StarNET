@@ -3118,7 +3118,7 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 	case TV_BOLT:
 	case TV_ARROW:
 		/* Exploding arrow? */
-		if (o_ptr->pval != 0 && known) t = object_desc_str(t, " (exploding)");
+		if (o_ptr->pval != 0 && known && o_ptr->sval != SV_PACK_EXPLOSIVE) t = object_desc_str(t, " (exploding)");
 		/* No break, we want to continue the description */
 		__attribute__ ((fallthrough));
 
@@ -3137,6 +3137,15 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		t = object_desc_chr(t, 'd');
 		t = object_desc_num(t, o_ptr->ds);
 		t = object_desc_chr(t, p2);
+
+		/* How much is left in it? */
+		if (tval == TV_SHOT && o_ptr->number) {
+			t = object_desc_chr(t, ' ');
+			t = object_desc_chr(t, p1);
+			t = object_desc_num(t, pack_charges(o_ptr));
+			t = object_desc_str(t, pack_charges(o_ptr) == 1 ? " charge" : " charges");
+			t = object_desc_chr(t, p2);
+		}
 
 		/* All done */
 		break;
@@ -4580,8 +4589,8 @@ static void display_ammo_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f1,
 
 	switch (o_ptr->tval) {
 	case TV_SHOT:
-		if (ob_ptr->tval != TV_BOW || ob_ptr->sval != SV_SLING) {
-			fprintf(fff, "\n\377s(You need to have a sling equipped to calculate ammunition damage.)\n");
+		if (ob_ptr->tval != TV_BOW) {
+			fprintf(fff, "\n\377s(You need to have a blaster equipped to calculate the damage.)\n");
 			return;
 		}
 		break;
@@ -4673,27 +4682,9 @@ static void display_shooter_damage(int Ind, object_type *o_ptr, FILE *fff, u32b 
 	long tim_wraith = p_ptr->tim_wraith;
 
 
-	switch (o_ptr->sval) {
-	case SV_SLING:
-		if (oa_ptr->tval != TV_SHOT) {
-			fprintf(fff, "\n\377s(You need to have pebbles or shots in your quiver to calculate sling damage.)\n");
-			return;
-		}
-		break;
-	case SV_SHORT_BOW:
-	case SV_LONG_BOW:
-		if (oa_ptr->tval != TV_ARROW) {
-			fprintf(fff, "\n\377s(You need to have arrows equipped to calculate bow damage.)\n");
-			return;
-		}
-		break;
-	case SV_LIGHT_XBOW:
-	case SV_HEAVY_XBOW:
-		if (oa_ptr->tval != TV_BOLT) {
-			fprintf(fff, "\n\377s(You need to have bolts equipped to calculate crossbow damage.)\n");
-			return;
-		}
-		break;
+	if (oa_ptr->tval != TV_SHOT) {
+		fprintf(fff, "\n\377s(You need to have a power pack loaded to calculate the damage.)\n");
+		return;
 	}
 
 	/* swap hack */
@@ -6533,9 +6524,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 		byte chance, permille, vowel;
 
 		if (x_ptr->k_idx && x_ptr->tval == TV_BOW &&
-		    (((x_ptr->sval == SV_SHORT_BOW || x_ptr->sval == SV_LONG_BOW) && o_ptr->tval == TV_ARROW) ||
-		     ((x_ptr->sval == SV_LIGHT_XBOW || x_ptr->sval == SV_HEAVY_XBOW) && o_ptr->tval == TV_BOLT) ||
-		     (x_ptr->sval == SV_SLING && o_ptr->tval == TV_SHOT))) {
+		    o_ptr->tval == TV_SHOT) {
 			if ((x_ptr->ident & ID_MENTAL))
 				object_flags(x_ptr, &shooter_f1, &dummy, &dummy, &dummy, &dummy, &dummy, &dummy);
 			else {
@@ -7311,7 +7300,7 @@ int breakage_chance_with_skill(int Ind, object_type *o_ptr, byte *permille) {
 int get_archery_skill_from_ammo(object_type *o_ptr) {
 	if (o_ptr->tval == TV_ARROW) return(SKILL_BOW);
 	if (o_ptr->tval == TV_BOLT) return(SKILL_XBOW);
-	if (o_ptr->tval == TV_SHOT) return(SKILL_SLING);
+	if (o_ptr->tval == TV_SHOT) return(SKILL_PISTOL);
 	else return(-1);
 }
 

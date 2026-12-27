@@ -8423,30 +8423,16 @@ char random_colour() {
  */
 static int fletchery_items(int Ind, int type) {
 	player_type *p_ptr = Players[Ind];
-	object_type     *o_ptr;
+	object_type *o_ptr;
 	int i;
 
-	switch (type) {
-	case SKILL_BOW:
-	case SKILL_XBOW:
-		for (i = 0; i < INVEN_PACK; i++) {
-			o_ptr = &p_ptr->inventory[i];
-			if (!o_ptr->k_idx) continue;
-			if (!can_use_admin(Ind, o_ptr)) continue;
-			/* Broken Stick */
-			if (o_ptr->tval == TV_JUNK && o_ptr->sval == SV_WOODEN_STICK) return(i);
-			if (o_ptr->tval == TV_SKELETON) return(i);
-		}
-		break;
-	case SKILL_SLING:
-		for (i = 0; i < INVEN_PACK; i++) {
-			o_ptr = &p_ptr->inventory[i];
-			if (!o_ptr->k_idx) continue;
-			if (!can_use_admin(Ind, o_ptr)) continue;
-			/* Shards of Pottery */
-			if (o_ptr->tval == TV_JUNK && o_ptr->sval == SV_POTTERY) return(i);
-		}
-		break;
+	for (i = 0; i < INVEN_PACK; i++) {
+		o_ptr = &p_ptr->inventory[i];
+		if (!o_ptr->k_idx) continue;
+		if (!can_use_admin(Ind, o_ptr)) continue;
+		/* Bones, and scraps of pottery and wood */
+		if (o_ptr->tval == TV_SKELETON) return(i);
+		if (o_ptr->tval == TV_JUNK && (o_ptr->sval == SV_WOODEN_STICK || o_ptr->sval == SV_POTTERY)) return(i);
 	}
 
 	/* Failed */
@@ -8454,56 +8440,49 @@ static int fletchery_items(int Ind, int type) {
 }
 
 /* Dirty but useful macro */
-#define do_fletchery_aux() \
-	object_aware(Ind, q_ptr); \
-	object_known(q_ptr); \
-	if (tlev > 50) q_ptr->ident |= ID_MENTAL; \
-	apply_magic(&p_ptr->wpos, q_ptr, tlev, FALSE, get_skill(p_ptr, SKILL_ARCHERY) >= 20, (magik(tlev / 10)) ? TRUE : FALSE, FALSE, RESF_NOART); \
-	q_ptr->ident &= ~ID_CURSED; \
-	q_ptr->note = quark_add("handmade"); \
-	/* q_ptr->discount = 50 + 25 * rand_int(3); */ \
-	msg_print(Ind, "You make some ammo.")
-/*
-	apply_magic(&p_ptr->wpos, q_ptr, tlev, TRUE, get_skill(p_ptr, SKILL_ARCHERY) >= 20, (magik(tlev / 10)) ? TRUE : FALSE, FALSE, make_resf(p_ptr)); \
-	apply_magic(&p_ptr->wpos, q_ptr, tlev, TRUE, TRUE, (magik(tlev / 10)) ? TRUE : FALSE, FALSE, make_resf(p_ptr));
-*/
+/* Smugglers and Gunslingers build power packs out of whatever is lying around.
+   The better they are at it, the better the packs. */
+static void craft_power_packs(int Ind, int materials) {
+	player_type *p_ptr = Players[Ind];
+	int skill = get_skill(p_ptr, SKILL_ARCHERY), sval = SV_PACK_SCRAP, charges;
+	object_type forge, *q_ptr = &forge;
+
+	if (rand_int(60) < skill + 10) sval = SV_PACK_STANDARD;
+	if (skill >= 15 && magik(skill / 3)) switch (rand_int(skill >= 30 ? 7 : 4)) {
+		case 0: sval = SV_PACK_FOCUSED; break;
+		case 1: sval = SV_PACK_STUN; break;
+		case 2: sval = SV_PACK_ION; break;
+		case 3: sval = SV_PACK_HIGHCAP; break;
+		case 4: sval = SV_PACK_INCENDIARY; break;
+		case 5: sval = SV_PACK_CRYO; break;
+		case 6: sval = SV_PACK_OVERCHARGED; break;
+	}
+
+	invcopy(q_ptr, lookup_kind(TV_SHOT, sval));
+	/* Each piece of material is good for a couple of shots */
+	charges = materials * (8 + skill / 3 + randint(6));
+	if (sval != SV_PACK_SCRAP && charges < pack_capacity(q_ptr) / 2) charges = pack_capacity(q_ptr) / 2;
+	set_pack_charges(q_ptr, charges);
+
+	if (skill >= 20) {
+		q_ptr->to_h += rand_int(skill / 5 + 1);
+		q_ptr->to_d += rand_int(skill / 8 + 1);
+	}
+	object_aware(Ind, q_ptr);
+	object_known(q_ptr);
+	q_ptr->ident |= ID_MENTAL;
+	q_ptr->ident &= ~ID_CURSED;
+	q_ptr->note = quark_add("handmade");
+	q_ptr->iron_trade = p_ptr->iron_trade;
+	q_ptr->iron_turn = turn;
+	msg_format(Ind, "You put together %s.", q_ptr->number == 1 ? "a power pack" : "some power packs");
+	(void)inven_carry(Ind, q_ptr);
+}
 
 /* finish creating sling ammo dug from rubble */
 void create_sling_ammo_aux(int Ind) {
-	player_type *p_ptr = Players[Ind];
-	int tlev = get_skill_scale(p_ptr, SKILL_ARCHERY, 50) - 20
-		+ get_skill_scale(p_ptr, SKILL_SLING, 35);
-	object_type forge, *q_ptr;
-
-	/* S(he) is no longer afk */
-	//un_afk_idle(Ind);
-	p_ptr->current_create_sling_ammo = FALSE;
-
-	/* Get local object */
-	q_ptr = &forge;
-
-	/* Hack -- Give the player some bullets */
-	invcopy(q_ptr, lookup_kind(TV_SHOT, m_bonus(2, tlev)));
-	q_ptr->number = (byte)rand_range(15,30);
-	q_ptr->iron_trade = p_ptr->iron_trade;
-	q_ptr->iron_turn = turn;
-	do_fletchery_aux();
-
-	if (q_ptr->name2 == EGO_ETHEREAL || q_ptr->name2b == EGO_ETHEREAL) q_ptr->number /= ETHEREAL_AMMO_REDUCTION;
-
-	(void)inven_carry(Ind, q_ptr);
-
-	//p_ptr->update |= (PU_VIEW | PU_FLOW | PU_MON_LITE);
-	p_ptr->update |= (PU_VIEW | PU_FLOW);
-	p_ptr->window |= (PW_OVERHEAD);
-
-	p_ptr->energy -= level_speed(&p_ptr->wpos);
-#if 0 /* not happening anyway */
-	break_cloaking(Ind, 5);
-	break_shadow_running(Ind);
-	stop_precision(Ind);
-	stop_shooting_till_kill(Ind);
-#endif
+	Players[Ind]->current_create_sling_ammo = FALSE;
+	craft_power_packs(Ind, 2 + randint(2));
 }
 
 /*
@@ -8513,9 +8492,6 @@ void create_sling_ammo_aux(int Ind) {
 //void do_cmd_archer(void)
 void do_cmd_fletchery(int Ind) {
 	player_type *p_ptr = Players[Ind];
-	int ext = 0, tlev = 0, raw_materials, raw_amount;
-	//char ch;
-	object_type forge, *q_ptr;
 	int item;
 	cave_type **zcave;
 
@@ -8529,239 +8505,53 @@ void do_cmd_fletchery(int Ind) {
 		msg_print(Ind, "You are blind!");
 		return;
 	}
-	if (get_skill(p_ptr, SKILL_ARCHERY) < 10) {
-		msg_print(Ind, "You don't know how to craft ammo well.");
+	if ((p_ptr->pclass != CLASS_SMUGGLER && p_ptr->pclass != CLASS_GUNSLINGER) || get_skill(p_ptr, SKILL_ARCHERY) < 10) {
+		msg_print(Ind, "You don't know how to make power packs.");
 		return;
 	}
 
-	ext = get_archery_skill(p_ptr);
-	if (ext < 1) {
-		msg_print(Ind, "Sorry, you have to wield a launcher first.");
-		return;
-	}
-	if (ext == SKILL_BOOMERANG) {
-		msg_print(Ind, "You don't need ammo for boomerangs, naturally.");
-		return;
-	}
+	item = fletchery_items(Ind, 0);
+	if (item >= 0) {
+		int used = p_ptr->inventory[item].number;
 
+		/* S(he) is no longer afk */
+		un_afk_idle(Ind);
 
-	/* Prepare for object creation */
-
-	tlev = get_skill_scale(p_ptr, SKILL_ARCHERY, 50) - 20
-		+ get_skill_scale(p_ptr, ext, 35);
-
-	item = fletchery_items(Ind, ext);
-
-	/**********Create shots*********/
-	if (ext == SKILL_SLING) {
+		if (used > 10) used = 10;
+		/* bones are bigger than splinters */
+		craft_power_packs(Ind, p_ptr->inventory[item].tval == TV_SKELETON ? used * 2 : used);
+		inven_item_increase(Ind, item, -used);
+		inven_item_describe(Ind, item);
+		inven_item_optimize(Ind, item);
+	} else {
 		int x, y, dir;
-		cave_type *c_ptr;
-
-		if (item < 0) { //no item available? check for rubble then
-#if 0
-			/* Get the item (on the floor) */
-			else if (-item >= o_max)
-				return; /* item doesn't exist */
-			    q_ptr = &o_list[0 - item];
-#endif
 
 #ifdef ENABLE_OUNLIFE
-			/* Wraithstep gets auto-cancelled on forced interaction with solid environment */
-			if (p_ptr->tim_wraith && (p_ptr->tim_wraithstep & 0x1)) set_tim_wraith(Ind, 0);
+		/* Wraithstep gets auto-cancelled on forced interaction with solid environment */
+		if (p_ptr->tim_wraith && (p_ptr->tim_wraithstep & 0x1)) set_tim_wraith(Ind, 0);
 #endif
-
-			if (CANNOT_OPERATE_SPECTRAL) { /* Not in WRAITHFORM ^^ */
-				msg_print(Ind, "You can't pick up rubble in incorporeal form!");
-				return;
-			}
-			if (p_ptr->IDDC_logscum) {
-				msg_print(Ind, "\377RThis floor has become stale, take a staircase to move on!");
-				return;
-			}
-
-			for (dir = 1; dir <= 9; dir++) {
-				y = p_ptr->py + ddy[dir];
-				x = p_ptr->px + ddx[dir];
-				c_ptr = &zcave[y][x];
-				if (c_ptr->feat == FEAT_RUBBLE) {
-					/* new: actually tunnel through the rubble in order to craft ammo from it - C. Blue */
-
-					/* need this here since we abuse it to reset current_create_sling_ammo */
-					stop_precision(Ind);
-
-					/* start digging the rubble.. */
-					p_ptr->current_create_sling_ammo = TRUE;
-					fake_Receive_tunnel(Ind, dir);
-					return;
-				}
-			}
-			msg_print(Ind, "There are no appropriate materials available.");
+		if (CANNOT_OPERATE_SPECTRAL) {
+			msg_print(Ind, "Your hands pass right through the rubble!");
 			return;
 		}
-
-		/* Get the item (in the pack) */
-		q_ptr = &p_ptr->inventory[item];
-
-		/* S(he) is no longer afk */
-		un_afk_idle(Ind);
-
-		/* Remember amount of raw materials used for this */
-		raw_materials = q_ptr->number;
-		/* Prevent large pack overflow which results in much lost ammo */
-		if (raw_materials > 10) raw_materials = 10;
-
-		/* Get local object */
-		q_ptr = &forge;
-
-		/* Hack -- Give the player some arrows */
-		//q_ptr->number = (byte)rand_range(15,25);
-		invcopy(q_ptr, lookup_kind(TV_SHOT, SV_AMMO_LIGHT));
-		q_ptr->number = (p_ptr->inventory[item].weight * 2) / (q_ptr->weight + 1) + randint(5);
-		if (q_ptr->number >= MAX_STACK_SIZE) q_ptr->number = MAX_STACK_SIZE - 1;
-		raw_amount = q_ptr->number * raw_materials;
-		do_fletchery_aux();
-
-		if (item >= 0) {
-			inven_item_increase(Ind, item, -raw_materials);//, -1)
-			inven_item_describe(Ind, item);
-			inven_item_optimize(Ind, item);
-		} else {
-			floor_item_increase(0 - item, -raw_materials);//, -1)
-			floor_item_describe(0 - item);
-			floor_item_optimize(0 - item);
-		}
-
-		if (q_ptr->name2 == EGO_ETHEREAL || q_ptr->name2b == EGO_ETHEREAL) raw_amount /= ETHEREAL_AMMO_REDUCTION;
-		q_ptr->iron_trade = p_ptr->iron_trade;
-		q_ptr->iron_turn = turn;
-
-		while (raw_amount >= MAX_STACK_SIZE) {
-			q_ptr->number = MAX_STACK_SIZE - 1;
-			raw_amount -= MAX_STACK_SIZE - 1;
-			(void)inven_carry(Ind, q_ptr);
-		}
-		if (raw_amount) {
-			q_ptr->number = raw_amount;
-			(void)inven_carry(Ind, q_ptr);
-		}
-	}
-
-	/**********Create arrows*********/
-	else if (ext == SKILL_BOW) {
-		/* Get the item (in the pack) */
-		if (item >= 0) q_ptr = &p_ptr->inventory[item];
-		/* Get the item (on the floor) */
-		else {
-			msg_print(Ind, "You don't have appropriate materials.");
+		if (p_ptr->IDDC_logscum) {
+			msg_print(Ind, "\377RThis floor has become stale, take a staircase to move on!");
 			return;
-#if 0
-			if (-item >= o_max)
-				return; /* item doesn't exist */
-			q_ptr = &o_list[0 - item];
-#endif
 		}
+		/* Dig through rubble next to us and use the scrap in it */
+		for (dir = 1; dir <= 9; dir++) {
+			y = p_ptr->py + ddy[dir];
+			x = p_ptr->px + ddx[dir];
+			if (!in_bounds(y, x) || zcave[y][x].feat != FEAT_RUBBLE) continue;
 
-		/* S(he) is no longer afk */
-		un_afk_idle(Ind);
-
-		/* Remember amount of raw materials used for this */
-		raw_materials = q_ptr->number;
-		/* Prevent large pack overflow which results in much lost ammo */
-		if (raw_materials > 10) raw_materials = 10;
-
-		/* Get local object */
-		q_ptr = &forge;
-
-		/* Hack -- Give the player some arrows */
-		//q_ptr->number = (byte)rand_range(15,25);
-		invcopy(q_ptr, lookup_kind(TV_ARROW, m_bonus(1, tlev) + 1));
-		q_ptr->number = p_ptr->inventory[item].weight / q_ptr->weight + randint(5);
-		if (q_ptr->number >= MAX_STACK_SIZE) q_ptr->number = MAX_STACK_SIZE - 1;
-		raw_amount = q_ptr->number * raw_materials;
-		do_fletchery_aux();
-
-		if (item >= 0) {
-			inven_item_increase(Ind, item, -raw_materials);//, -1)
-			inven_item_describe(Ind, item);
-			inven_item_optimize(Ind, item);
-		} else {
-			floor_item_increase(0 - item, -raw_materials);//, -1)
-			floor_item_describe(0 - item);
-			floor_item_optimize(0 - item);
-		}
-
-		if (q_ptr->name2 == EGO_ETHEREAL || q_ptr->name2b == EGO_ETHEREAL) raw_amount /= ETHEREAL_AMMO_REDUCTION;
-		q_ptr->iron_trade = p_ptr->iron_trade;
-		q_ptr->iron_turn = turn;
-
-		while (raw_amount >= MAX_STACK_SIZE) {
-			q_ptr->number = MAX_STACK_SIZE - 1;
-			raw_amount -= MAX_STACK_SIZE - 1;
-			(void)inven_carry(Ind, q_ptr);
-		}
-		if (raw_amount) {
-			q_ptr->number = raw_amount;
-			(void)inven_carry(Ind, q_ptr);
-		}
-	}
-
-	/**********Create bolts*********/
-	else if (ext == SKILL_XBOW) {
-		/* Get the item (in the pack) */
-		if (item >= 0) q_ptr = &p_ptr->inventory[item];
-		/* Get the item (on the floor) */
-		else {
-			msg_print(Ind, "You don't have appropriate materials.");
+			/* need this here since we abuse it to reset current_create_sling_ammo */
+			stop_precision(Ind);
+			p_ptr->current_create_sling_ammo = TRUE;
+			fake_Receive_tunnel(Ind, dir);
 			return;
-#if 0
-			if (-item >= o_max)
-				return; /* item doesn't exist */
-			q_ptr = &o_list[0 - item];
-#endif
 		}
-
-		/* S(he) is no longer afk */
-		un_afk_idle(Ind);
-
-		/* Remember amount of raw materials used for this */
-		raw_materials = q_ptr->number;
-		/* Prevent large pack overflow which results in much lost ammo */
-		if (raw_materials > 10) raw_materials = 10;
-
-		/* Get local object */
-		q_ptr = &forge;
-
-		/* Hack -- Give the player some bolts */
-		invcopy(q_ptr, lookup_kind(TV_BOLT, m_bonus(1, tlev) + 1));
-		//q_ptr->number = (byte)rand_range(15,25);
-		q_ptr->number = p_ptr->inventory[item].weight / q_ptr->weight + randint(5);
-		if (q_ptr->number >= MAX_STACK_SIZE) q_ptr->number = MAX_STACK_SIZE - 1;
-		raw_amount = q_ptr->number * raw_materials;
-		do_fletchery_aux();
-
-		if (item >= 0) {
-			inven_item_increase(Ind, item, -raw_materials);//, -1)
-			inven_item_describe(Ind, item);
-			inven_item_optimize(Ind, item);
-		} else {
-			floor_item_increase(0 - item, -raw_materials);//, -1)
-			floor_item_describe(0 - item);
-			floor_item_optimize(0 - item);
-		}
-
-		if (q_ptr->name2 == EGO_ETHEREAL || q_ptr->name2b == EGO_ETHEREAL) raw_amount /= ETHEREAL_AMMO_REDUCTION;
-		q_ptr->iron_trade = p_ptr->iron_trade;
-		q_ptr->iron_turn = turn;
-
-		while (raw_amount >= MAX_STACK_SIZE) {
-			q_ptr->number = MAX_STACK_SIZE - 1;
-			raw_amount -= MAX_STACK_SIZE - 1;
-			(void)inven_carry(Ind, q_ptr);
-		}
-		if (raw_amount) {
-			q_ptr->number = raw_amount;
-			(void)inven_carry(Ind, q_ptr);
-		}
+		msg_print(Ind, "You need bones, scrap, or rubble right next to you.");
+		return;
 	}
 
 	p_ptr->energy -= level_speed(&p_ptr->wpos);

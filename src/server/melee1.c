@@ -375,7 +375,7 @@ static bool do_eat_item(int Ind, int m_idx) {
 				 * maximum timeouts or charges between those
 				 * stolen and those missed. -LM-
 				 */
-				if (is_magic_device(o_ptr->tval)) divide_charged_item(j_ptr, o_ptr, 1);
+				if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(j_ptr, o_ptr, 1);
 
 				/* Forget mark */
 				// j_ptr->marked = FALSE;
@@ -391,7 +391,7 @@ static bool do_eat_item(int Ind, int m_idx) {
 			} else questitem_d(o_ptr, o_ptr->number); /* quest items are not immune to stealing :) */
 		} else questitem_d(o_ptr, o_ptr->number); /* questors go poof */
 #else
-		if (is_magic_device(o_ptr->tval)) divide_charged_item(NULL, o_ptr, 1);
+		if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(NULL, o_ptr, 1);
 #endif	// MONSTER_INVENTORY
 
 		/* Steal the items */

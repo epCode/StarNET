@@ -259,19 +259,6 @@ end
 -- Can we cast the spell ?
 function is_ok_spell(i, s)
 	if get_level(i, s, 50, 0) == 0 then return nil end
-
-	if (s == FIREFLASH_I or s == FIREFLASH_II) and player.prace == RACE_VAMPIRE then
-		return nil
-	end
-	if player.admin_wiz == 0 and player.admin_dm == 0 then
-		if s == BLOODSACRIFICE and player.pclass ~= CLASS_HELLKNIGHT and player.pclass ~= CLASS_CPRIEST then
-			return nil
-		end
-		if (s == OREGEN or s == OUNLIFERES) and player.prace ~= RACE_VAMPIRE then
-			return nil
-		end
-	end
-
 	return 1
 end
 --New: Allow spells of identical name; use 'priority' to figure out which one is better
@@ -279,19 +266,6 @@ function is_ok_spell2(i, s)
 	local lev = get_level(i, s, 50, 0)
 
 	if lev == 0 then return nil end
-
-	if (s == FIREFLASH_I or s == FIREFLASH_II) and player.prace == RACE_VAMPIRE then
-		return nil
-	end
-	if player.admin_wiz == 0 and player.admin_dm == 0 then
-		if s == BLOODSACRIFICE and player.pclass ~= CLASS_HELLKNIGHT and player.pclass ~= CLASS_CPRIEST then
-			return nil
-		end
-		if (s == OREGEN or s == OUNLIFERES) and player.prace ~= RACE_VAMPIRE then
-			return nil
-		end
-	end
-
 	if __tmp_spells[s].priority then lev = lev + __tmp_spells[s].priority end
 
 	return lev
@@ -348,7 +322,7 @@ function get_power_name(s)
 	if check_affect(s, "piety", FALSE) then
 		return "piety"
 	else
-		return "mana"
+		return "energy"
 	end
 end
 
@@ -430,7 +404,7 @@ function print_book2(i, inven_slot, sval, spl)
 
 	__cur_inven_slot = -1
 
-	prt(format("   %-22s%-14s Level Cost Fail Info", "Name", "School"), 1, x)
+	prt(format("   %-22s%-14s Level Cost Fail Info", "Name", "Skill"), 1, x)
 	return y
 end
 
@@ -509,7 +483,7 @@ function print_custom_tome(i, inven_slot)
 
 	__cur_inven_slot = -1
 
-	prt(format("   %-22s%-14s Level Cost Fail Info", "Name", "School"), 1, x)
+	prt(format("   %-22s%-14s Level Cost Fail Info", "Name", "Skill"), 1, x)
 	return y
 end
 
@@ -563,7 +537,7 @@ function print_spell_chat(s, inven_slot)
 	end
 	sch_str = sch_str_lim(sch_str)
 
-	--format("   %-22s%-14s Level Cost Fail Info", "Name", "School")
+	--format("   %-22s%-14s Level Cost Fail Info", "Name", "Skill")
 	--c_msg_print(format("\255G%-22s%-16s %3d %4s %3d%s %s", spell(s).name, sch_str, lvl, get_mana(i, s, inven_slot), spell_chance(i, s, inven_slot), "%", __spell_info[s]()))
 	Send_msg(format("\255G%-22s%-16s %3d %4s %3d%s %s", spell(s).name, sch_str, lvl, get_mana(i, s, inven_slot), spell_chance(i, s, inven_slot), "%", __spell_info[s]()))
 end
@@ -743,6 +717,8 @@ function spell_chance(i, s, inven_slot)
 
 	s_ptr = spell(s)
 
+	if i ~= 0 then ply = players(i) else ply = player end
+
 	--hack: LIMIT_SPELLS uses top-level failrate here instead of worse one we had at lower level!
 	-- client-side (0) or server-side (>=1) ?
 	if i ~= 0 then
@@ -765,10 +741,10 @@ function spell_chance(i, s, inven_slot)
 		chance = 0
 	-- A new hack: "102" means greatly reduced fail chance (from 0 base fail chance) - C. Blue
 	elseif (s_ptr.fail == 102) then
-		chance = (lua_spell_chance(i, 0, lev, s_ptr.skill_level, get_mana(i, s, inven_slot), get_power(i, s), get_spell_stat(s)) + 5) / 6
+		chance = (lua_spell_chance(i, 0, lev, s_ptr.skill_level, get_mana(i, s, inven_slot), get_power(i, s), get_spell_stat(s, ply)) + 5) / 6
 	else
 		-- Extract the base spell failure rate
-		chance = lua_spell_chance(i, s_ptr.fail, lev, s_ptr.skill_level, get_mana(i, s, inven_slot), get_power(i, s), get_spell_stat(s))
+		chance = lua_spell_chance(i, s_ptr.fail, lev, s_ptr.skill_level, get_mana(i, s, inven_slot), get_power(i, s), get_spell_stat(s, ply))
 	end
 
 	__cur_inven_slot = __prev_inven_slot
@@ -811,7 +787,11 @@ function check_affect(s, name, default)
 end
 
 -- Returns the stat to use for the spell, INT by default
-function get_spell_stat(s)
+-- Jedi rely on their Wisdom, Sith on their cunning (Intelligence)
+function get_spell_stat(s, ply)
+	if ply then
+		if ply.pclass == CLASS_JEDI or ply.pclass == CLASS_TEMPLE_GUARD then return A_WIS end
+	end
 	if not __tmp_spells[s].stat then return A_INT
 	else return __tmp_spells[s].stat end
 end
@@ -834,7 +814,7 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 	-- No magic
 	if check_antimagic(i, get_spell_am(s)) == TRUE then
 --Next line is already in the server sources.
---		msg_print(i, "Your anti-magic field disrupts any magic attempts.")
+--		msg_print(i, "Your own resistance smothers the Force.")
 		local energy = level_speed(ply.wpos);
 		ply.energy = ply.energy - energy
 		return 1 --continue ftk
@@ -857,7 +837,7 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 		if (check_affect(s, "confusion")) and (ply.confused > 0) then
 			local energy = level_speed(ply.wpos);
 			ply.energy = ply.energy - energy
-			msg_print(i, "\255oYou are too confused!")
+			msg_print(i, "\255oYou are too confused to concentrate!")
 			return 0
 		end
 
@@ -874,7 +854,7 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 			--withdraw a little bit of energy just to prevent command-spam
 			ply.energy = ply.energy - energy / 3
 			--if (get_check2("You do not have enough "..get_power_name(s)..", do you want to try anyway?", FALSE) == FALSE) then return end
-			msg_print(i, "\255oYou do not have enough mana to cast "..spell(s).name..".")
+			msg_print(i, "\255oYou do not have enough energy for "..spell(s).name..".")
 			__cur_inven_slot = -1
 			return 0
 		end
@@ -896,7 +876,7 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 				if (mp_costr ~= 0 and randint(5) > mp_costr) then mp_cost = mp_cost + 1 end
 			end
 
-			msg_print(i, "You successfully cast the spell "..spell(s).name..".")
+			msg_print(i, "You use "..spell(s).name..".")
 
 			-- Reduce mana BEFORE casting the spell, for Necromancy to work effectively:
 			-- If the monster dies, MP should not get refunded before the spell cost was actually deducted.
@@ -920,7 +900,7 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 			if (flush_failure) then flush() end
 ]]
 
-			msg_print(i, "\255yYou failed to get the spell "..spell(s).name.." off!")
+			msg_print(i, "\255yYou lose your focus. "..spell(s).name.." fizzles out!")
 
 			-- Reduce mana
 			adjust_power(i, s, -get_mana(i, s, other.book))
@@ -992,17 +972,13 @@ function get_spellbook_name_colour(i)
 	local s
 
 	s = __spell_school[i][1]
-	-- green for priests
-	if (s >= SCHOOL_HOFFENSE and s <= SCHOOL_HSUPPORT) then return TERM_GREEN end
-	-- light green for druids
-	if (s == SCHOOL_DRUID_ARCANE or s == SCHOOL_DRUID_PHYSICAL) then return TERM_L_GREEN end
-	-- orange for astral tome
-	if (s == SCHOOL_ASTRAL) then return TERM_ORANGE end
-	-- yellow for mindcrafters
-	if (s >= SCHOOL_PPOWER and s <= SCHOOL_MINTRUSION) then return TERM_YELLOW end
-	-- blue for occult
-	if (s >= SCHOOL_OSHADOW and s <= SCHOOL_OUNLIFE) then return TERM_BLUE end
-	-- light blue for the rest (istari schools)
+	-- green for the light side
+	if (s == SCHOOL_HEALING or s == SCHOOL_PROTECTION) then return TERM_L_GREEN end
+	-- red for the dark side
+	if (s == SCHOOL_LIGHTNING or s == SCHOOL_CHOKE or s == SCHOOL_RAGE) then return TERM_L_RED end
+	-- yellow for the masters
+	if (s == SCHOOL_JEDI_MASTERY or s == SCHOOL_SITH_MASTERY) then return TERM_YELLOW end
+	-- light blue for what both sides share
 	return TERM_L_BLUE
 end
 

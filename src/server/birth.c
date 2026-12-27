@@ -1269,7 +1269,7 @@ static void player_wipe(int Ind) {
  * If { 0, 0} or other 'illigal' item, one random item from bard_init
  * will be given instead.	- Jir -
  */
-#define STARTER_ITEMS 6
+#define STARTER_ITEMS 8
 static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 	/* Format: { amount, tval, sval, bpval, pval }.
 	   tval 255, sval 255 -> unused slot (no item).
@@ -1278,263 +1278,327 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 	    the actual SV_SWORD_xxx values then are also placeholders and used to distinguish the classes. - C. Blue */
 
 	{ /* Normal body */
-		{ /* Warrior */
+		{ /* Soldier */
 			{ 1, TV_SWORD, SV_BROAD_SWORD, 0, 0 },
-			{ 1, TV_HARD_ARMOR, SV_CHAIN_MAIL, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_BERSERK_STRENGTH, 0, 0},
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Mage */
-			{ 1, TV_BOOK, 50, 0, 0},
-			{ 1, TV_MSTAFF, SV_MSTAFF, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_ROBE, 0, 0 },
-			{ 1, TV_WAND, SV_WAND_MAGIC_MISSILE, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Priest */
-			//{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_HHEALING */
-			{ 1, TV_BOOK, 56, 0, 0 },
-			{ 1, TV_BLUNT, SV_MACE, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_HEALING, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_FROCK, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Rogue */
-			//{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* Spellbook of Phase Door */
-			{ 1, TV_SWORD, SV_MAIN_GAUCHE, 0, 0 },
-			{ 1, TV_SWORD, SV_DAGGER, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_SOFT_LEATHER_ARMOR, 0, 0 },
-			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
-			{ 30, TV_SHOT, SV_AMMO_LIGHT, 0, 0 },//trapkit ammo in this case
-			{ 3, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
-		}, { /* Mimic */
-			{ 1, TV_SWORD, SV_TULWAR, 0, 0 },
-			{ 1, TV_HARD_ARMOR, SV_CHAIN_MAIL, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_CURE_SERIOUS, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_SELF_KNOWLEDGE, 0, 0 },
-			{ 1, TV_RING, SV_RING_POLYMORPH, 0, 0 }, /* to forge it and sell a form^^ */
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Archer */
-			{ 1, TV_BOW, SV_LONG_BOW, 0, 0 },
-			{ 35, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Paladin */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_HBLESSING -> __lua_HDELFEAR */
-			{ 1, TV_BLUNT, SV_WAR_HAMMER, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
-			{ 1, TV_SCROLL, SV_SCROLL_PROTECTION_FROM_EVIL, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Ranger */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_HEALING_I */
-			{ 1, TV_SWORD, SV_LONG_SWORD, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
-			{ 1, TV_BOW, SV_LONG_BOW, 0, 0 },
-			{ 35, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },
-			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
-		}, { /* Adventurer */
-			{ 1, TV_SWORD, SV_SHORT_SWORD, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_HARD_LEATHER_ARMOR, 0, 0 },
-			{ 3, TV_SCROLL, SV_SCROLL_MAPPING, 0, 0 },
-			{ 1, TV_BOW, SV_SLING, 0, 0 },
-			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
-			{ 25, TV_SHOT, SV_AMMO_LIGHT, 0, 0 },
-			//{ 1, TV_POTION, SV_POTION_SLOW_POISON, 0, 0 },
-		}, { /* Druid */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_FOCUS */
-			{ 1, TV_POTION, SV_POTION_CURE_POISON, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_CURE_CRITICAL, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_INVIS, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_GOWN, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Shaman */
-			{ 1, TV_SOFT_ARMOR, SV_ROBE, 0, 0 },
-			{ 1, TV_BOOK, 61, 0, 0 },
-			{ 1, TV_AMULET, SV_AMULET_INFRA, 3, 0 },
-			{ 1, TV_POTION, SV_POTION_CURE_POISON, 0, 0 },
-			{ 1, TV_SWORD, SV_SHADOW_BLADE, 0, 0 }, /* just a placeholder! */
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Runemaster */
-			{ 1, TV_SWORD, SV_DAGGER, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_SOFT_LEATHER_ARMOR, 0, 0 },
-			{ 1, TV_STAFF, SV_STAFF_DETECT_GOLD, 0, 0 },
-			{ 1, TV_DIGGING, SV_SHOVEL, 1, 1 },
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Mindcrafter */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 },/* __lua_MSCARE */
-			{ 1, TV_SWORD, SV_RAPIER, 0, 0 },//TV_SABRE didn't give 2 bpr w/ min recomm stats, and they are so similar, so what gives
-			{ 1, TV_SOFT_ARMOR, SV_HARD_LEATHER_ARMOR, 0, 0 },
-			{ 1, TV_SCROLL, SV_SCROLL_TELEPORT, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		},
-#ifdef ENABLE_DEATHKNIGHT
-		{ /* Death Knight (Vampire Paladin) */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_OFEAR */
-			{ 1, TV_SWORD, SV_LONG_SWORD, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
-			{ 1, TV_SCROLL, SV_SCROLL_DARKNESS, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		},
-#endif
-#ifdef ENABLE_HELLKNIGHT
-		{ /* Hell Knight (Corrupted Paladin) */
-			/* -- Note: This item set is never going to be applied, as this class starts at initiation, not at birth! -- */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_TERROR */
-			{ 1, TV_SWORD, SV_LONG_SWORD, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
-			{ 1, TV_AMULET, SV_AMULET_DOOM, -1, 0 },
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		},
-#endif
-#ifdef ENABLE_CPRIEST
-		{ /* Corrupted Priest */
-			/* -- Note: This item set is never going to be applied, as this class starts at initiation, not at birth! -- */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_TERROR?.. */
-			{ 1, TV_BLUNT, SV_MACE, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_HEALING, 0, 0 },
-			{ 1, TV_SOFT_ARMOR, SV_FROCK, 0},
-			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		},
-#endif
-	}, { /* Fruit bat body */
-		{ /* Warrior */
-			{ 1, TV_HELM, SV_METAL_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
+			{ 1, TV_BOW, 20, 0, 0 },
+			{ 4, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_HARD_ARMOR, SV_METAL_SCALE_MAIL, 0, 0 },
 			{ 1, TV_POTION, SV_POTION_BERSERK_STRENGTH, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Mage */
-			//{ 1, TV_HELM, SV_CLOTH_CAP, 0, 0 },
-			{ 1, TV_AMULET, SV_AMULET_REGENERATION, 0, 0 }, //pft, nice (was SV_AMULET_MANA_CHARGING)
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
-			{ 1, TV_WAND, SV_WAND_MAGIC_MISSILE, 0, 0 },
+		},
+		{ /* Jedi */
+			{ 1, TV_AXE, 1, 0, 0 },
 			{ 1, TV_BOOK, 50, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_ROBE, 0, 0 },
+			{ 1, TV_WAND, SV_WAND_MAGIC_MISSILE, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
-		}, { /* Priest */
-			//{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_HHEALING */
-			{ 1, TV_HELM, SV_CLOTH_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_HEALING, 0, 0 },
-			{ 1, TV_BOOK, 56, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* (retired) */
+			{ 1, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
-		}, { /* Rogue */
-			//{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* Spellbook of Phase Door */
-			{ 1, TV_HELM, SV_HARD_LEATHER_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
-			{ 1, TV_TRAPKIT, SV_TRAPKIT_POTION, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Smuggler */
+			{ 1, TV_SWORD, SV_MAIN_GAUCHE, 0, 0 },
+			{ 1, TV_BOW, 1, 0, 0 },
+			{ 4, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_SOFT_LEATHER_ARMOR, 0, 0 },
 			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
-			{ 30, TV_SHOT, SV_AMMO_LIGHT, 0, 0 },//trapkit ammo in this case
 			{ 3, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
-		}, { /* Mimic */
-			{ 1, TV_HELM, SV_METAL_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_CURE_SERIOUS, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_SELF_KNOWLEDGE, 0, 0 },
-			{ 1, TV_RING, SV_RING_POLYMORPH, 0, 0 }, /* to forge it and sell a form^^ */
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
-		}, { /* Archer */
-			{ 1, TV_BOW, SV_LONG_BOW, 0, 0 },//just doesn't work as fruit bat
-			{ 35, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },
-			{ 1, TV_HELM, SV_METAL_CAP, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Infiltrator */
+			{ 1, TV_SWORD, SV_TULWAR, 0, 0 },
+			{ 1, TV_BOW, 1, 0, 0 },
+			{ 3, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_HARD_ARMOR, SV_METAL_SCALE_MAIL, 0, 0 },
+			{ 1, TV_RING, SV_RING_POLYMORPH, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
-		}, { /* Paladin */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_HBLESSING -> __lua_HDELFEAR */
-			{ 1, TV_HELM, SV_METAL_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
+		},
+		{ /* Gunslinger */
+			{ 1, TV_BOW, 2, 0, 0 },
+			{ 6, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SWORD, SV_DAGGER, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
+			{ 2, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Jedi Temple Guard */
+			{ 1, TV_AXE, 9, 0, 0 },
+			{ 1, TV_BOOK, 52, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
 			{ 1, TV_SCROLL, SV_SCROLL_PROTECTION_FROM_EVIL, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
-		}, { /* Ranger */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_HEALING_I */
-			{ 1, TV_HELM, SV_HARD_LEATHER_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
-			{ 1, TV_SCROLL, SV_SCROLL_WORD_OF_RECALL, 0, 0 },//instead of unusable bow. alternatives: invis-pot, id-all-scroll?, mapping, rll, csw/ccw?
-			{ 2, TV_TRAPKIT, SV_TRAPKIT_BOW, 0, 0 },
-			{ 35, TV_ARROW, SV_AMMO_NORMAL, 0, 0 },//trapkit ammo in this case
-		}, { /* Adventurer */
-			{ 1, TV_HELM, SV_HARD_LEATHER_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Bounty Hunter */
+			{ 1, TV_SWORD, SV_LONG_SWORD, 0, 0 },
+			{ 1, TV_BOW, 20, 0, 0 },
+			{ 4, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
+			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Adventurer */
+			{ 1, TV_SWORD, SV_SHORT_SWORD, 0, 0 },
+			{ 1, TV_BOW, 1, 0, 0 },
+			{ 4, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_HARD_LEATHER_ARMOR, 0, 0 },
 			{ 3, TV_SCROLL, SV_SCROLL_MAPPING, 0, 0 },
 			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
-			{ 25, TV_SHOT, SV_AMMO_LIGHT, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_SLOW_POISON, 0, 0 },
-		}, { /* Druid */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_FOCUS */
-			{ 1, TV_POTION, SV_POTION_CURE_POISON, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_CURE_CRITICAL, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_INVIS, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
-			{ 1, 255, 255, 0, 0 },
-		}, { /* Shaman */
-			{ 1, TV_BOOK, 61, 0, 0 },
+		},
+		{ /* Specialist */
+			{ 1, TV_BOW, 60, 0, 0 },
+			{ 7, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SWORD, SV_DAGGER, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_SOFT_LEATHER_ARMOR, 0, 0 },
 			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
-			{ 1, TV_AMULET, SV_AMULET_INFRA, 3, 0 },
-			{ 1, TV_POTION, SV_POTION_CURE_POISON, 0, 0 },
-			{ 1, TV_HELM, SV_CLOTH_CAP, 0, 0 }, /* just a placeholder! */
+			{ 5, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
+			{ 1, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
+			{ 3, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+		},
+		{ /* Sith */
+			{ 1, TV_AXE, 1, 0, 0 },
+			{ 1, TV_BOOK, 51, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_ROBE, 0, 0 },
+			{ 1, TV_POTION, SV_POTION_BERSERK_STRENGTH, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
-		}, {
-			/* Runemaster */
-			{ 1, TV_HELM, SV_HARD_LEATHER_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Demolitionist */
+			{ 1, TV_BOW, 1, 0, 0 },
+			{ 4, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SWORD, SV_DAGGER, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_SOFT_LEATHER_ARMOR, 0, 0 },
 			{ 1, TV_STAFF, SV_STAFF_DETECT_GOLD, 0, 0 },
 			{ 1, TV_DIGGING, SV_SHOVEL, 1, 1 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* (retired) */
+			{ 1, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
-		}, {
-			/* Mindcrafter */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 },/* __lua_MSCARE */
-			{ 1, TV_HELM, SV_METAL_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
-			{ 1, TV_SCROLL, SV_SCROLL_TELEPORT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 		},
-#ifdef ENABLE_DEATHKNIGHT
-		{ /* Death Knight (Vampire Paladin) */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_OFEAR */
-			{ 1, TV_HELM, SV_METAL_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
-			{ 1, TV_SCROLL, SV_SCROLL_DARKNESS, 0, 0 },
+		{ /* (retired) */
+			{ 1, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
-		},
-#endif
-#ifdef ENABLE_HELLKNIGHT
-		{ /* Hell Knight (Corrupted Paladin) */
-			/* -- Note: This item set is never going to be applied, as this class starts at initiation, not at birth! -- */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_TERROR */
-			{ 1, TV_HELM, SV_METAL_CAP, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
-			{ 1, TV_AMULET, SV_AMULET_DOOM, -1, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 		},
-#endif
-#ifdef ENABLE_CPRIEST
-		{ /* Corrupted Priest */
-			/* -- Note: This item set is never going to be applied, as this class starts at initiation, not at birth! -- */
-			{ 1, TV_BOOK, SV_SPELLBOOK, 0, -1 }, /* __lua_TERROR?.. */
-			{ 1, TV_HELM, SV_CLOTH_CAP, 0, 0 },
-			{ 1, TV_POTION, SV_POTION_HEALING, 0, 0 },
-			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
+		{ /* (retired) */
+			{ 1, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 			{ 1, 255, 255, 0, 0 },
 		},
-#endif
+		{ /* (retired) */
+			{ 1, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+	}, { /* Fruit bat body */
+		{ /* Soldier */
+			{ 1, TV_SWORD, SV_BROAD_SWORD, 0, 0 },
+			{ 1, TV_BOW, 20, 0, 0 },
+			{ 4, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_HARD_ARMOR, SV_METAL_SCALE_MAIL, 0, 0 },
+			{ 1, TV_POTION, SV_POTION_BERSERK_STRENGTH, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Jedi */
+			{ 1, TV_AXE, 1, 0, 0 },
+			{ 1, TV_BOOK, 50, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_ROBE, 0, 0 },
+			{ 1, TV_WAND, SV_WAND_MAGIC_MISSILE, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* (retired) */
+			{ 1, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Smuggler */
+			{ 1, TV_SWORD, SV_MAIN_GAUCHE, 0, 0 },
+			{ 1, TV_BOW, 1, 0, 0 },
+			{ 4, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_SOFT_LEATHER_ARMOR, 0, 0 },
+			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
+			{ 3, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Infiltrator */
+			{ 1, TV_SWORD, SV_TULWAR, 0, 0 },
+			{ 1, TV_BOW, 1, 0, 0 },
+			{ 3, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_HARD_ARMOR, SV_METAL_SCALE_MAIL, 0, 0 },
+			{ 1, TV_RING, SV_RING_POLYMORPH, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Gunslinger */
+			{ 1, TV_BOW, 2, 0, 0 },
+			{ 6, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SWORD, SV_DAGGER, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
+			{ 2, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Jedi Temple Guard */
+			{ 1, TV_AXE, 9, 0, 0 },
+			{ 1, TV_BOOK, 52, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
+			{ 1, TV_SCROLL, SV_SCROLL_PROTECTION_FROM_EVIL, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Bounty Hunter */
+			{ 1, TV_SWORD, SV_LONG_SWORD, 0, 0 },
+			{ 1, TV_BOW, 20, 0, 0 },
+			{ 4, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
+			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Adventurer */
+			{ 1, TV_SWORD, SV_SHORT_SWORD, 0, 0 },
+			{ 1, TV_BOW, 1, 0, 0 },
+			{ 4, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_HARD_LEATHER_ARMOR, 0, 0 },
+			{ 3, TV_SCROLL, SV_SCROLL_MAPPING, 0, 0 },
+			{ 2, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Specialist */
+			{ 1, TV_BOW, 60, 0, 0 },
+			{ 7, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SWORD, SV_DAGGER, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_SOFT_LEATHER_ARMOR, 0, 0 },
+			{ 1, TV_CLOAK, SV_CLOAK, 0, 0 },
+			{ 5, TV_SCROLL, SV_SCROLL_PHASE_DOOR, 0, 0 },
+			{ 1, TV_TRAPKIT, SV_TRAPKIT_SLING, 0, 0 },
+			{ 3, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+		},
+		{ /* Sith */
+			{ 1, TV_AXE, 1, 0, 0 },
+			{ 1, TV_BOOK, 51, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_ROBE, 0, 0 },
+			{ 1, TV_POTION, SV_POTION_BERSERK_STRENGTH, 0, 0 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* Demolitionist */
+			{ 1, TV_BOW, 1, 0, 0 },
+			{ 4, TV_SHOT, 1, 0, 0 },
+			{ 1, TV_SWORD, SV_DAGGER, 0, 0 },
+			{ 1, TV_SOFT_ARMOR, SV_SOFT_LEATHER_ARMOR, 0, 0 },
+			{ 1, TV_STAFF, SV_STAFF_DETECT_GOLD, 0, 0 },
+			{ 1, TV_DIGGING, SV_SHOVEL, 1, 1 },
+			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* (retired) */
+			{ 1, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* (retired) */
+			{ 1, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* (retired) */
+			{ 1, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
+		{ /* (retired) */
+			{ 1, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+			{ 1, 255, 255, 0, 0 },
+		},
 	}
 };
 
@@ -1543,39 +1607,7 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
    but since the array player_init is static, we
    just do it here. - C. Blue */
 void init_player_outfits(void) {
-	int s, i;
-
-	for (s = 0; s <= 1; s++) {
-		for (i = 0; i < STARTER_ITEMS; i++) {
-			if (player_init[s][CLASS_PRIEST][i][1] == TV_BOOK && player_init[s][CLASS_PRIEST][i][2] == SV_SPELLBOOK)
-				player_init[s][CLASS_PRIEST][i][4] = __lua_HHEALING;
-			if (player_init[s][CLASS_PALADIN][i][1] == TV_BOOK && player_init[s][CLASS_PALADIN][i][2] == SV_SPELLBOOK)
-				player_init[s][CLASS_PALADIN][i][4] = __lua_HDELFEAR;
-				//player_init[s][CLASS_PALADIN][i][4] = __lua_HBLESSING;
-#ifdef ENABLE_DEATHKNIGHT
-			if (player_init[s][CLASS_DEATHKNIGHT][i][1] == TV_BOOK && player_init[s][CLASS_DEATHKNIGHT][i][2] == SV_SPELLBOOK)
-				player_init[s][CLASS_DEATHKNIGHT][i][4] = __lua_OFEAR;
-#endif
-#ifdef ENABLE_HELLKNIGHT
-			//just pointless placeholder, since class can't be "created" (but gets initiated at level 20):
-			if (player_init[s][CLASS_HELLKNIGHT][i][1] == TV_BOOK && player_init[s][CLASS_HELLKNIGHT][i][2] == SV_SPELLBOOK)
-				player_init[s][CLASS_HELLKNIGHT][i][4] = __lua_OFEAR;
-#endif
-#ifdef ENABLE_CPRIEST
-			//just pointless placeholder, since class can't be "created" (but gets initiated at level 20):
-			if (player_init[s][CLASS_CPRIEST][i][1] == TV_BOOK && player_init[s][CLASS_CPRIEST][i][2] == SV_SPELLBOOK)
-				player_init[s][CLASS_CPRIEST][i][4] = __lua_OFEAR;
-#endif
-			if (player_init[s][CLASS_MINDCRAFTER][i][1] == TV_BOOK && player_init[s][CLASS_MINDCRAFTER][i][2] == SV_SPELLBOOK)
-				player_init[s][CLASS_MINDCRAFTER][i][4] = __lua_MSCARE;
-			if (player_init[s][CLASS_DRUID][i][1] == TV_BOOK && player_init[s][CLASS_DRUID][i][2] == SV_SPELLBOOK)
-				player_init[s][CLASS_DRUID][i][4] = __lua_FOCUS;
-			if (player_init[s][CLASS_RANGER][i][1] == TV_BOOK && player_init[s][CLASS_RANGER][i][2] == SV_SPELLBOOK)
-				player_init[s][CLASS_RANGER][i][4] = __lua_HEALING_I;
-			if (player_init[s][CLASS_ROGUE][i][1] == TV_BOOK && player_init[s][CLASS_ROGUE][i][2] == SV_SPELLBOOK)
-				player_init[s][CLASS_ROGUE][i][4] = __lua_BLINK;
-		}
-	}
+	/* Nothing to fix up: beginners get whole holocrons instead of single powers */
 }
 
 #define do_admin_outfit()	\
@@ -1619,7 +1651,7 @@ void admin_outfit(int Ind, int realm) {
 	}
 #endif
 
-	invcopy(o_ptr, lookup_kind(TV_BOOK, 58)); /* Handbook of Dungeon Keeping */
+	invcopy(o_ptr, lookup_kind(TV_BOOK, 58));
 	o_ptr->number = 1;
 	do_admin_outfit();
 
@@ -1670,7 +1702,7 @@ void admin_outfit(int Ind, int realm) {
 		o_ptr->number = 1;
 		do_admin_outfit();
 
-		invcopy(o_ptr, lookup_kind(TV_ARROW, SV_AMMO_MAGIC));
+		invcopy(o_ptr, lookup_kind(TV_SHOT, SV_PACK_HIGHCAP));
 		apply_magic_depth(0, o_ptr, -1, TRUE, TRUE, TRUE, FALSE, RESF_NONE);
 		o_ptr->number = 1;
 		do_admin_outfit();
@@ -1757,8 +1789,8 @@ static void player_outfit(int Ind) {
 				case RACE_HALF_TROLL:
 				case RACE_ENT:
 					tv = TV_BLUNT; sv = SV_MACE; break;
-				case RACE_DWARF:
-					tv = TV_AXE; sv = SV_BROAD_AXE; break;
+				case RACE_UGNAUGHT:
+					tv = TV_BLUNT; sv = SV_WAR_HAMMER; break;
 				case RACE_DRACONIAN:
 					tv = TV_POLEARM; sv = SV_TRIFURCATE_SPEAR; break;
 				} break;
@@ -1767,8 +1799,8 @@ static void player_outfit(int Ind) {
 				case RACE_HALF_TROLL:
 				case RACE_ENT:
 					tv = TV_BLUNT; sv = SV_BALL_AND_CHAIN; break;
-				case RACE_DWARF:
-					tv = TV_AXE; sv = SV_HATCHET; break;
+				case RACE_UGNAUGHT:
+					tv = TV_BLUNT; sv = SV_MACE; break;
 				case RACE_DRACONIAN:
 					tv = TV_POLEARM; sv = SV_RHOMPHAIA; break;
 				} break;
@@ -1777,8 +1809,8 @@ static void player_outfit(int Ind) {
 				case RACE_HALF_TROLL:
 				case RACE_ENT:
 					tv = TV_BLUNT; sv = SV_BALL_AND_CHAIN; break;
-				case RACE_DWARF:
-					tv = TV_AXE; sv = SV_LIGHT_WAR_AXE; break;
+				case RACE_UGNAUGHT:
+					tv = TV_BLUNT; sv = SV_MACE; break;
 				case RACE_DRACONIAN:
 					tv = TV_POLEARM; sv = SV_SICKLE; break;
 				} break;
@@ -1787,19 +1819,10 @@ static void player_outfit(int Ind) {
 				case RACE_HALF_TROLL:
 				case RACE_ENT:
 					tv = TV_BLUNT; sv = SV_CLUB; break;
-				case RACE_DWARF:
-					tv = TV_AXE; sv = SV_CLEAVER; break;
+				case RACE_UGNAUGHT:
+					tv = TV_BLUNT; sv = SV_CLUB; break;
 				case RACE_DRACONIAN:
 					tv = TV_POLEARM; sv = SV_SPEAR; break;
-				} break;
-			case SV_SHADOW_BLADE:/* shaman, shadow blade is just a placeholder */
-				tv = TV_AXE; sv = SV_CLEAVER;
-				switch (p_ptr->prace) {
-				case RACE_HALF_TROLL:
-				case RACE_ENT:
-					tv = TV_BLUNT; sv = SV_QUARTERSTAFF; break;
-				case RACE_DRACONIAN:
-					tv = TV_POLEARM; sv = SV_BROAD_SPEAR; break;
 				} break;
 			case SV_RAPIER:/* mindcrafter */
 				switch (p_ptr->prace) {
@@ -1811,7 +1834,7 @@ static void player_outfit(int Ind) {
 
 		/* If someone uses too low STR/DEX values, "downgrade"
 		   his starter weapon to a lighter version to ensure at least 2 bpr. */
-		if (is_melee_weapon(tv)) {
+		if (is_melee_weapon(tv) && tv != TV_AXE) {
 			int wgt, sv2 = sv;
 			int sv_best = sv, bpr_best = 0, bpr;
 			int tv2 = tv, tv_best = tv;
@@ -1877,9 +1900,7 @@ static void player_outfit(int Ind) {
 				wgt = 0;
 				for (k_idx = 0; k_idx < max_k_idx; k_idx++) {
 					/* must be same weapon class - hack: make blunt+axe interchangable! */
-					if (k_info[k_idx].tval != tv &&
-					    !((k_info[k_idx].tval == TV_AXE && tv == TV_BLUNT) ||
-					    (k_info[k_idx].tval == TV_BLUNT && tv == TV_AXE))) continue;
+					if (k_info[k_idx].tval != tv) continue;
 					/* forbid weapons that are > level 15 or have slay/brand specialties or are 'broken',
 					   except if explicitely marked as startup weapon (scourge) */
 					if (((k_info[k_idx].flags1 & TR1_MULTMASK) || k_info[k_idx].level > 15 || k_info[k_idx].to_d < 0)
@@ -1911,16 +1932,6 @@ static void player_outfit(int Ind) {
 			}
 		}
 
-		/* Hobbits use slings instead of bows mostly */
-		if (p_ptr->prace == RACE_HOBBIT) {
-			if (tv == TV_BOW) sv = SV_SLING;
-			if (tv == TV_ARROW) {
-				tv = TV_SHOT;
-				sv = SV_AMMO_LIGHT;
-			}
-			if (tv == TV_TRAPKIT && sv == SV_TRAPKIT_BOW) sv = SV_TRAPKIT_SLING;
-		}
-
 		/* Generate base item */
 		k_idx = lookup_kind(tv, sv);
 		invcopy(o_ptr, k_idx);
@@ -1929,14 +1940,14 @@ static void player_outfit(int Ind) {
 		/* Assume 'of Digging' ego for any digger that has a predefined pval */
 		if (tv == TV_DIGGING && pv) o_ptr->name2 = EGO_DIGGING;
 		/* Mass-produce ammo etc */
-		o_ptr->number = num + rand_int(1 + (num + 15) * (num + 15) / 420);
+		o_ptr->number = num;
 		if (o_ptr->number >= MAX_STACK_SIZE) o_ptr->number = MAX_STACK_SIZE - 1;
 
 		/* Pre-inscribe ammo and trapkits */
 		if (is_ammo(tv)) {
 			/* hack: prevent newbie archers from wasting their only arrow by a flare missile technique */
 			if (o_ptr->sval == SV_AMMO_MAGIC) o_ptr->note = quark_add("!k");
-			else o_ptr->note = quark_add("!="); //QoL: Auto-pickup
+			else o_ptr->note = quark_add("!L"); //QoL: Auto-reload
 		}
 		else if (tv == TV_TRAPKIT) o_ptr->note = quark_add("!="); //QoL: Auto-pickup
 #ifdef ENABLE_HELLKNIGHT
@@ -1978,9 +1989,8 @@ static void player_outfit(int Ind) {
 		o_ptr->number = rand_range(4, 6);
 		do_player_outfit();
 		break;
-	case RACE_HALF_ELF:
-	case RACE_ELF:
-	case RACE_HIGH_ELF: //food
+	case RACE_ZABRAK:
+	case RACE_CHISS: //food
 		invcopy(o_ptr, lookup_kind(TV_FOOD, SV_FOOD_WAYBREAD));
 		o_ptr->number = rand_range(3, 4);
 		do_player_outfit();
@@ -2010,8 +2020,7 @@ static void player_outfit(int Ind) {
 	}
 
 	/* Add food for all others (vampires feed off living prey, using their vampiric life leech exclusively. Elves prefer Lembas. Ents drink water.) */
-	if (p_ptr->prace != RACE_VAMPIRE && p_ptr->prace != RACE_ENT &&
-	    p_ptr->prace != RACE_ELF && p_ptr->prace != RACE_HALF_ELF && p_ptr->prace != RACE_HIGH_ELF) {
+	if (p_ptr->prace != RACE_DROID && p_ptr->prace != RACE_ZABRAK && p_ptr->prace != RACE_CHISS) {
 		invcopy(o_ptr, lookup_kind(TV_FOOD, SV_FOOD_RATION));
 		o_ptr->number = rand_range(4, 6);
 		do_player_outfit();
@@ -2074,7 +2083,7 @@ static void player_outfit(int Ind) {
 			do_player_outfit();
 		}
 		/* Normal Lantern for Runemasters and for Ents */
-		else if (p_ptr->pclass == CLASS_RUNEMASTER || p_ptr->prace == RACE_ENT) {
+		else if (p_ptr->pclass == CLASS_DEMOLITIONIST || p_ptr->pclass == CLASS_SPECIALIST) {
 			invcopy(o_ptr, lookup_kind(TV_LITE, SV_LITE_LANTERN));
 			o_ptr->number = 1;
 			o_ptr->timeout = FUEL_LAMP / 2 - rand_int(FUEL_LAMP / 10);

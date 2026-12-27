@@ -411,7 +411,7 @@ int inven_drop(bool handle_d, int Ind, int item, int amt, bool force) {
 	 * are being dropped, it makes for a neater message to leave the original
 	 * stack's pval alone. -LM-
 	 */
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(&tmp_obj, o_ptr, amt);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&tmp_obj, o_ptr, amt);
 	o_ptr = &tmp_obj;
 
 	/* Decrease the item, optimize. */
@@ -1294,7 +1294,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 	tmp_obj.number = num;
 
 	//WIELD_DEVICES: Can only wield ONE at a time, so have to split stacks
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(&tmp_obj, o_ptr, 1);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&tmp_obj, o_ptr, 1);
 
 	/* Decrease the item (from the pack) */
 	if (item >= 0) {
@@ -1442,18 +1442,6 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 	    && p_ptr->inventory[INVEN_BOW].tval == TV_BOW) {
 		switch (o_ptr->tval) {
 		case TV_SHOT:
-			if (p_ptr->inventory[INVEN_BOW].sval != SV_SLING)
-				msg_print(Ind, "\377yYou need a sling to fire pebbles or shots.");
-			break;
-		case TV_ARROW:
-			if (p_ptr->inventory[INVEN_BOW].sval != SV_SHORT_BOW &&
-			    p_ptr->inventory[INVEN_BOW].sval != SV_LONG_BOW)
-				msg_print(Ind, "\377yYou need a bow to fire arrows.");
-			break;
-		case TV_BOLT:
-			if (p_ptr->inventory[INVEN_BOW].sval != SV_LIGHT_XBOW &&
-			    p_ptr->inventory[INVEN_BOW].sval != SV_HEAVY_XBOW)
-				msg_print(Ind, "\377yYou need a crossbow to fire bolts.");
 			break;
 		}
 	}
@@ -2087,7 +2075,7 @@ bool do_cmd_destroy(int Ind, int item, int quantity) {
 		    o_name);
 	}
 
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(NULL, o_ptr, quantity);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(NULL, o_ptr, quantity);
 
 #ifdef ENABLE_SUBINVEN
 	/* If we destroy a subinventory - that was not on the floor already! - , remove all items and place them into the player's inventory */
@@ -3237,7 +3225,7 @@ void do_cmd_steal_from_monster(int Ind, int m_idx) {
 				}
 
 				/* Give one item to thief */
-				if (is_magic_device(o_ptr->tval)) divide_charged_item(&forge, o_ptr, 1);
+				if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&forge, o_ptr, 1);
 				forge.number = 1;
 				inven_carry(Ind, &forge);
 
@@ -3737,7 +3725,7 @@ void do_cmd_steal(int Ind, int dir) {
 				}
 
 				/* Give one item to thief */
-				if (is_magic_device(o_ptr->tval)) divide_charged_item(&forge, o_ptr, 1);
+				if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&forge, o_ptr, 1);
 				forge.number = 1;
 				inven_carry(Ind, &forge);
 
@@ -5902,7 +5890,7 @@ void subinven_remove_aux(int Ind, int islot, int slot, int amt) {
 	/* Fully move to a free slot. Done. */
 	*o_ptr = *i_ptr;
 	o_ptr->number = amt; /* Hack 'number' to match the full desired amount to move */
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(o_ptr, i_ptr, amt);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(o_ptr, i_ptr, amt);
 	o_ptr->marked = 0; //why change marked/marked2?...paranoia?
 	o_ptr->marked2 = ITEM_REMOVAL_NORMAL;
 	i_ptr->number -= amt; /* Unhack 'number'; if it's 0 that marks the source item for erasure */
@@ -6027,7 +6015,7 @@ void do_cmd_split_stack(int Ind, int item, int amt) {
 	tmp_obj = *o_ptr;
 	tmp_obj.number = amt;
 
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(&tmp_obj, o_ptr, amt);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&tmp_obj, o_ptr, amt);
 	o_ptr = &tmp_obj;
 
 	/* Decrease the item, optimize. */

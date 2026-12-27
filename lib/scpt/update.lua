@@ -4,32 +4,18 @@ __update_table = {
 	"scpt/player.lua",
 	"scpt/spells.lua",
 	"scpt/s_aux.lua",
-	"scpt/s_mana.lua",
-	"scpt/s_fire.lua",
-	"scpt/s_air.lua",
-	"scpt/s_water.lua",
-	"scpt/s_earth.lua",
-	"scpt/s_convey.lua",
-	"scpt/s_divin.lua",
-	"scpt/s_tempo.lua",
---	"scpt/s_meta.lua",
-	"scpt/s_nature.lua",
---	"scpt/s_mind.lua",
-	"scpt/s_udun.lua",
-
-	"scpt/p_offense.lua",
-	"scpt/p_defense.lua",
-	"scpt/p_curing.lua",
-	"scpt/p_support.lua",
-
-	"scpt/dr_arcane.lua",
-	"scpt/dr_physical.lua",
-
-	"scpt/d_astral.lua",
-
-	"scpt/m_ppower.lua",
-	"scpt/m_attunement.lua",
-	"scpt/m_mintrusion.lua",
+	"scpt/f_telekinesis.lua",
+	"scpt/f_speed.lua",
+	"scpt/f_mind.lua",
+	"scpt/f_sense.lua",
+	"scpt/f_saber.lua",
+	"scpt/f_healing.lua",
+	"scpt/f_protection.lua",
+	"scpt/f_lightning.lua",
+	"scpt/f_choke.lua",
+	"scpt/f_rage.lua",
+	"scpt/f_jedimaster.lua",
+	"scpt/f_sithmaster.lua",
 
 	"scpt/meta.lua",
 	"scpt/xml.lua",
@@ -45,11 +31,6 @@ __update_table = {
 	"scpt/mimicry.lua",
 	"scpt/runecraft.lua",
 	"scpt/activations.lua",
-
-	"scpt/o_shadow.lua",
-	"scpt/o_spirit.lua",
-	"scpt/o_hereticism.lua",
-	"scpt/o_unlife.lua",
 }
 
 function update_client()

@@ -2473,10 +2473,16 @@ void artifact_stats_aux(int aidx, int alidx, char paste_lines[18][MSG_LEN], bool
 					}
 				} else if (tval == TV_BOW) {
 					empty = FALSE;
-					switch (sval) {
-					/* 2 is default - SV_SLING, SV_SHORT_BOW */
-					case SV_LONG_BOW: case SV_LIGHT_XBOW: mult = 3; break;
-					case SV_HEAVY_XBOW: mult = 4; break;
+					/* Same voltages as gun_info[] on the server */
+					{
+						static const byte volt[86] = {
+							2, 2,2,2,2,2,2,3,2,3,3, 3,3,3,3,4,4,4,0,0,
+							3,3,3,2,2,3,3,3,4,4, 4,3,4,5,0,0,0,0,0,0,
+							3,4,3,3,4,5,4,4,5,5, 0,0,0,0,0,0,0,0,0,0,
+							4,5,5,5,6,6,7,7,8,9, 0,0,0,0,0,0,0,0,0,0,
+							4,5,5,6,6,8
+						};
+						mult = (sval < 86 && volt[sval]) ? volt[sval] : 2;
 					}
 					if (xtra_might) mult++;
 					sprintf(info_tmp, "Damage/range multiplier: \377%c(x%d)\377%c. To-hit/to-dam: \377%c(%s%d,%s%d)\377%c",

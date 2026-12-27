@@ -799,7 +799,7 @@ int auction_set(int Ind, int slot, cptr starting_price_string, cptr buyout_price
 	/* Grab one item */
 	COPY(o_ptr, &p_ptr->inventory[slot], object_type);
 	o_ptr->number = 1;
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(o_ptr, &p_ptr->inventory[slot], 1);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(o_ptr, &p_ptr->inventory[slot], 1);
 
 #ifdef ENABLE_SUBINVEN
 	/* If we auction a subinventory, remove all items and place them into the player's inventory */

@@ -3311,7 +3311,7 @@ int inven_damage(int Ind, inven_func typ, int perc) {
 #endif
 
 				/* Destroy "amt" items */
-				if (is_magic_device(o_ptr->tval)) divide_charged_item(NULL, o_ptr, amt);
+				if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(NULL, o_ptr, amt);
 				inven_item_increase(Ind, i, -amt);
 				inven_item_optimize(Ind, i);
 

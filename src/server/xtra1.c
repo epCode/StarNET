@@ -1270,17 +1270,17 @@ void calc_mana(int Ind) {
 
 	/* Extract total mana */
 	switch (p_ptr->pclass) {
-	case CLASS_MAGE:
+	case CLASS_JEDI:
+		/* much Wis, few Int */
+		new_mana = get_skill_scale(p_ptr, SKILL_MAGIC, 200) +
+			    (adj_mag_mana[p_ptr->stat_ind[A_INT]] * 15 * levels  +
+			    adj_mag_mana[p_ptr->stat_ind[A_WIS]] * 85 * levels) / 3000;
+		break;
+	case CLASS_SITH:
 		/* much Int, few Wis */
 		new_mana = get_skill_scale(p_ptr, SKILL_MAGIC, 200) +
-			    (adj_mag_mana[p_ptr->stat_ind[A_INT]] * 85 * levels  +
-			    adj_mag_mana[p_ptr->stat_ind[A_WIS]] * 15 * levels) / 3000;
-		break;
-	case CLASS_RANGER:
-		/* much Int, few Wis --180 */
-		new_mana = get_skill_scale(p_ptr, SKILL_MAGIC, 200) +
 			    (adj_mag_mana[p_ptr->stat_ind[A_INT]] * 85 * levels +
-			    adj_mag_mana[p_ptr->stat_ind[A_WIS]] * 15 * levels) / 5000;
+			    adj_mag_mana[p_ptr->stat_ind[A_WIS]] * 15 * levels) / 3500;
 		break;
 #ifdef ENABLE_CPRIEST
 	case CLASS_CPRIEST:
@@ -1319,20 +1319,18 @@ void calc_mana(int Ind) {
 			    (adj_mag_mana[p_ptr->stat_ind[A_INT]] * 15 * levels +
 			    adj_mag_mana[p_ptr->stat_ind[A_WIS]] * 85 * levels) / 5500;
 		break;
-	case CLASS_ROGUE:
-		/* much Int, few Wis --160 */
-		new_mana = get_skill_scale(p_ptr, SKILL_MAGIC, 200) +
-			    (adj_mag_mana[p_ptr->stat_ind[A_INT]] * 85 * levels +
-			    adj_mag_mana[p_ptr->stat_ind[A_WIS]] * 15 * levels) / 5500;
-		break;
 	case CLASS_MIMIC:
 		/* much Int, few Wis --160 */
 		new_mana = get_skill_scale(p_ptr, SKILL_MAGIC, 200) +
 			    (adj_mag_mana[p_ptr->stat_ind[A_INT]] * 85 * levels +
 			    adj_mag_mana[p_ptr->stat_ind[A_WIS]] * 15 * levels) / 5000;
 		break;
-	case CLASS_ARCHER:
-	case CLASS_WARRIOR:
+	/* These don't use the Force, disguises or charges, so they have no use for energy */
+	case CLASS_GUNSLINGER:
+	case CLASS_SOLDIER:
+	case CLASS_SMUGGLER:
+	case CLASS_BOUNTY_HUNTER:
+	case CLASS_SPECIALIST:
 		new_mana = 0;
 		break;
 	case CLASS_SHAMAN:
@@ -1392,7 +1390,8 @@ void calc_mana(int Ind) {
 		if (p_ptr->to_m) new_mana += new_mana * p_ptr->to_m / 100;
 		break;
 
-	/* Holy classes and hybrids with focus on attack-casting*/
+	/* Hybrids with focus on attack powers */
+	case CLASS_SITH:
 	case CLASS_SHAMAN:
 	case CLASS_RANGER:
 	case CLASS_MINDCRAFTER:
@@ -1872,7 +1871,7 @@ void calc_hitpoints(int Ind) {
 
 #ifdef ENABLE_MAIA
 	/* Extra bonus hp (2 per level) for the evil path */
-	if (p_ptr->prace == RACE_MAIA && (p_ptr->ptrait == TRAIT_CORRUPTED) && p_ptr->lev >= 20)
+	if (p_ptr->ptrait == TRAIT_SITH_MASTER && p_ptr->lev >= 20)
 		mhp += (p_ptr->lev <= 50 ? (p_ptr->lev - 20) * 2 : 60 + p_ptr->lev - 50);
 #endif
 
@@ -2285,9 +2284,7 @@ static void calc_body_bonus(int Ind, boni_col * csheet_boni) {
 		p_ptr->num_fire++; /* this time for crossbows too */
  #endif
 #else /* xbows only get +1ES from fast shooters, not already from slower ARROW_ shooters */
-		if ((p_ptr->inventory[INVEN_BOW].sval == SV_SLING) ||
-		    (p_ptr->inventory[INVEN_BOW].sval == SV_SHORT_BOW) ||
-		    (p_ptr->inventory[INVEN_BOW].sval == SV_LONG_BOW)) { p_ptr->num_fire++; csheet_boni->shot++; }
+		if (p_ptr->inventory[INVEN_BOW].sval <= SV_GUN_RIFLE_END) { p_ptr->num_fire++; csheet_boni->shot++; }
 		if (r_ptr->freq_innate > 30)
 			{ p_ptr->num_fire++; csheet_boni->shot++; } /* this time for crossbows too */
 #endif
@@ -2868,20 +2865,7 @@ int get_archery_skill(player_type *p_ptr) {
 	/* Hack -- Boomerang skill */
 	if (o_ptr->tval == TV_BOOMERANG) return(SKILL_BOOMERANG);
 
-	switch (o_ptr->sval / 10) {
-	case 0:
-		if ((!skill) || (skill == SKILL_SLING)) skill = SKILL_SLING;
-		else skill = -1;
-		break;
-	case 1:
-		if ((!skill) || (skill == SKILL_BOW)) skill = SKILL_BOW;
-		else skill = -1;
-		break;
-	case 2:
-		if ((!skill) || (skill == SKILL_XBOW)) skill = SKILL_XBOW;
-		else skill = -1;
-		break;
-	}
+	skill = gun_skill(o_ptr->sval);
 
 	/* Everything is ok */
 	return(skill);
@@ -3530,44 +3514,48 @@ void calc_boni(int Ind) {
 	/* Human */
 		/* nothing special */
 
-	/* Half-Elf */
-	case RACE_HALF_ELF:
-		p_ptr->resist_lite = TRUE; csheet_boni[14].cb[2] |= CB3_RLITE;
+	/* Twi'lek: their lekku make them hard to confuse */
+	case RACE_TWILEK:
+		p_ptr->resist_conf = TRUE; csheet_boni[14].cb[3] |= CB4_RCONF;
 		break;
 
-	/* Elf */
-	case RACE_ELF:
+	/* Togruta: feel their surroundings with their montrals */
+	case RACE_TOGRUTA:
 		p_ptr->see_inv = TRUE; csheet_boni[14].cb[4] |= CB5_RSINV;
 		p_ptr->resist_lite = TRUE; csheet_boni[14].cb[2] |= CB3_RLITE;
 		break;
 
-	/* Hobbit */
-	case RACE_HOBBIT:
+	/* Ewok */
+	case RACE_EWOK:
 		p_ptr->sustain_dex = TRUE; csheet_boni[14].cb[11] |= CB12_RSDEX;
+		if (!p_ptr->body_monster) { p_ptr->pass_trees = TRUE; csheet_boni[14].cb[12] |= CB13_XTREE; }
 		/* DEX bonus for NOT wearing shoes - not while in mimicried form */
 		if (!p_ptr->body_monster && !p_ptr->inventory[INVEN_FEET].k_idx)
 			{ p_ptr->stat_add[A_DEX] += 2; csheet_boni[14].pdex += 2; }
 		break;
 
-	/* Gnome */
-	case RACE_GNOME:
+	/* Sullustan: superb hearing, never lose their way */
+	case RACE_SULLUSTAN:
+		p_ptr->resist_sound = TRUE; csheet_boni[14].cb[2] |= CB3_RSOUN;
 		p_ptr->free_act = TRUE; csheet_boni[14].cb[4] |= CB5_RPARA;
 		break;
 
-	/* Dwarf */
-	case RACE_DWARF:
+	/* Ugnaught */
+	case RACE_UGNAUGHT:
 		p_ptr->resist_blind = TRUE; csheet_boni[14].cb[1] |= CB2_RBLND;
 		/* not while in mimicried form */
 		if (!p_ptr->body_monster && p_ptr->lev >= 30) { p_ptr->climb = TRUE; csheet_boni[14].cb[5] |= CB6_RCLMB; }
 		break;
 
-	/* Half-Orc */
-	case RACE_HALF_ORC:
-		p_ptr->resist_dark = TRUE; csheet_boni[14].cb[2] |= CB3_RDARK;
+	/* Weequay: skin like armour, used to the desert */
+	case RACE_WEEQUAY:
+		p_ptr->resist_fire = TRUE; csheet_boni[14].cb[0] |= CB1_RFIRE;
+		p_ptr->to_a += 2;
+		p_ptr->dis_to_a += 2;
 		break;
 
-	/* Half-Troll */
-	case RACE_HALF_TROLL:
+	/* Gamorrean */
+	case RACE_GAMORREAN:
 		p_ptr->sustain_str = TRUE; csheet_boni[14].cb[11] |= CB12_RSSTR;
 		p_ptr->regenerate = TRUE; csheet_boni[14].cb[5] |= CB6_RRGHP;
 		/* especially tough skin */
@@ -3575,28 +3563,29 @@ void calc_boni(int Ind) {
 		p_ptr->dis_to_a += 2;
 		break;
 
-	/* Dunadan */
-	case RACE_DUNADAN:
+	/* Zabrak: two hearts, great pain tolerance */
+	case RACE_ZABRAK:
+		if (p_ptr->lev >= 20) { p_ptr->resist_fear = TRUE; csheet_boni[14].cb[4] |= CB5_RFEAR; }
 		p_ptr->sustain_con = TRUE;  csheet_boni[14].cb[11] |= CB12_RSCON;
 		break;
 
-	/* High Elf */
-	case RACE_HIGH_ELF:
-		p_ptr->resist_lite = TRUE; csheet_boni[14].cb[2] |= CB3_RLITE;
+	/* Chiss: from a frozen world, see in infrared */
+	case RACE_CHISS:
+		p_ptr->resist_cold = TRUE; csheet_boni[14].cb[0] |= CB1_RCOLD;
 		p_ptr->see_inv = TRUE; csheet_boni[14].cb[4] |= CB5_RSINV;
-		p_ptr->resist_time = TRUE; csheet_boni[14].cb[3] |= CB4_RTIME;
 		break;
 
-	/* Yeek */
-	case RACE_YEEK:
+	/* Gungan: can breathe underwater */
+	case RACE_GUNGAN:
 		p_ptr->feather_fall = TRUE; csheet_boni[14].cb[5] |= CB6_RFFAL;
+		p_ptr->resist_water = TRUE; csheet_boni[14].cb[3] |= CB4_RWATR;
 		/* not while in mimicried form */
-		if (!p_ptr->body_monster) { p_ptr->pass_trees = TRUE; csheet_boni[14].cb[12] |= CB13_XTREE; }
+		if (!p_ptr->body_monster) { p_ptr->can_swim = TRUE; csheet_boni[14].cb[12] |= CB13_XSWIM; }
 		break;
 
-	/* Goblin */
-	case RACE_GOBLIN:
-		p_ptr->resist_dark = TRUE; csheet_boni[14].cb[2] |= CB3_RDARK;
+	/* Rodian: big eyes and heat-sensing antennae */
+	case RACE_RODIAN:
+		p_ptr->resist_blind = TRUE; csheet_boni[14].cb[1] |= CB2_RBLND;
 		/* not while in mimicried form */
 		/*if (!p_ptr->body_monster) p_ptr->feather_fall = TRUE;*/
 		break;
@@ -3651,12 +3640,72 @@ void calc_boni(int Ind) {
 		}
 		break;
 
-	/* Dark-Elves */
-	case RACE_DARK_ELF:
+	/* Umbarans: from a world of endless shadow */
+	case RACE_UMBARAN:
 		p_ptr->suscep_lite = TRUE; csheet_boni[14].cb[2] |= CB3_SLITE;
 		//p_ptr->suscep_good = TRUE;//maybe too harsh
 		p_ptr->resist_dark = TRUE; csheet_boni[14].cb[2] |= CB3_RDARK;
 		if (p_ptr->lev >= 20) { p_ptr->see_inv = TRUE; csheet_boni[14].cb[4] |= CB5_RSINV; }
+		break;
+
+	/* Wookiees */
+	case RACE_WOOKIEE:
+		p_ptr->sustain_str = TRUE; csheet_boni[14].cb[11] |= CB12_RSSTR;
+		if (p_ptr->lev >= 15) { p_ptr->resist_fear = TRUE; csheet_boni[14].cb[4] |= CB5_RFEAR; }
+		if (p_ptr->lev >= 30) { p_ptr->regenerate = TRUE; csheet_boni[14].cb[5] |= CB6_RRGHP; }
+		/* not while in mimicried form */
+		if (!p_ptr->body_monster) {
+			p_ptr->pspeed -= 1; csheet_boni[14].spd -= 1;
+			p_ptr->pass_trees = TRUE; csheet_boni[14].cb[12] |= CB13_XTREE;
+			p_ptr->climb = TRUE; csheet_boni[14].cb[5] |= CB6_RCLMB;
+			/* thick fur */
+			p_ptr->to_a += 3;
+			p_ptr->dis_to_a += 3;
+		}
+		break;
+
+	/* Trandoshans: scales, and limbs that grow back */
+	case RACE_TRANDOSHAN:
+		p_ptr->regenerate = TRUE; csheet_boni[14].cb[5] |= CB6_RRGHP;
+		p_ptr->sustain_con = TRUE; csheet_boni[14].cb[11] |= CB12_RSCON;
+		if (p_ptr->lev >= 5) { p_ptr->telepathy |= ESP_ANIMAL; csheet_boni[14].cb[7] |= CB8_EANIM; }
+		if (p_ptr->lev >= 20) { p_ptr->resist_pois = TRUE; csheet_boni[14].cb[1] |= CB2_RPOIS; }
+		if (!p_ptr->body_monster) {
+			p_ptr->to_a += 4;
+			p_ptr->dis_to_a += 4;
+		}
+		break;
+
+	/* Jawas: glowing eyes that see in the dark, and a nose for loot */
+	case RACE_JAWA:
+		p_ptr->resist_pois = TRUE; csheet_boni[14].cb[1] |= CB2_RPOIS;
+		p_ptr->resist_dark = TRUE; csheet_boni[14].cb[2] |= CB3_RDARK;
+		if (p_ptr->lev >= 15) { p_ptr->see_inv = TRUE; csheet_boni[14].cb[4] |= CB5_RSINV; }
+		break;
+
+	/* Droids: do not breathe, bleed or eat, but lightning fries their circuits */
+	case RACE_DROID:
+		p_ptr->suscep_elec = TRUE; csheet_boni[14].cb[0] |= CB1_SELEC;
+		p_ptr->immune_poison = TRUE; csheet_boni[14].cb[1] |= CB2_IPOIS;
+		p_ptr->hold_life = TRUE; csheet_boni[14].cb[5] |= CB6_RLIFE;
+		p_ptr->no_cut = TRUE; csheet_boni[14].cb[12] |= CB13_XNCUT;
+		p_ptr->resist_fear = TRUE; csheet_boni[14].cb[4] |= CB5_RFEAR;
+		p_ptr->reduce_insanity = 2; csheet_boni[14].cb[4] |= CB5_XMIND;
+		csheet_boni[14].cb[6] |= CB7_IFOOD;
+		if (p_ptr->lev >= 20) { p_ptr->see_inv = TRUE; csheet_boni[14].cb[4] |= CB5_RSINV; }
+		if (p_ptr->lev >= 30) { p_ptr->resist_conf = TRUE; csheet_boni[14].cb[3] |= CB4_RCONF; }
+		/* metal plating */
+		if (!p_ptr->body_monster) {
+			p_ptr->to_a += 5 + p_ptr->lev / 10;
+			p_ptr->dis_to_a += 5 + p_ptr->lev / 10;
+		}
+		break;
+
+	/* Miraluka: born without eyes, they see through the Force */
+	case RACE_MIRALUKA:
+		p_ptr->resist_blind = TRUE; csheet_boni[14].cb[1] |= CB2_RBLND;
+		p_ptr->see_inv = TRUE; csheet_boni[14].cb[4] |= CB5_RSINV;
+		if (p_ptr->lev >= 25) { p_ptr->resist_conf = TRUE; csheet_boni[14].cb[3] |= CB4_RCONF; }
 		break;
 
 	/* Vampires */
@@ -3783,18 +3832,43 @@ void calc_boni(int Ind) {
 		break;
 #endif
 
-#ifdef ENABLE_KOBOLD
-	/* Kobolds */
-	case RACE_KOBOLD:
-		p_ptr->resist_pois = TRUE; csheet_boni[14].cb[1] |= CB2_RPOIS;
-		break;
-#endif
 	}
 
 	/* Apply boni from racial special traits */
 	switch (p_ptr->ptrait) {
 	case TRAIT_NONE: /* N/A */
 	default:
+		break;
+	case TRAIT_JEDI_MASTER: {
+		int l = ((p_ptr->lev > 50 ? 50 : p_ptr->lev) - 20) / 2;
+
+		if (l < 0) l = 0;
+		p_ptr->see_inv = TRUE; csheet_boni[14].cb[4] |= CB5_RSINV;
+		p_ptr->resist_lite = TRUE; csheet_boni[14].cb[2] |= CB3_RLITE;
+		p_ptr->resist_fear = TRUE; csheet_boni[14].cb[4] |= CB5_RFEAR;
+		/* calm, focused defense */
+		p_ptr->to_a += l;
+		p_ptr->dis_to_a += l;
+		/* Tutaminis */
+		if (p_ptr->divine_xtra_res > 0) p_ptr->resist_mana = TRUE;
+		if (p_ptr->lev >= 50) {
+			p_ptr->resist_elec = TRUE; csheet_boni[14].cb[0] |= CB1_RELEC;
+			p_ptr->resist_pois = TRUE; csheet_boni[14].cb[1] |= CB2_RPOIS;
+			p_ptr->slay |= TR1_SLAY_EVIL; csheet_boni[14].cb[9] |= CB10_SEVIL;
+		}
+		break; }
+	case TRAIT_SITH_MASTER:
+		p_ptr->resist_dark = TRUE; csheet_boni[14].cb[2] |= CB3_RDARK;
+		p_ptr->resist_fear = TRUE; csheet_boni[14].cb[4] |= CB5_RFEAR;
+		p_ptr->resist_elec = TRUE; csheet_boni[14].cb[0] |= CB1_RELEC;
+		if (p_ptr->divine_crit > 0) p_ptr->xtra_crit = p_ptr->divine_crit_mod;
+		/* hatred: extra damage */
+		p_ptr->to_d_melee += 2 + (p_ptr->lev - 20) / 5;
+		p_ptr->dis_to_d += 2 + (p_ptr->lev - 20) / 5;
+		if (p_ptr->lev >= 50) {
+			p_ptr->immune_elec = TRUE; csheet_boni[14].cb[1] |= CB2_IELEC;
+			p_ptr->sh_elec = TRUE; csheet_boni[14].cb[10] |= CB11_AELEC;
+		}
 		break;
 #ifdef ENABLE_DRACONIAN_TRAITS
 	case TRAIT_BLUE: /* Draconic Blue */
@@ -5603,59 +5677,69 @@ void calc_boni(int Ind) {
 	if (o_ptr->k_idx && !p_ptr->heavy_shoot) {
 		int archery = get_archery_skill(p_ptr);
 
-		p_ptr->tval_ammo = 0;
-
-		/* Take note of required "tval" for missiles */
-		switch (o_ptr->sval) {
-		case SV_SLING:
-			p_ptr->tval_ammo = TV_SHOT;
-			break;
-		case SV_SHORT_BOW:
-		case SV_LONG_BOW:
-			p_ptr->tval_ammo = TV_ARROW;
-			break;
-		case SV_LIGHT_XBOW:
-		case SV_HEAVY_XBOW:
-			p_ptr->tval_ammo = TV_BOLT;
-			break;
-		}
+		p_ptr->tval_ammo = (o_ptr->tval == TV_BOW) ? TV_SHOT : 0;
 
 		if (archery != -1) {
-			p_ptr->to_h_ranged += get_skill_scale(p_ptr, archery, 25);
+			/* Anyone can use a blaster: even without training you handle one as if you
+			   had trained it a bit, and that grows with your level. Training takes over
+			   as soon as it is better. */
+			int sk = get_skill_scale(p_ptr, archery, 500), untrained = 0;
+
 			switch (archery) {
-			case SKILL_SLING:
-				p_ptr->num_fire += get_skill_scale(p_ptr, archery, 500) / 100;
-				csheet_boni[14].shot += get_skill_scale(p_ptr, archery, 500) / 100;
+			case SKILL_PISTOL: untrained = 35; break;
+			case SKILL_RIFLE: untrained = 25; break;
+			case SKILL_HEAVY: untrained = 15; break;
+			case SKILL_SNIPER: untrained = 10; break;
+			}
+			untrained = ((p_ptr->lev > 50 ? 50 : p_ptr->lev) * 10 * untrained) / 100;
+			if (sk < untrained) sk = untrained;
+
+			p_ptr->to_h_ranged += sk / 20;
+			if (archery != SKILL_BOOMERANG) {
+				int shots = get_gun(o_ptr)->shots;
+
+				p_ptr->skill_thb += sk / 10;
+				p_ptr->num_fire += shots;
+				csheet_boni[14].shot += shots;
+			}
+
+			switch (archery) {
+			case SKILL_PISTOL:
+				p_ptr->num_fire += sk / 100;
+				csheet_boni[14].shot += sk / 100;
+				p_ptr->to_d_ranged += sk / 100;
 				break;
-			case SKILL_BOW:
-				p_ptr->num_fire += get_skill_scale(p_ptr, archery, 500) / 125;
-				csheet_boni[14].shot += get_skill_scale(p_ptr, archery, 500) / 125;
+			case SKILL_RIFLE:
+				p_ptr->num_fire += sk / 125;
+				csheet_boni[14].shot += sk / 125;
+				p_ptr->to_d_ranged += sk / 70;
 				break;
-			case SKILL_XBOW:
-#if 1
-				// Stagger the EM/ES instead of massive emphasis on 25/50 (Thanks, Vir)
-				if (get_skill_scale(p_ptr, archery, 500) >= 125) { //EM
-					p_ptr->xtra_might++;
-					csheet_boni[14].migh++;
+			case SKILL_HEAVY:
+				if (sk >= 125) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
+				if (sk >= 250) { p_ptr->num_fire++; csheet_boni[14].shot++; }
+				if (sk >= 375) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
+				if (sk >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
+				/* These things are heavy. Training lets you carry them at a normal pace. */
+				if (o_ptr->sval != SV_GUN_BOWCASTER) {
+					int slow = 4 - sk / 100;
+
+					if (slow > 0) { p_ptr->pspeed -= slow; csheet_boni[14].spd -= slow; }
 				}
-				if (get_skill_scale(p_ptr, archery, 500) >= 250) { //ES
-					p_ptr->num_fire++;
-					csheet_boni[14].shot++;
+				/* A bowcaster takes a Wookiee's strength to load */
+				else if (p_ptr->stat_ind[A_STR] < 15) {
+					p_ptr->num_fire = 1;
+					p_ptr->to_h_ranged -= (15 - p_ptr->stat_ind[A_STR]) * 2;
 				}
-				if (get_skill_scale(p_ptr, archery, 500) >= 375) { //EM
-					p_ptr->xtra_might++;
-					csheet_boni[14].migh++;
-				}
-				if (get_skill_scale(p_ptr, archery, 500) == 500) { //ES
-					p_ptr->num_fire++;
-					csheet_boni[14].shot++;
-				}
-#else
-				p_ptr->num_fire += get_skill_scale(p_ptr, archery, 500) / 250;
-				csheet_boni[14].shot += get_skill_scale(p_ptr, archery, 500) / 250;
-				p_ptr->xtra_might += get_skill_scale(p_ptr, archery, 500) / 250;
-				csheet_boni[14].migh += get_skill_scale(p_ptr, archery, 500) / 250;
-#endif
+				break;
+			case SKILL_SNIPER:
+				/* One shot, but what a shot */
+				if (sk >= 150) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
+				if (sk >= 300) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
+				if (sk >= 450) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
+				if (sk >= 250) { p_ptr->num_fire++; csheet_boni[14].shot++; }
+				if (sk >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
+				p_ptr->to_h_ranged += sk / 25;
+				p_ptr->to_d_ranged += sk / 40;
 				break;
 			case SKILL_BOOMERANG:
 				if (get_skill_scale(p_ptr, archery, 500) >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
@@ -6573,14 +6657,20 @@ void calc_boni(int Ind) {
 
 	/* Knowledge in magic schools can give permanent extra boni */
 	/* - SKILL_EARTH gives resistance in earthquake() */
-	if (get_skill(p_ptr, SKILL_AIR) >= 30) { p_ptr->feather_fall = TRUE; csheet_boni[14].cb[5] |= CB6_RFFAL; }
-	if (get_skill(p_ptr, SKILL_AIR) >= 45) {
+	if (get_skill(p_ptr, SKILL_LIGHTNING) >= 30) { p_ptr->resist_elec = TRUE; csheet_boni[14].cb[0] |= CB1_RELEC; }
+	if (get_skill(p_ptr, SKILL_RAGE) >= 10) { p_ptr->resist_fear = TRUE; csheet_boni[14].cb[4] |= CB5_RFEAR; }
+	if (get_skill(p_ptr, SKILL_RAGE) >= 40) { p_ptr->regenerate = TRUE; csheet_boni[14].cb[5] |= CB6_RRGHP; }
+	if (get_skill(p_ptr, SKILL_FORCE_SENSE) >= 30) { p_ptr->see_inv = TRUE; csheet_boni[14].cb[4] |= CB5_RSINV; }
+	/* A trained duelist bats blaster bolts away with their lightsaber */
+	if (get_skill(p_ptr, SKILL_SABER) >= 25 &&
+	    (p_ptr->inventory[INVEN_WIELD].tval == TV_AXE || p_ptr->inventory[INVEN_ARM].tval == TV_AXE)) {
+		p_ptr->reflect = TRUE; csheet_boni[14].cb[6] |= CB7_RREFL;
+	}
+	if (get_skill(p_ptr, SKILL_FORCE_SPEED) >= 20) { p_ptr->feather_fall = TRUE; csheet_boni[14].cb[5] |= CB6_RFFAL; }
+	if (get_skill(p_ptr, SKILL_FORCE_SPEED) >= 45) {
 		p_ptr->levitate = TRUE; csheet_boni[14].cb[5] |= CB6_RLVTN;
 		p_ptr->feather_fall = TRUE; csheet_boni[14].cb[5] |= CB6_RFFAL;
 	}
-	if (get_skill(p_ptr, SKILL_WATER) >= 30) { p_ptr->can_swim = TRUE; csheet_boni[14].cb[12] |= CB13_XSWIM; }
-	if (get_skill(p_ptr, SKILL_WATER) >= 40) { p_ptr->resist_water = TRUE; csheet_boni[14].cb[3] |= CB4_RWATR; }
-	if (get_skill(p_ptr, SKILL_FIRE) >= 30) { p_ptr->resist_fire = TRUE; csheet_boni[14].cb[0] |= CB1_RFIRE; }
 	if (get_skill(p_ptr, SKILL_MANA) >= 40) { p_ptr->resist_mana = TRUE; csheet_boni[14].cb[3] |= CB4_RMANA; }
 	if (get_skill(p_ptr, SKILL_CONVEYANCE) >= 50) { p_ptr->res_tele = TRUE; csheet_boni[14].cb[4] |= CB5_RTELE; }
 

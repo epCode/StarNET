@@ -1380,23 +1380,6 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					if (ws != i) continue;
 
 					/* Skip wrong ammo if called without parameter */
-					if (!tk) switch (o_ptr->tval) {
-					case TV_SHOT:
-						if (p_ptr->inventory[INVEN_BOW].tval == TV_BOW
-						    && p_ptr->inventory[INVEN_BOW].sval != SV_SLING) continue;
-						break;
-					case TV_ARROW:
-						if (p_ptr->inventory[INVEN_BOW].tval == TV_BOW
-						    && p_ptr->inventory[INVEN_BOW].sval != SV_SHORT_BOW
-						    && p_ptr->inventory[INVEN_BOW].sval != SV_LONG_BOW) continue;
-						break;
-					case TV_BOLT:
-						if (p_ptr->inventory[INVEN_BOW].tval == TV_BOW
-						    && p_ptr->inventory[INVEN_BOW].sval != SV_LIGHT_XBOW
-						    && p_ptr->inventory[INVEN_BOW].sval != SV_HEAVY_XBOW) continue;
-						break;
-					}
-
 					if (!tk) {
 						if (k_info[o_ptr->k_idx].flags4 & TR4_MUST2H) i++; /* Skip INVEN_ARM slot */
 						else if (k_info[o_ptr->k_idx].flags4 & TR4_SHOULD2H) hand15 = TRUE;

@@ -4161,16 +4161,13 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 	}
 #endif
 
-	if (p_ptr->prace == RACE_MAIA && !p_ptr->ptrait) {
-		if (p_ptr->r_killed[RI_CANDLEBEARER] != 0 &&
-		    p_ptr->r_killed[RI_DARKLING] != 0)
-			msg_print(Ind, "\377rYour presence in the realm is forfeit.");
-		else if (p_ptr->r_killed[RI_CANDLEBEARER] != 0)
-			msg_print(Ind, "Your are treading on the path to corruption.");
-		else if (p_ptr->r_killed[RI_DARKLING] != 0)
-			msg_print(Ind, "Your are treading on the path to enlightenment.");
-		else
-			msg_print(Ind, "Your destiny in the realm is still undecided.");
+	if (p_ptr->pclass == CLASS_JEDI || p_ptr->pclass == CLASS_SITH) {
+		bool jedi = (p_ptr->pclass == CLASS_JEDI);
+
+		if (p_ptr->ptrait) msg_format(Ind, "You are a %s Master.", jedi ? "Jedi" : "Sith");
+		else if (p_ptr->max_plv >= 20) msg_format(Ind, "You never faced a %s in time, so you can't become a Master.", jedi ? "Sith" : "Jedi");
+		else if (p_ptr->r_killed[jedi ? RI_DARKLING : RI_CANDLEBEARER]) msg_print(Ind, "You have passed your trial and will become a Master at level 20.");
+		else msg_format(Ind, "You must defeat a %s before level 20 to become a Master.", jedi ? "Sith" : "Jedi");
 	}
 
 	/* display PvP kills */

@@ -153,6 +153,14 @@ extern player_race race_info[MAX_RACE];
 extern char *special_prace_lookup[MAX_RACE];
 extern char *special_prace_lookup2[MAX_RACE];
 extern player_class class_info[MAX_CLASS];
+extern gun_type gun_info[];
+extern pack_type pack_info[SV_PACK_MAX + 1];
+extern gun_type *get_gun(object_type *o_ptr);
+extern int gun_skill(int sval);
+extern int pack_capacity(object_type *o_ptr);
+extern int pack_charges(object_type *o_ptr);
+extern int gun_drain(object_type *g_ptr, object_type *o_ptr);
+extern void set_pack_charges(object_type *o_ptr, int charges);
 extern player_trait trait_info[MAX_TRAIT];
 
 extern magic_type ghost_spells[64];

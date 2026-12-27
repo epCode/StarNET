@@ -6713,37 +6713,57 @@ void do_arrow_explode(int Ind, object_type *o_ptr, worldpos *wpos, int y, int x,
  * NOTE: Launchers are pretty hacky! The (sval % 10) actually encodes the multiplier!
  *       So slings must have sval 2, bows 12 and 13, xbows 23 and 24.
  */
-int get_shooter_mult(object_type *o_ptr) {
-	/* Assume a base multiplier */
-	int tmul = 1, sval;
+gun_type *get_gun(object_type *o_ptr) {
+	int i, sval;
 
 	if (o_ptr->tval == TV_SPECIAL && o_ptr->sval == SV_CUSTOM_OBJECT && o_ptr->xtra3 & 0x0200) sval = o_ptr->sval2;
 	else sval = o_ptr->sval;
 
-	/* Analyze the launcher */
-	switch (sval) {
-	case SV_SLING:
-		/* Sling and ammo */
-		tmul = 2;
-		break;
-	case SV_SHORT_BOW:
-		/* Short Bow and Arrow */
-		tmul = 2;
-		break;
-	case SV_LONG_BOW:
-		/* Long Bow and Arrow */
-		tmul = 3;
-		break;
-	case SV_LIGHT_XBOW:
-		/* Light Crossbow and Bolt */
-		tmul = 3;
-		break;
-	case SV_HEAVY_XBOW:
-		/* Heavy Crossbow and Bolt */
-		tmul = 4;
-		break;
+	for (i = 0; gun_info[i].sval; i++)
+		if (gun_info[i].sval == sval) break;
+	return(&gun_info[i]);
+}
+int get_shooter_mult(object_type *o_ptr) {
+	return(get_gun(o_ptr)->mult);
+}
+/* Which skill does a blaster use? */
+int gun_skill(int sval) {
+	if (sval <= SV_GUN_PISTOL_END || sval == SV_GUN_DISRUPTOR_PISTOL) return(SKILL_PISTOL);
+	if (sval <= SV_GUN_RIFLE_END || sval == SV_GUN_SCATTER || sval == SV_GUN_SHOCK || sval == SV_GUN_DISRUPTOR_RIFLE) return(SKILL_RIFLE);
+	if (sval <= SV_GUN_HEAVY_END || sval == SV_GUN_BOWCASTER || sval == SV_GUN_ROCKET) return(SKILL_HEAVY);
+	return(SKILL_SNIPER);
+}
+/* Power packs: 'number' is how many packs there are, and 'pval2' how many
+   charges are left in the one that is loaded. 0 means that one is still full. */
+int pack_capacity(object_type *o_ptr) {
+	if (o_ptr->tval != TV_SHOT || o_ptr->sval > SV_PACK_MAX) return(1);
+	return(pack_info[o_ptr->sval].charges);
+}
+int pack_charges(object_type *o_ptr) {
+	int cap = pack_capacity(o_ptr);
+
+	if (!o_ptr->number) return(0);
+	if (o_ptr->pval2 <= 0 || o_ptr->pval2 > cap) return(o_ptr->number * cap);
+	return((o_ptr->number - 1) * cap + o_ptr->pval2);
+}
+void set_pack_charges(object_type *o_ptr, int charges) {
+	int cap = pack_capacity(o_ptr);
+
+	if (charges <= 0) {
+		o_ptr->number = 0;
+		o_ptr->pval2 = 0;
+		return;
 	}
-	return(tmul);
+	o_ptr->number = (charges + cap - 1) / cap;
+	if (o_ptr->number >= MAX_STACK_SIZE) o_ptr->number = MAX_STACK_SIZE - 1;
+	o_ptr->pval2 = charges % cap;
+}
+/* Charges that one shot costs with this blaster and this kind of pack */
+int gun_drain(object_type *g_ptr, object_type *o_ptr) {
+	int d = get_gun(g_ptr)->drain;
+
+	if (o_ptr->tval == TV_SHOT && o_ptr->sval <= SV_PACK_MAX) d = (d * pack_info[o_ptr->sval].drain) / 100;
+	return(d < 1 ? 1 : d);
 }
 
 
@@ -6798,6 +6818,8 @@ void do_cmd_fire(int Ind, int dir) {
 	bool random_ricochetting = FALSE; /* When TRUE it means get_outward_target() hasn't done all required projectable-los-checks, so we have to do that. */
 	int item = INVEN_AMMO;
 	int archery = get_archery_skill(p_ptr);
+	int drain = 0;
+	gun_type *gun = NULL;
 
 	object_type throw_obj;
 	object_type *o_ptr;
@@ -6905,7 +6927,7 @@ void do_cmd_fire(int Ind, int dir) {
 
 	/* Require a launcher */
 	if (!j_ptr->tval) {
-		msg_print(Ind, "You have nothing to fire with.");
+		msg_print(Ind, "You are not holding a blaster.");
 		return;
 	}
 
@@ -6949,18 +6971,27 @@ void do_cmd_fire(int Ind, int dir) {
 	if (!can_use_verbose(Ind, o_ptr)) return;
 
 	if (!o_ptr->tval || !o_ptr->number) {
-		msg_print(Ind, "Your quiver is empty!");
+		msg_print(Ind, "You have no power pack loaded!");
 		return;
 	}
 
-	if (o_ptr->tval != p_ptr->tval_ammo && !boomerang) {
-		switch (p_ptr->tval_ammo) {
-		case TV_SHOT: msg_print(Ind, "Your ranged weapon can only fire shots or pebbles!"); return;
-		case TV_ARROW: msg_print(Ind, "Your ranged weapon can only fire arrows!"); return;
-		case TV_BOLT: msg_print(Ind, "Your ranged weapon can only fire bolts!"); return;
+	if (!boomerang) {
+		if (o_ptr->tval != TV_SHOT) {
+			msg_print(Ind, "Blasters only work with power packs!");
+			return;
 		}
-		msg_print(Ind, "Your ranged weapon is too heavy for you to use!"); return;
-		return;
+		if (!p_ptr->tval_ammo) {
+			msg_print(Ind, "Your weapon is too heavy for you to use!");
+			return;
+		}
+		gun = get_gun(j_ptr);
+		drain = gun_drain(j_ptr, o_ptr) * (p_ptr->ranged_barrage ? 6 : 1);
+		if (pack_charges(o_ptr) < drain) {
+			msg_print(Ind, "There is not enough power left for a shot!");
+			return;
+		}
+		/* A blaster bolt is gone once it is fired */
+		returning = TRUE;
 	}
 
 	/* Extract the item flags */
@@ -7005,6 +7036,7 @@ void do_cmd_fire(int Ind, int dir) {
 	/* Base range */
 	tdis = 9 + 3 * tmul;
 	if (boomerang) tdis = 15;
+	else if (gun->range) tdis = gun->range;
 	/* Boomerangs use hacked xmight to apply a global damage scaling by skill - but not affecting throwing range */
 	if (boomerang) tmul = 10 + p_ptr->xtra_might;
 
@@ -7078,13 +7110,12 @@ void do_cmd_fire(int Ind, int dir) {
 	} else {
 		if (interfere(Ind, p_ptr->ranged_precision ? 80 : 50)) {
 			if (p_ptr->ranged_barrage &&
-			    o_ptr->number >= 6 &&
 			    p_ptr->cst >= 9)
 				p_ptr->energy -= level_speed(&p_ptr->wpos) / 2;
 			else
 				/* Take a (partial) turn */
 				p_ptr->energy -= (level_speed(&p_ptr->wpos) /
-				    (thits * (p_ptr->ranged_double && o_ptr->number >= 2 && p_ptr->cst >= 1 ? 2 : 1)));
+				    (thits * (p_ptr->ranged_double && p_ptr->cst >= 1 ? 2 : 1)));
 
 #ifdef INTERFERE_KEEPS_FTK
 			if (p_ptr->shooty_till_kill) {
@@ -7103,22 +7134,22 @@ void do_cmd_fire(int Ind, int dir) {
 
 	if (p_ptr->ranged_flare) {
 		if (boomerang) {
-			msg_print(Ind, "You cannot use shooting techniques with a boomerang!");
+			msg_print(Ind, "You cannot use blaster techniques with a disc!");
 			p_ptr->ranged_flare = FALSE;
 		} else if (p_ptr->cst < 2) {
-			msg_print(Ind, "Not enough stamina for a flare missile.");
+			msg_print(Ind, "Not enough stamina for a flare shot.");
 			p_ptr->ranged_flare = FALSE;
 		} else if (check_guard_inscription(p_ptr->inventory[INVEN_AMMO].note, 'k')) {
-			msg_print(Ind, "Your ammo's inscription (!k) prevents using it as flare missile.");
+			msg_print(Ind, "Your power pack's inscription (!k) prevents using it for a flare shot.");
 			p_ptr->ranged_flare = FALSE;
 		} else {
 			use_stamina(p_ptr, 2);
-			msg_format_near(Ind, "%s fires a flare missile.", p_ptr->name);
+			msg_format_near(Ind, "%s fires a flare shot.", p_ptr->name);
 		}
 	}
 	if (p_ptr->ranged_precision) {
 		if (boomerang) {
-			msg_print(Ind, "You cannot use shooting techniques with a boomerang!");
+			msg_print(Ind, "You cannot use blaster techniques with a disc!");
 			p_ptr->ranged_precision = FALSE;
 		} else if (p_ptr->cst < 7) {
 			msg_print(Ind, "Not enough stamina for a precision shot.");
@@ -7127,10 +7158,7 @@ void do_cmd_fire(int Ind, int dir) {
 	}
 	if (p_ptr->ranged_double) {
 		if (boomerang) {
-			msg_print(Ind, "You cannot use shooting techniques with a boomerang!");
-			p_ptr->ranged_double = FALSE;
-		} else if (o_ptr->number < 2) {
-			msg_print(Ind, "You need at least 2 projectiles for a double shot!");
+			msg_print(Ind, "You cannot use blaster techniques with a disc!");
 			p_ptr->ranged_double = FALSE;
 		}
 		else if (p_ptr->cst >= 1) { /* don't toggle off even if we reach 0 stamina */
@@ -7139,10 +7167,7 @@ void do_cmd_fire(int Ind, int dir) {
 	}
 	if (p_ptr->ranged_barrage) {
 		if (boomerang) {
-			msg_print(Ind, "You cannot use shooting techniques with a boomerang!");
-			p_ptr->ranged_barrage = FALSE;
-		} else if (o_ptr->number < 6) { /* && !returning) {  :-p */
-			msg_print(Ind, "You need at least 6 projectiles for a barrage!");
+			msg_print(Ind, "You cannot use blaster techniques with a disc!");
 			p_ptr->ranged_barrage = FALSE;
 		} else if (p_ptr->cst < 9) {
 			msg_print(Ind, "Not enough stamina for barrage.");
@@ -7161,7 +7186,7 @@ void do_cmd_fire(int Ind, int dir) {
 		   serving as light source, as normal ammo would;
 		   make sure artifact magic ammo doesn't work for 'flare'
 		   because we don't want arts to get destroyed; ethereal doesn't work either. */
-		if (!magic || artifact_p(o_ptr)) p_ptr->ranged_flare = FALSE;
+		if (boomerang || artifact_p(o_ptr)) p_ptr->ranged_flare = FALSE;
 	}
 
 	/* Double # of shots? */
@@ -7200,8 +7225,20 @@ void do_cmd_fire(int Ind, int dir) {
 	}
 
 	if (!boomerang && cursed_p(o_ptr) && magik(50)) {
-		msg_print(Ind, "You somehow failed to fire!");
+		msg_print(Ind, "Your blaster jams!");
 		return;
+	}
+	/* Junk packs fizzle now and then */
+	if (!boomerang && o_ptr->sval == SV_PACK_SCRAP && magik(8)) {
+		msg_print(Ind, "Your power pack sputters and nothing happens.");
+		return;
+	}
+	/* Disruptors are banned for a reason */
+	if (!boomerang && (j_ptr->sval == SV_GUN_DISRUPTOR_PISTOL || j_ptr->sval == SV_GUN_DISRUPTOR_RIFLE)
+	    && magik(5 - get_skill_scale(p_ptr, archery, 4))) {
+		msg_print(Ind, "\377oYour disruptor overloads and burns you!");
+		take_hit(Ind, damroll(4, 6 + p_ptr->lev / 3), "an overloading disruptor", 0);
+		if (p_ptr->death) return;
 	}
 
 #if (STARTEQ_TREATMENT > 1)
@@ -7261,6 +7298,10 @@ void do_cmd_fire(int Ind, int dir) {
 	throw_obj = *o_ptr;
 	throw_obj.number = p_ptr->ranged_barrage ? 6 : 1; /* doesn't work anyway for boomerangs since it tested for 6 items */
 
+	throw_obj.pval2 = 0;
+	/* Rockets explode */
+	if (!boomerang && j_ptr->sval == SV_GUN_ROCKET) throw_obj.pval = GF_ROCKET;
+
 	/* Use the missile object */
 	o_ptr = &throw_obj;
 
@@ -7272,7 +7313,9 @@ void do_cmd_fire(int Ind, int dir) {
 #endif
 
 	/* Describe the object */
-	object_desc(Ind, o_name, o_ptr, FALSE, 3);
+	if (boomerang) object_desc(Ind, o_name, o_ptr, FALSE, 3);
+	else if (j_ptr->sval == SV_GUN_ROCKET) strcpy(o_name, "rocket");
+	else strcpy(o_name, "blaster bolt");
 
 	/* Find the color and symbol for the object for throwing */
 	missile_attr = object_attr(o_ptr);
@@ -7302,43 +7345,20 @@ void do_cmd_fire(int Ind, int dir) {
 
 	/* Reduce and describe inventory */
 	if (!boomerang) {
-		/* C. Blue - Artifact ammo never runs out (similar to magic arrows:) */
-		if (artifact_p(o_ptr)) {
-			/* doesn't run out/drop */
-		} else if (ethereal) { /* being nice in regards to ranged_barrage break_chance */
-			if (cursed_p(o_ptr) ? TRUE : magik(break_chance * (p_ptr->ranged_barrage ? 3 : 1))) {
-				if (item >= 0) {
-					inven_item_increase(Ind, item, -1);
-					//inven_item_describe(Ind, item);
-					msg_format(Ind, "\377wThe %s fades away.", o_name);
-					inven_item_optimize(Ind, item);
-				} else {
-					floor_item_increase(0 - item, -1);
-					floor_item_optimize(0 - item);
-				}
+		/* Drain the power pack */
+		if (!artifact_p(o_ptr)) {
+			object_type *i_ptr = &p_ptr->inventory[item];
+			int before = i_ptr->number;
+
+			set_pack_charges(i_ptr, pack_charges(i_ptr) - drain);
+			if (i_ptr->number != before) {
+				p_ptr->total_weight += (i_ptr->number - before) * i_ptr->weight;
+				if (i_ptr->number) msg_format(Ind, "\377wYou load a fresh power pack. (%d left)", i_ptr->number);
+				else msg_print(Ind, "\377oYour last power pack is empty!");
+				p_ptr->update |= (PU_BONUS | PU_MANA);
 			}
-		} else if (!magic || cursed_p(o_ptr)) {
-			if (item >= 0) {
-				inven_item_increase(Ind, item, p_ptr->ranged_barrage ? -6 : -1);
-				inven_item_describe(Ind, item);
-				inven_item_optimize(Ind, item);
-			}
-			/* Reduce and describe floor item */
-			else {
-				floor_item_increase(0 - item, p_ptr->ranged_barrage ? -6 : -1);
-				floor_item_optimize(0 - item);
-			}
-		} else {
-#if 0 /* magic ammo (non-cursed) isn't decreased from shooting! */
-			if (item >= 0) {
-				inven_item_describe(Ind, item);
-				inven_item_optimize(Ind, item);
-			}
-			/* Reduce and describe floor item */
-			else {
-				floor_item_optimize(0 - item);
-			}
-#endif
+			inven_item_optimize(Ind, item);
+			p_ptr->window |= PW_EQUIP;
 		}
 	}
 
@@ -7965,6 +7985,13 @@ void do_cmd_fire(int Ind, int dir) {
 
 					if (p_ptr->ranged_barrage) tdam *= 2; // maybe 3 even
 
+					/* Snipers are deadly from hiding and helpless up close */
+					if (!boomerang && archery == SKILL_SNIPER) {
+						if (m_ptr->csleep) tdam = (tdam * (150 + get_skill_scale(p_ptr, SKILL_SNIPER, 150))) / 100;
+						else if (cur_dis <= 1) tdam /= 2;
+						else if (cur_dis >= 8) tdam = (tdam * (100 + get_skill_scale(p_ptr, SKILL_SNIPER, 30))) / 100;
+					}
+
 					if (m_ptr->r_idx == RI_MIRROR) tdam = (tdam * MIRROR_REDUCE_DAM_TAKEN_RANGED + 99) / 100;
 
 #ifdef ENABLE_OUNLIFE
@@ -8085,6 +8112,23 @@ void do_cmd_fire(int Ind, int dir) {
 							}
 						}
 
+						/* Stun bolts */
+						if (!boomerang && o_ptr->sval == SV_PACK_STUN && !(r_ptr->flags3 & RF3_NO_STUN)
+						    && !(r_ptr->flags1 & RF1_UNIQUE) && rand_int(100) < 35 + p_ptr->lev - r_ptr->level) {
+							if (!m_ptr->stunned) msg_format(Ind, "\377y%^s is dazed.", m_name);
+							m_ptr->stunned = m_ptr->stunned + 10 + rand_int(10);
+							if (m_ptr->stunned > 100 && !(r_ptr->flags3 & RF3_NO_SLEEP) && !m_ptr->csleep) {
+								msg_format(Ind, "\377y%^s passes out!", m_name);
+								m_ptr->csleep = 100;
+								m_ptr->stunned = 0;
+							}
+						}
+						/* Cryo bolts slow */
+						if (!boomerang && o_ptr->sval == SV_PACK_CRYO && !(r_ptr->flags3 & RF3_IM_COLD)
+						    && !(r_ptr->flags1 & RF1_UNIQUE) && m_ptr->mspeed > r_ptr->speed - 5 && !rand_int(4)) {
+							msg_format(Ind, "\377W%^s is slowed by the cold.", m_name);
+							m_ptr->mspeed -= 5;
+						}
 						if (p_ptr->ranged_barrage) {
 							if (!(r_ptr->flags3 & RF3_NO_STUN)) {
 								if (!m_ptr->stunned) msg_format(Ind, "\377y%^s is stunned.", m_name);
@@ -8744,7 +8788,7 @@ void do_cmd_throw(int Ind, int dir, int item, char bashing) {
 	 * are being dropped, it makes for a neater message to leave the original
 	 * stack's pval alone. -LM-
 	 */
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(&throw_obj, o_ptr, 1);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&throw_obj, o_ptr, 1);
 
 	/* Reduce and describe inventory */
 	if (item >= 0) {

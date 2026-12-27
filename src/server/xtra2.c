@@ -4488,321 +4488,40 @@ void hack_skill(int Ind, int s, int v, int m) {
 }
 
 #ifdef ENABLE_MAIA
-/* helper function to modify Maia skills when they get a trait - C. Blue
-   NOTE: IF THIS IS CALLED TOO MANY TIMES IN A ROW IT
-         _MIGHT_ DISCONNET THE CLIENT WITH A 'write error'. */
-static void do_Maia_skill(int Ind, int s, int m, bool live) {
-	/* Save old skill value */
-	s32b val = Players[Ind]->s_info[s].value, tmp_val = Players[Ind]->s_info[s].mod;
+/* A Jedi or Sith who becomes a Master may train skills nobody else can,
+   and gets a little better at the ones they already know. */
+static void improve_skill_mod(player_type *p_ptr, int s, int percent) {
+	int m = (p_ptr->s_info[s].mod * percent) / 100;
 
-	/* Release invested points */
-	if (live) respec_skill(Ind, s, FALSE, FALSE);
-
-	/* Modify skill, avoiding overflow (mod is u16b) */
-	tmp_val = (tmp_val * m) / 100;
-	/* Cap at 2.000 gain */
-	if (tmp_val > 2000) tmp_val = 2000;
-	Players[Ind]->s_info[s].mod = tmp_val;
-
-	/* Reinvest some of the points until old skill value is reached again */
-	tmp_val = -1;
-#if 0
-	while (((Players[Ind]->s_info[s].value / 1000 < val / 1000 && /* smooth: avoid "overskilling" */
-	    (Players[Ind]->s_info[s].value + Players[Ind]->s_info[s].mod) / 1000 <= val / 1000) ||
-	    Players[Ind]->s_info[s].value + Players[Ind]->s_info[s].mod <= val) /* no "underskilling" */
-#else
-	while (Players[Ind]->s_info[s].value + Players[Ind]->s_info[s].mod <= val /* no "overskilling" */
-#endif
-	    /* avoid game maximum overflow - paranoia: */
-	    && Players[Ind]->s_info[s].value < 50000
-	    /* avoid cap overflow - extreme cases only (maxed auras): */
-	    && Players[Ind]->s_info[s].value / 1000 < Players[Ind]->max_plv + 2
-	    /* avoid getting stuck - paranoia (could waste 1 point actually if it really happened): */
-	    && Players[Ind]->s_info[s].value != tmp_val) {
-		/* make sure we don't loop forever in case we can't go higher */
-		tmp_val = Players[Ind]->s_info[s].value;
-		/* invest a point */
-		increase_skill(Ind, s, TRUE);
-	}
-
-	/* Update it after the re-increasing has been finished */
-	if (live) Send_skill_info(Ind, s, FALSE);
-}
-#ifdef ENABLE_HELLKNIGHT /* and also for ENABLE_CPRIEST */
-/* Don't multiply but set a skill's base value and modifier to a fixed value */
-static void do_Maia_skill2(int Ind, int s, int v, int m, bool live) {
-	/* Save old skill value */
-	s32b val = Players[Ind]->s_info[s].value, tmp_val = Players[Ind]->s_info[s].mod;
-
-	/* Release invested points */
-	if (live) respec_skill(Ind, s, FALSE, FALSE);
-
-	/* Modify skill, avoiding overflow (mod is u16b) */
-	Players[Ind]->s_info[s].value = v;
-	/* Cap at 2.000 gain */
 	if (m > 2000) m = 2000;
-	Players[Ind]->s_info[s].mod = m;
-
-	/* Reinvest some of the points until old skill value is reached again */
-	tmp_val = -1;
- #if 0
-	while (((Players[Ind]->s_info[s].value / 1000 < val / 1000 && /* smooth: avoid "overskilling" */
-	    (Players[Ind]->s_info[s].value + Players[Ind]->s_info[s].mod) / 1000 <= val / 1000) ||
-	    Players[Ind]->s_info[s].value + Players[Ind]->s_info[s].mod <= val) /* no "underskilling" */
- #else
-	while (Players[Ind]->s_info[s].value + Players[Ind]->s_info[s].mod <= val /* no "overskilling" */
- #endif
-	    /* avoid game maximum overflow - paranoia: */
-	    && Players[Ind]->s_info[s].value < 50000
-	    /* avoid cap overflow - extreme cases only (maxed auras): */
-	    && Players[Ind]->s_info[s].value / 1000 < Players[Ind]->max_plv + 2
-	    /* avoid getting stuck - paranoia (could waste 1 point actually if it really happened): */
-	    && Players[Ind]->s_info[s].value != tmp_val) {
-		/* make sure we don't loop forever in case we can't go higher */
-		tmp_val = Players[Ind]->s_info[s].value;
-		/* invest a point */
-		increase_skill(Ind, s, TRUE);
-	}
-
-	/* Update it after the re-increasing has been finished */
-	if (live) Send_skill_info(Ind, s, FALSE);
+	p_ptr->s_info[s].mod = m;
 }
-#endif
-/* Change Maia skill chart after initiation */
 void shape_Maia_skills(int Ind, bool live) {
 	player_type *p_ptr = Players[Ind];
+	int i;
 
 	switch (p_ptr->ptrait) {
-	case TRAIT_CORRUPTED:
-		/* Special fix for characters that got their skills admin-reset:
-		   These already are HK/CP and would ignore these class checks, so revert them first.. */
-#ifdef ENABLE_HELLKNIGHT
-		if (p_ptr->pclass == CLASS_HELLKNIGHT) p_ptr->pclass = CLASS_PALADIN;
-#endif
-#ifdef ENABLE_CPRIEST
-		if (p_ptr->pclass == CLASS_CPRIEST) p_ptr->pclass = CLASS_PRIEST;
-#endif
-
-#ifdef ENABLE_HELLKNIGHT
-		if (p_ptr->pclass == CLASS_PALADIN) {
-			if (live) {
-				respec_skill(Ind, SKILL_HOFFENSE, FALSE, FALSE);
-				Send_skill_info(Ind, SKILL_HOFFENSE, FALSE);
-
-				respec_skill(Ind, SKILL_HCURING, FALSE, FALSE);
-				Send_skill_info(Ind, SKILL_HCURING, FALSE);
-
-				respec_skill(Ind, SKILL_HDEFENSE, FALSE, FALSE);
-				Send_skill_info(Ind, SKILL_HDEFENSE, FALSE);
-
-				respec_skill(Ind, SKILL_HSUPPORT, FALSE, FALSE);
-				p_ptr->s_info[SKILL_HSUPPORT].value = 0; //Paladin starts with +1000 in this skill
-				Send_skill_info(Ind, SKILL_HSUPPORT, FALSE);
-			}
-
-			//hardcoded skill modifiers below...ugh (keep consistent with class template in tables.c)
-
-			/* Fix some skills that have changed from the Paladin template:
-			   hereticism; axe, polearm, blunt; all bloodmagic */
- #ifdef ENABLE_OHERETICISM
-			p_ptr->s_info[SKILL_SCHOOL_OCCULT].dev = TRUE; //expand Occultism, to ensure the player notices it on the skill chart
-			do_Maia_skill2(Ind, SKILL_OHERETICISM, 1000, ((700 * 7) / 10 * 17) / 10, live);
- #endif
- #if 0 /* 0ed to re-allow */
-			if (live) respec_skill(Ind, SKILL_BLUNT, FALSE, FALSE);
-			p_ptr->s_info[SKILL_BLUNT].mod = 0;
-			if (live) Send_skill_info(Ind, SKILL_BLUNT, FALSE);
- #else
-  #if 0 /* actually, if a skill ends up LOWER than before, we really have to reset it completely instead! */
-			do_Maia_skill2(Ind, SKILL_BLUNT, 0, 600, live); //swap with Axe
-  #else
-			if (live) respec_skill(Ind, SKILL_BLUNT, FALSE, FALSE);
-			do_Maia_skill2(Ind, SKILL_BLUNT, 0, (600 * 11) / 10, live); //swap ratio with Axe (0.600) and gain x1.1, to not lag behind original Paladin skill too much
-  #endif
- #endif
-			do_Maia_skill2(Ind, SKILL_AXE, 0, (750 * 12) / 10, live); //swap ratio with Blunt (0.750) and gain x1.2
-			do_Maia_skill2(Ind, SKILL_SWORD, 0, (750 * 11) / 10, live); //x1.1 arbitrary buff, sort of as a MA x1.2 buff replacement
-			//Note: SKILL_POLEARM just falls through, kept at usual 0.750
-
-			do_Maia_skill2(Ind, SKILL_DUAL, 1000, 0, live);
-
-			p_ptr->s_info[SKILL_BLOOD_MAGIC].dev = TRUE; //expand Blood Magic, to ensure the player notices it on the skill chart
-			do_Maia_skill2(Ind, SKILL_TRAUMATURGY, 0, (1500 * 7) / 10 * 2, live);
-			do_Maia_skill2(Ind, SKILL_NECROMANCY, 0, (1300 * 7) / 10 * 2, live);
-			do_Maia_skill2(Ind, SKILL_AURA_FEAR, 0, (1400 * 7) / 10 * 2, live);
-			do_Maia_skill2(Ind, SKILL_AURA_SHIVER, 0, (1400 * 7) / 10 * 2, live);
-			do_Maia_skill2(Ind, SKILL_AURA_DEATH, 0, (1300 * 7) / 10 * 2, live);
-
-			p_ptr->s_info[SKILL_SCHOOL_MAGIC].dev = TRUE; //expand Wizardry, to notice newly acquired Udun school (EXP, compare tables.c)
-			do_Maia_skill2(Ind, SKILL_UDUN, 0, (537 * 8) / 10, live); //will get x1.4 below
-
-			if (live) Send_reliable(p_ptr->conn);
-		}
-#endif
-#ifdef ENABLE_CPRIEST
-		if (p_ptr->pclass == CLASS_PRIEST) {
-			if (live) {
-				respec_skill(Ind, SKILL_HOFFENSE, FALSE, FALSE);
-				Send_skill_info(Ind, SKILL_HOFFENSE, FALSE);
-
-				respec_skill(Ind, SKILL_HCURING, FALSE, FALSE);
-				p_ptr->s_info[SKILL_HCURING].value = 0; //Priest starts with +1000 in this skill
-				Send_skill_info(Ind, SKILL_HCURING, FALSE);
-
-				respec_skill(Ind, SKILL_HDEFENSE, FALSE, FALSE);
-				Send_skill_info(Ind, SKILL_HDEFENSE, FALSE);
-
-				respec_skill(Ind, SKILL_HSUPPORT, FALSE, FALSE);
-				Send_skill_info(Ind, SKILL_HSUPPORT, FALSE);
-			}
-
-			//hardcoded skill modifiers below...ugh (keep consistent with class template in tables.c)
-
-			/* Fix some skills that have changed from the Paladin template:
-			   hereticism; axe, polearm, blunt; all bloodmagic */
- #ifdef ENABLE_OHERETICISM /* (should actually always be defined if Corrupted Priests are enabled) */
-			p_ptr->s_info[SKILL_SCHOOL_OCCULT].dev = TRUE; //expand Occultism, to ensure the player notices it on the skill chart
-			do_Maia_skill2(Ind, SKILL_OHERETICISM, 1000, ((1050 * 7) / 10 * 17) / 10, live);
- #endif
- #if 0 /* 0ed to re-allow */
-			if (live) respec_skill(Ind, SKILL_BLUNT, FALSE, FALSE);
-			p_ptr->s_info[SKILL_BLUNT].mod = 0;
-			if (live) Send_skill_info(Ind, SKILL_BLUNT, FALSE);
- #endif
-			/* Note: Corrupted trait doesn't give sword bonus but axe,
-			   but since Enlightened trait gives priests melee bonus (blunt), we need Corrupted Priests to be on par,
-			   as if their Blunt skill was just transferred to become Sword.. a bit inconsistent :/ */
-			//do_Maia_skill2(Ind, SKILL_SWORD, 0, (600 * 12) / 10, live);
-			do_Maia_skill2(Ind, SKILL_SWORD, 0, (500 * 12) / 10, live); //Base x1.2, as replacement for missing Axe-Mastery.
-			//Note: Martial Arts falls through at 0.500 and becomes 0.600 (x1.2), Blunt-Mastery falls through at 0.600, as canonical.
-
-			p_ptr->s_info[SKILL_BLOOD_MAGIC].dev = TRUE; //expand Blood Magic, to ensure the player notices it on the skill chart
-			do_Maia_skill2(Ind, SKILL_TRAUMATURGY, 0, (1400 * 7) / 10 * 2, live);
-			do_Maia_skill2(Ind, SKILL_NECROMANCY, 0, (1400 * 7) / 10 * 2, live);
-			do_Maia_skill2(Ind, SKILL_AURA_FEAR, 0, (1500 * 7) / 10 * 2, live);
-			do_Maia_skill2(Ind, SKILL_AURA_SHIVER, 0, (1300 * 7) / 10 * 2, live);
-			do_Maia_skill2(Ind, SKILL_AURA_DEATH, 0, (1300 * 7) / 10 * 2, live);
-
-			p_ptr->s_info[SKILL_SCHOOL_MAGIC].dev = TRUE; //expand Wizardry, to notice newly acquired Udun school (EXP, compare tables.c)
-			do_Maia_skill2(Ind, SKILL_UDUN, 0, (750 * 8) / 10, live); //will get x1.4 below
-
-			if (live) Send_reliable(p_ptr->conn);
-		}
-#endif
-
-		p_ptr->s_info[SKILL_HOFFENSE].mod = 0;
-		p_ptr->s_info[SKILL_HCURING].mod = 0;
-		p_ptr->s_info[SKILL_HDEFENSE].mod = 0;
-		p_ptr->s_info[SKILL_HSUPPORT].mod = 0;
-
-#ifdef ENABLE_OCCULT
-		do_Maia_skill(Ind, SKILL_OSHADOW, 160, live);
- #ifdef ENABLE_OUNLIFE
-		do_Maia_skill(Ind, SKILL_OUNLIFE, 160, live);
- #endif
-		//if (live) respec_skill(Ind, SKILL_OSPIRIT, FALSE, FALSE);
-		p_ptr->s_info[SKILL_OSPIRIT].mod = 0;
- #ifdef ENABLE_OHERETICISM
-  #ifdef ENABLE_HELLKNIGHT
-		if (p_ptr->pclass != CLASS_PALADIN
-   #ifdef ENABLE_CPRIEST
-		    && p_ptr->pclass != CLASS_PRIEST
-   #endif
-		    )
-			do_Maia_skill(Ind, SKILL_OHERETICISM, 170, live); //for Paladins/Priests it's been handled above already
-  #endif
- #endif
-#endif
-
-		/* Yay */
-		do_Maia_skill(Ind, SKILL_FIRE, 110, live);
-		do_Maia_skill(Ind, SKILL_AIR, 110, live);
-		do_Maia_skill(Ind, SKILL_CONVEYANCE, 110, live);
-		do_Maia_skill(Ind, SKILL_UDUN, 140, live);
-#ifdef ENABLE_HELLKNIGHT /* blood magic skills were already converted above; this code here is just for 'normal' classes */
-	    if (p_ptr->pclass != CLASS_PALADIN
- #ifdef ENABLE_CPRIEST
-	     && p_ptr->pclass != CLASS_PRIEST
- #endif
-	     ) {
-#endif
-		do_Maia_skill(Ind, SKILL_TRAUMATURGY, 200, live);
-		do_Maia_skill(Ind, SKILL_NECROMANCY, 200, live);
-		do_Maia_skill(Ind, SKILL_AURA_FEAR, 200, live);
-		do_Maia_skill(Ind, SKILL_AURA_SHIVER, 200, live);
-		do_Maia_skill(Ind, SKILL_AURA_DEATH, 200, live);
-		do_Maia_skill(Ind, SKILL_AXE, 120, live); /* was already increased in corrupted-paladin-specific checks */
-#ifdef ENABLE_HELLKNIGHT
-	    }
-#endif
-		do_Maia_skill(Ind, SKILL_MARTIAL_ARTS, 120, live);
-		do_Maia_skill(Ind, SKILL_R_DARK, 125, live);
-		do_Maia_skill(Ind, SKILL_R_CHAO, 125, live);
-
-#ifdef ENABLE_HELLKNIGHT
-		if (p_ptr->pclass == CLASS_PALADIN) {
-			p_ptr->pclass = CLASS_HELLKNIGHT;
-			p_ptr->cp_ptr = &class_info[p_ptr->pclass];
-			p_ptr->redraw |= PR_BASIC; //PR_TITLE;
-			clockin(Ind, 10); //stamp class
-			if (live) everyone_lite_spot(&p_ptr->wpos, p_ptr->py, p_ptr->px);
-		}
-#endif
-#ifdef ENABLE_CPRIEST
-		if (p_ptr->pclass == CLASS_PRIEST) {
-			p_ptr->pclass = CLASS_CPRIEST;
-			p_ptr->cp_ptr = &class_info[p_ptr->pclass];
-			p_ptr->redraw |= PR_BASIC; //PR_TITLE;
-			clockin(Ind, 10); //stamp class
-			if (live) everyone_lite_spot(&p_ptr->wpos, p_ptr->py, p_ptr->px);
-		}
-#endif
-
+	case TRAIT_JEDI_MASTER:
+		p_ptr->s_info[SKILL_JEDI_MASTERY].mod = 1500;
+		if (p_ptr->s_info[SKILL_JEDI_MASTERY].value < 1000) p_ptr->s_info[SKILL_JEDI_MASTERY].value = 1000;
+		improve_skill_mod(p_ptr, SKILL_HEALING, 110);
+		improve_skill_mod(p_ptr, SKILL_PROTECTION, 110);
+		improve_skill_mod(p_ptr, SKILL_SABER, 110);
 		break;
-
-	case TRAIT_ENLIGHTENED:
-		/* Doh! */
-#if 0
-		if (live) {
-			respec_skill(Ind, SKILL_TRAUMATURGY, FALSE, FALSE);
-			respec_skill(Ind, SKILL_NECROMANCY, FALSE, FALSE);
-			respec_skill(Ind, SKILL_AURA_DEATH, FALSE, FALSE);
-		}
-#endif
-		p_ptr->s_info[SKILL_TRAUMATURGY].mod = 0;
-		p_ptr->s_info[SKILL_NECROMANCY].mod = 0;
-		p_ptr->s_info[SKILL_AURA_DEATH].mod = 0;
-
-#ifdef ENABLE_OCCULT
-		p_ptr->s_info[SKILL_OSHADOW].mod = 0;
- #ifdef ENABLE_OUNLIFE
-		p_ptr->s_info[SKILL_OUNLIFE].mod = 0;
- #endif
-		do_Maia_skill(Ind, SKILL_OSPIRIT, 160, live);
- #ifdef ENABLE_OHERETICISM
-		p_ptr->s_info[SKILL_OHERETICISM].mod = 0;
- #endif
-#endif
-
-		/* Yay */
-		do_Maia_skill(Ind, SKILL_AURA_FEAR, 200, live);
-		do_Maia_skill(Ind, SKILL_AURA_SHIVER, 200, live);
-		do_Maia_skill(Ind, SKILL_HOFFENSE, 160, live);
-		do_Maia_skill(Ind, SKILL_HCURING, 160, live);
-		do_Maia_skill(Ind, SKILL_HDEFENSE, 160, live);
-		do_Maia_skill(Ind, SKILL_HSUPPORT, 160, live);
-		do_Maia_skill(Ind, SKILL_DIVINATION, 140, live);
-		do_Maia_skill(Ind, SKILL_SWORD, 120, live);
-		do_Maia_skill(Ind, SKILL_BLUNT, 120, live);
-		do_Maia_skill(Ind, SKILL_POLEARM, 120, live);
-		do_Maia_skill(Ind, SKILL_R_LITE, 125, live);
-		do_Maia_skill(Ind, SKILL_R_MANA, 125, live);
+	case TRAIT_SITH_MASTER:
+		p_ptr->s_info[SKILL_SITH_MASTERY].mod = 1500;
+		if (p_ptr->s_info[SKILL_SITH_MASTERY].value < 1000) p_ptr->s_info[SKILL_SITH_MASTERY].value = 1000;
+		improve_skill_mod(p_ptr, SKILL_CHOKE, 110);
+		improve_skill_mod(p_ptr, SKILL_RAGE, 110);
+		improve_skill_mod(p_ptr, SKILL_SABER, 110);
 		break;
-	default: ;
+	default:
+		return;
 	}
+
+	if (live) for (i = 1; i < MAX_SKILLS; i++)
+		if (p_ptr->s_info[i].touched || i == SKILL_JEDI_MASTERY || i == SKILL_SITH_MASTERY) Send_skill_info(Ind, i, TRUE);
 }
-#else /* shared player.pkg file */
-void shape_Maia_skills(int Ind, bool live) { }
 #endif
 
 /*
@@ -5468,6 +5187,35 @@ void check_experience(int Ind) {
 
 	/* those that depend on a class */
 	switch (p_ptr->pclass) {
+	case CLASS_JEDI:
+	case CLASS_SITH: {
+		bool jedi = (p_ptr->pclass == CLASS_JEDI);
+		int trial = jedi ? RI_DARKLING : RI_CANDLEBEARER;
+
+		if (p_ptr->ptrait) break;
+		if (!p_ptr->r_killed[trial]) {
+			if (old_lev < 10 && p_ptr->lev >= 10)
+				msg_format(Ind, "\374\377yTo become a %s Master, defeat a %s before you reach level 20.", jedi ? "Jedi" : "Sith", jedi ? "Sith" : "Jedi");
+			if (old_lev < 15 && p_ptr->lev >= 15)
+				msg_format(Ind, "\374\377yYou still have to face a %s. They hide in dungeons, 600 to 1000 ft down.", jedi ? "Sith" : "Jedi");
+			if (old_lev < 19 && p_ptr->lev >= 19)
+				msg_format(Ind, "\374\377oThis is your last chance to defeat a %s and earn the rank of Master!", jedi ? "Sith" : "Jedi");
+			if (old_lev < 20 && p_ptr->lev >= 20 && p_ptr->max_plv <= p_ptr->lev)
+				msg_format(Ind, "\374\377oYou never faced a %s. You will stay a %s, but never become a Master.", jedi ? "Sith" : "Jedi", jedi ? "Jedi" : "Sith");
+			break;
+		}
+		if (old_lev < 20 && p_ptr->lev >= 20) {
+			p_ptr->ptrait = jedi ? TRAIT_JEDI_MASTER : TRAIT_SITH_MASTER;
+			if (jedi) msg_print(Ind, "\374\377B*** \377yYou have passed your trial. You are now a Jedi Master! \377B***");
+			else msg_print(Ind, "\374\377r*** \377yYour trial is over. You are now a Sith Master! \377r***");
+			msg_format_near(Ind, "\377y%s has become a %s Master!", p_ptr->name, jedi ? "Jedi" : "Sith");
+			shape_Maia_skills(Ind, TRUE);
+			calc_techniques(Ind);
+			p_ptr->redraw |= PR_SKILLS | PR_MISC;
+			p_ptr->update |= PU_SKILL_INFO | PU_SKILL_MOD | PU_BONUS | PU_HP | PU_MANA;
+			s_printf("MASTER: %s (%s).\n", p_ptr->name, jedi ? "Jedi" : "Sith");
+		}
+		break; }
 	case CLASS_ROGUE:
 #ifdef ENABLE_CLOAKING
 		if (old_lev < LEARN_CLOAKING_LEVEL && p_ptr->lev >= LEARN_CLOAKING_LEVEL) {
@@ -7031,6 +6779,14 @@ bool monster_death(int Ind, int m_idx) {
 	/* Check whether a quest requested this monster dead */
 	if (p_ptr->quest_any_k_within_target) quest_check_goal_k(Ind, m_idx);
 
+	/* The trial of a Jedi or Sith */
+	if (!p_ptr->ptrait && p_ptr->max_plv < 20 && p_ptr->lev < 20) {
+		if (p_ptr->pclass == CLASS_JEDI && r_idx == RI_DARKLING && !p_ptr->r_killed[RI_DARKLING])
+			msg_print(Ind, "\374\377BYou have defeated a Sith. You are ready to become a \377yJedi Master\377B at level 20.");
+		if (p_ptr->pclass == CLASS_SITH && r_idx == RI_CANDLEBEARER && !p_ptr->r_killed[RI_CANDLEBEARER])
+			msg_print(Ind, "\374\377rYou have slain a Jedi. You are ready to become a \377ySith Master\377r at level 20.");
+	}
+
 	/* Maia traitage */
 	if (p_ptr->prace == RACE_MAIA && !p_ptr->ptrait) {
 		switch (r_idx) {
@@ -7863,7 +7619,7 @@ bool monster_death(int Ind, int m_idx) {
 		} else if (r_idx == RI_ROBIN_HOOD && magik(50)) {
 			qq_ptr = &forge;
 			object_wipe(qq_ptr);
-			invcopy(qq_ptr, lookup_kind(TV_BOW, SV_LONG_BOW));
+			invcopy(qq_ptr, lookup_kind(TV_BOW, 32));
 			qq_ptr->number = 1;
 			qq_ptr->note = local_quark;
 			qq_ptr->note_utag = strlen(quark_str(local_quark));

@@ -10547,19 +10547,7 @@ int Send_skills(int Ind) {
 
 		o2_ptr = &p_ptr->inventory[INVEN_AMMO];
 #if 1 /* Add ammo +hit to this? */
-		if (o2_ptr->k_idx) switch (o_ptr->sval) {
-		case SV_SLING:
-			if (o2_ptr->tval == TV_SHOT) tmp += o2_ptr->to_h;
-			break;
-		case SV_SHORT_BOW:
-		case SV_LONG_BOW:
-			if (o2_ptr->tval == TV_ARROW) tmp += o2_ptr->to_h;
-			break;
-		case SV_LIGHT_XBOW:
-		case SV_HEAVY_XBOW:
-			if (o2_ptr->tval == TV_BOLT) tmp += o2_ptr->to_h;
-			break;
-		}
+		if (o2_ptr->k_idx && o2_ptr->tval == TV_SHOT) tmp += o2_ptr->to_h;
 #endif
 	} else if (o_ptr->tval == TV_BOOMERANG) {
 		tmp = p_ptr->to_h + p_ptr->to_h_ranged + o_ptr->to_h;

@@ -726,8 +726,12 @@ static void mass_produce(object_type *o_ptr, store_type *st_ptr) {
 		/* Only single items of these */
 		break;
 
-	case TV_SPIKE:
+	/* Power packs last a while, so shops only stock a handful */
 	case TV_SHOT:
+		size += cost <= 20L ? damroll(3, 4) : damroll(1, 3);
+		break;
+
+	case TV_SPIKE:
 	case TV_ARROW:
 	case TV_BOLT:
 		if (cost <= 10L) size += damroll(10, 2);
@@ -3516,7 +3520,7 @@ void store_stole(int Ind, int item) {
 	 * are being dropped, it makes for a neater message to leave the original
 	 * stack's pval alone. -LM-
 	 */
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(&sell_obj, o_ptr, amt);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&sell_obj, o_ptr, amt);
 
 	/*
 	 * Hack -- Mark the item temporarily as stolen so that the
@@ -4183,7 +4187,7 @@ void store_purchase(int Ind, int item, int amt) {
 	 * are being dropped, it makes for a neater message to leave the original
 	 * stack's pval alone. -LM-
 	 */
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(&sell_obj, o_ptr, amt);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&sell_obj, o_ptr, amt);
 
 	/* Hack -- require room in pack */
 	if (!inven_carry_okay(Ind, &sell_obj, tolerance | 0x200)) {
@@ -4796,7 +4800,7 @@ void store_confirm(int Ind) {
 	 * are being dropped, it makes for a neater message to leave the original
 	 * stack's pval alone. -LM-
 	 */
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(&sold_obj, o_ptr, amt);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&sold_obj, o_ptr, amt);
 
 	/* Get the "actual" value */
 	//value = object_value(Ind, &sold_obj) * sold_obj.number;
@@ -6546,7 +6550,7 @@ void home_sell(int Ind, int item, int amt) {
 	 * are being dropped, it makes for a neater message to leave the original
 	 * stack's pval alone. -LM-
 	 */
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(&sold_obj, o_ptr, amt);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&sold_obj, o_ptr, amt);
 
 	/* Get the description all over again */
 	object_desc(Ind, o_name, &sold_obj, TRUE, 3);
@@ -6805,7 +6809,7 @@ void home_purchase(int Ind, int item, int amt) {
 	 * are being dropped, it makes for a neater message to leave the original
 	 * stack's pval alone. -LM-
 	 */
-	if (is_magic_device(o_ptr->tval)) divide_charged_item(&sell_obj, o_ptr, amt);
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&sell_obj, o_ptr, amt);
 
 	/* Hack -- require room in pack */
 	if (!inven_carry_okay(Ind, &sell_obj, 0x200)) {

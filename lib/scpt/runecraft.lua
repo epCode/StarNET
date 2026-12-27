@@ -45,35 +45,35 @@ WARN = bor(WARN,bshl(1,31))
 -- TABLES
 
 R = { -- Rune Skill
-[LITE] = { "Light",    SKILL_R_LITE },
-[DARK] = { "Darkness", SKILL_R_DARK },
-[NEXU] = { "Nexus",    SKILL_R_NEXU },
-[NETH] = { "Nether",   SKILL_R_NETH },
-[CHAO] = { "Chaos",    SKILL_R_CHAO },
-[MANA] = { "Mana",     SKILL_R_MANA }}
+[LITE] = { "Flash",    SKILL_R_LITE },
+[DARK] = { "Smoke",    SKILL_R_DARK },
+[NEXU] = { "Pulse",    SKILL_R_NEXU },
+[NETH] = { "Radiation", SKILL_R_NETH },
+[CHAO] = { "Plasma",   SKILL_R_CHAO },
+[MANA] = { "Thermal",  SKILL_R_MANA }}
 
 P = { -- Projection GF_TYPE Weight Colour
-[LITE]           = { "light",           GF_LITE,       400, "L" },
-[DARK]           = { "darkness",        GF_DARK,       550, "A" },
-[NEXU]           = { "nexus",           GF_NEXUS,      250, "x" }, -- ADD tele,ruination
-[NETH]           = { "nether",          GF_NETHER,     550, "n" }, -- ADD drain (invert GF_EXP)
-[CHAO]           = { "chaos",           GF_CHAOS,      600, "m" }, -- ADD drain
-[MANA]           = { "mana",            GF_MANA,       600, "N" },
-[bor(LITE,DARK)] = { "confusion",       GF_CONFUSION,  400, "C" },
-[bor(LITE,NEXU)] = { "inertia",         GF_INERTIA,    200, "q" },
-[bor(LITE,NETH)] = { "electricity",     GF_ELEC,      1200, "e" },
-[bor(LITE,CHAO)] = { "fire",            GF_FIRE,      1200, "f" },
-[bor(LITE,MANA)] = { "water",           GF_WATER,      300, "Y" }, -- FIX confusion,stun
+[LITE]           = { "flash",           GF_LITE,       400, "L" },
+[DARK]           = { "smoke",           GF_DARK,       550, "A" },
+[NEXU]           = { "pulse",           GF_NEXUS,      250, "x" }, -- ADD tele,ruination
+[NETH]           = { "radiation",        GF_NETHER,     550, "n" }, -- ADD drain (invert GF_EXP)
+[CHAO]           = { "plasma",          GF_CHAOS,      600, "m" }, -- ADD drain
+[MANA]           = { "thermal",         GF_MANA,       600, "N" },
+[bor(LITE,DARK)] = { "stun gas",        GF_CONFUSION,  400, "C" },
+[bor(LITE,NEXU)] = { "glue",            GF_INERTIA,    200, "q" },
+[bor(LITE,NETH)] = { "ion",             GF_ELEC,      1200, "e" },
+[bor(LITE,CHAO)] = { "incendiary",      GF_FIRE,      1200, "f" },
+[bor(LITE,MANA)] = { "concussion",      GF_WATER,      300, "Y" }, -- FIX confusion,stun
 [bor(DARK,NEXU)] = { "gravity",         GF_GRAVITY,    150, "V" }, -- FIX slow,stun,phase
-[bor(DARK,NETH)] = { "cold",            GF_COLD,      1200, "c" },
+[bor(DARK,NETH)] = { "cryo",            GF_COLD,      1200, "c" },
 [bor(DARK,CHAO)] = { "acid",            GF_ACID,      1200, "a" },
-[bor(DARK,MANA)] = { "poison",          GF_POIS,       800, "p" }, -- ADD m_ptr->poisoned
-[bor(NEXU,NETH)] = { "time",            GF_TIME,       150, "t" }, -- ADD drain,ruination
-[bor(NEXU,CHAO)] = { "sound",           GF_SOUND,      400, "S" },
-[bor(NEXU,MANA)] = { "shards",          GF_SHARDS,     400, "H" }, -- ADD m_ptr->bleeding
-[bor(NETH,CHAO)] = { "hellfire",        GF_HELLFIRE,   400, "X" },
-[bor(NETH,MANA)] = { "force",           GF_FORCE,      250, "F" },
-[bor(CHAO,MANA)] = { "disenchantment",  GF_DISENCHANT, 500, "T" }} -- ADD unpower? ^^ Players too!
+[bor(DARK,MANA)] = { "toxic",           GF_POIS,       800, "p" }, -- ADD m_ptr->poisoned
+[bor(NEXU,NETH)] = { "stasis",          GF_TIME,       150, "t" }, -- ADD drain,ruination
+[bor(NEXU,CHAO)] = { "sonic",           GF_SOUND,      400, "S" },
+[bor(NEXU,MANA)] = { "shrapnel",        GF_SHARDS,     400, "H" }, -- ADD m_ptr->bleeding
+[bor(NETH,CHAO)] = { "baradium",        GF_HELLFIRE,   400, "X" },
+[bor(NETH,MANA)] = { "shockwave",       GF_FORCE,      250, "F" },
+[bor(CHAO,MANA)] = { "disruptor",       GF_DISENCHANT, 500, "T" }} -- ADD unpower? ^^ Players too!
 
 M = { -- Mode Level Cost Fail Damage Radius Duration Energy
 [MINI] = { "minimized",   0,  6, -20,  6, -1,  8, 10 },
@@ -86,21 +86,21 @@ M = { -- Mode Level Cost Fail Damage Radius Duration Energy
 [MAXI] = { "maximized",  10, 18,  40, 14,  1, 12, 10 }}
 
 T = { -- Type Level Cost Max Dice Max Damage Max Radius Max Duration Max
-[BOLT] = { "bolt",    5,  2, 15, 4, 46,  2,  26, 0,  0,  0,  0},
+[BOLT] = { "shot",    5,  2, 15, 4, 46,  2,  26, 0,  0,  0,  0},
 [CLOU] = { "cloud",  10,  4, 20, 0,  0,  3,  75, 2,  2,  3,  7},
-[BALL] = { "ball",   15,  8, 25, 0,  0, 90, 450, 3,  3,  0,  0},
+[BALL] = { "blast",  15,  8, 25, 0,  0, 90, 450, 3,  3,  0,  0},
 [STRM] = { "storm",  20, 16, 30, 0,  0, 20, 135, 1,  1,  7, 27},
 [CONE] = { "cone",   25, 16, 40, 4, 46,  2,  26, 3,  3,  0,  0},
 [SURG] = { "surge",  30, 24, 50, 0,  0, 30, 240, 7, 13,  0,  0},
 [FLAR] = { "flare",  35, 25, 25, 4, 46,  2,  26, 0,  0,  2,  2}}
 
 E = { -- Enhanced Level Cost Max Dice Max Damage Max Radius Max Duration Max
-[BOLT] = { "beam",   10,  4, 20, 4, 46,  2,  26, 0,  0,  0,  0},
+[BOLT] = { "lance",  10,  4, 20, 4, 46,  2,  26, 0,  0,  0,  0},
 [CLOU] = { "wall",   15,  6, 30, 0,  0, 20, 135, 0,  0,  8, 20},
 [BALL] = { "burst",  20, 16, 40, 0,  0, 90, 450, 2,  2,  0,  0},
-[STRM] = { "nimbus", 25, 25, 25, 0,  0, 16,  40, 1,  1, 30, 75},
-[CONE] = { "shot",   30,  6, 42, 4, 46,  2,  15, 9,  9,  0,  0},
-[SURG] = { "glyph",  35, 40, 40, 4, 25,  2,  20, 1,  1,  0,  0},
+[STRM] = { "field",  25, 25, 25, 0,  0, 16,  40, 1,  1, 30, 75},
+[CONE] = { "spray",  30,  6, 42, 4, 46,  2,  15, 9,  9,  0,  0},
+[SURG] = { "mine",   35, 40, 40, 4, 25,  2,  20, 1,  1,  0,  0},
 [FLAR] = { "nova",   40, 99, 99, 4, 46,  2,  26, 0,  0,  7,  7}}
 
 -- HACKS
@@ -227,7 +227,7 @@ function rcraft_com(u)
   elseif band(u,R2)~=0 then
     return "(Modes a-h, *=List, Backspace=back, ESC=exit) Which mode? "
   else
-    return "(Runes a-f, *=List, Backspace=back, ESC=exit) Which rune? "
+    return "(Components a-f, *=List, Backspace=back, ESC=exit) Which one? "
   end
 end
 
@@ -257,9 +257,9 @@ function rcraft_prt(u,w)
   end
   if band(u,MODE)~=0 then
     if w~=0 then
-      c_prt(C,"Please choose the component type of the spell.",row,col)
+      c_prt(C,"Choose how the charge goes off.",row,col)
       row = row + 1
-      c_prt(C,"ie. Select the spell form:",row,col)
+      c_prt(C,"Select the shape:",row,col)
       row = row + 2
     end
     c_prt(C,"   Type     Level Cost Fail Info",row,col)
@@ -357,9 +357,9 @@ function rcraft_prt(u,w)
     end
   elseif band(u,R2)~=0 then
     if w~=0 then
-      c_prt(C,"Please choose the component mode of the spell.",row,col)
+      c_prt(C,"Choose how the charge is built.",row,col)
       row = row + 1
-      c_prt(C,"ie. Select the spell modifier:",row,col)
+      c_prt(C,"Select the build:",row,col)
       row = row + 2
       col = col - 6
     end
@@ -387,14 +387,14 @@ function rcraft_prt(u,w)
     end
   else
     if w~=0 then
-      c_prt(C,"Please choose the component runes of the spell.",row,col)
+      c_prt(C,"Choose what goes into the charge.",row,col)
       row = row + 1
-      c_prt(C,"ie. Select the spell runes to combine:",row,col)
+      c_prt(C,"Select two components to mix:",row,col)
       row = row + 2
-      c_prt(C,"(Select the same rune twice to cast a single rune spell!)",row,col-5)
+      c_prt(C,"(Select the same one twice for a pure charge!)",row,col-5)
       row = row + 2
     end
-    c_prt(C, "   Rune", row, col)
+    c_prt(C, "   Component", row, col)
     for i = 0,rcraft_max(u) do
       U = bshl(1,i)
       if band(u,R1)~=0 then
@@ -495,12 +495,12 @@ function cast_rune_spell(I,D,u)
   end
   if p.antimagic~=0 and p.admin_dm==0 then
     p.energy = p.energy - e
-    msg_print(I,"\255wYour anti-magic field disrupts any magic attempts.") --COLOUR_AM_OWN
+    msg_print(I,"\255wYour own resistance field ruins the charge.") --COLOUR_AM_OWN
     return 0
   end
   if p.anti_magic~=0 then
     p.energy = p.energy - e
-    msg_print(I,"\255wYour anti-magic shell disrupts any magic attempts.") --COLOUR_AM_OWN
+    msg_print(I,"\255wA resistance field ruins the charge.") --COLOUR_AM_OWN
     return 0
   end
   local v = rspell_sval(u)
@@ -519,7 +519,7 @@ function cast_rune_spell(I,D,u)
   if p.cmp == nil then xxx = p.csp else xxx = p.cmp end
   if xxx < c then
     p.energy = p.energy - (e / 3)
-    msg_print(I,format("\255oYou do not have enough mana. (%s; cost: %d)",S,c))
+    msg_print(I,format("\255oYou do not have enough energy. (%s; cost: %d)",S,c))
     return 0
   end
   if check_antimagic(I,100)~=0 then
@@ -555,7 +555,7 @@ function cast_rune_spell(I,D,u)
     return 0
   end
   local SS = (((v==bor(LITE,NETH) or v==bor(DARK,CHAO)) and band(u,ENHA)~=0) or band(u,EXPA)~=0) and "an" or "a" -- electricity, acid, enhanced "vowels"
-  msg_print(I,format("You %strace %s %s with \255B%d\255w mana.",SF,SS,S,c)) -- display mana cost in LIGHT_BLUE
+  msg_print(I,format("You %sset off %s %s with \255B%d\255w energy.",SF,SS,S,c)) -- display mana cost in LIGHT_BLUE
   -- msg_print(I,format("You %strace %s %s.", b > 0 and "\255Rincompetently\255w " or "",SS,S))
   p.attacker = format(" traces %s %s for", SS, S)
   p.energy = p.energy - e

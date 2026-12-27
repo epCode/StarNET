@@ -199,6 +199,10 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 	/* Fine-grained checks */
 	if (old_value_fine == new_value_fine) return;
 	switch (i) {
+	case SKILL_SABER:
+		if (old_value_fine < 25000 && new_value_fine >= 25000)
+			msg_print(Ind, "\374\377GYou learn to bat blaster bolts away with your lightsaber!");
+		break;
 	case SKILL_SNEAKINESS: //7143,14286,21429,28572,35715,42858,50000 -- it's (int(50000/7)+1) per +1 speed, except for step 7 where it's 50000 (instead of 50001)
 		if ((old_value_fine < 7143 && new_value_fine >= 7143) ||
 		    (old_value_fine < 14286 && new_value_fine >= 14286) ||
@@ -242,14 +246,14 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 			    p_ptr->inventory[INVEN_BOW].tval == TV_BOW) {
 #endif
 #ifndef ENABLE_MA_BOOMERANG
-				msg_print(Ind, "\374\377RWarning: Using any sort of weapon renders Martial Arts skill effectless.");
+				msg_print(Ind, "\374\377RWarning: Using any sort of weapon renders Unarmed Combat skill effectless.");
 #else
-				msg_print(Ind, "\374\377RWarning: Using any melee weapon or bow renders Martial Arts skill effectless.");
+				msg_print(Ind, "\374\377RWarning: Using any melee weapon or bow renders Unarmed Combat skill effectless.");
 #endif
 				warn_takeoff = TRUE;
 			}
 			if (p_ptr->inventory[INVEN_ARM].k_idx && p_ptr->inventory[INVEN_ARM].tval == TV_SHIELD) {
-				msg_print(Ind, "\377RWarning: You cannot use special martial art styles with a shield!");
+				msg_print(Ind, "\377RWarning: You cannot use special unarmed styles with a shield!");
 				warn_takeoff = TRUE;
 			}
 			if (warn_takeoff) msg_print(Ind, "\374\377R         Press 't' key to take off your weapons or shield.");
@@ -291,7 +295,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		if (old_value < 160 && new_value >= 160)
 			msg_print(Ind, "\374\377GYou get the hang of difficult double-kicks.");
 		if (old_value < 200 && new_value >= 200) {
-			msg_print(Ind, "\374\377GYou learn to use the Cat's Claw technique.");
+			msg_print(Ind, "\374\377GYou learn to use the Nexu Claw technique.");
 			msg_print(Ind, "\374\377GYou learn how to keep your mind focussed and avoid confusion!");
 			msg_print(Ind, "\374\377GYour melee attack speed has become faster due to your training!");
 		}
@@ -300,7 +304,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 			msg_print(Ind, "\374\377GYou learn how to resist paralysis and move freely!");
 		}
 		if (old_value < 290 && new_value >= 290)
-			msg_print(Ind, "\374\377GYou learn to use the Eagle's Claw technique.");
+			msg_print(Ind, "\374\377GYou learn to use the Hawk-bat Claw technique.");
 		if (old_value < 300 && new_value >= 300) {
 			msg_print(Ind, "\374\377GYou learn how to swim easily!");
 			msg_print(Ind, "\374\377GYour melee attack speed has become faster due to your training!");
@@ -319,14 +323,14 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		if (old_value < 410 && new_value >= 410)
 			msg_print(Ind, "\374\377GYou get the hang of difficult flying kicks.");
 		if (old_value < 450 && new_value >= 450) {
-			msg_print(Ind, "\374\377GYou learn the Dragon Fist technique.");
+			msg_print(Ind, "\374\377GYou learn the Krayt Fist technique.");
 			msg_print(Ind, "\374\377GYour melee attack speed has become faster due to your training!");
 		}
 		if (old_value < 480 && new_value >= 480) {
 			msg_print(Ind, "\374\377GYou get the hang of effective Crushing Blows.");
 			if (p_ptr->total_winner) {
-				msg_print(Ind, "\374\377GYou learn the Royal Titan's Fist technique.");
-				msg_print(Ind, "\374\377GYou learn the Royal Phoenix Claw technique.");
+				msg_print(Ind, "\374\377GYou learn the Rancor's Fist technique.");
+				msg_print(Ind, "\374\377GYou learn the Krayt Claw technique.");
 			}
 		}
 		if (old_value < 500 && new_value >= 500) {
@@ -430,23 +434,23 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 
 		/* learn royal stances at 45+ if winner */
 		if (old_value < 450 && new_value >= 450 && p_ptr->total_winner) {
-			msg_print(Ind, "\374\377GYou learn how to enter Royal Rank combat stances.");
+			msg_print(Ind, "\374\377GYou learn how to enter Champion rank combat stances.");
 			if (p_ptr->combat_stance) p_ptr->combat_stance_power = 3;
 		}
 		break;
 	case SKILL_ARCHERY:
 		if (old_value < 40 && new_value >= 40)
-			msg_print(Ind, "\374\377GYou learn the shooting technique 'Flare Missile'! (press '\377gm\377G')");
+			msg_print(Ind, "\374\377GYou learn the shooting technique 'Flare Shot'! (press '\377gm\377G')");
 		if (old_value < 80 && new_value >= 80)
 			msg_print(Ind, "\374\377GYou learn the shooting technique 'Precision Shot'!");
 		if (old_value < 100 && new_value >= 100) {
-			msg_print(Ind, "\374\377GYou learn how to craft ammunition from bones and rubble!");
-			msg_print(Ind, "\374\377GYou got better at recognizing the power of unknown ranged weapons and ammunition.");
+			msg_print(Ind, "\374\377GYou learn how to make power packs from bones and rubble!");
+			msg_print(Ind, "\374\377GYou got better at recognizing the power of unknown blasters and power packs.");
 		}
 		if (old_value < 160 && new_value >= 160)
 			msg_print(Ind, "\374\377GYou learn the shooting technique 'Double Shot'!");
 		if (old_value < 200 && new_value >= 200)
-			msg_print(Ind, "\374\377GYour ability to craft ammunition improved remarkably!");
+			msg_print(Ind, "\374\377GYour ability to make power packs improved remarkably!");
 		if (old_value < 250 && new_value >= 250)
 			msg_print(Ind, "\374\377GYou learn the shooting technique 'Barrage'!");
 		//if (old_value < 500 && new_value >= 500)
@@ -457,7 +461,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 			msg_print(Ind, "\374\377GYou got better at recognizing the power of unknown melee weapons and armour.");
 		if (old_value < 300 && new_value >= 300
 		    && get_skill(p_ptr, SKILL_ARCHERY) < 10)
-			msg_print(Ind, "\374\377GYou recognize the usefulness of unknown ranged weapons and ammunition faster.");
+			msg_print(Ind, "\374\377GYou recognize the usefulness of unknown blasters and power packs faster.");
 		if (old_value < 400 && new_value >= 400
 		    && get_skill(p_ptr, SKILL_MAGIC) < 10
 		    && p_ptr->pclass != CLASS_PRIEST
@@ -465,24 +469,20 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		    && p_ptr->pclass != CLASS_CPRIEST
 #endif
 		    && p_ptr->ptrait != TRAIT_ENLIGHTENED)
-			msg_print(Ind, "\374\377GYou feel able to sense curses on all types of items.");
+			msg_print(Ind, "\374\377GYou feel able to spot sabotage on all types of items.");
 		break;
 	case SKILL_MAGIC:
 		if (old_value < 100 && new_value >= 100)
-			msg_print(Ind, "\374\377GYou got better at recognizing the power of unknown magical items.");
+			msg_print(Ind, "\374\377GYou got better at recognizing the power of unknown gadgets.");
 		break;
 
 	case SKILL_EARTH:
 		if (old_value < 450 && new_value >= 450)
 			msg_print(Ind, "\374\377GYou feel able to prevent large masses of rock from striking you.");
 		break;
-	case SKILL_AIR:
-		if (old_value < 300 && new_value >= 300
-		    && p_ptr->prace != RACE_YEEK && p_ptr->prace != RACE_DRACONIAN && p_ptr->fruit_bat != 1)
-			msg_print(Ind, "\374\377GYou feel light as a feather.");
-		if (old_value < 450 && new_value >= 450
-		    && (p_ptr->prace != RACE_DRACONIAN || p_ptr->lev < 30) && p_ptr->fruit_bat != 1)
-			msg_print(Ind, "\374\377GYou feel levitating is easy.");
+	case SKILL_LIGHTNING:
+		if (old_value < 300 && new_value >= 300)
+			msg_print(Ind, "\374\377GElectricity barely bothers you anymore.");
 		break;
 	case SKILL_WATER:
 		if (old_value < 300 && new_value >= 300
@@ -500,15 +500,21 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		break;
 	case SKILL_MANA:
 		if (old_value < 400 && new_value >= 400)
-			msg_print(Ind, "\374\377GYou feel able to defend from mana attacks easily.");
+			msg_print(Ind, "\374\377GYou can push raw energy aside before it burns you.");
 		break;
-	case SKILL_CONVEYANCE:
+	case SKILL_FORCE_SPEED:
+		if (old_value < 200 && new_value >= 200)
+			msg_print(Ind, "\374\377GYou always land on your feet.");
+		if (old_value < 450 && new_value >= 450)
+			msg_print(Ind, "\374\377GYou can glide over the ground without touching it.");
 		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYou have a greater chance to resist teleportation attacks.");
+			msg_print(Ind, "\374\377GYou are hard to throw around now.");
 		break;
-	case SKILL_DIVINATION:
+	case SKILL_FORCE_SENSE:
+		if (old_value < 300 && new_value >= 300)
+			msg_print(Ind, "\374\377GNothing can hide from you anymore.");
 		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYou can see more of the inner workings of any entity.");
+			msg_print(Ind, "\374\377GYou spot every trap and gadget at a glance.");
 		break;
 	case SKILL_NATURE:
 		if (old_value < 300 && new_value >= 300
@@ -533,19 +539,20 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		if (old_value < 500 && new_value >= 500)
 			msg_print(Ind, "\374\377GYou learn to keep hold of your sanity somewhat better.");
 		break;
-	case SKILL_TEMPORAL:
-		if (old_value < 200 && new_value >= 200)
-			msg_print(Ind, "\374\377GYou prolong the life of your light sources.");
-		if (old_value < 500 && new_value >= 500
-		    && p_ptr->prace != RACE_HIGH_ELF && p_ptr->prace != RACE_VAMPIRE)
-			msg_print(Ind, "\374\377GYou don't fear time attacks as much anymore.");
+	case SKILL_SITH_MASTERY:
+		if (old_value < 500 && new_value >= 500)
+			msg_print(Ind, "\374\377GYour hatred defies time itself.");
 		break;
 	case SKILL_UDUN:
 		if (old_value < 400 && new_value >= 400
 		    && p_ptr->prace != RACE_VAMPIRE)
-			msg_print(Ind, "\374\377GYou keep strong hold of your life force.");
+			msg_print(Ind, "\374\377GNobody can drain your strength of will anymore.");
 		break;
-	case SKILL_META: /* + continuous effect */
+	case SKILL_RAGE: /* + continuous effect */
+		if (old_value < 100 && new_value >= 100)
+			msg_print(Ind, "\374\377GYou are too angry to feel fear.");
+		if (old_value < 400 && new_value >= 400)
+			msg_print(Ind, "\374\377GYour rage closes your wounds.");
 		break;
 	case SKILL_HOFFENSE:
 		//bad hack to display warnings if slays aren't active due to conflicting form alignment:
@@ -560,11 +567,11 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		break;
 	case SKILL_HDEFENSE:
 		if (old_value < 300 && new_value >= 300)
-			msg_print(Ind, "\374\377GYou stand fast against undead.");
+			msg_print(Ind, "\374\377GRestless horrors can no longer touch you easily.");
 		if (old_value < 400 && new_value >= 400)
-			msg_print(Ind, "\374\377GYou stand fast against demons.");
+			msg_print(Ind, "\374\377GMonstrosities can no longer touch you easily.");
 		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYou stand fast against evil.");
+			msg_print(Ind, "\374\377GVillains can no longer touch you easily.");
 		break;
 	case SKILL_HCURING:
 		if (old_value < 300 && new_value >= 300)
@@ -572,20 +579,16 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		if (old_value < 400 && new_value >= 400)
 			msg_print(Ind, "\374\377GYou feel strong against stun and cuts.");
 		if (old_value < 500 && new_value >= 500) {
-			//bad hack to display warnings if slay-undead isn't active due to conflicting form alignment:
-			p_ptr->suscep_life = FALSE;
-
-			msg_print(Ind, "\374\377GYou feel strong against hallucination and black breath.");
-			msg_print(Ind, "\374\377GYour melee attacks inflict greater damage on undead.");
-			msg_print(Ind, "\374\377GYour soul escapes less quickly on death.");
+			msg_print(Ind, "\374\377GYou feel strong against hallucination and wasting sickness.");
+			msg_print(Ind, "\374\377GYour med drone recovers you with less harm done.");
 		}
 		/* + continuous effect */
 		break;
 	case SKILL_HSUPPORT:
 		if (old_value < 400 && new_value >= 400)
-			msg_print(Ind, "\374\377GYou feel superior to ancient curses.");
+			msg_print(Ind, "\374\377GSabotaged gear no longer gets the better of you.");
 		if (old_value < 500 && new_value >= 500 && p_ptr->prace != RACE_MAIA)
-			msg_print(Ind, "\374\377GYou don't feel hunger for worldly food anymore.");
+			msg_print(Ind, "\374\377GThe Force sustains you. You no longer need to eat.");
 		break;
 
 	case SKILL_R_LITE:
@@ -595,7 +598,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 	case SKILL_R_CHAO:
 	case SKILL_R_MANA:
 		if (old_value < 400 && new_value >= 400)
-			msg_print(Ind, "\374\377GYou learn to activate new runes of power.");
+			msg_print(Ind, "\374\377GYou learn to mix new kinds of charges.");
 		break;
 
 #ifdef ENABLE_OCCULT /* Occult */
@@ -657,44 +660,50 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		break;
 #endif
 
+	case SKILL_SNIPER:
+		if ((old_value < 150 && new_value >= 150) || (old_value < 300 && new_value >= 300) || (old_value < 450 && new_value >= 450))
+			msg_print(Ind, "\374\377GYour sniper rifle shots hit even harder due to your training!");
+		if ((old_value < 250 && new_value >= 250) || (old_value < 500 && new_value >= 500))
+			msg_print(Ind, "\374\377GYou can line up shots with sniper rifles faster now!");
+		break;
 	case SKILL_SWORD: case SKILL_AXE: case SKILL_BLUNT: case SKILL_POLEARM:
 		if ((old_value < 250 && new_value >= 250) || (old_value < 500 && new_value >= 500))
 			msg_print(Ind, "\374\377GYour melee attack speed has become faster due to your training!");
 		break;
 	case SKILL_SLING:
 		if (old_value < 150 && new_value >= 150)
-			msg_print(Ind, "\374\377GYour sling skill allows you to aim your ricochets at enemies!");
+			msg_print(Ind, "\374\377GYour pistol skill allows you to bounce shots at more enemies!");
 		if (old_value < 250 && new_value >= 250)
-			msg_print(Ind, "\374\377GYour sling skill allows you to avoid riochetting at sleeping targets!");
+			msg_print(Ind, "\374\377GYour pistol skill allows you to keep bounced shots away from sleeping targets!");
 		if ((old_value < 100 && new_value >= 100) || (old_value < 200 && new_value >= 200) ||
 		    (old_value < 300 && new_value >= 300) || (old_value < 400 && new_value >= 400) || (old_value < 500 && new_value >= 500))
-			msg_print(Ind, "\374\377GYour shooting speed with slings has become faster due to your training!");
+			msg_print(Ind, "\374\377GYour shooting speed with pistols has become faster due to your training!");
 		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYour shooting power with slings gains extra might due to your training!");
+			msg_print(Ind, "\374\377GYour shooting power with pistols grows due to your training!");
 		break;
 	case SKILL_BOW:
 		if ((old_value < 125 && new_value >= 125) || (old_value < 250 && new_value >= 250) ||
 		    (old_value < 375 && new_value >= 375) || (old_value < 500 && new_value >= 500))
-			msg_print(Ind, "\374\377GYour shooting speed with bows has become faster due to your training!");
+			msg_print(Ind, "\374\377GYour shooting speed with blaster rifles has become faster due to your training!");
 		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYour shooting power with bows gains extra might due to your training!");
+			msg_print(Ind, "\374\377GYour shooting power with blaster rifles grows due to your training!");
 		break;
 	case SKILL_XBOW:
 		if ((old_value < 125 && new_value >= 125) || (old_value < 375 && new_value >= 375))
-			msg_print(Ind, "\374\377GYour shooting power with crossbows gains extra might due to your training!");
+			msg_print(Ind, "\374\377GYour shooting power with heavy blasters grows due to your training!");
 		if ((old_value < 250 && new_value >= 250) || (old_value < 500 && new_value >= 500))
-			msg_print(Ind, "\374\377GYour shooting speed with crossbows has become faster due to your training!");
+			msg_print(Ind, "\374\377GYour shooting speed with heavy blasters has become faster due to your training!");
 		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYour shooting power with crossbows gains extra might due to your training!");
+			msg_print(Ind, "\374\377GYour shooting power with heavy blasters grows due to your training!");
 		break;
 	case SKILL_BOOMERANG:
 		if (old_value < 200 && new_value >= 200)
-			msg_print(Ind, "\374\377GYour boomerang skill allows you to aim your ricochets at enemies!");
+			msg_print(Ind, "\374\377GYour disc skill allows you to aim your ricochets at enemies!");
 		if (old_value < 300 && new_value >= 300)
-			msg_print(Ind, "\374\377GYour boomerang skill allows you to avoid riochetting at sleeping targets!");
+			msg_print(Ind, "\374\377GYour disc skill allows you to avoid ricocheting at sleeping targets!");
 		if ((old_value < 166 && new_value >= 166) || (old_value < 333 && new_value >= 333) ||
 		    (old_value < 500 && new_value >= 500))
-			msg_print(Ind, "\374\377GYour boomerang throwing speed has become faster due to your training!");
+			msg_print(Ind, "\374\377GYour disc throwing speed has become faster due to your training!");
 		break;
 	case SKILL_AURA_FEAR:
 		if (old_value == 0 && new_value > 0 && !(p_ptr->anti_magic || get_skill(p_ptr, SKILL_ANTIMAGIC)))
@@ -722,9 +731,9 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 #ifdef ENABLE_DEMOLITIONIST
 		if (old_value < ENABLE_DEMOLITIONIST * 10 && new_value >= ENABLE_DEMOLITIONIST * 10)
  #ifndef DEMOLITIONIST_IDDC_ONLY
-			msg_print(Ind, "\374\377GYou've acquired the Demolitionist perk.");
+			msg_print(Ind, "\374\377GYou've acquired the blast charge know-how.");
  #else
-			msg_print(Ind, "\374\377GYou've acquired the Demolitionist perk (only active within the IDDC).");
+			msg_print(Ind, "\374\377GYou've acquired the blast charge know-how (only active within the IDDC).");
  #endif
 		if (old_value < 100 && new_value >= 100 && get_skill(p_ptr, SKILL_TRAPPING) < 10)
 			msg_print(Ind, "\374\377GYou learn how to use the fighting technique 'Steam Blast'!");
@@ -767,13 +776,13 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 #endif
 		if (old_value < 100 && new_value >= 100) {
 			msg_print(Ind, "\374\377GYou learn how to use the fighting technique 'Steam Blast'!");
-			msg_print(Ind, "\374\377GYou got better at recognizing the power of unknown traps and ammunition.");
+			msg_print(Ind, "\374\377GYou got better at recognizing the power of unknown traps and power packs.");
 #ifdef SI_WRAPPING_SKILL
 			if (get_skill(p_ptr, SKILL_DEVICE) < SI_WRAPPING_SKILL) {
 				if (p_ptr->newbie_hints) //no p_ptr->warning_.. needed for the 'tip' part at the end of this message really
-					msg_print(Ind, "\374\377GYou gained expertise in magic-device handling to use antistatic wrappings. To save bag space, buy one at the magic store.");
+					msg_print(Ind, "\374\377GYou gained expertise in gadget handling to use shielded cases. To save bag space, buy one at the gadget shop.");
 				else
-					msg_print(Ind, "\374\377GYou gained expertise in magic-device handling to use antistatic wrappings.");
+					msg_print(Ind, "\374\377GYou gained expertise in gadget handling to use shielded cases.");
 			}
 #endif
 		}
@@ -783,13 +792,13 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		if (old_value < SI_WRAPPING_SKILL * 10 && new_value >= SI_WRAPPING_SKILL * 10
 		    && get_skill(p_ptr, SKILL_TRAPPING) < SI_WRAPPING_SKILL) {
 			if (p_ptr->newbie_hints) //no p_ptr->warning_.. needed for the 'tip' part at the end of this message really
-				msg_print(Ind, "\374\377GYou gained expertise in magic-device handling to use antistatic wrappings. To save bag space, buy one at the magic store.");
+				msg_print(Ind, "\374\377GYou gained expertise in gadget handling to use shielded cases. To save bag space, buy one at the gadget shop.");
 			else
-				msg_print(Ind, "\374\377GYou gained expertise in magic-device handling to use antistatic wrappings.");
+				msg_print(Ind, "\374\377GYou gained expertise in gadget handling to use shielded cases.");
 		}
 #else
 		if (old_value < 20 && new_value >= 20 && p_ptr->newbie_hints) //no p_ptr->warning_.. needed for this one really
-			msg_print(Ind, "\374\377yHINT: To save bag space you can buy an antistatic wrapping at the magic store.");
+			msg_print(Ind, "\374\377yHINT: To save bag space you can buy a shielded case at the gadget shop.");
 #endif
 		break;
 	}

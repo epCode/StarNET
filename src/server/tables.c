@@ -1420,22 +1420,15 @@ s32b player_exp[PY_MAX_LEVEL + 1] = {
 
 player_race race_info[MAX_RACE] = {
 	{ "Human",
-		{  0,  0,  0,  0,  0,  0 },
-		0,  0,  0,  0,  0,  10,  0,  0,
-		10,  100,
-		14,  6,
-		72,  6, 180, 25,
-		66,  4, 150, 20,
-		0,
-		CF_ALL,
-		100,
+		{ 0, 0, 0, 0, 0, 0 }, 0, 0, 0, 0, 0, 10, 0, 4, 10, 100, 14, 6, 72, 6, 180, 25, 66, 4, 150, 20, 0, CF_ALL, 100,
 
-		//skills: vmod, value; mmod, mod
-
-		/* HUMAN POWER!! */
-		{{ SKILL_INTERCEPT, //SKILL_TRAINING,
+		{
+		{ SKILL_INTERCEPT,
 			'+', 1000,
 			'%', 115, },
+		{ SKILL_ARCHERY,
+			'+', 0,
+			'%', 105, },
 		{ SKILL_CLIMB,
 			'+', 0,
 			'+', 115, },
@@ -1445,23 +1438,22 @@ player_race race_info[MAX_RACE] = {
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "Half-Elf",
-		{ -1,  1,  0,  1, -1,  1 },
-		2,  5,  3,  1, 6,  11, -1,  5,
-		10,  110,
-		24, 16,
-		71,  6, 160, 20,
-		62,  4, 125, 15,
-		2,
-		CF_ALL,
-		110,
+	{ "Twi'lek",
+		{ -1, 1, 0, 2, -1, 3 }, 2, 5, 3, 1, 6, 11, -1, 6, 10, 110, 18, 8, 70, 5, 150, 20, 66, 4, 120, 15, 2, CF_ALL, 110,
 
-		{{ SKILL_BOW,
+		{
+		{ SKILL_PISTOL,
 			'+', 0,
 			'%', 110, },
-		{ SKILL_INTERCEPT, //SKILL_TRAINING,
+		{ SKILL_DODGE,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_MIND_TRICKS,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_INTERCEPT,
 			'+', 500,
 			'%', 110, },
 		{ SKILL_CLIMB,
@@ -1470,58 +1462,32 @@ player_race race_info[MAX_RACE] = {
 		{ SKILL_SWIM,
 			'+', 0,
 			'+', 100, },
-		{ SKILL_NATURE,
-			'+', 0,
-			'%', 105, },
-#ifdef ENABLE_OCCULT
-		{ SKILL_OSPIRIT,
-			'+', 0,
-			'%', 105, },
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'%', 95, },
-#endif
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "Elf",
-		{ -1,  2,  1,  1, -2,  2 },
-		5,  9,  6,  2, 8,  12, -5, 15,
-		9,  120,
-		75, 75,
-		71,  5, 145,  15,
-		58,  4, 100,  10,
-		3,
-		CF_ALL,
-		120,
+	{ "Togruta",
+		{ -1, 1, 2, 2, -2, 2 }, 5, 8, 8, 2, 10, 14, -4, 14, 9, 120, 20, 10, 74, 5, 155, 15, 70, 4, 125, 10, 4, CF_ALL, 120,
 
-		{{ SKILL_BOW,
+		{
+		{ SKILL_RIFLE,
 			'+', 1000,
 			'%', 110, },
 		{ SKILL_MAGIC,
 			'+', 0,
 			'%', 110, },
-		{ SKILL_NATURE,
+		{ SKILL_FORCE_SENSE,
 			'+', 0,
-			'%', 115, },
-		{ SKILL_WATER,
+			'%', 120, },
+		{ SKILL_SABER,
 			'+', 0,
-			'%', 110, },
-#ifdef ENABLE_OCCULT
-		{ SKILL_OSPIRIT,
-			'+', 0,
-			'%', 110, },
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'%', 90, },
-#endif
+			'%', 105, },
 		{ SKILL_STEALTH,
 			'+', 0,
 			'%', 110, },
 		{ SKILL_DODGE,
-			'+', 0,/*1000*/
+			'+', 0,
 			'%', 110, },
 		{ SKILL_AGILITY,
 			'+', 1000,
@@ -1541,21 +1507,16 @@ player_race race_info[MAX_RACE] = {
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "Hobbit",
-		{ -2,  2,  1,  3,  0,  1 },
-		15, 12, 15, 4, 12,  15, -10, 20,
-		//7,  110,
-		8,  115,
-		21, 12,
-		36,  3, 60,  3,
-		33,  3, 50,  3,
-		3,
-		CF_ALL,
-		90,
+	{ "Ewok",
+		{ -2, 1, 1, 3, 0, 1 }, 15, 8, 15, 4, 12, 15, -8, 18, 8, 110, 12, 8, 36, 3, 60, 3, 33, 3, 50, 3, 3, CF_ALL, 90,
 
-		{{ SKILL_SLING,
+		{
+		{ SKILL_BOOMERANG,
+			'+', 2000,
+			'%', 120, },
+		{ SKILL_TRAPPING,
 			'+', 1000,
 			'%', 110, },
 		{ SKILL_STEALTH,
@@ -1565,113 +1526,93 @@ player_race race_info[MAX_RACE] = {
 			'+', 2000,
 			'%', 110, },
 		{ SKILL_DODGE,
-			'+', 0,/*1000*/
+			'+', 0,
 			'%', 110, },
 		{ SKILL_CLIMB,
 			'+', 0,
-			'+', 100, },
+			'+', 130, },
 		{ SKILL_SWIM,
 			'+', 0,
 			'+', 100, },
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "Gnome",
-		{ -1,  2,  0,  2,  1, -2 },
-		10, 18, 12,  3, 6,  13, -8, 12,
-		9,  125,
-		50, 40,
-		42,  2, 90,  6,
-		39,  2, 75,  3,
-		4,
-		CF_ALL,
-		120,
+	{ "Sullustan",
+		{ -1, 2, 0, 2, 1, -1 }, 10, 18, 12, 3, 6, 13, -8, 10, 9, 125, 18, 10, 60, 3, 120, 10, 57, 3, 105, 8, 5, CF_ALL, 110,
 
-		{{ SKILL_XBOW,
-			'+', 1000,
-			'%', 110, },
-		{ SKILL_MAGIC,
+		{
+		{ SKILL_PISTOL,
 			'+', 0,
-			'%', 110, },
+			'%', 105, },
+		{ SKILL_DEVICE,
+			'+', 1000,
+			'%', 115, },
+		{ SKILL_R_LITE,
+			'+', 0,
+			'%', 105, },
+		{ SKILL_R_MANA,
+			'+', 0,
+			'%', 105, },
 		{ SKILL_DIG,
 			'+', 1000,
 			'%', 115, },
 		{ SKILL_DODGE,
-			'+', 0,/*1000*/
+			'+', 0,
 			'%', 115, },
 		{ SKILL_CLIMB,
 			'+', 0,
-			'+', 100, },
+			'+', 110, },
 		{ SKILL_SWIM,
 			'+', 0,
 			'+', 100, },
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "Dwarf",
-		{  2, -2,  2, -2,  2, -3 },
-		2,  9,  18,  -1,  7,  10, 15,  0,
-		11,  130,
-		35, 15,
-		48,  3, 150, 10,
-		46,  3, 120, 10,
-		5,
-		CF_ALL,
-		95,
+	{ "Ugnaught",
+		{ 2, -1, 2, -2, 2, -3 }, 4, 9, 18, -1, 7, 10, 15, 3, 11, 130, 30, 15, 45, 3, 130, 10, 43, 3, 110, 10, 5, CF_ALL, 95,
 
-		{{ SKILL_AXE,
+		{
+		{ SKILL_BLUNT,
 			'+', 0,
 			'%', 110, },
+		{ SKILL_HEAVY,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_DEVICE,
+			'+', 0,
+			'%', 105, },
 		{ SKILL_DIG,
 			'+', 3000,
 			'%', 130, },
 		{ SKILL_CLIMB,
 			'+', 0,
-			'+', 145, },
+			'+', 120, },
 		{ SKILL_SWIM,
 			'+', 0,
 			'+', 85, },
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "Half-Orc",
-		{  2, -1,  0,  0,  1, -4 },
-		-3, -3, -3,  -1,  0, 7, 12, -5,
-		11,  115, // lowered from 110 to 100
-		11,  4,
-		75,  3, 185,  10,
-		69,  2, 155,  6,
-		3,
-		CF_ALL,
-		50,
+	{ "Weequay",
+		{ 2, -1, 0, 0, 2, -4 }, -3, -3, -3, -1, 0, 7, 12, 2, 11, 115, 16, 6, 73, 3, 185, 10, 69, 2, 160, 6, 3, CF_ALL, 50,
 
-		{{ SKILL_BACKSTAB,
+		{
+		{ SKILL_BACKSTAB,
 			'+', 1000,
 			'%', 105, },
 		{ SKILL_MASTERY,
 			'+', 0,
 			'%', 115, },
-#ifdef ENABLE_OCCULT
-		{ SKILL_OSHADOW,
+		{ SKILL_RIFLE,
 			'+', 0,
-			'%', 110, },
-		{ SKILL_OSPIRIT,
-			'+', 0,
-			'%', 90, },
-#endif
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'%', 110, },
-		{ SKILL_MAGIC, /* Not banned, but hard */
-			'+', 0,
-			'%', 80, },
-		{ SKILL_SORCERY,
+			'%', 105, },
+		{ SKILL_MAGIC,
 			'+', 0,
 			'%', 80, },
 		{ SKILL_CLIMB,
@@ -1683,36 +1624,28 @@ player_race race_info[MAX_RACE] = {
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "Half-Troll",
-		{ 4, -4, -2, -4,  3, -6 },
-		-5, -8, -8, -2,  -1, 5, 20, -10,
-		12,  135,
-		20, 10,
-		96, 10, 250, 50, //weight: byte limit -_-
-		84,  8, 225, 40,
-		3,
-		CF_ALL,
-		20,
+	{ "Gamorrean",
+		{ 4, -4, -2, -3, 4, -6 }, -5, -8, -8, -2, -1, 5, 20, -10, 13, 125, 14, 6, 71, 4, 230, 25, 68, 4, 210, 20, 3, CF_ALL, 20,
 
-		{{ SKILL_BLUNT,
+		{
+		{ SKILL_BLUNT,
 			'+', 0,
 			'%', 110, },
+		{ SKILL_POLEARM,
+			'+', 0,
+			'%', 115, },
 		{ SKILL_HEALTH,
 			'+', 3000,
 			'%', 110, },
-		/* Silly Half-Troll archers/rogues */
 		{ SKILL_ARCHERY,
 			'+', 0,
-			'%', 50, },
+			'%', 60, },
 		{ SKILL_CRITS,
 			'+', 0,
 			'%', 70, },
-		{ SKILL_MAGIC, /* Not banned, but *hard* */
-			'+', 0,
-			'%', 50, },
-		{ SKILL_SORCERY,
+		{ SKILL_MAGIC,
 			'+', 0,
 			'%', 50, },
 		{ SKILL_CLIMB,
@@ -1724,20 +1657,16 @@ player_race race_info[MAX_RACE] = {
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "Dunadan",
-		{  1,  2,  2,  2,  3,  2 },
-		4,  3,  5,  0, 3, 13, 15, 10,
-		10,  160,//170
-		50, 20,
-		82, 6, 190, 20,
-		78, 4, 180, 15,
-		0,
-		CF_ALL,
-		105,
+	{ "Zabrak",
+		{ 1, 2, 2, 2, 3, 1 }, 4, 3, 8, 0, 3, 13, 15, 10, 10, 160, 18, 8, 74, 6, 190, 20, 70, 4, 160, 15, 0, CF_ALL, 110,
 
-		{{ SKILL_COMBAT, /* Dunadan makes good generalist */
+		{
+		{ SKILL_COMBAT,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_SABER,
 			'+', 0,
 			'%', 110, },
 		{ SKILL_MAGIC,
@@ -1746,285 +1675,177 @@ player_race race_info[MAX_RACE] = {
 		{ SKILL_ARCHERY,
 			'+', 0,
 			'%', 110, },
-		{ SKILL_INTERCEPT, //SKILL_TRAINING,
+		{ SKILL_INTERCEPT,
 			'+', 1000,
 			'%', 110, },
 		{ SKILL_CLIMB,
 			'+', 0,
-			'+', 100, },
+			'+', 110, },
 		{ SKILL_SWIM,
 			'+', 0,
-			'+', 115, },
+			'+', 100, },
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "High-Elf",
-		{  1,  3, -1,  3,  1,  3 },
-		4,  20, 15,  3,  3, 14, 10, 25,
-		10,  200,//230
-		100, 30,
-		75, 6, 160, 15,
-		67, 4, 120, 10,
-		4,
-		CF_ALL,
-		125,
+	{ "Chiss",
+		{ 1, 3, 1, 3, 1, 1 }, 8, 20, 15, 2, 6, 16, 10, 25, 10, 190, 18, 8, 73, 6, 175, 15, 68, 4, 140, 10, 5, CF_ALL, 115,
 
-		{{ SKILL_BOW,
+		{
+		{ SKILL_SNIPER,
+			'+', 1000,
+			'%', 115, },
+		{ SKILL_RIFLE,
 			'+', 1000,
 			'%', 110, },
-		{ SKILL_MAGIC,
+		{ SKILL_DEVICE,
 			'+', 0,
-			'%', 110, },
-		{ SKILL_NATURE,
-			'+', 0,
-			'%', 110, },
-#ifdef ENABLE_OCCULT
-		{ SKILL_OSPIRIT,
-			'+', 0,
-			'%', 105, },
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'%', 90, },
-#endif
-    /* Runeskill for the Eldar, who practiced their crafts in Aman. - Kurzel */
-		{ SKILL_R_LITE,
-			'+', 500,
-			'%', 110, },
-		{ SKILL_R_MANA,
-			'+', 500,
 			'%', 110, },
 		{ SKILL_STEALTH,
 			'+', 0,
 			'%', 110, },
 		{ SKILL_DODGE,
-			'+', 0,/*1000*/
-			'%', 110, },
+			'+', 0,
+			'%', 105, },
 		{ SKILL_AGILITY,
 			'+', 2000,
 			'%', 115, },
 		{ SKILL_CALMNESS,
 			'+', 2000,
-			'%', 115, },
+			'%', 120, },
 		{ SKILL_CLIMB,
 			'+', 0,
 			'+', 100, },
 		{ SKILL_SWIM,
 			'+', 0,
-			'+', 115, },
+			'+', 100, },
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "Yeek",
-		{  -5, -5, -5, -5, -5, -3 },
-		0,  0,  0,  0,  0,  10,  0,  0,
-		8,  80, /* 8, 35 */ /* 80% for the new RPG_SERVER originally */
-		14,  6,
-		57,  4, 130,  8,
-		53,  3, 115,  6,
-		0,
-		CF_ALL,
-		50,
+	{ "Gungan",
+		{ -4, -4, -4, -3, -3, -3 }, 0, 0, 0, 0, 0, 10, 0, 2, 9, 75, 16, 6, 77, 5, 145, 12, 73, 4, 130, 10, 0, CF_ALL, 60,
 
-		{{ SKILL_CLIMB,
+		{
+		{ SKILL_BOOMERANG,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_AGILITY,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_CLIMB,
+			'+', 0,
+			'+', 90, },
+		{ SKILL_SWIM,
+			'+', 2000,
+			'+', 400, },
+		{ SKILL_SHOOT_TILL_KILL,
+			'+', 1000,
+			'+', 0, },
+		}, },
+
+	{ "Rodian",
+		{ 0, -1, -3, 4, 2, -4 }, 2, -3, -3, 1, 4, 10, 8, 12, 10, 120, 15, 5, 67, 3, 150, 10, 64, 3, 130, 8, 4, CF_ALL, 70,
+
+		{
+		{ SKILL_PISTOL,
+			'+', 1000,
+			'%', 110, },
+		{ SKILL_RIFLE,
+			'+', 0,
+			'%', 105, },
+		{ SKILL_STEALING,
+			'+', 0,
+			'%', 115, },
+		{ SKILL_SNEAKINESS,
+			'+', 0,
+			'%', 105, },
+		{ SKILL_CLIMB,
+			'+', 0,
+			'+', 110, },
+		{ SKILL_SWIM,
+			'+', 0,
+			'+', 110, },
+		{ SKILL_SHOOT_TILL_KILL,
+			'+', 1000,
+			'+', 0, },
+		}, },
+
+	{ "Wookiee",
+		{ 7, -2, 1, -3, 7, -2 }, 0, 3, 12, -4, 5, 6, 18, -5, 14, 225, 100, 40, 87, 5, 240, 15, 82, 5, 220, 15, 0, CF_ALL&~CFR, 80,
+
+		{
+		{ SKILL_HEAVY,
+			'+', 0,
+			'%', 115, },
+		{ SKILL_HEALTH,
+			'+', 2000,
+			'%', 115, },
+		{ SKILL_MASTERY,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_MARTIAL_ARTS,
+			'+', 0,
+			'%', 115, },
+		{ SKILL_CLIMB,
+			'+', 2000,
+			'+', 300, },
+		{ SKILL_SWIM,
+			'+', 0,
+			'+', 60, },
+		{ SKILL_SHOOT_TILL_KILL,
+			'+', 1000,
+			'+', 0, },
+		}, },
+
+	{ "Trandoshan",
+		{ 4, 0, 1, 1, 4, -3 }, 0, 2, 8, -3, 10, 14, 15, 6, 12, 210, 20, 8, 77, 5, 250, 25, 74, 5, 220, 20, 6, CF_ALL, 85,
+
+		{
+		{ SKILL_POLEARM,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_RIFLE,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_SNEAKINESS,
+			'+', 0,
+			'%', 105, },
+		{ SKILL_MARTIAL_ARTS,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_AURA_FEAR,
+			'+', 0,
+			'%', 100, },
+		{ SKILL_HEALTH,
+			'+', 1000,
+			'%', 105, },
+		{ SKILL_CLIMB,
 			'+', 0,
 			'+', 100, },
 		{ SKILL_SWIM,
 			'+', 0,
-			'+', 115, },
+			'+', 100, },
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
+		}, },
 
-	{ "Goblin",
-		{  0, -1, -4,  4,  2, -5 },
-		2, -3, -3,  0,  2, 8, 12, -5,
-		10,  120,//increased from 115 to 125 due to great starting abilities for fighters
-		11,  4,
-		66,  1, 150,  5,
-		62,  1, 120,  5,
-		3,
-		CF_ALL,
-		70,
+	{ "Jawa",
+		{ -2, 1, 0, 2, 1, -2 }, 15, 14, 2, 4, 16, 16, -8, 10, 8, 105, 12, 4, 38, 2, 55, 3, 36, 2, 50, 3, 8, CF_ALL, 90,
 
-		/* Never ask me the reason why, I love boomerang :) */
-		/* DG - Why ? ;) */
-		{{ SKILL_BOOMERANG,
+		{
+		{ SKILL_TRAPPING,
+			'+', 0,
+			'%', 115, },
+		{ SKILL_DEVICE,
 			'+', 1000,
-			'%', 110, },
+			'%', 115, },
 		{ SKILL_STEALING,
 			'+', 0,
 			'%', 110, },
-#ifdef ENABLE_OCCULT
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'%', 110, },
-		{ SKILL_OSPIRIT,
-			'+', 0,
-			'%', 90, },
-#endif
-		{ SKILL_HOFFENSE,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_HDEFENSE,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_HCURING,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_HSUPPORT,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_CLIMB,
-			'+', 0,
-			'+', 100, },
-		{ SKILL_SWIM,
-			'+', 0,
-			'+', 100,},
-		{ SKILL_SHOOT_TILL_KILL,
-			'+', 1000,
-			'+', 0, },
-		},},
-
-	{ "Ent",
-		{ 8, -4, +2, -4,  8, -4 },
-		-4, 0, 15, -6, 5, 4, 5, -20,
-		14, 280,//320
-		255, 70,
-		240,  12, 255, 30, //dnd Treant: 30ft, 4500 lbs, luls. But can also be 15-25 ft. Wgt still silyl, even 5-digits.
-		180,  10, 255, 25, //...also: byte limits -_-
-		0,
-		//No archer, rogue
-		CF_ALL & ~CFR & ~CFA,
-		90,
-
-		{{ SKILL_AXE,
-			'+', 0,
-			'%', 80, },
-		{ SKILL_SWORD,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_HEALTH,
-			'+', 1000,
-			'%', 110, },
-		{ SKILL_CALMNESS,
-			'+', 1000,
-			'%', 115, },
-		/* Ent loves water and the Earth */
-		{ SKILL_EARTH,
-			'+', 0,
-			'%', 120, },
-		{ SKILL_WATER,
-			'+', 0,
-			'%', 120, },
-		{ SKILL_NATURE,
-			'+', 0,
-			'%', 120, },
-#ifdef ENABLE_OCCULT
-		{ SKILL_OSPIRIT,
-			'+', 0,
-			'%', 105, },
-#endif
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'%', 0, },
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'%', 0, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'%', 0, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'%', 0, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'%', 0, },
-
-		{ SKILL_FIRE, /* But hates fire */
-			'+', 0,
-			'%', 60, },
-		{ SKILL_CLIMB,
-			'+', 0,
-			'+', 0, },
-		{ SKILL_SWIM, /* has intrinsic pass_water ability instead, cannot propel the way swimmers do anyway :p */
-			'+', 0,
-			'%', 0, },
-		{ SKILL_SHOOT_TILL_KILL,
-			'+', 1000,
-			'+', 0, },
-		},},
-
-	{ "Draconian",	// "Dragonrider", "Thunderlord" --actually, while Dragonriders would be GOOD, Draconians would be EVIL? :/
-		//{  6,  3,  -10,  0,  5,  5 },
-		//{  6,  2,  -2,  1,  3,  5 },
-		//{  6,  2,  1,  1,  3,  5 },
-		{  4,  2,  2,  1,  3,  2 },
-		0,  7,  10,  -5,  10,  10,  15,  5,
-		12,  300,//350
-		14,  6,
-		//height: varies too much: 66..108 luls, let's just pick a sensible range arbitrarily, from 4e
-		84,  8, 255, 25, //Dnd 4e: Average Height: 6´ 2˝–6´ 8˝. BUT..also: 5 1/2..up to 9"+ oO.
-		73,  6, 220, 20, //Dnd: Average Weight: 220–320 lb    ...byte limits -_-
-		5,
-		CF_ALL,
-		95,
-
-		{{ SKILL_POLEARM,
-			'+', 0,
-			'%', 110, },
-		/* Runeskill for Dragonriders, who may "go between" (teleport). - Kurzel */
-		{ SKILL_R_NEXU,
-			'+', 500,
-			'%', 110, },
-		{ SKILL_DEVICE,
-			'+', 0,
-			'%', 110, },
-		{ SKILL_ATTUNEMENT,
-			'+', 0,
-			'%', 110, },
-		/* Dragons are especially fearsome, if not very stealthy. - Kurzel*/
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'%', 120, },
-		{ SKILL_CLIMB,
-			'+', 0,
-			'+', 100, },
-		{ SKILL_SWIM,
-			'+', 0,
-			'+', 115, },
-		{ SKILL_SHOOT_TILL_KILL,
-			'+', 1000,
-			'+', 0, },
-#ifdef ENABLE_DRACONIAN_TRAITS
-		{ SKILL_BREATH,
-			'+', 1000,
-			'+', 0, },
-		{ SKILL_PICK_BREATH,
-			'+', 1000,
-			'+', 0, },
-#endif
-		},},
-
-#ifdef ENABLE_KOBOLD
-	{ "Kobold",
-		{ -1, -1,  0,  2,  2, -2 },
-		10,  5,  0,  4, 15,  15, -5, 10,
-		8,  115,
-		11,  4,
-		35,  1, 45,  3,
-		25,  1, 35,  2,
-		5,
-		CF_ALL,
-		120,
-
-		{{ SKILL_TRAPPING,
-			'+', 0,
-			'%', 115, },
 		{ SKILL_DIG,
 			'+', 3000,
 			'%', 120, },
@@ -2035,60 +1856,31 @@ player_race race_info[MAX_RACE] = {
 			'+', 0,
 			'+', 100, },
 		{ SKILL_SWIM,
-			'+', 150,
-			'+', 145, },
+			'+', 0,
+			'+', 60, },
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
-		},},
-#endif
+		}, },
 
-	{ "Dark-Elf",
-		{  0,  2, 1,  3,  1,  -6 },
-		7,  3, 6,  4, 10, 6, 15, 15,
-		10,  140,//150
-		100, 30,
-		64, 5, 140, 15,
-		54, 4, 100, 10,
-		8,
-		// no Paladins
-		CF_ALL & ~CFL,
-		115,
+	{ "Umbaran",
+		{ 0, 2, 1, 3, 0, -3 }, 7, 5, 8, 4, 10, 8, 10, 13, 10, 140, 20, 8, 71, 5, 150, 15, 68, 4, 130, 10, 10, CF_ALL, 115,
 
 		{
-#if 0
-		{ SKILL_ARCHERY,
-			'+', 1000,
-			'%', 110, },
-#endif
 		{ SKILL_BACKSTAB,
 			'+', 1000,
 			'%', 110, },
-		{ SKILL_STEALTH,
+		{ SKILL_SNIPER,
 			'+', 0,
 			'%', 110, },
-#ifdef ENABLE_OCCULT
-		{ SKILL_OSHADOW,
+		{ SKILL_STEALTH,
 			'+', 0,
 			'%', 115, },
-		{ SKILL_OSPIRIT,
+		{ SKILL_MIND_TRICKS,
 			'+', 0,
-			'%', 90, },
-#endif
-		{ SKILL_HOFFENSE,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_HDEFENSE,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_HCURING,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_HSUPPORT,
-			'+', 0,
-			'%', 90, },
+			'%', 110, },
 		{ SKILL_DODGE,
-			'+', 0,/*1000,*/
+			'+', 0,
 			'%', 110, },
 		{ SKILL_AGILITY,
 			'+', 2000,
@@ -2101,221 +1893,82 @@ player_race race_info[MAX_RACE] = {
 			'+', 100, },
 		{ SKILL_SWIM,
 			'+', 0,
-			'+', 100, },
-		{ SKILL_SHOOT_TILL_KILL,
-			'+', 1000,
-			'+', 0, },
-		},},
-
-	{ "Vampire",
-		{  2,  2,  -1,  2,  0,  3 },
-		-2,  3, 20,  2,  -4, 13, 10, -10,
-		11,  240,//270
-		100, 30,
-		72,  6, 180, 25, //same as human
-		66,  4, 150, 20,
-		15,
-		//No paladin,druid,priest,shaman/mimic
-#ifdef ENABLE_DEATHKNIGHT
-		(CF_ALL & ~CFD & ~CFP & ~CFM & ~CFS & ~CFN) | CFK,
-#else
-		CF_ALL & ~CFD & ~CFP & ~CFM & ~CFS & ~CFN & ~CFL,
-#endif
-		125,
-
-		{{ SKILL_BLUNT,
-			'+', 0,
-			'%', 0, },
-		{ SKILL_DIVINATION,
-			'+', 0,
-			'%', 75, },
-		{ SKILL_WATER,
-			'+', 0,
-			'%', 0, },
-		{ SKILL_NATURE,
-			'+', 0,
-			'%', 0, },
-#if 0
-		{ SKILL_MIND,
-			'+', 0,
-			'%', 110, },
-#endif
-		{ SKILL_HOFFENSE,
-			'+', 0,
-			'%', 0, },
-		{ SKILL_HDEFENSE,
-			'+', 0,
-			'%', 0, },
-		{ SKILL_HCURING,
-			'+', 0,
-			'%', 0, },
-		{ SKILL_HSUPPORT,
-			'+', 0,
-			'%', 0, },
-#ifdef ENABLE_OCCULT
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'%', 115, },
-		{ SKILL_OSPIRIT,
-			'+', 0,
-			'%', 0, },
- #ifdef ENABLE_OUNLIFE
-		{ SKILL_OUNLIFE,
-			'+', 0,
-			'%', 115, },
- #endif
-#endif
-		{ SKILL_R_LITE, /* cannot train Light runecraft well */
-			'+', 0,
-			'%', 50, },
-		{ SKILL_R_NETH, /* Moderate bonus to Nether, being the undead... */
-			'+', 0,
-			'%', 120, },
-		{ SKILL_MIMIC, /* polymorph to vampire bat and maybe vampiric mist */
-			'+', 1000,
-			'%', 0, },
-		{ SKILL_ANTIMAGIC, /* keep mimicry usable for bat form. vampires believe! for now at least... */
-			'%', 0,
-			'%', 0, },
-		{ SKILL_MINTRUSION,
-			'+', 0,
-			'%', 110, },
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'%', 115, },
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'%', 105, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'%', 115, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'%', 115, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'%', 115, },
-		{ SKILL_CLIMB,
-			'+', 0,
-			'+', 100, },
-		{ SKILL_SWIM, /* magically cannot cope with flowing water */
-			'+', 0,
-			'+', 60, },
+			'+', 90, },
 		{ SKILL_SHOOT_TILL_KILL,
 			'+', 1000,
 			'+', 0, },
 		}, },
-#ifdef ENABLE_MAIA
-/*
- * Player Race Information:
- *    Title,
- *    {STR,INT,WIS,DEX,CON,CHR},
- *    r_dis, r_dev, r_sav, r_stl, r_srh, r_fos, r_thn, r_thb,
- *    hitdie, exp base,
- *    Age (Base, Mod),
- *    Male (Hgt, Wgt),
- *    Female (Hgt, Wgt)
- *    infra,
- *    class-choices
- *    mana %  (<- obsolete)
- */
-	{ "Maia",
-		{ 1,  3, 3,  1,  0, 2 }, //boosted int/wisdom/dex
-		3, 20, 3, 0,  5, 1, 15, 5,
-		11, 400,//too low == bad since you need the quest mobs
-		255, 250,
-		71,  6, 160, 15, //copy-paste from half-elf, as they can be human or elf in appearance
-		62,  4, 125, 10,
-		10,
-		/* Warrior and archer are disabled since they do not have MP */
-		/* ENABLE_HELLKNIGHT/ENABLE_CPRIEST note: These shouldn't have flags to be allowed, since they cannot be 'created' on birth: */
-		CF_ALL & ~CFW & ~CFA,
-		125,
+
+	{ "Droid",
+		{ 3, 3, -2, 0, 3, -2 }, 10, 15, 22, -1, 4, 14, 8, 14, 11, 170, 1, 20, 70, 10, 230, 25, 70, 10, 230, 25, 8, CF_ALL&~CFI&~CFL&~CFS, 60,
 
 		{
-/* The plan is to have a skill tree that is updated as the player level.
-Only 70%-ify the skills that could potentially be updated when the player mutates!!
- */
-		{ SKILL_HOFFENSE,
+		{ SKILL_HEAVY,
 			'+', 0,
-			'%', 70, },
-		{ SKILL_HDEFENSE,
+			'%', 110, },
+		{ SKILL_SNIPER,
 			'+', 0,
-			'%', 70, },
-		{ SKILL_HCURING,
+			'%', 105, },
+		{ SKILL_DEVICE,
+			'+', 1000,
+			'%', 120, },
+		{ SKILL_COMBAT,
 			'+', 0,
-			'%', 70, },
-		{ SKILL_HSUPPORT,
+			'%', 105, },
+		{ SKILL_MAGIC,
 			'+', 0,
-			'%', 70, },
-		{ SKILL_FIRE,
+			'%', 60, },
+		{ SKILL_TELEKINESIS,
 			'+', 0,
-			'%', 100, },
-		{ SKILL_AIR,
-			'+', 0,
-			'%', 100, },
-		{ SKILL_CONVEYANCE,
-			'+', 0,
-			'%', 100, },
-		{ SKILL_UDUN,
-			'+', 0,
-			'%', 80, },
-		{ SKILL_DIVINATION,
-			'+', 0,
-			'%', 80, },
-#ifdef ENABLE_OCCULT
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'%', 70, },
-		{ SKILL_OSPIRIT,
-			'+', 0,
-			'%', 70, },
- #ifdef ENABLE_OHERETICISM /* unused actually, can't get this skill at birth */
-		{ SKILL_OHERETICISM,
-			'+', 0,
-			'%', 70, },
- #endif
- #ifdef ENABLE_OUNLIFE
-		{ SKILL_OUNLIFE,
-			'+', 0,
-			'%', 70, },
- #endif
-#endif
-		{ SKILL_R_LITE,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_R_MANA,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_R_DARK,
-			'+', 0,
-			'%', 90, },
-		{ SKILL_R_CHAO,
-			'+', 0,
-			'%', 90, },
-
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'%', 70, },
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'%', 70, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'%', 70, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'%', 70, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'%', 70, },
-
-		{ SKILL_ASTRAL,
-			'+', 1250,
-			'+', 1250, },
-		{ SKILL_ANTIMAGIC,
-			'%', 0,
 			'%', 0, },
+		{ SKILL_CLIMB,
+			'+', 0,
+			'+', 70, },
+		{ SKILL_SWIM,
+			'+', 0,
+			'+', 0, },
+		{ SKILL_SHOOT_TILL_KILL,
+			'+', 1000,
+			'+', 0, },
+		}, },
+
+	{ "Miraluka",
+		{ 0, 2, 4, 1, 0, 2 }, 3, 12, 12, 2, 10, 18, 4, 2, 10, 200, 20, 8, 71, 6, 160, 15, 67, 4, 130, 10, 12, CF_ALL, 130,
+
+		{
+		{ SKILL_MAGIC,
+			'+', 1000,
+			'%', 115, },
+		{ SKILL_SPELL,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_TELEKINESIS,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_FORCE_SPEED,
+			'+', 0,
+			'%', 105, },
+		{ SKILL_MIND_TRICKS,
+			'+', 0,
+			'%', 115, },
+		{ SKILL_FORCE_SENSE,
+			'+', 1000,
+			'%', 130, },
+		{ SKILL_HEALING,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_PROTECTION,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_LIGHTNING,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_CHOKE,
+			'+', 0,
+			'%', 110, },
+		{ SKILL_RAGE,
+			'+', 0,
+			'%', 110, },
 		{ SKILL_SNEAKINESS,
 			'+', 0,
 			'%', 110, },
@@ -2332,187 +1985,116 @@ Only 70%-ify the skills that could potentially be updated when the player mutate
 			'+', 1000,
 			'+', 0, },
 		}, },
-#endif
 
-#if 0 // do not activate until I find a way to have a race in the server and not in the client
-	{
-		"Exp 626",
-		{  1,  2,  -3,  1,  2,  -3 },
-		4,  20, 20,  3,  3, 14, 10, 25,
-		11,  150,
-		14,  6,
-		180,  6, 255, 25,
-		150,  4, 230, 20,
-		0,
-		0xFFFFFFFF,
-		105,
-
-		{ 0 },
-	},
-#endif
 };
 
  /* Lookup for the race name */
 char *special_prace_lookup[MAX_RACE] = {
-/* RACE_HUMAN */	"Human",
-/* RACE_HALF_ELF */	"Half-Elven",
-/* RACE_ELF */		"Elven",
-/* RACE_HOBBIT */	"Hobbitonian",
-/* RACE_GNOME */	"Gnome",
-/* RACE_DWARF */	"Dwarven",
-/* RACE_HALF_ORC */	"Half-Orc",
-/* RACE_HALF_TROLL */	"Half-Troll",
-
-/* RACE_DUNADAN */	"Western",
-/* According to Vir:
- *  Dunedain: men of the West,
- *  Dunadan:  man of the West.
- * "You can't bend in English since it's not"...
- * "dun" == west, "edain" is men of the three great houses who travelled
- *  towards the light in the west in the first age befriending the elves.
- * Yes, I got the whole history off him =)
- * Sticking with "Western" for now, then. */
-
-/* RACE_HIGH_ELF */	"High-Elven",
-/* RACE_YEEK */		"Yeek",
-/* RACE_GOBLIN */	"Goblin",
-/* RACE_ENT */		"Ent",
-/* RACE_DRACONIAN */	"Draconian",
-#ifdef ENABLE_KOBOLD
- /* RACE_KOBOLD*/	"Kobold",
-#endif
-/* RACE_DARK_ELF */	"Dark-Elven",
-/* RACE_VAMPIRE */	"Vampire",
-#ifdef ENABLE_MAIA
-/* RACE_MAIA */		"Maia",
-#endif
+	"Human",
+	"Twi'lek",
+	"Togruta",
+	"Ewok",
+	"Sullustan",
+	"Ugnaught",
+	"Weequay",
+	"Gamorrean",
+	"Zabrak",
+	"Chiss",
+	"Gungan",
+	"Rodian",
+	"Wookiee",
+	"Trandoshan",
+	"Jawa",
+	"Umbaran",
+	"Droid",
+	"Miraluka",
 };
 
 /* Extra trailing space.. */
 char *special_prace_lookup2[MAX_RACE] = {
-/* RACE_HUMAN */	"Human ",
-/* RACE_HALF_ELF */	"Half-Elven ",
-/* RACE_ELF */		"Elven ",
-/* RACE_HOBBIT */	"Hobbitonian ",
-/* RACE_GNOME */	"Gnome ",
-/* RACE_DWARF */	"Dwarven ",
-/* RACE_HALF_ORC */	"Half-Orc ",
-/* RACE_HALF_TROLL */	"Half-Troll ",
-
-/* RACE_DUNADAN */	"Western ",
-/* According to Vir:
- *  Dunedain: men of the West,
- *  Dunadan:  man of the West.
- * "You can't bend in English since it's not"...
- * "dun" == west, "edain" is men of the three great houses who travelled
- *  towards the light in the west in the first age befriending the elves.
- * Yes, I got the whole history off him =)
- * Sticking with "Western" for now, then. */
-
-/* RACE_HIGH_ELF */	"High-Elven ",
-/* RACE_YEEK */		"Yeek ",
-/* RACE_GOBLIN */	"Goblin ",
-/* RACE_ENT */		"Ent ",
-/* RACE_DRACONIAN */	"Draconian ",
-#ifdef ENABLE_KOBOLD
- /* RACE_KOBOLD*/	"Kobold ",
-#endif
-/* RACE_DARK_ELF */	"Dark-Elven ",
-/* RACE_VAMPIRE */	"Vampire ",
-#ifdef ENABLE_MAIA
-/* RACE_MAIA */		"Maia ",
-#endif
+	"Human ",
+	"Twi'lek ",
+	"Togruta ",
+	"Ewok ",
+	"Sullustan ",
+	"Ugnaught ",
+	"Weequay ",
+	"Gamorrean ",
+	"Zabrak ",
+	"Chiss ",
+	"Gungan ",
+	"Rodian ",
+	"Wookiee ",
+	"Trandoshan ",
+	"Jawa ",
+	"Umbaran ",
+	"Droid ",
+	"Miraluka ",
 };
-
-/*
- * Player Race Information:
- *    Title,
- *    {STR,INT,WIS,DEX,CON,CHR},
- *    r_dis, r_dev, r_sav, r_stl, r_srh, r_fos, r_thn, r_thb,
- *    hitdie, exp base,
- *    Age (Base, Mod),
- *    Male (Hgt, Wgt),
- *    Female (Hgt, Wgt)
- *    infra,
- *    class-choices
- *    mana%
- */
-
 
 /*
  * Player Classes.
  *
  *   Title,
- *   Color,
+ *   Color, hidden, base class (if hidden),
  *   {STR,INT,WIS,DEX,CON,CHR},
  *   {STR,INT,WIS,DEX,CON,CHR} recommended minimum values,
  *   c_dis, c_dev, c_sav, c_stl, c_srh, c_fos, c_thn, c_thb,
  *   x_dis, x_dev, x_sav, x_stl, x_srh, x_fos, x_thn, x_thb,
- *   HD, Exp
+ *   HD, Exp,
+ *   skills: vmod, value; mmod, mod
  */
-/* TODO: let's move them to p_info.txt */
-
-/* Experimental: Unlock Necromancy (and for Mimics Traumaturgy) for some unusual classes?
-   Disabled this with the addition of Death Knight. Understanding is: Only classes very
-   proficient in magic or specifically aligned to nether should be able to learn it. */
-#define EXP_NECRO
-
 player_class class_info[MAX_CLASS] = {
-	{ "Warrior",
-		TERM_UMBER, FALSE, 0,
-		{ 5, -2, -2, 2, 2, -1},
-		{ 22 + 100, 0, 0, 10 + 100, 0, 0},
-		25, 18, 18, 1,  14, 2, 70, 55,
-		10, 8,  10, 0,  0,  0,  45, 40,
-		10, 0,//6,  10,//9, 10,
-		//11, 0,
+	{ "Soldier",
+		TERM_UMBER, FALSE, 0, { 4, -2, -2, 2, 3, -1 }, { 20+100, 0, 0, 10+100, 0, 0 }, 25, 20, 18, 1, 14, 5, 66, 60, 10, 8, 10, 0, 0, 0, 42, 45, 10, 0,
 
-		//skills: vmod, value; mmod, mod
-
-		{{ SKILL_COMBAT,
+		{
+		{ SKILL_COMBAT,
 			'+', 3000,
-			'+', 2000, },
+			'+', 1900, },
 		{ SKILL_MASTERY,
 			'+', 1000,
-			'+', 1000, },
+			'+', 900, },
 		{ SKILL_TECHNIQUE,
 			'+', 1000,
 			'+', 0, },
-#ifdef DUAL_WIELD /* warriors may too :) */
-		{ SKILL_DUAL, /* dual-wield */
+		{ SKILL_DUAL,
 			'+', 1000,
 			'+', 0, },
-#endif
-#ifdef ENABLE_STANCES /* was warrior-only, now also mimics/paladins/rangers */
 		{ SKILL_STANCE,
 			'+', 1000,
 			'+', 0, },
-#endif
 		{ SKILL_SWORD,
 			'+', 0,
 			'+', 800, },
-		{ SKILL_AXE,
+		{ SKILL_SABER,
 			'+', 0,
-			'+', 800, },
+			'+', 250, },
 		{ SKILL_BLUNT,
 			'+', 0,
 			'+', 800, },
 		{ SKILL_POLEARM,
 			'+', 0,
 			'+', 800, },
-		{ SKILL_BOW,
+		{ SKILL_ARCHERY,
 			'+', 0,
-			'+', 350, },
-		{ SKILL_XBOW,
+			'+', 650, },
+		{ SKILL_PISTOL,
 			'+', 0,
-			'+', 350, },
+			'+', 600, },
+		{ SKILL_RIFLE,
+			'+', 1000,
+			'+', 900, },
+		{ SKILL_HEAVY,
+			'+', 1000,
+			'+', 950, },
+		{ SKILL_SNIPER,
+			'+', 0,
+			'+', 400, },
 		{ SKILL_BOOMERANG,
 			'+', 0,
 			'+', 500, },
-		{ SKILL_SLING,
-			'+', 0,
-			'+', 300, },
-		{ SKILL_MARTIAL_ARTS, /* let's keep it low for now - offbalancing */
+		{ SKILL_MARTIAL_ARTS,
 			'+', 0,
 			'+', 700, },
 		{ SKILL_DEVICE,
@@ -2523,40 +2105,22 @@ player_class class_info[MAX_CLASS] = {
 			'+', 700, },
 		{ SKILL_STEALTH,
 			'+', 0,
-			'+', 600, },
+			'+', 500, },
 		{ SKILL_DISARM,
 			'+', 0,
 			'+', 900, },
 		{ SKILL_DODGE,
-			'+', 0,/*1000*/
-			'+', 800, },
+			'+', 0,
+			'+', 700, },
 		{ SKILL_CALMNESS,
 			'+', 0,
-			'+', 1000, },
+			'+', 900, },
 		{ SKILL_TRAPPING,
 			'+', 0,
-			'+', 600, },
-#ifdef EXP_NECRO
-		{ SKILL_NECROMANCY, /* Necromancy for this class - experimental */
-			'+', 0,
-			'+', 1000, },
-#endif
-		{ SKILL_TRAUMATURGY,
-			'%', 0,
-			'%', 0, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 1000, },
+			'+', 700, },
 		{ SKILL_ANTIMAGIC,
 			'+', 0,
-			'+', 500, },//700
-			/* Health tree */
+			'+', 500, },
 		{ SKILL_HEALTH,
 			'+', 2000,
 			'+', 1000, },
@@ -2571,287 +2135,148 @@ player_class class_info[MAX_CLASS] = {
 			'+', 800, },
 		}, },
 
-	{ "Istar",
-		TERM_RED, FALSE, 0,
-		{-5, 3, 0, 1, -2, 1},
-		{0, 0 + 100, 0, 0, 0, 0},
-		25, 36, 30, 2,  16, 20, 34, 20,
-		7,  10, 9,  0,  0,  0,  15, 15,
-		0, 35,//0,30
-		//3, 35,
+	{ "Jedi",
+		TERM_L_BLUE, FALSE, 0, { -2, 0, 3, 1, -1, 1 }, { 0, 0, 0+100, 0, 0, 0 }, 25, 26, 34, 2, 16, 20, 38, 28, 7, 9, 12, 0, 0, 0, 18, 16, 1, 30,
 
-		{{ SKILL_COMBAT,
+		{
+		{ SKILL_COMBAT,
 			'+', 0,
-			'+', 300, },
+			'+', 650, },
 		{ SKILL_MASTERY,
 			'+', 0,
-			'+', 150, },
-		{ SKILL_MAGIC,
-			'+', 4000,	/* 6000 */
-			'+', 1000, },
-		{ SKILL_DEVICE,
-			'+', 1000,
-			'+', 1100, },
-		{ SKILL_SNEAKINESS,
-			'+', 1000,
-			'+', 500, },//700,
-		{ SKILL_STEALTH,
-			'+', 0,
-			'+', 600, },
-		{ SKILL_DODGE,
-			'+', 0,
-			'+', 450, },
-			/* Health tree */
-		{ SKILL_HEALTH,
-			'+', 0,
-			'+', 800, },
-		{ SKILL_CALMNESS,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_DIG,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_SORCERY,
-			'+', 0,
-				/* '+', 500,//was 700 */
-				/* '+', 170,  1..9schools->schools,10..12->sorc */
-				/* '+', 185,  49*5.5 skill points -> sorcery ~maxed. */
-			'+', 205,  /* 49*5 -> maxed at 50 */ },
-		{ SKILL_SPELL,
-			'+', 0,
-			'+', 600, },
-		{ SKILL_MANA,
-			'+', 1000,	/* Allow to cast Manathrust */
-			'+', 1500, },
-		{ SKILL_FIRE,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_AIR,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_EARTH,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_WATER,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_NATURE,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_DIVINATION,
-			'+', 0,
-			'+', 1400, },
-		{ SKILL_CONVEYANCE,
-			'+', 0,
-			'+', 1500, },
-#if 0
-		{ SKILL_META,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_MIND,
-			'+', 0,
-			'+', 1500, },
-#endif
-		{ SKILL_TEMPORAL,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_UDUN,
-			'+', 0,
-			'+', 1400, },
-		{ SKILL_NECROMANCY, /* Necromancy for this class - experimental */
-			'+', 0,
-			'+', 1100, },
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 1100, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1200, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1200, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 1200, },
-		}, },
-
-	{ "Priest",
-		TERM_GREEN, FALSE, 0,
-		{-1, -3, 3, -1, 0, 2},
-#if 0 /* disabled recommendations for STR/DEX because STR cannot even be reached by dwarven priests.. */
-		{19, 0, 0 + 100, 10, 0, 0},
-#else
-		{0, 0, 0 + 100, 0, 0, 0},
-#endif
-		20, 25, 32, 2,  16, 8, 48, 35,
-		7,   9, 12, 0,  0,  0, 20, 15,
-		5, 20, //2, 20,//4,20
-		//7, 20,
-
-		{{ SKILL_COMBAT,
-			'+', 0,
-			'+', 750,}, //x1.5
-		{ SKILL_MASTERY,
-			'+', 0,
-			'+', 400, },//800
-#if 0 /* unusable: depends on BLESSED too much - just confuses newbies anyway */
-		{ SKILL_SWORD,
-			'+', 0,
-			'+', 500, },
-#endif
-		{ SKILL_BLUNT,
-			'+', 0,
-			'+', 600, },
-		{ SKILL_MARTIAL_ARTS,
-			'+', 0,
-			'+', 500, }, //450
-		{ SKILL_MAGIC,
-			'+', 2000,
-			'+', 900, },
-#if 0
-		{ SKILL_SPELL,
-			'+', 0,
-			'+', 500, },
-#endif
-		/*{ SKILL_DIVINATION,
-			'+', 1000,
-			'+', 500, },
-		{ SKILL_CONVEYANCE,
-			'+', 0,
-			'+', 900,
-			},,*/
-		{ SKILL_HOFFENSE,
-			'+', 0,
-			'+', 1400, },
-		{ SKILL_HDEFENSE,
-			'+', 0,
-			'+', 1400, },
-		{ SKILL_HCURING,
-			'+', 1000,
-			'+', 1600, },
-		{ SKILL_HSUPPORT,
-			'+', 0,
-			'+', 1400, },
-#ifdef ENABLE_OCCULT
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'+', 800, },
-#endif
-		{ SKILL_DEVICE,
-			'+', 1000,
-			'+', 900, },
-		{ SKILL_SNEAKINESS,
-			'+', 1000,
-			'+', 600, },//770,
-		{ SKILL_STEALTH,
-			'+', 0,
-			'+', 500, },
-		{ SKILL_DODGE,
-			'+', 0,
-			'+', 550, },
-			/* Health tree */
-		{ SKILL_HEALTH,
-			'+', 1000,
-			'+', 1000, },
-		{ SKILL_DIG,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_CALMNESS,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_INTERCEPT,
-			'+', 0,
-			'+', 600, }, //400
-		}, },
-
-	{ "Rogue",
-		TERM_BLUE, FALSE, 0,
-		{ 2, 1, -2, 3, 1, -1},
-		{15, 0, 0, 19 + 100, 0, 0},
-		45, 28, 28, 5, 32, 24, 60, 66,
-		15, 9, 10, 0, 10, 10, 40, 40,// ..0,0,40,30
-		5, 15, //3, 25,//5, 25
-		//8, 25,
-
-		{{ SKILL_COMBAT,
-			'+', 1000,
-			'+', 1200, },
-		{ SKILL_MASTERY,
-			'+', 1000,
-			'+', 700, }, //650
+			'+', 400, },
 		{ SKILL_TECHNIQUE,
 			'+', 1000,
 			'+', 0, },
-#ifdef DUAL_WIELD
-		{ /* dual-wield */ SKILL_DUAL,
+		{ SKILL_SABER,
+			'+', 1000,
+			'+', 750, },
+		{ SKILL_PISTOL,
+			'+', 0,
+			'+', 350, },
+		{ SKILL_RIFLE,
+			'+', 0,
+			'+', 250, },
+		{ SKILL_MAGIC,
+			'+', 4000,
+			'+', 1000, },
+		{ SKILL_SPELL,
+			'+', 0,
+			'+', 600, },
+		{ SKILL_TELEKINESIS,
+			'+', 1000,
+			'+', 1500, },
+		{ SKILL_FORCE_SPEED,
+			'+', 0,
+			'+', 1400, },
+		{ SKILL_MIND_TRICKS,
+			'+', 0,
+			'+', 1400, },
+		{ SKILL_FORCE_SENSE,
+			'+', 0,
+			'+', 1300, },
+		{ SKILL_HEALING,
+			'+', 0,
+			'+', 1300, },
+		{ SKILL_PROTECTION,
+			'+', 0,
+			'+', 1400, },
+		{ SKILL_JEDI_MASTERY,
+			'+', 0,
+			'+', 0, },
+		{ SKILL_DEVICE,
+			'+', 0,
+			'+', 700, },
+		{ SKILL_SNEAKINESS,
+			'+', 1000,
+			'+', 600, },
+		{ SKILL_STEALTH,
+			'+', 0,
+			'+', 600, },
+		{ SKILL_DODGE,
+			'+', 0,
+			'+', 600, },
+		{ SKILL_INTERCEPT,
+			'+', 0,
+			'+', 600, },
+		{ SKILL_HEALTH,
+			'+', 0,
+			'+', 850, },
+		{ SKILL_CALMNESS,
+			'+', 0,
+			'+', 1000, },
+		{ SKILL_DIG,
+			'+', 0,
+			'+', 700, },
+		}, },
+
+	{ "(retired)",
+		TERM_WHITE, TRUE, 8, { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, 30, 22, 20, 3, 15, 15, 50, 50, 10, 8, 10, 0, 5, 5, 25, 25, 6, 25,
+
+		{
+		{ SKILL_COMBAT,
+			'+', 0,
+			'+', 500, },
+		{ SKILL_MASTERY,
+			'+', 0,
+			'+', 400, },
+		{ SKILL_HEALTH,
+			'+', 0,
+			'+', 900, },
+		}, },
+
+	{ "Smuggler",
+		TERM_BLUE, FALSE, 0, { 1, 1, -2, 3, 1, 1 }, { 15, 0, 0, 19+100, 0, 0 }, 45, 30, 28, 5, 32, 24, 54, 72, 15, 9, 10, 0, 10, 10, 34, 45, 5, 15,
+
+		{
+		{ SKILL_COMBAT,
+			'+', 1000,
+			'+', 1200, },
+		{ SKILL_MASTERY,
+			'+', 1000,
+			'+', 600, },
+		{ SKILL_TECHNIQUE,
 			'+', 1000,
 			'+', 0, },
-#endif
+		{ SKILL_DUAL,
+			'+', 1000,
+			'+', 0, },
 		{ SKILL_SWORD,
 			'+', 1000,
 			'+', 600, },
+		{ SKILL_SABER,
+			'+', 0,
+			'+', 200, },
 		{ SKILL_CRITS,
 			'+', 0,
 			'+', 900, },
-		{ SKILL_BOW,
+		{ SKILL_ARCHERY,
+			'+', 1000,
+			'+', 700, },
+		{ SKILL_PISTOL,
+			'+', 1000,
+			'+', 950, },
+		{ SKILL_RIFLE,
 			'+', 0,
-			'+', 350, },
-		{ SKILL_XBOW,
+			'+', 500, },
+		{ SKILL_HEAVY,
+			'+', 0,
+			'+', 300, },
+		{ SKILL_SNIPER,
 			'+', 0,
 			'+', 350, },
 		{ SKILL_BOOMERANG,
 			'+', 0,
 			'+', 600, },
-		{ SKILL_SLING,
-			'+', 0,
-			'+', 450, },
 		{ SKILL_MARTIAL_ARTS,
 			'+', 0,
 			'+', 500, },
-		{ SKILL_MAGIC,
-			'+', 0,
-			'+', 600, },
-		/* They can be changed */
-		{ SKILL_CONVEYANCE,
-			'+', 0,
-			'+', 750, },
-#if 0
-		{ SKILL_DIVINATION,
-			'+', 0,
-			'+', 750, },
-#endif
-#ifndef ENABLE_OCCULT
-		{ SKILL_AIR,
-			'+', 0,
-			'+', 750, },
-#else
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'+', 600, },
-#endif
 		{ SKILL_DEVICE,
 			'+', 1000,
-			'+', 950, },
-#ifdef EXP_NECRO /* Necromancy for this class - experimental */
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 1000, },
-#endif
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
 			'+', 1000, },
 		{ SKILL_SNEAKINESS,
 			'+', 1000,
-			'+', 900, },//1200,
+			'+', 900, },
 		{ SKILL_STEALTH,
 			'+', 1000,
 			'+', 700, },
@@ -2870,7 +2295,6 @@ player_class class_info[MAX_CLASS] = {
 		{ SKILL_DODGE,
 			'+', 1000,
 			'+', 900, },
-			/* Health tree */
 		{ SKILL_HEALTH,
 			'+', 1000,
 			'+', 1000, },
@@ -2891,52 +2315,50 @@ player_class class_info[MAX_CLASS] = {
 			'+', 1100, },
 		{ SKILL_INTERCEPT,
 			'+', 1000,
-			'+', 900, },
+			'+', 800, },
 		}, },
 
-	{ "Mimic",
-		 TERM_L_WHITE, FALSE, 0, //confusing colour
-		// TERM_ORANGE, <- more confusing since they're supposed to use a monster form
-		{ 1, 0, 0, 1, 1, -4},
-		{19 + 100, 0, 0, 10 + 100, 0, 0},//21,19
-		20, 30, 28, 1, 18, 18, 60, 46,
-		 9, 9, 10, 0,  0,  0, 40, 25,
-		6, 30,//3, 40,//4, 25
-		//8, 40,
+	{ "Infiltrator",
+		TERM_L_WHITE, FALSE, 0, { 1, 1, 0, 1, 1, -2 }, { 19+100, 0, 0, 10+100, 0, 0 }, 22, 32, 28, 3, 20, 20, 58, 54, 9, 9, 10, 0, 0, 0, 38, 32, 6, 25,
 
-		{{ SKILL_COMBAT,
+		{
+		{ SKILL_COMBAT,
 			'+', 3000,
-			'+', 1600, },
+			'+', 1500, },
 		{ SKILL_MASTERY,
 			'+', 1000,
-			'+', 800, }, //750
+			'+', 800, },
 		{ SKILL_TECHNIQUE,
 			'+', 1000,
 			'+', 0, },
-#ifdef ENABLE_STANCES
 		{ SKILL_STANCE,
 			'+', 1000,
 			'+', 0, },
-#endif
 		{ SKILL_SWORD,
 			'+', 0,
-			'+', 630, },
-		{ SKILL_AXE,
+			'+', 650, },
+		{ SKILL_SABER,
 			'+', 0,
-			'+', 630, },
+			'+', 200, },
 		{ SKILL_BLUNT,
 			'+', 0,
 			'+', 630, },
 		{ SKILL_POLEARM,
 			'+', 0,
 			'+', 630, },
-		{ SKILL_BOW,
+		{ SKILL_ARCHERY,
 			'+', 0,
-			'+', 250, },
-		{ SKILL_XBOW,
+			'+', 500, },
+		{ SKILL_PISTOL,
 			'+', 0,
-			'+', 250, },
-		{ SKILL_SLING,
+			'+', 600, },
+		{ SKILL_RIFLE,
+			'+', 0,
+			'+', 550, },
+		{ SKILL_HEAVY,
+			'+', 0,
+			'+', 350, },
+		{ SKILL_SNIPER,
 			'+', 0,
 			'+', 350, },
 		{ SKILL_BOOMERANG,
@@ -2944,7 +2366,7 @@ player_class class_info[MAX_CLASS] = {
 			'+', 500, },
 		{ SKILL_MARTIAL_ARTS,
 			'+', 0,
-			'+', 550, },
+			'+', 600, },
 		{ SKILL_MAGIC,
 			'+', 1000,
 			'+', 700, },
@@ -2953,31 +2375,17 @@ player_class class_info[MAX_CLASS] = {
 			'+', 900, },
 		{ SKILL_DEVICE,
 			'+', 1000,
-			'+', 850, },
-#ifdef EXP_NECRO /* Necromancy for this class - experimental */
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 1000, },
-#endif
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 1000, },
+			'+', 900, },
 		{ SKILL_SNEAKINESS,
-			'+', 0,
-			'+', 650, },//800,
+			'+', 1000,
+			'+', 750, },
 		{ SKILL_STEALTH,
 			'+', 1000,
-			'+', 500, },
+			'+', 650, },
 		{ SKILL_DISARM,
+			'+', 0,
+			'+', 600, },
+		{ SKILL_BACKSTAB,
 			'+', 0,
 			'+', 500, },
 		{ SKILL_DODGE,
@@ -2986,84 +2394,63 @@ player_class class_info[MAX_CLASS] = {
 		{ SKILL_INTERCEPT,
 			'+', 0,
 			'+', 700, },
-			/* Health tree */
 		{ SKILL_HEALTH,
 			'+', 1000,
 			'+', 900, },
 		{ SKILL_DIG,
 			'+', 0,
-			'+', 1100, },
-			/* Misc tree */
+			'+', 1000, },
 		{ SKILL_CALMNESS,
 			'+', 0,
 			'+', 900, },
 		}, },
 
-	{ "Archer",
-		TERM_ORANGE, FALSE, 0,
-		{ 1, 0, 2, 3, 1, -1},
-		{0, 0, 0, 18 + 100, 0, 0},
-		25, 22, 28, 2,  24, 20, 56, 72,
-		8,  8, 10, 0,  0,  0,  30, 50,
-		5, 10,//3, 15,//5, 15
-		//8, 15,
+	{ "Gunslinger",
+		TERM_ORANGE, FALSE, 0, { 0, 0, 1, 4, 1, 0 }, { 0, 0, 0, 18+100, 0, 0 }, 25, 22, 28, 2, 24, 20, 46, 80, 8, 8, 10, 0, 0, 0, 24, 55, 4, 10,
 
-		{{ SKILL_COMBAT,
+		{
+		{ SKILL_COMBAT,
 			'+', 1000,
-			'+', 1700, },//buffed from 1300
+			'+', 1500, },
 		{ SKILL_MASTERY,
-			'+', 1000,
-			'+', 600, },
+			'+', 0,
+			'+', 450, },
 		{ SKILL_SWORD,
 			'+', 0,
 			'+', 400, },
-		{ SKILL_AXE,
+		{ SKILL_SABER,
 			'+', 0,
-			'+', 400, },
+			'+', 150, },
 		{ SKILL_BLUNT,
 			'+', 0,
 			'+', 400, },
 		{ SKILL_POLEARM,
 			'+', 0,
-			'+', 400, },
+			'+', 300, },
 		{ SKILL_ARCHERY,
 			'+', 2000,
 			'+', 1000, },
-		{ SKILL_SLING,
+		{ SKILL_PISTOL,
+			'+', 2000,
+			'+', 1150, },
+		{ SKILL_RIFLE,
 			'+', 0,
-			'+', 800, },
-		{ SKILL_BOW,
-			'+', 1000,
-			'+', 850, },
-		{ SKILL_XBOW,
+			'+', 700, },
+		{ SKILL_HEAVY,
 			'+', 0,
-			'+', 800, },
+			'+', 600, },
+		{ SKILL_SNIPER,
+			'+', 0,
+			'+', 550, },
 		{ SKILL_BOOMERANG,
 			'+', 0,
 			'+', 600, },
 		{ SKILL_DEVICE,
 			'+', 1000,
 			'+', 700, },
-#ifdef EXP_NECRO /* Necromancy for this class - experimental */
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 1000, },
-#endif
-		{ SKILL_TRAUMATURGY,
-			'%', 0,
-			'%', 0, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 1000, },
 		{ SKILL_SNEAKINESS,
 			'+', 1000,
-			'+', 600, },//600,
+			'+', 600, },
 		{ SKILL_STEALTH,
 			'+', 1000,
 			'+', 600, },
@@ -3074,14 +2461,17 @@ player_class class_info[MAX_CLASS] = {
 			'+', 0,
 			'+', 600, },
 		{ SKILL_DODGE,
-			'+', 0,/*1000*/
-			'+', 700, /*500, but motivating light armour hereby*/ },
+			'+', 1000,
+			'+', 800, },
 		{ SKILL_ANTIMAGIC,
 			'+', 0,
-			'+', 500, },//350
+			'+', 500, },
 		{ SKILL_HEALTH,
 			'+', 1000,
 			'+', 1000, },
+		{ SKILL_AGILITY,
+			'+', 0,
+			'+', 400, },
 		{ SKILL_DIG,
 			'+', 0,
 			'+', 900, },
@@ -3090,95 +2480,67 @@ player_class class_info[MAX_CLASS] = {
 			'+', 1100, },
 		}, },
 
-	{ "Paladin",
-		TERM_YELLOW, FALSE, 0,
-		{ 3, -3, 1, 0, 2, 2},
-		{20 + 100, 0, 0 + 100, 10, 0, 0},
-/*   c_dis, c_dev, c_sav, c_stl, c_srh, c_fos, c_thn, c_thb,
- *   x_dis, x_dev, x_sav, x_stl, x_srh, x_fos, x_thn, x_thb,
- *   HD, Exp*/
-		10, 21, 54, 1,  13, 16, 60, 40, //was c_thb 29
-		2, 8,  10, 0,  0,  2,  35, 10,
-		8, 30,//5, 30,//7,30
-		//10, 30,
+	{ "Jedi Temple Guard",
+		TERM_YELLOW, FALSE, 0, { 3, -2, 1, 1, 2, 0 }, { 20+100, 0, 0+100, 10, 0, 0 }, 10, 21, 50, 1, 13, 16, 60, 36, 2, 8, 10, 0, 0, 2, 37, 18, 8, 30,
 
-		{{  SKILL_COMBAT,
+		{
+		{ SKILL_COMBAT,
 			'+', 2700,
-			'+', 1400, },//nerfed from 1700
+			'+', 1400, },
 		{ SKILL_MASTERY,
 			'+', 1800,
 			'+', 900, },
 		{ SKILL_TECHNIQUE,
 			'+', 1000,
 			'+', 0, },
-#ifdef ENABLE_STANCES
 		{ SKILL_STANCE,
 			'+', 1000,
 			'+', 0, },
-#endif
-		{ SKILL_SWORD,
-			'+', 0,
-			'+', 750, },
-#if 1 /* offer it at all? */
-		{ SKILL_AXE,
-			'+', 0,
-			'+', 600, },//savage^^
-#endif
+		{ SKILL_SABER,
+			'+', 2000,
+			'+', 1000, },
 		{ SKILL_BLUNT,
 			'+', 0,
-			'+', 750, },
+			'+', 600, },
 		{ SKILL_POLEARM,
 			'+', 0,
-			'+', 750, },
-		{ SKILL_BOW,
+			'+', 700, },
+		{ SKILL_PISTOL,
+			'+', 0,
+			'+', 350, },
+		{ SKILL_RIFLE,
 			'+', 0,
 			'+', 300, },
-		{ SKILL_XBOW,
-			'+', 0,
-			'+', 300, },
-#if 0 /* for 'monk' class, pick priest instead */
-		{  SKILL_MARTIAL_ARTS, /* let's keep it low for now - offbalancing */
-			'+', 0,
-			'+', 500, },
-#endif
 		{ SKILL_MAGIC,
 			'+', 1000,
 			'+', 600, },
-#if 0
-		{ SKILL_SPELL,
-			'+', 0,
-			'+', 350, },
-#endif
-		/*{ SKILL_DIVINATION,
-			'+', 1000,
-			'+', 900, },
-		{ SKILL_CONVEYANCE,
-			'+', 0,
-			'+', 700, },*/
-		{ SKILL_HOFFENSE,
+		{ SKILL_TELEKINESIS,
 			'+', 0,
 			'+', 700, },
-		{ SKILL_HDEFENSE,
-			'+', 0, /* be able to use the startup eq spellbook of blessing */
-			'+', 800, },
-		{ SKILL_HCURING,
+		{ SKILL_FORCE_SPEED,
 			'+', 0,
-			'+', 700, },
-		{ SKILL_HSUPPORT,
+			'+', 650, },
+		{ SKILL_FORCE_SENSE,
+			'+', 0,
+			'+', 500, },
+		{ SKILL_HEALING,
+			'+', 0,
+			'+', 450, },
+		{ SKILL_PROTECTION,
 			'+', 1000,
-			'+', 800, },
+			'+', 850, },
 		{ SKILL_DEVICE,
 			'+', 1000,
-			'+', 800, },
+			'+', 700, },
 		{ SKILL_SNEAKINESS,
 			'+', 1000,
-			'+', 500, }, //650,
+			'+', 500, },
 		{ SKILL_DISARM,
 			'+', 1000,
-			'+', 600, },
+			'+', 500, },
 		{ SKILL_DODGE,
-			'+', 0,/*1000*/
-			'+', 600, },
+			'+', 0,
+			'+', 650, },
 		{ SKILL_STEALTH,
 			'+', 0,
 			'+', 500, },
@@ -3193,133 +2555,85 @@ player_class class_info[MAX_CLASS] = {
 			'+', 900, },
 		{ SKILL_INTERCEPT,
 			'+', 1000,
-			'+', 800, },
+			'+', 950, },
 		}, },
 
-	{ "Ranger",
-		TERM_L_UMBER, FALSE, 0,
-		{ 2, 2, -1, 1, 2, 0},
-		{19 + 100, 0 + 100, 0, 10 + 100, 0, 0},//21,19
-/*   c_dis, c_dev, c_sav, c_stl, c_srh, c_fos, c_thn, c_thb,
- *   x_dis, x_dev, x_sav, x_stl, x_srh, x_fos, x_thn, x_thb,
- *   HD, Exp*/
-		40, 32, 30, 5, 30, 30, 50, 60,
-		10, 9, 10, 0, 15,  5, 30, 45,
-		7, 35,//4, 35,//6, 35
-		//9, 35,
+	{ "Bounty Hunter",
+		TERM_L_UMBER, FALSE, 0, { 2, 1, -1, 2, 2, -1 }, { 19+100, 0, 0, 10+100, 0, 0 }, 40, 32, 30, 4, 30, 30, 52, 66, 10, 9, 10, 0, 15, 5, 34, 48, 7, 30,
 
-		{{ SKILL_COMBAT,
-			'+', 1500,
-			'+', 1000, },//nerfed from 1300
+		{
+		{ SKILL_COMBAT,
+			'+', 2000,
+			'+', 1300, },
 		{ SKILL_MASTERY,
 			'+', 1000,
-			'+', 800, },//700
+			'+', 800, },
 		{ SKILL_TECHNIQUE,
 			'+', 1000,
 			'+', 0, },
-#ifdef DUAL_WIELD /* rangers get an exception for now. hoping it'll balance out with giving them stances as well! */
-		{ /* dual-wield */ SKILL_DUAL,
+		{ SKILL_DUAL,
 			'+', 1000,
 			'+', 0, },
-#endif
-#ifdef ENABLE_STANCES
 		{ SKILL_STANCE,
 			'+', 1000,
 			'+', 0, },
-#endif
 		{ SKILL_SWORD,
 			'+', 0,
 			'+', 700, },
-		{ SKILL_AXE,
+		{ SKILL_SABER,
 			'+', 0,
-			'+', 700, },
+			'+', 200, },
 		{ SKILL_BLUNT,
 			'+', 0,
 			'+', 700, },
 		{ SKILL_POLEARM,
 			'+', 0,
 			'+', 700, },
-#if 1 /* allowed in combination with SKF1_MAX_10 restriction */
 		{ SKILL_ARCHERY,
 			'+', 1000,
-			'+', 700, },//500
-#endif
-		{ SKILL_SLING,
+			'+', 800, },
+		{ SKILL_PISTOL,
 			'+', 0,
-			'+', 450, },//350
-		{ SKILL_BOW,
+			'+', 750, },
+		{ SKILL_RIFLE,
 			'+', 1000,
-			'+', 450, },//350
-		{ SKILL_XBOW,
+			'+', 950, },
+		{ SKILL_HEAVY,
 			'+', 0,
-			'+', 450, },//350
+			'+', 650, },
+		{ SKILL_SNIPER,
+			'+', 0,
+			'+', 600, },
 		{ SKILL_BOOMERANG,
 			'+', 0,
 			'+', 650, },
-		{ SKILL_MARTIAL_ARTS, /* let's keep it low for now - offbalancing */
+		{ SKILL_MARTIAL_ARTS,
 			'+', 0,
-			'+', 500, },
-		{ SKILL_MAGIC,
-			'+', 1000,
-			'+', 800, },
-		{ SKILL_SPELL,
-			'+', 0,
-			'+', 450, },
-		{ SKILL_MANA,
-			'+', 0,
-			'+', 700, },//was 600 hmm
-		{ SKILL_FIRE,
-			'+', 0,
-			'+', 900, },
-		{ SKILL_AIR,
-			'+', 0,
-			'+', 900, },
-		{ SKILL_EARTH,
-			'+', 0,
-			'+', 900, },
-		{ SKILL_WATER,
-			'+', 0,
-			'+', 900, },
-		{ SKILL_NATURE,
-			'+', 1000,
-			'+', 900, },
-		{ SKILL_DIVINATION,
-			'+', 0,
-			'+', 800, },
-		{ SKILL_CONVEYANCE,
-			'+', 0,
-			'+', 900, },
-#if 0
-		{ SKILL_META,
-			'+', 0,
-			'+', 800, },
-		{ SKILL_MIND,
-			'+', 0,
-			'+', 800, },
-#endif
-#if 1
-		{ SKILL_TEMPORAL,
-			'+', 0,
-			'+', 700, },//600,//800
-#endif
+			'+', 600, },
 		{ SKILL_DEVICE,
-			'+', 1000,
-			'+', 1000, },
+			'+', 2000,
+			'+', 1200, },
 		{ SKILL_SNEAKINESS,
 			'+', 1000,
-			'+', 750, },//900,
+			'+', 800, },
 		{ SKILL_DISARM,
 			'+', 1000,
 			'+', 900, },
 		{ SKILL_DODGE,
-			'+', 0,/*1000*/
+			'+', 0,
 			'+', 700, },
 		{ SKILL_STEALTH,
 			'+', 0,
-			'+', 600, },
+			'+', 650, },
 		{ SKILL_TRAPPING,
 			'+', 1000,
 			'+', 1100, },
+		{ SKILL_BACKSTAB,
+			'+', 0,
+			'+', 400, },
+		{ SKILL_ANTIMAGIC,
+			'+', 0,
+			'+', 400, },
 		{ SKILL_HEALTH,
 			'+', 2000,
 			'+', 1000, },
@@ -3328,163 +2642,97 @@ player_class class_info[MAX_CLASS] = {
 			'%', 120, },
 		{ SKILL_CLIMB,
 			'+', 0,
-			'%', 110, },
+			'%', 120, },
 		{ SKILL_DIG,
 			'+', 0,
-			'+', 1200, },
+			'+', 1100, },
 		{ SKILL_CALMNESS,
 			'+', 0,
-			'+', 1100, },
+			'+', 1000, },
 		{ SKILL_INTERCEPT,
 			'+', 1000,
 			'+', 800, },
 		}, },
 
 	{ "Adventurer",
-		TERM_VIOLET, FALSE, 0,
-		{ 0, 0, 0, 0, 0, 0},
-		{19, 0, 0, 10, 0, 0},//20,10
-		30, 22, 20, 3,  15, 15, 50, 50,
-		10, 8,  10, 0,  5,  5,  25, 25,//..,0,0,25,25
-		6, 25, //3,  0,//5,0,
-		//8, 10,
+		TERM_VIOLET, FALSE, 0, { 0, 0, 0, 0, 0, 0 }, { 19, 0, 0, 10, 0, 0 }, 30, 24, 22, 3, 15, 15, 50, 54, 10, 8, 10, 0, 5, 5, 27, 32, 6, 20,
 
-		{{ SKILL_COMBAT,/* Combat tree */
+		{
+		{ SKILL_COMBAT,
 			'+', 1000,
-			'+', 900, },
+			'+', 1000, },
 		{ SKILL_MASTERY,
-			'+', 0,//1000,
-			'+', 600, },
+			'+', 0,
+			'+', 650, },
 		{ SKILL_TECHNIQUE,
+			'+', 1000,
+			'+', 0, },
+		{ SKILL_DUAL,
 			'+', 1000,
 			'+', 0, },
 		{ SKILL_SWORD,
 			'+', 0,
-			'+', 550, },
-		{ SKILL_AXE,
-			'+', 0,
 			'+', 600, },
+		{ SKILL_SABER,
+			'+', 0,
+			'+', 550, },
 		{ SKILL_BLUNT,
 			'+', 0,
 			'+', 600, },
 		{ SKILL_POLEARM,
 			'+', 0,
+			'+', 550, },
+		{ SKILL_ARCHERY,
+			'+', 0,
 			'+', 500, },
-		{ SKILL_SLING,
+		{ SKILL_PISTOL,
 			'+', 1000,
-			'+', 350, },
-		{ SKILL_BOW,
+			'+', 650, },
+		{ SKILL_RIFLE,
 			'+', 0,
-			'+', 350, },
-		{ SKILL_XBOW,
+			'+', 600, },
+		{ SKILL_HEAVY,
 			'+', 0,
-			'+', 350, },
+			'+', 450, },
+		{ SKILL_SNIPER,
+			'+', 0,
+			'+', 400, },
 		{ SKILL_BOOMERANG,
 			'+', 1000,
 			'+', 700, },
-		{ SKILL_MARTIAL_ARTS, /* let's keep it low for now - offbalancing */
+		{ SKILL_MARTIAL_ARTS,
 			'+', 0,
-			//'+', 450,
-			'+', 500, },
+			'+', 550, },
 		{ SKILL_MAGIC,
-			'+', 0,//2000,
+			'+', 0,
 			'+', 600, },
-		{ SKILL_CONVEYANCE,
-			'+', 0,//1000,
+		{ SKILL_SPELL,
+			'+', 0,
+			'+', 350, },
+		{ SKILL_TELEKINESIS,
+			'+', 0,
 			'+', 650, },
+		{ SKILL_FORCE_SPEED,
+			'+', 0,
+			'+', 650, },
+		{ SKILL_MIND_TRICKS,
+			'+', 0,
+			'+', 600, },
+		{ SKILL_FORCE_SENSE,
+			'+', 0,
+			'+', 650, },
+		{ SKILL_HEALING,
+			'+', 0,
+			'+', 500, },
+		{ SKILL_PROTECTION,
+			'+', 0,
+			'+', 500, },
+		{ SKILL_LIGHTNING,
+			'+', 0,
+			'+', 500, },
 		{ SKILL_DEVICE,
 			'+', 1000,
 			'+', 900, },
-		{ SKILL_SPELL,
-			'+', 0,
-			'+', 350,	/* reduced from 500, after
-						sorcery & mimicry got raised,
-						to avoid adv becoming best sorc */ },
-		{ SKILL_MANA,
-			'+', 0, //1000,
-			'+', 500, },//600, //500
-		{ SKILL_FIRE,
-			'+', 0,
-			'+', 600, },//700, //600..
-		{ SKILL_AIR,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_EARTH,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_WATER,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_NATURE,
-			'+', 0, //1000,
-			'+', 700, },
-		{ SKILL_DIVINATION,
-			'+', 0,
-			'+', 500, },//600, //500
-#if 0
-		{ SKILL_META,
-			'+', 0,
-			'+', 300, },
-		{ SKILL_MIND,
-			'+', 0,
-			'+', 500, },//600, //500
-#endif
-#if 1
-		{ SKILL_TEMPORAL,
-			'+', 0,
-			'+', 400, },//500, //400
-#endif
-		{ SKILL_HOFFENSE,
-			'+', 0,
-			'+', 500, },//600, //500
-		{ SKILL_HDEFENSE,
-			'+', 0,
-			'+', 600, },
-		{ SKILL_HCURING,
-			'+', 0,
-			'+', 600, },
-		{ SKILL_HSUPPORT,
-			'+', 0,
-			'+', 600, },
-#if 1
-		{ SKILL_DRUID_ARCANE,
-			'+', 0,
-			'+', 500, }, //was formerly 300 for SKILL_DRUID (combined skill)
-		{ SKILL_DRUID_PHYSICAL,
-			'+', 0,
-			'+', 500, },
-#else
-		{ SKILL_DRUID,
-			'+', 0,
-			'+', 300, },
-#endif
-		{ SKILL_PPOWER,
-			'+', 0,
-			'+', 500, },
-		{ SKILL_ATTUNEMENT,
-			'+', 0,
-			'+', 500, },
-		{ SKILL_MINTRUSION,
-			'+', 0,
-			'+', 500, },
-#ifdef ENABLE_OCCULT /* Occult */
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'+', 450, },
-		{ SKILL_OSPIRIT,
-			'+', 0,
-			'+', 450, },
- #ifdef ENABLE_OHERETICISM
-		{ SKILL_OHERETICISM,
-			'+', 0,
-			'+', 450, },
- #endif
- #ifdef ENABLE_OUNLIFE
-		{ SKILL_OUNLIFE,
-			'+', 0,
-			'+', 450, },
- #endif
-#endif
 		{ SKILL_R_LITE,
 			'+', 0,
 			'+', 500, },
@@ -3505,16 +2753,16 @@ player_class class_info[MAX_CLASS] = {
 			'+', 500, },
 		{ SKILL_MIMIC,
 			'+', 0,
-			'+', 400,	/* 300 was 'safer' */ },
-		{ SKILL_SNEAKINESS, /* Sneakiness tree */
+			'+', 400, },
+		{ SKILL_SNEAKINESS,
 			'+', 1000,
-			'+', 800, },//700
+			'+', 800, },
 		{ SKILL_DISARM,
 			'+', 1000,
-			'+', 800, },//700,
+			'+', 800, },
 		{ SKILL_TRAPPING,
-			'+', 1000,//0,
-			'+', 900, },//600,
+			'+', 1000,
+			'+', 900, },
 		{ SKILL_STEALTH,
 			'+', 1000,
 			'+', 600, },
@@ -3527,25 +2775,10 @@ player_class class_info[MAX_CLASS] = {
 		{ SKILL_DODGE,
 			'+', 0,
 			'+', 600, },
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 1000, },
 		{ SKILL_ANTIMAGIC,
 			'+', 0,
 			'+', 500, },
-		{  SKILL_HEALTH, /* Health tree */
+		{ SKILL_HEALTH,
 			'+', 1000,
 			'+', 1100, },
 		{ SKILL_SWIM,
@@ -3565,481 +2798,214 @@ player_class class_info[MAX_CLASS] = {
 			'+', 700, },
 		}, },
 
-	{ "Druid",	/* by the_sandman -- w00t w00t -- a shapechanger+magical class */
-		TERM_L_GREEN, FALSE, 0,
-		{ 1, 0, 2, -2, -2, 1},
-		{0, 0, 0 + 100, 0, 0, 0},
-/*   c_dis, c_dev, c_sav, c_stl, c_srh, c_fos, c_thn, c_thb,
- *   x_dis, x_dev, x_sav, x_stl, x_srh, x_fos, x_thn, x_thb,
- *   HD, Exp*/
-		25, 35, 30, 4, 25, 25, 50, 44,
-		8, 10, 10, 0, 10,  5, 20, 25,
-		5, 35,//5, 40
-
-		{{ SKILL_COMBAT,
-			'+', 1000,
-			'+', 1000, },//nerfed from 1300
-		{ SKILL_TECHNIQUE,
-			'+', 1000,
-			'+', 0, },
-#if 1 /* druids are martial artists, so no need for these */
-		{ SKILL_SLING,
-			'+', 0,
-			'+', 300, },
-		{ SKILL_BOW,
-			'+', 0,
-			'+', 250, },
-		{ SKILL_XBOW,
-			'+', 0,
-			'+', 250, },
-#endif
-		{ SKILL_BOOMERANG,
-			'+', 0,
-			'+', 500, },
-		{ SKILL_MARTIAL_ARTS,
-			'+', 1000, /* make newbies' lives easier */
-			'+', 650, },
-			/* Added nullifying of interception here, since some newbie
-			   trained it as a human druid (mad waste of points) */
-		{ SKILL_INTERCEPT,
-			'%', 0,
-			'%', 0, },
-		{ SKILL_MAGIC,
-			'+', 1000,
-			'+', 1000, },
-		{ SKILL_AIR,
-			'+', 0,
-			'+', 1000, },//900,
-		{ SKILL_EARTH,
-			'+', 0,
-			'+', 1000, }, //900,
-		{ SKILL_WATER,
-			'+', 0,
-			'+', 1000, }, //900,
-		{ SKILL_NATURE,
-			'+', 0,
-			'+', 1100, }, //900,
-		{ SKILL_DRUID_ARCANE,
-			'+', 0,
-			'+', 1200, }, //1500,
-		{ SKILL_DRUID_PHYSICAL,
-			'+', 1000,
-			'+', 1200, }, //1500,
-		{ SKILL_MIMIC,
-			'+', 1000,
-			'+', 0, },
-		{ SKILL_DEVICE,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_SNEAKINESS,
-			'+', 0,
-			'+', 600, },//750,
-		{ SKILL_DISARM,
-			'+', 0,/*1000*/
-			'+', 600, },
-		{ SKILL_DODGE,
-			'+', 0,/*1000*/
-			'+', 600, },
-		{ SKILL_STEALTH,
-			'+', 0,
-			'+', 600, },
-		{ SKILL_CALMNESS,
-			'+', 0,
-			'+', 900, },
-			/* Health tree */
-		{ SKILL_HEALTH,
-			'+', 2000,
-			'+', 1100, },
-		{ SKILL_SWIM,
-			'+', 0,
-			'%', 120, },
-		{ SKILL_DIG,
-			'+', 0,
-			'+', 1200, },
-		}, },
-
-	{ "Shaman", /* by C. Blue -- Minor shapechange (restrictions), Necromancy/Praying/Magic */
-		TERM_L_RED, FALSE, 0,
-		{ 0, 1, 2, -2, 0, 0},
-		{0, 0, 0, 0, 0, 0},
-/*   c_dis, c_dev, c_sav, c_stl, c_srh, c_fos, c_thn, c_thb,
- *   x_dis, x_dev, x_sav, x_stl, x_srh, x_fos, x_thn, x_thb,
- *   HD, Exp*/
-		15, 30, 30,  4, 20, 30, 45, 23,
-		 0, 10, 10,  0,  3,  5, 20, 12,
-		3, 40, //3, 45
+	{ "Specialist",
+		TERM_L_GREEN, FALSE, 0, { -2, 1, 0, 4, -3, 0 }, { 0, 0, 0, 18+100, 0, 0 }, 30, 28, 26, 6, 34, 30, 32, 84, 10, 8, 9, 1, 10, 8, 14, 58, 0, 25,
 
 		{
-#if 0 /* mimicmage/mimicpriest/mimicmagepriest pure caster shaman as actually intended */
 		{ SKILL_COMBAT,
 			'+', 0,
-			'+', 300, },//priests=750,istari=300
-		{ SKILL_MAGIC,
-			'+', 2000,
-			'+', 1000, },
-		{ SKILL_CONVEYANCE,
-			'+', 1000,
-			'+', 1000, },
-		{ SKILL_DEVICE,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_SPELL,
-			'+', 0,
-			'+', 500, },
- #ifndef ENABLE_OCCULT /* Occult */
-		{ SKILL_MANA,
-			'+', 1000,
-			'+', 700, },//600
- #endif /* else: was +0,+700 */
-		{ SKILL_FIRE,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AIR,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_EARTH,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_WATER,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_NATURE,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_DIVINATION,
-			'+', 0,
-			'+', 1100, },
-		{ SKILL_TEMPORAL,
-			'+', 0,
 			'+', 900, },
-		{ SKILL_UDUN,
-			'+', 0,
-			'+', 800, },
- #if 0
-		{ SKILL_META,
-			'+', 0,
-			'+', 500, },
-		{ SKILL_MIND,
-			'+', 0,
-			'+', 1000, },
- #endif
-		{ SKILL_HOFFENSE,
- #ifdef ENABLE_OCCULT /* Occult */
-			'+', 0,
- #else
-			'+', 1000,
- #endif
-			'+', 800, },
-		{ SKILL_HDEFENSE,
-			'+', 0,
-			'+', 900, },
-		{ SKILL_HCURING,
-			'+', 0,
-			'+', 900, },
-		{ SKILL_HSUPPORT,
-			'+', 0,
-			'+', 700, },
- #ifdef ENABLE_OCCULT /* Occult */
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'+', 800, },
-		{ SKILL_OSPIRIT,
-			'+', 1000,
-			'+', 900, },
- #endif
- #if 1 // Non-mana runes, the primal elements of Shaman wizardry. - Kurzel
- 		{ SKILL_R_LITE,
-			'+', 0,
-			'+', 700, }, // Lesser of the ratio of prayer schools.
--		{ SKILL_R_DARK,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_R_NEXU,
-			'+', 0,
-			'+', 600, }, // Worse at temporal, balancing inertia/gravity/time/sound.
-		{ SKILL_R_NETH,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_R_CHAO,
-			'+', 0,
-			'+', 700, },
- #endif
-		{ SKILL_MIMIC,
-			'+', 1000,
-			'+', 800,
-				/* only: giant, dragon, animal, ghost, elemental, DR */ },
-		{ SKILL_SNEAKINESS,
-			'+', 0,
-			'+', 400, },
-		{ SKILL_STEALTH,
-			'+', 1000,
-			'+', 600, },
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 1300, },
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 1300, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1400, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1300, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 1200, },
-		{ SKILL_HEALTH,
-			'+', 1000,
-			'+', 1000, },
-		{ SKILL_DIG,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_CALMNESS,
-			'+', 0,
-			'+', 1100, },
-#else /* fighting shamans, rivalling priests/paladins/rangers - currently enabled \
-	 since offensive spells are lacking, until spell system gets reworked */
-		{ SKILL_AXE,
-			'+', 0,
-			'+', 450, },
-		{ SKILL_BLUNT,
-			'+', 0,
-			'+', 450, },
-		{ SKILL_POLEARM,
-			'+', 0,
-			'+', 450, },
-		{ SKILL_MARTIAL_ARTS,
-			'+', 0,
-			'+', 400, },
-		{ SKILL_COMBAT,
-			'+', 0,
-			'+', 300,},//priests=750,istari=300
 		{ SKILL_MASTERY,
 			'+', 0,
-			'+', 150, },
-			/* Magic tree */
-		{ SKILL_MAGIC,
+			'+', 250, },
+		{ SKILL_SWORD,
+			'+', 0,
+			'+', 300, },
+		{ SKILL_ARCHERY,
+			'+', 1000,
+			'+', 950, },
+		{ SKILL_PISTOL,
+			'+', 0,
+			'+', 550, },
+		{ SKILL_RIFLE,
+			'+', 0,
+			'+', 600, },
+		{ SKILL_SNIPER,
 			'+', 2000,
-			'+', 600, },//500
-		{ SKILL_CONVEYANCE,
-			'+', 1000,
-			'+', 1000, },
+			'+', 1150, },
 		{ SKILL_DEVICE,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_SPELL,
-			'+', 0,
-			'+', 500, },
- #ifndef ENABLE_OCCULT /* Occult */
-		{ SKILL_MANA,
-			'+', 1000,
-			'+', 800, },
- #endif /* else: was +0,+800 */
-		{ SKILL_FIRE,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AIR,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_EARTH,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_WATER,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_NATURE,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_DIVINATION,
-			'+', 0,
-			'+', 1100, },
-		{ SKILL_TEMPORAL,
-			'+', 0,
-			'+', 900, },
-		{ SKILL_UDUN,
-			'+', 0,
-			'+', 800, },
- #if 0
-		{ SKILL_META,
-			'+', 0,
-			'+', 500, },
-		{ SKILL_MIND,
-			'+', 0,
-			'+', 1000, },
- #endif
-		{ SKILL_HOFFENSE,
- #ifdef ENABLE_OCCULT /* Occult */
-			'+', 0,
- #else
-			'+', 1000,
- #endif
-			'+', 800, },//'+', 1000,
-		{ SKILL_HDEFENSE,
-			'+', 0,
-			'+', 900, },//'+', 1000,
-		{ SKILL_HCURING,
-			'+', 0,
-			//'+', 1100,
-			'+', 900, },//'+', 1000,
-		{ SKILL_HSUPPORT,
-			'+', 0,
-			'+', 800, },//'+', 1000,
- #ifdef ENABLE_OCCULT /* Occult */
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'+', 800, },
-		{ SKILL_OSPIRIT,
 			'+', 1000,
 			'+', 900, },
- #endif
- #if 1 // Non-mana runes, the primal elements of Shaman wizardry. - Kurzel
- 		{ SKILL_R_LITE,
-			'+', 0,
-			'+', 700, }, // Lesser of the ratio of prayer schools.
-		{ SKILL_R_DARK,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_R_NEXU,
-			'+', 0,
-			'+', 600, }, // Worse at temporal, balancing inertia/gravity/time/sound.
-		{ SKILL_R_NETH,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_R_CHAO,
-			'+', 0,
-			'+', 700, },
- #endif
-		{ SKILL_MIMIC,
-			'+', 1000,
-			'+', 800,
-				/* only: giant, dragon, animal, ghost, elemental, DR */ },
 		{ SKILL_SNEAKINESS,
+			'+', 2000,
+			'+', 950, },
+		{ SKILL_STEALTH,
+			'+', 2000,
+			'+', 950, },
+		{ SKILL_DISARM,
+			'+', 1000,
+			'+', 900, },
+		{ SKILL_TRAPPING,
+			'+', 1000,
+			'+', 1000, },
+		{ SKILL_BACKSTAB,
+			'+', 0,
+			'+', 500, },
+		{ SKILL_DODGE,
+			'+', 0,
+			'+', 700, },
+		{ SKILL_AGILITY,
 			'+', 0,
 			'+', 400, },
-		{ SKILL_STEALTH,
-			'+', 1000,
-			'+', 600, },
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 1300, },
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 1300, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1400, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1300, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 1200, },
 		{ SKILL_HEALTH,
-			'+', 1000,
-			'+', 1000, },
+			'+', 0,
+			'+', 800, },
+		{ SKILL_CALMNESS,
+			'+', 2000,
+			'+', 1400, },
+		{ SKILL_CLIMB,
+			'+', 0,
+			'%', 130, },
+		{ SKILL_SWIM,
+			'+', 0,
+			'%', 110, },
 		{ SKILL_DIG,
 			'+', 0,
+			'+', 800, },
+		}, },
+
+	{ "Sith",
+		TERM_L_RED, FALSE, 0, { 2, 3, -2, 1, 0, -3 }, { 10, 0+100, 0, 10, 0, 0 }, 15, 24, 30, 2, 16, 18, 52, 28, 5, 9, 11, 0, 2, 4, 30, 16, 4, 35,
+
+		{
+		{ SKILL_COMBAT,
+			'+', 1000,
 			'+', 1000, },
-			/* Misc tree - let's keep it actually! */
-		{ SKILL_CALMNESS,
+		{ SKILL_MASTERY,
+			'+', 1000,
+			'+', 650, },
+		{ SKILL_TECHNIQUE,
+			'+', 1000,
+			'+', 0, },
+		{ SKILL_DUAL,
+			'+', 1000,
+			'+', 0, },
+		{ SKILL_STANCE,
+			'+', 1000,
+			'+', 0, },
+		{ SKILL_SABER,
+			'+', 1000,
+			'+', 900, },
+		{ SKILL_PISTOL,
+			'+', 0,
+			'+', 300, },
+		{ SKILL_RIFLE,
+			'+', 0,
+			'+', 250, },
+		{ SKILL_MAGIC,
+			'+', 3000,
+			'+', 900, },
+		{ SKILL_SPELL,
+			'+', 0,
+			'+', 650, },
+		{ SKILL_TELEKINESIS,
 			'+', 0,
 			'+', 1100, },
+		{ SKILL_FORCE_SPEED,
+			'+', 0,
+			'+', 1100, },
+		{ SKILL_MIND_TRICKS,
+			'+', 0,
+			'+', 900, },
+		{ SKILL_FORCE_SENSE,
+			'+', 0,
+			'+', 800, },
+		{ SKILL_LIGHTNING,
+			'+', 1000,
+			'+', 1500, },
+		{ SKILL_CHOKE,
+			'+', 0,
+			'+', 1400, },
+		{ SKILL_RAGE,
+			'+', 0,
+			'+', 1400, },
+		{ SKILL_SITH_MASTERY,
+			'+', 0,
+			'+', 0, },
+		{ SKILL_DEVICE,
+			'+', 0,
+			'+', 700, },
+		{ SKILL_SNEAKINESS,
+			'+', 0,
+			'+', 600, },
+		{ SKILL_STEALTH,
+			'+', 0,
+			'+', 500, },
+		{ SKILL_DODGE,
+			'+', 0,
+			'+', 600, },
 		{ SKILL_INTERCEPT,
 			'+', 0,
 			'+', 500, },
-#endif
+		{ SKILL_HEALTH,
+			'+', 1000,
+			'+', 900, },
+		{ SKILL_CALMNESS,
+			'+', 0,
+			'+', 700, },
+		{ SKILL_DIG,
+			'+', 0,
+			'+', 700, },
 		}, },
 
-	{ "Runemaster",	/* A mage/rogue class, more caster than fighter, but with high spell damage / low durability.
-			 * Intended to be the 'warrior' of the magic classes, but with allowed hybridization.
-			 * Initial design by Relsiet, modified by Adam, redesign by Kurzel.
-			 */
-		TERM_L_BLUE, FALSE, 0,
-		{ 0, 2, -2, 2, -2, 0}, //More towards rogue for STR/WIS, but more like an istar for CON. - Kurzel
-		{15, 0 + 100, 0, 19 + 100, 0, 0},
-/*   c_dis, c_dev, c_sav, c_stl, c_srh, c_fos, c_thn, c_thb,
- *   x_dis, x_dev, x_sav, x_stl, x_srh, x_fos, x_thn, x_thb,
- *   HD, Exp*/
-		35, 32, 20,  3, 30, 26, 45, 40,
-		12, 12, 10,  0,  5,  5, 25, 30,
-		 4, 40, //4 is the minimum without form/shield? XP penalty similar to shaman. - Kurzel
+	{ "Demolitionist",
+		TERM_RED, FALSE, 0, { 1, 2, -2, 2, -1, -1 }, { 15, 0+100, 0, 19+100, 0, 0 }, 38, 34, 20, 2, 30, 26, 45, 54, 12, 12, 10, 0, 5, 5, 25, 36, 4, 35,
 
-		{{ SKILL_COMBAT,
+		{
+		{ SKILL_COMBAT,
 			'+', 0,
 			'+', 1000, },
 		{ SKILL_TECHNIQUE,
 			'+', 1000,
 			'+', 0, },
-			/* "I am able to learn sword, but not weapon mastery in general, nor combat" */
-			/* combat is ok, but i guess they aren't disciplined enough for w-mastery ;) */
+		{ SKILL_MASTERY,
+			'+', 0,
+			'+', 400, },
 		{ SKILL_SWORD,
 			'+', 0,
-			'+', 900, },
-		{ SKILL_CRITS,
-			'+', 0,
 			'+', 600, },
-		{ SKILL_AXE,
-			'+', 0,
-			'+', 800, },
 		{ SKILL_BLUNT,
 			'+', 0,
-			'+', 800, },
+			'+', 700, },
 		{ SKILL_POLEARM,
 			'+', 0,
-			'+', 800, },
-			/* MA ratio is so low, let's remove it and increase boomerangs, for class variety? */
-			/* For flavour, make them boomerang specialists (enchantable), removing ammo-fueled types.  */
-			/* This should further distance them from rangers as a class. */
-			/*
-		{ SKILL_MARTIAL_ARTS,
+			'+', 500, },
+		{ SKILL_ARCHERY,
 			'+', 0,
-			'+', 200, },
-			*/
+			'+', 400, },
+		{ SKILL_PISTOL,
+			'+', 0,
+			'+', 650, },
+		{ SKILL_RIFLE,
+			'+', 0,
+			'+', 400, },
+		{ SKILL_HEAVY,
+			'+', 1000,
+			'+', 700, },
 		{ SKILL_BOOMERANG,
 			'+', 0,
 			'+', 800, },
-			/*
-		{ SKILL_SLING,
-			'+', 0,
-			'+', 700, },
-			*/
 		{ SKILL_MAGIC,
 			'+', 1000,
 			'+', 800, },
-		/* Re-added devices with all the changes (especially stacking), even archers/warriors can skill it!
-		   Ratio as with ranger (between rogue/istar); expecting to see this on mana runies. - Kurzel */
+		{ SKILL_SPELL,
+			'+', 0,
+			'+', 400, },
 		{ SKILL_DEVICE,
 			'+', 1000,
-			'+', 1000, },
-			/* Sneakiness tree */
+			'+', 1100, },
 		{ SKILL_SNEAKINESS,
 			'+', 1000,
-			'+', 800, },//600 (par with adventurer, lower than rogue) - Kurzel
+			'+', 800, },
 		{ SKILL_STEALTH,
+			'+', 0,
+			'+', 500, },
+		{ SKILL_DISARM,
 			'+', 1000,
-			'+', 600, },
-			/* Disabling trapping too, runies would use glyphs, and don't want additional inventory clutter. */
-			/*
+			'+', 1000, },
 		{ SKILL_TRAPPING,
-			'+', 0,
-			'+', 900, },
-			*/
-		{ SKILL_STEALING,
-			'+', 0,
-			'+', 700, },
-			/* Buffing rogue options, favoring offense, to emphasis spell-thief hybrid builds. - Kurzel */
-			/*
-		{ SKILL_BACKSTAB,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_DODGE,
-			'+', 0,
-			'+', 700, },
-			*/
-		{ SKILL_BACKSTAB,
 			'+', 1000,
-			'+', 900, },
+			'+', 1200, },
 		{ SKILL_DODGE,
 			'+', 1000,
 			'+', 800, },
@@ -4048,7 +3014,7 @@ player_class class_info[MAX_CLASS] = {
 			'+', 1000, },
 		{ SKILL_INTERCEPT,
 			'+', 0,
-			'+', 800, },
+			'+', 700, },
 		{ SKILL_R_LITE,
 			'+', 0,
 			'+', 1000, },
@@ -4065,21 +3031,6 @@ player_class class_info[MAX_CLASS] = {
 			'+', 0,
 			'+', 1000, },
 		{ SKILL_R_MANA,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_DEATH,
 			'+', 0,
 			'+', 1000, },
 		{ SKILL_HEALTH,
@@ -4092,560 +3043,108 @@ player_class class_info[MAX_CLASS] = {
 			'+', 0,
 			'%', 120, },
 		{ SKILL_DIG,
-			'+', 1000,
+			'+', 2000,
 			'+', 1600, },
 		}, },
 
-#ifdef ENABLE_MCRAFT
-	{ "Mindcrafter", /* old mindcrafter idea reincarnated in slightly different design - C. Blue:
-			  At first made them a 'caster with melee ability', but now changed mind ;) to
-			  actually view them as 'fighters with psi abilities' instead, improving vitality. */
-		TERM_SLATE, FALSE, 0,
-		//{ -1, 3, 0, -1, -1, 1},
-		{ 2, 2, 0, 0, 0, 1},
-		//{21 + 100, 0 + 100, 0, 19 + 100, 0, 0}, 18/30;10 pretty unreachable with {0,2,0,0,0,1}
-		{19 + 100, 0 + 100, 0, 10 + 100, 0, 0},
-/*   c_dis, c_dev, c_sav, c_stl, c_srh, c_fos, c_thn, c_thb,
- *   x_dis, x_dev, x_sav, x_stl, x_srh, x_fos, x_thn, x_thb,
- *   HD, Exp*/
-		30, 28, 36,  3, 35, 14, 55, 45,
-		 0, 9,  5,  0,  3,  3, 26, 25,
-		//5, 25,
-		6, 25,
+	{ "(retired)",
+		TERM_WHITE, TRUE, 8, { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, 30, 22, 20, 3, 15, 15, 50, 50, 10, 8, 10, 0, 5, 5, 25, 25, 6, 25,
 
-		{{ SKILL_COMBAT, /* Combat tree */
-			'+', 1000,
-			//'+', 800,
-			'+', 1000, },
-		{ SKILL_MASTERY,
-			'+', 1000,
-			//'+', 400,
-			//'+', 600,
-			'+', 800, },
-#ifdef ENABLE_STANCES
-		{ SKILL_STANCE,
-			'+', 1000,
-			'+', 0, },
-#endif
-		{ SKILL_TECHNIQUE,
-			'+', 1000,
-			'+', 0, },
-		{ SKILL_SWORD,
+		{
+		{ SKILL_COMBAT,
 			'+', 0,
-			//'+', 650,
-			'+', 750, },
- #if 1 /* savage axes distract their mind..well, or maybe not? */
-		{ SKILL_AXE,
-			'+', 0,
-			//'+', 600,
-			'+', 700, },
- #endif
-		{ SKILL_BLUNT,
-			'+', 0,
-			//'+', 650,
-			'+', 750, },
-		{ SKILL_POLEARM,
-			'+', 0,
-			//'+', 650,
-			'+', 750, },
-		{ SKILL_MARTIAL_ARTS,
-			'+', 0,
-			//'+', 600,
-			'+', 700, },
-		/*ranged weapon skills shouldnt be better than "Mimic" class. more like "Istar" which has none at all.*/
-		{ SKILL_SLING,
-			'+', 1000,
-			'+', 250, },
-		{ SKILL_XBOW,
-			'+', 0,
-			'+', 300, },
-		{ SKILL_BOOMERANG,
-			'+', 1000,
 			'+', 500, },
-		{ SKILL_MAGIC,
-			'+', 1000,
-			'+', 800, },
-		{ SKILL_DEVICE,
+		{ SKILL_MASTERY,
 			'+', 0,
-			'+', 850, },
-		{ SKILL_PPOWER,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_ATTUNEMENT,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_MINTRUSION,
-			'+', 1000,
-			'+', 1500, },
-		{ SKILL_SNEAKINESS,
-			'+', 1000,
-			'+', 750, },
-		{ SKILL_STEALTH,
-			'+', 1000,
-			'+', 700, /* high stealth- jedi hand wave? */ },
-		{ SKILL_DISARM,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_DODGE,
-			'+', 0,
-			'+', 600, },
-		{ SKILL_CALMNESS,
-			'+', 0,
-			'+', 1300, },
-		{ SKILL_INTERCEPT,
-			'+', 0,
-			'+', 700, },
- #ifdef EXP_NECRO
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 700, },
- #endif
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 800, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1200, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1000, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 900, },
-			/* Health tree */
+			'+', 400, },
 		{ SKILL_HEALTH,
-			'+', 1000,
-			'+', 1000, },
-		{ SKILL_DIG,
 			'+', 0,
 			'+', 900, },
 		}, },
-#endif
 
-#ifdef ENABLE_DEATHKNIGHT
-	{ "Death Knight",
-		TERM_L_DARK, TRUE, 6,
-		{ 3, -3, 1, 0, 2, 2},
-		{20 + 100, 0, 0 + 100, 10, 0, 0},
-/*   c_dis, c_dev, c_sav, c_stl, c_srh, c_fos, c_thn, c_thb,
- *   x_dis, x_dev, x_sav, x_stl, x_srh, x_fos, x_thn, x_thb,
- *   HD, Exp*/
-		10, 28, 54, 1,  13, 16, 60, 40,
-		2, 8,  10, 0,  0,  2,  35, 10,
-		8, 30,
+	{ "(retired)",
+		TERM_WHITE, TRUE, 8, { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, 30, 22, 20, 3, 15, 15, 50, 50, 10, 8, 10, 0, 5, 5, 25, 25, 6, 25,
 
-		{{  SKILL_COMBAT,
-			'+', 2700,
-			'+', 1400, },
-		{ SKILL_MASTERY,
-			'+', 1800,
-			'+', 900, },
-		{ SKILL_TECHNIQUE,
-			'+', 1000,
-			'+', 0, },
- #ifdef ENABLE_STANCES
-		{ SKILL_STANCE,
-			'+', 1000,
-			'+', 0, },
- #endif
-		{ SKILL_SWORD,
-			'+', 0,
-			'+', 750, },
- #if 1 /* offer it at all? */
-		{ SKILL_AXE,
-			'+', 0,
-			'+', 600, },//savage^^
- #endif
-		{ SKILL_POLEARM,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_BOW,
-			'+', 0,
-			'+', 300, },
-		{ SKILL_XBOW,
-			'+', 0,
-			'+', 300, },
- #if 0 /* same as paladin */
-		{  SKILL_MARTIAL_ARTS, /* let's keep it low for now - offbalancing */
+		{
+		{ SKILL_COMBAT,
 			'+', 0,
 			'+', 500, },
- #endif
-		{ SKILL_MAGIC,
-			'+', 1000,
-			'+', 600, },
- #ifdef ENABLE_OCCULT /* Occult */
-		{ SKILL_OSHADOW,
-  #ifndef ENABLE_OUNLIFE
-			'+', 1000,
-  #else
-			'+', 1000, // <- actually start with 1.000 here too, since 'Cause Fear I' is level 1, while 'Fatigue I' is level 5 -_-
-  #endif
-			'+', 700, },
- #endif
- #ifdef ENABLE_OUNLIFE
-		{ SKILL_OUNLIFE,
-			'+', 0, // <- should have 1.000, but it's too much to start with that in two schools at once. Shadow is picked instead for now because of Cause Fear I.
-			'+', 700, },
- #endif
- #ifdef ENABLE_RUNEKNIGHT
-			/* Experimental access to weaker runes after much playtesting and RFE for runes outside of runemaster. Enables a more knight-like rune class option. - Kurzel */
-			/* Not too frosty! Keeping ratios low to limit otherwise hardy ice-blood caster paladins. Note vampires already boost nether rune ratio, compare rune-shaman. */
-			/* Use adventurer ratios, based on skill-builder experiments. */
-		{ SKILL_R_DARK,
-			'+', 0,
-			'+', 500, },
-		{ SKILL_R_NETH,
-			'+', 0,
-			'+', 500, },
- #endif
- #if 0
-		{ SKILL_SPELL,
-			'+', 0,
-			'+', 350, },
- #endif
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_DEVICE,
-			'+', 1500,
-			'+', 800, },
-		{ SKILL_SNEAKINESS,
-			'+', 1000,
-			'+', 500, }, //650,
-		{ SKILL_DISARM,
-			'+', 1000,
-			'+', 600, },
- #ifdef ENABLE_ROGUEKNIGHT
-			/* Reasonable stab ratio but lower than rogue, runie. Inspiration from 3rd edition's 'Blackguard' and DCSS shield-stab builds. - Kurzel */
-		{ SKILL_BACKSTAB,
-			'+', 0,
-			'+', 800, },
- #endif
-		{ SKILL_DODGE,
-			'+', 0,/*1000*/
-			'+', 600, },
-		{ SKILL_STEALTH,
-			'+', 0,
-			'+', 500, },
-		{ SKILL_HEALTH,
-			'+', 2000,
-			'+', 1000, },
-		{ SKILL_DIG,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_CALMNESS,
-			'+', 0,
-			'+', 800, },
-		{ SKILL_INTERCEPT,
-			'+', 1000,
-			'+', 800, },
-		}, },
-#endif
-#ifdef ENABLE_HELLKNIGHT
-	{ "Hell Knight",
-		TERM_L_DARK, TRUE, 6,
-		{ 3, -3, 1, 0, 2, 2},
-		{20 + 100, 0, 0 + 100, 10, 0, 0},
-/*   c_dis, c_dev, c_sav, c_stl, c_srh, c_fos, c_thn, c_thb,
- *   x_dis, x_dev, x_sav, x_stl, x_srh, x_fos, x_thn, x_thb,
- *   HD, Exp*/
-		10, 25, 54, 1,  13, 16, 60, 40,
-		2, 8,  10, 0,  0,  2,  35, 10,
-		8, 30,
-
-		// --- Lots of skills that differ from Paladin template are HARDCODED in shape_Maia_skills()! :( ---
-		// This skill chart is basically just for reference, it has no actual effect in-game. All skills are derived from "Paladin" and then possibly modified in a hard-coded way on initiation.
-		{{  SKILL_COMBAT,
-			'+', 2700,
-			'+', 1400, },
-		{ SKILL_MASTERY,
-			'+', 1800,
-			'+', 900, },
-		{ SKILL_TECHNIQUE,
-			'+', 1000,
-			'+', 0, },
-#ifdef ENABLE_STANCES
-		{ SKILL_STANCE,
-			'+', 1000,
-			'+', 0, },
-#endif
-#ifdef DUAL_WIELD /* experimental - khorne berzerkers ^^ */
-		{ /* dual-wield */ SKILL_DUAL,
-			'+', 1000,
-			'+', 0, },
-#endif
-		{ SKILL_SWORD,
-			'+', 0,
-			'+', 750, }, //will get x1.1'd (replacement for MA x1.3 bonus we're missing out on)
-#if 1 /* re-allow */
-		{ SKILL_BLUNT,
-			'+', 0,
-			'+', 660, }, //swapped with former axe ratio, x1.1 (replacement for MA x1.3 bonus we're missing out on)
-#endif
-		{ SKILL_AXE,
-			'+', 0,
-			'+', 750, }, //swapped with former blunt ratio, will get x1.3'ed to 975
-		{ SKILL_POLEARM,
-			'+', 0,
-			'+', 750, }, //falls through
-		{ SKILL_BOW,
-			'+', 0,
-			'+', 300, },
-		{ SKILL_XBOW,
-			'+', 0,
-			'+', 300, },
-#if 0 /* same as paladin */
-		{  SKILL_MARTIAL_ARTS, /* let's keep it low for now - offbalancing */
-			'+', 0,
-			'+', 500, },
-#endif
-		{ SKILL_MAGIC,
-			'+', 1000,
-			'+', 600, },
-#ifdef ENABLE_OCCULT /* Occult */
- #ifdef ENABLE_OHERETICISM
-		{ SKILL_OHERETICISM,
-			'+', 1000,
-			'+', 700, },
- #else
-		{ SKILL_OSHADOW, /* emergency replacement skill if Hereticism isn't available for some reason */
-			'+', 1000,
-			'+', 700, },
- #endif
-#endif
-#if 1 /* EXPERIMENTAL: Allow Udun access for HK/CP? */
-		{ SKILL_UDUN,
-			'+', 0,
-			//'+', 441, }, //pseudo '600' (this skill doesn't receive the initial Maia x0.7 modifier, hence..)
-			'+', 368, }, //pseudo '500' (this skill doesn't receive the initial Maia x0.7 modifier, hence..)
-#endif
-#if 0
-		{ SKILL_SPELL,
-			'+', 0,
-			'+', 350, },
-#endif
-#if 1
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 1300, },
-#endif
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1400, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1400, },
-#if 1
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 1300, },
-#endif
-		{ SKILL_DEVICE,
-			'+', 1000,
-			'+', 800, },
-		{ SKILL_SNEAKINESS,
-			'+', 1000,
-			'+', 500, }, //650,
-		{ SKILL_DISARM,
-			'+', 1000,
-			'+', 600, },
-		{ SKILL_DODGE,
-			'+', 0,/*1000*/
-			'+', 600, },
-		{ SKILL_STEALTH,
-			'+', 0,
-			'+', 500, },
-		{ SKILL_HEALTH,
-			'+', 2000,
-			'+', 1000, },
-		{ SKILL_DIG,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_CALMNESS,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_INTERCEPT,
-			'+', 1000,
-			'+', 800, },
-		}, },
-#endif
-#ifdef ENABLE_CPRIEST
-	{ "Priest", /* Corrupted Priest (Maia) */
-		TERM_GREEN, TRUE, 2,
-		{-1, -3, 3, -1, 0, 2},
-#if 0 /* disabled recommendations for STR/DEX because STR cannot even be reached by dwarven priests.. */
-		{19, 0, 0 + 100, 10, 0, 0},
-#else
-		{0, 0, 0 + 100, 0, 0, 0},
-#endif
-		20, 25, 32, 2,  16, 8, 48, 35,
-		7,   9, 12, 0,  0,  0, 20, 15,
-		5, 20, //2, 20,//4,20
-		//7, 20,
-
-		// This skill chart is basically just for reference, it has no actual effect in-game. All skills are derived from normal "Priest" and then possibly modified in a hard-coded way on initiation.
-		{{ SKILL_COMBAT,
-			'+', 0,
-			'+', 750,}, //x1.5
 		{ SKILL_MASTERY,
 			'+', 0,
-			'+', 400, },//800
-		{ SKILL_SWORD, //additionally to blunt! (or instead of it, under 1st CPRIEST version, before blunt was re-allowed), gets x1.3 to 650
-			'+', 0,
-			'+', 500, },
-#if 1 /* re-allow */
-		{ SKILL_BLUNT,
-			'+', 0,
-			'+', 600, },
-#endif
-		{ SKILL_MARTIAL_ARTS,
-			'+', 0,
-//			'+', 650, }, //450
-			'+', 500, }, //450 --normal priests have 500. gets boosted by Corrupted trait x1.3 -> 0.65
-		{ SKILL_MAGIC,
-			'+', 2000,
-			'+', 900, },
-#if 0
-		{ SKILL_SPELL,
-			'+', 0,
-			'+', 500, },
-#endif
-		/*{ SKILL_DIVINATION,
-			'+', 1000,
-			'+', 500, },
-		{ SKILL_CONVEYANCE,
-			'+', 0,
-			'+', 900,
-			},,*/
-#ifdef ENABLE_OCCULT
- #ifdef ENABLE_OHERETICISM
-		{ SKILL_OSHADOW,
-			'+', 0,
-			'+', 800, },
-		{ SKILL_OHERETICISM,
-			'+', 1000,
-			'+', 1050, },
- #else
-		{ SKILL_OSHADOW,
-			'+', 1000,
-			'+', 800, },
- #endif
-#endif
-#if 1 /* EXPERIMENTAL: Allow Udun access for HK/CP? */
-		{ SKILL_UDUN,
-			'+', 0,
-			'+', 515, }, //pseudo '700' (this skill doesn't receive the initial Maia x0.7 modifier, hence..)
-#endif
-		{ SKILL_DEVICE,
-			'+', 1000,
-			'+', 900, },
-		{ SKILL_SNEAKINESS,
-			'+', 1000,
-			'+', 600, },//770,
-		{ SKILL_STEALTH,
-			'+', 0,
-			'+', 500, },
-		{ SKILL_DODGE,
-			'+', 0,
-			'+', 550, },
-			/* Health tree */
+			'+', 400, },
 		{ SKILL_HEALTH,
-			'+', 1000,
-			'+', 1000, },
-		{ SKILL_DIG,
-			'+', 0,
-			'+', 700, },
-		{ SKILL_CALMNESS,
 			'+', 0,
 			'+', 900, },
-		{ SKILL_INTERCEPT,
-			'+', 1000,
-			'+', 600, }, //400
-#if 1
-		{ SKILL_NECROMANCY,
-			'+', 0,
-			'+', 1400, },
-#endif
-		{ SKILL_TRAUMATURGY,
-			'+', 0,
-			'+', 1400, },
-		{ SKILL_AURA_FEAR,
-			'+', 0,
-			'+', 1500, },
-		{ SKILL_AURA_SHIVER,
-			'+', 0,
-			'+', 1300, },
-#if 1
-		{ SKILL_AURA_DEATH,
-			'+', 0,
-			'+', 1300, },
-#endif
 		}, },
-#endif
+
+	{ "(retired)",
+		TERM_WHITE, TRUE, 8, { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, 30, 22, 20, 3, 15, 15, 50, 50, 10, 8, 10, 0, 5, 5, 25, 25, 6, 25,
+
+		{
+		{ SKILL_COMBAT,
+			'+', 0,
+			'+', 500, },
+		{ SKILL_MASTERY,
+			'+', 0,
+			'+', 400, },
+		{ SKILL_HEALTH,
+			'+', 0,
+			'+', 900, },
+		}, },
+
+	{ "(retired)",
+		TERM_WHITE, TRUE, 8, { 0, 0, 0, 0, 0, 0 }, { 0, 0, 0, 0, 0, 0 }, 30, 22, 20, 3, 15, 15, 50, 50, 10, 8, 10, 0, 5, 5, 25, 25, 6, 25,
+
+		{
+		{ SKILL_COMBAT,
+			'+', 0,
+			'+', 500, },
+		{ SKILL_MASTERY,
+			'+', 0,
+			'+', 400, },
+		{ SKILL_HEALTH,
+			'+', 0,
+			'+', 900, },
+		}, },
+
 };
 
 
-/* Racial traits, introduced for Draconians - C. Blue */
+/* Racial traits. StarNET uses only the two that mark a Jedi Master or Sith Master;
+   both are assigned in play, never picked at character creation. */
 player_trait trait_info[MAX_TRAIT] = {
-	{ /* Note: This trait #0 must be allowed for EXACTLY the races that DON'T have any trait.
-	     This can be used to 'disable' all traits for a specific race: Just add it here. */
-		"N/A",
-#ifdef ENABLE_DRACONIAN_TRAITS
-		0xFFFFFF & ~RFC,
-#else
-		0xFFFFFF, /* disable for all */
-#endif
-	},{	"Blue lineage",	RFC,//ELEC			res->imm	+brand+aura
-	},{	"White lineage", RFC,//COLD			res->imm	+aura
-	},{	"Red lineage", RFC,//FIRE			res->imm
-	},{	"Black lineage", RFC,//ACID			res->imm
-	},{	"Green lineage", RFC,//POIS			res->imm
-	},{	"Multi-hued lineage", RFC,//base(+pois?)	base/pois
-	},{	"Bronze lineage", RFC,//conf+fa(+fire?)+refl	conf/fa/refl
-	},{	"Silver lineage", RFC,//cold+fa,refl (pois)	cold/pois/refl
-	},{	"Golden lineage", RFC,//sound+acid,refl(+fear?)	acid/sound/refl
-	},{	"Law lineage", RFC,//shards+sound		shards/sound
-	},{	"Chaos lineage", RFC,//chaos			chaos/disen
-	},{	"Balance lineage", RFC,//disen			disen/sound
-#if 0
-	},{	"Power lineage", RFC,//mana/res_tele?NOPE/rare!	reflect/blind/fear
-#else
-	},{	"", 0,
-#endif
-	},{	"Enlightened", 0, /* note: directly assigned live; must be N/A on char creation time */
-	},{	"Corrupted", 0, /* note: directly assigned live; must be N/A on char creation time */
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},{	"", 0,
-	},
+	{ "N/A", 0xFFFFFF },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "Jedi Master", 0 },
+	{ "Sith Master", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
+	{ "", 0 },
 };
 
 
@@ -4745,279 +3244,246 @@ magic_type ghost_spells[64] = {
  *      which must be 12 characters max in length  - C. Blue
  */
 cptr player_title[MAX_CLASS][11][4] = {
-	/* Warrior */
+	/* Soldier */
 	{
-		{"Rookie", "Rookie", "Rookie", "Rookie", },
-		{"Mercenary", "Mercenary", "Mercenary", "Mercenary", },
-		{"Soldier", "Soldier", "Soldier", "Soldier", },
-		{"Veteran", "Veteran", "Veteran", "Veteran", },
+		{"Recruit", "Recruit", "Recruit", "Recruit", },
+		{"Private", "Private", "Private", "Private", },
+		{"Trooper", "Trooper", "Trooper", "Trooper", },
+		{"Corporal", "Corporal", "Corporal", "Corporal", },
+		{"Sergeant", "Sergeant", "Sergeant", "Sergeant", },
+		{"Lieutenant", "Lieutenant", "Lieutenant", "Lieutenant", },
 		{"Captain", "Captain", "Captain", "Captain", },
-		{"Champion", "Champion", "Champion", "Champion", },
-		{"Hero", "Heroine", "Hero", "Heroine", },//heh they are back :)
+		{"Major", "Major", "Major", "Major", },
+		{"Colonel", "Colonel", "Colonel", "Colonel", },
+		{"Commander", "Commander", "Commander", "Commander", },
 		{"General", "General", "General", "General", },
-		{"Baron", "Baroness", "Baron", "Baroness", },
-		{"Duke", "Duchess", "Duke", "Duchess", },
-		{"Lord", "Lady", "Lord", "Lady", },
 	},
 
-	/* Istar */
+	/* Jedi */
 	{
-		{"Novice", "Novice", "Novice", "Novice", },
+		{"Youngling", "Youngling", "Youngling", "Youngling", },
+		{"Initiate", "Initiate", "Initiate", "Initiate", },
 		{"Apprentice", "Apprentice", "Apprentice", "Apprentice", },
-		{"Trickster", "Trickster", "Trickster", "Trickster", },
-		{"Illusionist", "Illusionist", "Illusionist", "Illusionist", },
-		{"Spellbinder", "Spellbinder", "Spellbinder", "Spellbinder", },//Arcanist
-		{"Spellweaver", "Spellweaver", "Spellweaver", "Spellweaver", },
-		{"Evoker", "Evoker", "Evoker", "Evoker", },
-		{"Conjurer", "Conjurer", "Conjurer", "Conjurer", },
-		{"Sorcerer", "Sorceress", "Sorcerer", "Sorceress", },
-		{"Warlock", "Warlock", "Warlock", "Warlock", },
-		//{"Mage", "Mage", "Mage", "Mage", },
-		{"Archmage", "Archmage", "Archmage", "Archmage", },
-	},
-
-	/* Priest */
-	{
-		//{"Believer", "Believer", "Believer", "Believer", },
-		{"Acolyte", "Acolyte", "Acolyte", "Acolyte", },
-		{"Adept", "Adept", "Adept", "Adept", },
-		{"Curate", "Curate", "Curate", "Curate", },
-		{"Canon", "Canon", "Canon", "Canon", },
-		{"Priest", "Priestess", "Priest", "Priestess", },
-		{"Exorcist", "Exorcist", "Exorcist", "Exorcist", },
-		{"Bishop", "Bishop", "Bishop", "Bishop", },
-		{"Arch-Bishop", "Arch-Bishop", "Arch-Bishop", "Arch-Bishop", },
-		{"Cardinal", "Cardinal", "Cardinal", "Cardinal", },
-		{"High Priest", "High Priestess", "High Priest", "H.Priestess", },
-		{"Patriarch", "Matriarch", "Patriarch", "Matriarch", },
-	},
-
-	/* Rogues */
-	{
-		{"Vagabond", "Vagabond", "Vagabond", "Vagabond", },
-		{"Cutpurse", "Cutpurse", "Cutpurse", "Cutpurse", },
-		{"Robber", "Robber", "Robber", "Robber", },
-		{"Burglar", "Burglar", "Burglar", "Burglar", },
-		{"Filcher", "Filcher", "Filcher", "Filcher", },
-		{"Sharper", "Sharper", "Sharper", "Sharper", },
-		{"Thief", "Thief", "Thief", "Thief", },
-		{"Master Thief", "Master Thief", "Master Thief", "Master Thief", },
-		{"Infiltrator", "Infiltrator", "Infiltrator", "Infiltrator", },
-		{"Grandmaster Thief", "Grandmaster Thief", "GM-Thief", "GM-Thief", },
-		{"Assassin", "Assassin", "Assassin", "Assassin", },
-	},
-
-	/* Mimic */
-	{
-		{"Pretender", "Pretender", "Pretender", "Pretender", },
-		{"Modifier", "Modifier", "Modifier", "Modifier", },
-		{"Elastic", "Elastic", "Elastic", "Elastic", },
-		{"Copier", "Copier", "Copier", "Copier", },
-		{"Multiple (1st)", "Multiple (1st)", "Multiple I", "Multiple I", },
-		{"Multiple (2nd)", "Multiple (2nd)", "Multiple II", "Multiple II", },
-		{"Metamorph", "Metamorph", "Metamorph", "Metamorph", },
-		{"Many-Faced", "Many-Faced", "Many-Faced", "Many-Faced", },
-		{"Changer", "Changer", "Changer", "Changer", },
-		{"Master Changer", "Master Changer", "M-Changer", "M-Changer", },
-		{"Grandmaster Changer", "Grandmaster Changer", "GM-Changer", "GM-Changer", },
-	},
-
-	/* Archer */
-	{
-		{"Rock Thrower", "Rock Thrower", "Rock Thrower", "Rock Thrower", },
-		{"Slinger", "Slinger", "Slinger", "Slinger", },
-		{"Great Slinger", "Great Slinger", "Gr.Slinger", "Gr.Slinger", },
-		{"Bowman", "Bowmaiden", "Bowman", "Bowmaiden", },
-		{"Marksman", "Marksman", "Marksman", "Marksman", },
-		{"Archer", "Archer", "Archer", "Archer", },
-		{"Sharpshooter", "Sharpshooter", "Sharpshooter", "Sharpshooter", },
-		{"Veteran Archer", "Veteran Archer", "Vet. Archer", "Vet. Archer", },
-		{"Master Archer", "Master Archer", "M-Archer", "M-Archer", },
-		{"Grandmaster Archer", "Grandmaster Archer", "GM-Archer", "GM-Archer", },
-		{"Deadeye", "Deadeye", "Deadeye", "Deadeye", },
-	},
-
-	/* Paladin */
-	{
-		{"Page", "Page", "Page", "Page", },
-		{"Squire", "Squire", "Squire", "Squire", },
-		{"Faithful", "Faithful", "Faithful", "Faithful", },
-		{"Zealot", "Zealot", "Zealot", "Zealot", },
-		{"Chaplain", "Chaplain", "Chaplain", "Chaplain", },
-		{"Defender", "Defender", "Defender", "Defender", },
-		{"Crusader", "Crusader", "Crusader", "Crusader", },
-		//Knight Seargent
-		{"Knight", "Knight", "Knight", "Knight", },
-		{"Banneret", "Banneret", "Banneret", "Banneret", },//Knight Banneret
-		//{"Venerable Knight", "Venerable Knight", "V.Knight", "V.Knight", },
-		{"Paladin", "Paladin", "Paladin", "Paladin", },
-		{"Knight Commander", "Knight Commander", "Knight Cmdr.", "Knight Cmdr.", },
-	},
-
-	/* Ranger */
-	{
-		{"Path Finder", "Path Finder", "Path Finder", "Path Finder", },
+		{"Padawan", "Padawan", "Padawan", "Padawan", },
 		{"Scout", "Scout", "Scout", "Scout", },
-		{"Guard", "Guard", "Guard", "Guard", },
+		{"Guardian", "Guardian", "Guardian", "Guardian", },
+		{"Protector", "Protector", "Protector", "Protector", },
+		{"Peacekeeper", "Peacekeeper", "Peacekeeper", "Peacekeeper", },
+		{"Champion", "Champion", "Champion", "Champion", },
+		{"Defender", "Defender", "Defender", "Defender", },
+		{"Jedi Knight", "Jedi Knight", "Jedi Knight", "Jedi Knight", },
+	},
+
+	/* (retired) */
+	{
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+	},
+
+	/* Smuggler */
+	{
+		{"Stowaway", "Stowaway", "Stowaway", "Stowaway", },
+		{"Pickpocket", "Pickpocket", "Pickpocket", "Pickpocket", },
+		{"Runner", "Runner", "Runner", "Runner", },
+		{"Hustler", "Hustler", "Hustler", "Hustler", },
+		{"Swindler", "Swindler", "Swindler", "Swindler", },
+		{"Sneak", "Sneak", "Sneak", "Sneak", },
+		{"Racketeer", "Racketeer", "Racketeer", "Racketeer", },
+		{"Smuggler", "Smuggler", "Smuggler", "Smuggler", },
+		{"Fixer", "Fixer", "Fixer", "Fixer", },
+		{"Scoundrel", "Scoundrel", "Scoundrel", "Scoundrel", },
+		{"Kingpin", "Kingpin", "Kingpin", "Kingpin", },
+	},
+
+	/* Infiltrator */
+	{
+		{"Mole", "Mole", "Mole", "Mole", },
+		{"Snoop", "Snoop", "Snoop", "Snoop", },
+		{"Spy", "Spy", "Spy", "Spy", },
+		{"Impostor", "Impostor", "Impostor", "Impostor", },
+		{"Agent", "Agent", "Agent", "Agent", },
+		{"Operative", "Operative", "Operative", "Operative", },
+		{"Double Agent", "Double Agent", "Dbl. Agent", "Dbl. Agent", },
+		{"Saboteur", "Saboteur", "Saboteur", "Saboteur", },
+		{"Changeling", "Changeling", "Changeling", "Changeling", },
+		{"Infiltrator", "Infiltrator", "Infiltrator", "Infiltrator", },
+		{"Phantom", "Phantom", "Phantom", "Phantom", },
+	},
+
+	/* Gunslinger */
+	{
+		{"Greenhorn", "Greenhorn", "Greenhorn", "Greenhorn", },
+		{"Plinker", "Plinker", "Plinker", "Plinker", },
+		{"Shooter", "Shooter", "Shooter", "Shooter", },
+		{"Gunhand", "Gunhand", "Gunhand", "Gunhand", },
+		{"Pistoleer", "Pistoleer", "Pistoleer", "Pistoleer", },
+		{"Marksman", "Marksman", "Marksman", "Marksman", },
+		{"Duelist", "Duelist", "Duelist", "Duelist", },
+		{"Quickdraw", "Quickdraw", "Quickdraw", "Quickdraw", },
+		{"Deadeye", "Deadeye", "Deadeye", "Deadeye", },
+		{"Gunslinger", "Gunslinger", "Gunslinger", "Gunslinger", },
+		{"Fastest Gun", "Fastest Gun", "Fastest Gun", "Fastest Gun", },
+	},
+
+	/* Temple Guard */
+	{
+		{"Recruit", "Recruit", "Recruit", "Recruit", },
+		{"Watcher", "Watcher", "Watcher", "Watcher", },
 		{"Sentry", "Sentry", "Sentry", "Sentry", },
-		{"Ranger", "Ranger", "Ranger", "Ranger", },
-		{"Deputy", "Deputy", "Deputy", "Deputy", },
-		{"Sheriff", "Sheriff", "Sheriff", "Sheriff", },
-		{"Marshall", "Marshall", "Marshall", "Marshall", },
-		{"Supervisor", "Supervisor", "Supervisor", "Supervisor", },
-		{"High Ranger", "High Ranger", "High Ranger", "High Ranger", },
-		//{"Ranger Champion", "Ranger Champion", },
-		{"Ranger Chieftain", "Ranger Chieftain", "Ranger Chief", "Ranger Chief", }, /* to check: Isn't it Chief Ranger rather? */
+		{"Warden", "Warden", "Warden", "Warden", },
+		{"Defender", "Defender", "Defender", "Defender", },
+		{"Shieldbearer", "Shieldbearer", "Shieldbear.", "Shieldbear.", },
+		{"Protector", "Protector", "Protector", "Protector", },
+		{"Guardian", "Guardian", "Guardian", "Guardian", },
+		{"Bulwark", "Bulwark", "Bulwark", "Bulwark", },
+		{"Vindicator", "Vindicator", "Vindicator", "Vindicator", },
+		{"Temple Guard", "Temple Guard", "TempleGuard", "TempleGuard", },
+	},
+
+	/* Bounty Hunter */
+	{
+		{"Tracker", "Tracker", "Tracker", "Tracker", },
+		{"Hireling", "Hireling", "Hireling", "Hireling", },
+		{"Thug", "Thug", "Thug", "Thug", },
+		{"Stalker", "Stalker", "Stalker", "Stalker", },
+		{"Enforcer", "Enforcer", "Enforcer", "Enforcer", },
+		{"Headhunter", "Headhunter", "Headhunter", "Headhunter", },
+		{"Manhunter", "Manhunter", "Manhunter", "Manhunter", },
+		{"Bounty Hunter", "Bounty Hunter", "Hunter", "Hunter", },
+		{"Trophy Hunter", "Trophy Hunter", "Trophy Hnt.", "Trophy Hnt.", },
+		{"Guild Hunter", "Guild Hunter", "Guild Hunt.", "Guild Hunt.", },
+		{"Guild Master", "Guild Master", "GuildMaster", "GuildMaster", },
 	},
 
 	/* Adventurer */
 	{
-		{"Rambler", "Rambler", "Rambler", "Rambler", },
-		{"Walker", "Walker", "Walker", "Walker", },
-		{"Tripper", "Tripper", "Tripper", "Tripper", },
-		{"Tourist", "Tourist", "Tourist", "Tourist", },
-		{"Strider", "Strider", "Strider", "Strider", },
-		{"Traveller", "Traveller", "Traveller", "Traveller", },
-		{"Discoverer", "Discoverer", "Discoverer", "Discoverer", },
-		{"Spelunker", "Spelunker", "Spelunker", "Spelunker"},
-		{"Voyager", "Voyager", "Voyager", "Voyager", },
-		{"Navigator", "Navigator", "Navigator", "Navigator", },
+		{"Runaway", "Runaway", "Runaway", "Runaway", },
+		{"Wanderer", "Wanderer", "Wanderer", "Wanderer", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Nomad", "Nomad", "Nomad", "Nomad", },
+		{"Traveler", "Traveler", "Traveler", "Traveler", },
 		{"Explorer", "Explorer", "Explorer", "Explorer", },
-		//Adventurer", "Adventurer", "Adventurer", "Adventurer", },
+		{"Pathfinder", "Pathfinder", "Pathfinder", "Pathfinder", },
+		{"Survivor", "Survivor", "Survivor", "Survivor", },
+		{"Trailblazer", "Trailblazer", "Trailblazer", "Trailblazer", },
+		{"Adventurer", "Adventurer", "Adventurer", "Adventurer", },
+		{"Living Legend", "Living Legend", "Legend", "Legend", },
 	},
 
-	/* Druid */
+	/* Specialist */
 	{
-		{"Green", "Green", "Green", "Green", },
-		{"Tree Hugger", "Tree Hugger", "Tree Hugger", "Tree Hugger", },
-		{"Flower Boy", "Flower Girl", "Flower Boy", "Flower Girl", },
-		{"Herbalist", "Herbalist", "Herbalist", "Herbalist", },
-		{"Spiritualist", "Spiritualist", "Spiritualist", "Spiritualist", },
-		{"Elder", "Elder", "Elder", "Elder", },
-		{"Druid", "Druid", "Druid", "Druid", },
-		{"High Druid", "High Druid", "High Druid", "High Druid", },
-		{"Master Druid", "Master Druid", "Master Druid", "Master Druid", },
-		{"Wildlife Preserver", "Wildlife Preserver", "Wl.Preserver", "Wl.Preserver", },
-		{"Arch-Druid", "Arch-Druid", "Arch-Druid", "Arch-Druid", }, //was Arch Druid
+		{"Lookout", "Lookout", "Lookout", "Lookout", },
+		{"Spotter", "Spotter", "Spotter", "Spotter", },
+		{"Scout", "Scout", "Scout", "Scout", },
+		{"Rifleman", "Rifleman", "Rifleman", "Rifleman", },
+		{"Sharpshooter", "Sharpshooter", "Sharpshoot.", "Sharpshoot.", },
+		{"Prowler", "Prowler", "Prowler", "Prowler", },
+		{"Sniper", "Sniper", "Sniper", "Sniper", },
+		{"Hunter", "Hunter", "Hunter", "Hunter", },
+		{"Assassin", "Assassin", "Assassin", "Assassin", },
+		{"Specialist", "Specialist", "Specialist", "Specialist", },
+		{"Silent Death", "Silent Death", "SilentDeath", "SilentDeath", },
 	},
 
-	/* Shaman */
+	/* Sith */
 	{
-		{"Smoker", "Smoker", "Smoker", "Smoker", },
-		{"Novice Walker", "Novice Walker", "Nov. Walker", "Nov. Walker", },
-		{"Walker", "Walker", "Walker", "Walker", },
-		{"Spiritwalker", "Spiritwalker", "Spiritwalker", "Spiritwalker", },
-		{"Bonecaster", "Bonecaster", "Bonecaster", "Bonecaster", },
-		{"Bonefletcher", "Bonefletcher", "Bonefletchr", "Bonefletchr", },
-		{"Cursed", "Cursed", "Cursed", "Cursed", },
-		{"Chanter", "Chantress", "Chanter", "Chantress", },
-		{"Elder Chanter", "Elder Chantress", "Eld.Chanter", "El.Chantress", },
-		//{"Spiritwatcher", "Spiritwatcher", },
-		{"Shaman", "Shaman", "Shaman", "Shaman", },
-		{"Elder Shaman", "Elder Shaman", "Elder Shaman", "Elder Shaman", },
-	},
-
-	/* Runemaster */
-	{
-		{"Digger", "Digger", "Digger", "Digger", },
-		{"Rune Tracer", "Rune Tracer", "Rune Tracer", "Rune Tracer", },
-		{"Rock Collector", "Rock Collector", "R.Collector", "R.Collector", },
-		//{"Rock Painter", "Rock Painter", "Rock Painter", "Rock Painter", },
-		{"Fire Starter", "Fire Starter", "Fire Starter", "Fire Starter", },
-		{"Treasure Hunter", "Treasure Hunter", "Tr.Hunter", "Tr.Hunter", },
-		//{"Archaeologist", "Archaeologist", "Professor", "Professor", }, //too cool for 12 letters? ^^
-		{"Archaeologist", "Archaeologist", "Archaelgst.", "Archaelgst.", },
-		{"Earth Guard", "Earth Guard", "Earth Guard", "Earth Guard", },
-		{"Rune Knight", "Rune Knight", "Rune Knight", "Rune Knight", },
-		{"Rune Keeper", "Rune Keeper", "Rune Keeper", "Rune Keeper", },
-		{"Runemaster", "Runemistress", "Runemaster", "Runemistress", },
-		{"Grand Runemaster", "Grand Runemistress", "GrRunemaster", "GrRunemstrss", },
-	},
-
-	/* Mindcrafter */
-	{
-		//{"Simple-minded", "Simple-minded", "Simple-mind", "Simple-mind", },
-		//{"Reflector", "Reflectress", "Reflector", "Reflectress", },
-		//{"Paranoid", "Paranoid", "Paranoid", "Paranoid", },
-		//{"Aware", "Aware", "Aware", "Aware", },
-		{"Wary", "Wary", "Wary", "Wary", },
-		{"Fathomer", "Fathomer", "Fathomer", "Fathomer", },
-		{"Thinker", "Thinker", "Thinker", "Thinker", },
-		{"Biaser", "Biaser", "Biaser", "Biaser", },
-		{"Convincer", "Convincer", "Convincer", "Convincer", },
-		{"Warper", "Warper", "Warper", "Warper", },
-		{"Psychic", "Psychic", "Psychic", "Psychic", },
-		{"Telepath", "Telepath", "Telepath", "Telepath", },
-		{"Manipulator", "Manipulator", "Manipulator", "Manipulator", },
-		{"Controller", "Controller", "Controller", "Controller", },
-		{"Master Mindcrafter", "Master Mindcrafter", "Master Mdcr.", "Master Mdcr.", },
-	},
-
-#ifdef ENABLE_DEATHKNIGHT
-	/* Death Knight (Vampire Paladin) */
-	{
-		{"Faithless", "Faithless", "Faithless", "Faithless", }, //neutral
-		{"Forfeit", "Forfeit", "Forfeit", "Forfeit", }, //maybe hellish
-		{"Unresting", "Unresting", "Unresting", "Unresting", },
-		{"Hungering", "Hungering", "Hungering", "Hungering", },
-		{"Tainted", "Tainted", "Tainted", "Tainted", }, //maybe hellish
-		{"Unhallowed", "Unhallowed", "Unhallowed", "Unhallowed", },
-		{"Dark Adept", "Dark Adept", "Dark Adept", "Dark Adept", },
-		{"Crypt Keeper", "Crypt Keeper", "Crypt Keeper", "Crypt Keeper", },
-		{"Fallen Champion", "Fallen Champion", "Fal.Champion", "Fal.Champion", },
-		{"Antipaladin", "Antipaladin", "Antipaladin", "Antipaladin", },
-		{"Death Knight", "Death Knight", "Death Knight", "Death Knight", },
-	},
-#endif
-#ifdef ENABLE_HELLKNIGHT
-	/* Hell Knight (Corrupted Paladin) */
-	{
-		{"Faithless", "Faithless", "Faithless", "Faithless", },
-		{"Traitor", "Traitor", "Traitor", "Traitor", },
-		{"Fanatic", "Fanatic", "Fanatic", "Fanatic", },
-		{"Cultist", "Cultist", "Cultist", "Cultist", },
-	//note that the first four titles will never be used since 'Hell Knight' career starts at level 20 on initiation
- #if 0
-		{"Tainted", "Tainted", "Tainted", "Tainted", },
-		{"Heretic", "Heretic", "Heretic", "Heretic", },
-		//Apostate
-		{"Dark Adept", "Dark Adept", "Dark Adept", "Dark Adept", },
-		//{"Sacrificer", "Sacrificer", "Sacricifer", "Sacrificer", },
-		{"Chosen", "Chosen", "Chosen", "Chosen", },
-		//{"Corruptor", "Corruptor", "Corruptor", "Corruptor", },
-		{"Unholy Zealot", "Unholy Zealot", "Unh.Zealot", "Unh.Zealot", },
-		{"Antipaladin", "Antipaladin", "Antipaladin", "Antipaladin", },
-		{"Hell Knight", "Hell Knight", "Hell Knight", "Hell Knight", },
- #else /* re-use up to the first four titles */
-		{"Traitor", "Traitor", "Traitor", "Traitor", },
-		{"Fanatic", "Fanatic", "Fanatic", "Fanatic", },
-		{"Cultist", "Cultist", "Cultist", "Cultist", },
-		{"Heretic", "Heretic", "Heretic", "Heretic", },
-		{"Chosen", "Chosen", "Chosen", "Chosen", },
-		{"Unholy Zealot", "Unholy Zealot", "Unh.Zealot", "Unh.Zealot", },
-		{"Hell Knight", "Hell Knight", "Hell Knight", "Hell Knight", },
- #endif
-	},
-#endif
-#ifdef ENABLE_CPRIEST
-	/* Corrupted Priest */
-	{
-		//{"Sinner", "Sinner", "Sinner", "Sinner", },
+		{"Outcast", "Outcast", "Outcast", "Outcast", },
+		{"Seeker", "Seeker", "Seeker", "Seeker", },
 		{"Acolyte", "Acolyte", "Acolyte", "Acolyte", },
+		{"Aspirant", "Aspirant", "Aspirant", "Aspirant", },
 		{"Adept", "Adept", "Adept", "Adept", },
-		{"Curate", "Curate", "Curate", "Curate", },
-		{"Canon", "Canon", "Canon", "Canon", },
-		//{"Fiend", "Fiend", "Fiend", "Fiend", },
-		{"Priest", "Priestess", "Priest", "Priestess", },
-		//{"Heretic", "Heretic", "Heretic", "Heretic", },
-		{"Execrator", "Execrator", "Execrator", "Execrator", },
-		{"Bishop", "Bishop", "Bishop", "Bishop", },
-		{"Arch-Bishop", "Arch-Bishop", "Arch-Bishop", "Arch-Bishop", },
-		{"Cardinal", "Cardinal", "Cardinal", "Cardinal", },
-		{"High Priest", "High Priestess", "High Priest", "H.Priestess", },
-		{"Patriarch", "Matriarch", "Patriarch", "Matriarch", },
+		{"Marauder", "Marauder", "Marauder", "Marauder", },
+		{"Assassin", "Assassin", "Assassin", "Assassin", },
+		{"Inquisitor", "Inquisitor", "Inquisitor", "Inquisitor", },
+		{"Ravager", "Ravager", "Ravager", "Ravager", },
+		{"Sith Warrior", "Sith Warrior", "SithWarrior", "SithWarrior", },
+		{"Sith Knight", "Sith Knight", "Sith Knight", "Sith Knight", },
 	},
-#endif
+
+	/* Demolitionist */
+	{
+		{"Tinkerer", "Tinkerer", "Tinkerer", "Tinkerer", },
+		{"Firebug", "Firebug", "Firebug", "Firebug", },
+		{"Sapper", "Sapper", "Sapper", "Sapper", },
+		{"Fuse Runner", "Fuse Runner", "Fuse Runner", "Fuse Runner", },
+		{"Blast Tech", "Blast Tech", "Blast Tech", "Blast Tech", },
+		{"Grenadier", "Grenadier", "Grenadier", "Grenadier", },
+		{"Breacher", "Breacher", "Breacher", "Breacher", },
+		{"Bombardier", "Bombardier", "Bombardier", "Bombardier", },
+		{"Wrecker", "Wrecker", "Wrecker", "Wrecker", },
+		{"Demolisher", "Demolisher", "Demolisher", "Demolisher", },
+		{"Cataclysm", "Cataclysm", "Cataclysm", "Cataclysm", },
+	},
+
+	/* (retired) */
+	{
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+	},
+
+	/* (retired) */
+	{
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+	},
+
+	/* (retired) */
+	{
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+	},
+
+	/* (retired) */
+	{
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+	},
+
 };
 
 /*
@@ -5026,180 +3492,150 @@ cptr player_title[MAX_CLASS][11][4] = {
  * It was time to add female titles too!
  */
 cptr player_title_special[MAX_CLASS][5][4] = {
-	/* Warrior */
+	/* Soldier */
 	{
-#if 1
-		{"Highlord", "Highlord", "Highlord", "Highlord", },
-		{"Overlord", "Overlord", "Overlord", "Overlord", },
-		//{"Hero", "Hero", }, hero is back in the normal warrior ranks!
-		{"Destroyer", "Destroyer", "Destroyer", "Destroyer", },
-		{"Annihilator", "Annihilator", "Annihilator", "Annihilator", },
-		{"Titan", "Titan", "Titan", "Titan", },
-#else
-		{"Admiral", "Admiral", },
-		{"Bombardier", "Bombardier", },
-		{"Chief Marshal", "Chief Marshal", },
-		{"Field Strategist", "Field Strategist", },
-		{"Chief Admiral", "Chief Admiral", },//Fleet Admiral is probably the correct term
-#endif
+		{"Marshal", "Marshal", "Marshal", "Marshal", },
+		{"Warmaster", "Warmaster", "Warmaster", "Warmaster", },
+		{"Iron Fist", "Iron Fist", "Iron Fist", "Iron Fist", },
+		{"Conqueror", "Conqueror", "Conqueror", "Conqueror", },
+		{"War Hero", "War Hero", "War Hero", "War Hero", },
 	},
 
-	/* Istar */
+	/* Jedi */
 	{
-		{"Savant", "Savant", "Savant", "Savant", },
-		{"Grand Wizard", "Grand Wizard", "Gr.Wizard", "Gr.Wizard", },
-		{"Dragon Lord", "Dragon Lady", "Dragon Lord", "Dragon Lady", },//Earthsea
-		//{"Plane Master", "Plane Master", "Plane Master", "Plane Master", },//I like planes
-		{"Dimensionalist", "Dimensionalist", "Dimension.", "Dimension.", },
-		{"Omniscient", "Omniscient", "Omniscient", "Omniscient", },
+		{"Jedi Sage", "Jedi Sage", "Jedi Sage", "Jedi Sage", },
+		{"Peacekeeper", "Peacekeeper", "Peacekeeper", "Peacekeeper", },
+		{"Lightbearer", "Lightbearer", "Lightbearer", "Lightbearer", },
+		{"Council Seat", "Council Seat", "Council", "Council", },
+		{"Grand Jedi", "Grand Jedi", "Grand Jedi", "Grand Jedi", },
 	},
 
-	/* Priest */
+	/* (retired) */
 	{
-		{"Protonotary", "Protonotary", "Protonotary", "Protonotary", },
-		{"Saint", "Saint", "Saint", "Saint", },
-		{"Ascended", "Ascended", "Ascended", "Ascended", },
-		{"Demi", "Demi", "Demi", "Demi", }, //Pope? :)
-		{"Divine", "Divine", "Divine", "Divine", },
-		//^^{"Holy Diver", "Holy Diver", "Holy Diver", "Holy Diver", }, //w00t!
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
 	},
 
-	/* Rogues */
+	/* Smuggler */
 	{
-		//{"Grand Assassin", "Grand Assassin", },
-		//{"Master Assassin", "Master Assassin", },
-		//commented out: first master, then hand = wrong order ^^	{"Death's Master", "Death's Mistress", "Dth.Master", "Dth.Mistress", },
-		{"Phantom", "Phantom", "Phantom", "Phantom" },
-		//{"Legendary Assassin", "Legendary Assassin", "Lgd.Assassin", "Lgd.Assassin", },
-		{"Myth", "Myth", "Myth", "Myth", },
-		{"Nightmare", "Nightmare", "Nightmare", "Nightmare", },
-		{"Terror", "Terror", "Terror", "Terror" },
-		//{"Mythical Assassin", "Mythical Assassin", "Myt.Assassin", "Myt.Assassin", },
-		//{"Death Fate", "Death Fate", "Death Fate", "Death Fate", },
-		{"Death's Hand", "Death's Hand", "Death's Hand", "Death's Hand", },
-		/* it's fitting, but let's not make the game too JOKEANGBANDish anyway^^ */
-		//{"RNG", "RNG", }, //LOL! Perfect, do you not think so? :) -adam
-	},
-
-	/* Mimic */
-	{
-		{"Faker", "Faker", "Faker", "Faker", },
-		{"Doppelganger", "Doppelganger", "Doppelganger", "Doppelganger", },
-		{"Transformer", "Transformer", "Transformer", "Transformer", },
-		{"Replicator", "Replicator", "Replicator", "Replicator", },
-		{"Limitless", "Limitless", "Limitless", "Limitless", },
-	},
-
-	/* Archer */
-	{
-		{"Elite Archer", "Elite Archer", "Elite Archer", "Elite Archer", },
-		{"Grand Elite Archer", "Grand Elite Archer", "GE-Archer", "GE-Archer", },
-		{"Legendary Archer", "Legendary Archer", "Legd.Archer", "Legd.Archer", },
-		{"Sirring Death", "Sirring Death", "Sirrg.Death", "Sirrg.Death", },
-		{"Golden Eye", "Golden Eye", "Golden Eye", "Golden Eye", },
-	},
-
-	/* Paladin */
-	{
-		{"Sacred Defender", "Sacred Defender", "S.Defender", "S.Defender", },
-		{"Venerable Templar", "Venerable Templar", "V.Templar", "V.Templar", },
-		//{"Avenger", "Avenger", "Avenger", "Avenger", },
-		{"Holy Avenger", "Holy Avenger", "Holy Avenger", "Holy Avenger", },
-		//{"Holy Defender", "Holy Defender", }, defender comes before avenger if at all;
-		//DF and HA are old 'good' ego mods from predecessors.
-		{"Holy King", "Holy Queen", "Holy King", "Holy Queen", },
-		{"God's Hand", "God's Hand", "God's Hand", "God's Hand", },
-	},
-
-	/* Ranger */
-	{
-		{"Elite Ranger", "Elite Ranger", "Elite Ranger", "Elite Ranger", },
-		//{"Ranger Supervisor", "Ranger Supervisor", "Ranger Svis.", "Ranger Svis.", },
-		{"Champion of Law", "Champion of Law", "Champ of Law", "Champ of Law", },
-		{"Lord of Law", "Lady of Law", "Lord of Law", "Lady of Law", },
-		//{"Ranger Commander", "Ranger Commander", "Ranger Cmdr.", "Ranger Cmdr.", },
+		{"Shadow Boss", "Shadow Boss", "Shadow Boss", "Shadow Boss", },
+		{"Crime Lord", "Crime Lord", "Crime Lord", "Crime Lord", },
+		{"Untouchable", "Untouchable", "Untouchable", "Untouchable", },
 		{"Legend", "Legend", "Legend", "Legend", },
-		{"Justice", "Justice", "Justice", "Justice", },
+		{"Ghost", "Ghost", "Ghost", "Ghost", },
+	},
+
+	/* Infiltrator */
+	{
+		{"Faceless", "Faceless", "Faceless", "Faceless", },
+		{"Thousandface", "Thousandface", "Thousandfac", "Thousandfac", },
+		{"Shapeless", "Shapeless", "Shapeless", "Shapeless", },
+		{"Nobody", "Nobody", "Nobody", "Nobody", },
+		{"Everyone", "Everyone", "Everyone", "Everyone", },
+	},
+
+	/* Gunslinger */
+	{
+		{"Trailblazer", "Trailblazer", "Trailblazer", "Trailblazer", },
+		{"Dead Shot", "Dead Shot", "Dead Shot", "Dead Shot", },
+		{"Sundowner", "Sundowner", "Sundowner", "Sundowner", },
+		{"One Shot", "One Shot", "One Shot", "One Shot", },
+		{"High Noon", "High Noon", "High Noon", "High Noon", },
+	},
+
+	/* Temple Guard */
+	{
+		{"Gatekeeper", "Gatekeeper", "Gatekeeper", "Gatekeeper", },
+		{"High Guard", "High Guard", "High Guard", "High Guard", },
+		{"Unbroken", "Unbroken", "Unbroken", "Unbroken", },
+		{"Last Guard", "Last Guard", "Last Guard", "Last Guard", },
+		{"Eternal Watch", "Eternal Watch", "EternalWtch", "EternalWtch", },
+	},
+
+	/* Bounty Hunter */
+	{
+		{"Relentless", "Relentless", "Relentless", "Relentless", },
+		{"Beastslayer", "Beastslayer", "Beastslayer", "Beastslayer", },
+		{"Apex Hunter", "Apex Hunter", "Apex Hunter", "Apex Hunter", },
+		{"No Escape", "No Escape", "No Escape", "No Escape", },
+		{"The Best", "The Best", "The Best", "The Best", },
 	},
 
 	/* Adventurer */
 	{
-		{"Seasoned Adventurer", "Seasoned Adventurer", "Seasoned Adv", "Seasoned Adv", },
-		{"Famous Adventurer", "Famous Adventurer", "Famous Adv.", "Famous Adv.", },
-		{"Grand Adventurer", "Grand Adventurer", "Grand Advntr", "Grand Advntr", },
-		{"Legendary Adventurer", "Legendary Adventurer", "Legend. Adv.", "Legend. Adv.", },
-		{"Mythical Adventurer", "Mythical Adventurer", "Mythic Adv.", "Mythic Adv.", },
+		{"Wayfarer", "Wayfarer", "Wayfarer", "Wayfarer", },
+		{"Dune Walker", "Dune Walker", "Dune Walker", "Dune Walker", },
+		{"Sun Chaser", "Sun Chaser", "Sun Chaser", "Sun Chaser", },
+		{"Storm Rider", "Storm Rider", "Storm Rider", "Storm Rider", },
+		{"Myth", "Myth", "Myth", "Myth", },
 	},
 
-	/* Druid */
+	/* Specialist */
 	{
-		{"Forest Guardian", "Forest Guardian", "Forest Guard", "Forest Guard", },
-		{"Wind Evoker", "Wind Evoker", "Wind Evoker", "Wind Evoker", },
-		{"Forest Keeper", "Forest Keeper", "Forest Kpr.", "Forest Kpr.", },
-		{"Autumn", "Autumn", "Autumn", "Autumn", },
-		{"Evergreen", "Evergreen", "Evergreen", "Evergreen", },
+		{"Unseen", "Unseen", "Unseen", "Unseen", },
+		{"Long Shot", "Long Shot", "Long Shot", "Long Shot", },
+		{"Cold Barrel", "Cold Barrel", "Cold Barrel", "Cold Barrel", },
+		{"One Breath", "One Breath", "One Breath", "One Breath", },
+		{"Last Sight", "Last Sight", "Last Sight", "Last Sight", },
 	},
 
-	/* Shaman */
+	/* Sith */
 	{
-		{"Spirit Keeper", "Spirit Keeper", "Sprt.Keeper", "Sprt.Keeper", },
-		{"Spirit Master", "Spirit Mistress", "Sprt.Master", "Spt.Mistress", },
-		{"Grand Sage", "Grand Sage", "Grand Sage", "Grand Sage", },
-		{"Realm Keeper", "Realm Keeper", "Realm Keeper", "Realm Keeper", },
-		//{"Transient", "Transient", "Transient", "Transient", },
-		{"Presence", "Presence", "Presence", "Presence", },
+		{"Sith Lord", "Sith Lord", "Sith Lord", "Sith Lord", },
+		{"Dark Lord", "Dark Lord", "Dark Lord", "Dark Lord", },
+		{"Dread Lord", "Dread Lord", "Dread Lord", "Dread Lord", },
+		{"Tyrant", "Tyrant", "Tyrant", "Tyrant", },
+		{"Darkness", "Darkness", "Darkness", "Darkness", },
 	},
 
-	/* Runemaster */
+	/* Demolitionist */
 	{
-		{"Runescribe", "Runescribe", "Runescribe", "Runescribe", },
-		//{"Grand Runemaster", "Grand Runemistress", "G.Runemaster", "G.Runemstrss", },
-		{"Elemental Master", "Elemental Mistress", "Elemental-M", "Elemental-M", },
-		{"Force Master", "Force Mistress", "Force Master", "Force Mstrss", },
-		//{"Elemental Overlord", "Elemental Overlady", "E-Overlord", "E-Overlady", },
-		{"Grand Channelist", "Grand Channelist", "G-Channelist", "G-Channelist", },
-		{"Vortex", "Vortex", "Vortex", "Vortex", },
+		{"Shockwave", "Shockwave", "Shockwave", "Shockwave", },
+		{"Groundbreaker", "Groundbreaker", "Groundbreak", "Groundbreak", },
+		{"Meltdown", "Meltdown", "Meltdown", "Meltdown", },
+		{"Supernova", "Supernova", "Supernova", "Supernova", },
+		{"Big Bang", "Big Bang", "Big Bang", "Big Bang", },
 	},
 
-	/* Mindcrafter */
+	/* (retired) */
 	{
-		{"Master Manipulator", "Master Manipulator", "M.Manipultr.", "M.Manipultr.", },
-		{"Master Controller", "Master Controller", "M.Controllr.", "M.Controllr.", },
-		{"Reality Shifter", "Reality Shifter", "Real.Shifter", "Real.Shifter", },
-		{"Alterator", "Alterator", "Alterator", "Alterator", },
-		{"Truth", "Truth", "Truth", "Truth", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
 	},
 
-#ifdef ENABLE_DEATHKNIGHT
-	/* Death Knight (Vampire Paladin) */
+	/* (retired) */
 	{
-		{"Crypt Lord", "Crypt Lady", "Crypt Lord", "Crypt Lady", },
-		{"Herald of Ruin", "Herald of Ruin", "Herald o.R.", "Herald o.R.", },
-		{"Dark Legate", "Dark Legate", "Dark Legate", "Dark Legate", },
-		{"Unholy King", "Unholy Queen", "Unholy King", "Unholy Queen", },
-		{"Nemesis", "Nemesis", "Nemesis", "Nemesis", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
 	},
-#endif
-#ifdef ENABLE_HELLKNIGHT
-	/* Hell Knight (Corrupted Paladin) */
+
+	/* (retired) */
 	{
-		{"Plaguebringer", "Plaguebringer", "Pl.bringer", "Pl.bringer", },
-		{"Grand Tormentor", "Grand Tormentor", "Gr.Tormentor", "Gr.Tormentor", },
-		{"Vizier of Chaos", "Vizier of Chaos", "Vizier o.C.", "Vizier o.C.", },
-		{"Demon Prince", "Demon Princess", "Demon Prince", "Dmn.Princess", },
-		{"Demon King", "Demon Queen", "Demon King", "Demon Queen", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
 	},
-#endif
-#ifdef ENABLE_CPRIEST
-	/* Corrupted Priest */
+
+	/* (retired) */
 	{
-		{"Protonotary", "Protonotary", "Protonotary", "Protonotary", },
-		{"Great Deceiver", "Great Deceiver", "Gr.Deceiver", "Gr.Deceiver", },
-		{"Ascended", "Ascended", "Ascended", "Ascended", },
-		{"Demi", "Demi", "Demi", "Demi", },
-		{"Chaos God", "Chaos God", "Chaos God", "Chaos God", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
+		{"Drifter", "Drifter", "Drifter", "Drifter", },
 	},
-#endif
+
 };
 
 /*
@@ -5284,19 +3720,19 @@ int month_day[9] = {
 	364,    /* 1 day */
 };
 cptr month_name[9] = {
-	"Yestare",
+	"New Year Fete",
 
-	"Tuile",
-	"Laire",
-	"Yavie",
+	"Elona",
+	"Kelona",
+	"Selona",
 
-	"Enderi",
+	"Festival of Life",
 
-	"Quelle",
-	"Hrive",
-	"Coire",
+	"Telona",
+	"Nelona",
+	"Helona",
 
-	"Mettare",
+	"Festival of Stars",
 };
 
 
@@ -5437,34 +3873,98 @@ int p_tough_ac[51] = {
 /* For fighting techniques */
 byte mtech_lev[MAX_CLASS][16] = {
     //	sprint,	taunt,	dirt,	bash,	distr,	poison,	trackan,detnoi, flashb,	steamb,	spin,	assass,	berser,	jump,	s-jump,	s-run
-	{2,	4,	0,	5,	0,	0,	0,	0,	0,	0,	6,	0,	20,	0,	0,	0},	//warrior
-	{0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//istar
-	{0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//priest
-#ifdef ENABLE_ASSASSINATE
-	{2,	3,	3,	0,	4,	5,	0,	8,	11,	0,	0,	35,	0,	0,	0,	50},	//rogue
-#else
-	{2,	3,	3,	0,	4,	5,	0,	8,	11,	0,	0,	0,	0,	0,	0,	50},	//rogue
-#endif
-	{4,	7,	0,	13,	0,	0,	0,	0,	0,	0,	20,	0,	0,	0,	0,	0},	//mimic
-	{0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//archer
-	{5,	7,	0,	9,	0,	0,	0,	0,	0,	0,	20,	0,	0,	0,	0,	0},	//paladin
-	{3,	8,	0,	13,	0,	0,	7,	0,	0,	0,	17,	0,	0,	0,	0,	0},	//ranger
+	{2,	4,	0,	5,	0,	0,	0,	0,	0,	0,	6,	0,	20,	0,	0,	0},	//soldier
+	{5,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//jedi
+	{0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//(retired)
+	{2,	3,	3,	0,	4,	5,	0,	8,	11,	0,	0,	35,	0,	0,	0,	50},	//smuggler
+	{4,	7,	0,	13,	6,	0,	0,	0,	0,	0,	20,	0,	0,	0,	0,	0},	//infiltrator
+	{3,	5,	4,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//gunslinger
+	{5,	7,	0,	9,	0,	0,	0,	0,	0,	0,	15,	0,	0,	0,	0,	0},	//temple guard
+	{3,	6,	5,	10,	0,	8,	7,	12,	0,	0,	17,	0,	0,	0,	0,	0},	//bounty hunter
 	{3,	5,	9,	13,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//adventurer
-	{5,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//druid
-	{0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//shaman
-	{4,	6,	8,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//runemaster
-	{0,	8,	0,	13,	12,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//mindcrafter
-#ifdef ENABLE_DEATHKNIGHT
- #ifdef ENABLE_ROGUEKNIGHT
-	{5,	9,	0,	10,	0,	7,	0,	0,	0,	0,	20,	0,	0,	0,	0,	0},	//death knight - Experimental poison specialty of 3rd edition's 'Blackguard'; the original(?) fallen paladin class. - Kurzel
- #else
-	{5,	9,	0,	10,	0,	0,	0,	0,	0,	0,	20,	0,	0,	0,	0,	0},	//death knight
- #endif
-#endif
-#ifdef ENABLE_HELLKNIGHT
-	{5,	9,	0,	11,	0,	0,	0,	0,	0,	0,	20,	0,	35,	0,	0,	0},	//hell knight
-#endif
-#ifdef ENABLE_CPRIEST
-	{0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//corrupted priest
-#endif
+	{4,	0,	0,	0,	0,	0,	0,	6,	9,	0,	0,	30,	0,	0,	0,	0},	//specialist
+	{4,	6,	0,	0,	0,	0,	0,	0,	0,	0,	16,	0,	25,	0,	0,	0},	//sith
+	{4,	6,	8,	0,	0,	0,	0,	0,	7,	0,	0,	0,	0,	0,	0,	0},	//demolitionist
+	{0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//unused
+	{0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//unused
+	{0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//unused
+	{0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0,	0},	//unused
+};
+
+
+/* All blasters */
+gun_type gun_info[] = {
+	/* sval, voltage, drain, extra shots, range */
+	{1, 2, 1, 0, 0},	/* DL-18 Blaster Pistol */
+	{2, 2, 1, 0, 0},	/* RG-4D Blaster Pistol */
+	{4, 2, 1, 0, 0},	/* DH-17 Blaster Pistol */
+	{3, 2, 1, 1, 0},	/* SE-14C Blaster Pistol */
+	{5, 2, 1, 0, 0},	/* S-5 Blaster Pistol */
+	{6, 2, 1, 0, 0},	/* Defender Pistol */
+	{7, 3, 2, 0, 0},	/* DT-12 Heavy Pistol */
+	{9, 3, 2, 0, 0},	/* Blurrg-1120 Pistol */
+	{8, 2, 1, 1, 0},	/* DC-17 Hand Blaster */
+	{10, 3, 2, 0, 0},	/* SE-44 Pistol */
+	{14, 3, 2, 0, 18},	/* X-8 Night Sniper */
+	{12, 3, 2, 0, 0},	/* Glie-44 Pistol */
+	{13, 3, 2, 0, 0},	/* A180 Pistol */
+	{11, 3, 2, 1, 0},	/* SE-44C Pistol */
+	{15, 4, 3, 0, 0},	/* K-16 Bryar Pistol */
+	{16, 4, 3, 0, 0},	/* DT-29 Heavy Pistol */
+	{17, 4, 3, 0, 0},	/* DL-44 Heavy Pistol */
+	{20, 3, 1, 0, 0},	/* E-5 Blaster Rifle */
+	{21, 3, 2, 0, 0},	/* A280C Blaster Rifle */
+	{22, 3, 2, 0, 0},	/* E-11 Blaster Rifle */
+	{23, 2, 1, 1, 0},	/* EE-4 Carbine */
+	{24, 2, 1, 2, 0},	/* CR-2 Carbine */
+	{25, 3, 2, 0, 0},	/* DC-15 Blaster Rifle */
+	{26, 3, 2, 0, 0},	/* A280 Blaster Rifle */
+	{27, 3, 2, 0, 0},	/* EL-16 Blaster Rifle */
+	{28, 4, 3, 0, 0},	/* E-11D Carbine */
+	{29, 4, 3, 0, 0},	/* F-11D Blaster Rifle */
+	{31, 3, 2, 1, 0},	/* EE-3 Carbine */
+	{30, 4, 3, 0, 0},	/* ST-W48 Blaster Rifle */
+	{32, 4, 3, 0, 18},	/* DC-15A Blaster Rifle */
+	{33, 5, 4, 0, 18},	/* EL-16HFE Blaster Rifle */
+	{40, 3, 2, 1, 0},	/* RT-97C Heavy Blaster */
+	{41, 4, 3, 0, 0},	/* T-21 Heavy Blaster */
+	{42, 3, 2, 1, 0},	/* DLT-19 Heavy Blaster */
+	{43, 3, 2, 2, 0},	/* E-5C Heavy Blaster */
+	{44, 4, 3, 0, 0},	/* M-45 Repeating Blaster */
+	{45, 5, 4, 0, 18},	/* T-21B Heavy Blaster */
+	{46, 4, 3, 1, 0},	/* DC-15LE Repeating Blaster */
+	{47, 4, 3, 2, 0},	/* FWMB-10 Repeating Blaster */
+	{48, 5, 4, 1, 0},	/* TL-50 Heavy Repeater */
+	{49, 5, 4, 2, 0},	/* FWMB-10K Repeating Blaster */
+	{60, 4, 3, 0, 18},	/* Cycler Rifle */
+	{61, 5, 4, 0, 18},	/* Valken-38X Sniper Rifle */
+	{62, 5, 4, 0, 18},	/* DLT-20A Sniper Rifle */
+	{63, 5, 4, 0, 18},	/* E-5S Sniper Rifle */
+	{64, 6, 5, 0, 18},	/* Relby-V10 Sniper Rifle */
+	{65, 6, 5, 0, 18},	/* A280-CFE Sniper Rifle */
+	{66, 7, 6, 0, 18},	/* DLT-19X Sniper Rifle */
+	{67, 7, 6, 0, 18},	/* IQA-11 Sniper Rifle */
+	{68, 8, 7, 0, 18},	/* DLT-19D Sniper Rifle */
+	{69, 9, 8, 0, 18},	/* NT-242 Sniper Rifle */
+	{80, 4, 3, 0, 7},	/* SX-21 Scatter Gun */
+	{81, 5, 4, 0, 6},	/* CA-87 Shock Blaster */
+	{82, 5, 3, 0, 0},	/* Bowcaster */
+	{83, 6, 10, 0, 18},	/* Smart Rocket Launcher */
+	{84, 6, 8, 0, 0},	/* DE-10 Disruptor Pistol */
+	{85, 8, 12, 0, 18},	/* DXR-6 Disruptor Rifle */
+	{0, 2, 1, 0, 0}	/* end marker, also the fallback for anything unknown */
+};
+
+/* All power packs, by sval */
+pack_type pack_info[SV_PACK_MAX + 1] = {
+	{25, 100},	/* Scrap Power Pack */
+	{40, 100},	/* Power Pack */
+	{120, 100},	/* High-Capacity Power Pack */
+	{40, 200},	/* Overcharged Power Pack */
+	{40, 100},	/* Focused Power Pack */
+	{40, 100},	/* Ion Power Pack */
+	{40, 100},	/* Stun Power Pack */
+	{40, 100},	/* Incendiary Power Pack */
+	{40, 100},	/* Cryo Power Pack */
+	{20, 100},	/* Explosive Power Pack */
 };

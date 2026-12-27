@@ -162,7 +162,7 @@ bool do_player_scatter_items(int Ind, int chance, int rad) {
 			 * maximum timeouts or charges between those
 			 * stolen and those missed. -LM-
 			 */
-			if (is_magic_device(o_ptr->tval)) divide_charged_item(&tmp_obj, o_ptr, 1);
+			if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(&tmp_obj, o_ptr, 1);
 
 			inven_item_increase(Ind, i,-999);
 			inven_item_optimize(Ind, i);
@@ -1047,7 +1047,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 					object_copy(&forge_bak, o_ptr);
 					object_copy(q_ptr, o_ptr);
 					q_ptr->number = 1;
-					if (is_magic_device(o_ptr->tval)) divide_charged_item(q_ptr, o_ptr, 1);
+					if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(q_ptr, o_ptr, 1);
 
 					/* Drop it somewhere - only remove our items if it was dropped successfully! */
 					if (do_trap_teleport_away(Ind, q_ptr, y, x)) {
@@ -2118,7 +2118,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 				 * maximum timeouts or charges between those
 				 * stolen and those missed. -LM-
 				 */
-				if (is_magic_device(o_ptr->tval)) divide_charged_item(NULL, o_ptr, j - 1); /* The charge goes to .. void ;) */
+				if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(NULL, o_ptr, j - 1); /* The charge goes to .. void ;) */
 
 				inven_item_increase(Ind, i, 1 - j);
 				inven_item_optimize(Ind, i);
@@ -4144,7 +4144,7 @@ void do_cmd_set_trap(int Ind, int item_kit, int item_load) {
 	 * are being dropped, it makes for a neater message to leave the original
 	 * stack's pval alone. -LM-
 	 */
-	if (is_magic_device(j_ptr->tval)) divide_charged_item(i_ptr, j_ptr, 1);
+	if (is_magic_device(j_ptr->tval) || j_ptr->tval == TV_SHOT) divide_charged_item(i_ptr, j_ptr, 1);
 
 	//cs_ptr->type = CS_MON_TRAP;
 	//cs_ptr->sc.montrap.trap_load = pop_montrap(i_ptr);

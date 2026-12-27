@@ -8027,6 +8027,8 @@ cptr get_prace(player_type *p_ptr) {
 
 /* get player's title */
 cptr get_ptitle(player_type *p_ptr, bool short_form) {
+	if (p_ptr->ptrait == TRAIT_JEDI_MASTER && p_ptr->lev >= 20 && p_ptr->lev < 60) return("Jedi Master");
+	if (p_ptr->ptrait == TRAIT_SITH_MASTER && p_ptr->lev >= 20 && p_ptr->lev < 60) return("Sith Master");
 	if (p_ptr->lev < 60) return(player_title[p_ptr->pclass][((p_ptr->lev / 5) < 10)? (p_ptr->lev / 5) : 10][(short_form ? 3 : 1) - p_ptr->male]);
 	return(player_title_special[p_ptr->pclass][(p_ptr->lev < PY_MAX_PLAYER_LEVEL) ? (p_ptr->lev - 60) / 10 : 4][(short_form ? 3 : 1) - p_ptr->male]);
 }
