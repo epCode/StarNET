@@ -10162,7 +10162,7 @@ void slippery_floor(int oily, struct worldpos *wpos, int x, int y) {
 
 	/* Fire/elec aura: burn up all the oil immediately; for now no fire effects or anything */
 	if (Ind && (Players[Ind]->sh_fire || Players[Ind]->sh_elec)) {
-		msg_print(Ind, "Your aura burns up all spilled oil immediately.");
+		msg_print(Ind, "Your aura burns up all spilled fuel immediately.");
 		return;
 	}
 
@@ -10194,7 +10194,7 @@ void slippery_floor(int oily, struct worldpos *wpos, int x, int y) {
 	//case FEAT_MUD:
 	//case FEAT_SAND:
 	//case FEAT_DARK_PIT:
-		if (Ind) msg_print(Ind, "The oil is completely absorbed into the ground, leaving no trace.");
+		if (Ind) msg_print(Ind, "The fuel is completely absorbed into the ground, leaving no trace.");
 		break;
 	}
 
@@ -10207,6 +10207,6 @@ void slippery_floor(int oily, struct worldpos *wpos, int x, int y) {
 		else if (c_ptr->slippery > old_slippery)
 			msg_print(Ind, "The floor becomes somewhat more slippery.");
 		else
-			msg_print(Ind, "The floor is already completely covered in oil.");
+			msg_print(Ind, "The floor is already completely covered in fuel.");
 	}
 }

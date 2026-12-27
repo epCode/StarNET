@@ -1455,7 +1455,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 		/* cannot use ranged techniques with a shield equipped */
 		if (p_ptr->ranged_flare) {
 			p_ptr->ranged_flare = 0;
-			msg_print(Ind, "You dispose of the flare missile.");
+			msg_print(Ind, "You dispose of the flare shot.");
 		}
 		if (p_ptr->ranged_precision) {
 			p_ptr->ranged_precision = 0;
@@ -5076,7 +5076,7 @@ void do_cmd_locate(int Ind, int dir) {
  */
 static cptr ident_info[] = {
 	" :A dark grid",
-	"!:A stim (or oil)",
+	"!:A stim (or fuel)",
 	"\":A pendant (or necklace)",
 	"#:A wall (or secret door)",
 	"$:Credits or gems",

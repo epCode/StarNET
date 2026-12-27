@@ -8056,6 +8056,18 @@ cptr get_ptitle2(player_type *p_ptr, bool short_form) {
 #endif
 
 #ifdef DUNGEON_VISIT_BONUS
+/* A world that was made with an older version keeps the old dungeon flags. Refresh those that only shape new floors. */
+static void refresh_dungeon_flags(struct dungeon_type *d_ptr) {
+	dungeon_info_type *t_ptr;
+
+	if (!d_ptr->type) return;
+	t_ptr = &d_info[d_ptr->type];
+
+	d_ptr->flags1 = (d_ptr->flags1 & ~DF1_STREAMERS) | t_ptr->flags1;
+	d_ptr->flags2 |= t_ptr->flags2;
+	d_ptr->flags3 |= t_ptr->flags3;
+}
+
 void reindex_dungeons() {
 # ifdef DUNGEON_VISIT_BONUS_DEPTHRANGE
 	int i;
@@ -8071,6 +8083,7 @@ void reindex_dungeons() {
 			w_ptr = &wild_info[y][x];
 			if (w_ptr->flags & WILD_F_UP) {
 				d_ptr = w_ptr->tower;
+				refresh_dungeon_flags(d_ptr);
 				d_ptr->id = ++dungeon_id_max;
 
 				dungeon_visit_frequency[dungeon_id_max] = 0;
@@ -8086,6 +8099,7 @@ void reindex_dungeons() {
 			}
 			if (w_ptr->flags & WILD_F_DOWN) {
 				d_ptr = w_ptr->dungeon;
+				refresh_dungeon_flags(d_ptr);
 				d_ptr->id = ++dungeon_id_max;
 
 				dungeon_visit_frequency[dungeon_id_max] = 0;

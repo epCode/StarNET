@@ -7449,7 +7449,7 @@ Chain_Macro:
 					case mw_shoot:
 						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter the exact technique name.");// and pay attention");
 						//Term_putstr(10, l++, -1, TERM_GREEN, "to upper-case and lower-case letters and spaces!");
-						Term_putstr(10, l++, -1, TERM_GREEN, "For example, enter:     \377GFlare Missile");
+						Term_putstr(10, l++, -1, TERM_GREEN, "For example, enter:     \377GFlare Shot");
 						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a technique before you can use it!");
 						l += 3;
 						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter exact technique name:");

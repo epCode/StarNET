@@ -1,0 +1,17 @@
+ (x2)
+  
+====================
+  
+ 
+{w{GYou have 4 resurrections left.
+{w{UTarrin has entered the game.
+{w{UVexar has entered the game.
+{wUnknown player 'Nomira'
+{w{vLUA: error: array indexing out of range.
+{w{vLUA: stack traceback:
+{w{vLUA:    1:  `gettable' tag method [C]
+{w{vLUA:    2:  function `players' at line 28 [file `lib/scpt/player.lua']
+{w{vLUA:    3:  function `go' at line 3 [file `lib/scpt/zz.lua']
+{w{vLUA:    4:  main of string " go("Nomira",32,32,-2)" at line 1
+{w{vLUA: 
+

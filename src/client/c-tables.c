@@ -654,9 +654,9 @@ cptr melee_techniques[16] = {
 };
 
 cptr ranged_techniques[16] = {
-  "Flare Missile",
+  "Flare Shot",
   "Precision Shot",
-  "Craft Power packs",
+  "Craft Power Packs",
   "Double Shot",
 
   "Barrage",

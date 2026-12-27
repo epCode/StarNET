@@ -14176,7 +14176,7 @@ static void Handle_clear_actions(int Ind) {
 	/* Stop preparing shooting techniques */
 	stop_precision(Ind);
 	if (p_ptr->ranged_flare) {
-		msg_print(Ind, "You dispose of the flare missile.");
+		msg_print(Ind, "You dispose of the flare shot.");
 		p_ptr->ranged_flare = FALSE;
 	}
 	if (p_ptr->ranged_barrage) {

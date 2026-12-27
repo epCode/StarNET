@@ -1897,8 +1897,8 @@ void cmd_refill(void) {
 		if (!c_get_item(&item, "Refill with which glow rod? ", (USE_INVEN | USE_EXTRA))) return;
 	} else { /* Assume lantern */
 		item_tester_hook = item_tester_lantern_fuel;
-		get_item_hook_find_obj_what = "Light source/oil? ";
-		if (!c_get_item(&item, "Refill with which oil/lantern? ", (USE_INVEN | USE_EXTRA))) return;
+		get_item_hook_find_obj_what = "Light source/fuel? ";
+		if (!c_get_item(&item, "Refill with which fuel/lantern? ", (USE_INVEN | USE_EXTRA))) return;
 	}
 
 	/* Send it */

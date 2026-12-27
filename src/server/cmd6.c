@@ -2072,7 +2072,7 @@ void do_cmd_empty_potion(int Ind, int slot) {
 
 #if 0 /* (a bit odd message) and why not actually? */
 	if (tval == TV_FLASK) {
-		msg_print(Ind, "\377oYou cannot use flasks for making stims.");
+		msg_print(Ind, "\377oYou cannot use fuel canisters for making stims.");
 		return;
 	}
 #endif
@@ -9234,13 +9234,13 @@ void do_cmd_ranged_technique(int Ind, int technique) {
 	switch (technique) {
 	case 0:	if (!(p_ptr->ranged_techniques & RT_FLARE)) return; /* Flare missile */
 		if (p_ptr->ranged_flare) {
-			msg_print(Ind, "You dispose of the flare missile.");
+			msg_print(Ind, "You dispose of the flare shot.");
 			p_ptr->ranged_flare = FALSE;
 			return;
 		}
 		if (p_ptr->cst < 2) { msg_print(Ind, "Not enough stamina!"); return; }
 		if (check_guard_inscription(p_ptr->inventory[INVEN_AMMO].note, 'k')) {
-			msg_print(Ind, "Your power pack's inscription (!k) prevents using it as flare missile.");
+			msg_print(Ind, "Your power pack's inscription (!k) prevents using it as flare shot.");
 			return;
 		}
 #if 0 /* using !k inscription in birth.c instead? */
@@ -9269,8 +9269,8 @@ void do_cmd_ranged_technique(int Ind, int technique) {
 		stop_shooting_till_kill(Ind);
 		p_ptr->ranged_precision = FALSE; p_ptr->ranged_double = FALSE; p_ptr->ranged_barrage = FALSE;
 		p_ptr->energy -= level_speed(&p_ptr->wpos); /* prepare the shit.. */
-		msg_print(Ind, "You prepare an oil-drenched shot..");
-		s_printf("TECHNIQUE_RANGED: %s - flare missile\n", p_ptr->name);
+		msg_print(Ind, "You prepare a flare shot..");
+		s_printf("TECHNIQUE_RANGED: %s - flare shot\n", p_ptr->name);
 		p_ptr->warning_technique_ranged = 1;
 		break;
 

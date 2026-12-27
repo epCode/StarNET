@@ -8,8 +8,8 @@ The games 'In-Between', 'Craps', 'Spin the Wheel' and 'Dice Slots', which are
 true gambling, and the 'Go Challenge', which instead is complete-information
 mind game, are available for playing.
 
-For all the gambling games, you can bet up to 1000*level AU per game, except
-for players below level 10 who can bet up to 100*level AU.
+For all the gambling games, you can bet up to 1000 x level credits per game, except
+for players below level 10 who can bet up to 100 x level credits.
 So eg at level 9 you could bet up to 900 cr, and at level 10 up to 10000 cr.
 
 The game of Go however has fixed bets for each stage that you cannot change.

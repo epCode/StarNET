@@ -6409,8 +6409,8 @@ static bool process_player_end_aux(int Ind) {
 
 					if (!p_ptr->warning_lite_refill) {
 						p_ptr->warning_lite_refill = 1;
-						msg_print(Ind, "\374\377yHINT: Press \377oSHIFT+f\377y to refill your light source. You will need a flask of");
-						msg_print(Ind, "\374\377y      oil for lanterns, or another glow rod to combine with an extinct glow rod.");
+						msg_print(Ind, "\374\377yHINT: Press \377oSHIFT+f\377y to refill your light source. You will need a fuel");
+						msg_print(Ind, "\374\377y      canister for lanterns, or another glow rod to combine with an extinct glow rod.");
 						s_printf("warning_lite_refill: %s\n", p_ptr->name);
 					}
 				}

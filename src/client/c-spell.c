@@ -1747,7 +1747,7 @@ static int get_ranged_technique(int *sn) {
 		else if (choice == '@') {
 			char buf[80];
 
-			strcpy(buf, "Flare Missile");
+			strcpy(buf, "Flare Shot");
 			if (!get_string("Technique? ", buf, 79)) {
 				if (redraw) {
 					Term_load();
