@@ -527,7 +527,7 @@ static void print_skill_batch(int *p, int start, int max, bool mode) {
 	if (mode) prt("", 2 + j, 20);
 	//note: since the "skill screen" contains "skills", these 'meta' skills have been dubbed "abilities" for now,
 	//just to avoid (er hopefully) confusion.. (keep consistent with tomenet*.hlp files):
-	prompt_topline(format("Select an ability (a-%c), * to list, @ to select by name/No., +/- to datachip:", I2A(j - 1)));
+	prompt_topline(format("Select an ability (a-%c), * to list, @ to select by name/No., +/- to scroll:", I2A(j - 1)));
 
 	screen_line_icky = 2 + j + 1;
 	screen_column_icky = 20 - 1;
@@ -971,7 +971,7 @@ void do_activate_skill(int x_idx, int item) {
 	} else if (s_info[x_idx].flags1 & SKF1_MKEY_SPELL) {
 		if (item < 0) {
 			item_tester_tval = s_info[x_idx].tval;
-			if (!c_get_item(&item, "Cast from which book? ", (USE_INVEN |
+			if (!c_get_item(&item, "Use which holocron? ", (USE_INVEN |
 			    USE_EQUIP | /* for WIELD_BOOKS */
 			    NO_FAIL_MSG))) {
 				if (item == -2) c_msg_print("You have no books that you can cast from.");
@@ -980,7 +980,7 @@ void do_activate_skill(int x_idx, int item) {
 		}
 
 		/* Ask for a spell, allow cancel */
-		if (!get_spell(&spell, "cast", item)) return;
+		if (!get_spell(&spell, "use", item)) return;
 
 		/* Send it */
 		Send_activate_skill(s_info[x_idx].action_mkey, item, spell, dir, 0, 0);

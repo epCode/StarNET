@@ -1647,7 +1647,7 @@ void calc_mana(int Ind) {
 			if (p_ptr->awkward_armor)
 				msg_print(Ind, "\377oThe weight of your armour strains your using powers.");
 			else
-				msg_print(Ind, "\377gYou feel able to cast more freely.");
+				msg_print(Ind, "\377gYou feel able to use your powers more freely.");
 		}
 		/* Save it */
 		p_ptr->old_awkward_armor = p_ptr->awkward_armor;

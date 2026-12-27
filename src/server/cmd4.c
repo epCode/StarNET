@@ -2741,7 +2741,7 @@ void do_cmd_check_server_settings(int Ind) {
 		fprintf(fff, "Non-sleeping monsters adjust to highest player within their awareness area.\n");
 		/* Fall through */
 	case 2:
-		fprintf(fff, "Level of a player casting support powers on you affects exp for %d turns.\n", (cfg.spell_stack_limit ? cfg.spell_stack_limit : 200));
+		fprintf(fff, "Level of a player using support powers on you affects exp for %d turns.\n", (cfg.spell_stack_limit ? cfg.spell_stack_limit : 200));
 		/* Fall through */
 	case 1:
 		fprintf(fff, "Monsters' exp value is affected by highest attacking or targetted player.\n");
@@ -2991,7 +2991,7 @@ void do_cmd_check_server_settings(int Ind) {
 		fprintf(fff, "dun_unusual: %d (default = 200)\n", cfg.dun_unusual);
 		fprintf(fff, "Stores change their inventory every ~%d seconds.\n", (cfg.store_turns * 10) / cfg.fps);
 		fprintf(fff, "Dungeon Stores change their inventory every ~%d seconds.\n", (cfg.dun_store_turns * 10) / cfg.fps);
-		fprintf(fff, "Book Stores change their inventory at %d%% turns.\n", cfg.book_store_turns_perc);
+		fprintf(fff, "Holocron dealers change their inventory at %d%% turns.\n", cfg.book_store_turns_perc);
 
 		fprintf(fff, "starting town: location [%d, %d], baselevel(%d)\n", cfg.town_x, cfg.town_y, cfg.town_base);
 

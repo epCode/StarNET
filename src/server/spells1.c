@@ -10643,15 +10643,15 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 				msg_print(Ind, "You are unaffected!");
 #ifdef NECROMANCY_HOLDS_LIFE
 			else if (rand_int(100) < get_skill(p_ptr, SKILL_NECROMANCY))
-				msg_print(Ind, "You keep hold of your life force!");
+				msg_print(Ind, "You stay focused!");
 #endif
 			else if (p_ptr->hold_life && (rand_int(100) < 75))
-				msg_print(Ind, "You keep hold of your life force!");
+				msg_print(Ind, "You stay focused!");
 			else if (p_ptr->hold_life) {
 				msg_print(Ind, "You feel your life slipping away!");
 				lose_exp(Ind, 200 + (p_ptr->exp / 1000) * MON_DRAIN_LIFE);
 			} else {
-				msg_print(Ind, "You feel your life draining away!");
+				msg_print(Ind, "Your memory is getting foggy!");
 				lose_exp(Ind, 200 + (p_ptr->exp / 100) * MON_DRAIN_LIFE);
 			}
 		}
@@ -10761,15 +10761,15 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 				msg_print(Ind, "You are unaffected!");
 #ifdef NECROMANCY_HOLDS_LIFE
 			else if (rand_int(100) < get_skill(p_ptr, SKILL_NECROMANCY))
-				msg_print(Ind, "You keep hold of your life force!");
+				msg_print(Ind, "You stay focused!");
 #endif
 			else if (p_ptr->hold_life && (rand_int(100) < 75))
-				msg_print(Ind, "You keep hold of your life force!");
+				msg_print(Ind, "You stay focused!");
 			else if (p_ptr->hold_life) {
 				msg_print(Ind, "You feel your life slipping away!");
 				lose_exp(Ind, 500 + (p_ptr->exp / 1000) * MON_DRAIN_LIFE);
 			} else {
-				msg_print(Ind, "You feel your life draining away!");
+				msg_print(Ind, "Your memory is getting foggy!");
 				lose_exp(Ind, 5000 + (p_ptr->exp / 100) * MON_DRAIN_LIFE);
 			}
 		}
@@ -11784,7 +11784,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 	case GF_TURN_ALL:
 		if (fuzzy || self) msg_print(Ind, "Something mumbles, and you hear scary noises!");
-		else msg_format(Ind, "%^s casts a fearful illusion!", killer);
+		else msg_format(Ind, "%^s projects a frightening hologram!", killer);
 
 		if (p_ptr->resist_fear) msg_print(Ind, "You refuse to be frightened.");
 		else if (rand_int(100 + dam * 6) < p_ptr->skill_sav) msg_print(Ind, "You refuse to be frightened.");
@@ -11985,29 +11985,29 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		if ((zcave = getcave(wpos))) {
 			c_ptr = &zcave[p_ptr->py][p_ptr->px];
 			if (f_info[c_ptr->feat].flags1 & FF1_PROTECTED) {
-				msg_format(Ind, "%^s commands you to return, but you are unaffected.", q_ptr->name);
+				msg_format(Ind, "%^s drags you back, but you are unaffected.", q_ptr->name);
 				break;
 			}
 		}
 
 		/* protect AFK players */
 		if (p_ptr->afk) {
-			msg_format(Ind, "%^s commands you to return, but you are unaffected.", q_ptr->name);
+			msg_format(Ind, "%^s drags you back, but you are unaffected.", q_ptr->name);
 			break;
 		}
 
 		if (p_ptr->martyr) {
-			msg_format(Ind, "%^s commands you to return, but you don't care.", q_ptr->name);
+			msg_format(Ind, "%^s tries to drag you back, but you hold on.", q_ptr->name);
 			break;
 		}
 
 		if (p_ptr->anti_tele || check_st_anchor2(&p_ptr->wpos, p_ptr->py, p_ptr->px, q_ptr->py, q_ptr->px)) {
-			msg_format(Ind, "%^s commands you to return, but you don't care.", q_ptr->name);
+			msg_format(Ind, "%^s tries to drag you back, but you hold on.", q_ptr->name);
 			break;
 		}
 
 		if (magik(chance)) {
-			msg_format(Ind, "%^s commands you to return, but you don't care.", q_ptr->name);
+			msg_format(Ind, "%^s tries to drag you back, but you hold on.", q_ptr->name);
 			break;
 		}
 
@@ -12027,7 +12027,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		/* Teleport to nowhere..? */
 		if (who >= 0 || who <= PROJECTOR_UNUSUAL) break;
 
-		msg_format(Ind, "%^s invokes the Hand of Doom!", Players[0 - who]->name);
+		msg_format(Ind, "%^s crushes you from a distance!", Players[0 - who]->name);
 
 		if (rand_int(100) < p_ptr->skill_sav) msg_print(Ind, "You resist the effects!");
 		else {

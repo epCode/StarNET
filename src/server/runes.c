@@ -408,7 +408,7 @@ void cast_rune_spell (int Ind, int dir) {
 		inven_item_optimize(Ind, mod_rune);
 		return;
 	} else {
-		if (what) msg_format(Ind, "\377gYou cast \377U%s\377g gracefully.", what);
+		if (what) msg_format(Ind, "\377gYou use \377U%s\377g without effort.", what);
 		return;
 	}
 	return;

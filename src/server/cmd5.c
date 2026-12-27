@@ -380,15 +380,15 @@ void do_cmd_ghost_power_aux(int Ind, int dir) {
 		confuse_monster(Ind, dir, 10 + p_ptr->lev + get_skill_scale(p_ptr, SKILL_DEVICE, 50));
 		break;
 	case 4:
-		sprintf(p_ptr->attacker, " casts a radiation bolt for");
+		sprintf(p_ptr->attacker, " fires a radiation bolt for");
 		fire_bolt_or_beam(Ind, p_ptr->lev * 2, GF_NETHER, dir, 50 + damroll(5, 5) + p_ptr->lev, p_ptr->attacker);
 		break;
 	case 5:
-		sprintf(p_ptr->attacker, " casts a radiation ball for");
+		sprintf(p_ptr->attacker, " throws a radiation grenade for");
 		fire_ball(Ind, GF_NETHER, dir, 100 + 2 * p_ptr->lev, 2, p_ptr->attacker);
 		break;
 	case 6:
-		sprintf(p_ptr->attacker, " casts a darkness storm for");
+		sprintf(p_ptr->attacker, " throws a smoke bomb for");
 		fire_ball(Ind, GF_DARK, dir, p_ptr->lev * 5 + damroll(10, 10), 3, p_ptr->attacker);
 		break;
 	}
@@ -917,135 +917,135 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 //#define RF4_BR_ACID			0x00000100	/* Breathe Acid */
     case 8:
-	sprintf(p_ptr->attacker, " breathes acid for");
-	msg_print(Ind, "You breathe acid.");
+	sprintf(p_ptr->attacker, " unleashes acid for");
+	msg_print(Ind, "You unleash acid.");
 	fire_ball(Ind, GF_ACID, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 500) ? 500 : ((p_ptr->chp * 10) / MIMIC_DIV3), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_ELEC			0x00000200	/* Breathe Elec */
     case 9:
-	sprintf(p_ptr->attacker, " breathes lightning for");
-	msg_print(Ind, "You breathe lightning.");
+	sprintf(p_ptr->attacker, " unleashes lightning for");
+	msg_print(Ind, "You unleash lightning.");
 	fire_ball(Ind, GF_ELEC, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 500) ? 500 : ((p_ptr->chp * 10) / MIMIC_DIV3), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_FIRE			0x00000400	/* Breathe Fire */
     case 10:
-	sprintf(p_ptr->attacker, " breathes fire for");
-	msg_print(Ind, "You breathe fire.");
+	sprintf(p_ptr->attacker, " unleashes fire for");
+	msg_print(Ind, "You unleash fire.");
 	fire_ball(Ind, GF_FIRE, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 500) ? 500 : ((p_ptr->chp * 10) / MIMIC_DIV3), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_COLD			0x00000800	/* Breathe Cold */
     case 11:
-	sprintf(p_ptr->attacker, " breathes frost for");
-	msg_print(Ind, "You breathe frost.");
+	sprintf(p_ptr->attacker, " unleashes cryo gas for");
+	msg_print(Ind, "You unleash cryo gas.");
 	fire_ball(Ind, GF_COLD, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 500) ? 500 : ((p_ptr->chp * 10) / MIMIC_DIV3), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_POIS			0x00001000	/* Breathe Poison */
     case 12:
-	sprintf(p_ptr->attacker, " breathes gas for");
-	msg_print(Ind, "You breathe gas.");
+	sprintf(p_ptr->attacker, " unleashes poison gas for");
+	msg_print(Ind, "You unleash poison gas.");
 	fire_ball(Ind, GF_POIS, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 450) ? 450 : ((p_ptr->chp * 10) / MIMIC_DIV3), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_NETH			0x00002000	/* Breathe Nether */
     case 13:
-	sprintf(p_ptr->attacker, " breathes radiation for");
-	msg_print(Ind, "You breathe radiation.");
+	sprintf(p_ptr->attacker, " unleashes radiation for");
+	msg_print(Ind, "You unleash radiation.");
 	fire_ball(Ind, GF_NETHER, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 450) ? 450 : ((p_ptr->chp * 10) / MIMIC_DIV4), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_LITE			0x00004000	/* Breathe Lite */
     case 14:
-	sprintf(p_ptr->attacker, " breathes light for");
-	msg_print(Ind, "You breathe light.");
+	sprintf(p_ptr->attacker, " unleashes a flash of light for");
+	msg_print(Ind, "You unleash a flash of light.");
 	fire_ball(Ind, GF_LITE, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 400) ? 400 : ((p_ptr->chp * 10) / MIMIC_DIV4), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_DARK			0x00008000	/* Breathe Dark */
     case 15:
-	sprintf(p_ptr->attacker, " breathes darkness for");
-	msg_print(Ind, "You breathe darkness.");
+	sprintf(p_ptr->attacker, " unleashes thick smoke for");
+	msg_print(Ind, "You unleash thick smoke.");
 	fire_ball(Ind, GF_DARK, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 400) ? 400 : ((p_ptr->chp * 10) / MIMIC_DIV4) , rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_CONF			0x00010000	/* Breathe Confusion */
     case 16:
-	sprintf(p_ptr->attacker, " breathes confusion for");
-	msg_print(Ind, "You breathe confusion.");
+	sprintf(p_ptr->attacker, " unleashes stun gas for");
+	msg_print(Ind, "You unleash stun gas.");
 	fire_ball(Ind, GF_CONFUSION, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 350) ? 350 : ((p_ptr->chp * 10) / MIMIC_DIV4), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_SOUN			0x00020000	/* Breathe Sound */
     case 17:
-	sprintf(p_ptr->attacker, " breathes sound for");
-	msg_print(Ind, "You breathe sound.");
+	sprintf(p_ptr->attacker, " unleashes terrible noise for");
+	msg_print(Ind, "You unleash terrible noise.");
 	fire_ball(Ind, GF_SOUND, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 350) ? 350 : ((p_ptr->chp * 10) / MIMIC_DIV4), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_CHAO			0x00040000	/* Breathe Chaos */
     case 18:
-	sprintf(p_ptr->attacker, " breathes plasma for");
-	msg_print(Ind, "You breathe plasma.");
+	sprintf(p_ptr->attacker, " unleashes plasma for");
+	msg_print(Ind, "You unleash plasma.");
 	fire_ball(Ind, GF_CHAOS, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 450) ? 450 : ((p_ptr->chp * 10) / MIMIC_DIV4), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_DISE			0x00080000	/* Breathe Disenchant */
     case 19:
-	sprintf(p_ptr->attacker, " breathes disruptor fire for");
-	msg_print(Ind, "You breathe disruptor fire.");
+	sprintf(p_ptr->attacker, " unleashes disruptor fire for");
+	msg_print(Ind, "You unleash disruptor fire.");
 	fire_ball(Ind, GF_DISENCHANT, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 400) ? 400 : ((p_ptr->chp * 10) / MIMIC_DIV4), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_NEXU			0x00100000	/* Breathe Nexus */
     case 20:
-	sprintf(p_ptr->attacker, " breathes pulse for");
-	msg_print(Ind, "You breathe pulse.");
+	sprintf(p_ptr->attacker, " unleashes a pulse wave for");
+	msg_print(Ind, "You unleash a pulse wave.");
 	fire_ball(Ind, GF_NEXUS, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 250) ? 250 : ((p_ptr->chp * 10) / MIMIC_DIV3), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_TIME			0x00200000	/* Breathe Time */
     case 21:
-	sprintf(p_ptr->attacker, " breathes time for");
-	msg_print(Ind, "You breathe time.");
+	sprintf(p_ptr->attacker, " unleashes a stasis wave for");
+	msg_print(Ind, "You unleash a stasis wave.");
 	fire_ball(Ind, GF_TIME, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 200) ? 200 : ((p_ptr->chp * 10) / MIMIC_DIV3), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_INER			0x00400000	/* Breathe Inertia */
     case 22:
-	sprintf(p_ptr->attacker, " breathes inertia for");
-	msg_print(Ind, "You breathe inertia.");
+	sprintf(p_ptr->attacker, " unleashes sticky glue for");
+	msg_print(Ind, "You unleash sticky glue.");
 	fire_ball(Ind, GF_INERTIA, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 200) ? 200 : ((p_ptr->chp * 10) / MIMIC_DIV4) , rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_GRAV			0x00800000	/* Breathe Gravity */
     case 23:
-	sprintf(p_ptr->attacker, " breathes gravity for");
-	msg_print(Ind, "You breathe gravity.");
+	sprintf(p_ptr->attacker, " unleashes a gravity wave for");
+	msg_print(Ind, "You unleash a gravity wave.");
 	fire_ball(Ind, GF_GRAVITY, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 200) ? 200 : ((p_ptr->chp * 10) / MIMIC_DIV3) , rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_SHAR			0x01000000	/* Breathe Shards */
     case 24:
-	sprintf(p_ptr->attacker, " breathes shards for");
-	msg_print(Ind, "You breathe shards.");
+	sprintf(p_ptr->attacker, " unleashes shrapnel for");
+	msg_print(Ind, "You unleash shrapnel.");
 	fire_ball(Ind, GF_SHARDS, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 350) ? 350 : ((p_ptr->chp * 10) / MIMIC_DIV4) , rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_PLAS			0x02000000	/* Breathe Plasma */
     case 25:
-	sprintf(p_ptr->attacker, " breathes plasma for");
-	msg_print(Ind, "You breathe plasma.");
+	sprintf(p_ptr->attacker, " unleashes plasma for");
+	msg_print(Ind, "You unleash plasma.");
 	fire_ball(Ind, GF_PLASMA, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 150) ? 150 : ((p_ptr->chp * 10) / MIMIC_DIV4) , rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_WALL			0x04000000	/* Breathe Force */
     case 26:
-	sprintf(p_ptr->attacker, " breathes force for");
-	msg_print(Ind, "You breathe force.");
+	sprintf(p_ptr->attacker, " unleashes a shockwave for");
+	msg_print(Ind, "You unleash a shockwave.");
 	fire_ball(Ind, GF_FORCE, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 200) ? 200 : ((p_ptr->chp * 10) / MIMIC_DIV4) , rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_MANA			0x08000000	/* Breathe Mana */
     case 27:
-	sprintf(p_ptr->attacker, " breathes energy for");
-	msg_print(Ind, "You breathe energy.");
+	sprintf(p_ptr->attacker, " unleashes pure energy for");
+	msg_print(Ind, "You unleash pure energy.");
 	fire_ball(Ind, GF_MANA, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 300) ? 300 : ((p_ptr->chp * 10) / MIMIC_DIV3) , rad, p_ptr->attacker);
 	break;
 /* RF4_BR_DISI */
     case 28:
-	sprintf(p_ptr->attacker, " breathes disintegration for");
-	msg_print(Ind, "You breathe disintegration.");
+	sprintf(p_ptr->attacker, " unleashes a disintegration beam for");
+	msg_print(Ind, "You unleash a disintegration beam.");
 	fire_ball(Ind, GF_DISINTEGRATE, dir,
 	    (((p_ptr->chp * 10) / MIMIC_DIV3) > 300 ? 300 : ((p_ptr->chp * 10) / MIMIC_DIV3)), rad, p_ptr->attacker);
 	break;
 /* RF4_BR_NUKE */
     case 29:
-	sprintf(p_ptr->attacker, " breathes toxic waste for");
-	msg_print(Ind, "You breathe toxic waste.");
+	sprintf(p_ptr->attacker, " unleashes toxic waste for");
+	msg_print(Ind, "You unleash toxic waste.");
 	fire_ball(Ind, GF_NUKE, dir,
 	    (((p_ptr->chp * 10) / MIMIC_DIV3) > 450 ? 450 : ((p_ptr->chp * 10) / MIMIC_DIV3)), rad, p_ptr->attacker);
 	break;
@@ -1060,56 +1060,56 @@ void do_mimic_power_aux(int Ind, int dir) {
 
 // RF5_BA_ACID			0x00000001	/* Acid Ball */
     case 32:
-	sprintf(p_ptr->attacker, " casts an acid ball for");
-	msg_print(Ind, "You cast an acid ball.");
+	sprintf(p_ptr->attacker, " throws an acid grenade for");
+	msg_print(Ind, "You throw an acid grenade.");
 	fire_ball(Ind, GF_ACID, dir, randint(rlev * 3) + 15 + rlev_bonus, rad, p_ptr->attacker);
 	break;
 // RF5_BA_ELEC			0x00000002	/* Elec Ball */
     case 33:
-	sprintf(p_ptr->attacker, " casts a lightning ball for");
-	msg_print(Ind, "You cast a lightning ball.");
+	sprintf(p_ptr->attacker, " throws an ion grenade for");
+	msg_print(Ind, "You throw an ion grenade.");
 	fire_ball(Ind, GF_ELEC, dir, randint(rlev * 3 / 2) + 8 + rlev_bonus, rad, p_ptr->attacker);
 	break;
 // RF5_BA_FIRE			0x00000004	/* Fire Ball */
     case 34:
-	sprintf(p_ptr->attacker, " casts a fire ball for");
-	msg_print(Ind, "You cast a fire ball.");
+	sprintf(p_ptr->attacker, " throws a fire grenade for");
+	msg_print(Ind, "You throw a fire grenade.");
 	fire_ball(Ind, GF_FIRE, dir, randint(rlev * 7 / 2) + 10 + rlev_bonus, rad, p_ptr->attacker);
 	break;
 // RF5_BA_COLD			0x00000008	/* Cold Ball */
     case 35:
-	sprintf(p_ptr->attacker, " casts a cold ball for");
-	msg_print(Ind, "You cast a cold ball.");
+	sprintf(p_ptr->attacker, " throws a cryo grenade for");
+	msg_print(Ind, "You throw a cryo grenade.");
 	fire_ball(Ind, GF_COLD, dir, randint(rlev * 2) + 10 + rlev_bonus, rad, p_ptr->attacker);
 	break;
 // RF5_BA_POIS			0x00000010	/* Poison Ball */
     case 36:
-	sprintf(p_ptr->attacker, " casts a stinking cloud for");
-	msg_print(Ind, "You cast a stinking cloud.");
+	sprintf(p_ptr->attacker, " throws a gas grenade for");
+	msg_print(Ind, "You throw a gas grenade.");
 //	fire_ball(Ind, GF_POIS, dir, damroll(12, 2) , rad, p_ptr->attacker);
 	fire_cloud(Ind, GF_POIS, dir, damroll(3 + rlev / 3, 2), rad, 4, 9, p_ptr->attacker);
 	break;
 // RF5_BA_NETH			0x00000020	/* Nether Ball */
     case 37:
-	sprintf(p_ptr->attacker, " casts a radiation ball for");
-	msg_print(Ind, "You cast a nether ball.");
+	sprintf(p_ptr->attacker, " throws a radiation grenade for");
+	msg_print(Ind, "You throw a radiation grenade.");
 	fire_ball(Ind, GF_NETHER, dir, 50  + damroll(10, 10) + rlev + rlev_bonus, rad, p_ptr->attacker);
 	break;
 // RF5_BA_WATE			0x00000040	/* Water Ball */
     case 38:
-	sprintf(p_ptr->attacker, " casts a water ball for");
-	msg_print(Ind, "You cast a water ball.");
+	sprintf(p_ptr->attacker, " throws a water bomb for");
+	msg_print(Ind, "You throw a water bomb.");
 	fire_ball(Ind, GF_WATER, dir, randint(rlev * 5 / 2) + 50 + rlev_bonus / 2, rad, p_ptr->attacker);
 	break;
 // RF5_BA_MANA			0x00000080	/* Mana Storm */
     case 39:
-	sprintf(p_ptr->attacker, " invokes an energy storm for");
+	sprintf(p_ptr->attacker, " throws a thermal detonator for");
 	msg_print(Ind, "You invoke an energy storm.");
 	fire_ball(Ind, GF_MANA, dir, damroll(10, 10) + (rlev * 2) + rlev_bonus, rad, p_ptr->attacker);
 	break;
 // RF5_BA_DARK			0x00000100	/* Darkness Storm */
     case 40:
-	sprintf(p_ptr->attacker, " invokes a darkness storm for");
+	sprintf(p_ptr->attacker, " throws a smoke bomb for");
 	msg_print(Ind, "You invoke a darkness storm.");
 	fire_ball(Ind, GF_DARK, dir, damroll(10, 10) + (rlev * 2) + rlev_bonus, rad, p_ptr->attacker);
 	break;
@@ -1155,68 +1155,68 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 /* RF5_BA_CHAO */
     case 32 + 15:
-	sprintf(p_ptr->attacker, " invokes raw plasma for");
+	sprintf(p_ptr->attacker, " throws a plasma charge for");
 	msg_print(Ind, "You invoke raw plasma.");
 	fire_ball(Ind, GF_CHAOS, dir, (rlev * 2) + damroll(10, 10) + rlev_bonus, 4, p_ptr->attacker);
 	break;
 // RF5_BO_ACID			0x00010000	/* Acid Bolt */
     case 48:
-	sprintf(p_ptr->attacker, " casts an acid bolt for");
-	msg_print(Ind, "You cast an acid bolt.");
+	sprintf(p_ptr->attacker, " fires an acid bolt for");
+	msg_print(Ind, "You fire an acid bolt.");
 	fire_bolt(Ind, GF_ACID, dir, damroll(7, 8) + (rlev / 3) + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_BO_ELEC			0x00020000	/* Elec Bolt (unused) */
     case 49:
-	sprintf(p_ptr->attacker, " casts a lightning bolt for");
-	msg_print(Ind, "You cast a lightning bolt.");
+	sprintf(p_ptr->attacker, " fires a lightning bolt for");
+	msg_print(Ind, "You fire a lightning bolt.");
 	fire_bolt(Ind, GF_ELEC, dir, damroll(5, 8) + (rlev / 3) + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_BO_FIRE			0x00040000	/* Fire Bolt */
     case 50:
-	sprintf(p_ptr->attacker, " casts a fire bolt for");
-	msg_print(Ind, "You cast a fire bolt.");
+	sprintf(p_ptr->attacker, " fires a fire bolt for");
+	msg_print(Ind, "You fire a fire bolt.");
 	fire_bolt(Ind, GF_FIRE, dir, damroll(8, 8) + (rlev / 3) + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_BO_COLD			0x00080000	/* Cold Bolt */
     case 51:
-	sprintf(p_ptr->attacker, " casts a frost bolt for");
-	msg_print(Ind, "You cast a frost bolt.");
+	sprintf(p_ptr->attacker, " fires a cryo bolt for");
+	msg_print(Ind, "You fire a cryo bolt.");
 	fire_bolt(Ind, GF_COLD, dir, damroll(6, 8) + (rlev / 3) + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_BO_POIS			0x00100000	/* Poison Bolt (unused) */
     case 52:
-	sprintf(p_ptr->attacker, " casts a poison bolt for");
-	msg_print(Ind, "You cast a poison bolt.");
+	sprintf(p_ptr->attacker, " fires a poison bolt for");
+	msg_print(Ind, "You fire a poison bolt.");
 	fire_bolt(Ind, GF_POIS, dir, damroll(6, 8) + (rlev / 3) + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_BO_NETH			0x00200000	/* Nether Bolt */
     case 53:
-	sprintf(p_ptr->attacker, " casts a radiation bolt for");
-	msg_print(Ind, "You cast a nether bolt.");
+	sprintf(p_ptr->attacker, " fires a radiation bolt for");
+	msg_print(Ind, "You fire a radiation bolt.");
 	fire_bolt(Ind, GF_NETHER, dir, 30 + damroll(5, 5) + (rlev * 3) / 2 + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_BO_WATE			0x00400000	/* Water Bolt */
     case 54:
-	sprintf(p_ptr->attacker, " casts a water bolt for");
-	msg_print(Ind, "You cast a water bolt.");
+	sprintf(p_ptr->attacker, " fires a water bolt for");
+	msg_print(Ind, "You fire a water bolt.");
 	fire_bolt(Ind, GF_WATER, dir, damroll(10, 10) + (rlev) + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_BO_MANA			0x00800000	/* Mana Bolt */
     case 55:
-	sprintf(p_ptr->attacker, " casts an energy bolt for");
+	sprintf(p_ptr->attacker, " fires an energy bolt for");
 	msg_print(Ind, "You throw an energy bolt.");
 	fire_bolt(Ind, GF_MANA, dir, randint(rlev * 7 / 4) + 50 + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_BO_PLAS			0x01000000	/* Plasma Bolt */
     case 56:
-	sprintf(p_ptr->attacker, " casts a plasma bolt for");
-	msg_print(Ind, "You cast a plasma bolt.");
+	sprintf(p_ptr->attacker, " fires a plasma bolt for");
+	msg_print(Ind, "You fire a plasma bolt.");
 	fire_bolt(Ind, GF_PLASMA, dir, 10 + damroll(8, 7) + (rlev) + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_BO_ICEE			0x02000000	/* Ice Bolt */
     case 57:
-	sprintf(p_ptr->attacker, " casts an ice bolt for");
-	msg_print(Ind, "You cast an ice bolt.");
+	sprintf(p_ptr->attacker, " fires an ice bolt for");
+	msg_print(Ind, "You fire an ice bolt.");
 	fire_bolt(Ind, GF_ICE, dir, damroll(6, 6) + (rlev) + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF5_MISSILE			0x04000000	/* Magic Missile */
@@ -1258,7 +1258,7 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 // RF6_TELE_TO
     case 72:
-	sprintf(p_ptr->attacker, " commands you to return");
+	sprintf(p_ptr->attacker, " drags you back");
 	(void)project_hook(Ind, GF_TELE_TO, dir, 1, PROJECT_STOP | PROJECT_KILL, p_ptr->attacker);
 	break;
 // RF6_TELE_AWAY
@@ -1268,35 +1268,35 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 // RF6_FORGET
     case 78:
-	sprintf(p_ptr->attacker, " tries to blank your mind");
+	sprintf(p_ptr->attacker, " tries to wipe your memory");
 	fire_grid_bolt(Ind, GF_CONFUSION, dir, damroll(4, 6) + (rlev / 2), p_ptr->attacker);
 	break;
 
 //TODO: implement 96+ mimic spells, aka RF0_, aka innate_spells[3]
 /* RF0_BO_DISE */
     case 96 + 3:
-	sprintf(p_ptr->attacker, " casts a disruptor fire bolt for");
+	sprintf(p_ptr->attacker, " fires a disruptor bolt for");
 	msg_print(Ind, "You throw a disruptor bolt.");
 	//fire_bolt(Ind, GF_DISENCHANT, dir, damroll(7, 8) + (rlev / 3) + rlev_bonus / 3, p_ptr->attacker);
 	fire_bolt(Ind, GF_DISENCHANT, dir, 25 + damroll(4, 5) + (rlev * 3) / 2 + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF0_BA_DISE			0x00010000	/* Acid Bolt */
     case 96 + 4:
-	sprintf(p_ptr->attacker, " casts a disruptor fire ball");
-	msg_print(Ind, "You cast a  disruptor fire ball.");
+	sprintf(p_ptr->attacker, " throws a disruptor grenade");
+	msg_print(Ind, "You throw a disruptor grenade.");
 	//fire_ball(Ind, GF_DISENCHANT, dir, (rlev * 2) + damroll(10, 10) + rlev_bonus, 4, p_ptr->attacker);
 	fire_ball(Ind, GF_DISENCHANT, dir, 60 + damroll(10, 10) + rlev + rlev_bonus, rad, p_ptr->attacker);
 	break;
 // RF0_BR_ICE
     case 96 + 24:
-	sprintf(p_ptr->attacker, " breathes ice for");
-	msg_print(Ind, "You breathe ice.");
+	sprintf(p_ptr->attacker, " unleashes ice for");
+	msg_print(Ind, "You unleash ice.");
 	fire_ball(Ind, GF_ICE, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 350) ? 350 : ((p_ptr->chp * 10) / MIMIC_DIV4) , rad, p_ptr->attacker);
 	break;
 // RF5_BR_WATER
     case 96 + 25:
-	sprintf(p_ptr->attacker, " breathes water for");
-	msg_print(Ind, "You breathe water.");
+	sprintf(p_ptr->attacker, " unleashes water for");
+	msg_print(Ind, "You unleash water.");
 	fire_ball(Ind, GF_WATER, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 300) ? 300 : ((p_ptr->chp * 10) / MIMIC_DIV4) , rad, p_ptr->attacker);
 	break;
 

@@ -5850,7 +5850,7 @@ static void ring_of_power(int Ind, int dir) {
 	case 3:
 	case 4:
 		/* Mana Ball */
-		sprintf(p_ptr->attacker, " invokes an energy storm for");
+		sprintf(p_ptr->attacker, " throws a thermal detonator for");
 		fire_ball(Ind, GF_MANA, dir, 3000, 3, p_ptr->attacker);
 		break;
 
@@ -6287,7 +6287,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 	/* Custom or default activation messages... */
 	switch (o_ptr->tval) {
 	case TV_RUNE: msg_print(Ind, "The component glows with power!"); break;
-	case TV_BOOK: msg_print(Ind, "You open the book to add a new power.."); break;
+	case TV_BOOK: msg_print(Ind, "You open the holocron to add a new power.."); break;
 #ifdef MSTAFF_MDEV_COMBO
 	case TV_MSTAFF:
 		if (!o_ptr->xtra1 && !o_ptr->xtra2 && !o_ptr->xtra3) msg_print(Ind, "You activate the field generator to absorb a gadget...");
@@ -6483,7 +6483,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 		default: break;
 		}
 		if (!i) {
-			msg_print(Ind, "That book has no blank pages left!");
+			msg_print(Ind, "That holocron is full!");
 			return;
 		}
 
@@ -6812,7 +6812,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			break;
 		case ART_RAZORBACK:
 			msg_print(Ind, "You are covered by lightning!");
-			sprintf(p_ptr->attacker, " casts a lightning ball for");
+			sprintf(p_ptr->attacker, " throws an ion grenade for");
 			for (i = 0; i < 8; i++) fire_ball(Ind, GF_ELEC, ddd[i], 150 + get_skill_scale(p_ptr, SKILL_DEVICE, 450), 3, p_ptr->attacker);
 			o_ptr->recharging = 1000 - get_skill_scale(p_ptr, SKILL_DEVICE, 700);
 			break;
@@ -7145,7 +7145,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			break;
 		case ART_DAWN:
 #if 0 /* needs pet code */
-			msg_print(Ind, "You summon the Legion of the Dawn.");
+			msg_print(Ind, "You call the Twin Suns Company.");
 			(void)summon_specific_friendly(py, px, dlev, SUMMON_DAWN, TRUE, 0);
  #ifdef USE_SOUND_2010
 			sound_near_site(py, px, wpos, 0, "summon", NULL, SFX_TYPE_COMMAND, FALSE);
@@ -7774,28 +7774,28 @@ void do_cmd_activate_dir(int Ind, int dir) {
 			o_ptr->recharging = randint(3) + 6 - get_skill_scale(p_ptr, SKILL_DEVICE, 4);
 			break;
 		case ART_RILIA:
-			sprintf(p_ptr->attacker, " casts a stinking cloud for");
+			sprintf(p_ptr->attacker, " throws a gas grenade for");
 			//fire_ball(Ind, GF_POIS, dir, 12 + get_skill_scale(p_ptr, SKILL_DEVICE, 20), 3, p_ptr->attacker);
 			fire_cloud(Ind, GF_POIS, dir, 4 + get_skill_scale_fine(p_ptr, SKILL_DEVICE, 7), 3, 4, 9, p_ptr->attacker);
 			o_ptr->recharging = randint(4) + 15 - get_skill_scale(p_ptr, SKILL_DEVICE, 5);
 			break;
 		case ART_BELANGIL:
-			sprintf(p_ptr->attacker, " casts a cold ball for");
+			sprintf(p_ptr->attacker, " throws a cryo grenade for");
 			fire_ball(Ind, GF_COLD, dir, 48 + get_skill_scale(p_ptr, SKILL_DEVICE, 60), 2, p_ptr->attacker);
 			o_ptr->recharging = randint(2) + 5 - get_skill_scale(p_ptr, SKILL_DEVICE, 3);
 			break;
 		case ART_RINGIL:
-			sprintf(p_ptr->attacker, " casts a cold ball for");
+			sprintf(p_ptr->attacker, " throws a cryo grenade for");
 			fire_ball(Ind, GF_COLD, dir, 100 + get_skill_scale(p_ptr, SKILL_DEVICE, 300), 2, p_ptr->attacker);
 			o_ptr->recharging = 300 - get_skill_scale(p_ptr, SKILL_DEVICE, 225);
 			break;
 		case ART_ANDURIL:
-			sprintf(p_ptr->attacker, " casts a fire ball for");
+			sprintf(p_ptr->attacker, " throws a fire grenade for");
 			fire_ball(Ind, GF_FIRE, dir, 72 + get_skill_scale(p_ptr, SKILL_DEVICE, 150), 2, p_ptr->attacker);
 			o_ptr->recharging = 400 - get_skill_scale(p_ptr, SKILL_DEVICE, 300);
 			break;
 		case ART_FIRESTAR:
-			sprintf(p_ptr->attacker, " casts a fire ball for");
+			sprintf(p_ptr->attacker, " throws a fire grenade for");
 			fire_ball(Ind, GF_FIRE, dir, 72 + get_skill_scale(p_ptr, SKILL_DEVICE, 150), 3, p_ptr->attacker);
 			o_ptr->recharging = 100 - get_skill_scale(p_ptr, SKILL_DEVICE, 75);
 			break;
@@ -7815,7 +7815,7 @@ void do_cmd_activate_dir(int Ind, int dir) {
 			o_ptr->recharging = 500 - get_skill_scale(p_ptr, SKILL_DEVICE, 400);
 			break;
 		case ART_AEGLOS:
-			sprintf(p_ptr->attacker, " casts a cold ball for");
+			sprintf(p_ptr->attacker, " throws a cryo grenade for");
 			fire_ball(Ind, GF_COLD, dir, 100 + get_skill_scale(p_ptr, SKILL_DEVICE, 150), 2, p_ptr->attacker);
 			o_ptr->recharging = 500 - get_skill_scale(p_ptr, SKILL_DEVICE, 400);
 			break;
@@ -7862,17 +7862,17 @@ void do_cmd_activate_dir(int Ind, int dir) {
 			o_ptr->recharging = randint(30) + 90 - get_skill_scale(p_ptr, SKILL_DEVICE, 75);
 			break;
 		case ART_NARYA:
-			sprintf(p_ptr->attacker, " casts a fire ball for");
+			sprintf(p_ptr->attacker, " throws a fire grenade for");
 			fire_ball(Ind, GF_FIRE, dir, 120 + get_skill_scale(p_ptr, SKILL_DEVICE, 250), 3, p_ptr->attacker);
 			o_ptr->recharging = randint(75) + 225 - get_skill_scale(p_ptr, SKILL_DEVICE, 150);
 			break;
 		case ART_NENYA:
-			sprintf(p_ptr->attacker, " casts a cold ball for");
+			sprintf(p_ptr->attacker, " throws a cryo grenade for");
 			fire_ball(Ind, GF_COLD, dir, 200 + get_skill_scale(p_ptr, SKILL_DEVICE, 250), 3, p_ptr->attacker);
 			o_ptr->recharging = randint(125) + 325 - get_skill_scale(p_ptr, SKILL_DEVICE, 225);
 			break;
 		case ART_VILYA:
-			sprintf(p_ptr->attacker, " casts a lightning ball for");
+			sprintf(p_ptr->attacker, " throws an ion grenade for");
 			fire_ball(Ind, GF_ELEC, dir, 250 + get_skill_scale(p_ptr, SKILL_DEVICE, 250), 3, p_ptr->attacker);
 			o_ptr->recharging = randint(175) + 425 - get_skill_scale(p_ptr, SKILL_DEVICE, 325);
 			break;
@@ -7881,8 +7881,8 @@ void do_cmd_activate_dir(int Ind, int dir) {
 			o_ptr->recharging = randint(450) + 450;// - get_skill_scale(p_ptr, SKILL_DEVICE, 225);
 			break;
 		case ART_MEDIATOR:
-			msg_print(Ind, "You breathe the elements.");
-			sprintf(p_ptr->attacker, " breathes the elements for");
+			msg_print(Ind, "You unleash the elements.");
+			sprintf(p_ptr->attacker, " unleashes the elements for");
 			fire_ball(Ind, GF_MISSILE, dir, 300 + get_skill_scale(p_ptr, SKILL_DEVICE, 300), 4, p_ptr->attacker);
 			msg_print(Ind, "Your armour glows in many colours...");
 			(void)set_shero(Ind, randint(50) + 50); /* removed stacking */
@@ -7902,12 +7902,12 @@ void do_cmd_activate_dir(int Ind, int dir) {
 			} else msg_print(Ind, "Nothing happens!");
 			break;
 		case ART_AXE_GOTHMOG:
-			sprintf(p_ptr->attacker, " casts a fireball for");
+			sprintf(p_ptr->attacker, " throws a fire grenade for");
 			fire_ball(Ind, GF_FIRE, dir, 300 + get_skill_scale(p_ptr, SKILL_DEVICE, 300), 4, p_ptr->attacker);
 			o_ptr->recharging = 200 + randint(200) - get_skill_scale(p_ptr, SKILL_DEVICE, 150);
 			break;
 		case ART_MELKOR:
-			sprintf(p_ptr->attacker, " casts a darkness storm for");
+			sprintf(p_ptr->attacker, " throws a smoke bomb for");
 			fire_ball(Ind, GF_DARK, dir, 150 + get_skill_scale(p_ptr, SKILL_DEVICE, 150), 3, p_ptr->attacker);
 			o_ptr->recharging = 100 - get_skill_scale(p_ptr, SKILL_DEVICE, 80);
 			break;
@@ -7941,7 +7941,7 @@ void do_cmd_activate_dir(int Ind, int dir) {
 			o_ptr->recharging = randint(10) + 30;
 			break;
 		case ART_HAVOC:
-			sprintf(p_ptr->attacker, " casts a force bolt for");
+			sprintf(p_ptr->attacker, " fires a shock bolt for");
 			fire_bolt(Ind, GF_FORCE, dir, damroll(8 + get_skill_scale(p_ptr, SKILL_DEVICE, 16), 8), p_ptr->attacker);
 			o_ptr->recharging = randint(2);
 			break;
@@ -7972,106 +7972,106 @@ void do_cmd_activate_dir(int Ind, int dir) {
 	if (!done && o_ptr->tval == TV_DRAG_ARMOR && item == INVEN_BODY) {
 		switch (o_ptr->sval) {
 		case SV_DRAGON_BLACK:
-			msg_print(Ind, "You breathe acid.");
-			sprintf(p_ptr->attacker, " breathes acid for");
+			msg_print(Ind, "You unleash acid.");
+			sprintf(p_ptr->attacker, " unleashes acid for");
 			fire_ball(Ind, GF_ACID, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_BLUE:
-			msg_print(Ind, "You breathe lightning.");
-			sprintf(p_ptr->attacker, " breathes lightning for");
+			msg_print(Ind, "You unleash lightning.");
+			sprintf(p_ptr->attacker, " unleashes lightning for");
 			fire_ball(Ind, GF_ELEC, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_WHITE:
-			msg_print(Ind, "You breathe frost.");
-			sprintf(p_ptr->attacker, " breathes frost for");
+			msg_print(Ind, "You unleash cryo gas.");
+			sprintf(p_ptr->attacker, " unleashes cryo gas for");
 			fire_ball(Ind, GF_COLD, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_RED:
-			msg_print(Ind, "You breathe fire.");
-			sprintf(p_ptr->attacker, " breathes fire for");
+			msg_print(Ind, "You unleash fire.");
+			sprintf(p_ptr->attacker, " unleashes fire for");
 			fire_ball(Ind, GF_FIRE, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_GREEN:
-			msg_print(Ind, "You breathe poison.");
-			sprintf(p_ptr->attacker, " breathes poison for");
+			msg_print(Ind, "You unleash poison gas.");
+			sprintf(p_ptr->attacker, " unleashes poison gas for");
 			fire_ball(Ind, GF_POIS, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_MULTIHUED:
 			switch (rand_int(5)) {
-			case 0:	msg_print(Ind, "You breathe acid.");
-				sprintf(p_ptr->attacker, " breathes acid for");
+			case 0:	msg_print(Ind, "You unleash acid.");
+				sprintf(p_ptr->attacker, " unleashes acid for");
 				fire_ball(Ind, GF_ACID, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 				break;
-			case 1:	msg_print(Ind, "You breathe lightning.");
-				sprintf(p_ptr->attacker, " breathes lightning for");
+			case 1:	msg_print(Ind, "You unleash lightning.");
+				sprintf(p_ptr->attacker, " unleashes lightning for");
 				fire_ball(Ind, GF_ELEC, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 				break;
-			case 2:	msg_print(Ind, "You breathe frost.");
-				sprintf(p_ptr->attacker, " breathes frost for");
+			case 2:	msg_print(Ind, "You unleash cryo gas.");
+				sprintf(p_ptr->attacker, " unleashes cryo gas for");
 				fire_ball(Ind, GF_COLD, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 				break;
-			case 3:	msg_print(Ind, "You breathe fire.");
-				sprintf(p_ptr->attacker, " breathes fire for");
+			case 3:	msg_print(Ind, "You unleash fire.");
+				sprintf(p_ptr->attacker, " unleashes fire for");
 				fire_ball(Ind, GF_FIRE, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 				break;
-			case 4:	msg_print(Ind, "You breathe poison.");
-				sprintf(p_ptr->attacker, " breathes poison for");
+			case 4:	msg_print(Ind, "You unleash poison gas.");
+				sprintf(p_ptr->attacker, " unleashes poison gas for");
 				fire_ball(Ind, GF_POIS, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 				break;
 			}
 			break;
 		case SV_DRAGON_PSEUDO:
 			if (magik(50)) {
-				msg_print(Ind, "You breathe light.");
-				sprintf(p_ptr->attacker, " breathes light for");
+				msg_print(Ind, "You unleash a flash of light.");
+				sprintf(p_ptr->attacker, " unleashes a flash of light for");
 				fire_ball(Ind, GF_LITE, dir, 200 + get_skill_scale(p_ptr, SKILL_DEVICE, 200), 4, p_ptr->attacker);
 			} else {
-				msg_print(Ind, "You breathe darkness.");
-				sprintf(p_ptr->attacker, " breathes darkness for");
+				msg_print(Ind, "You unleash thick smoke.");
+				sprintf(p_ptr->attacker, " unleashes thick smoke for");
 				fire_ball(Ind, GF_DARK, dir, 200 + get_skill_scale(p_ptr, SKILL_DEVICE, 200), 4, p_ptr->attacker);
 			}
 			break;
 		case SV_DRAGON_SHINING:
 			if (magik(50)) {
-				msg_print(Ind, "You breathe light.");
-				sprintf(p_ptr->attacker, " breathes light for");
+				msg_print(Ind, "You unleash a flash of light.");
+				sprintf(p_ptr->attacker, " unleashes a flash of light for");
 				fire_ball(Ind, GF_LITE, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, 400), 4, p_ptr->attacker);
 			} else {
-				msg_print(Ind, "You breathe darkness.");
-				sprintf(p_ptr->attacker, " breathes darkness for");
+				msg_print(Ind, "You unleash thick smoke.");
+				sprintf(p_ptr->attacker, " unleashes thick smoke for");
 				fire_ball(Ind, GF_DARK, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, 400), 4, p_ptr->attacker);
 			}
 			break;
 		case SV_DRAGON_LAW:
 			switch (rand_int(2)) {
-			case 0:	msg_print(Ind, "You breathe shards.");
-				sprintf(p_ptr->attacker, " breathes shards for");
+			case 0:	msg_print(Ind, "You unleash shrapnel.");
+				sprintf(p_ptr->attacker, " unleashes shrapnel for");
 				fire_ball(Ind, GF_SHARDS, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, 400), 4, p_ptr->attacker);
 				break;
-			case 1:	msg_print(Ind, "You breathe sound.");
-				sprintf(p_ptr->attacker, " breathes sound for");
+			case 1:	msg_print(Ind, "You unleash terrible noise.");
+				sprintf(p_ptr->attacker, " unleashes terrible noise for");
 				fire_ball(Ind, GF_SOUND, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, 400), 4, p_ptr->attacker);
 				break;
 			}
 			break;
 		case SV_DRAGON_BRONZE:
-			msg_print(Ind, "You breathe confusion.");
-			sprintf(p_ptr->attacker, " breathes confusion for");
+			msg_print(Ind, "You unleash stun gas.");
+			sprintf(p_ptr->attacker, " unleashes stun gas for");
 			fire_ball(Ind, GF_CONFUSION, dir, 300 + get_skill_scale(p_ptr, SKILL_DEVICE, 300), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_GOLD:
-			msg_print(Ind, "You breathe sound.");
-			sprintf(p_ptr->attacker, " breathes sound for");
+			msg_print(Ind, "You unleash terrible noise.");
+			sprintf(p_ptr->attacker, " unleashes terrible noise for");
 			fire_ball(Ind, GF_SOUND, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, 400), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_CHAOS:
-			msg_print(Ind, "You breathe plasma.");
-			sprintf(p_ptr->attacker, " breathes plasma for");
+			msg_print(Ind, "You unleash plasma.");
+			sprintf(p_ptr->attacker, " unleashes plasma for");
 			fire_ball(Ind, GF_CHAOS, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_BALANCE:
-			msg_print(Ind, "You breathe disruptor fire.");
-			sprintf(p_ptr->attacker, " breathes disruptor fire for");
+			msg_print(Ind, "You unleash disruptor fire.");
+			sprintf(p_ptr->attacker, " unleashes disruptor fire for");
 			fire_ball(Ind, GF_DISENCHANT, dir, 500 + get_skill_scale(p_ptr, SKILL_DEVICE, 500), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_POWER:
@@ -8084,130 +8084,130 @@ void do_cmd_activate_dir(int Ind, int dir) {
 			*/
 			switch (rand_int(13)) {
 			case 0:
-				msg_print(Ind, "You breathe shards.");
-				sprintf(p_ptr->attacker, " breathes shards for");
+				msg_print(Ind, "You unleash shrapnel.");
+				sprintf(p_ptr->attacker, " unleashes shrapnel for");
 				fire_ball(Ind, GF_SHARDS, dir, 500 + get_skill_scale(p_ptr, SKILL_DEVICE, 500), 4, p_ptr->attacker);
 				break;
 			case 1:
-				msg_print(Ind, "You breathe sound.");
-				sprintf(p_ptr->attacker, " breathes sound for");
+				msg_print(Ind, "You unleash terrible noise.");
+				sprintf(p_ptr->attacker, " unleashes terrible noise for");
 				fire_ball(Ind, GF_SOUND, dir, 500 + get_skill_scale(p_ptr, SKILL_DEVICE, 500), 4, p_ptr->attacker);
 				break;
 			case 2:
-				msg_print(Ind, "You breathe force.");
-				sprintf(p_ptr->attacker, " breathes force for");
+				msg_print(Ind, "You unleash a shockwave.");
+				sprintf(p_ptr->attacker, " unleashes a shockwave for");
 				fire_ball(Ind, GF_FORCE, dir, 375 + get_skill_scale(p_ptr, SKILL_DEVICE, 375), 4, p_ptr->attacker);
 				break;
 			case 3:
-				msg_print(Ind, "You breathe inertia.");
-				sprintf(p_ptr->attacker, " breathes inertia for");
+				msg_print(Ind, "You unleash sticky glue.");
+				sprintf(p_ptr->attacker, " unleashes sticky glue for");
 				fire_ball(Ind, GF_INERTIA, dir, 375 + get_skill_scale(p_ptr, SKILL_DEVICE, 375), 4, p_ptr->attacker);
 				break;
 			case 4:
-				msg_print(Ind, "You breathe gravity.");
-				sprintf(p_ptr->attacker, " breathes gravity for");
+				msg_print(Ind, "You unleash a gravity wave.");
+				sprintf(p_ptr->attacker, " unleashes a gravity wave for");
 				fire_ball(Ind, GF_GRAVITY, dir, 350 + get_skill_scale(p_ptr, SKILL_DEVICE, 350), 4, p_ptr->attacker); //extra-boosted damage
 				break;
 			case 5:
-				msg_print(Ind, "You breathe pulse.");
-				sprintf(p_ptr->attacker, " breathes pulse for");
+				msg_print(Ind, "You unleash a pulse wave.");
+				sprintf(p_ptr->attacker, " unleashes a pulse wave for");
 				fire_ball(Ind, GF_NEXUS, dir, 375 + get_skill_scale(p_ptr, SKILL_DEVICE, 375), 4, p_ptr->attacker);
 				break;
 			case 6:
-				msg_print(Ind, "You breathe time.");
-				sprintf(p_ptr->attacker, " breathes time for");
+				msg_print(Ind, "You unleash a stasis wave.");
+				sprintf(p_ptr->attacker, " unleashes a stasis wave for");
 				fire_ball(Ind, GF_TIME, dir, 350 + get_skill_scale(p_ptr, SKILL_DEVICE, 350), 4, p_ptr->attacker); //extra-boosted damage
 				break;
 			case 7:
-				msg_print(Ind, "You breathe energy.");
-				sprintf(p_ptr->attacker, " breathes energy for");
+				msg_print(Ind, "You unleash pure energy.");
+				sprintf(p_ptr->attacker, " unleashes pure energy for");
 				fire_ball(Ind, GF_MANA, dir, 450 + get_skill_scale(p_ptr, SKILL_DEVICE, 450), 4, p_ptr->attacker);
 				break;
 			case 8:
-				msg_print(Ind, "You breathe plasma.");
-				sprintf(p_ptr->attacker, " breathes plasma for");
+				msg_print(Ind, "You unleash plasma.");
+				sprintf(p_ptr->attacker, " unleashes plasma for");
 				fire_ball(Ind, GF_PLASMA, dir, 500 + get_skill_scale(p_ptr, SKILL_DEVICE, 500), 4, p_ptr->attacker);
 				break;
 			case 9:
-				msg_print(Ind, "You breathe toxic waste.");
-				sprintf(p_ptr->attacker, " breathes toxic waste for");
+				msg_print(Ind, "You unleash toxic waste.");
+				sprintf(p_ptr->attacker, " unleashes toxic waste for");
 				fire_ball(Ind, GF_NUKE, dir, 500 + get_skill_scale(p_ptr, SKILL_DEVICE, 500), 4, p_ptr->attacker);
 				break;
 			case 10:
-				msg_print(Ind, "You breathe plasma.");
-				sprintf(p_ptr->attacker, " breathes plasma for");
+				msg_print(Ind, "You unleash plasma.");
+				sprintf(p_ptr->attacker, " unleashes plasma for");
 				fire_ball(Ind, GF_CHAOS, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 				break;
 			case 11:
-				msg_print(Ind, "You breathe disruptor fire.");
-				sprintf(p_ptr->attacker, " breathes disruptor fire for");
+				msg_print(Ind, "You unleash disruptor fire.");
+				sprintf(p_ptr->attacker, " unleashes disruptor fire for");
 				fire_ball(Ind, GF_DISENCHANT, dir, 500 + get_skill_scale(p_ptr, SKILL_DEVICE, 500), 4, p_ptr->attacker);
 				break;
 			case 12:
-				msg_print(Ind, "You breathe disintegration.");
-				sprintf(p_ptr->attacker, " breathes disintegration for");
+				msg_print(Ind, "You unleash a disintegration beam.");
+				sprintf(p_ptr->attacker, " unleashes a disintegration beam for");
 				fire_ball(Ind, GF_DISINTEGRATE, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, 400), 4, p_ptr->attacker);
 				break;
 			}
 			break;
 		case SV_DRAGON_DEATH:
-			msg_print(Ind, "You breathe radiation.");
-			sprintf(p_ptr->attacker, " breathes radiation for");
+			msg_print(Ind, "You unleash radiation.");
+			sprintf(p_ptr->attacker, " unleashes radiation for");
 			fire_ball(Ind, GF_NETHER, dir, 550 + get_skill_scale(p_ptr, SKILL_DEVICE, 500), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_CRYSTAL:
-			msg_print(Ind, "You breathe shards.");
-			sprintf(p_ptr->attacker, " breathes shards for");
+			msg_print(Ind, "You unleash shrapnel.");
+			sprintf(p_ptr->attacker, " unleashes shrapnel for");
 			fire_ball(Ind, GF_SHARDS, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, 400), 4, p_ptr->attacker);
 			break;
 		case SV_DRAGON_DRACOLICH:
 			switch (rand_int(2)) {
-			case 0:	msg_print(Ind, "You breathe radiation.");
-				sprintf(p_ptr->attacker, " breathes radiation for");
+			case 0:	msg_print(Ind, "You unleash radiation.");
+				sprintf(p_ptr->attacker, " unleashes radiation for");
 				fire_ball(Ind, GF_NETHER, dir, 550 + get_skill_scale(p_ptr, SKILL_DEVICE, 550), 4, p_ptr->attacker);
 				break;
-			case 1:	msg_print(Ind, "You breathe cold.");
-				sprintf(p_ptr->attacker, " breathes cold for");
+			case 1:	msg_print(Ind, "You unleash cryo gas.");
+				sprintf(p_ptr->attacker, " unleashes cryo gas for");
 				fire_ball(Ind, GF_COLD, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 				break;
 			}
 			break;
 		case SV_DRAGON_DRACOLISK:
 			switch (rand_int(2)) {
-			case 0:	msg_print(Ind, "You breathe fire.");
-				sprintf(p_ptr->attacker, " breathes fire for");
+			case 0:	msg_print(Ind, "You unleash fire.");
+				sprintf(p_ptr->attacker, " unleashes fire for");
 				fire_ball(Ind, GF_FIRE, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 				break;
-			case 1:	msg_print(Ind, "You breathe pulse.");
-				sprintf(p_ptr->attacker, " breathes pulse for");
+			case 1:	msg_print(Ind, "You unleash a pulse wave.");
+				sprintf(p_ptr->attacker, " unleashes a pulse wave for");
 				fire_ball(Ind, GF_NEXUS, dir, 250 + get_skill_scale(p_ptr, SKILL_DEVICE, 250), 4, p_ptr->attacker);
 				break;
 			}
 			break;
 		case SV_DRAGON_SKY:
 			switch (rand_int(3)) {
-			case 0:	msg_print(Ind, "You breathe lightning.");
-				sprintf(p_ptr->attacker, " breathes lightning for");
+			case 0:	msg_print(Ind, "You unleash lightning.");
+				sprintf(p_ptr->attacker, " unleashes lightning for");
 				fire_ball(Ind, GF_ELEC, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 				break;
-			case 1:	msg_print(Ind, "You breathe light.");
-				sprintf(p_ptr->attacker, " breathes light for");
+			case 1:	msg_print(Ind, "You unleash a flash of light.");
+				sprintf(p_ptr->attacker, " unleashes a flash of light for");
 				fire_ball(Ind, GF_LITE, dir, 400 + get_skill_scale(p_ptr, SKILL_DEVICE, 400), 4, p_ptr->attacker);
 				break;
-			case 2:	msg_print(Ind, "You breathe gravity.");
-				sprintf(p_ptr->attacker, " breathes gravity for");
+			case 2:	msg_print(Ind, "You unleash a gravity wave.");
+				sprintf(p_ptr->attacker, " unleashes a gravity wave for");
 				fire_ball(Ind, GF_GRAVITY, dir, 300 + get_skill_scale(p_ptr, SKILL_DEVICE, 300), 4, p_ptr->attacker); //extra-boosted damage
 				break;
 			}
 			break;
 		case SV_DRAGON_SILVER:
 			if (magik(50)) {
-				msg_print(Ind, "You breathe inertia.");
-				sprintf(p_ptr->attacker, " breathes inertia for");
+				msg_print(Ind, "You unleash sticky glue.");
+				sprintf(p_ptr->attacker, " unleashes sticky glue for");
 				fire_ball(Ind, GF_INERTIA, dir, 250 + get_skill_scale(p_ptr, SKILL_DEVICE, 250), 4, p_ptr->attacker);
 			} else {
-				msg_print(Ind, "You breathe cold.");
-				sprintf(p_ptr->attacker, " breathes cold for");
+				msg_print(Ind, "You unleash cryo gas.");
+				sprintf(p_ptr->attacker, " unleashes cryo gas for");
 				fire_ball(Ind, GF_COLD, dir, 600 + get_skill_scale(p_ptr, SKILL_DEVICE, 600), 4, p_ptr->attacker);
 			}
 			break;
@@ -8226,28 +8226,28 @@ void do_cmd_activate_dir(int Ind, int dir) {
 		switch (o_ptr->sval) {
 		case SV_RING_ELEC:
 			/* Get a direction for breathing (or abort) */
-			sprintf(p_ptr->attacker, " casts a lightning ball for");
+			sprintf(p_ptr->attacker, " throws an ion grenade for");
 			fire_ball(Ind, GF_ELEC, dir, 50 + get_skill_scale(p_ptr, SKILL_DEVICE, 150), 2, p_ptr->attacker);
 			(void)set_oppose_elec(Ind, randint(20) + 20); /* removed stacking */
 			o_ptr->recharging = randint(25) + 50 - get_skill_scale(p_ptr, SKILL_DEVICE, 25);
 			break;
 		case SV_RING_ACID:
 			/* Get a direction for breathing (or abort) */
-			sprintf(p_ptr->attacker, " casts an acid ball for");
+			sprintf(p_ptr->attacker, " throws an acid grenade for");
 			fire_ball(Ind, GF_ACID, dir, 50 + get_skill_scale(p_ptr, SKILL_DEVICE, 150), 2, p_ptr->attacker);
 			(void)set_oppose_acid(Ind, randint(20) + 20); /* removed stacking */
 			o_ptr->recharging = randint(25) + 50 - get_skill_scale(p_ptr, SKILL_DEVICE, 25);
 			break;
 		case SV_RING_ICE:
 			/* Get a direction for breathing (or abort) */
-			sprintf(p_ptr->attacker, " casts a frost ball for");
+			sprintf(p_ptr->attacker, " throws a cryo grenade for");
 			fire_ball(Ind, GF_COLD, dir, 50 + get_skill_scale(p_ptr, SKILL_DEVICE, 150), 2, p_ptr->attacker);
 			(void)set_oppose_cold(Ind, randint(20) + 20); /* removed stacking */
 			o_ptr->recharging = randint(25) + 50 - get_skill_scale(p_ptr, SKILL_DEVICE, 25);
 			break;
 		case SV_RING_FLAMES:
 			/* Get a direction for breathing (or abort) */
-			sprintf(p_ptr->attacker, " casts a fire ball for");
+			sprintf(p_ptr->attacker, " throws a fire grenade for");
 			fire_ball(Ind, GF_FIRE, dir, 50 + get_skill_scale(p_ptr, SKILL_DEVICE, 150), 2, p_ptr->attacker);
 			(void)set_oppose_fire(Ind, randint(20) + 20); /* removed stacking */
 			o_ptr->recharging = randint(25) + 50 - get_skill_scale(p_ptr, SKILL_DEVICE, 25);
@@ -9640,58 +9640,58 @@ void do_cmd_breathe_aux(int Ind, int dir) {
 
 	switch (trait) {
 	case TRAIT_BLUE: /* Draconic Blue */
-		sprintf(p_ptr->attacker, " breathes lightning for");
-		msg_print(Ind, "You breathe lightning.");
+		sprintf(p_ptr->attacker, " unleashes lightning for");
+		msg_print(Ind, "You unleash lightning.");
 		fire_ball(Ind, GF_ELEC, dir, ((p_ptr->chp / 3) > 500) ? 500 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	case TRAIT_WHITE: /* Draconic White */
-		sprintf(p_ptr->attacker, " breathes frost for");
-		msg_print(Ind, "You breathe frost.");
+		sprintf(p_ptr->attacker, " unleashes cryo gas for");
+		msg_print(Ind, "You unleash cryo gas.");
 		fire_ball(Ind, GF_COLD, dir, ((p_ptr->chp / 3) > 500) ? 500 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	case TRAIT_RED: /* Draconic Red */
-		sprintf(p_ptr->attacker, " breathes fire for");
-		msg_print(Ind, "You breathe fire.");
+		sprintf(p_ptr->attacker, " unleashes fire for");
+		msg_print(Ind, "You unleash fire.");
 		fire_ball(Ind, GF_FIRE, dir, ((p_ptr->chp / 3) > 500) ? 500 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	case TRAIT_BLACK: /* Draconic Black */
-		sprintf(p_ptr->attacker, " breathes acid for");
-		msg_print(Ind, "You breathe acid.");
+		sprintf(p_ptr->attacker, " unleashes acid for");
+		msg_print(Ind, "You unleash acid.");
 		fire_ball(Ind, GF_ACID, dir, ((p_ptr->chp / 3) > 500) ? 500 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	case TRAIT_GREEN: /* Draconic Green */
-		sprintf(p_ptr->attacker, " breathes poison for");
-		msg_print(Ind, "You breathe poison.");
+		sprintf(p_ptr->attacker, " unleashes poison gas for");
+		msg_print(Ind, "You unleash poison gas.");
 		fire_ball(Ind, GF_POIS, dir, ((p_ptr->chp / 3) > 450) ? 450 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	case TRAIT_BRONZE: /* Draconic Bronze */
-		sprintf(p_ptr->attacker, " breathes confusion for");
-		msg_print(Ind, "You breathe confusion.");
+		sprintf(p_ptr->attacker, " unleashes stun gas for");
+		msg_print(Ind, "You unleash stun gas.");
 		fire_ball(Ind, GF_CONFUSION, dir, ((p_ptr->chp / 3) > 350) ? 350 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	case TRAIT_SILVER: /* Draconic Silver */
-		sprintf(p_ptr->attacker, " breathes inertia for");
-		msg_print(Ind, "You breathe inertia.");
+		sprintf(p_ptr->attacker, " unleashes sticky glue for");
+		msg_print(Ind, "You unleash sticky glue.");
 		fire_ball(Ind, GF_INERTIA, dir, ((p_ptr->chp / 3) > 500) ? 500 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	case TRAIT_GOLD: /* Draconic Gold */
-		sprintf(p_ptr->attacker, " breathes sound for");
-		msg_print(Ind, "You breathe sound.");
+		sprintf(p_ptr->attacker, " unleashes terrible noise for");
+		msg_print(Ind, "You unleash terrible noise.");
 		fire_ball(Ind, GF_SOUND, dir, ((p_ptr->chp / 3) > 350) ? 350 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	case TRAIT_LAW: /* Draconic Law */
-		sprintf(p_ptr->attacker, " breathes shards for");
-		msg_print(Ind, "You breathe shards.");
+		sprintf(p_ptr->attacker, " unleashes shrapnel for");
+		msg_print(Ind, "You unleash shrapnel.");
 		fire_ball(Ind, GF_SHARDS, dir, ((p_ptr->chp / 3) > 350) ? 350 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	case TRAIT_CHAOS: /* Draconic Chaos */
-		sprintf(p_ptr->attacker, " breathes plasma for");
-		msg_print(Ind, "You breathe plasma.");
+		sprintf(p_ptr->attacker, " unleashes plasma for");
+		msg_print(Ind, "You unleash plasma.");
 		fire_ball(Ind, GF_CHAOS, dir, ((p_ptr->chp / 3) > 450) ? 450 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	case TRAIT_BALANCE: /* Draconic Balance */
-		sprintf(p_ptr->attacker, " breathes disruptor fire for");
-		msg_print(Ind, "You breathe disruptor fire.");
+		sprintf(p_ptr->attacker, " unleashes disruptor fire for");
+		msg_print(Ind, "You unleash disruptor fire.");
 		fire_ball(Ind, GF_DISENCHANT, dir, ((p_ptr->chp / 3) > 400) ? 400 : (p_ptr->chp / 3), 2, p_ptr->attacker);
 		break;
 	default: /* paranoia */

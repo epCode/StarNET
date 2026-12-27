@@ -4017,7 +4017,7 @@ again:
 	}
 
 	/* On first startup: Ask for graphics mode before asking for bigmap, as this might terminate+rerun the client */
-	if (ask_for_graphics) ask_for_graphics_generic();
+	/* StarNET: the tile sets show the old fantasy world, so nobody is asked about them (use = g to try them) */
 
 	/* On first startup: Handle asking for big_map mode */
 #ifndef GLOBAL_BIG_MAP

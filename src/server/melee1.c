@@ -2289,10 +2289,10 @@ bool make_attack_melee(int Ind, int m_idx) {
 					if (p_ptr->keep_life) msg_print(Ind, "You are unaffected!");
 #ifdef NECROMANCY_HOLDS_LIFE
 					else if (rand_int(100) < get_skill(p_ptr, SKILL_NECROMANCY))
-						msg_print(Ind, "You keep hold of your life force!");
+						msg_print(Ind, "You stay focused!");
 #endif
 					else if (p_ptr->hold_life && (rand_int(100) < 95))
-						msg_print(Ind, "You keep hold of your life force!");
+						msg_print(Ind, "You stay focused!");
 					else {
 						s32b d = damroll(10, 6) + (p_ptr->exp / 100) * MON_DRAIN_LIFE;
 
@@ -2300,7 +2300,7 @@ bool make_attack_melee(int Ind, int m_idx) {
 							msg_print(Ind, "You feel your life slipping away!");
 							lose_exp(Ind, d / 10);
 						} else {
-							msg_print(Ind, "You feel your life draining away!");
+							msg_print(Ind, "Your memory is getting foggy!");
 							lose_exp(Ind, d);
 						}
 					}
@@ -2340,10 +2340,10 @@ bool make_attack_melee(int Ind, int m_idx) {
 					if (p_ptr->keep_life) msg_print(Ind, "You are unaffected!");
 #ifdef NECROMANCY_HOLDS_LIFE
 					else if (rand_int(100) < get_skill(p_ptr, SKILL_NECROMANCY))
-						msg_print(Ind, "You keep hold of your life force!");
+						msg_print(Ind, "You stay focused!");
 #endif
 					else if (p_ptr->hold_life && (rand_int(100) < 90))
-						msg_print(Ind, "You keep hold of your life force!");
+						msg_print(Ind, "You stay focused!");
 					else {
 						s32b d = damroll(20, 6) + (p_ptr->exp / 100) * MON_DRAIN_LIFE;
 
@@ -2351,7 +2351,7 @@ bool make_attack_melee(int Ind, int m_idx) {
 							msg_print(Ind, "You feel your life slipping away!");
 							lose_exp(Ind, d / 10);
 						} else {
-							msg_print(Ind, "You feel your life draining away!");
+							msg_print(Ind, "Your memory is getting foggy!");
 							lose_exp(Ind, d);
 						}
 					}
@@ -2391,10 +2391,10 @@ bool make_attack_melee(int Ind, int m_idx) {
 					if (p_ptr->keep_life) msg_print(Ind, "You are unaffected!");
 #ifdef NECROMANCY_HOLDS_LIFE
 					else if (rand_int(100) < get_skill(p_ptr, SKILL_NECROMANCY))
-						msg_print(Ind, "You keep hold of your life force!");
+						msg_print(Ind, "You stay focused!");
 #endif
 					else if (p_ptr->hold_life && (rand_int(100) < 75))
-						msg_print(Ind, "You keep hold of your life force!");
+						msg_print(Ind, "You stay focused!");
 					else {
 						s32b d = damroll(40, 6) + (p_ptr->exp / 100) * MON_DRAIN_LIFE;
 
@@ -2402,7 +2402,7 @@ bool make_attack_melee(int Ind, int m_idx) {
 							msg_print(Ind, "You feel your life slipping away!");
 							lose_exp(Ind, d / 10);
 						} else {
-							msg_print(Ind, "You feel your life draining away!");
+							msg_print(Ind, "Your memory is getting foggy!");
 							lose_exp(Ind, d);
 						}
 					}
@@ -2442,10 +2442,10 @@ bool make_attack_melee(int Ind, int m_idx) {
 					if (p_ptr->keep_life) msg_print(Ind, "You are unaffected!");
 #ifdef NECROMANCY_HOLDS_LIFE
 					else if (rand_int(100) < get_skill(p_ptr, SKILL_NECROMANCY))
-						msg_print(Ind, "You keep hold of your life force!");
+						msg_print(Ind, "You stay focused!");
 #endif
 					else if (p_ptr->hold_life && (rand_int(100) < 50))
-						msg_print(Ind, "You keep hold of your life force!");
+						msg_print(Ind, "You stay focused!");
 					else {
 						s32b d = damroll(80, 6) + (p_ptr->exp / 100) * MON_DRAIN_LIFE;
 
@@ -2453,7 +2453,7 @@ bool make_attack_melee(int Ind, int m_idx) {
 							msg_print(Ind, "You feel your life slipping away!");
 							lose_exp(Ind, d / 10);
 						} else {
-							msg_print(Ind, "You feel your life draining away!");
+							msg_print(Ind, "Your memory is getting foggy!");
 							lose_exp(Ind, d);
 						}
 					}

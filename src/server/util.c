@@ -7163,8 +7163,8 @@ void lua_intrusion(int Ind, char *problem_diz) {
 	msg_print(Ind, "\377rThat was close huh?!");
 #else
 	if (!strcmp(problem_diz, "bad spell level")) {
-		msg_print(Ind, "\376\377RERROR: You need higher skill to cast this power. However, your book shows");
-		msg_print(Ind, "\376\377R       that you may cast it because your LUA power scripts are out of date!");
+		msg_print(Ind, "\376\377RERROR: You need higher skill to use this power. However, your holocron shows");
+		msg_print(Ind, "\376\377R       that you may use it because your LUA power scripts are out of date!");
 		msg_print(Ind, "\376\377R       Please update your client (or at least the LUA files in lib/scpt).");
 		// (and don't use '-u' command-line option)
 	} else {
@@ -8067,7 +8067,7 @@ void reindex_dungeons() {
 				/* Initialize all dungeons at 'low rest bonus' */
 				set_dungeon_bonus(dungeon_id_max, TRUE);
 
-				s_printf("  indexed tower   at %d,%d: id = %d\n", x, y, dungeon_id_max);
+				s_printf("  indexed tower   at %d,%d: id = %d type %d (%s)\n", x, y, dungeon_id_max, w_ptr->tower->type, d_name + d_info[w_ptr->tower->type].name);
 			}
 			if (w_ptr->flags & WILD_F_DOWN) {
 				d_ptr = w_ptr->dungeon;
@@ -8082,7 +8082,7 @@ void reindex_dungeons() {
 				/* Initialize all dungeons at 'low rest bonus' */
 				set_dungeon_bonus(dungeon_id_max, TRUE);
 
-				s_printf("  indexed dungeon at %d,%d: id = %d\n", x, y, dungeon_id_max);
+				s_printf("  indexed dungeon at %d,%d: id = %d type %d (%s)\n", x, y, dungeon_id_max, w_ptr->dungeon->type, d_name + d_info[w_ptr->dungeon->type].name);
 			}
 		}
 	}

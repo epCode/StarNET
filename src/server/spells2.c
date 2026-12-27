@@ -66,7 +66,7 @@ void divine_vengeance(int Ind, int power) {
 	if (p_ptr->ptrait == TRAIT_ENLIGHTENED) {
 		int i;
 
-		msg_print(Ind, "You invoke a mighty summoning.");
+		msg_print(Ind, "You call everyone to you.");
 
 		/* players TELE_TO */
 		if (p_ptr->party) {
@@ -103,7 +103,7 @@ void divine_vengeance(int Ind, int power) {
 					(void)summon_specific(&p_ptr->wpos, p_ptr->py, p_ptr->px, getlevel(&p_ptr->wpos), 100, SUMMON_MONSTER, 0, 100);
 #endif
 
-				msg_print(i, "You are called by a mighty summoning.");
+				msg_print(i, "Somebody calls you, and you go.");
 				teleport_player_to(i, p_ptr->py, p_ptr->px, FALSE);
 			}
 		}
@@ -9552,7 +9552,7 @@ void tome_creation_aux(int Ind, int item) {
 	}
 	if (!okay) {
 		/* completely start from scratch (have to re-'activate') */
-		msg_print(Ind, "That book has no blank pages left!");
+		msg_print(Ind, "That holocron is full!");
 		clear_current(Ind); /* <- not required actually */
 		return;
 	}

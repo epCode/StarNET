@@ -7721,7 +7721,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 				if (!exec_lua(Ind, format("return is_ok_spell(%d, %d)", Ind, i_ptr->pval))) {
 					/* Just continue&ignore instead of return, since we
 					   might just have picked up someone else's book! */
-					msg_print(Ind, "\377oYou cannot cast the identify power of your inscribed Force crystal.");
+					msg_print(Ind, "\377oYou cannot use the power of your inscribed Force crystal.");
 					continue;
 				}
 				/* If so then use it */
@@ -7793,7 +7793,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 		/* Just continue&ignore instead of return, since we
 		   might just have picked up someone else's book! */
 		if (spell == -1) {
-			msg_print(Ind, "\377oYou cannot cast an identify power in your inscribed book.");
+			msg_print(Ind, "\377oYou cannot use the power in your inscribed holocron.");
 			continue;
 		}
 
@@ -7823,7 +7823,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 		msg_print(Ind, "Your Force resistance prevents using your gadget to identify the item.");
 		return;
 	case 0x4:
-		msg_print(Ind, "You cannot cast identify powers while blinded, confused or without light.");
+		msg_print(Ind, "You cannot use identify powers while blinded, confused or without light.");
 		return;
 	case 0x8:
 		msg_print(Ind, "Your Force resistance prevents you from casting your identify power.");

@@ -626,7 +626,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 	case SKILL_OSPIRIT:
 		if (old_value < 300 && new_value >= 300
 		    && p_ptr->prace != RACE_VAMPIRE) //Vampires obviously cannot train Spirit anyway, but w/e..
-			msg_print(Ind, "\374\377GYou keep strong hold of your life force.");
+			msg_print(Ind, "\374\377GNothing can make you lose your focus any more.");
 		if (old_value < 400 && new_value >= 400)
 			msg_print(Ind, "\374\377GYou fight against droids with fury.");
 		if (old_value < 500 && new_value >= 500)
@@ -648,7 +648,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
  #ifdef ENABLE_OUNLIFE
 	case SKILL_OUNLIFE:
 		if (old_value < 300 && new_value >= 300) {
-			if (p_ptr->prace != RACE_VAMPIRE) msg_print(Ind, "\374\377GYou keep strong hold of your life force.");
+			if (p_ptr->prace != RACE_VAMPIRE) msg_print(Ind, "\374\377GNothing can make you lose your focus any more.");
 			else msg_print(Ind, "\374\377GYour health regenerates especially fast.");
 		}
   #if 0

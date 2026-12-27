@@ -2002,7 +2002,7 @@ static int near_hit(int m_idx, int *yp, int *xp, int rad) {
 	if (count) { \
 		m_ptr->clone_summoning = clone_summoning; \
 		if (blind) msg_format(Ind, "You hear %s appear nearby.", HEAR); \
-		else msg_format(Ind, "%^s mysteriously summons %s!", m_name, SEE); \
+		else msg_format(Ind, "%^s calls %s!", m_name, SEE); \
 		sound_near_site(ys, xs, wpos, 0, "summon", NULL, SFX_TYPE_MON_SPELL, FALSE); \
 	} else msg_format(Ind, "%^s tries to use a power, but fails.", m_name);
 
@@ -2011,7 +2011,7 @@ static int near_hit(int m_idx, int *yp, int *xp, int rad) {
 	if (count) { \
 		m_ptr->clone_summoning = clone_summoning; \
 		if (blind) msg_format(Ind, "%s", HEAR); \
-		else msg_format(Ind, "%^s mysteriously summons %s!", m_name, SEE); \
+		else msg_format(Ind, "%^s calls %s!", m_name, SEE); \
 		sound_near_site(ys, xs, wpos, 0, "summon", NULL, SFX_TYPE_MON_SPELL, FALSE); \
 	} else msg_format(Ind, "%^s tries to use a power, but fails.", m_name);
 #else
@@ -2020,7 +2020,7 @@ static int near_hit(int m_idx, int *yp, int *xp, int rad) {
 	if (count) { \
 		m_ptr->clone_summoning = clone_summoning; \
 		if (blind) msg_format(Ind, "You hear %s appear nearby.", HEAR); \
-		else msg_format(Ind, "%^s mysteriously summons %s!", m_name, SEE); \
+		else msg_format(Ind, "%^s calls %s!", m_name, SEE); \
 	} else msg_format(Ind, "%^s tries to use a power, but fails.", m_name);
 
  #define HANDLE_SUMMON2(HEAR, SEE) \
@@ -2028,7 +2028,7 @@ static int near_hit(int m_idx, int *yp, int *xp, int rad) {
 	if (count) { \
 		m_ptr->clone_summoning = clone_summoning; \
 		if (blind) msg_format(Ind, "%s", HEAR); \
-		else msg_format(Ind, "%^s mysteriously summons %s!", m_name, SEE); \
+		else msg_format(Ind, "%^s calls %s!", m_name, SEE); \
 	} else msg_format(Ind, "%^s tries to use a power, but fails.", m_name);
 #endif
 
@@ -2615,8 +2615,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_ACID */
 	case RF4_OFFSET + 8:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes acid for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with acid for", m_name);
 		breath(Ind, m_idx, GF_ACID, ((eff_m_hp / 3) > 1200 ? 1200 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_ACID);
 		break;
@@ -2624,8 +2624,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_ELEC */
 	case RF4_OFFSET + 9:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes lightning for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with lightning for", m_name);
 		breath(Ind, m_idx, GF_ELEC, ((eff_m_hp / 3) > 1200 ? 1200 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_ELEC);
 		break;
@@ -2633,8 +2633,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_FIRE */
 	case RF4_OFFSET + 10:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes fire for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with fire for", m_name);
 		breath(Ind, m_idx, GF_FIRE, ((eff_m_hp / 3) > 1200 ? 1200 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_FIRE);
 		break;
@@ -2642,8 +2642,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_COLD */
 	case RF4_OFFSET + 11:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes frost for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with cryo gas for", m_name);
 		breath(Ind, m_idx, GF_COLD, ((eff_m_hp / 3) > 1200 ? 1200 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_COLD);
 		break;
@@ -2651,8 +2651,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_POIS */
 	case RF4_OFFSET + 12:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes gas for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with poison gas for", m_name);
 		breath(Ind, m_idx, GF_POIS, ((eff_m_hp / 3) > 800 ? 800 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -2660,8 +2660,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_NETH */
 	case RF4_OFFSET + 13:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes radiation for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with radiation for", m_name);
 		breath(Ind, m_idx, GF_NETHER, ((eff_m_hp / 6) > 550 ? 550 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -2669,8 +2669,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_LITE */
 	case RF4_OFFSET + 14:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes light for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a flash of light for", m_name);
 		breath(Ind, m_idx, GF_LITE, ((eff_m_hp / 6) > 400 ? 400 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_LITE);
 		break;
@@ -2678,8 +2678,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_DARK */
 	case RF4_OFFSET + 15:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes darkness for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with thick smoke for", m_name);
 		breath(Ind, m_idx, GF_DARK, ((eff_m_hp / 6) > 400 ? 400 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DARK);
 		break;
@@ -2687,8 +2687,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_CONF */
 	case RF4_OFFSET + 16:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes confusion for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with stun gas for", m_name);
 		breath(Ind, m_idx, GF_CONFUSION, ((eff_m_hp / 6) > 400 ? 400 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_CONF);
 		break;
@@ -2696,8 +2696,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_SOUN */
 	case RF4_OFFSET + 17:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes sound for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with terrible noise for", m_name);
 		breath(Ind, m_idx, GF_SOUND, ((eff_m_hp / 6) > 400 ? 400 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_SOUND);
 		break;
@@ -2705,8 +2705,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_CHAO */
 	case RF4_OFFSET + 18:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes plasma for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with plasma for", m_name);
 		breath(Ind, m_idx, GF_CHAOS, ((eff_m_hp / 6) > 600 ? 600 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 		break;
@@ -2714,8 +2714,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_DISE */
 	case RF4_OFFSET + 19:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes disruptor fire for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with disruptor fire for", m_name);
 		breath(Ind, m_idx, GF_DISENCHANT, ((eff_m_hp / 6) > 500 ? 500 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -2723,8 +2723,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_NEXU */
 	case RF4_OFFSET + 20:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes pulse for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a pulse wave for", m_name);
 		breath(Ind, m_idx, GF_NEXUS, ((eff_m_hp / 3) > 250 ? 250 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NEXUS);
 		break;
@@ -2732,8 +2732,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_TIME */
 	case RF4_OFFSET + 21:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes time for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a stasis wave for", m_name);
 		breath(Ind, m_idx, GF_TIME, ((eff_m_hp / 3) > 150 ? 150 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_TIME);
 		break;
@@ -2741,24 +2741,24 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_INER */
 	case RF4_OFFSET + 22:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes inertia for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with sticky glue for", m_name);
 		breath(Ind, m_idx, GF_INERTIA, ((eff_m_hp / 6) > 200 ? 200 : (eff_m_hp / 6)), y, x, srad);
 		break;
 
 	/* RF4_BR_GRAV */
 	case RF4_OFFSET + 23:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes gravity for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a gravity wave for", m_name);
 		breath(Ind, m_idx, GF_GRAVITY, ((eff_m_hp / 3) > 150 ? 150 : (eff_m_hp / 3)), y, x, srad);
 		break;
 
 	/* RF4_BR_SHAR */
 	case RF4_OFFSET + 24:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes shards for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with shrapnel for", m_name);
 		breath(Ind, m_idx, GF_SHARDS, ((eff_m_hp / 6) > 400 ? 400 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_SHARD);
 		break;
@@ -2766,8 +2766,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_PLAS */
 	case RF4_OFFSET + 25:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes plasma for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with plasma for", m_name);
 		breath(Ind, m_idx, GF_PLASMA, ((eff_m_hp / 6) > 150 ? 150 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_FIRE);
 		update_smart_learn(Ind, m_idx, DRS_ELEC);
@@ -2776,16 +2776,16 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_WALL */
 	case RF4_OFFSET + 26:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes force for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a shockwave for", m_name);
 		breath(Ind, m_idx, GF_FORCE, ((eff_m_hp / 6) > 200 ? 200 : (eff_m_hp / 6)), y, x, srad);
 		break;
 
 	/* RF4_BR_MANA */
 	case RF4_OFFSET + 27:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes energy for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with pure energy for", m_name);
 		breath(Ind, m_idx, GF_MANA, ((eff_m_hp / 3) > 350 ? 350 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -2794,8 +2794,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_DISI */
 	case RF4_OFFSET + 28:
 		if (!local) disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes disintegration for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a disintegration beam for", m_name);
 		/* Disintegration may cause friendly-fire instant wipe on weak monsters */
 		breath_ff(Ind, m_idx, GF_DISINTEGRATE, ((eff_m_hp / 3) > 300 ? 300 : (eff_m_hp / 3)), y, x, srad);
 		break;
@@ -2804,8 +2804,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF4_BR_NUKE */
 	case RF4_OFFSET + 29:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes toxic waste for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with toxic waste for", m_name);
 		breath(Ind, m_idx, GF_NUKE, ((eff_m_hp / 3) > 800 ? 800 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -2841,7 +2841,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an acid ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws an acid grenade of", m_name);
 		ball(Ind, m_idx, GF_ACID, randint(rlev * 3) + 15, y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_ACID);
 		break;
@@ -2851,7 +2851,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a lightning ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws an ion grenade of", m_name);
 		ball(Ind, m_idx, GF_ELEC, randint(rlev * 3 / 2) + 8, y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_ELEC);
 		break;
@@ -2861,7 +2861,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a fire ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a fire grenade of", m_name);
 		ball(Ind, m_idx, GF_FIRE, randint(rlev * 7 / 2) + 10, y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_FIRE);
 		break;
@@ -2871,7 +2871,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a frost ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a cryo grenade of", m_name);
 		ball(Ind, m_idx, GF_COLD, randint(rlev * 2) + 10, y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_COLD);
 		break;
@@ -2881,7 +2881,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a stinking cloud for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a gas grenade for", m_name);
 		ball(Ind, m_idx, GF_POIS, damroll(12, 2), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -2891,7 +2891,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a radiation ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a radiation grenade of", m_name);
 		ball(Ind, m_idx, GF_NETHER, (50 + damroll(10, 10) + rlev * 4), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -2912,7 +2912,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles powerfully.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes an energy storm for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a thermal detonator for", m_name);
 		ball(Ind, m_idx, GF_MANA, (rlev * 5) + damroll(10, 10), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -2922,7 +2922,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles powerfully.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes a darkness storm for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a smoke bomb for", m_name);
 		ball(Ind, m_idx, GF_DARK, (rlev * 5) + damroll(10, 10), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DARK);
 		break;
@@ -2937,7 +2937,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 			disturb(Ind, 1, 0);
 
 			/* Basic message */
-			msg_format(Ind, "%^s draws psychic energy from you!", m_name);
+			msg_format(Ind, "%^s drains your energy!", m_name);
 
 			/* Attack power */
 			//r1 = (randint(rlev * 2) + randint(3) + rlev + 10) / 4; //lv3 j: 4, lv10 m: 8, lv24 W: 15, lv40 e: 23, lv62 G: 34, lv86 U: 46
@@ -3085,9 +3085,9 @@ bool make_attack_spell(int Ind, int m_idx) {
 			dam = damroll(10, 15);
 			if (blind) msg_format(Ind, "%^s mumbles loudly.", m_name);
 #ifdef SHOW_CURSE_DAMAGE
-			else if (!res) msg_format(Ind, "%^s points at you, incanting terribly for \377%c%d \377wdamage!", m_name, damcol, dam);
+			else if (!res) msg_format(Ind, "%^s fires something nasty at you for \377%c%d \377wdamage!", m_name, damcol, dam);
 #endif
-			else msg_format(Ind, "%^s points at you, incanting terribly!", m_name);
+			else msg_format(Ind, "%^s fires something nasty at you!", m_name);
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
 			if (p_ptr->sfx_monsterattack) sound(Ind, "curse", NULL, SFX_TYPE_MON_SPELL, FALSE);
@@ -3106,11 +3106,11 @@ bool make_attack_spell(int Ind, int m_idx) {
 		/* RF5_CAUSE_4 */
 		else {
 			dam = damroll(power / 4, 15); //was 15d15
-			if (blind) msg_format(Ind, "%^s screams the word 'DIE!'", m_name);
+			if (blind) msg_format(Ind, "%^s shouts 'DIE!'", m_name);
 #ifdef SHOW_CURSE_DAMAGE
-			else if (!res) msg_format(Ind, "%^s points at you, screaming the word 'DIE' for \377%c%d \377wdamage!", m_name, damcol, dam);
+			else if (!res) msg_format(Ind, "%^s points at you and shouts 'DIE' for \377%c%d \377wdamage!", m_name, damcol, dam);
 #endif
-			else msg_format(Ind, "%^s points at you, screaming the word 'DIE'!", m_name);
+			else msg_format(Ind, "%^s points at you and shouts 'DIE'!", m_name);
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
 			if (p_ptr->sfx_monsterattack) sound(Ind, "curse", NULL, SFX_TYPE_MON_SPELL, FALSE);
@@ -3133,7 +3133,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a bolt of component code of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a bolt of shrapnel of", m_name);
 		bolt(Ind, m_idx, GF_CODE, damroll(8, 8) + rlev, SFX_BOLT_MAGIC);
 		break;
 
@@ -3142,7 +3142,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a ball of radiation of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a radiation grenade of", m_name);
 		ball(Ind, m_idx, GF_NUKE, (rlev * 3 + damroll(10, 6)), y, x, 2);
 		update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -3152,7 +3152,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles frighteningly.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes raw plasma for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a plasma charge for", m_name);
 		ball(Ind, m_idx, GF_CHAOS, (rlev * 4) + damroll(10, 10), y, x, 4);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 		break;
@@ -3162,7 +3162,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an acid bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires an acid bolt of", m_name);
 		bolt(Ind, m_idx, GF_ACID, damroll(7, 8) + (rlev / 3), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_ACID);
 		break;
@@ -3172,7 +3172,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a lightning bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a lightning bolt of", m_name);
 		bolt(Ind, m_idx, GF_ELEC, damroll(4, 8) + (rlev / 3), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_ELEC);
 		break;
@@ -3182,7 +3182,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a fire bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a fire bolt of", m_name);
 		bolt(Ind, m_idx, GF_FIRE, damroll(9, 8) + (rlev / 3), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_FIRE);
 		break;
@@ -3192,7 +3192,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a frost bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a cryo bolt of", m_name);
 		bolt(Ind, m_idx, GF_COLD, damroll(6, 8) + (rlev / 3), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_COLD);
 		break;
@@ -3202,7 +3202,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a poison bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a poison bolt of", m_name);
 		bolt(Ind, m_idx, GF_POIS, damroll(10, 10) + (rlev), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -3212,7 +3212,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a radiation bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a radiation bolt of", m_name);
 		bolt(Ind, m_idx, GF_NETHER, 30 + damroll(5, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -3222,7 +3222,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a water bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a water bolt of", m_name);
 		bolt(Ind, m_idx, GF_WATER, damroll(10, 10) + (rlev), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_WATER);
 		break;
@@ -3232,7 +3232,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an energy bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires an energy bolt of", m_name);
 		bolt(Ind, m_idx, GF_MANA, randint(rlev * 7 / 2) + 50, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -3242,7 +3242,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a plasma bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a plasma bolt of", m_name);
 		bolt(Ind, m_idx, GF_PLASMA, 10 + damroll(8, 7) + (rlev), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_FIRE);
 		update_smart_learn(Ind, m_idx, DRS_ELEC);
@@ -3253,7 +3253,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an ice bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires an ice bolt of", m_name);
 		bolt(Ind, m_idx, GF_ICE, damroll(6, 6) + (rlev), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_SHARD);
 		update_smart_learn(Ind, m_idx, DRS_COLD);
@@ -3264,7 +3264,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an energy dart of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires an energy dart of", m_name);
 		/* Hack: Tone down low-level sparkling vermin clones early on (note: Sparkling adds +10 to rlev) */
 		if (m_ptr->ego == 19 && rlev < 9 + 10) bolt(Ind, m_idx, GF_MISSILE, damroll(2, 2) + ((rlev - 10) / 2), SFX_BOLT_MAGIC);
 		else /* normal default: */
@@ -3276,7 +3276,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_print(Ind, "You hear scary noises.");
-		else msg_format(Ind, "%^s casts a fearful illusion.", m_name);
+		else msg_format(Ind, "%^s projects a frightening hologram.", m_name);
 		if (p_ptr->resist_fear)
 			msg_print(Ind, "You refuse to be frightened.");
 		else if (rand_int(100) < p_ptr->skill_sav)
@@ -3305,7 +3305,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 	case RF5_OFFSET + 29:
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s mumbles, and you hear puzzling noises.", m_name);
+		if (blind) msg_format(Ind, "%^s mumbles, and you hear strange noises.", m_name);
 		else msg_format(Ind, "%^s creates a mesmerising illusion.", m_name);
 		if (p_ptr->resist_conf)
 			msg_print(Ind, "You disbelieve the feeble power.");
@@ -3382,7 +3382,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 	case RF6_OFFSET + 1:
 		// if (!direct) break;	/* allow it over wall, or not..? */
 		disturb(Ind, 1, 0);
-		msg_format(Ind, "%^s invokes the Hand of Doom!", m_name);
+		msg_format(Ind, "%^s crushes you from a distance!", m_name);
 		if (rand_int(100) < p_ptr->skill_sav)
 			msg_print(Ind, "You resist the effects!");
 		else {
@@ -3503,12 +3503,12 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		/* No teleporting within no-tele vaults and such */
 		if (zcave[oy][ox].info & CAVE_STCK) {
-			//msg_format(Ind, "%^s fails to blink.", m_name);
+			//msg_format(Ind, "%^s fails to jump away.", m_name);
 			break;
 		}
 
 		/* if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to blink.", m_name);
+			msg_format(Ind, "%^s fails to jump away.", m_name);
 			break;
 		} */
 
@@ -3518,7 +3518,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (teleport_away(m_idx, 10) && visible) {
 			//disturb(Ind, 1, 0);
 			if (blind) msg_print(Ind, "You hear something blink away.");
-			else msg_format(Ind, "%^s blinks away.", m_name);
+			else msg_format(Ind, "%^s jumps away.", m_name);
 #ifdef USE_SOUND_2010
 			/* redudant: already done in teleport_away()
 			sound_near_monster(m_idx, "blink", NULL, SFX_TYPE_MON_SPELL);
@@ -3535,12 +3535,12 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		/* No teleporting within no-tele vaults and such */
 		if (zcave[oy][ox].info & CAVE_STCK) {
-			//msg_format(Ind, "%^s fails to teleport.", m_name);
+			//msg_format(Ind, "%^s fails to escape.", m_name);
 			break;
 		}
 
 		/* if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to teleport.", m_name);
+			msg_format(Ind, "%^s fails to escape.", m_name);
 			break;
 		} */
 
@@ -3578,28 +3578,28 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		/* No teleporting within no-tele vaults and such */
 		if ((zcave[oy][ox].info & CAVE_STCK) || (zcave[y][x].info & CAVE_STCK)) {
-			msg_format(Ind, "%^s fails to command you to return.", m_name);
+			msg_format(Ind, "%^s fails to drag you back.", m_name);
 			break;
 		}
 
 		/*if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to command you to return.", m_name);
+			msg_format(Ind, "%^s fails to drag you back.", m_name);
 			break;
 		} */
 		disturb(Ind, 1, 0);
 		if (m_ptr->r_idx == RI_ZU_AON) { /* Hack: Can always TELE_TO */
 			stop_shooting_till_kill(Ind);
-			msg_format(Ind, "%^s commands you to return.", m_name);
+			msg_format(Ind, "%^s drags you back.", m_name);
 			teleport_player_to(Ind, m_ptr->fy, m_ptr->fx, TRUE);
 		} else {
 			if (p_ptr->res_tele) chance >>= 1;
 			/* Hack -- duplicated check to avoid silly message. A bit annoying that check_st_anchor..() is called twice in the process..pft */
 			if (p_ptr->anti_tele || check_st_anchor2(wpos, p_ptr->py, p_ptr->px, m_ptr->fy, m_ptr->fx) || magik(chance)) {
-				msg_format(Ind, "%^s commands you to return, but you don't care.", m_name);
+				msg_format(Ind, "%^s tries to drag you back, but you hold on.", m_name);
 				break;
 			}
 			stop_shooting_till_kill(Ind);
-			msg_format(Ind, "%^s commands you to return.", m_name);
+			msg_format(Ind, "%^s drags you back.", m_name);
 			teleport_player_to(Ind, m_ptr->fy, m_ptr->fx, FALSE);
 		}
 		break;
@@ -3620,7 +3620,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		}
 
 		/*if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to teleport you away.", m_name);
+			msg_format(Ind, "%^s fails to throw you away.", m_name);
 			break;
 		}*/
 
@@ -3651,13 +3651,13 @@ bool make_attack_spell(int Ind, int m_idx) {
 		}
 
 		/* if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to teleport you away.", m_name);
+			msg_format(Ind, "%^s fails to throw you away.", m_name);
 			break;
 		} */
 
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles strangely.", m_name);
-		else msg_format(Ind, "%^s gestures at your feet.", m_name);
+		else msg_format(Ind, "%^s points at your feet.", m_name);
 		if (p_ptr->resist_nexus)
 			msg_print(Ind, "You are unaffected!");
 		else if (rand_int(100) < p_ptr->skill_sav)
@@ -3687,7 +3687,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		else msg_format(Ind, "%^s gestures in shadow.", m_name);
+		else msg_format(Ind, "%^s turns off the lights.", m_name);
 		(void)unlite_area(Ind, FALSE, 0, 3);
 		break;
 
@@ -3702,7 +3702,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF6_FORGET */
 	case RF6_OFFSET + 14:
 		disturb(Ind, 1, 0);
-		msg_format(Ind, "%^s tries to blank your mind.", m_name);
+		msg_format(Ind, "%^s tries to wipe your memory.", m_name);
 #ifdef USE_SOUND_2010
 		/* should be ok to just abuse the insanity sfx for this? */
 		sound(Ind, "insanity", NULL, SFX_TYPE_MON_SPELL, TRUE);
@@ -3750,7 +3750,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (m_ptr->r_idx == RI_OREMORJ) {
 			if (summon_cyber(Ind, s_clone, clone_summoning)) {
 				if (blind) msg_print(Ind, "You hear heavy steps nearby.");
-				else msg_format(Ind, "%^s mysteriously summons greater Imperials!", m_name);
+				else msg_format(Ind, "%^s calls greater Imperials!", m_name);
 				m_ptr->clone_summoning = clone_summoning;
 			} else if (blind) msg_format(Ind, "%^s mumbles.", m_name);
 			break;
@@ -3923,7 +3923,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disruptor fire bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a disruptor bolt of", m_name);
 		bolt(Ind, m_idx, GF_DISENCHANT, 25 + damroll(4, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -3933,7 +3933,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disruptor fire ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a disruptor grenade of", m_name);
 		ball(Ind, m_idx, GF_DISENCHANT, (40 + damroll(6, 10) + rlev * 4), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -3977,7 +3977,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a light ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a flash grenade of", m_name);
 		ball(Ind, m_idx, GF_LITE, (10 + damroll(6, 10) + rlev), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_LITE);
 		break;
@@ -3987,7 +3987,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a force bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a shock bolt of", m_name);
 		bolt(Ind, m_idx, GF_FORCE, 25 + damroll(4, 5) + (rlev * 2) / 2, SFX_BOLT_MAGIC);
 		//update_smart_learn(Ind, m_idx, DRS_SOUND); --not exactly it
 		break;
@@ -3997,7 +3997,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts baradium fire of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a baradium charge of", m_name);
 		ball(Ind, m_idx, GF_HELLFIRE, (70 + damroll(10, 10) + rlev * 2), y, x, srad);
 		//update_smart_learn(Ind, m_idx, DRS_HELLFIRE); -- doesn't exist
 		break;
@@ -4007,7 +4007,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a bolt of light of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a bolt of light of", m_name);
 		bolt(Ind, m_idx, GF_LITE, 1 + damroll(1 + rlev / 3, 1 + rlev / 4), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_LITE);
 		break;
@@ -4017,7 +4017,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a darkness bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a dark bolt of", m_name);
 		bolt(Ind, m_idx, GF_DARK, 1 + damroll(1 + rlev / 3, 1 + rlev / 4), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_DARK);
 		break;
@@ -4031,8 +4031,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		else msg_format(Ind, "%^s dispels you for \377%c%d \377wdamage.", m_name, damcol, dam);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s dispels you for", m_name);
+		else msg_format(Ind, "%^s shocks you for \377%c%d \377wdamage.", m_name, damcol, dam);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s shocks you for", m_name);
 		take_hit(Ind, dam, ddesc, -m_idx);
 
 #ifdef USE_SOUND_2010
@@ -4051,7 +4051,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts toxic moisture for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s sprays toxic waste for", m_name);
 		ball(Ind, m_idx, GF_WATERPOISON, damroll(12, 2), y, x, srad);
 		//update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -4061,7 +4061,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts icy toxic moisture for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s sprays icy toxic waste for", m_name);
 		ball(Ind, m_idx, GF_ICEPOISON, damroll(12, 2), y, x, srad);
 		//update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -4071,7 +4071,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a plasma bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a plasma bolt of", m_name);
 		bolt(Ind, m_idx, GF_CHAOS, 30 + damroll(5, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 
@@ -4085,7 +4085,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
 		else msg_format(Ind, "%^s drains your life for \377%c%d \377wdamage.", m_name, damcol, dam);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s drains your life you for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s drains your life for", m_name);
 		take_hit(Ind, dam, ddesc, -m_idx);
 
 #ifdef USE_SOUND_2010
@@ -4109,7 +4109,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a psi bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s attacks your mind for", m_name);
 		grid_bolt(Ind, m_idx, GF_PSI, 30 + damroll(5, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		//update_smart_learn(Ind, m_idx, DRS_PSI);
 		break;
@@ -4117,8 +4117,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF0_BR_ICE */
 	case RF0_OFFSET + 24:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes ice for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with ice for", m_name);
 		breath(Ind, m_idx, GF_ICE, ((eff_m_hp / 6) > 500 ? 500 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_SHARD);
 		update_smart_learn(Ind, m_idx, DRS_COLD);
@@ -4127,8 +4127,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 	/* RF0_BR_WATER */
 	case RF0_OFFSET + 25:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes water for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with water for", m_name);
 		breath(Ind, m_idx, GF_WATER, ((eff_m_hp / 5) > 300 ? 300 : (eff_m_hp / 5)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_WATER);
 		break;
@@ -4225,19 +4225,19 @@ bool make_attack_spell(int Ind, int m_idx) {
 	case RF0_OFFSET + 27:
 		/* No teleporting within no-tele vaults and such */
 		if (zcave[oy][ox].info & CAVE_STCK) {
-			//msg_format(Ind, "%^s fails to blink.", m_name);
+			//msg_format(Ind, "%^s fails to jump away.", m_name);
 			break;
 		}
 
 		/* if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to blink.", m_name);
+			msg_format(Ind, "%^s fails to jump away.", m_name);
 			break;
 		} */
 
 		if (teleport_away(m_idx, 10) && visible) {
 			//disturb(Ind, 1, 0);
 			if (blind) msg_print(Ind, "You hear something blink away.");
-			else msg_format(Ind, "%^s blinks away.", m_name);
+			else msg_format(Ind, "%^s jumps away.", m_name);
 #ifdef USE_SOUND_2010
 			/* redudant: already done in teleport_away()
 			sound_near_monster(m_idx, "blink", NULL, SFX_TYPE_MON_SPELL);
@@ -4250,12 +4250,12 @@ bool make_attack_spell(int Ind, int m_idx) {
 	case RF0_OFFSET + 28:
 		/* No teleporting within no-tele vaults and such */
 		if (zcave[oy][ox].info & CAVE_STCK) {
-			//msg_format(Ind, "%^s fails to teleport.", m_name);
+			//msg_format(Ind, "%^s fails to escape.", m_name);
 			break;
 		}
 
 		/* if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to teleport.", m_name);
+			msg_format(Ind, "%^s fails to escape.", m_name);
 			break;
 		} */
 
@@ -4859,8 +4859,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_ACID */
 	case RF4_OFFSET + 8:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes acid for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with acid for", m_name);
 		breath(Ind, m_idx, GF_ACID, ((m_ptr->hp / 3) > 1200 ? 1200 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_ACID);
 		break;
@@ -4868,8 +4868,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_ELEC */
 	case RF4_OFFSET + 9:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes lightning for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with lightning for", m_name);
 		breath(Ind, m_idx, GF_ELEC, ((m_ptr->hp / 3) > 1200 ? 1200 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_ELEC);
 		break;
@@ -4877,8 +4877,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_FIRE */
 	case RF4_OFFSET + 10:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes fire for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with fire for", m_name);
 		breath(Ind, m_idx, GF_FIRE, ((m_ptr->hp / 3) > 1200 ? 1200 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_FIRE);
 		break;
@@ -4886,8 +4886,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_COLD */
 	case RF4_OFFSET + 11:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes frost for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with cryo gas for", m_name);
 		breath(Ind, m_idx, GF_COLD, ((m_ptr->hp / 3) > 1200 ? 1200 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_COLD);
 		break;
@@ -4895,8 +4895,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_POIS */
 	case RF4_OFFSET + 12:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes gas for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with poison gas for", m_name);
 		breath(Ind, m_idx, GF_POIS, ((m_ptr->hp / 3) > 800 ? 800 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -4904,8 +4904,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_NETH */
 	case RF4_OFFSET + 13:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes radiation for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with radiation for", m_name);
 		breath(Ind, m_idx, GF_NETHER, ((m_ptr->hp / 6) > 550 ? 550 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -4913,8 +4913,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_LITE */
 	case RF4_OFFSET + 14:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes light for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a flash of light for", m_name);
 		breath(Ind, m_idx, GF_LITE, ((m_ptr->hp / 6) > 400 ? 400 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_LITE);
 		break;
@@ -4922,8 +4922,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_DARK */
 	case RF4_OFFSET + 15:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes darkness for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with thick smoke for", m_name);
 		breath(Ind, m_idx, GF_DARK, ((m_ptr->hp / 6) > 400 ? 400 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DARK);
 		break;
@@ -4931,8 +4931,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_CONF */
 	case RF4_OFFSET + 16:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes confusion for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with stun gas for", m_name);
 		breath(Ind, m_idx, GF_CONFUSION, ((m_ptr->hp / 6) > 400 ? 400 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_CONF);
 		break;
@@ -4940,8 +4940,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_SOUN */
 	case RF4_OFFSET + 17:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes sound for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with terrible noise for", m_name);
 		breath(Ind, m_idx, GF_SOUND, ((m_ptr->hp / 6) > 400 ? 400 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_SOUND);
 		break;
@@ -4949,8 +4949,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_CHAO */
 	case RF4_OFFSET + 18:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes plasma for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with plasma for", m_name);
 		breath(Ind, m_idx, GF_CHAOS, ((m_ptr->hp / 6) > 600 ? 600 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 		break;
@@ -4958,8 +4958,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_DISE */
 	case RF4_OFFSET + 19:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes disruptor fire for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with disruptor fire for", m_name);
 		breath(Ind, m_idx, GF_DISENCHANT, ((m_ptr->hp / 6) > 500 ? 500 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -4967,8 +4967,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_NEXU */
 	case RF4_OFFSET + 20:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes pulse for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a pulse wave for", m_name);
 		breath(Ind, m_idx, GF_NEXUS, ((m_ptr->hp / 3) > 250 ? 250 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NEXUS);
 		break;
@@ -4976,8 +4976,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_TIME */
 	case RF4_OFFSET + 21:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes time for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a stasis wave for", m_name);
 		breath(Ind, m_idx, GF_TIME, ((m_ptr->hp / 3) > 150 ? 150 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_TIME);
 		break;
@@ -4985,24 +4985,24 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_INER */
 	case RF4_OFFSET + 22:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes inertia for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with sticky glue for", m_name);
 		breath(Ind, m_idx, GF_INERTIA, ((m_ptr->hp / 6) > 200 ? 200 : (m_ptr->hp / 6)), y, x, srad);
 		break;
 
 	/* RF4_BR_GRAV */
 	case RF4_OFFSET + 23:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes gravity for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a gravity wave for", m_name);
 		breath(Ind, m_idx, GF_GRAVITY, ((m_ptr->hp / 3) > 150 ? 150 : (m_ptr->hp / 3)), y, x, srad);
 		break;
 
 	/* RF4_BR_SHAR */
 	case RF4_OFFSET + 24:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes shards for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with shrapnel for", m_name);
 		breath(Ind, m_idx, GF_SHARDS, ((m_ptr->hp / 6) > 400 ? 400 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_SHARD);
 		break;
@@ -5010,8 +5010,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_PLAS */
 	case RF4_OFFSET + 25:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes plasma for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with plasma for", m_name);
 		breath(Ind, m_idx, GF_PLASMA, ((m_ptr->hp / 6) > 150 ? 150 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_FIRE);
 		update_smart_learn(Ind, m_idx, DRS_ELEC);
@@ -5020,16 +5020,16 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_WALL */
 	case RF4_OFFSET + 26:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes force for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a shockwave for", m_name);
 		breath(Ind, m_idx, GF_FORCE, ((m_ptr->hp / 6) > 200 ? 200 : (m_ptr->hp / 6)), y, x, srad);
 		break;
 
 	/* RF4_BR_MANA */
 	case RF4_OFFSET + 27:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes energy for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with pure energy for", m_name);
 		breath(Ind, m_idx, GF_MANA, ((m_ptr->hp / 3) > 350 ? 350 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -5038,8 +5038,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_DISI */
 	case RF4_OFFSET + 28:
 		if (!local) disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes disintegration for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with a disintegration beam for", m_name);
 		breath(Ind, m_idx, GF_DISINTEGRATE, ((m_ptr->hp / 3) > 300 ? 300 : (m_ptr->hp / 3)), y, x, srad);
 		break;
 
@@ -5047,8 +5047,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF4_BR_NUKE */
 	case RF4_OFFSET + 29:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes toxic waste for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with toxic waste for", m_name);
 		breath(Ind, m_idx, GF_NUKE, ((m_ptr->hp / 3) > 800 ? 800 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -5084,7 +5084,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an acid ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws an acid grenade of", m_name);
 		ball(Ind, m_idx, GF_ACID, randint(rlev * 3) + 15, y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_ACID);
 		break;
@@ -5094,7 +5094,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a lightning ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws an ion grenade of", m_name);
 		ball(Ind, m_idx, GF_ELEC, randint(rlev * 3 / 2) + 8, y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_ELEC);
 		break;
@@ -5104,7 +5104,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a fire ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a fire grenade of", m_name);
 		ball(Ind, m_idx, GF_FIRE, randint(rlev * 7 / 2) + 10, y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_FIRE);
 		break;
@@ -5114,7 +5114,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a frost ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a cryo grenade of", m_name);
 		ball(Ind, m_idx, GF_COLD, randint(rlev * 2) + 10, y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_COLD);
 		break;
@@ -5124,7 +5124,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a stinking cloud for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a gas grenade for", m_name);
 		ball(Ind, m_idx, GF_POIS, damroll(12, 2), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -5134,7 +5134,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a radiation ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a radiation grenade of", m_name);
 		ball(Ind, m_idx, GF_NETHER, (50 + damroll(10, 10) + rlev * 4), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -5155,7 +5155,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles powerfully.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes an energy storm for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a thermal detonator for", m_name);
 		ball(Ind, m_idx, GF_MANA, (rlev * 5) + damroll(10, 10), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -5165,7 +5165,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles powerfully.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes a darkness storm for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a smoke bomb for", m_name);
 		ball(Ind, m_idx, GF_DARK, (rlev * 5) + damroll(10, 10), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DARK);
 		break;
@@ -5180,7 +5180,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 			disturb(Ind, 1, 0);
 
 			/* Basic message */
-			msg_format(Ind, "%^s draws psychic energy from you!", m_name);
+			msg_format(Ind, "%^s drains your energy!", m_name);
 
 			/* Attack power */
 			//r1 = (randint(rlev * 2) + randint(3) + rlev + 10) / 4; //lv3 j: 4, lv10 m: 8, lv24 W: 15, lv40 e: 23, lv62 G: 34, lv86 U: 46
@@ -5327,9 +5327,9 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 			dam = damroll(10, 15);
 			if (blind) msg_format(Ind, "%^s mumbles loudly.", m_name);
 #ifdef SHOW_CURSE_DAMAGE
-			else if (!res) msg_format(Ind, "%^s points at you, incanting terribly for \377%c%d \377wdamage!", m_name, damcol, dam);
+			else if (!res) msg_format(Ind, "%^s fires something nasty at you for \377%c%d \377wdamage!", m_name, damcol, dam);
 #endif
-			else msg_format(Ind, "%^s points at you, incanting terribly!", m_name);
+			else msg_format(Ind, "%^s fires something nasty at you!", m_name);
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
 			if (p_ptr->sfx_monsterattack) sound(Ind, "curse", NULL, SFX_TYPE_MON_SPELL, FALSE);
@@ -5348,11 +5348,11 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		/* RF5_CAUSE_4 */
 		else {
 			dam = damroll(power / 4, 15); //was 15d15
-			if (blind) msg_format(Ind, "%^s screams the word 'DIE!'", m_name);
+			if (blind) msg_format(Ind, "%^s shouts 'DIE!'", m_name);
 #ifdef SHOW_CURSE_DAMAGE
-			else if (!res) msg_format(Ind, "%^s points at you, screaming the word 'DIE' for \377%c%d \377wdamage!", m_name, damcol, dam);
+			else if (!res) msg_format(Ind, "%^s points at you and shouts 'DIE' for \377%c%d \377wdamage!", m_name, damcol, dam);
 #endif
-			else msg_format(Ind, "%^s points at you, screaming the word 'DIE'!", m_name);
+			else msg_format(Ind, "%^s points at you and shouts 'DIE'!", m_name);
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
 			if (p_ptr->sfx_monsterattack) sound(Ind, "curse", NULL, SFX_TYPE_MON_SPELL, FALSE);
@@ -5379,7 +5379,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a ball of radiation of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a radiation grenade of", m_name);
 		ball(Ind, m_idx, GF_NUKE, (rlev * 3 + damroll(10, 6)), y, x, 2);
 		update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -5389,7 +5389,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles frighteningly.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes raw plasma for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a plasma charge for", m_name);
 		ball(Ind, m_idx, GF_CHAOS, (rlev * 4) + damroll(10, 10), y, x, 4);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 		break;
@@ -5399,7 +5399,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an acid bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires an acid bolt of", m_name);
 		bolt(Ind, m_idx, GF_ACID, damroll(7, 8) + (rlev / 3), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_ACID);
 		break;
@@ -5409,7 +5409,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a lightning bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a lightning bolt of", m_name);
 		bolt(Ind, m_idx, GF_ELEC, damroll(4, 8) + (rlev / 3), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_ELEC);
 		break;
@@ -5419,7 +5419,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a fire bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a fire bolt of", m_name);
 		bolt(Ind, m_idx, GF_FIRE, damroll(9, 8) + (rlev / 3), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_FIRE);
 		break;
@@ -5429,7 +5429,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a frost bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a cryo bolt of", m_name);
 		bolt(Ind, m_idx, GF_COLD, damroll(6, 8) + (rlev / 3), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_COLD);
 		break;
@@ -5439,7 +5439,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a poison bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a poison bolt of", m_name);
 		bolt(Ind, m_idx, GF_POIS, damroll(10, 10) + (rlev), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -5449,7 +5449,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a radiation bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a radiation bolt of", m_name);
 		bolt(Ind, m_idx, GF_NETHER, 30 + damroll(5, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -5459,7 +5459,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a water bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a water bolt of", m_name);
 		bolt(Ind, m_idx, GF_WATER, damroll(10, 10) + (rlev), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_WATER);
 		break;
@@ -5469,7 +5469,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an energy bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires an energy bolt of", m_name);
 		bolt(Ind, m_idx, GF_MANA, randint(rlev * 7 / 2) + 50, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -5479,7 +5479,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a plasma bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a plasma bolt of", m_name);
 		bolt(Ind, m_idx, GF_PLASMA, 10 + damroll(8, 7) + (rlev), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_FIRE);
 		update_smart_learn(Ind, m_idx, DRS_ELEC);
@@ -5490,7 +5490,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an ice bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires an ice bolt of", m_name);
 		bolt(Ind, m_idx, GF_ICE, damroll(6, 6) + (rlev), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_SHARD);
 		update_smart_learn(Ind, m_idx, DRS_COLD);
@@ -5501,7 +5501,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an energy dart of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires an energy dart of", m_name);
 		/* Hack: Tone down low-level sparkling vermin clones early on (note: Sparkling adds +10 to rlev) */
 		if (m_ptr->ego == 19 && rlev < 9 + 10) bolt(Ind, m_idx, GF_MISSILE, damroll(2, 2) + ((rlev - 10) / 2), SFX_BOLT_MAGIC);
 		else /* normal default: */
@@ -5513,7 +5513,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_print(Ind, "You hear scary noises.");
-		else msg_format(Ind, "%^s casts a fearful illusion.", m_name);
+		else msg_format(Ind, "%^s projects a frightening hologram.", m_name);
 		if (p_ptr->resist_fear)
 			msg_print(Ind, "You refuse to be frightened.");
 		else if (rand_int(100) < p_ptr->skill_sav)
@@ -5542,7 +5542,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	case RF5_OFFSET + 29:
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s mumbles, and you hear puzzling noises.", m_name);
+		if (blind) msg_format(Ind, "%^s mumbles, and you hear strange noises.", m_name);
 		else msg_format(Ind, "%^s creates a mesmerising illusion.", m_name);
 		if (p_ptr->resist_conf)
 			msg_print(Ind, "You disbelieve the feeble power.");
@@ -5619,7 +5619,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	case RF6_OFFSET + 1:
 		// if (!direct) break;	/* allow it over wall, or not..? */
 		disturb(Ind, 1, 0);
-		msg_format(Ind, "%^s invokes the Hand of Doom!", m_name);
+		msg_format(Ind, "%^s crushes you from a distance!", m_name);
 		if (rand_int(100) < p_ptr->skill_sav)
 			msg_print(Ind, "You resist the effects!");
 		else {
@@ -5740,12 +5740,12 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 
 		/* No teleporting within no-tele vaults and such */
 		if (zcave[oy][ox].info & CAVE_STCK) {
-			//msg_format(Ind, "%^s fails to blink.", m_name);
+			//msg_format(Ind, "%^s fails to jump away.", m_name);
 			break;
 		}
 
 		/* if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to blink.", m_name);
+			msg_format(Ind, "%^s fails to jump away.", m_name);
 			break;
 		} */
 
@@ -5755,7 +5755,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (teleport_away(m_idx, 10) && visible) {
 			//disturb(Ind, 1, 0);
 			if (blind) msg_print(Ind, "You hear something blink away.");
-			else msg_format(Ind, "%^s blinks away.", m_name);
+			else msg_format(Ind, "%^s jumps away.", m_name);
 #ifdef USE_SOUND_2010
 			/* redudant: already done in teleport_away()
 			sound_near_monster(m_idx, "blink", NULL, SFX_TYPE_MON_SPELL);
@@ -5770,12 +5770,12 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 
 		/* No teleporting within no-tele vaults and such */
 		if (zcave[oy][ox].info & CAVE_STCK) {
-			//msg_format(Ind, "%^s fails to teleport.", m_name);
+			//msg_format(Ind, "%^s fails to escape.", m_name);
 			break;
 		}
 
 		/* if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to teleport.", m_name);
+			msg_format(Ind, "%^s fails to escape.", m_name);
 			break;
 		} */
 
@@ -5813,28 +5813,28 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 
 		/* No teleporting within no-tele vaults and such */
 		if ((zcave[oy][ox].info & CAVE_STCK) || (zcave[y][x].info & CAVE_STCK)) {
-			msg_format(Ind, "%^s fails to command you to return.", m_name);
+			msg_format(Ind, "%^s fails to drag you back.", m_name);
 			break;
 		}
 
 		/*if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to command you to return.", m_name);
+			msg_format(Ind, "%^s fails to drag you back.", m_name);
 			break;
 		} */
 		disturb(Ind, 1, 0);
 		if (m_ptr->r_idx == RI_ZU_AON) { /* Hack: Can always TELE_TO */
 			stop_shooting_till_kill(Ind);
-			msg_format(Ind, "%^s commands you to return.", m_name);
+			msg_format(Ind, "%^s drags you back.", m_name);
 			teleport_player_to(Ind, m_ptr->fy, m_ptr->fx, TRUE);
 		} else {
 			if (p_ptr->res_tele) chance >>= 1;
 			/* Hack -- duplicated check to avoid silly message. A bit annoying that check_st_anchor..() is called twice in the process..pft */
 			if (p_ptr->anti_tele || check_st_anchor2(wpos, p_ptr->py, p_ptr->px, m_ptr->fy, m_ptr->fx) || magik(chance)) {
-				msg_format(Ind, "%^s commands you to return, but you don't care.", m_name);
+				msg_format(Ind, "%^s tries to drag you back, but you hold on.", m_name);
 				break;
 			}
 			stop_shooting_till_kill(Ind);
-			msg_format(Ind, "%^s commands you to return.", m_name);
+			msg_format(Ind, "%^s drags you back.", m_name);
 			teleport_player_to(Ind, m_ptr->fy, m_ptr->fx, FALSE);
 		}
 		break;
@@ -5855,7 +5855,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		}
 
 		/*if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to teleport you away.", m_name);
+			msg_format(Ind, "%^s fails to throw you away.", m_name);
 			break;
 		}*/
 
@@ -5886,13 +5886,13 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		}
 
 		/* if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to teleport you away.", m_name);
+			msg_format(Ind, "%^s fails to throw you away.", m_name);
 			break;
 		} */
 
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles strangely.", m_name);
-		else msg_format(Ind, "%^s gestures at your feet.", m_name);
+		else msg_format(Ind, "%^s points at your feet.", m_name);
 		if (p_ptr->resist_nexus)
 			msg_print(Ind, "You are unaffected!");
 		else if (rand_int(100) < p_ptr->skill_sav)
@@ -5922,7 +5922,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		else msg_format(Ind, "%^s gestures in shadow.", m_name);
+		else msg_format(Ind, "%^s turns off the lights.", m_name);
 		(void)unlite_area(Ind, FALSE, 0, 3);
 		break;
 
@@ -5938,7 +5938,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF6_FORGET */
 	case RF6_OFFSET + 14:
 		disturb(Ind, 1, 0);
-		msg_format(Ind, "%^s tries to blank your mind.", m_name);
+		msg_format(Ind, "%^s tries to wipe your memory.", m_name);
 #ifdef USE_SOUND_2010
 		/* should be ok to just abuse the insanity sfx for this? */
 		sound(Ind, "insanity", NULL, SFX_TYPE_MON_SPELL, TRUE);
@@ -5986,7 +5986,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (m_ptr->r_idx == RI_OREMORJ) {
 			if (summon_cyber(Ind, s_clone, clone_summoning)) {
 				if (blind) msg_print(Ind, "You hear heavy steps nearby.");
-				else msg_format(Ind, "%^s mysteriously summons greater Imperials!", m_name);
+				else msg_format(Ind, "%^s calls greater Imperials!", m_name);
 				m_ptr->clone_summoning = clone_summoning;
 			} else if (blind) msg_format(Ind, "%^s mumbles.", m_name);
 			break;
@@ -6159,7 +6159,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disruptor fire bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a disruptor bolt of", m_name);
 		bolt(Ind, m_idx, GF_DISENCHANT, 25 + damroll(4, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -6169,7 +6169,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disruptor fire ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a disruptor grenade of", m_name);
 		ball(Ind, m_idx, GF_DISENCHANT, (40 + damroll(6, 10) + rlev * 4), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -6213,7 +6213,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a light ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a flash grenade of", m_name);
 		ball(Ind, m_idx, GF_LITE, (10 + damroll(6, 10) + rlev), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_LITE);
 		break;
@@ -6223,7 +6223,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a force bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a shock bolt of", m_name);
 		bolt(Ind, m_idx, GF_FORCE, 25 + damroll(4, 5) + (rlev * 2) / 2, SFX_BOLT_MAGIC);
 		//update_smart_learn(Ind, m_idx, DRS_SOUND); --not exactly it
 		break;
@@ -6233,7 +6233,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts baradium fire of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s throws a baradium charge of", m_name);
 		ball(Ind, m_idx, GF_HELLFIRE, (70 + damroll(10, 10) + rlev * 2), y, x, srad);
 		//update_smart_learn(Ind, m_idx, DRS_HELLFIRE); -- doesn't exist
 		break;
@@ -6243,7 +6243,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a bolt of light of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a bolt of light of", m_name);
 		bolt(Ind, m_idx, GF_LITE, 1 + damroll(1 + rlev / 3, 1 + rlev / 4), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_LITE);
 		break;
@@ -6253,7 +6253,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a darkness bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a dark bolt of", m_name);
 		bolt(Ind, m_idx, GF_DARK, 1 + damroll(1 + rlev / 3, 1 + rlev / 4), SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_DARK);
 		break;
@@ -6267,8 +6267,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		else msg_format(Ind, "%^s dispels you for \377%c%d \377wdamage.", m_name, damcol, dam);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s dispels you for", m_name);
+		else msg_format(Ind, "%^s shocks you for \377%c%d \377wdamage.", m_name, damcol, dam);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s shocks you for", m_name);
 		take_hit(Ind, dam, ddesc, -m_idx);
 
 #ifdef USE_SOUND_2010
@@ -6287,7 +6287,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts toxic moisture for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s sprays toxic waste for", m_name);
 		ball(Ind, m_idx, GF_WATERPOISON, damroll(12, 2), y, x, srad);
 		//update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -6297,7 +6297,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts icy toxic moisture for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s sprays icy toxic waste for", m_name);
 		ball(Ind, m_idx, GF_ICEPOISON, damroll(12, 2), y, x, srad);
 		//update_smart_learn(Ind, m_idx, DRS_POIS);
 		break;
@@ -6307,7 +6307,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a plasma bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a plasma bolt of", m_name);
 		bolt(Ind, m_idx, GF_CHAOS, 30 + damroll(5, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 
@@ -6321,7 +6321,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
 		else msg_format(Ind, "%^s drains your life for \377%c%d \377wdamage.", m_name, damcol, dam);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s drains your life you for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s drains your life for", m_name);
 		take_hit(Ind, dam, ddesc, -m_idx);
 
 #ifdef USE_SOUND_2010
@@ -6345,7 +6345,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a psi bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s attacks your mind for", m_name);
 		grid_bolt(Ind, m_idx, GF_PSI, 30 + damroll(5, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		//update_smart_learn(Ind, m_idx, DRS_PSI);
 		break;
@@ -6353,8 +6353,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF0_BR_ICE */
 	case RF0_OFFSET + 24:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes ice for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with ice for", m_name);
 		breath(Ind, m_idx, GF_ICE, ((m_ptr->hp / 6) > 500 ? 500 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_SHARD);
 		update_smart_learn(Ind, m_idx, DRS_COLD);
@@ -6363,8 +6363,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	/* RF0_BR_WATER */
 	case RF0_OFFSET + 25:
 		disturb(Ind, 1, 0);
-		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes water for", m_name);
+		if (blind) msg_format(Ind, "%^s makes a deep, dangerous sound.", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s blasts you with water for", m_name);
 		breath(Ind, m_idx, GF_WATER, ((m_ptr->hp / 5) > 300 ? 300 : (m_ptr->hp / 5)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_WATER);
 		break;
@@ -6461,19 +6461,19 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	case RF0_OFFSET + 27:
 		/* No teleporting within no-tele vaults and such */
 		if (zcave[oy][ox].info & CAVE_STCK) {
-			//msg_format(Ind, "%^s fails to blink.", m_name);
+			//msg_format(Ind, "%^s fails to jump away.", m_name);
 			break;
 		}
 
 		/* if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to blink.", m_name);
+			msg_format(Ind, "%^s fails to jump away.", m_name);
 			break;
 		} */
 
 		if (teleport_away(m_idx, 10) && visible) {
 			//disturb(Ind, 1, 0);
 			if (blind) msg_print(Ind, "You hear something blink away.");
-			else msg_format(Ind, "%^s blinks away.", m_name);
+			else msg_format(Ind, "%^s jumps away.", m_name);
 #ifdef USE_SOUND_2010
 			/* redudant: already done in teleport_away()
 			sound_near_monster(m_idx, "blink", NULL, SFX_TYPE_MON_SPELL);
@@ -6486,12 +6486,12 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	case RF0_OFFSET + 28:
 		/* No teleporting within no-tele vaults and such */
 		if (zcave[oy][ox].info & CAVE_STCK) {
-			//msg_format(Ind, "%^s fails to teleport.", m_name);
+			//msg_format(Ind, "%^s fails to escape.", m_name);
 			break;
 		}
 
 		/* if (l_ptr && (l_ptr->flags1 & LF1_NO_MAGIC)) {
-			msg_format(Ind, "%^s fails to teleport.", m_name);
+			msg_format(Ind, "%^s fails to escape.", m_name);
 			break;
 		} */
 
@@ -7855,7 +7855,7 @@ static bool get_moves(int Ind, int m_idx, int *mm) {
 				/* No teleporting within no-tele vaults and such */
 				if (zcave && //paranoia
 				    zcave[m_ptr->fy][m_ptr->fx].info & CAVE_STCK) {
-					//msg_format(Ind, "%^s fails to blink.", m_name);
+					//msg_format(Ind, "%^s fails to jump away.", m_name);
 					return(TRUE);
 				}
 
@@ -7865,7 +7865,7 @@ static bool get_moves(int Ind, int m_idx, int *mm) {
 				case 1:
 					if (teleport_away(m_idx, 10) && p_ptr->mon_vis[m_idx]) {
 						if (p_ptr->blind) msg_print(Ind, "You hear something blink away.");
-						else msg_format(Ind, "%^s blinks away.", m_name);
+						else msg_format(Ind, "%^s jumps away.", m_name);
 					}
 					return(TRUE);
 				case 2:
@@ -7924,7 +7924,7 @@ static bool get_moves(int Ind, int m_idx, int *mm) {
 				/* No teleporting within no-tele vaults and such */
 				if (zcave && //paranoia
 				    zcave[m_ptr->fy][m_ptr->fx].info & CAVE_STCK) {
-					//msg_format(Ind, "%^s fails to blink.", m_name);
+					//msg_format(Ind, "%^s fails to jump away.", m_name);
 					return(TRUE);
 				}
 
@@ -7932,7 +7932,7 @@ static bool get_moves(int Ind, int m_idx, int *mm) {
 
 				if (teleport_away(m_idx, 10) && p_ptr->mon_vis[m_idx]) {
 					if (p_ptr->blind) msg_print(Ind, "You hear something blink away.");
-					else msg_format(Ind, "%^s blinks away.", m_name);
+					else msg_format(Ind, "%^s jumps away.", m_name);
 				}
 				return(TRUE);
 			}
