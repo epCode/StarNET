@@ -42,7 +42,7 @@ if other people can reach your server.
 ## Useful to know
 
 - Run `./play.sh text` to play inside the terminal, without a window.
-- `./play.sh build` builds the game again after you changed the source.
+- `./play.sh build` builds the game again. After a `git pull` this happens by itself.
 - Characters are in `lib/save`, the server settings in `lib/config/starnet.cfg`,
   the window settings in `~/.starnetrc`.
 - To start over with a new world, delete everything in `lib/save` except
