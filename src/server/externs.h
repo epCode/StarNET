@@ -2165,6 +2165,8 @@ extern void un_afk_idle(int Ind);
 extern void toggle_afk(int Ind, char *msg);
 extern void player_talk(int Ind, char *msg);
 extern bool is_a_vowel(int ch);
+extern bool takes_an(cptr s);
+extern cptr num_an(int n);
 extern char *wpos_format(int Ind, worldpos *wpos);
 extern char *wpos_format_compact(int Ind, worldpos *wpos);
 extern s32b bst(s32b what, s32b t);

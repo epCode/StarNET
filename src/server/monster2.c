@@ -1728,7 +1728,7 @@ void monster_desc(int Ind, char *desc, int m_idx, int mode) {
 				strcpy(desc, name);
 			else {
 				/* Indefinite monsters need an indefinite article */
-				strcpy(desc, is_a_vowel(name[0]) ? "an " : "a ");
+				strcpy(desc, takes_an(name) ? "an " : "a ");
 				strcat(desc, name);
 			}
 		}
@@ -1852,7 +1852,7 @@ void monster_race_desc(int Ind, char *desc, int r_idx, int mode) {
 				(void)strcpy(desc, name);
 			else {
 				/* Indefinite monsters need an indefinite article */
-				(void)strcpy(desc, is_a_vowel(name[0]) ? "an " : "a ");
+				(void)strcpy(desc, takes_an(name) ? "an " : "a ");
 				(void)strcat(desc, name);
 			}
 		}

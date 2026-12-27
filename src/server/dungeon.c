@@ -1900,7 +1900,7 @@ bool player_day(int Ind) {
 	bool ret = FALSE;
 
 	/* Weather effect colouring may differ depending on daytime */
-	Send_weather_colouring(Ind, TERM_WATE, TERM_WHITE, TERM_L_UMBER, '+');
+	Send_weather_colouring(Ind, TERM_WATE, TERM_WHITE, TERM_L_UMBER, '`');
 
 	/* Shade map and darken/forget features */
 
@@ -1957,7 +1957,7 @@ bool player_night(int Ind) {
 	bool ret = FALSE;
 
 	/* Weather effect colouring may differ depending on daytime */
-	Send_weather_colouring(Ind, TERM_BLUE, TERM_WHITE, TERM_L_UMBER, '+');
+	Send_weather_colouring(Ind, TERM_BLUE, TERM_WHITE, TERM_L_UMBER, '`');
 
 	/* Shade map and darken/forget features */
 

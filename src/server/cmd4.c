@@ -1288,7 +1288,7 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 					fprintf(fff, "soloist ");
 					break;
 				case MODE_NO_GHOST:
-					fprintf(fff, "unworldly ");
+					fprintf(fff, "one-life ");
 					break;
 				case MODE_EVERLASTING:
 					fprintf(fff, "everlasting ");

@@ -1512,7 +1512,7 @@ static bool choose_mode(void) {
 	if (dedicated) {
 		if (create_character_ok_iddc) {
 			put_str("i) Endless Descent", 16, 2);
-			c_put_str(TERM_SLATE, "(Unworldly - one life only.)", 16, 33);
+			c_put_str(TERM_SLATE, "(One life only.)", 16, 33);
 			put_str("s) Endless Descent Soloist", 17, 2);
 			c_put_str(TERM_SLATE, "(Cannot trade with other players)", 17, 41);
 			put_str("H) Hellish Endless Descent", 18, 2);
@@ -1708,7 +1708,7 @@ static bool choose_mode(void) {
 		c_put_str(TERM_SLATE, "(5 lives)", 16, 12);
 	}
 	put_str("g) One life", 17, 2);
-	c_put_str(TERM_SLATE, "('Unworldly' - One life only. The traditional rogue-like way)", 17, 14);
+	c_put_str(TERM_SLATE, "(No med drone, no second chance. The traditional roguelike way)", 17, 14);
 	put_str("s) Soloist", 18, 2);
 	c_put_str(TERM_SLATE, "(One life, and you cannot exchange credits/items with anybody)", 18, 14);
 	if (!s_RPG) {
@@ -1720,11 +1720,7 @@ static bool choose_mode(void) {
 	   However, we just don't display the choices, they're still choosable except for firstrun! */
 	if (!firstrun || existing_characters) {
 		put_str("H) Hellish", 20, 2);
-		c_put_str(TERM_SLATE, "(Like 'Unworldly' mode but extra hard - sort of ridiculous)", 20, 13);
-		if (!s_RPG) {
-			put_str("p) PvP", 21, 2);
-			c_put_str(TERM_SLATE, "(Can't beat the game, instead special 'player vs player' rules apply)", 21, 9);
-		}
+		c_put_str(TERM_SLATE, "(One life, and everything is a lot harder. You were warned)", 20, 13);
 	}
 
 	c_put_str(TERM_L_BLUE, "                    ", 9, CHAR_COL);
@@ -1778,12 +1774,7 @@ static bool choose_mode(void) {
 			clear_from(15);
 			return(FALSE);
 		}
-		else if (c == 'p' && !firstrun) {
-			sex |= MODE_PVP;
-			c_put_str(TERM_L_BLUE, "                    ", 9, CHAR_COL);
-			c_put_str(TERM_L_BLUE, "PvP", 9, CHAR_COL);
-			break;
-		} else if (c == 'n') {
+		else if (c == 'n') {
 			c_put_str(TERM_L_BLUE, "                    ", 9, CHAR_COL);
 			c_put_str(TERM_L_BLUE, "Normal", 9, CHAR_COL);
 			break;
@@ -1822,7 +1813,7 @@ static bool choose_mode(void) {
 				c = 's';
 				break;
 			case 3:
-				c = 'p';
+				c = 'n';
 				break;
 			case 4:
 				c = 'e';

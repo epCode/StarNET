@@ -3605,7 +3605,7 @@ void display_player(int hist) {
 		else if ((p_ptr->mode & MODE_NO_GHOST) && (p_ptr->mode & MODE_SOLO))
 			c_put_str(TERM_L_DARK, "Soloist (one life)", y_rowmode, FIRST_COL);
 		else if (p_ptr->mode & MODE_NO_GHOST)
-			c_put_str(TERM_L_DARK, "Unworldly (one life)", y_rowmode, FIRST_COL);
+			c_put_str(TERM_L_DARK, "One life only", y_rowmode, FIRST_COL);
 		else if (p_ptr->mode & MODE_HARD) {
 			if (p_ptr->lives == -1) c_put_str(TERM_SLATE, "Hard (extra hard, 5 lives)", y_rowmode, FIRST_COL);
 			else c_put_str(TERM_SLATE, format("Hard (extra hard, %d of 5 lives left)", p_ptr->lives), y_rowmode, FIRST_COL);

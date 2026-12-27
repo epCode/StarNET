@@ -741,7 +741,7 @@ int NumPlayers = 0;
 char playerlist_name[MAX_PLAYERS_LISTED][NAME_LEN], playerlist[MAX_PLAYERS_LISTED][MAX_CHARS_WIDE];
 
 byte col_raindrop = TERM_BLUE, col_snowflake = TERM_WHITE, col_sandgrain = TERM_L_UMBER;
-char c_sandgrain = '+';
+char c_sandgrain = '`';
 bool custom_font_warning = FALSE;
 #ifdef GUIDE_BOOKMARKS
 int bookmark_line[GUIDE_BOOKMARKS];

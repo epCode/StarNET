@@ -2593,22 +2593,22 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 
 		/* Trap kits hackily exchange the order usage of 'modstr' vs prefix ego */
 		else if (switched_ego_prefix_and_modstr && ego != NULL) {
-			if (is_a_vowel(ego[0])) t = object_desc_str(t, "an ");
+			if (takes_an(ego)) t = object_desc_str(t, "an ");
 			else t = object_desc_str(t, "a ");
 		}
 
 		/* A single one, with a vowel in the modifier */
-		else if ((*s_ptr == '#') && is_a_vowel(modstr[0])) {
+		else if ((*s_ptr == '#') && takes_an(modstr)) {
 			t = object_desc_str(t, "an ");
 		}
 
 		else if (ego != NULL) {
-			if (is_a_vowel(ego[0])) t = object_desc_str(t, "an ");
+			if (takes_an(ego)) t = object_desc_str(t, "an ");
 			else t = object_desc_str(t, "a ");
 		}
 
 		/* A single one, with a vowel */
-		else if (is_a_vowel(*s_ptr)) t = object_desc_str(t, "an ");
+		else if (takes_an(s_ptr)) t = object_desc_str(t, "an ");
 
 		/* A single one, without a vowel */
 		else t = object_desc_str(t, "a ");
@@ -3942,7 +3942,7 @@ cptr item_activation(object_type *o_ptr) {
 
 				m_name[0] = 0;
 				if (!(r_info[o_ptr->pval].flags8 & RF8_PLURAL)) {
-					if (is_a_vowel(*(r_info[o_ptr->pval].name + r_name)))
+					if (takes_an(r_info[o_ptr->pval].name + r_name))
 						strcpy(m_name, "an ");
 					else strcpy(m_name, "a ");
 				}
@@ -6009,7 +6009,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 
 					chance = activate_magic_device_chance(pt_ptr->Ind, o_ptr, &permille, is_magic_device(o_ptr->tval) && slot == INVEN_WIELD);
 					if (chance == 99) fprintf(fff, "\377WYou have a 99.%d%% chance to successfully activate this gadget.\n", permille);
-					else fprintf(fff, "\377WYou have a %d%% chance to successfully activate this gadget.\n", chance);
+					else fprintf(fff, "\377WYou have a%s %d%% chance to successfully activate this gadget.\n", num_an(chance), chance);
 					if (o_ptr->tval == TV_ROD) {
 						j = rod_base_cd[o_ptr->sval] - get_skill_scale(pt_ptr, SKILL_DEVICE, rod_cd_reduction[o_ptr->sval]);
 						if (f4 & TR4_CHARGING) j = (j + 1) / 2;
@@ -6541,7 +6541,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 
 			chance = activate_magic_device_chance(p_ptr->Ind, o_ptr, &permille, is_magic_device(o_ptr->tval) && slot == INVEN_WIELD);
 			if (chance == 99) fprintf(fff, "\377WYou have a 99.%d%% chance to successfully activate this gadget.\n", permille);
-			else fprintf(fff, "\377WYou have a %d%% chance to successfully activate this gadget.\n", chance);
+			else fprintf(fff, "\377WYou have a%s %d%% chance to successfully activate this gadget.\n", num_an(chance), chance);
 			if (o_ptr->tval == TV_ROD) {
 				j = rod_base_cd[o_ptr->sval] - get_skill_scale(pt_ptr, SKILL_DEVICE, rod_cd_reduction[o_ptr->sval]);
 				if (f4 & TR4_CHARGING) j = (j + 1) / 2;

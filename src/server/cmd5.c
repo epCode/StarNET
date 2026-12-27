@@ -1443,8 +1443,8 @@ bool do_mimic_change(int Ind, int r_idx, bool force) {
 	if (!force) p_ptr->warning_mimic = 1;
 
 	if (r_idx) {
-		msg_format(Ind, "You change into a %s!", r_info[r_idx].name + r_name);
-		msg_format_near(Ind, "%s changes into a %s!", p_ptr->name, r_info[r_idx].name + r_name);
+		msg_format(Ind, "You change into a%s %s!", takes_an(r_info[r_idx].name + r_name) ? "n" : "", r_info[r_idx].name + r_name);
+		msg_format_near(Ind, "%s changes into a%s %s!", p_ptr->name, takes_an(r_info[r_idx].name + r_name) ? "n" : "", r_info[r_idx].name + r_name);
 	} else {
 		msg_print(Ind, "You change back to normal form.");
 		msg_format_near(Ind, "%s changes back to normal form.", p_ptr->name);

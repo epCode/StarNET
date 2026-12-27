@@ -3918,7 +3918,7 @@ void check_dodge(int Ind) {
 	if (chance < 0) chance = 0;
 	if (chance > DODGE_CAP) chance = DODGE_CAP;	// see DODGE_CAP in melee1.c
 	//if (is_admin(p_ptr))
-		msg_format(Ind, "You have a %d%% chance of dodging a level %d monster.", chance, dun_level);
+		msg_format(Ind, "You have a%s %d%% chance of dodging a level %d monster.", num_an(chance), chance, dun_level);
  #if 0
 	if (chance < 5)
 		msg_format(Ind, "You have almost no chance of dodging a level %d monster.", dun_level);
@@ -3997,7 +3997,7 @@ void check_parryblock(int Ind) {
 		else msg_print(Ind, "You have a superb chance of parrying.");
  #else
 		if (!apc) strcpy(msg, "You cannot parry at the moment. ");
-		else strcpy(msg, format("You have a %d%% chance of parrying. ", apc));
+		else strcpy(msg, format("You have a%s %d%% chance of parrying. ", num_an(apc), apc));
  #endif
  #if 0
 		if (!abc) msg_print(Ind, "You cannot block at the moment.");
@@ -4010,7 +4010,7 @@ void check_parryblock(int Ind) {
 		else msg_print(Ind, "You have a superb chance of blocking.");
  #else
 		if (!abc) strcat(msg, "You cannot block at the moment.");
-		else strcat(msg, format("You have a %d%% chance of blocking.", abc));
+		else strcat(msg, format("You have a%s %d%% chance of blocking.", num_an(abc), abc));
  #endif
 		msg_print(Ind, msg);
 	}
@@ -6447,6 +6447,21 @@ void player_talk(int Ind, char *message) {
 	}
 }
 
+
+/*
+ * Does this name take "an" instead of "a"? Also knows letter codes that are
+ * spoken letter by letter, eg "an RG-4D" and "an SE-14C".
+ */
+bool takes_an(cptr s) {
+	if (s[0] && strchr("FHLMNRSX", s[0]) && ((s[1] >= 'A' && s[1] <= 'Z') || s[1] == '-' || (s[1] >= '0' && s[1] <= '9')))
+		return(TRUE);
+	return(is_a_vowel(s[0]));
+}
+
+/* The "n" of "an 8%", "an 11%", "an 18%", "an 85%" */
+cptr num_an(int n) {
+	return((n == 8 || n == 11 || n == 18 || (n >= 80 && n < 90)) ? "n" : "");
+}
 
 /*
  * Check a char for "vowel-hood"

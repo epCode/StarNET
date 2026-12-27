@@ -4745,7 +4745,7 @@ void do_cmd_look(int Ind, int dir) {
 		cptr name = f_name + f_info[feat].name;
 
 		if (f_info[c_ptr->feat].flags2 & FF2_NO_ARTICLE) p1 = "";
-		else if (is_a_vowel(name[0])) p1 = "An ";
+		else if (takes_an(name)) p1 = "An ";
 
 		/* Hack -- add trap description */
 		if ((cs_ptr = GetCS(c_ptr, CS_TRAPS))) {
@@ -4758,7 +4758,7 @@ void do_cmd_look(int Ind, int dir) {
 					p1 = "A trap";
 
 				if (f_info[c_ptr->feat].flags2 & FF2_NO_ARTICLE) p2 = " on ";
-				else if (is_a_vowel(name[0])) p2 = " on an ";
+				else if (takes_an(name)) p2 = " on an ";
 				else p2 = " on a ";
 			}
 		}

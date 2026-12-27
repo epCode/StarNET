@@ -9832,8 +9832,8 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 	/* hack -- by trap */
 	else if (who == PROJECTOR_TRAP) {
 		if (attacker) {
-			sprintf(killer, "a%s %s", is_a_vowel(attacker[0]) ? "n" : "", attacker);
-			sprintf(m_name, "a%s %s", is_a_vowel(attacker[0]) ? "n" : "", attacker);
+			sprintf(killer, "a%s %s", takes_an(attacker) ? "n" : "", attacker);
+			sprintf(m_name, "a%s %s", takes_an(attacker) ? "n" : "", attacker);
 			sprintf(m_name_gen, "the %s", attacker);
 		} else {
 			/* Hopefully never. */

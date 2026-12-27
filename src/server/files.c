@@ -1332,7 +1332,7 @@ int highscore_send(char *buffer, int max) {
 				mode = "Hard";//deprecated
 				break;
 			case MODE_NO_GHOST:
-				mode = "Unworldly";
+				mode = "One life";
 				break;
 			case (MODE_SOLO | MODE_NO_GHOST):
 				mode = "Soloist";
@@ -1955,7 +1955,7 @@ static void display_scores_aux(int Ind, int line, int note, int erased_slot, hig
 			//strcpy(modecol, "\377s");
 			break;
 		case MODE_NO_GHOST:
-			strcpy(modestr, "unworldly ");
+			strcpy(modestr, "one-life ");
 			strcpy(modecol, "\377D");
 			break;
 		case (MODE_NO_GHOST | MODE_SOLO):

@@ -3393,8 +3393,8 @@ static int Handle_login(int ind) {
 	p_printf("%s +  %03d  %s\n", showtime(), NumPlayers, traffic);
 
 	/* Need to repeat this here, because in player_setup()->IS_DAY check the conn-state was not CONN_PLAYING yet, so connection wasn't ready to transmit weather colours */
-	if (IS_DAY) Send_weather_colouring(NumPlayers, TERM_WATE, TERM_WHITE, TERM_L_UMBER, '+');
-	else Send_weather_colouring(NumPlayers, TERM_BLUE, TERM_WHITE, TERM_L_UMBER, '+');
+	if (IS_DAY) Send_weather_colouring(NumPlayers, TERM_WATE, TERM_WHITE, TERM_L_UMBER, '`');
+	else Send_weather_colouring(NumPlayers, TERM_BLUE, TERM_WHITE, TERM_L_UMBER, '`');
 
 #ifdef EXTENDED_COLOURS_PALANIM
 	world_surface_palette_player(NumPlayers);

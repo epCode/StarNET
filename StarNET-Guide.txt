@@ -57,8 +57,11 @@ things up.
   * In the character list press 'n' (or 'N' if it says so) for a new
     character. Pick a sex, a species and a class. A Human Soldier is the
     easiest start; a Gunslinger is the easiest start with a blaster.
-  * Normal mode gives you five lives. 'Hard' is slower and harder, 'Unworldly'
-    and 'Hellish' give you only one life.
+  * You also pick a mode. 'Normal' gives you five lives and is the one to
+    start with. 'One life' is what it says. 'Soloist' cannot trade with or
+    team up with other players. 'Everlasting' can always come back, but never
+    gets into the high scores. Once you have a character, 'Hellish' is offered
+    too: one life, and everything is a lot harder.
 
 
 (0.2) The most important keys

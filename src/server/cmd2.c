@@ -2577,7 +2577,7 @@ bool access_door(int Ind, struct dna_type *dna, bool note) {
 			if (dna->a_flags & ACF_WINNER) {
 				if (note) msg_print(Ind, "You must be a Daimyo to match the house restriction.");
 			} else {
-				if (note) msg_print(Ind, "You must be unworldly to match the house restriction.");
+				if (note) msg_print(Ind, "You must have one life only to match the house restriction.");
 			}
 			return(FALSE);
 		}
