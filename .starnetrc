@@ -29,8 +29,8 @@
 
 ## - Server and port you wish to connect to;
 ##   leave commented out to get a list of servers
-#server		localhost
-#port		18348
+server		localhost
+port		18348
 
 ## - Perform automatic login with nick, pass and also character name
 #fullauto
@@ -143,38 +143,38 @@ Term-Main_X		0
 Term-Main_Y		0
 Term-Main_Columns	80
 Term-Main_Lines		24
-Term-Main_Font		8x13
+Term-Main_Font		10x20
 
 ## 'Msg/Chat' Term-1 window
 Term-1_Title		Msg/Chat
 Term-1_Visible		1
 Term-1_X		0
-Term-1_Y		0
-Term-1_Columns		80
+Term-1_Y		530
+Term-1_Columns		100
 Term-1_Lines		24
-Term-1_Font		6x10
+Term-1_Font		8x13
 
 ## 'Inventory' Term-2 window
 Term-2_Title		Inventory
 Term-2_Visible		1
-Term-2_X		0
+Term-2_X		830
 Term-2_Y		0
 Term-2_Columns		80
 Term-2_Lines		24
-Term-2_Font		6x10
+Term-2_Font		8x13
 
 ## 'Character' Term-3 window
 Term-3_Title		Character
-Term-3_Visible		1
-Term-3_X		0
-Term-3_Y		0
+Term-3_Visible		0
+Term-3_X		830
+Term-3_Y		600
 Term-3_Columns		80
 Term-3_Lines		24
-Term-3_Font		5x8
+Term-3_Font		8x13
 
 ## 'Chat' term-4
 Term-4_Title		Chat
-Term-4_Visible		1
+Term-4_Visible		0
 Term-4_X		0
 Term-4_Y		0
 Term-4_Columns		80
@@ -184,15 +184,15 @@ Term-4_Font		6x10
 ## 'Equipment' term-5
 Term-5_Title		Equipment
 Term-5_Visible		1
-Term-5_X		0
-Term-5_Y		0
+Term-5_X		830
+Term-5_Y		350
 Term-5_Columns		80
-Term-5_Lines		14
-Term-5_Font		5x8
+Term-5_Lines		16
+Term-5_Font		8x13
 
 ## 'Bags', term-6
 Term-6_Title		Bags
-Term-6_Visible		1
+Term-6_Visible		0
 Term-6_X		0
 Term-6_Y		0
 Term-6_Columns		80

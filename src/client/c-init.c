@@ -3417,9 +3417,6 @@ static void init_sound() {
 #ifdef USE_SOUND_2010
 	int i;
 
-	/* One-time popup dialogue, to inform and instruct user of audio capabilities */
-	if (sound_hint) plog("*******************************************\nTomeNET supports music and sound effects!\nTo enable those, you need to have audio packs installed,\nsee https://github.com/epCode/StarNET");
-
 	/* Initialise this even if we don't use sound, just for its visual effect */
 	thunder_sound_idx = exec_lua(0, "return get_sound_index(\"thunder\")");
 
