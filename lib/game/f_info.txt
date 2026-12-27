@@ -36,19 +36,19 @@ F:FLOOR | DONT_NOTICE_RUNNING | SUPPORT_LIGHT | CAN_RUN | LAMP_LITE_SNOW
 F:NO_ARTICLE
 
 # 0x02 -> fountain
-N:2:fountain
+N:2:water tap
 #G:_:w
 #G:_:e
 G:_:Y
 F:FLOOR | NOTICE | REMEMBER | CAN_RUN
-D:0:The liquid here seems magical.
+D:0:The liquid here seems strange.
 
 # 0x03 --> glyph of warding
 
-N:3:glyph of warding
+N:3:force field marker
 G:;:y
 F:FLOOR | NOTICE | SUPPORT_LIGHT | CAN_RUN | REMEMBER
-D:0:There is a mighty spell of protection here.
+D:0:There is a mighty power of protection here.
 
 # 0x04 --> open door
 
@@ -113,7 +113,7 @@ D:0:There is a shaft up here.
 D:1:You cannot tunnel a shaft.
 
 # 0x0F -> empty fountain
-N:15:dried out fountain
+N:15:dried out water tap
 #G:_:D
 G:_:W
 F:FLOOR | NOTICE | REMEMBER | CAN_RUN
@@ -136,7 +136,7 @@ F:FLOOR | NOTICE | REMEMBER
 
 
 # 0x04 --> crops
-N:18:crops
+N:18:hubba gourd field
 G:%:g
 F:FLOOR | DONT_NOTICE_RUNNING | SUPPORT_LIGHT | REMEMBER | NO_ARTICLE
 
@@ -210,7 +210,7 @@ F:LAMP_LITE
 # inside their houses ;)
 
 
-N:27:fountain of blood
+N:27:leaking coolant pipe
 G:_:r
 F:FLOOR | NOTICE | REMEMBER | CAN_RUN
 D:0:This is fresh blood in the fountain.
@@ -531,43 +531,43 @@ F:DONT_NOTICE_RUNNING | BOUNDARY | COVER
 F:SPECIAL_LITE
 # | NO_SHADE <- in case ice walls need to be distinguished
 
-N:64:rune of warding
+N:64:planted charge
 G:;:B
 F:FLOOR | NOTICE | SUPPORT_LIGHT | CAN_RUN | REMEMBER
 
-N:65:Straight Road startpoint
+N:65:start of the speeder track
 G:*:w
 F:FLOOR | REMEMBER | NOTICE | LAMP_LITE_OPTIONAL
 
-N:66:section of the Straight Road
+N:66:speeder track
 G:*:B
 F:FLOOR | REMEMBER | NOTICE | LAMP_LITE_OPTIONAL
 
-N:67:section of the Straight Road
+N:67:speeder track
 G:*:b
 F:FLOOR | REMEMBER | NOTICE | LAMP_LITE_OPTIONAL
 
-N:68:section of the Straight Road
+N:68:speeder track
 G:*:B
 F:FLOOR | REMEMBER | NOTICE | LAMP_LITE_OPTIONAL
 
-N:69:section of the Straight Road
+N:69:speeder track
 G:*:b
 F:FLOOR | REMEMBER | NOTICE | LAMP_LITE_OPTIONAL
 
-N:70:section of the Straight Road
+N:70:speeder track
 G:*:W
 F:FLOOR | REMEMBER | NOTICE | LAMP_LITE_OPTIONAL
 
-N:71:section of the Straight Road (discharged)
+N:71:speeder track (no power)
 G:*:W
 F:FLOOR | REMEMBER | NOTICE | LAMP_LITE_OPTIONAL
 
-N:72:Straight Road exit
+N:72:end of the speeder track
 G:*:w
 F:FLOOR | REMEMBER | NOTICE | LAMP_LITE_OPTIONAL
 
-N:73:corrupted section of the Straight Road
+N:73:broken speeder track
 G:*:D
 F:FLOOR | REMEMBER | NOTICE | LAMP_LITE_OPTIONAL
 
@@ -614,20 +614,20 @@ F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT
 F:DONT_NOTICE_RUNNING | BOUNDARY | NO_ARTICLE
 
 #permanent wall in the Nether Realm
-N:80:spirit wall
+N:80:ray shield
 G:#:v
 F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT
 F:DONT_NOTICE_RUNNING | BOUNDARY | COVER
 
 #permanent wall in a bunch of dungeons, instead of default perma wall
-N:81:steep mountain chain
+N:81:steep cliff
 G:^:u
 F:WALL | NO_WALK | NO_VISION | PERMANENT
 F:DONT_NOTICE_RUNNING | NIGHT_DARK | BOUNDARY | COVER
 D:1:This rock is far too hard.
 D:2:a very hard and steep stone wall block blocking your way
 
-N:82:solidified clouds
+N:82:duracrete walkway
 G:.:W
 F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
 F:NO_ARTICLE
@@ -701,16 +701,16 @@ G:.:y
 F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | LAMP_LITE | NO_SHADE | NO_LITE_WHITEN
 F:NO_ARTICLE
 
-N:92:dead tree
+N:92:dried-out shrub
 #G:#:D
-G:*:s
+G:*:u
 F:CAN_LEVITATE | SLOW_RUNNING_1 | SLOW_LEVITATING_1
 # SLOW_RUNNING_2 - speed can go down to 0 -> stuck - mikaelh
 F:WALL | NO_WALK | NO_VISION | NOTICE
 F:DONT_NOTICE_RUNNING
 F:TUNNELABLE
-D:1:You chop away at the dead tree.
-D:2:a tree blocking your way
+D:1:You chop away at the shrub.
+D:2:a shrub blocking your way
 
 N:93:ash
 G:.:D
@@ -720,7 +720,7 @@ F:LAMP_LITE_OPTIONAL
 #but if the user has enabled optional light indeed, he wants to see
 #lit floor in Mordor/Khazad-dum probably, without 'nonlit' patches..
 
-N:94:mud
+N:94:sludge
 G:~:u
 F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | NO_ARTICLE
 F:LAMP_LITE_SNOW
@@ -745,56 +745,56 @@ F:TUNNELABLE
 D:1:You chop away at the tree.
 D:2:a tree blocking your way
 
-N:97:mountain chain
-G:^:U
+N:97:rocky cliff
+G:^:u
 F:CAN_CLIMB | CAN_PASS | SUPPORT_LIGHT | LAMP_LITE
 F:WALL | NO_WALK | NO_VISION | NIGHT_DARK
 F:DONT_NOTICE_RUNNING | PERMANENT
 F:LAMP_LITE_OPTIONAL | NO_SHADE | NO_LITE_WHITEN
 D:1:You cannot tunnel into such a hard stone.
-D:2:a hard stone block blocking your way
+D:2:a cliff blocking your way
 
 # 0x62 --> sandwall
 
-N:98:sandwall
+N:98:sandstone
 G:#:y
 F:WALL | NO_WALK | CAN_PASS | NO_VISION | NOTICE
 F:DONT_NOTICE_RUNNING | TUNNELABLE | COVER
-D:1:You dig into the sandwall.
-D:2:a sandwall blocking your way
+D:1:You dig into the sandstone.
+D:2:a sandstone blocking your way
 
 # 0x63 --> sandwall + treasure
 
-N:99:sandwall
+N:99:sandstone
 G:%:y
 M:98
 F:WALL | NO_WALK | CAN_PASS | NO_VISION | NOTICE
 F:DONT_NOTICE_RUNNING | TUNNELABLE | COVER
-D:1:You dig into the sandwall.
-D:2:a sandwall blocking your way
+D:1:You dig into the sandstone.
+D:2:a sandstone blocking your way
 
 # 0x64 --> sandwall + known treasure
-N:100:sandwall with treasure
+N:100:sandstone with treasure
 G:*:o
 F:WALL | NO_WALK | CAN_PASS | NO_VISION | NOTICE
 F:DONT_NOTICE_RUNNING | TUNNELABLE | COVER
-D:1:You dig into the sandwall.
-D:2:a sandwall blocking your way
+D:1:You dig into the sandstone.
+D:2:a sandstone blocking your way
 
-N:101:high mountain chain
-G:^:w
+N:101:high cliff
+G:^:U
 F:WALL | NO_WALK | NO_VISION | PERMANENT
 F:DONT_NOTICE_RUNNING | NIGHT_DARK
 D:1:This rock is far too hard.
-D:2:a very hard stone block blocking your way
+D:2:a very cliff blocking your way
 
-N:102:nether mist
+N:102:radioactive mist
 G:.:v
 S:v:R:r:v:R:r:D
 E:4d4:8:NETHER
 F:ATTR_MULTI
 F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | NO_ARTICLE
-D:0:The nether mist engulfs you
+D:0:The radiation mist engulfs you
 
 N:103:glittering water
 #G:~:B
@@ -811,19 +811,19 @@ F:DONT_NOTICE_RUNNING | NO_ARTICLE
 F:WALL | NO_WALK | NO_VISION | PERMANENT | BOUNDARY | GLOW
 
 #impassable by admins, like PERM_FEAT_SOLID just as mountain chain
-N:104:high mountain chain
-G:^:w
+N:104:high cliff
+G:^:U
 F:WALL | NO_WALK | NO_VISION | PERMANENT
 F:DONT_NOTICE_RUNNING | NIGHT_DARK | BOUNDARY
 D:1:This rock is far too hard.
-D:2:a very hard stone block blocking your way
+D:2:a very cliff blocking your way
 #might also add 'permanent water' and 'permanent grass' to improve Valinor.
 
 #just a functional-less marker for divine_gateway(), to look cool */
-N:105:unstable void jumpgate
+N:105:unstable shortcut hatch
 G:+:M
 F:FLOOR | NOTICE | REMEMBER | CAN_RUN | GLOW
-D:0:An unstable silhouette of a void jumpgate in the making
+D:0:An unstable silhouette of a hatch jumpgate in the making
 
 N:106:abyss
 G: :d
@@ -929,34 +929,34 @@ G:*:0
 F:WALL | NO_WALK | LOS | PERMANENT | SUPPORT_LIGHT
 F:DONT_NOTICE_RUNNING | BOUNDARY
 
-N:125:marble wall
+N:125:white stone wall
 G:#:w
 F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT
 F:DONT_NOTICE_RUNNING
 F:NO_SHADE
 #F:LAMP_LITE
 
-N:126:marble balustrade
+N:126:white stone railing
 G:-:w
 F:LOS | NO_WALK | WALL | PERMANENT | DONT_NOTICE_RUNNING | BLOCK_CONTACT
 D:1:You cannot break down this marble balustrade.
 
-N:127:marble balustrade
+N:127:white stone railing
 G:|:w
 F:LOS | NO_WALK | WALL | PERMANENT | DONT_NOTICE_RUNNING | BLOCK_CONTACT
 D:1:You cannot break down this marble balustrade.
 
-N:128:marble balustrade
+N:128:white stone railing
 G:/:w
 F:LOS | NO_WALK | WALL | PERMANENT | DONT_NOTICE_RUNNING | BLOCK_CONTACT
 D:1:You cannot break down this marble balustrade.
 
-N:129:marble balustrade
+N:129:white stone railing
 G:\:w
 F:LOS | NO_WALK | WALL | PERMANENT | DONT_NOTICE_RUNNING | BLOCK_CONTACT
 D:1:You cannot break down this marble balustrade.
 
-N:130:marble balustrade
+N:130:white stone railing
 G:o:w
 F:LOS | NO_WALK | WALL | PERMANENT | DONT_NOTICE_RUNNING | BLOCK_CONTACT
 D:1:You cannot break down this marble balustrade.
@@ -1015,12 +1015,12 @@ G:.:m
 F:FLOOR
 
 # xmas tree
-N:139:an evergreen conifer
-G:#:g
-F:WALL | NO_WALK | NO_VISION | PERMANENT | GLOW
+N:139:moisture vaporator
+G:|:W
+F:WALL | NO_WALK | NO_VISION | PERMANENT
 F:DONT_NOTICE_RUNNING | COVER
-D:1:This evergreen conifer is surprisingly hard.
-D:2:An evergreen conifer, blocking your way
+D:1:You would only damage the vaporator.
+D:2:a moisture vaporator blocking your way
 
 # for xmas tree top
 N:140:decorative glowing sphere
@@ -1063,7 +1063,7 @@ F:FLOOR | CAN_LEVITATE | REMEMBER | SUPPORT_LIGHT | SHINE2 | SHINE_FIRE
 F:DONT_NOTICE_RUNNING | NOTICE
 
 # Fire
-N:145:burning torch
+N:145:burning lamp
 G:~:f
 #E:2d2:2:FIRE
 #D:0:The fire burns you!
@@ -1071,7 +1071,7 @@ F:FLOOR | CAN_LEVITATE | REMEMBER | SUPPORT_LIGHT | SHINE | SHINE_FIRE
 F:DONT_NOTICE_RUNNING | NOTICE
 
 # Fire
-N:146:burning oil lamp
+N:146:burning lamp
 G:~:L
 #E:2d3:2:FIRE
 #D:0:The oil burns you!
@@ -1152,30 +1152,30 @@ F:WALL | NO_WALK | SUPPORT_LIGHT | LAMP_LITE_OPTIONAL
 F:DONT_NOTICE_RUNNING | PERMANENT | BOUNDARY | COVER
 D:1:This magma wall seems astonishingly solid.
 
-N:160:void jumpgate
+N:160:shortcut hatch
 G:+:v
 F:FLOOR | REMEMBER | NOTICE | PERMANENT | CAN_RUN | GLOW
-D:0:A dark rift opens to the void here.
+D:0:A narrow shortcut tunnel opens here.
 
 
 ###### Here are the altars. ######
 
-N:161:altar of being
+N:161:old power core
 G:0:W
 F:FLOOR | REMEMBER | NOTICE | CAN_RUN
 D:0:You feel at peace.
 
-N:162:altar of winds
+N:162:old cooling core
 G:0:B
 F:FLOOR | REMEMBER | NOTICE | CAN_RUN
 D:0:You grow a desire to become a bird.
 
-N:163:altar of force
+N:163:old heating core
 G:0:R
 F:FLOOR | REMEMBER | NOTICE | CAN_RUN
 D:0:You grow a desire to fight evil.
 
-N:164:altar of darkness
+N:164:dead core
 G:0:D
 F:FLOOR | REMEMBER | NOTICE | CAN_RUN
 D:0:Images of pain and death feels your mind.
@@ -1234,11 +1234,11 @@ F:FLOOR | CAN_FEATHER | CAN_LEVITATE | REMEMBER | SUPPORT_LIGHT
 F:DONT_NOTICE_RUNNING
 F:LAMP_LITE_OPTIONAL | NO_SHADE | NO_LITE_WHITEN
 
-N:175:monster trap
+N:175:set trap
 G:;:v
 F:FLOOR
 
-N:176:Transport beacon
+N:176:transport pad
 G:>:G
 F:FLOOR | REMEMBER | NOTICE | PERMANENT | CAN_RUN | GLOW
 D:0:A teleporter beacon.
@@ -1257,7 +1257,7 @@ G:%:X
 E:150d2:10:HELLFIRE
 #F:ATTR_MULTI
 F:FLOOR | REMEMBER | NOTICE | PERMANENT | SHINE | SHINE2 | SHINE_FIRE
-D:0:This fire is so powerful it could destroy even the most powerful artifacts.
+D:0:This fire is so powerful it could destroy even the most powerful legendary items.
 
 N:179:path to the next area
 G:>:w
@@ -1272,13 +1272,13 @@ D:0:There is a path leading to the previous area here.
 D:1:You cannot tunnel a path.
 
 N:181:field
-G:::g
+G:.:y
 F:FLOOR | PERMANENT | NOTICE | REMEMBER
 F:DONT_NOTICE_RUNNING
 D:1:You cannot tunnel a field.
 
-N:182:Ekkaia, the Encircling Sea
-G:*:b
+N:182:the edge of the world
+G:*:y
 S:b:b:b:b:b:b:B
 F:ATTR_MULTI
 F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT
@@ -1330,39 +1330,39 @@ D:1:This glass seems to be totally impenetrable.
 D:2:a glass wall blocking your way
 
 # Illusion wall -- can't see but can pass
-N:189:illusion wall
+N:189:holographic wall
 G:#:w
 F:FLOOR | NO_VISION | REMEMBER | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
 D:0:Looks like this wall is not so real.
 
 # Grass roof
-N:190:Grass roof
-G:#:U
+N:190:sandstone roof
+G:#:y
 F:WALL | NO_WALK | NO_VISION | PERMANENT | DONT_NOTICE_RUNNING | NIGHT_DARK
 
 # grass roof top
-N:191:grass roof top
+N:191:domed roof
 G:#:U
 F:WALL | NO_WALK | NO_VISION | PERMANENT | DONT_NOTICE_RUNNING | NIGHT_DARK
 
 # grass roof chimney
-N:192:grass roof chimney
-G:#:U
+N:192:roof vent
+G:#:s
 F:WALL | NO_WALK | NO_VISION | PERMANENT | DONT_NOTICE_RUNNING | NIGHT_DARK
 
 # brick roof
-N:193:brick roof
-G:#:r
+N:193:sandstone roof
+G:#:U
 F:WALL | NO_WALK | NO_VISION | PERMANENT | DONT_NOTICE_RUNNING | NIGHT_DARK
 
 # brick roof top
-N:194:brick roof top
-G:#:r
+N:194:domed roof
+G:#:y
 F:WALL | NO_WALK | NO_VISION | PERMANENT | DONT_NOTICE_RUNNING | NIGHT_DARK
 
 # brick roof chimney
-N:195:brick roof chimney
-G:":r
+N:195:roof vent
+G:":s
 F:WALL | NO_WALK | NO_VISION | PERMANENT | DONT_NOTICE_RUNNING | NIGHT_DARK
 
 # window
@@ -1378,7 +1378,7 @@ F:WALL | NO_WALK | NO_VISION | PERMANENT | DONT_NOTICE_RUNNING | NOTICE
 F:LOS | BLOCK_CONTACT
 
 # rain barrel
-N:198:rain barrel
+N:198:water barrel
 G:#:W
 F:WALL | NO_WALK | NO_VISION | PERMANENT | DONT_NOTICE_RUNNING
 
@@ -1388,13 +1388,13 @@ G:;:G
 F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | NO_ARTICLE
 
 # cobblestone road
-N:200:cobblestone road
-G:.:w
+N:200:paved road
+G:.:W
 F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | LAMP_LITE
 
 # cobblestone with outlet
-N:201:cobblestone with outlet
-G:.:w
+N:201:paved road with a drain
+G:.:W
 F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | LAMP_LITE
 
 N:202:ivy
@@ -1469,7 +1469,7 @@ G:*:v
 F:WALL | NO_WALK | NO_VISION | PERMANENT
 F:DONT_NOTICE_RUNNING
 D:1:This rock is far too hard.
-D:2:a very hard stone block blocking your way
+D:2:a very cliff blocking your way
 
 # for Gondolin's entrance area
 N:213:decorative blue crystal
@@ -1477,7 +1477,7 @@ G:*:b
 F:WALL | NO_WALK | NO_VISION | PERMANENT
 F:DONT_NOTICE_RUNNING
 D:1:This rock is far too hard.
-D:2:a very hard stone block blocking your way
+D:2:a very cliff blocking your way
 
 # for Gondolin's entrance area
 N:214:decorative green crystal
@@ -1485,28 +1485,28 @@ G:*:G
 F:WALL | NO_WALK | NO_VISION | PERMANENT
 F:DONT_NOTICE_RUNNING
 D:1:This rock is far too hard.
-D:2:a very hard stone block blocking your way
+D:2:a very cliff blocking your way
 
 N:215:decorative yellow crystal
 G:*:y
 F:WALL | NO_WALK | NO_VISION | PERMANENT
 F:DONT_NOTICE_RUNNING
 D:1:This rock is far too hard.
-D:2:a very hard stone block blocking your way
+D:2:a very cliff blocking your way
 
 N:216:decorative orange crystal
 G:*:o
 F:WALL | NO_WALK | NO_VISION | PERMANENT
 F:DONT_NOTICE_RUNNING
 D:1:This rock is far too hard.
-D:2:a very hard stone block blocking your way
+D:2:a very cliff blocking your way
 
 N:217:decorative red crystal
 G:*:r
 F:WALL | NO_WALK | NO_VISION | PERMANENT
 F:DONT_NOTICE_RUNNING
 D:1:This rock is far too hard.
-D:2:a very hard stone block blocking your way
+D:2:a very cliff blocking your way
 
 N:218:decorative deep lava
 G:~:R
@@ -1595,19 +1595,19 @@ N:231:sickbay exit
 G:+:g
 F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT | PROTECTED
 F:DONT_NOTICE_RUNNING | NOTICE | ENTER_FROM_SPECIAL | NO_PROB
-D:0:You are not allowed to enter the temple's sickbay.
+D:0:You are not allowed to enter the med clinic's sickbay.
 D:1:Please do not disturb the patients!
-D:2:You are not allowed to enter the temple's sickbay.
+D:2:You are not allowed to enter the med clinic's sickbay.
 
 N:232:sickbay area
 G:_:u
 F:FLOOR | CAN_RUN | SUPPORT_LIGHT | ENTER_FROM_SPECIAL | COVER
 F:DONT_NOTICE_RUNNING | PROTECTED | BLOCK_CONTACT | NO_PROB
 
-N:233:Iridescent Gate
-G:+:M
+N:233:glowing gate
+G:_:u
 F:FLOOR | REMEMBER | NOTICE | PERMANENT | CAN_RUN | GLOW
-D:0:An iridescent rift opens to the void here.
+D:0:An iridescent rift opens to the hatch here.
 
 N:234:grand mirror
 G:&:c
@@ -1621,8 +1621,8 @@ N:235:shattered mirror
 G:_:c
 F:FLOOR | CAN_RUN
 F:REMEMBER | PERMANENT | DONT_NOTICE_RUNNING | NOTICE
-D:0:A shattered mirror lies on the floor, its shards twinkling magically.
-D:2:A shattered mirror lies on the floor, its shards twinkling magically.
+D:0:A shattered mirror lies on the floor, its shards twinkling mysteriously.
+D:2:A shattered mirror lies on the floor, its shards twinkling mysteriously.
 
 N:236:barred floor
 G:.:w

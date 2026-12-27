@@ -1,72 +1,44 @@
-# $Id$
+# Mos Eisley
+
 # File: t_minas.txt
-
-# Minas Anor: The Royal City of Gondor
-# Created by Mynstral (mynstral@thehelm.com)
-
-# Completed: 22/06/01
 
 %:t_pref.txt
 
-# Between gate to gondolin -- need to finish the quest
 F:Z:63:3
 
-#################### Quest 16 - The last Alliance ####################
-
-# Quest 16 finished, reward is a between gate
-#?:[EQU $QUEST16 5]
-#F:Z:176:3:0:0:0:0:0:0
-#
-#?:1
-
-#################### Buildings ####################
-
-# Library
 F:a:74:3:0:0:0:0:0:0:13
 
-# Castle
 F:b:74:3:0:0:0:0:0:0:14
 
-# Casino
 F:d:74:3:0:0:0:0:0:0:15
 
-# Inn
 F:e:74:3:0:0:0:0:0:0:11
 
-# Beastmaster Shanty
 F:f:74:3:0:0:0:0:0:0:16
 
-# Fighters hall
 F:g:74:3:0:0:0:0:0:0:17
 
-# Tower of Magery
 F:h:74:3:0:0:0:0:0:0:18
 
-# Inner temple
 F:i:74:3:0:0:0:0:0:0:19
 
-# Paladin guild
 F:j:74:3:0:0:0:0:0:0:20
 
-# Ranger guild
 F:k:74:3:0:0:0:0:0:0:21
 
-# Draconian's Hide
 F:l:74:3:0:0:0:0:0:0:22
 
-# Castle: Plot Minas Anor
 F:B:75:3:0:0:0:0:0:0:5
 
-# Merchants guild
 F:m:74:3:0:0:0:0:0:0:56
 
-# Expensive Black Market
 F:v:74:3:0:0:0:0:0:0:48
 
 F:+:231:3
 F:P:232:3
 
-############### Town Layout ###############
+# Docking Bay 94
+F:n:74:3:0:0:0:0:0:0:81
 D:&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 D:&^^########------------------                                                                     @@@@@@@                   @@@@@@@@@                                                                &
 D:&^^^------############----------             ^                                                   @@VVVVV@@                 @@VVVVVVV@@@@@@@                                       ,,,                &
@@ -92,9 +64,9 @@ D:&^^^--#-----------#OOO-#####OOO-##-ssssss--OOOOOO-#,,######---ssssssss--O---  
 D:&^^--###----------OOO-------OOO--#-####2#--OOOOOO-##,#k#,,##--ssssssss--O----                                             @VVV@@               --O--                                                 &
 D:&^^^-###---------OOO#--SSScS-OOO-#---------OOOOO---#,,,,,,,#--********--O-----                                           @@VV@@               --OO-                                                  &
 D:&^^-#####-------OOO-#--sssss-OOO-#--ssss--OOOOO--T-#,-----,#--####d###--O------                                          @VVV@               --OO--                                                  &
-D:&^^#######------OOO-##-###j#-OOO-##-ssss--OOOOO-tT-#------,#-------,,,,,O------                                         @@VV@@              --OO--                                                   &
-D:&^^^########----OOO--#-------OOO--#-ScSS--OOOOO-TT-#-----,,#------------O-------                                        @VVV@@             --OO--                                                    &
-D:&^^############-OOO--##-ScSSS-OOO-#-ssss--OOOOO--T-#----,,##---ssssssss-O--------                                      @@VV@@             --OOO--                                                    &
+D:&^^#######------OOO-##-###j#-OOO-##-ssss--OOOOO-tT-#------,#-------,,,,,O------  #######                                @@VV@@              --OO--                                                   &
+D:&^^^########----OOO--#-------OOO--#-ScSS--OOOOO-TT-#-----,,#------------O------- #######                                @VVV@@             --OO--                                                    &
+D:&^^############-OOO--##-ScSSS-OOO-#-ssss--OOOOO--T-#----,,##---ssssssss-O--------###n###                               @@VV@@             --OOO--                                                    &
 D:&^^^#########---OOO---#-sssss-OOO-#-ssss--OOOOOO---#,,,,,##----SSSSScSS-O---------                                   @@@VVV@             --OOO--                                                     &
 D:&^^#####B###----OOO---#-###6#-OOO-#-##g#---OOOOOO--#######-----ssssssss-O----------                                  @VVVV@@           ---OOO--                                                      &
 D:&^^^#######-----OOO---#-------OOO-#---------OOOOOOOOOOOOOOOOO--###e####-O-----------                                @@VVV@@         ------OO--                                                       &

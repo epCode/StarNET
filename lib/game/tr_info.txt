@@ -140,13 +140,13 @@ F:FLOOR | CHEST | DOOR
 # miscellaneous traps
 #
 
-N:20:Trap of Curse Weapon
+N:20:Trap of Sabotage Weapon
 I:5:10:0:12:20:0d0:y:10
 D:Your weapon will never be the same...
 F:FLOOR | CHEST | DOOR
 F:SPECIAL_GENE
 
-N:21:Trap of Curse Armour
+N:21:Trap of Sabotage Armour
 I:5:15:0:12:20:0d0:y:10
 D:Your armour doesn't exactly get better by setting off this trap...
 F:FLOOR | CHEST | DOOR
@@ -167,17 +167,17 @@ I:2:50:40:4:2:0d0:v:50
 D:Monsters defend the memory of the owner...
 F:FLOOR | CHEST | DOOR
 
-N:25:Summon Undead Trap
+N:25:Summon Droids Trap
 I:4:25:40:6:10:0d0:v:50
-D:Undead rise from the grave to defend this!
+D:Buried droids wake up to defend this!
 F:FLOOR | CHEST | DOOR
 
-N:26:Summon Greater Undead Trap
+N:26:Summon Greater Droids Trap
 I:8:10:50:20:20:0d0:v:50
-D:Greater undead defend this!
+D:War droids defend this!
 F:FLOOR | CHEST | DOOR
 
-N:27:Teleport Trap
+N:27:Move Trap
 I:3:100:50:3:2:0d0:w:10
 D:Now you know why nobody ever got close enough to disarm this trap...
 F:FLOOR | CHEST | DOOR
@@ -192,9 +192,9 @@ I:3:100:80:0:3:4d8:r:10
 D:Ha! It explodes before your hands can illegally touch it!
 F:FLOOR | CHEST | DOOR
 
-N:30:Teleport Item Trap
+N:30:Move Item Trap
 I:3:50:50:3:5:0d0:w:10
-D:The item magically disappears from your greedy hands!
+D:The item mysteriously disappears from your greedy hands!
 F:FLOOR | CHEST
 
 N:31:Lose Memory Trap
@@ -237,9 +237,9 @@ F:FLOOR | CHEST
 # We could still allow it .. dunno
 F:SPECIAL_GENE
 
-N:38:Summon Fast Quylthulgs Trap
+N:38:Comm Beacons Trap
 I:8:50:10:10:25:0d0:v:50
-D:Parts of the owner seems to return from somewhere else, you slow in awe.
+D:A beacon starts to blink and calls for help.
 F:FLOOR | CHEST | DOOR
 
 N:39:Trap of Sinking
@@ -247,7 +247,7 @@ I:2:50:0:0:3:0d0:w:0
 D:A trapdoor opens up under you!
 F:FLOOR | EASY_ID
 
-N:40:Trap of Mana Drain
+N:40:Trap of Energy Drain
 I:4:100:50:3:4:0d0:r:10
 D:You suddenly can't think so clearly any more...
 F:FLOOR | CHEST | DOOR
@@ -315,9 +315,9 @@ D:Your stomach isn't empty, but suddenly you think of food.
 F:FLOOR | CHEST | DOOR
 F:SPECIAL_GENE
 
-N:52:Trap of Wasting Wands
+N:52:Trap of Wasting Emitters
 I:6:100:40:4:5:0d0:y:10
-D:Your wands seem different...
+D:Your emitters seem different...
 F:FLOOR | CHEST | DOOR
 
 N:53:Trap of Filling
@@ -407,9 +407,9 @@ I:6:80:5:6:15:10d12:g:10
 D:Your feet feel like lead!
 F:FLOOR | CHEST | DOOR | LEVEL3
 
-N:74:Mana Bolt Trap
+N:74:Energy Bolt Trap
 I:8:80:5:9:25:15d16:g:10
-D:A bolt of pure magic hits you!
+D:A bolt of pure strange energy hits you!
 F:FLOOR | CHEST | DOOR | LEVEL4
 
 N:75:Ice Bolt Trap
@@ -417,24 +417,24 @@ I:4:80:5:5:8:5d10:g:10
 D:A bolt of ice hits you!
 F:FLOOR | CHEST | DOOR | LEVEL2
 
-N:76:Chaos Bolt Trap
+N:76:Plasma Bolt Trap
 I:6:80:5:6:15:10d12:g:10
-D:A blast of raw chaos hits you!
+D:A blast of raw plasma hits you!
 F:FLOOR | CHEST | DOOR | LEVEL3
 
-N:77:Nether Bolt Trap
+N:77:Radiation Bolt Trap
 I:8:80:5:9:25:15d16:g:10
 D:A bolt of negative energy hits you!
 F:FLOOR | CHEST | DOOR | LEVEL4
 
-N:78:Disenchantment Bolt Trap
+N:78:Disruptor fire Bolt Trap
 I:8:80:5:9:25:15d16:g:10
 D:There is a static feeling in the air...
 F:FLOOR | CHEST | DOOR | LEVEL4
 
-N:79:Nexus Bolt Trap
+N:79:Pulse Bolt Trap
 I:6:80:5:6:15:10d12:g:10
-D:A bolt of nexus hits you!
+D:A bolt of pulse hits you!
 F:FLOOR | CHEST | DOOR | LEVEL3
 
 N:80:Time Bolt Trap
@@ -521,9 +521,9 @@ I:8:60:5:8:20:12d18:B:10
 D:Suddenly, your entire body feels like lead!
 F:FLOOR | CHEST | DOOR | LEVEL3
 
-N:96:Mana Ball Trap
+N:96:Energy Ball Trap
 I:10:60:5:10:30:16d20:B:10
-D:You are hit by a blast of pure magic!
+D:You are hit by a blast of pure strange energy!
 F:FLOOR | CHEST | DOOR | LEVEL4
 
 N:97:Ice Ball Trap
@@ -531,28 +531,28 @@ I:5:60:5:6:15:8d12:B:10
 D:A massive blast of ice crystals engulfs you!
 F:FLOOR | CHEST | DOOR | LEVEL2
 
-N:98:Chaos Ball Trap
+N:98:Plasma Ball Trap
 I:8:60:5:8:20:12d18:B:10
-D:A violent blast of raw chaos engulfs you!
+D:A violent blast of raw plasma engulfs you!
 F:FLOOR | CHEST | DOOR | LEVEL3
 
-N:99:Nether Ball Trap
+N:99:Radiation Ball Trap
 I:10:60:5:10:30:16d20:B:10
-D:A blast of energy from the netherworld engulfs you!
+D:A blast of energy from the reactor core engulfs you!
 F:FLOOR | CHEST | DOOR | LEVEL4
 
 # N:type:name
 # I:diff:prob:another:pval:minlevel:color
 # D:description
 
-N:100:Disenchantment Ball Trap
+N:100:Disruptor fire Ball Trap
 I:10:60:5:10:30:16d20:B:10
-D:You are hit by a blast of pure anti-magic!
+D:You are hit by a blast of pure Force resistance!
 F:FLOOR | CHEST | DOOR | LEVEL4
 
-N:101:Nexus Ball Trap
+N:101:Pulse Ball Trap
 I:8:60:5:8:20:12d18:B:10
-D:A ball of nexus hits you!
+D:A ball of pulse hits you!
 F:FLOOR | CHEST | DOOR | LEVEL3
 
 N:102:Time Ball Trap
@@ -565,9 +565,9 @@ I:8:60:5:8:20:12d18:B:10
 D:You suddenly feel gravity warp violently around you!
 F:FLOOR | CHEST | DOOR | LEVEL3
 
-N:110:Arrow Trap
+N:110:Blaster bolt Trap
 I:2:100:0:5:2:0d0:R:10
-D:An arrow shoots out at you.
+D:A blaster bolt shoots out at you.
 F:FLOOR | CHEST | DOOR
 
 N:111:Bolt Trap
@@ -575,19 +575,19 @@ I:2:100:0:5:5:0d0:R:10
 D:A bolt shoots out at you.
 F:FLOOR | CHEST | DOOR
 
-N:112:Seeker Arrow Trap
+N:112:Homing Blaster bolt Trap
 I:2:100:0:6:10:0d0:R:10
-D:A seeker arrow shoots out at you.
+D:A homing blaster bolt shoots out at you.
 F:FLOOR | CHEST | DOOR
 
-N:113:Seeker Bolt Trap
+N:113:Homing Bolt Trap
 I:2:100:0:6:12:0d0:R:10
-D:A seeker bolt shoots out at you.
+D:A homing bolt shoots out at you.
 F:FLOOR | CHEST | DOOR
 
-N:114:Poison Arrow Trap
+N:114:Poison Blaster bolt Trap
 I:2:100:0:5:4:0d0:R:10
-D:A poisoned arrow shoots out at you.
+D:A poisoned blaster bolt shoots out at you.
 F:FLOOR | CHEST | DOOR
 
 N:115:Poison Bolt Trap
@@ -595,43 +595,43 @@ I:2:100:0:6:6:0d0:R:10
 D:A poisoned bolt shoots out at you.
 F:FLOOR | CHEST | DOOR
 
-N:116:Poison Seeker Arrow Trap
+N:116:Poison Homing Blaster bolt Trap
 I:2:100:0:7:12:0d0:R:10
-D:A poisoned seeker arrow shoots out at you.
+D:A poisoned homing blaster bolt shoots out at you.
 F:FLOOR | CHEST | DOOR
 
-N:117:Poison Seeker Bolt Trap
+N:117:Poison Homing Bolt Trap
 I:2:100:0:7:15:0d0:R:10
-D:A poisoned seeker bolt shoots out at you.
+D:A poisoned homing bolt shoots out at you.
 F:FLOOR | CHEST | DOOR
 
-N:118:Broken Dagger Trap
+N:118:Broken Knife Trap
 I:2:100:0:5:2:0d0:R:40
-D:An broken dagger shoots out at you.
+D:An broken knife shoots out at you.
 F:FLOOR | CHEST | DOOR
 
-N:119:Dagger Trap
+N:119:Knife Trap
 I:2:100:0:5:5:0d0:R:40
-D:A dagger shoots out at you.
+D:A knife shoots out at you.
 F:FLOOR | CHEST | DOOR
 
-N:120:Poison Broken Dagger Trap
+N:120:Poison Broken Knife Trap
 I:2:100:0:5:4:0d0:R:10
-D:A poisoned broken dagger shoots out at you.
+D:A poisoned broken knife shoots out at you.
 F:FLOOR | CHEST | DOOR
 
-N:121:Poison Dagger Trap
+N:121:Poison Knife Trap
 I:2:100:0:6:6:0d0:R:10
-D:A poisoned dagger shoots out at you.
+D:A poisoned knife shoots out at you.
 F:FLOOR | CHEST | DOOR
 
 #
 # multiple arrows/daggers traps
 #
 
-N:122:Arrows Trap
+N:122:Blaster bolts Trap
 I:4:100:0:7:16:0d0:R:30
-D:Some arrows shoot out at you.
+D:Some blaster bolts shoot out at you.
 F:FLOOR | CHEST | DOOR
 
 N:123:Bolts Trap
@@ -639,19 +639,19 @@ I:4:100:0:7:18:0d0:R:30
 D:Some bolts shoot out at you.
 F:FLOOR | CHEST | DOOR
 
-N:124:Seeker Arrow Trap
+N:124:Homing Blaster bolt Trap
 I:5:100:0:8:20:0d0:R:60
-D:Some seeker arrows shoot out at you.
+D:Some homing blaster bolts shoot out at you.
 F:FLOOR | CHEST | DOOR
 
-N:125:Seeker Bolt Trap
+N:125:Homing Bolt Trap
 I:5:100:0:8:24:0d0:R:60
-D:Some seeker bolts shoot out at you.
+D:Some homing bolts shoot out at you.
 F:FLOOR | CHEST | DOOR
 
-N:126:Poison Arrows Trap
+N:126:Poison Blaster bolts Trap
 I:5:100:0:8:18:0d0:R:30
-D:Some poisoned arrows shoot out at you.
+D:Some poisoned blaster bolts shoot out at you.
 F:FLOOR | CHEST | DOOR
 
 N:127:Poison Bolt Trap
@@ -659,34 +659,34 @@ I:6:100:0:8:20:0d0:R:30
 D:Some poisoned bolts shoot out at you.
 F:FLOOR | CHEST | DOOR
 
-N:128:Poison Seeker Arrows Trap
+N:128:Poison Homing Blaster bolts Trap
 I:7:100:0:9:27:0d0:R:60
-D:Some poisoned seeker arrows shoot out at you.
+D:Some poisoned homing blaster bolts shoot out at you.
 F:FLOOR | CHEST | DOOR
 
-N:129:Poison Seeker Bolts Trap
+N:129:Poison Homing Bolts Trap
 I:9:100:0:9:30:0d0:R:60
-D:Some poisoned seeker bolts shoot out at you.
+D:Some poisoned homing bolts shoot out at you.
 F:FLOOR | CHEST | DOOR
 
-N:130:Broken Daggers Trap
+N:130:Broken Knifes Trap
 I:4:100:0:6:12:0d0:R:40
-D:Some broken daggers shoot out at you.
+D:Some broken knifes shoot out at you.
 F:FLOOR | CHEST | DOOR
 
-N:131:Dagger Trap
+N:131:Knife Trap
 I:4:100:0:6:15:0d0:R:40
-D:Some daggers shoot out at you.
+D:Some knifes shoot out at you.
 F:FLOOR | CHEST | DOOR
 
-N:132:Poison Broken Daggers Trap
+N:132:Poison Broken Knifes Trap
 I:5:100:0:7:18:0d0:R:40
-D:Some poisoned broken daggers shoot out at you.
+D:Some poisoned broken knifes shoot out at you.
 F:FLOOR | CHEST | DOOR
 
-N:133:Poison Daggers Trap
+N:133:Poison Knifes Trap
 I:6:100:0:7:23:0d0:R:40
-D:Some poisoned daggers shoot out at you.
+D:Some poisoned knifes shoot out at you.
 F:FLOOR | CHEST | DOOR
 
 N:140:Trap of Drop Item
@@ -758,14 +758,14 @@ F:FLOOR | CHEST | DOOR
 F:SPECIAL_GENE
 
 #  --uses unimplemented features
-N:158:Trap of Divine Anger
+N:158:Trap of Mighty Anger
 I:6:100:5:0:15:0d0:G:10
 D:A voice booms out 'Have a care, mortal!'
 F:FLOOR | CHEST | DOOR | NO_ID
 F:SPECIAL_GENE
 
 #  --uses unimplemented features
-N:159:Trap of Divine Wrath
+N:159:Trap of Mighty Wrath
 I:9:50:5:0:30:0d0:G:10
 D:A voice booms out 'Sacrilege!'
 F:FLOOR | CHEST | DOOR | NO_ID
@@ -794,14 +794,14 @@ F:FLOOR | CHEST | DOOR | LEVEL3
 #D:A Ray of Death hits you!
 #F:FLOOR | CHEST | DOOR | LEVEL4
 
-N:164:Trap of Holy Fire
+N:164:Trap of Righteous Fire
 I:6:80:5:6:15:10d12:B:10
-D:Holy fire rises around you!
+D:Righteous fire rises around you!
 F:FLOOR | CHEST | DOOR | LEVEL3
 
-N:165:Trap of Hellfire
+N:165:Trap of Baradium fire
 I:6:80:5:6:15:10d12:B:10
-D:Hellfire rises around you!
+D:Baradium fire rises around you!
 F:FLOOR | CHEST | DOOR | LEVEL3
 
 N:166:Psi Bolt Trap
@@ -866,7 +866,7 @@ F:FLOOR | CHEST | DOOR
 
 N:175:Unmagic Trap
 I:5:90:20:1:20:0d0:r:10
-D:This device disbelieves your feeble spells!
+D:This device disbelieves your feeble powers!
 F:FLOOR | CHEST | DOOR
 
 N:176:Vermin Trap
@@ -927,7 +927,7 @@ F:FLOOR | DOOR | CHEST
 
 N:186:Scribble Trap
 I:7:30:50:2:40:0d0:y:10
-D:A magic marker dances around you!
+D:A strange energy marker dances around you!
 F:FLOOR | DOOR | CHEST
 F:SPECIAL_GENE
 

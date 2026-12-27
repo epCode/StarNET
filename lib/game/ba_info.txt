@@ -410,3 +410,11 @@ I:78:0:r:18
 N:85:Repair cloak
 C:0:0:0
 I:72:0:r:16386
+
+N:86:Look around
+C:0:0:0
+I:79:0:l:0
+
+N:87:Choose a destination
+C:0:0:0
+I:80:0:d:0

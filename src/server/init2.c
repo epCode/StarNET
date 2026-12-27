@@ -358,7 +358,7 @@ static errr init_f_info(void) {
 	/*** Make the fake arrays ***/
 
 	/* Fake the size of "f_name" and "f_text" */
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L;
 
 	/* Allocate the "f_info" array */
@@ -445,7 +445,7 @@ static errr init_k_info(void) {
 	/*** Make the farrays ***/
 
 	/* Fake the size of "k_name" and "k_text" */
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L;
 
 	/* Allocate the "k_info" array */
@@ -534,7 +534,7 @@ static errr init_a_info(void) {
 	/*** Make the fake arrays ***/
 
 	/* Fake the size of "a_name" and "a_text" */
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L;
 
 	/* Allocate the "a_info" array */
@@ -706,7 +706,7 @@ static errr init_s_info(void) {
 	fake_name_size = FAKE_NAME_SIZE;
 	fake_text_size = FAKE_TEXT_SIZE;
 #else	// 0
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L;
 #endif	// 0
 
@@ -886,7 +886,7 @@ static errr init_e_info(void) {
 	/*** Make the fake arrays ***/
 
 	/* Fake the size of "e_name" and "e_text" */
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L;
 
 	/* Allocate the "e_info" array */
@@ -1012,7 +1012,7 @@ static errr init_r_info(void) {
 	/*** Make the fake arrays ***/
 
 	/* Assume the size of "r_name" and "r_text" */
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L * 3; //increased *3 for RACE_DIZ addition, first time we actually try and load r-dizzes..
 
 	/* Allocate the "r_info" array */
@@ -1162,7 +1162,7 @@ static errr init_re_info(void) {
 
 	/* Assume the size of "re_name" */
 	//fake_name_size = FAKE_NAME_SIZE;
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 
 	/* Allocate the "re_info" array */
 	C_MAKE(re_info, re_head->info_num, monster_ego);
@@ -1302,7 +1302,7 @@ static errr init_d_info(void) {
 	fake_name_size = FAKE_NAME_SIZE;
 	fake_text_size = FAKE_TEXT_SIZE;
 #else	// 0
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L;
 #endif	// 0
 
@@ -1486,7 +1486,7 @@ static errr init_t_info(void) {
 	/*** Make the fake arrays ***/
 
 	/* Fake the size of "t_name" and "t_text" */
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L;
 	//fake_name_size = FAKE_NAME_SIZE;
 	//fake_text_size = FAKE_TEXT_SIZE;
@@ -1575,7 +1575,7 @@ static errr init_v_info(void) {
 	/*** Make the fake arrays ***/
 
 	/* Fake the size of "v_name" and "v_text" */
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 170 * 1024L;
 	//fake_text_size = 120 * 1024L;
 
@@ -1711,7 +1711,7 @@ static errr init_st_info(void) {
 
 	/* Assume the size of "st_name" and "st_text" */
 	//fake_name_size = FAKE_NAME_SIZE;
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 
 	/* Allocate the "st_info" array */
 	C_MAKE(st_info, st_head->info_num, store_info_type);
@@ -1934,7 +1934,7 @@ static errr init_ow_info(void) {
 #if 0
 	fake_name_size = FAKE_NAME_SIZE;
 #else	// 0
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 #endif	// 0
 
 
@@ -2157,7 +2157,7 @@ static errr init_ba_info(void) {
 
 	/* Assume the size of "ba_name" and "ba_text" */
 	//fake_name_size = FAKE_NAME_SIZE;
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 
 	/* Allocate the "ba_info" array */
 	C_MAKE(ba_info, ba_head->info_num, store_action_type);
@@ -2365,7 +2365,7 @@ static errr init_q_info(void) {
 	fake_name_size = FAKE_NAME_SIZE;
 	fake_text_size = FAKE_TEXT_SIZE;
  #else	// 0
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L;
  #endif	// 0
 
@@ -3738,7 +3738,7 @@ static errr reinit_r_info(void) {
 	/*** Make the fake arrays ***/
 
 	/* Assume the size of "r_name" and "r_text" */
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L * 3;
 
 	/* Allocate the "r_info" array */
@@ -3832,7 +3832,7 @@ static errr reinit_k_info(void) {
 	/*** Make the farrays ***/
 
 	/* Fake the size of "k_name" and "k_text" */
-	fake_name_size = 20 * 1024L;
+	fake_name_size = 40 * 1024L;
 	fake_text_size = 60 * 1024L;
 
 	C_WIPE(k_info, k_head->info_num, object_kind);
