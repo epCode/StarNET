@@ -8137,20 +8137,11 @@ char *get_dun_name(int x, int y, bool tower, dungeon_type *d_ptr, int type, bool
 	static char *highlander = "The Highlands";
 	static char *irondeepdive = "The Endless Descent";
 
-	/* hacks for 'extra' info, ugh */
-	static char *angband_lothlorien = "Jabba's Palace (The Jawa Trading Camp)";
-	static char *angband_khazaddum = "Jabba's Palace (Mos Espa)";
 
 	if (d_ptr) type = d_ptr->type;
 
 	/* normal dungeon */
 	if (type) {
-		/* hack for the two Angbands - so much hardcoding.... */
-		if (extra && !strcmp(d_name + d_info[type].name, "Angband")) {
-			if (town[TIDX_LORIEN].x == x && town[TIDX_LORIEN].y == y)
-				return(angband_lothlorien);
-			else return(angband_khazaddum);
-		} else /* default */
 			return(d_name + d_info[type].name);
 	}
 

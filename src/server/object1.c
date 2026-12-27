@@ -101,32 +101,15 @@ static cptr ring_adj2[MAX_ROCKS2] = {
  */
 
 static cptr ring_adj[MAX_ROCKS] = {
-	//f'lar: ?
-	//barahir: serpents with emerald eyes
-	//tulkas: ?
-	//narya: ring of fire (use R instead of fmaybe, since it doesn't give anything fire-related really)
-	//nenya: adamant with pure white centerpiece
-	//vilya: sapphire (using b, not e, so we don't have to add anything.)
-	//the one ring: gold
-	//phasing: ?
-	//durin: gold with sapphire, if it's same Thror got from Durin III. (again, using b)
-	//-> fortunately we have enough TERM_BLUE there..
-	"Alexandrite", "Amethyst", "Aquamarine", "Azurite", "Beryl",
-	"Bloodstone", "Calcite", "Carnelian", "Corundum", "Diamond",
-	"Emerald", "Fluorite", "Garnet", "Granite", "Jade",
-	"Jasper", "Lapis Lazuli", "Malachite", "Marble", "Moonstone",
-
-	"Onyx", "Opal", "Pearl", "Quartz", "Quartzite",
-	"Rhodonite", "Ruby", "Sapphire", "Tiger Eye", "Topaz",
-	"Turquoise", "Zircon", "Platinum", "Bronze", "Gold",
-	"Obsidian", "Silver", "Tortoise Shell", "Mithril", "Jet",
-
-	"Engagement", "Adamantite", "Wire", "Dilithium", "Bone",
-	"Wooden", "Spikard", "Serpent", "Wedding", "Double",
-	"Plain Gold", "Brass", "Scarab", "Shining", "Rusty",
-	"Transparent", "Copper", "Black Opal", "Nickel", "Glass",
-
-	"Fluorspar", "Agate",
+	"Alexandrite", "Amethyst", "Aurodium", "Azurite", "Beryl", "Bloodstone", "Calcite",
+	"Carnelian", "Corundum", "Diamond", "Emerald", "Fluorite", "Garnet", "Granite",
+	"Jade", "Jasper", "Lapis", "Malachite", "Duracrete", "Moonstone", "Onyx", "Opal",
+	"Krayt Pearl", "Quartz", "Transparisteel", "Durasteel", "Ruby", "Sapphire", "Tiger Eye",
+	"Topaz", "Turquoise", "Zircon", "Platinum", "Bronze", "Gold", "Obsidian", "Silver",
+	"Bantha Horn", "Beskar", "Jet", "Engagement", "Cortosis", "Wire", "Ion", "Bone",
+	"Wooden", "Spiked", "Serpent", "Wedding", "Double", "Plain Gold", "Brass", "Beetle",
+	"Shining", "Rusty", "Transparent", "Copper", "Black Opal", "Nickel", "Glass", "Phrik",
+	"Agate",
 };
 /* Specialty for flavor_hacks(): Don't use unfitting materials for artifacts */
 static bool ring_cheap[MAX_ROCKS] = {
@@ -181,27 +164,13 @@ static byte ring_col[MAX_ROCKS] = {
  */
 
 static cptr amulet_adj[MAX_AMULETS] = {
-	//carlammas: fiery circle of bronze (Z)
-	//toris: blue stone of orichalcum (e)
-	//ingwe: ?
-	//nauglamir: carencet of gold w/ multitude of shining gems (m)
-	//elessar: green gem
-	//evenstar: pure white jewel
-	//grom: well, make it half-hued? or just dark! (h/D/s)
-	//spirit shard: white+silver (use q or c, glass or silver)
-	//-> replace by Z,e,m,(h),c/q
+	"Amber", "Driftwood", "Coral", "Agate", "Ivory", "Obsidian", "Bone", "Brass", "Bronze",
+	"Pewter", "Bantha Horn", "Golden", "Azure", "Crystal", "Silver", "Copper", "Amethyst",
+	"Beskar", "Sapphire", "Krayt Tooth", "Carved Wood", "Sea Shell", "Flint Stone",
+	"Ruby", "Beetle", "Flimsi", "Meteoric Iron", "Platinum", "Glass", "Beryl", "Malachite",
+	"Cortosis", "Mother-of-pearl", "Etched", "Scented Wood", "Emerald", "Aquamarine",
+	"Aurodium", "Shining", "Ebony", "Sandstone", "Jade", "Red Opal", "Glimmer-Stone",
 
-	"Amber", "Driftwood", "Coral", "Agate", "Ivory",
-	"Obsidian", "Bone", "Brass", "Bronze", "Pewter",
-	"Tortoise Shell", "Golden", "Azure", "Crystal", "Silver",
-	"Copper", "Amethyst", "Mithril", "Sapphire", "Krayt Tooth",
-
-	"Carved Oak", "Sea Shell", "Flint Stone", "Ruby", "Scarab",
-	"Origami Paper", "Meteoric Iron", "Platinum", "Glass", "Beryl",
-	"Malachite", "Adamantite", "Mother-of-pearl", "Etched", "Sandalwood",
-	"Emerald", "Aquamarine", "Orichalcum", "Shining", "Ebony",
-
-	"Meerschaum", "Jade", "Red Opal", "Glimmer-Stone",
 };
 /* Specialty for flavor_hacks(): Don't use unfitting materials for artifacts */
 static bool amulet_cheap[MAX_AMULETS] = {
@@ -245,14 +214,11 @@ static byte amulet_col[MAX_AMULETS] = {
  */
 
 static cptr staff_adj[MAX_WOODS] = {
-	"Aspen", "Balsa", "Banyan", "Birch", "Cedar",
-	"Cottonwood", "Cypress", "Dogwood", "Elm", "Eucalyptus",
-	"Hemlock", "Hickory", "Ironwood", "Locust", "Mahogany",
-	"Maple", "Mulberry", "Oak", "Pine", "Redwood",
-	"Rosewood", "Spruce", "Sycamore", "Teak", "Walnut",
-	"Mistletoe", "Hawthorn", "Bamboo", "Silver", "Etched",
-	"Golden", "Ashen", "Gnarled", "Ivory", "Willow",
-	"Cryptomeria"
+	"Humming", "Buzzing", "Clicking", "Whirring", "Blinking", "Dusty", "Greasy", "Scorched",
+	"Dented", "Scratched", "Polished", "Painted", "Rusty", "Oily", "Cracked", "Taped",
+	"Warm", "Cold", "Bent", "Shiny", "Beeping", "Ticking", "Rattling", "Vibrating",
+	"Silent", "Sticky", "Sandblasted", "Riveted", "Silver", "Etched", "Golden", "Ashen",
+	"Twisted", "Ivory", "Flickering", "Wobbly",
 };
 static byte staff_col[MAX_WOODS] = {
 	TERM_L_UMBER, TERM_L_UMBER, TERM_L_UMBER, TERM_L_UMBER, TERM_L_UMBER,
@@ -276,8 +242,8 @@ cptr wand_adj[MAX_METALS] = {
 	"Silver", "Steel", "Tin", "Titanium", "Tungsten",
 	"Zirconium", "Zinc", "Aluminium-Plated", "Copper-Plated", "Gold-Plated",
 	"Nickel-Plated", "Silver-Plated", "Steel-Plated", "Tin-Plated", "Zinc-Plated",
-	"Mithril-Plated", "Mithril", "Etched", "Bronze", "Brass",
-	"Platinum", "Lead", "Lead-Plated", "Ivory" , "Adamantite",
+	"Beskar-Plated", "Beskar", "Etched", "Bronze", "Brass",
+	"Platinum", "Lead", "Lead-Plated", "Ivory" , "Cortosis",
 	"Uridium", "Long", "Short", "Hexagonal"
 };
 static byte wand_col[MAX_METALS] = {

@@ -9977,8 +9977,8 @@ void process_player_change_wpos(int Ind) {
 	if (!p_ptr->warning_dungeon && p_ptr->wpos.wz == 0 &&
 	    !in_sector000(&p_ptr->wpos) &&
 	    (ABS(p_ptr->wpos.wx - 32) >= 3 || ABS(p_ptr->wpos.wy - 32) >= 3)) {
-		msg_print(Ind, "\374\377yHINT: Consider going to the Training Yard first, to gain some levels.");
-		msg_print(Ind, "\374\377y      After that, seek out a dungeon. The tower is located in Anchorhead.");
+		msg_print(Ind, "\374\377yHINT: The desert is dangerous. Start in the farm cellars below Anchorhead");
+		msg_print(Ind, "\374\377y      (the '>' outside of town) and come out here when you are stronger.");
 		s_printf("warning_dungeon: %s\n", p_ptr->name);
 		p_ptr->warning_dungeon = 1;
 	}

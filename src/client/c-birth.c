@@ -102,12 +102,12 @@ static void choose_name(void) {
 	strcpy(introline[4], " /##/     /##/ ##/   /##|##||##|  /##/       /##/|###/   /##/         /##/      ");
 	strcpy(introline[5], "/##/     /######/   /##/|##||##| /######/   /##/ |##/   /######/     /##/       ");
   #else
-	strcpy(introline[0], " ^^^^^^^^^^  ^^^^^^^^  ^^^^    ^^^^  ^^^^^^^^   ^^^  ^^^^  ^^^^^^^^  ^^^^^^^^^^");
-	strcpy(introline[1], " |########|  |######|  |###\\  /###|  |######|   |##\\ |##|  |######|  |########|");
-	strcpy(introline[2], " |########|  |##| ##|  |####\\/####|  |##|       |###\\|##|  |##|      |########|");
-	strcpy(introline[3], "    |##|     |##| ##|  |##########|  |######|   |#######|  |######|     |##|   ");
-	strcpy(introline[4], "    |##|     |##| ##|  |##|\\##/|##|  |##|       |##|\\###|  |##|         |##|   ");
-	strcpy(introline[5], "    |##|     |######|  |##| \\/ |##|  |######|   |##| \\##|  |######|     |##|   ");
+	strcpy(introline[0], "     ^^^^^^^^ ^^^^^^^^^^  ^^^^^^  ^^^^^^^  ^^^^ ^^^^ ^^^^^^^^ ^^^^^^^^^^");
+	strcpy(introline[1], "     |######| |########|  |####|  |#####\\  |##\\ |##| |######| |########|");
+	strcpy(introline[2], "     |##|     |########| |##||##| |##||##| |###\\|##| |##|     |########|");
+	strcpy(introline[3], "     |######|    |##|    |######| |#####/  |#######| |######|    |##|   ");
+	strcpy(introline[4], "         |##|    |##|    |##||##| |##|##\\  |##|\\###| |##|        |##|   ");
+	strcpy(introline[5], "     |######|    |##|    |##||##| |##|\\##| |##| \\##| |######|    |##|   ");
   #endif
   #ifdef USE_GRAPHICS
 	if (use_graphics) {
@@ -152,7 +152,7 @@ static void choose_name(void) {
  #endif
 	c_put_str(TERM_SLATE, "Welcome! In order to play, you need to create an account.", LOGIN_ROW, 2);
 	c_put_str(TERM_SLATE, "If you don't have an account yet, just enter one of your choice. Remember", LOGIN_ROW + 1, 2);
-	c_put_str(TERM_SLATE, "your name and password. Players may only own one account each at a time.", LOGIN_ROW + 2, 2);
+	c_put_str(TERM_SLATE, "your name and password. The server keeps the account, so use it again next time.", LOGIN_ROW + 2, 2);
 
 	c_put_str(TERM_SLATE, "If you are new to StarNET, this guide may prove useful:", LOGIN_ROW + 10, 2);
 	prt("README and StarNET-Guide.txt", LOGIN_ROW + 11, 2);
@@ -891,7 +891,7 @@ static bool choose_class(void) {
 	c_put_str(TERM_SLATE, "Important - These classes are NOT RECOMMENDED for beginners:", n - 3, 2);
 	//c_put_str(TERM_SLATE, "Important: For beginners, classes easy to play are:", n - 3, 2);
 	c_put_str(TERM_ORANGE, "Important", n - 3, 2);
-	c_put_str(TERM_SLATE, "Jedi, Medic, Shooter, Ranger, Adventurer, Tribal healer, Demolitionists.", n - 2, 2);
+	c_put_str(TERM_SLATE, "Adventurer, Specialist, Demolitionist.", n - 2, 2);
 	//c_put_str(TERM_SLATE, "Warrior, Rogue, Paladin, Druid, and maybe Archer.", n - 2, 2);
 
 	for (i = 18; i < 24; i++) Term_erase(1, i, 255);

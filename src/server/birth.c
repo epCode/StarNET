@@ -70,418 +70,6 @@ struct hist_type {
 };
 
 
-/*
- * Background information (see below)
- *
- * Chart progression by race:
- *   Human/Dunadan -->  1 -->  2 -->  3 --> 50 --> 51 --> 52 --> 53
- *   Half-Elf      -->  4 -->  1 -->  2 -->  3 --> 50 --> 51 --> 52 --> 53
- *   Elf/High-Elf  -->  7 -->  8 -->  9 --> 54 --> 55 --> 56
- *   Hobbit        --> 10 --> 11 -->  3 --> 50 --> 51 --> 52 --> 53
- *   Gnome         --> 13 --> 14 -->  3 --> 50 --> 51 --> 52 --> 53
- *   Dwarf         --> 16 --> 17 --> 18 --> 57 --> 58 --> 59 --> 60 --> 61
- *   Half-Orc      --> 19 --> 20 -->  2 -->  3 --> 50 --> 51 --> 52 --> 53
- *   Half-Troll    --> 22 --> 23 --> 62 --> 63 --> 64 --> 65 --> 66
- *
- * XXX XXX XXX This table *must* be correct or drastic errors may occur!
- */
-static hist_type bg[] = {
-	{"You are the illegitimate and unacknowledged child ",	 10,  1,  2,  25},
-	{"You are the illegitimate but acknowledged child ",	 20,  1,  2,  35},
-	{"You are one of several children ",			 95,  1,  2,  45},
-	{"You are the first child ",				100,  1,  2,  50},
-
-	{"of a Serf. ",						 40,  2,  3,  65},
-	{"of a Yeoman. ",					 65,  2,  3,  80},
-	{"of a Townsman. ",					 80,  2,  3,  90},
-	{"of a Guildsman. ",					 90,  2,  3, 105},
-	{"of a Landed Knight. ",				 96,  2,  3, 120},
-	{"of a Titled Noble. ",					 99,  2,  3, 130},
-	{"of a Daimyo's Blood Line. ",				100,  2,  3, 140},
-
-	/* Human/Gnome/Halfling */
-	{"You are the black sheep of the family. ",		 20,  3, 50, 20},
-	{"You are a credit to the family. ",			 80,  3, 50, 55},
-	{"You are a well liked child. ",			100,  3, 50, 60},
-
-	{"Your mother was of the Teleri. ",			 40,  4,  1, 50},
-	{"Your father was of the Teleri. ",			 75,  4,  1, 55},
-	{"Your mother was of the Noldor. ",			 90,  4,  1, 55},
-	{"Your father was of the Noldor. ",			 95,  4,  1, 60},
-	{"Your mother was of the Vanyar. ",			 98,  4,  1, 65},
-	{"Your father was of the Vanyar. ",			100,  4,  1, 70},
-
-	{"You are one of several children ",			 60,  7,  8, 50},
-	{"You are the only child ",				100,  7,  8, 55},
-
-	{"of a Teleri ",					 75,  8,  9, 50},
-	{"of a Noldor ",					 95,  8,  9, 55},
-	{"of a Vanyar ",					100,  8,  9, 60},
-
-	{"Ranger. ",						 40,  9, 54,  80},
-	{"Archer. ",						 70,  9, 54,  90},
-	{"Warrior. ",						 87,  9, 54, 110},
-	{"Mage. ",						 95,  9, 54, 125},
-	{"Prince. ",						 99,  9, 54, 140},
-	{"King. ",						100,  9, 54, 145},
-
-	{"You are one of several children of an Ewok ",	 85, 10, 11, 45},
-	{"You are the only child of an Ewok ",			100, 10, 11, 55},
-
-	{"Bum. ",						 20, 11,  3,  55},
-	{"Tavern Owner. ",					 30, 11,  3,  80},
-	{"Miller. ",						 40, 11,  3,  90},
-	{"Home Owner. ",					 50, 11,  3, 100},
-	{"Burglar. ",						 80, 11,  3, 110},
-	{"Warrior. ",						 95, 11,  3, 115},
-	{"Mage. ",						 99, 11,  3, 125},
-	{"Clan Elder. ",					100, 11,  3, 140},
-
-	/* Gnome */
-	{"You are one of several children of a Gnome ",		 85, 13, 14, 45},
-	{"You are the only child of a Gnome ",			100, 13, 14, 55},
-
-	{"Beggar. ",						 20, 14,  3,  55},
-	{"Braggart. ",						 50, 14,  3,  70},
-	{"Prankster. ",						 75, 14,  3,  85},
-	{"Warrior. ",						 95, 14,  3, 100},
-	{"Mage. ",						100, 14,  3, 125},
-
-	/* Dwarf */
-	{"You are one of two children of an Ugnaught ",		 25, 16, 17, 40},
-	{"You are the only child of an Ugnaught ",		100, 16, 17, 50},
-
-	{"Thief. ",						 10, 17, 18,  60},
-	{"Prison Guard. ",					 25, 17, 18,  75},
-	{"Miner. ",						 75, 17, 18,  90},
-	{"Warrior. ",						 90, 17, 18, 110},
-	{"Priest. ",						 99, 17, 18, 130},
-	{"King. ",						100, 17, 18, 150},
-
-	{"You are the black sheep of the family. ",		 15, 18, 57, 10},
-	{"You are a credit to the family. ",			 85, 18, 57, 50},
-	{"You are a well liked child. ",			100, 18, 57, 55},
-
-	/* Orc/Goblin --todo: more Goblin stuff */
-	{"Your mother was a Tusken, but it is unacknowledged. ",	 25, 19, 20, 25},
-	{"Your father was a Tusken, but it is unacknowledged. ",	100, 19, 20, 25},
-
-	{"You are the adopted child ",				100, 20, 2, 50},
-
-	/* Troll */
-	{"Your mother was a Cave-Gamorrean ",			 30, 22, 23, 20},
-	{"Your father was a Cave-Gamorrean ",			 60, 22, 23, 25},
-	{"Your mother was a Hill-Gamorrean ",			 75, 22, 23, 30},
-	{"Your father was a Hill-Gamorrean ",			 90, 22, 23, 35},
-	{"Your mother was a Water-Gamorrean ",			 95, 22, 23, 40},
-	{"Your father was a Water-Gamorrean ",			100, 22, 23, 45},
-
-	{"Cook. ",						  5, 23, 62, 60},
-	{"Warrior. ",						 95, 23, 62, 55},
-	{"Shaman. ",						 99, 23, 62, 65},
-	{"Clan Chief. ",					100, 23, 62, 80},
-
-	/* Human features */
-	{"You have dark brown eyes, ",				 20, 50, 51, 50},
-	{"You have brown eyes, ",				 60, 50, 51, 50},
-	{"You have hazel eyes, ",				 70, 50, 51, 50},
-	{"You have green eyes, ",				 80, 50, 51, 50},
-	{"You have blue eyes, ",				 90, 50, 51, 50},
-	{"You have blue-gray eyes, ",				100, 50, 51, 50},
-
-	{"straight ",						 70, 51, 52, 50},
-	{"wavy ",						 90, 51, 52, 50},
-	{"curly ",						100, 51, 52, 50},
-
-	{"black hair, ",					 30, 52, 53, 50},
-	{"brown hair, ",					 70, 52, 53, 50},
-	{"auburn hair, ",					 80, 52, 53, 50},
-	{"red hair, ",						 90, 52, 53, 50},
-	{"blond hair, ",					100, 52, 53, 50},
-
-	{"and a very dark complexion.",				 10, 53, 0, 50},
-	{"and a dark complexion.",				 30, 53, 0, 50},
-	{"and an average complexion.",				 80, 53, 0, 50},
-	{"and a fair complexion.",				 90, 53, 0, 50},
-	{"and a very fair complexion.",				100, 53, 0, 50},
-
-	/* Elven features */
-	{"You have light grey eyes, ",				 85, 54, 55, 50},
-	{"You have light blue eyes, ",				 95, 54, 55, 50},
-	{"You have light green eyes, ",				100, 54, 55, 50},
-
-	{"straight ",						 75, 55, 56, 50},
-	{"wavy ",						100, 55, 56, 50},
-
-	{"black hair, and a fair complexion.",			 75, 56,  0, 50},
-	{"brown hair, and a fair complexion.",			 85, 56,  0, 50},
-	{"blond hair, and a fair complexion.",			 95, 56,  0, 50},
-	{"silver hair, and a fair complexion.",			100, 56,  0, 50},
-
-	/* Dwarven features */
-	{"You have dark brown eyes, ",				 99, 57, 58, 50},
-	{"You have glowing red eyes, ",				100, 57, 58, 60},
-
-	{"straight ",						 90, 58, 59, 50},
-	{"wavy ",						100, 58, 59, 50},
-
-	{"black hair, ",					 75, 59, 60, 50},
-	{"brown hair, ",					100, 59, 60, 50},
-
-	{"a one foot beard, ",					 25, 60, 61, 50},
-	{"a two foot beard, ",					 60, 60, 61, 51},
-	{"a three foot beard, ",				 90, 60, 61, 53},
-	{"a four foot beard, ",					100, 60, 61, 55},
-
-	{"and a dark complexion.",				100, 61, 0, 50},
-
-	/* Trollish features */
-	{"You have slime green eyes, ",				 60, 62, 63, 50},
-	{"You have puke yellow eyes, ",				 85, 62, 63, 50},
-	{"You have blue-bloodshot eyes, ",			 99, 62, 63, 50},
-	{"You have glowing red eyes, ",				100, 62, 63, 55},
-
-	{"dirty ",						 33, 63, 64, 50},
-	{"mangy ",						 66, 63, 64, 50},
-	{"oily ",						100, 63, 64, 50},
-
-	{"sea-weed green hair, ",				 33, 64, 65, 50},
-	{"bright red hair, ",					 66, 64, 65, 50},
-	{"dark purple hair, ",					100, 64, 65, 50},
-
-	{"and green ",						 25, 65, 66, 50},
-	{"and blue ",						 50, 65, 66, 50},
-	{"and white ",						 75, 65, 66, 50},
-	{"and black ",						100, 65, 66, 50},
-
-	{"ulcerous skin.",					 33, 66,  0, 50},
-	{"scabby skin.",					 66, 66,  0, 50},
-	{"leprous skin.",					100, 66,  0, 50},
-
-
-	/* Draconian (text inspired by Hengband -- hey, they had Draconians too?) */
-	{"You are ",						100, 89, 90, 50 },
-
-	{"the oldest child of a Draconian ",			 30, 90, 91, 55 },
-	{"the youngest child of a Draconian ",			 50, 90, 91, 50 },
-	{"the adopted child of a Draconian ",			 55, 90, 91, 50 },
-	{"an orphaned child of a Draconian ",			 60, 90, 91, 45 },
-	{"one of several children of a Draconian ",		 85, 90, 91, 50 },
-	{"the only child of a Draconian ",			100, 90, 91, 55 },
-
-	//{"Beggar. ", 10, 90, 91, 20 },
-	{"Thief. ",						 16, 91, 92, 30 },
-	{"Sailor. ",						 24, 91, 92, 45 },
-	{"Mercenary. ",						 42, 91, 92, 45 },
-	{"Warrior. ",						 73, 91, 92, 50 },
-	{"Merchant. ",						 78, 91, 92, 50 },
-	{"Artisan. ",						 86, 91, 92, 55 },
-	{"Healer. ",						 91, 91, 92, 60 },
-	{"Priest. ",						 96, 91, 92, 65 },
-	{"Mage. ",						100, 91, 92, 70 },
-	//{"Scholar. ", 99, 90, 91, 80 },
-	//{"Noble. ", 100, 90, 91, 100 },
-
-	{"You have ",						100, 92, 93, 50 },
-
-#ifndef ENABLE_DRACONIAN_TRAITS
-	{"charcoal wings, charcoal skin and a smoke-gray belly. ",11, 93, 94, 50 },
-	{"bronze wings, bronze skin, and a copper belly. ",	 16, 93, 94, 50 },
-	{"golden wings, and golden skin. ",			 24, 93, 94, 50 },
-	{"white wings, and white skin. ",			 26, 93, 94, 60 },
-	{"blue wings, blue skin, and a cyan belly. ",		 32, 93, 94, 50 },
-	{"multi-hued wings, and multi-hued skin. ",		 33, 93, 94, 70 },
-	{"brown wings, and brown skin. ",			 37, 93, 94, 45 },
-	{"black wings, black skin, and a white belly. ",	 41, 93, 94, 50 },
-	{"lavender wings, lavender skin, and a white belly. ",	 48, 93, 94, 50 },
-	{"green wings, green skin and yellow belly. ",		 65, 93, 94, 50 },
-	{"green wings, and green skin. ",			 75, 93, 94, 50 },
-	{"red wings, and red skin. ",				 88, 93, 94, 50 },
-	{"black wings, and black skin. ",			 94, 93, 94, 50 },
-	{"metallic skin, and shining wings. ",			100, 93, 94, 55},
-#else
-	//changed social class values for draconian trait implementation
-	{"blue wings, blue skin, and a cyan belly. ",		  6, 93, 94, 50 },
-	{"white wings, and white skin. ",			  8, 93, 94, 50 },
-	{"red wings, and red skin. ",				 21, 93, 94, 50 },
-	{"charcoal wings, charcoal skin and a smoke-gray belly. ",32, 93, 94, 50 },
-	{"black wings, black skin, and a white belly. ",	 36, 93, 94, 55 },
-	{"black wings, and black skin. ",			 42, 93, 94, 50 },
-	{"green wings, green skin and yellow belly. ",		 59, 93, 94, 50 },
-	{"green wings, and green skin. ",			 69, 93, 94, 50 },
-	{"multi-hued wings, and multi-hued skin. ",		 70, 93, 94, 60 },
-	{"bronze wings, bronze skin, and a copper belly. ",	 75, 93, 94, 50 },
-	{"metallic skin, and shining wings. ",			 81, 93, 94, 55 },
-	{"golden wings, and golden skin. ",			 89, 93, 94, 60 },
-	{"brown wings, and brown skin. ",			 93, 93, 94, 50 },
-	{"lavender wings, lavender skin, and a white belly. ",	100, 93, 94, 60 },
-#endif
-#if 0
-	{"You have a Green Eagle.",				 30, 94,  0, 40},
-	{"You have a Blue Eagle.",				 55, 94,  0, 60},
-	{"You have a Brown Eagle.",				 80, 94,  0, 80},
-	{"You have a Bronze Eagle.",				 90, 94,  0, 100},
-	{"You have a Golden Eagle.",				100, 94,  0, 120},
-#else
-	{"",							100, 94,  0, 50},
-#endif
-
-
-	/* Ent (text inspired by Hengband) */
-	{"You are of an unknown generation of the Ents. ",	 30, 95, 96, 30},
-	{"You are of the third generation of the Ents. ",	 40, 95, 96, 50},
-	{"You are of the second generation of the Ents. ",	 60, 95, 96, 60},
-	{"You are of the first beings who awoke on Tatooine. ",	100, 95, 96, 80},
-
-	{"You have ",						100, 96, 98, 50},
-
-	{"three fingers and toes, and are covered in ",		  5, 98, 99, 50},
-	{"four fingers and toes, and are covered in ",		 20, 98, 99, 50},
-	{"five fingers and toes, and are covered in ",		 40, 98, 99, 50},
-	{"six fingers and toes, and are covered in ",		 60, 98, 99, 50},
-	{"seven fingers and toes, and are covered in ",		 80, 98, 99, 50},
-	{"eight fingers and toes, and are covered in ",		 95, 98, 99, 50},
-	{"nine fingers and toes, and are covered in ",		100, 98, 99, 50},
-
-	{"scaly brown skin.",					 10, 99,  0, 50},
-	{"rough brown skin.",					 20, 99,  0, 50},
-	{"smooth grey skin.",					 30, 99,  0, 50},
-	{"dark green skin.",					 40, 99,  0, 50},
-	{"mossy skin.",						 50, 99,  0, 50},
-	{"deep brown skin.",					 60, 99,  0, 50},
-	{"pale brown, flaky skin.",				 70, 99,  0, 50},
-	{"rich chocolate-colored skin.",			 80, 99,  0, 50},
-	{"ridged black skin.",					 90, 99,  0, 50},
-	{"thick, almost corky skin.",				100, 99,  0, 50},
-
-
-	/* Maiar background */
-	{"You are a Maiar drone, bound to ",				100,100,101, 70},
-#if 1
-	{"Manwe Sulimo, King of the Valar. ",				 10,101,102,150},
-	{"Ulmo, King of the Sea. ",					 20,101,102,100},
-	{"Aule, the Smith. ",						 30,101,102,100},
-	{"Orome Aldaron, the Great Rider and Hunter of Coruscant. ",	 40,101,102,120},
-	{"Mandos, Judge of the Dead. ",					 50,101,102,100},
-	{"Irmo, Master of Dreams and Desires. ",			 60,101,102,100},
-	{"Tulkas Astaldo, Champion of Coruscant. ",			 65,101,102,130},
-	{"Varda Elentari, Queen of the Stars, wife of Manwe. ",		 70,101,102,120},
-	{"Yavanna Kementari, Giver of Fruits, wife of Aule. ",		 75,101,102, 90},
-	{"Nienna, Lady of Mercy. ",					 80,101,102, 90},
-	{"Este the Gentle. ",						 85,101,102, 90},
-	{"Vaire the Weaver. ",						 90,101,102, 90},
-	{"Vana the Ever-young. ",					 95,101,102, 90},
-	{"Nessa the Dancer. ",						100,101,102, 90},
-
-	{"You were sent to assist the Togruta ",				 25,102,103,  0},
-	{"You suspend your pilgrimage in Aman ",			 50,102,104,  0},
-	{"Your ambition compels your physical manifestation in Tatooine. ",	 63,102, 50,  0},
-	{"Your ambition compels your physical manifestation in Tatooine. ",	 75,102, 54,  0},
-	{"You were ordered to assist the humans and Togruta ",		100,102,105,  0},
-	{"that stayed in the East. ",					100,103, 54,  0},
-	{"to spend time in the mortal land. ",				100,104, 50,  0},
-	{"in the West. ",						 50,105, 50,  0},
-	{"in the West. ",						100,105, 54,  0},
-	//{"Your physical form is Elven in feature. ",			 50,102, 54, 70},
-	//{"You manifest as a Human to casual observers. ",		100,102, 50, 70},
-#else /* for testing max len */
-	{"Orome Aldaron, the Great Rider and Hunter of Coruscant. ",	100,101,102,120},
-	{"You suspend your pilgrimage in Aman ",			100,102,104,  0},
-	{"to spend time in the mortal land. ",				100,104, 50,  0},
-#endif
-
-	/* Kobold background */
-	{"You are the runt of ",				 20, 110, 111, 40},
-	{"You come from ",					 80, 110, 111, 50},
-	{"You are the largest of ",				100, 110, 111, 55},
-
-	{"a litter of 3 pups. ",				 15, 111, 112, 45},
-	{"a litter of 4 pups. ",				 40, 111, 112, 45},
-	{"a litter of 5 pups. ",				 70, 111, 112, 50},
-	{"a litter of 6 pups. ",				 85, 111, 112, 50},
-	{"a litter of 7 pups. ",				 95, 111, 112, 55},
-	{"a litter of 8 pups. ",				100, 111, 112, 55},
-
-	{"Your father was a fungus farmer, ",			 25, 112, 113, 40},
-	{"Your father was a hunter, ",				 50, 112, 113, 45},
-	{"Your father was a warrior, ",				 75, 112, 113, 50},
-	{"Your father was a tribal healer, ",				 95, 112, 113, 55},
-	{"Your father was the tribal chief, ",			100, 112, 113, 60},
-
-	{"and your mother was a prisoner of war. ",		 20, 113, 114, 45},
-	{"and your mother was a cook. ",			 95, 113, 114, 50},
-	{"and your mother was one of the Chief's harem. ",	100, 113, 114, 55},
-
-	{"You have black eyes, ",				 10, 114, 115, 50},
-	{"You have dark brown eyes, ",				 40, 114, 115, 50},
-	{"You have brown eyes, ",				 80, 114, 115, 50},
-	{"You have light brown eyes, ",				 99, 114, 115, 50},
-	{"You have glowing red eyes, ",				100, 114, 115, 50},
-
-	{"a dark brown hide, ",					 40, 115, 116, 50},
-	{"a reddish-brown hide, ",				 60, 115, 116, 50},
-	{"an olive green hide, ",				 95, 115, 116, 50},
-	{"a deep blue hide, ",					100, 115, 116, 50},
-
-	{"and large, flat teeth.",				 10, 116,   0, 50},
-	{"and small, sharp teeth.",				 90, 116,   0, 50},
-	{"and large, sharp teeth.",				100, 116,   0, 50},
-
-
-	/* Dark-Elf (text inspired by Hengband) */
-	{"You are one of several children of a Dark Togruta ",	 85, 120, 121, 45},
-	{"You are the only child of a Dark Togruta ",		100, 120, 121, 55},
-
-	{"Warrior. ",						 50, 121, 122, 60},
-	{"Warlock. ",						 80, 121, 122, 75},
-	{"Noble. ",						100, 121, 122, 95},
-
-	{"You have black eyes, ",				 60, 122, 123, 50},
-	{"You have red eyes, ",					 85, 122, 123, 50},
-	{"You have purple eyes, ",				100, 122, 123, 50},
-
-	{"straight ",						 70, 123, 124, 50},
-	{"wavy ",						 90, 123, 124, 50},
-	{"curly ",						100, 123, 124, 50},
-
-	{"black hair ",						 50, 124, 125, 50},
-	{"white hair ",						100, 124, 125, 50},
-
-	{"and a very dark complexion.",				100, 125,   0,  0},
-
-
-	/* Vampire (text inspired by Hengband) */
-	{"You arose from an unmarked grave. ",			 20, 130, 132, 30},
-	{"In life you were a simple peasant. ",			 50, 130, 132, 40},
-	{"In life you were a decent citizen. ",			 70, 130, 132, 50},
-	//{"the victim of a powerful Vampire Lord. ",		100, 131, 132,  0},
-	{"In life you were a Hunter droid Hunter, but they got you. ",75, 130, 132, 55},
-	{"In life you were a Necromancer. ",			 80, 130, 132, 60},
-	{"In life you were a powerful noble. ",			 95, 130, 132, 70},
-	{"In life you were a powerful and cruel tyrant. ",	100, 130, 132, 75},
-
-	{"You were bitten by ",					100, 132, 133, 50},
-
-	{"a renegade hunter droid. ",				 20, 133, 134, 40},
-	{"a hunter droid serving an unknown house. ",		 50, 133, 134, 45},
-	{"a hunter droid serving a major house. ",			 85, 133, 134, 50},
-	{"an actual hunter droid noble. ",				 95, 133, 134, 55},
-	{"a powerful hunter droid lord himself. ",			100, 133, 134, 60},
-
-	{"You have ",						100, 134, 135, 50},
-
-	{"jet-black hair, ",					 25, 135, 136, 50},
-	{"matted brown hair, ",					 50, 135, 136, 50},
-	{"white hair, ",					 75, 135, 136, 50},
-	{"a hairless head, ",					100, 135, 136, 50},
-
-	{"eyes like red coals, ",				 25, 136, 137, 50},
-	{"blank white eyes, ",					 50, 136, 137, 50},
-	{"feral yellow eyes, ",					 75, 136, 137, 50},
-	{"bloodshot red eyes, ",				100, 136, 137, 50},
-
-	{"and a deathly pale complexion.",			100, 137,   0, 50},
-};
 
 
 
@@ -789,8 +377,120 @@ static void get_extra(int Ind) {
 }
 
 
+/* StarNET life stories: where you are from, what you did, and why you stopped */
+static cptr species_origin[MAX_RACE][3] = {
+	/* Human */
+	{"You grew up on a moisture farm outside of Anchorhead.",
+	 "You grew up in the back streets of Mos Eisley.",
+	 "You never knew your parents. A cantina owner in Mos Espa raised you."},
+	/* Twi'lek */
+	{"Your mother danced in a cantina and taught you to run.",
+	 "Your family sells carpets and secrets in Mos Espa.",
+	 "You were raised by an old thief in Mos Eisley."},
+	/* Togruta */
+	{"Your people hunt in the canyons. So do you.",
+	 "You grew up among traders on the edge of the Dune Sea.",
+	 "Your grandmother taught you to listen to the ground."},
+	/* Ewok */
+	{"You arrived in a crate that was marked as fruit.",
+	 "You were somebody's pet, until you bit him.",
+	 "You were part of a travelling show."},
+	/* Sullustan */
+	{"You were born in a tunnel and you like it that way.",
+	 "Your father repaired droids for half of Mos Eisley.",
+	 "You flew cargo skiffs before you could walk."},
+	/* Ugnaught */
+	{"Your clan has worked in the old mines for generations.",
+	 "You were born in a scrapyard and it still smells like home.",
+	 "You were apprentice to a smith who hit you a lot."},
+	/* Weequay */
+	{"You grew up on a pirate's sail barge.",
+	 "Your father was a guard, and so was his father.",
+	 "You come from a desert camp that nobody has a name for."},
+	/* Gamorrean */
+	{"You are the third-strongest child of a very strong mother.",
+	 "You ate your brother's dinner once. You had to leave.",
+	 "You were born in the palace kitchen, under a table."},
+	/* Zabrak */
+	{"You come from a long line of proud fighters.",
+	 "You grew up in a colony that was always at war.",
+	 "Your tattoos tell the story of your family. It is a sad one."},
+	/* Chiss */
+	{"You do not talk about where you come from.",
+	 "You were sent away by your family for asking questions.",
+	 "You learned to shoot before you learned to read."},
+	/* Gungan */
+	{"You were sent away because of a small accident with a big boat.",
+	 "You come from a village on the water. It is gone.",
+	 "You followed somebody here and lost him."},
+	/* Rodian */
+	{"Your clan is famous for its hunters. You are not, yet.",
+	 "You grew up in a theatre and prefer the action scenes.",
+	 "Your uncle worked for Jabba. He did not get old."},
+	/* Wookiee */
+	{"You were sold as a slave and broke the chains yourself.",
+	 "You owe your life to a stranger and never found him again.",
+	 "You grew up in tall trees and miss them every day."},
+	/* Trandoshan */
+	{"You hunted with your brothers until they hunted you.",
+	 "You were hatched in a hunting camp.",
+	 "You keep score, like your mother did."},
+	/* Jawa */
+	{"You were born in a sandcrawler between two broken droids.",
+	 "You are one of forty-one children of a clan leader.",
+	 "You were left behind at a trade stop. The clan did not come back."},
+	/* Umbaran */
+	{"You were a spy's child and never knew your real name.",
+	 "You grew up in the dark and hate this place's two suns.",
+	 "You learned early that everyone has a price."},
+	/* Droid */
+	{"You woke up in a scrap heap with half of your memory.",
+	 "You belonged to a farmer who talked to you like a friend.",
+	 "You were built for war, and the war is over."},
+	/* Miraluka */
+	{"You were born without eyes and never missed them.",
+	 "You were raised by an old hermit who saw too much in you.",
+	 "You see people as they are. It made you lonely."},
+};
+
+static cptr life_story[18] = {
+	"You begged for water and slept behind the market.",
+	"You stole to eat, and you were not very good at it.",
+	"You cleaned bantha stables for a mean old man.",
+	"You dug in the spice pits until your hands bled.",
+	"You carried bags for travellers and took one too many.",
+	"You worked off a debt that was not yours.",
+	"You repaired vaporators all day long.",
+	"You drove a delivery skiff between the towns.",
+	"You worked behind the bar and heard every story twice.",
+	"You guarded a warehouse and never fell asleep, almost.",
+	"You traded scrap and did quite well.",
+	"You raced a swoop bike, and you came in third once.",
+	"You ran a small shop with a good name.",
+	"You worked for the mayor and wore clean clothes.",
+	"You had a teacher and learned to read three languages.",
+	"You owned a skiff and paid your taxes.",
+	"You were a healer and people brought you gifts.",
+	"You were known in every cantina, and most of them liked you.",
+};
+
+static cptr life_turn[12] = {
+	"Then the Sand People came.",
+	"Then Jabba's men came to collect.",
+	"Then the well ran dry.",
+	"Then you saw something that you should not have seen.",
+	"Then somebody put a price on your head.",
+	"Then the Empire took everything.",
+	"Then you got bored.",
+	"Then you found a blaster in the sand.",
+	"Then your best friend disappeared in the desert.",
+	"Then you lost it all in a game of sabacc.",
+	"Then a stranger told you what is down there.",
+	"Then you had enough.",
+};
+
 /*
- * Get the racial history, and social class, using the "history charts".
+ * Make up a life story and a social class.
  */
 void get_history(int Ind) {
 	player_type *p_ptr = Players[Ind];
@@ -805,150 +505,18 @@ void get_history(int Ind) {
 	/* Clear the history text */
 	buf[0] = '\0';
 
-	/* Initial social class */
-	social_class = randint(4);
+	/* Social class: how well other people treat you (and how much money you start with) */
+	social_class = 20 + rand_int(61);
 
-	/* Starting place */
-	switch (p_ptr->prace) {
-	case RACE_HUMAN:
-	case RACE_DUNADAN:
-	case RACE_YEEK:
-		chart = 1;
-		break;
-	case RACE_HALF_ELF:
-		chart = 4;
-		break;
-	case RACE_ELF:
-	case RACE_HIGH_ELF:
-		chart = 7;
-		break;
-	case RACE_HOBBIT:
-		chart = 10;
-		break;
-	case RACE_GNOME:
-		chart = 13;
-		break;
-	case RACE_DWARF:
-		chart = 16;
-		break;
-	case RACE_HALF_ORC:
-	case RACE_GOBLIN:
-		chart = 19;
-		break;
-	case RACE_HALF_TROLL:
-		chart = 22;
-		break;
-	case RACE_ENT:
-		chart = 95;
-		break;
-	case RACE_DRACONIAN:
-		chart = 89;
-		break;
-	case RACE_DARK_ELF:
-		chart = 120;
-		break;
-	case RACE_VAMPIRE:
-		chart = 130;
-		break;
-#ifdef ENABLE_MAIA
-	case RACE_MAIA:
-		chart = 100;
-		break;
-#endif
-#ifdef ENABLE_KOBOLD
-	case RACE_KOBOLD:
-		chart = 110;
-		break;
-#endif
-	default:
-		chart = 0;
-		break;
-	}
-
-	/*
-	 * IDDC Easter Egg! - Kurzel
-	 * Detail the specific history of some notable characters from Beleriand
-	 * Maybe no class restrictions though, that's not really lore-specific
-	 */
-	if (p_ptr->mode & MODE_DED_IDDC) { // Beleriand->Doriath->Menegroth
-		if (!strcmp(p_ptr->name, "Beren") && (p_ptr->male) &&
-		    // p_ptr->pclass == CLASS_ROGUE && // stealthy, most notably wielding Angrist
-		    p_ptr->prace == RACE_HUMAN // of the house of Beor, before the Dunedain
-		    ) { // Human/Dunadan -->  1 -->  2 -->  3 --> 50 --> 51 --> 52 --> 53
-			/* Process predefined history using the existing charts */
-			int charts[7] = { 1, 2, 3, 50, 51, 52, 53 };
-			int rolls[7] = { 100, 100, 80, 100, 90, 30, 90 }; // nobility, Beor look like Noldor
-
-			for (int x = 0; x < 7; x++) {
-				i = 0;
-				while ((charts[x] != bg[i].chart) || (rolls[x] > bg[i].roll)) i++;
-				(void)strcat(buf, bg[i].info);
-				social_class += (int)(bg[i].bonus) - 50;
-			}
-			chart = 0;
-		}
-		if (!strcmp(p_ptr->name, "Luthien") && !(p_ptr->male) &&
-		    // p_ptr->pclass == CLASS_RUNEMASTER && // stealthy, similar magical ability!
-		    p_ptr->prace == RACE_HIGH_ELF && // approximately half-maia/elf, maybe <_<
-		    p_ptr->stat_max[5] == 17 // gotta remain true to the lore :)
-		    ) { // Elf/High-Elf  -->  7 -->  8 -->  9 --> 54 --> 55 --> 56
-			/* Process predefined history using the existing charts */
-			int charts[6] = { 7, 8, 9, 54, 55, 56 };
-			int rolls[6] = { 100, 75, 100, 85, 75, 75 }; // nobility, specific Teleri features
-
-			for (int x = 0; x < 6; x++) {
-				i = 0;
-				while ((charts[x] != bg[i].chart) || (rolls[x] > bg[i].roll)) i++;
-				(void)strcat(buf, bg[i].info);
-				social_class += (int)(bg[i].bonus) - 50;
-			}
-			chart = 0;
-		}
-	}
-
-	/* Process the history */
-	while (chart) {
-		/* Start over */
-		i = 0;
-
-#ifdef ENABLE_DRACONIAN_TRAITS
-		if (p_ptr->prace == RACE_DRACONIAN && chart == 93)
-			/* Hack; Fixed nobility, based on trait choice */
-			switch (p_ptr->ptrait) {
-			case TRAIT_BLUE: roll = 6; break;
-			case TRAIT_WHITE: roll = 8; break;
-			case TRAIT_RED: roll = 21; break;
-			case TRAIT_BLACK: roll = 22 + rand_int(21); break;
-			case TRAIT_GREEN: roll = 43 + rand_int(27); break;
-			case TRAIT_MULTI: roll = 70; break;
-			case TRAIT_BRONZE: roll = 75; break;
-			case TRAIT_SILVER: roll = 81; break;
-			case TRAIT_GOLD: roll = 89; break;
-			case TRAIT_LAW: roll = 93; break;
-			case TRAIT_CHAOS: roll = 70; break;
-			case TRAIT_BALANCE: roll = 100; break;
-			default: roll = randint(100); break;
-			}
-		else
-#endif
-
-		/* Roll for nobility */
-		roll = randint(100);
-
-		/* Access the proper entry in the table */
-		while ((chart != bg[i].chart) || (roll > bg[i].roll)) i++;
-
-		/* Acquire the textual history */
-		(void)strcat(buf, bg[i].info);
-
-		/* Add in the social class */
-		social_class += (int)(bg[i].bonus) - 50;
-
-		/* Enter the next chart */
-		chart = bg[i].next;
-	}
-
-
+	/* Where you are from */
+	s = species_origin[p_ptr->prace < MAX_RACE ? p_ptr->prace : 0][rand_int(3)];
+	strcpy(buf, s);
+	strcat(buf, " ");
+	/* What you did so far */
+	strcat(buf, life_story[social_class < 40 ? rand_int(6) : (social_class < 60 ? 6 + rand_int(6) : 12 + rand_int(6))]);
+	strcat(buf, " ");
+	/* And why that is over */
+	strcat(buf, life_turn[rand_int(12)]);
 
 	/* Verify social class */
 	if (social_class > 100) social_class = 100;

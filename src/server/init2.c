@@ -4097,11 +4097,7 @@ void init_firework_dungeon(void) {
 			if (i == DI_DEATH_FATE) continue;
 
 			/* exclude town dungeons? */
-			if (!strcmp(d_name + d_info[i].name, "Barrow-Downs") ||
-			    !strcmp(d_name + d_info[i].name, "The Training Tower") ||
-			    !strcmp(d_name + d_info[i].name, "Mordor") ||
-			    !strcmp(d_name + d_info[i].name, "Angband") ||
-			    !strcmp(d_name + d_info[i].name, "The Paths of the Dead"))
+			if (i == 4 || i == 26 || i == 24 || i == 17 || i == 18 || i == DI_PALACE)
 				continue;
 
 			d_ok_num++;

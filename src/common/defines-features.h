@@ -18,9 +18,9 @@
 #define CAVE_LITE_COLOURS
 
 /* Add extra character slot(s) dedicated to Ironman Deep Dive Challenge (MAX_DED_IDDC_CHARS) */
-#define ALLOW_DED_IDDC_MODE
+//#define ALLOW_DED_IDDC_MODE	/* StarNET: one kind of character is enough */
 /* Add extra character slot(s) dedicated to PvP mode (MAX_DED_PVP_CHARS) */
-#define ALLOW_DED_PVP_MODE
+//#define ALLOW_DED_PVP_MODE
 
 /* Use daily pre-generated IDDC lineups of dungeon types, with transitions, bosses, etc? */
 #define IRONDEEPDIVE_MIXED_TYPES

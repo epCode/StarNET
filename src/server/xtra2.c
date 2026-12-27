@@ -10202,7 +10202,7 @@ void player_death(int Ind) {
 			}
 #endif
 #ifdef MORGOTH_FUNKY_KILL_MSGS /* Might add some atmosphere? (lol) - C. Blue */
-			if (!strcmp(p_ptr->died_from, "Morgoth, Lord of Darkness")) {
+			if (!strcmp(p_ptr->died_from, "Jabba the Hutt")) {
 				char funky_msg[20];
 
 				switch (randint(5)) {
