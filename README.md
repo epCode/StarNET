@@ -23,7 +23,7 @@ StarNET is made out of [TomeNET](https://www.tomenet.eu/) 4.9.3.
 
    The first time it builds the game, which takes about a minute. After that it
    starts right away. It runs the server in the background and opens the game.
-   When you quit with CTRL+Q, the server saves everything and stops.
+   Leave with CTRL+Q and then Q. The server saves everything and stops.
 
 3. Type any account name and password. That creates your account. Then press `N`
    for a new character.
