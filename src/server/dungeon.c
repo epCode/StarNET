@@ -11444,7 +11444,7 @@ void shutdown_server(void) {
 
 		/* Successful save */
 		if (cfg.runlevel == -1)
-			Destroy_connection(p_ptr->conn, "Server is undergoing maintenance and may take a little while to restart.");
+			Destroy_connection(p_ptr->conn, "The server is closing. Your character is saved.");
 		else
 			Destroy_connection(p_ptr->conn, "Server has been updated, please login again."); /* was "Server shutdown (save succeeded)" */
 	}

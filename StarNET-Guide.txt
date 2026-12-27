@@ -70,7 +70,12 @@ things up.
   g                     pick something up
   i   e                 look at your backpack / your equipment
   w   t                 put something on / take it off
-  f                     fire your blaster (then ' for the nearest enemy)
+  F1                    fire your blaster at the nearest enemy
+  F2                    use your first Force power on the nearest enemy
+  F3                    use the stim that is marked @q1 (your bacta at the start)
+  F6                    read the chip that is marked @r1 (your Short Hop)
+  f                     fire: then a direction, or * and t to aim, or - for the
+                        enemy you aimed at before
   v                     throw something
   q   r   E             use a stim / read a datachip / eat
   a   u   z   A         use an emitter / field generator / module / other
@@ -78,7 +83,8 @@ things up.
   b                     browse a holocron
   G                     spend skill points
   I                     look at an item closely
-  l   *                 look around / target an enemy
+  l   *                 look around / aim at an enemy (* for the next, t to take it)
+  {                     mark an item, for example with @q1 or @r1, for the F keys
   M   L                 map
   C                     your character
   ~                     what you know: monsters, items, towns, dungeons
@@ -104,6 +110,8 @@ things up.
     from a dungeon to town and back.
   * The farm cellars below Anchorhead are the first dungeon. Look for the '>'
     and press '>' on it.
+  * See an enemy? Press F1 to shoot. If it comes too close, walk into it to
+    hit it, or read a Short Hop with F6.
   * After each level press 'G' and spend your skill points. Pick two or three
     skills and stay with them.
   * Go back to town when your backpack is full. Selling is worth it.

@@ -340,3 +340,36 @@ H:^__FFC8\r
 
 A:\e)*t/1-
 H:^__FFC9\r
+
+
+# The same function keys for terminals that send VT100/xterm codes
+A:\e)*tf-
+P:\eOP
+
+A:\e)*tm@11\r1a-
+P:\eOQ
+
+A:\e)q1
+P:\eOR
+
+A:\e)q2
+P:\eOS
+
+A:\e)q3
+P:\e[15~
+
+A:\e)r1
+P:\e[17~
+
+A:\e)r2
+P:\e[18~
+
+A:\e)r3
+P:\e[19~
+
+A:\e)*tv@bad\r-
+P:\e[23~
+
+A:\e)*t/1-
+P:\e[24~
+

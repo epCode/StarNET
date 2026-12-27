@@ -23,7 +23,7 @@
  2. Look around with 'l' and at yourself with 'C'.
  3. Buy a stim or two and a datachip of Short Hop. Shops are the numbers.
  4. The farm cellars start right outside of town, at the '>'. Go down with '>'.
- 5. Fire at things with 'f' and then ' or Enter for a target. Or walk into them.
+ 5. Shoot the nearest enemy with F1. Or walk into things to hit them. F3 heals.
  6. Come back before you are dead. Read a datachip of Speeder Recall.
 
  Character knowledge is on '~', options are on '=', the map is on 'M'.

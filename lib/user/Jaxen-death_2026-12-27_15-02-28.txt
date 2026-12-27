@@ -1,0 +1,242 @@
+  [StarNET 4.9.3 @ localhost Character Dump]
+
+ Name : Jaxen                    Age         :     20        STR:     10        
+ Sex  : Male                     Height      :     72        INT:     17        
+ Race : Human                    Weight      :    220        WIS:     17        
+ Class: Gunslinger               Social Class:     56        DEX:     16        
+ Body : Player                                               CON:     11        
+                                                             CHR:     10        
+ Mode : Normal (5 of 5 lives left)                                              
+                                                                                
+ +To Melee Hit       4    Level               10    Hit Points       -3/  84    
+ +To Melee Damage    0    Experience         466    MP (Energy)        -        
+ +To Ranged Hit     10    Max Exp            466    Stamina          10/  10    
+ +To Ranged Damage   5    Exp to Adv.        500    Sanity             Sound    
+ Total AC           12    Credits            520    Status              DEAD    
+                                                                                
+ Fighting    : Good         Perception  : Excellent    Blows/Round:  1          
+ Blasters    : Superb       Searching   : Fair         Shots/Round:  2          
+ Saving Throw: Good         Disarming   : Fair                                  
+ Stealth     : Fair         Gadget:       Poor         Infra-Vision: 0 feet     
+                                                                                
+          You are at -200 ft in Moisture Farm Cellars.                          
+                                                                                
+                                                                                
+          You grew up on a moisture farm outside of Anchorhead. You             
+          guarded a warehouse and never fell asleep, almost. Then a             
+          stranger told you what is down there.                                 
+                                                                                
+Fire:...............Fear:...............Spd :...............Spid:...............
+Cold:...............Para:...............Slth:...............Anim:...............
+Elec:...............HLif:...............Srch:...............Tusk:...............
+Acid:...............Tele:...............Infr:...............Gamo:...............
+Pois:...............FFal:...............Lite:......3........Gian:...............
+Blnd:...............Lvtn:...............Tunn:...............Kray:...............
+Lite:...............Clmb:...............Blow:...............Impe:...............
+Dark:...............SInv:...............Crit:...............Drds:...............
+Soun:...............Invs:...............Shot:..............1Evil:...............
+Shrd:...............Refl:...............Mght:...............Dgri:...............
+Puls:...............Phas:...............MxHP:...............Good:...............
+Radi:...............RgHP:...............MxMP:...............Nonl:...............
+Conf:...............RgMP:...............Luck:...............Uniq:...............
+Plas:...............Food:...............STR :...............Fire:...............
+Disr:...............Vamp:...............INT :...............Cold:...............
+Watr:...............AuID:...............WIS :...............Elec:...............
+Time:...............AMSh:...............DEX :...............Acid:...............
+Ener:...............AMFi:...............CON :...............Pois:...............
+Mind:...............Aggr:...............CHR :...............Vorp:...............
+     | }   ~(    { @     | }   ~(    { @     | }   ~(    { @     | }   ~(    { @
+                                                                                
+
+  [Skill Chart]
+
+Skills (points left: 18)
+ - Combat                                         17.275 [1.500]
+     - Melee Weapons                              00.000 [0.450]
+         o Vibroblades                            00.000 [0.400]
+         . Lightsaber Forms                       00.000 [0.150]
+         . Batons and Clubs                       00.000 [0.400]
+         . Polearms                               00.000 [0.300]
+     . Interception                               01.000 [-----]
+     - Marksmanship                               13.913 [1.050]
+         . Blaster Pistols                        12.350 [1.150]
+         . Blaster Rifles                         00.000 [0.700]
+         . Heavy Blasters                         00.000 [0.600]
+         . Sniper Rifles                          00.000 [0.550]
+     . Throwing Discs                             00.000 [0.600]
+     . Gadgets                                    01.000 [0.700]
+ . Force Resistance                               00.000 [0.500]
+ - Sneakiness                                     01.000 [0.600]
+     . Stealth                                    01.000 [0.600]
+     . Dodging                                    01.000 [0.800]
+     . Calmness                                   00.000 [1.100]
+     . Traps                                      00.000 [0.600]
+ - Health                                         01.000 [1.000]
+     . Swimming                                   00.000 [0.100]
+     . Climbing                                   00.000 [0.115]
+     . Digging                                    00.000 [0.900]
+
+
+  [Character Equipment]
+
+a) a Vibroknife {+,0} (1d4) (+0,+0)
+b) (shield)
+c) a RG-4D Blaster Pistol {+,0} (x2) (+1,+2)
+d) (cuff)
+e) (cuff)
+f) (pendant)
+g) Fusion Lantern of Brightness {+,0}(6464t){unsalable}
+h) Hide Scale Armour {+,0} (-1) [11,+0]
+i) (cloak)
+j) (hat)
+k) (gloves)
+l) (boots)
+m) 6 Power Packs {+,0} (1d6) (239 charges) (+0,+0) {!L}
+n) (tool)
+
+
+  [Character Inventory]
+
+a) 5 Ration Bars {+,0}
+b) 5 Fuel Canisters {+,0}
+c) 2 Yellow Stims of Light Bacta {+,0}
+d) 2 Datachips "jahbar a nes" of Short Hop {+,0}
+e) a Note - Traveller's Guide to Tatooine ['r' to read] {+,0}
+
+
+  [Character Subinventory]
+
+
+
+  [Last Messages]
+
+
+The Tusken child Shooter fires a blaster bolt for 6 damage!
+You hit the Tusken child for 1 damage.
+You miss the Tusken child.
+The Tusken child Shooter fires a blaster bolt for 5 damage!
+You hit the Tusken child for 2 damage.
+You miss the Tusken child.
+You hit the Tusken child for 2 damage.
+You hit the Tusken child for 1 damage.
+You hit the Tusken child for 2 damage.
+The Tusken child hits you for 1 damage.
+It was a good hit!
+You hit the Tusken child for 9 damage.
+The Tusken child flees in terror!
+The Tusken child hits you for 3 damage.
+You miss the Tusken child. (x3)
+You hit the Tusken child for 1 damage.
+You hit the Tusken child for 2 damage.
+You hit the Tusken child for 1 damage.
+You hit the Tusken child for 4 damage.
+You hit the Tusken child for 1 damage.
+You hit the Tusken child for 2 damage.
+You miss the Tusken child.
+HINT: Press SHIFT+r to rest, so your hit points will
+      regenerate faster! Also true for energy and stamina!
+You hit the Tusken child for 1 damage.
+The Tusken child hits you for 4 damage.
+You hit the Tusken child for 3 damage.
+The Tusken child flees in terror!
+You hit the Tusken child for 2 damage.
+You have slain the Tusken child.
+You hit the Tusken child for 4 damage.
+You hit the Tusken child for 1 damage.
+You hit the Tusken child for 3 damage.
+The Tusken child misses you.
+You hit the Tusken child for 4 damage.
+The Tusken child misses you.
+You hit the Tusken child for 1 damage.
+The Tusken child hits you for 5 damage.
+You hit the Tusken child for 1 damage.
+The Tusken child hits you for 2 damage.
+You miss the Tusken child.
+You hit the Tusken child for 4 damage.
+The Tusken child flees in terror!
+You hit the Tusken child for 3 damage.
+You miss the Tusken child.
+The Tusken child Shooter fires a blaster bolt for 2 damage!
+The Tusken child Shooter fires a blaster bolt for 5 damage!
+It was a good hit!
+You hit the Tusken child for 7 damage.
+You hit the Tusken child for 1 damage.
+The Tusken child flees in terror!
+You hit the Tusken child for 4 damage.
+You have slain the Tusken child.
+You hit the Tusken child for 2 damage.
+You hit the Tusken child for 3 damage.
+You hit the Tusken child for 4 damage.
+You hit the Tusken child for 1 damage.
+You miss the Tusken child. (x3)
+The Tusken child hits you for 3 damage.
+You hit the Tusken child for 2 damage.
+The Tusken child hits you for 2 damage.
+You hit the Tusken child for 4 damage.
+The Tusken child Shooter fires a blaster bolt for 4 damage!
+The Tusken child hits you for 2 damage.
+You hit the Tusken child for 3 damage.
+The Tusken child hits you for 4 damage.
+You hit the Tusken child for 1 damage.
+The Tusken child Shooter fires a blaster bolt for 1 damage!
+The Tusken child hits you for 6 damage.
+You hit the Tusken child for 3 damage.
+The Tusken child flees in terror!
+The Tusken child Shooter fires a blaster bolt for 1 damage!
+The blaster bolt hits the Tusken child.
+The Tusken child dies from 12 damage.
+HINT: Create a 'macro' aka hotkey to fire your ranged weapon with a single
+      keypress: Press '%' and then 'z' to invoke the macro helper!
+The Tusken child Shooter fires a blaster bolt for 1 damage!
+You hit the Tusken child Shooter for 2 damage.
+You miss the Tusken child Shooter.
+You hit the Tusken child Shooter for 1 damage.
+The Tusken child Shooter fires a blaster bolt for 4 damage!
+You miss the Tusken child. (x2)
+The Tusken child Shooter fires a blaster bolt for 4 damage!
+You hit the Tusken child for 4 damage.
+The Tusken child hits you for 5 damage.
+You hit the Tusken child for 2 damage.
+The Tusken child hits you for 2 damage.
+You miss the Tusken child.
+The Tusken child hits you for 3 damage.
+You hit the Tusken child for 3 damage.
+The Tusken child hits you for 4 damage.
+Your Fusion Lantern of Brightness {+,0}(6464t){unsalable} was destroyed!
+You die.
+Watch this.
+You have been killed by a Tusken child.
+
+
+  [Surroundings]
+
+Human                                                                          
+Gunslinger                                                                     
+Shooter                                                                        
+LEVEL     10                                                                   
+XP #######--                                                                   
+CR       520                                                                   
+                                                                               
+[+---------]                                %..                                
+STR:      10                   %%%#%%%#%%%%%#?|.                               
+INT:      17                   %          .!!$o{.                              
+WIS:      17                   #          .,?@$#                               
+DEX:      16  ##################..##############                               
+CON:      11  #....+...............#                                           
+CHR:      10  #....................#                                           
+SN:    Sound  #.....................                                           
+AC:       12  #.....................                                           
+HP:  -3/  84  #....................#                                           
+MP:   -/   -  #....................#                                           
+ST:  10/  10  #....................#                                           
+              #....................#                                           
+[******----]  #....>..............<#                                           
+              ##################..##                                           
+                                                              1 BpR   -200ft * 
+
+
+  [Unique Monsters]
+
+You have not slain any unique monsters yourself.
+
+

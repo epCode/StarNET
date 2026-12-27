@@ -1520,6 +1520,11 @@ static void player_outfit(int Ind) {
 			else o_ptr->note = quark_add("!L"); //QoL: Auto-reload
 		}
 		else if (tv == TV_TRAPKIT) o_ptr->note = quark_add("!="); //QoL: Auto-pickup
+		/* StarNET: a gunslinger shoots back at whoever stands next to him */
+		else if (tv == TV_BOW && p_ptr->pclass == CLASS_GUNSLINGER) o_ptr->note = quark_add("@O");
+		/* StarNET: ready for the function keys, see pref-x11.prf: F3 heals, F6 hops away */
+		else if (tv == TV_POTION && o_ptr->sval == SV_POTION_CURE_LIGHT) o_ptr->note = quark_add("@q1");
+		else if (tv == TV_SCROLL && o_ptr->sval == SV_SCROLL_PHASE_DOOR) o_ptr->note = quark_add("@r1");
 #ifdef ENABLE_HELLKNIGHT
 		/* Hack Doom amulet sorta */
 		else if (tv == TV_AMULET && sv == SV_AMULET_DOOM) {

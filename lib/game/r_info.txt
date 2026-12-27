@@ -1157,7 +1157,7 @@ F:ANIMAL | MORTAL | BASEANGBAND | CAN_SWIM
 F:MULTIPLY
 D:A very vicious rodent.
 
-N:87:Tusken child
+N:87:Tusken water carrier
 G:o:U
 I:110:5d5:20:32:30
 W:4:1:900:10
@@ -1169,7 +1169,7 @@ F:FRIENDS | DROP_60 | RAND_50 | DROP_SKELETON | DROP_CORPSE |
 F:OPEN_DOOR | BASH_DOOR | WILD_TOO | WILD_WOOD |
 F:EVIL | ORC | HURT_LITE | RES_DARK
 F:MORTAL | BASEANGBAND | HAS_LITE
-D:Small, wrapped up and already swinging a stick.
+D:Wrapped up from head to toe, and quick to swing a stick.
 
 N:88:Blade fish
 G:~:W
@@ -17995,7 +17995,7 @@ $HALLOWEEN!F:JOKEANGBAND
 F:ALLOW_RUNNING | WILD_TOWN | WILD_ONLY | TAKE_ITEM | OPEN_DOOR |
 D:It is dressed up for the festival.
 
-N:1093:Lost Tusken child
+N:1093:Lost Tusken
 G:o:g
 I:110:30d5:8:2:99
 W:0:1:1300:20

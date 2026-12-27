@@ -8526,12 +8526,16 @@ void do_cmd_fletchery(int Ind) {
 		/* S(he) is no longer afk */
 		un_afk_idle(Ind);
 
+		int materials;
+
 		if (used > 10) used = 10;
 		/* bones are bigger than splinters */
-		craft_power_packs(Ind, p_ptr->inventory[item].tval == TV_SKELETON ? used * 2 : used);
+		materials = p_ptr->inventory[item].tval == TV_SKELETON ? used * 2 : used;
+		/* take the material first, because the new packs move the items in the backpack around */
 		inven_item_increase(Ind, item, -used);
 		inven_item_describe(Ind, item);
 		inven_item_optimize(Ind, item);
+		craft_power_packs(Ind, materials);
 	} else {
 		int x, y, dir;
 

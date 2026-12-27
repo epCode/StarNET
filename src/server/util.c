@@ -8092,6 +8092,29 @@ void reindex_dungeons() {
 		depthrange_visited[i] = 0;
 # endif
 
+
+	/* StarNET: a brand-new world has never been through the loading code that remembers these places */
+	for (y = 0; y < MAX_WILD_Y; y++) for (x = 0; x < MAX_WILD_X; x++) {
+		int up;
+
+		for (up = 0; up <= 1; up++) {
+			w_ptr = &wild_info[y][x];
+			d_ptr = up ? w_ptr->tower : w_ptr->dungeon;
+			if (!(w_ptr->flags & (up ? WILD_F_UP : WILD_F_DOWN)) || !d_ptr) continue;
+			if (d_ptr->type == DI_NETHER_REALM) {
+				netherrealm_wpos_x = x;
+				netherrealm_wpos_y = y;
+				netherrealm_wpos_z = up ? 1 : -1;
+				netherrealm_start = d_ptr->baselevel;
+				netherrealm_end = d_ptr->baselevel + d_ptr->maxdepth - 1;
+				netherrealm_end_wz = up ? d_ptr->maxdepth : -d_ptr->maxdepth;
+			} else if (d_ptr->type == DI_VALINOR) {
+				valinor_wpos_x = x;
+				valinor_wpos_y = y;
+				valinor_wpos_z = up ? 1 : -1;
+			}
+		}
+	}
 	s_printf("Reindexed %d dungeons/towers.\n", dungeon_id_max);
 }
 
