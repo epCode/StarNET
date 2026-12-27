@@ -14,7 +14,7 @@ extern bool disable_tile_cache;
 char mangrc_filename[100] = "";
 bool convert_rc = FALSE;
 
-/* linux clients: load subwindow prefs from .tomenetrc - C. Blue */
+/* linux clients: load subwindow prefs from .starnetrc - C. Blue */
 static void read_mangrc_aux(int t, cptr sec_name) {
 	char *val, *val2;
 
@@ -87,7 +87,7 @@ static bool read_mangrc(cptr filename) {
 #ifdef USE_EMX
 		filename = "tomenet.rc";
 #else
-		filename = ".tomenetrc";
+		filename = ".starnetrc";
 #endif
 
 		/* Try to find home directory */
@@ -175,7 +175,7 @@ retry_mangrc:
 				if (p) strcpy(meta_address, p);
 			}
 
-			/* game server line (note: should be named 'host' for consistency with tomenet.ini) */
+			/* game server line (note: should be named 'host' for consistency with starnet.ini) */
 			if (!strncmp(buf, "server", 6)) {
 				char *p;
 
@@ -466,17 +466,17 @@ retry_mangrc:
 		if (!fail) { /* guard against infinite loop, in case we don't have write access to the target location or something */
 			fail = TRUE;
 
-			/* .tomenetrc not found. Try to copy the default one over.
-			   If this also fails, our last chance will be the auto-generated minimal .tomenetrc from write_mangrc() later. */
-			(void)system(format("cp .tomenetrc %s", mangrc_filename));
+			/* .starnetrc not found. Try to copy the default one over.
+			   If this also fails, our last chance will be the auto-generated minimal .starnetrc from write_mangrc() later. */
+			(void)system(format("cp .starnetrc %s", mangrc_filename));
 			goto retry_mangrc;
-		} else fprintf(stderr, "Warning: Cannot read stock .tomenetrc in CWD or cannot write to target '%s'\n", mangrc_filename);
+		} else fprintf(stderr, "Warning: Cannot read stock .starnetrc in CWD or cannot write to target '%s'\n", mangrc_filename);
 	}
 	return(skip);
 }
 
 #ifdef USE_X11
-/* linux clients: save subwindow prefs to .tomenetrc - C. Blue */
+/* linux clients: save subwindow prefs to .starnetrc - C. Blue */
 static void write_mangrc_aux(int t, cptr sec_name, FILE *cfg_file) {
 	if (t != 0) {
 		fputs(format("%s_Title\t%s\n", sec_name, ang_term_name[t]), cfg_file);
@@ -498,7 +498,7 @@ static void write_mangrc_aux(int t, cptr sec_name, FILE *cfg_file) {
 	fputs("\n", cfg_file);
 }
 
-/* linux clients: save one line of subwindow prefs to .tomenetrc - C. Blue */
+/* linux clients: save one line of subwindow prefs to .starnetrc - C. Blue */
 static void write_mangrc_aux_line(int t, cptr sec_name_write, cptr sec_name, char *buf_org) {
 	char buf[1024], *ter_name = buf_org + strlen(sec_name);
  #if 0 /* we still want to save at least the new visibility state, if it was toggled via in-game menu */
@@ -536,7 +536,7 @@ static void write_mangrc_aux_line(int t, cptr sec_name_write, cptr sec_name, cha
 	strcpy(buf_org, buf);
 }
 #endif
-/* linux clients: save some prefs to .tomenetrc - C. Blue
+/* linux clients: save some prefs to .starnetrc - C. Blue
    If creds_only is TRUE, all other settings will be skipped. This is used to instantiate nick+pass in case they were still commented out. (1st run)
    Already existing nick+pass will only be updated if update_creds is TRUE.
    If audiopacks_only is TRUE, all other settings except for sound+music pack will be skipped. */
@@ -790,7 +790,7 @@ bool write_mangrc(bool creds_only, bool update_creds, bool audiopacks_only) {
 			return(TRUE); //success
 
 		} else {
-			/* create .tomenetrc file, because it doesn't exist yet */
+			/* create .starnetrc file, because it doesn't exist yet */
 			fputs("# StarNET config file\n", config2);
 			fputs("# (basic version - generated automatically because it was missing)\n", config2);
 			fputs("\n\n", config2);
@@ -856,7 +856,7 @@ bool write_mangrc(bool creds_only, bool update_creds, bool audiopacks_only) {
 
 			fputs(format("graphics\t\t%d\n", use_graphics_new), config2);
 #ifdef USE_GRAPHICS
-			/* On writing a default .tomenetrc, also default to 16x24sv tileset */
+			/* On writing a default .starnetrc, also default to 16x24sv tileset */
 			if (!graphic_tiles[0]) strcpy(graphic_tiles, "16x24sv");
 			fputs(format("graphic_tiles\t\t%s\n", graphic_tiles), config2);
 			fputs("disableGfxCache\t\t0\n", config2);
@@ -910,11 +910,11 @@ bool write_mangrc(bool creds_only, bool update_creds, bool audiopacks_only) {
 #endif
 			fclose(config2);
 
-			/* rename temporary file to new ".tomenetrc" */
+			/* rename temporary file to new ".starnetrc" */
 			rename(config_name2, mangrc_filename);
 		}
 
-	/* shouldn't really happen, but Matfil had a weird bug where only 'hintBigMap' is left in his .tomenetrc as the only line, so maybe: */
+	/* shouldn't really happen, but Matfil had a weird bug where only 'hintBigMap' is left in his .starnetrc as the only line, so maybe: */
 	} else if (config) fclose(config);
 
 	return(FALSE); //failure
@@ -1106,7 +1106,7 @@ int main(int argc, char **argv) {
 			cfg_audio_master_volume = cfg_audio_music_volume = cfg_audio_sound_volume = cfg_audio_weather_volume = AUDIO_VOLUME_DEFAULT;
 #endif
 
-			/* Reset certain variables that were possibly one-time set by reading the default .tomenetrc above */
+			/* Reset certain variables that were possibly one-time set by reading the default .starnetrc above */
 			nick[0] = pass[0] = meta_address[0] = 0;
 			//real_name[0] = path[0] = 0; --nope! or we can't login due to invalid real_name (it's just 'PLAYER' default)
 			cfg_game_port = 18348;
@@ -1175,7 +1175,7 @@ int main(int argc, char **argv) {
 		case 'x': save_chat = 3; break;
 		case 'e': {
 			/* Since ALSA might spam underrun errors.. */
-			FILE *fr = freopen("tomenet.log", "w", stderr);
+			FILE *fr = freopen("starnet.log", "w", stderr);
 			if (!fr) {
 				fprintf(stderr, "Failed to open StarNET.log for writing!\n");
 			}
@@ -1211,7 +1211,7 @@ int main(int argc, char **argv) {
 		puts("  -C                 Compatibility mode for very old servers");
 		puts("  -e                 Create file 'StarNET.log' instead of displaying");
 		puts("                     error messages in the terminal");
-		puts("  -i                 Ignore .tomenetrc (must come before any '-f' !)");
+		puts("  -i                 Ignore .starnetrc (must come before any '-f' !)");
 		puts("  -f                 Specify an additional rc-file to read. The last file");
 		puts("                     that is read is used as default config file and any");
 		puts("                     changes that are saved will be saved to this file.");

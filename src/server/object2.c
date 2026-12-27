@@ -10673,7 +10673,7 @@ int drop_near(bool handle_d, int Ind, object_type *o_ptr, int chance, struct wor
 	/* Items dropped by admins never disappear by 'time out' */
 	if (p_ptr && is_admin(p_ptr)) o_ptr->marked2 = ITEM_REMOVAL_NEVER;
 
-	/* True artifact may disappear, depending on tomenet.cfg flags */
+	/* True artifact may disappear, depending on starnet.cfg flags */
 	if (wpos->wz == 0) { /* Assume houses are always on surface */
 		if (undepositable_artifact_p(o_ptr) && cfg.anti_arts_house && inside_house(wpos, nx, ny)) {
 			char o_name[ONAME_LEN];

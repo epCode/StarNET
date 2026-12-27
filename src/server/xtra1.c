@@ -10558,7 +10558,7 @@ void process_global_events(void) {
 }
 
 /*
- * Update the 'tomenet.check' file
+ * Update the 'starnet.check' file
  * Currently used by the hangcheck script
  *  - mikaelh
  */
@@ -10566,7 +10566,7 @@ void update_check_file(void) {
 	FILE *fp;
 	char buf[1024];
 
-	path_build(buf, 1024, ANGBAND_DIR_DATA, "tomenet.check");
+	path_build(buf, 1024, ANGBAND_DIR_DATA, "starnet.check");
 	fp = fopen(buf, "wb");
 	if (fp) {
 		/* print the current timestamp into the file */

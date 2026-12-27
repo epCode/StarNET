@@ -4,7 +4,7 @@
 # Modified by mikaelh
 # Added protection of compressed previous log file on crash - C. Blue
 
-PIDFILE=lib/data/tomenet.pid
+PIDFILE=lib/data/starnet.pid
 PATH=/bin:/usr/bin:/usr/local/bin
 CRASHES=0
 CRASHES_START_TIME=`date +%s`
@@ -31,18 +31,18 @@ files_check () {
 	if [ -f core ] ; then
 		mv core cores/core.$TIME
 	fi
-	if [ -f tomenet.server.core ] ; then
-		mv tomenet.server.core cores/core.$TIME
+	if [ -f starnet.server.core ] ; then
+		mv starnet.server.core cores/core.$TIME
 	fi
-	if [ -f lib/data/tomenet.log ] ; then
-		bzip2 lib/data/tomenet.log
+	if [ -f lib/data/starnet.log ] ; then
+		bzip2 lib/data/starnet.log
 		# Don't overwrite compressed log file of same timestamp,
 		# which would likely have resulted result from a crash.
 		# Instead, add seconds to time stamp to save the new file. - C. Blue
 		if [ -f lib/data/`date +"%Y%m%d%H%M.log.bz2"` ] ; then
-			mv lib/data/tomenet.log.bz2 lib/data/`date +"%Y%m%d%H%M%S.log.bz2"`
+			mv lib/data/starnet.log.bz2 lib/data/`date +"%Y%m%d%H%M%S.log.bz2"`
 		else
-			mv lib/data/tomenet.log.bz2 lib/data/`date +"%Y%m%d%H%M.log.bz2"`
+			mv lib/data/starnet.log.bz2 lib/data/`date +"%Y%m%d%H%M.log.bz2"`
 		fi
 	fi
 }
@@ -62,7 +62,7 @@ while :; do
 	killall -9 tomenet
 	killall -9 evilmeta
 
-	./tomenet.server
+	./starnet.server
 	files_check
 	crash_check
 

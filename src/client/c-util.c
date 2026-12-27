@@ -3777,8 +3777,8 @@ void logprint(const char *out) {
 	static FILE *fp = NULL;
 
 	/* Atomic append, in case things go really wrong (paranoia) */
-	if (!fp) fp = fopen("tomenet-stdout.log", "w");
-	else fp = fopen("tomenet-stdout.log", "a");
+	if (!fp) fp = fopen("starnet-stdout.log", "w");
+	else fp = fopen("starnet-stdout.log", "a");
 
 	if (fp) {
 		fprintf(fp, "%s", out);
@@ -5491,10 +5491,10 @@ int macroset_scan(void) {
 	filesets_found = k;
 
 
-	/* ---------- (b) Disk operations: Read macro files from TomeNET's user folder ---------- */
+	/* ---------- (b) Disk operations: Read macro files from StarNET's user folder ---------- */
 
-	getcwd(cwd, sizeof(cwd)); //Remember TomeNET working directory
-	chdir(ANGBAND_DIR_USER); //Change to TomeNET user folder
+	getcwd(cwd, sizeof(cwd)); //Remember StarNET working directory
+	chdir(ANGBAND_DIR_USER); //Change to StarNET user folder
 
 	/* For cyclic sets: These don't have keys to switch to each stage, but only 1 key that switches to the next stage.
 	   So to actually find all stages of a cyclic set, we therefore need to scan for all actually existing stage-filenames derived from the base filename.
@@ -5657,7 +5657,7 @@ c_msg_format("(2)existing disk-set (%d) <%s> adds stage %d", k, fileset[k].basef
 	if (hFind != INVALID_HANDLE_VALUE) FindClose(hFind);
 #endif
 	/* End of 'user' folder disk operations */
-	chdir(cwd); //Return to TomeNET working directory
+	chdir(cwd); //Return to StarNET working directory
 
 
 	/* ---------- For all known macro sets, now check whether macro files for all/some stages are missing ---------- */
@@ -11201,7 +11201,7 @@ static void do_cmd_options_fonts(void) {
 		case ' ':
 			if (y == 0) {
 				c_msg_print("\377yThe main window cannot be renamed.");
-				break; /* main window is always 'TomeNET' */
+				break; /* main window is always 'StarNET' */
 			}
 			Term_putstr(0, 20, -1, TERM_L_GREEN, "Enter new window title:");
 			Term_gotoxy(0, 21);
@@ -11229,7 +11229,7 @@ static void do_cmd_options_fonts(void) {
 
 			/* Keep consistent with c-tables.c! */
 			switch (y) {
-			case 0: strcpy(ang_term_name[y], "TomeNET"); break;
+			case 0: strcpy(ang_term_name[y], "StarNET"); break;
 			case 1: strcpy(ang_term_name[y], "Msg/Chat"); break;
 			case 2: strcpy(ang_term_name[y], "Inventory"); break;
 			case 3: strcpy(ang_term_name[y], "Character"); break;
@@ -11251,7 +11251,7 @@ static void do_cmd_options_fonts(void) {
 
 		case 'R':
 			/* Keep consistent with c-tables.c! */
-			strcpy(ang_term_name[0], "TomeNET");
+			strcpy(ang_term_name[0], "StarNET");
 			strcpy(ang_term_name[1], "Msg/Chat");
 			strcpy(ang_term_name[2], "Inventory");
 			strcpy(ang_term_name[3], "Character");
@@ -13068,9 +13068,9 @@ void do_cmd_options(void) {
 #endif
 		Term_putstr(1, l++, -1, TERM_WHITE, "(\377UI\377w)   Install sound/music pack from 7z-file you placed in your StarNET folder");
 #ifdef WINDOWS
-		Term_putstr(1, l++, -1, TERM_WHITE, "(\377UC\377w/\377UU\377w) Check / Update the StarNET Guide (downloads and reinits the Guide)");
+		l++;
 #else
-		Term_putstr(1, l++, -1, TERM_WHITE, "(\377UC\377w/\377UU\377w) Check / Update the StarNET Guide (requires 'wget' package installed)");
+		l++;
 #endif
 
 		/* hide cursor */
@@ -13223,90 +13223,8 @@ void do_cmd_options(void) {
 		/* Account options */
 		else if (k == 'A') do_cmd_options_acc();
 
-		/* Check the TomeNET Guide for outdatedness */
-		else if (k == 'C') {
-			if (check_guide_checksums(TRUE)) c_msg_print("\377yCannot check whether Guide is outdated or not.");
-			else if (guide_outdated) c_msg_print("\377yYour Guide is outdated. You can update it right now by pressing: \377sU");
-			else c_msg_print("\377gYour Guide is up to date!");
-		}
-
-		/* Update the TomeNET Guide */
-		else if (k == 'U') {
-			int res;
-#ifdef WINDOWS
-			char _latest_install[1024];
-
-			remove("StarNET-Guide.txt.old");
-			rename("StarNET-Guide.txt", "StarNET-Guide.txt.old");
-			/* Check if renaming failed -> we don't have write access! */
-			if (my_fexists("StarNET-Guide.txt")) {
-				c_msg_print("\377oFailed to backup current Guide. Maybe file is write-protected.");
-				c_msg_print("\377o Although bad practice, you could try running StarNET as administrator.");
-				continue;
-			}
-
-			strcpy(_latest_install, "https://www.tomenet.eu/StarNET-Guide.txt"); //argh, note that wget.exe doesn't support https protocol! need to use http
-			res = _spawnl(_P_WAIT, "updater\\wget.exe", "wget.exe", "--dot-style=mega", _latest_install, NULL);
-			if (res != 0) {
-				c_msg_print("\377oFailed to download the Guide.");
-				c_msg_print("\377o Although bad practice, you could try running StarNET as administrator.");
-				/* Reinstantiate our version */
-				rename("StarNET-Guide.txt.old", "StarNET-Guide.txt");
-			} else {
-				c_msg_print("\377gSuccessfully downloaded the Guide.");
-				init_guide();
-				/* correct way would be: First download the checksum file, then download the guide, then verify if checksum fits;
-				   or what 'shouldn't' happen could actually happen, if timing is very bad: */
-				if (check_guide_checksums(TRUE)) c_msg_print("\377yCannot check whether your Guide is outdated or not.");
-				else if (guide_outdated) c_msg_print("\377yYour Guide is still outdated. This shouldn't happen.");
-				else c_msg_print("\377gYour Guide is now up to date!");
-				//c_msg_format("Guide reinitialized. (errno %d,lastline %d,endofcontents %d,chapters %d)", guide_errno, guide_lastline, guide_endofcontents, guide_chapters);
-			}
-#else
-			FILE *fp;
-			char out_val[3];
-
-			remove("StarNET-Guide.txt.old");
-			rename("StarNET-Guide.txt", "StarNET-Guide.txt.old");
-			/* Check if renaming failed -> we don't have write access! */
-			if (my_fexists("StarNET-Guide.txt")) {
-				c_msg_print("\377oFailed to backup current Guide. Maybe file is write-protected.");
-				continue;
-			}
-
-			(void)system("wget --timeout=3 https://www.tomenet.eu/StarNET-Guide.txt"); //something changed in the web server's cfg; curl still works fine, but now wget needs the timeout setting; wget.exe for Windows still works!
-
-			fp = fopen("StarNET-Guide.txt", "r");
-			if (fp) {//~paranoia?
-				out_val[0] = 0;
-				if (!fgets(out_val, 2, fp)) { //paranoia: guide is write-protected?
-					fclose(fp);
-					c_msg_print("\377oFailed to download the Guide contents. Maybe file is write-protected.");
-					continue;
-				}
-				fclose(fp);
-				res = (out_val[0] < 32);
-				if (res != 0) {
-					c_msg_print("\377oFailed to update the Guide.");
-					/* Reinstantiate our version */
-					rename("StarNET-Guide.txt.old", "StarNET-Guide.txt");
-				} else {
-					c_msg_print("\377gSuccessfully downloaded the Guide.");
-					init_guide();
-					/* correct way would be: First download the checksum file, then download the guide, then verify if checksum fits;
-					   or what 'shouldn't' happen could actually happen, if timing is very bad: */
-					if (check_guide_checksums(TRUE)) c_msg_print("\377yCannot check whether your Guide is outdated or not.");
-					else if (guide_outdated) c_msg_print("\377yYouy Guide is still outdated. This shouldn't happen.");
-					else c_msg_print("\377gYour Guide is now up to date!");
-					//c_msg_format("Guide reinitialized. (errno %d,lastline %d,endofcontents %d,chapters %d)", guide_errno, guide_lastline, guide_endofcontents, guide_chapters);
-				}
-			} else {
-				c_msg_print("\377oFailed to download the Guide.");
-				/* Reinstantiate our version */
-				rename("StarNET-Guide.txt.old", "StarNET-Guide.txt");
-			}
-#endif
-		}
+		/* The guide comes with the game, there is nothing to download */
+		else if (k == 'C' || k == 'U') c_msg_print("\377gThe guide comes with the game. Nothing to update.");
 
 		/* Window flags */
 		else if (k == 'w') {

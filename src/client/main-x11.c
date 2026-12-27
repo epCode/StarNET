@@ -1343,7 +1343,7 @@ static errr Infowin_set_class_hint(cptr name) {
 	res_name[0] = FORCELOWER(res_name[0]);
 	ch->res_name = res_name;
 
-	strcpy(res_class, "TomeNET");
+	strcpy(res_class, "StarNET");
 	ch->res_class = res_class;
 
 	XSetClassHint(Metadpy->dpy, Infowin->win, ch);
@@ -3050,7 +3050,7 @@ static errr term_data_init(int index, term_data *td, bool fixed, cptr name, cptr
 	int topx, topy; /* 0, 0 default */
 
 
-	/* Use values from .tomenetrc;
+	/* Use values from .starnetrc;
 	   Environment variables (see further below) may override those. */
 	win_cols = term_prefs[index].columns;
 	win_lines = term_prefs[index].lines;

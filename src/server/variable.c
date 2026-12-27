@@ -147,7 +147,7 @@ char serverStartupTime[40];	/* String containing the clock time when the server 
 char *sST = serverStartupTime;
 
 /*
- * Server options, set in tomenet.cfg
+ * Server options, set in starnet.cfg
  */
 
 
@@ -602,7 +602,7 @@ cptr ANGBAND_DIR_USER;
 
 /*
  * Mangband configuration file
- * Usually it's 'tomenet.cfg'
+ * Usually it's 'starnet.cfg'
  */
 cptr MANGBAND_CFG;
 

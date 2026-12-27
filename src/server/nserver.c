@@ -543,8 +543,8 @@ bool Report_to_meta(int flag) {
 	return(TRUE);
 }
 
-/* update tomenet.acc record structure to a new version - C. Blue
-   Done by opening 'tomenet.acc_old' and (over)writing 'tomenet.acc'. */
+/* update starnet.acc record structure to a new version - C. Blue
+   Done by opening 'starnet.acc_old' and (over)writing 'starnet.acc'. */
 static bool update_acc_file_version(void) {
 	FILE *fp_old, *fp;
 	struct account_old acc_old;
@@ -553,18 +553,18 @@ static bool update_acc_file_version(void) {
 	char buf[1024];
 	int amt = 0, total = 0;
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc_old");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc_old");
 	fp_old = fopen(buf, "rb");
 	/* No updating to do?
-	   Exit here, if no 'tomenet.acc_old' file exists: */
+	   Exit here, if no 'starnet.acc_old' file exists: */
 	if (!fp_old) return(FALSE);
 
-	s_printf("Initiating tomenet.acc update.. ");
+	s_printf("Initiating starnet.acc update.. ");
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "wb");
 	if (!fp) {
-		s_printf("failed opening tomenet.acc.\n");
+		s_printf("failed opening starnet.acc.\n");
 		fclose(fp_old);
 		return(FALSE);
 	}
@@ -616,13 +616,13 @@ static bool update_acc_file_version(void) {
 	fclose(fp);
 	fclose(fp_old);
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc_old");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc_old");
 	remove(buf);
 
 	return(TRUE);
 }
 
-/* Purge deleted accounts from tomenet.acc file by rewriting it. */
+/* Purge deleted accounts from starnet.acc file by rewriting it. */
 bool purge_acc_file(void) {
 	FILE *fp_old, *fp;
 	struct account acc;
@@ -630,20 +630,20 @@ bool purge_acc_file(void) {
 	char buf[1024], buf2[1024];
 	int amt = 0, total = 0;
 
-	s_printf("Initiating tomenet.acc purge.. ");
+	s_printf("Initiating starnet.acc purge.. ");
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp_old = fopen(buf, "rb");
 	if (!fp_old) {
-		s_printf("failed opening tomenet.acc.\n");
+		s_printf("failed opening starnet.acc.\n");
 		fclose(fp_old);
 		return(FALSE);
 	}
 
-	path_build(buf2, 1024, ANGBAND_DIR_SAVE, "tomenet.acc_new");
+	path_build(buf2, 1024, ANGBAND_DIR_SAVE, "starnet.acc_new");
 	fp = fopen(buf2, "wb");
 	if (!fp) {
-		s_printf("failed opening tomenet.acc_new.\n");
+		s_printf("failed opening starnet.acc_new.\n");
 		fclose(fp_old);
 		return(FALSE);
 	}
@@ -928,8 +928,8 @@ bool forbidden_name(char *cname) {
 	if (!strcmp(name, "quests.old")) return(TRUE); /* dedicated quest state server save file */
 
 	/* account file management */
-	if (!strcmp(name, "tomenet.acc")) return(TRUE);
-	if (!strcmp(name, "tomenet.acc_old")) return(TRUE);
+	if (!strcmp(name, "starnet.acc")) return(TRUE);
+	if (!strcmp(name, "starnet.acc_old")) return(TRUE);
 	if (!strcmp(name, "accedit")) return(TRUE);
 
 	if (!strncmp(name, "save", 4) && name[4] >= '0' && name[4] <= '9') return(TRUE); /* paranoia - backup folders "saveX..." */
@@ -4896,7 +4896,7 @@ static int Receive_login(int ind) {
 			   (Mostly for new feat 'privmsg to account name' - C. Blue) */
 			if ((p_id = lookup_player_id(connp->nick))) { /* character name identical to this account name already exists? */
 				/* That character doesn't belong to our account? Forbid creating an account of this name then. */
-				if (lookup_accountname(p_id) && //<- avoid panic save if tomenet.acc file has been deleted for some reason. NOTE: Missing tomenet.acc still causes *problems*, so don't do that.
+				if (lookup_accountname(p_id) && //<- avoid panic save if starnet.acc file has been deleted for some reason. NOTE: Missing starnet.acc still causes *problems*, so don't do that.
 				    strcmp(lookup_accountname(p_id), connp->nick)) {
 					/* However, if our account already exists then allow it to continue existing. */
 					if (!Admin_GetAccount(&acc, connp->nick)) {
@@ -14321,14 +14321,14 @@ static int Receive_special_line(int ind) {
 		char path[MAX_PATH_LENGTH];
 
 		if (!is_admin(p_ptr)) break;
-		path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "tomenet.log");
+		path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "starnet.log");
 		do_cmd_check_other_prepare(player, path, "Logfile");
 		break; }
 	case SPECIAL_FILE_DEATHS: {
 		char path[MAX_PATH_LENGTH];
 
-#if 0 /* (DEPRECATED) externally created from tomenet.log via scripts */
-		path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "tomenet-deaths-short.txt");
+#if 0 /* (DEPRECATED) externally created from starnet.log via scripts */
+		path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "starnet-deaths-short.txt");
 #else /* internally created via rd_print() */
 		path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "recent-deaths.log");
 #endif
@@ -15170,7 +15170,7 @@ static int Receive_raw_key(int ind) {
 				case '!':
 				case 'p':
 					msg_print(player, "\377RYour client is outdated (probably version 4.4.0).");
-					msg_print(player, "\377RPlease download latest client from www.tomenet.eu");
+					msg_print(player, "\377RPlease download latest client from github.com/epCode/StarNET");
 					break;
 #endif
 				default:

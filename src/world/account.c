@@ -43,10 +43,10 @@ static int GetAccount(struct account *c_acc, unsigned char *name, char *pass) {
 	long delpos = 0;
 	int r;
 
-	fp = fopen("tomenet.acc", "rb+");
+	fp = fopen("starnet.acc", "rb+");
 	if (fp == (FILE*)NULL) {
 		if (errno == ENOENT) {	/* ONLY if non-existent */
-			fp = fopen("tomenet.acc", "wb+");
+			fp = fopen("starnet.acc", "wb+");
 			if (fp == (FILE*)NULL) return(0);
 			fprintf(stderr, "Generated new account file\n");
 		} else return(0);	/* failed */
@@ -109,7 +109,7 @@ int GetAccountID(struct account *c_acc, uint32_t id) {
 
 	/* we may want to store a local index for fast
 	   id/name/filepos lookups in the future */
-	fp = fopen("tomenet.acc", "rb+");
+	fp = fopen("starnet.acc", "rb+");
 	if (fp != (FILE*)NULL) {
 		while (!feof(fp)) {
 			r = fread(c_acc, sizeof(struct account), 1, fp);
@@ -132,7 +132,7 @@ static uint32_t new_accid() {
 	struct account t_acc;
 
 	id = account_id;
-	fp = fopen("tomenet.acc", "rb");
+	fp = fopen("starnet.acc", "rb");
 	if (fp == (FILE*)NULL) return(0L);
 	t_map = malloc(MAX_ACCOUNTS / 8);
 	while (!feof(fp)) {

@@ -950,7 +950,7 @@ static bool do_cmd_help_aux(int Ind, cptr name, cptr what, s32b line, int color,
  */
 void do_cmd_help(int Ind, int line) {
 	/* Peruse the main help file */
-	(void)do_cmd_help_aux(Ind, Players[Ind]->rogue_like_commands ? "tomenet-rl.hlp" : "tomenet.hlp", "Welcome to StarNET", line, FALSE, 0, NULL);
+	(void)do_cmd_help_aux(Ind, Players[Ind]->rogue_like_commands ? "starnet-rl.hlp" : "tomenet.hlp", "Welcome to StarNET", line, FALSE, 0, NULL);
 }
 
 
@@ -1562,13 +1562,13 @@ static int highscore_where(high_score *score, int *erased_slot)
 	/* Go to next position in highscore file, if available. Otherwise, skip the for loop: */
 	if (!highscore_seek(slot_ret + 1))
 	/* now check previous entries before adding this one, if required
-	   according to our custom extended rule set from tomenet.cfg */
+	   according to our custom extended rule set from starnet.cfg */
 	for (i = slot_ret + 1; i < MAX_HISCORES; i++) {
  #else
 	/* Go to the start of the highscore file */
 	if (highscore_seek(0)) return(-1);
 	/* now check previous entries before adding this one, if required
-	   according to our custom extended rule set from tomenet.cfg,
+	   according to our custom extended rule set from starnet.cfg,
 	   whether we find an entry we have to actually replace with the
 	   new one.. */
 	for (i = 0; i < MAX_HISCORES; i++) {

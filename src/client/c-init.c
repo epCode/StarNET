@@ -2971,9 +2971,9 @@ void init_guide(void) {
 	if (!fff) {
 		guide_errno = errno;
 		if (errno == ENOENT) {
-			c_msg_format("\377yThe file StarNET-Guide.txt wasn't found in your TomeNET folder.");
+			c_msg_format("\377yThe file StarNET-Guide.txt wasn't found in your StarNET folder.");
 			c_message_add("\377y Try updating it via =U or the StarNET-Updater or download it manually.");
-		} else c_msg_format("\377yThe file StarNET-Guide.txt couldn't be opened from your TomeNET folder (%d).", errno);
+		} else c_msg_format("\377yThe file StarNET-Guide.txt couldn't be opened from your StarNET folder (%d).", errno);
 		return;
 	}
 
@@ -3315,8 +3315,8 @@ static void quit_hook(cptr s) {
 			time_t ct = time(NULL);
 			struct tm* ctl = localtime(&ct);
 
-			if (res == 1) strcpy(buf, "tomenet-chat_");
-			else strcpy(buf, "tomenet-messages_");
+			if (res == 1) strcpy(buf, "starnet-chat_");
+			else strcpy(buf, "starnet-messages_");
 			strcat(buf, format("%04d-%02d-%02d_%02d-%02d-%02d",
 			    1900 + ctl->tm_year, ctl->tm_mon + 1, ctl->tm_mday,
 			    ctl->tm_hour, ctl->tm_min, ctl->tm_sec));
@@ -3418,7 +3418,7 @@ static void init_sound() {
 	int i;
 
 	/* One-time popup dialogue, to inform and instruct user of audio capabilities */
-	if (sound_hint) plog("*******************************************\nTomeNET supports music and sound effects!\nTo enable those, you need to have audio packs installed,\nsee http://www.tomenet.eu/ forum and downloads.\n*******************************************\n");
+	if (sound_hint) plog("*******************************************\nTomeNET supports music and sound effects!\nTo enable those, you need to have audio packs installed,\nsee https://github.com/epCode/StarNET");
 
 	/* Initialise this even if we don't use sound, just for its visual effect */
 	thunder_sound_idx = exec_lua(0, "return get_sound_index(\"thunder\")");
@@ -3582,10 +3582,10 @@ void client_init(char *argv1, bool skip) {
 	char buf[1024];
 
 #if defined(USE_X11) || defined(USE_GCU)
-	/* Force creation of fresh .tomenetrc file in case none existed yet.
+	/* Force creation of fresh .starnetrc file in case none existed yet.
 	   The reason we do it *right now* is that it generates visual glitches later
 	   and prevents plog() output from being displayed.
-	   We only call a 'light' version (TRUE) in case .tomenetrc already exists. */
+	   We only call a 'light' version (TRUE) in case .starnetrc already exists. */
 	write_mangrc(TRUE, FALSE, FALSE);
 #endif
 
@@ -4106,10 +4106,10 @@ again:
 		/* The server didn't like us.... */
 		switch (status) {
 		case E_VERSION_OLD:
-			quit("Your client is outdated. Please get the latest one from http://www.tomenet.eu/");
+			quit("Your client is outdated. Please get the latest one from https://github.com/epCode/StarNET");
 			break;
 		case E_VERSION_UNKNOWN:
-			quit("Server responds 'Unknown client version'. Server might be outdated or client is invalid. Latest client is at http://www.tomenet.eu/");
+			quit("Server responds 'Unknown client version'. Server might be outdated or client is invalid. Latest client is at https://github.com/epCode/StarNET");
 			break;
 		case E_GAME_FULL:
 			quit("Sorry, the game is full.  Try again later.");
@@ -4479,7 +4479,7 @@ void ask_for_graphics_generic(void) {
 					my_memfrob(pass, strlen(pass));
 					/* Specifying the -a/-g/-G parameter will prevent the new instance from asking us again: */
  #ifdef WINDOWS
-					char *args[] = { "TomeNET.exe", "-G", format("-l%s", nick), pass, server_name, NULL };
+					char *args[] = { "StarNET.exe", "-G", format("-l%s", nick), pass, server_name, NULL };
  #else
 					char *args[] = { "tomenet", "-G", format("-l%s", nick), pass, server_name, NULL };
  #endif

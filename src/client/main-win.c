@@ -2190,7 +2190,7 @@ static errr term_force_font(term_data *td, cptr name) {
 		if (!used) {
 			/* Load the new font or quit */
 			if (!AddFontResource(buf))
-				quit_fmt("Font file corrupted:\n%s\nTry running TomeNET in privileged/admin mode!", buf);
+				quit_fmt("Font file corrupted:\n%s\nTry running StarNET in privileged/admin mode!", buf);
 		}
 
 		/* Notify other applications that a new font is available  XXX */
@@ -3917,7 +3917,7 @@ static void init_windows(void) {
 	                           td_ptr->pos_x, td_ptr->pos_y,
 	                           td_ptr->size_wid, td_ptr->size_hgt,
 	                           HWND_DESKTOP, NULL, hInstance, NULL);
-	if (!td_ptr->w) quit("Failed to create TomeNET window");
+	if (!td_ptr->w) quit("Failed to create StarNET window");
 	td_ptr = NULL;
 	term_data_link(0, &data[0]);
 	ang_term[0] = &data[0].t;
@@ -5020,8 +5020,8 @@ static void hook_quit(cptr str) {
 			time_t ct = time(NULL);
 			struct tm* ctl = localtime(&ct);
 
-			if (res == 1) strcpy(buf, "tomenet-chat_");
-			else strcpy(buf, "tomenet-messages_");
+			if (res == 1) strcpy(buf, "starnet-chat_");
+			else strcpy(buf, "starnet-messages_");
 			strcat(buf, format("%04d-%02d-%02d_%02d-%02d-%02d",
 			    1900 + ctl->tm_year, ctl->tm_mon + 1, ctl->tm_mday,
 			    ctl->tm_hour, ctl->tm_min, ctl->tm_sec));
@@ -5161,7 +5161,7 @@ void init_stuff(void) {
 	argv0 = strdup(path); //save for execv() call
 	strcpy(path + strlen(path) - 4, ".ini");
 
-	/* If tomenet.ini file doesn't exist yet, check for tomenet.ini.default
+	/* If starnet.ini file doesn't exist yet, check for starnet.ini.default
 	   and copy it over. This way a full client update won't kill our config. */
 	fp0 = fopen(path, "r");
 	if (!fp0) {
@@ -5226,7 +5226,7 @@ void init_stuff(void) {
 
 	/* Windows 7 and higher: Usually user data is moved to the system-
 	   specified user folder, but this option will allow to prevent that
-	   and instead keep using the folder where TomeNET is installed:
+	   and instead keep using the folder where StarNET is installed:
 	   Note: This option must be read before init_file_paths() and init_sound(). */
 	win_dontmoveuser = (GetPrivateProfileInt("Base", "DontMoveUser", 0, ini_file) != 0);
 
@@ -5417,8 +5417,8 @@ int FAR PASCAL WinMain(HINSTANCE hInst, HINSTANCE hPrevInst, LPSTR lpCmdLine, in
 
 	/* Get system UI default language group (last 2 hex digits, the first 2 are actually dialect) to determine whether or not we want CS_IME - C. Blue
 	   The reason why we don't want it if it isn't necessary is that it apparently inhibits some hot keys:
-	   One player reported he cannot change system language between cyrillic and english anymore via hotkey while TomeNET is focused (only via mouse in that case),
-	   another (western) player reported he cannot use ALT+TAB to tab out of TomeNET anymore (!). */
+	   One player reported he cannot change system language between cyrillic and english anymore via hotkey while StarNET is focused (only via mouse in that case),
+	   another (western) player reported he cannot use ALT+TAB to tab out of StarNET anymore (!). */
 	strcpy(sys_lang_str, format("%04x", GetSystemDefaultUILanguage()));
 	sys_lang = strtol(&sys_lang_str[2], NULL, 16);
 	/* Automatically suggest enabling IME for CJK systems: */

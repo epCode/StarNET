@@ -7607,7 +7607,7 @@ static void purge_old() {
 }
 
 /*
- * Log suspicious items inside hollow houses to tomenet.log
+ * Log suspicious items inside hollow houses to starnet.log
  * TODO: Check for OT_GUILD (or guild will be mere den of cheeze)
  */
 void cheeze(object_type *o_ptr) {
@@ -7642,7 +7642,7 @@ void cheeze(object_type *o_ptr) {
 
 
 /*
- * Log suspicious items inside trad houses to tomenet.log
+ * Log suspicious items inside trad houses to starnet.log
  * Traditional (Vanilla) houses version of cheeze()	- Jir -
  */
 #ifndef USE_MANG_HOUSE_ONLY

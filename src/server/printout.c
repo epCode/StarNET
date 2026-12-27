@@ -15,7 +15,7 @@
 #include "angband.h"
 
 static int print_to_file = FALSE;
-static FILE *fp = NULL;		/* the 'tomenet.log' file */
+static FILE *fp = NULL;		/* the 'starnet.log' file */
 static int init = FALSE;
 
 static FILE *fpc = NULL;	/* the 'cheeze.log' file */
@@ -64,7 +64,7 @@ extern int s_printf(const char *str, ...) {
 	va_list va;
 
 	if (init == FALSE) {  /* in case we don't start up properly */
-		fp = fopen("tomenet.log", "w+");
+		fp = fopen("starnet.log", "w+");
 		init = TRUE;
 	}
 
@@ -148,7 +148,7 @@ extern bool rfe_printf(char *str, ...) {
 	va_list va;
 
 	if (initr == FALSE) { /* in case we don't start up properly */
-		fpr = fopen("tomenet.rfe", "a+");
+		fpr = fopen("starnet.rfe", "a+");
 		initr = TRUE;
 	}
 
@@ -329,7 +329,7 @@ extern int l_printf(char *str, ...) {
 	return(TRUE);
 }
 
-/* Log all -CHEEZY- transactions into a separate file besides tomenet.log */
+/* Log all -CHEEZY- transactions into a separate file besides starnet.log */
 extern int c_printf(char *str, ...) {
 	char path[MAX_PATH_LENGTH];
 	va_list va;

@@ -419,7 +419,7 @@ bool redraw_store = FALSE;
 /* Linux window prefs - C. Blue */
 generic_term_info term_prefs[10] = {
 #if 0 /* too small -- and deprecated */
-	{ 1, -32000, -32000, 80, 24, "8x13" },//TomeNET
+	{ 1, -32000, -32000, 80, 24, "8x13" },//StarNET
 	{ 1, -32000, -32000, 80, 24, "6x10" },//Mirror
 	{ 1, -32000, -32000, 80, 24, "6x10" },//Recall
 	{ 1, -32000, -32000, 80, 22, "5x8" },//Choice
@@ -430,7 +430,7 @@ generic_term_info term_prefs[10] = {
 	{ 0, -32000, -32000, 80, 24, "5x8" },
 	{ 0, -32000, -32000, 80, 24, "5x8" }
 #else /* fitting for full-hd -- note: client will start up on 1st time with all windows inaccessible until moved via "alt+space,m" if the coords are -32000 */
-	{ 1, 0, 0, 80, 24, "9x15" },//TomeNET
+	{ 1, 0, 0, 80, 24, "9x15" },//StarNET
 	{ 1, 0, 0, 80, 24, "8x13" },//Term-1 (Mirror) - chat/msg
 	{ 1, 0, 0, 80, 24, "8x13" },//Term-2 (Recall) - inven
 	{ 1, 0, 0, 80, 22, "8x13" },//Term-3 (Choice) - character
@@ -502,7 +502,7 @@ bool macro_processing_exclusive = FALSE;
 char32_t char_map_offset = 0;
 
 /* Default color map */
-/* These can be overriden using TomeNET.ini or .tomenetrc */
+/* These can be overriden using StarNET.ini or .starnetrc */
 /* The colors are stored as 32-bit integers, .e.g. #112233 -> 0x112233 */
 u32b client_color_map[CLIENT_PALETTE_SIZE] = {
 	0x000000,	/* BLACK */

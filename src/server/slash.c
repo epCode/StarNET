@@ -1774,7 +1774,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			}
 			/* default is "mangband.rfe" */
 			else if ((is_admin(p_ptr) || cfg.public_rfe)) {
-				path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "tomenet.rfe");
+				path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "starnet.rfe");
 				do_cmd_check_other_prepare(Ind, path, "RFE/Bug file");
 				return;
 			}
@@ -1895,7 +1895,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			do_cmd_check_other_prepare(Ind, path, "Help");
 #else /* this is the same help file you get by pressing '?' key */
 			/* mimic pressing '?' key, which does cmd_help() on client-side, invoking do_cmd_help() */
-			path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_TEXT, p_ptr->rogue_like_commands ? "tomenet-rl.hlp" : "tomenet.hlp");
+			path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_TEXT, p_ptr->rogue_like_commands ? "starnet-rl.hlp" : "tomenet.hlp");
 			do_cmd_check_other_prepare(Ind, path, "");
 #endif
 			return;
@@ -7644,7 +7644,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					MANGBAND_CFG = string_make(token[1]);
 				}
 
-				//				msg_print(Ind, "Reloading server option(tomenet.cfg).");
+				//				msg_print(Ind, "Reloading server option(starnet.cfg).");
 				msg_format(Ind, "Reloading server option(%s).", MANGBAND_CFG);
 
 				/* Reload the server preferences */
@@ -8299,8 +8299,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 #if 0
 /* This function was maybe supposed to show specifically cheezed items, at least the name makes sense for it.
    As we don't have a specific way of combining all the cheeze into one log for now, and this function always was
-   just used to view tomenet.log I'm disabling this command now until it actually makes sense,
-   and just move the tomenet.log viewing to a new command "/log", named appropriately. - C. Blue */
+   just used to view starnet.log I'm disabling this command now until it actually makes sense,
+   and just move the starnet.log viewing to a new command "/log", named appropriately. - C. Blue */
 			/* take 'cheezelog'
 			 * result is output to the logfile */
 			else if (prefix(messagelc, "/cheeze")) {
@@ -8313,7 +8313,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					cheeze(o_ptr);
 				}
 				cheeze_trad_house();
-				path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "tomenet.log");
+				path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "starnet.log");
 				do_cmd_check_other_prepare(Ind, path, "Server Log File");
 				return;
 			}
@@ -8322,7 +8322,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				char path[MAX_PATH_LENGTH];
 
 				//(segfaults inspecting an item for example) -- strcpy(p_ptr->infofile, message3); //abuse this as temp storage
-				path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "tomenet.log");
+				path_build(path, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "starnet.log");
 				do_cmd_check_other_prepare(Ind, path, "Server Log File");
 				return;
 			}
@@ -10879,7 +10879,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					return;
 				}
 				id = atoi(message3);
-#if 0 /* Actually if tomenet.acc/server consistency is bugged maybe, we had a case where a character ID was 0 */
+#if 0 /* Actually if starnet.acc/server consistency is bugged maybe, we had a case where a character ID was 0 */
 				if (!id) {
 					msg_print(Ind, "Invalid ID");
 					return;

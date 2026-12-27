@@ -88,7 +88,7 @@ void init_file_paths(char *path) {
 
 	/*** Prepare the "path" ***/
 
-	/* Load in the tomenet.cfg file.  This is a file that holds many
+	/* Load in the starnet.cfg file.  This is a file that holds many
 	 * options thave have historically been #defined in config.h.
 	 */
 
@@ -3419,11 +3419,11 @@ static void set_server_option(char * option, char * value) {
 	else if (!strcmp(option, "LEAK_INFO"))
 		cfg.leak_info = atoi(value);
 
-	else s_printf("Error : unrecognized tomenet.cfg option %s\n", option);
+	else s_printf("Error : unrecognized starnet.cfg option %s\n", option);
 }
 
 
-/* Parse the loaded tomenet.cfg file, and if a valid expression was found
+/* Parse the loaded starnet.cfg file, and if a valid expression was found
  * try to set it using set_server_option.
  *
  * Note that this function uses strsep. I don't think this is an ANSI C function.
@@ -3519,7 +3519,7 @@ static void load_server_cfg_aux(FILE * cfg) {
 	}
 }
 
-/* Load in the tomenet.cfg file.  This is a file that holds many
+/* Load in the starnet.cfg file.  This is a file that holds many
  * options thave have historically been #defined in config.h.
  */
 
@@ -3527,12 +3527,12 @@ bool load_server_cfg(void) {
 	FILE *cfg_file;
 
 	/* Attempt to open the file */
-	//cfg = fopen("tomenet.cfg", "r");
+	//cfg = fopen("starnet.cfg", "r");
 	cfg_file = fopen(MANGBAND_CFG, "r");
 
 	/* Failure */
 	if (cfg_file == (FILE*)NULL) {
-		//s_printf("Error : cannot open file tomenet.cfg\n");
+		//s_printf("Error : cannot open file starnet.cfg\n");
 		s_printf("Error : cannot open file '%s'\n", MANGBAND_CFG);
 		return(FALSE);
 	}

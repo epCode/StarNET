@@ -241,7 +241,7 @@ install: all
 	install -b tomenet ..
 	install -b tomenet.server ..
 	install -b accedit ..
-	touch ../tomenet.acc
+	touch ../starnet.acc
 
 
 mini_install: install

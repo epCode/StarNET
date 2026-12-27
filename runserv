@@ -4,16 +4,16 @@
 ulimit -c unlimited
 
 while :; do
-	./tomenet.server 
+	./starnet.server 
 	if [ -f core ] ; then
 		mv core cores/`/bin/date +"%Y%m%d%H%M%S"`
 	fi
-	if [ -f tomenet.server.core ] ; then
-		mv tomenet.server.core cores/core`/bin/date +"%Y%m%d%H%M%S"`
+	if [ -f starnet.server.core ] ; then
+		mv starnet.server.core cores/core`/bin/date +"%Y%m%d%H%M%S"`
 	fi
-	if [ -f lib/data/tomenet.log ] ; then
-		gzip lib/data/tomenet.log
-		mv lib/data/tomenet.log.gz lib/data/`/bin/date +"%Y%m%d%H%M.log.gz"`
+	if [ -f lib/data/starnet.log ] ; then
+		gzip lib/data/starnet.log
+		mv lib/data/starnet.log.gz lib/data/`/bin/date +"%Y%m%d%H%M.log.gz"`
 	fi
 	sleep 1
 done

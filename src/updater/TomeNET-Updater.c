@@ -129,7 +129,7 @@ void show_done(gpointer window) {
 #ifdef WINDOWS
  /* 'start' for async */
 void web_tomenet(GtkButton *button, gpointer label) {
-	ShellExecute(NULL, "open", "https://www.tomenet.eu/", NULL, NULL, SW_SHOWNORMAL);
+	ShellExecute(NULL, "open", "https://github.com/epCode/StarNET/", NULL, NULL, SW_SHOWNORMAL);
 }
 void web_sound(GtkButton *button, gpointer label) {
 	ShellExecute(NULL, "open", _soundpack, NULL, NULL, SW_SHOWNORMAL);
@@ -143,7 +143,7 @@ void web_music(GtkButton *button, gpointer label) {
 void web_tomenet(GtkButton *button, gpointer label) {
 	char tmp[1024];
 
-	sprintf(tmp, "open \"%s\"", "https://www.tomenet.eu/");
+	sprintf(tmp, "open \"%s\"", "https://github.com/epCode/StarNET/");
 	system(tmp);
 }
 void web_sound(GtkButton *button, gpointer label) {
@@ -164,7 +164,7 @@ void web_music(GtkButton *button, gpointer label) {
 void web_tomenet(GtkButton *button, gpointer label) {
 	char tmp[1024];
 
-	sprintf(tmp, "xdg-open \"%s\"", "https://www.tomenet.eu/");
+	sprintf(tmp, "xdg-open \"%s\"", "https://github.com/epCode/StarNET/");
 	system(tmp);
 }
 void web_sound(GtkButton *button, gpointer label) {
@@ -193,7 +193,7 @@ void install_client(GtkButton *button, gpointer label) {
 	//TomeNET-latest-client.zip
 	char _download[1024], _latest_install[1024];//, _latest_client[1024];
 
-	strcpy(_download, "https://www.tomenet.eu/downloads/");
+	strcpy(_download, "https://github.com/epCode/StarNET/downloads/");
 	sprintf(_latest_install, "%sTomeNET-latest-install.exe", _download);
 	//sprintf(_latest_client, "%sTomeNET-latest-client.zip", _download);
 
@@ -231,15 +231,15 @@ void install_client(GtkButton *button, gpointer label) {
 	FILE *fp;
 
 	char _download[1024];
-	strcpy(_download, "https://www.tomenet.eu/downloads/");
+	strcpy(_download, "https://github.com/epCode/StarNET/downloads/");
 
 
 	if (is_linux) {
 		/* Linux */
 		if (is_64bit)
-			clname = "tomenet-latest-linux-amd64.tar.bz2";
+			clname = "starnet-latest-linux-amd64.tar.bz2";
 		else
-			clname = "tomenet-latest-linux.tar.bz2";
+			clname = "starnet-latest-linux.tar.bz2";
 	} else {
 		/* OSX */
 		if (is_64bit)
@@ -814,7 +814,7 @@ void install_guide(GtkButton *button, gpointer label) {
 #ifdef WINDOWS
 	char _latest_install[1024];
 
-	strcpy(_latest_install, "https://www.tomenet.eu/TomeNET-Guide.txt");
+	strcpy(_latest_install, "https://github.com/epCode/StarNET/TomeNET-Guide.txt");
 
 	remove("TomeNET-Guide.txt");
  #if 0 /* winbash is dysfunctional, no alternatives available ----------------------------------------- */
@@ -837,7 +837,7 @@ void install_guide(GtkButton *button, gpointer label) {
 	char out_val[3];
 
 	remove("TomeNET-Guide.txt");
-	system("wget --connect-timeout=3 https://www.tomenet.eu/TomeNET-Guide.txt"); //something changed in the web server's cfg; curl still works fine, but now wget needs the timeout setting; wget.exe for Windows still works!
+	system("wget --connect-timeout=3 https://github.com/epCode/StarNET/TomeNET-Guide.txt"); //something changed in the web server's cfg; curl still works fine, but now wget needs the timeout setting; wget.exe for Windows still works!
 
 	fp = fopen("TomeNET-Guide.txt", "r");
 	if (fp) {//~paranoia?

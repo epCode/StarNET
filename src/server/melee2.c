@@ -53,7 +53,7 @@
  * STUPID_MONSTERS flag is left for compatibility, but not recommended.
  * if you think the AI codes are slow (or hard), try the following:
  *
- * (0. if not yet, try AUTO_PURGE in tomenet.cfg first!)
+ * (0. if not yet, try AUTO_PURGE in starnet.cfg first!)
  * 1. reduce SAFETY_RADIUS.
  * 2. reduce INDIRECT_FREQ.
  * 3. define STUPID_MONSTER_SPELLS

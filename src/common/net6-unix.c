@@ -29,7 +29,7 @@
  */
 
 /*
- * IPv6 conversion for TomeNET by evileye. This is experimental, and
+ * IPv6 conversion for StarNET by evileye. This is experimental, and
  * some stuff has not been tested yet, namely the binding IP stuff.
  */
 #include "angband.h"

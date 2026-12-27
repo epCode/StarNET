@@ -6,7 +6,7 @@ true_art_activation = {
 --damage details omitted
 {1, "illumination every 5..10+d10 turns"},
 --case ART_ELENDIL:--2
-{2, "magic mapping and light every 10..50+d25 turns"},
+{2, "mapping and light every 10..50+d25 turns"},
 --case ART_THRAIN:--3
 {3, "clairvoyance every 200..1000+d150 turns"},
 --case ART_CARLAMMAS:--4
@@ -41,13 +41,13 @@ true_art_activation = {
 --case ART_SOULKEEPER:--19
 {19, "healing (1000) every 222..888 turns"},
 --case ART_BELEGENNON:--22
-{22, "teleport every 2..10 turns"},
+{22, "move every 2..10 turns"},
 --case ART_CELEBORN:--23
 {23, "genocide every 100..500 turns"},
 --case ART_CASPANION:--25
 {25, "door and trap destruction every 4..10 turns"},
 --case ART_MARDRA:--26
-{26, "banishing dragons (100..130) every 500..1000 turns"},
+{26, "banishing krayt dragons (100..130) every 500..1000 turns"},
 --case ART_HURIN:--33
 {33, "berserker rage and +10 to speed (50) every 75..175+d75 turns"},
 --case ART_DOR:--39
@@ -67,11 +67,11 @@ true_art_activation = {
 --case ART_THINGOL:--46
 {46, "recharging (60..100) an item every 20..70 turns"},
 --case ART_COLANNON:--48
-{48, "teleportation every 10..45 turns"},
+{48, "transit every 10..45 turns"},
 --case ART_LUTHIEN:--49
 {49, "restoring life levels every 100..450 turns"},
 --case ART_CAMMITHRIM:--53
-{53, "a magic missile (2..10d6) every 1..2 turns"},
+{53, "an energy dart (2..10d6) every 1..2 turns"},
 --case ART_PAURHACH:--54
 {54, "a fire bolt (9..29d8) every 2..8+d4 turns"},
 --case ART_PAURNIMMEN:--55
@@ -81,7 +81,7 @@ true_art_activation = {
 --case ART_PAURNEN:--57
 {57, "an acid bolt (5..25d8) every 2..5+d2 turns"},
 --case ART_FINGOLFIN:--59
-{59, "a magical arrow (150) every 15..90+d30 turns"},
+{59, "a charged bolt (150) every 15..90+d30 turns"},
 --case ART_FEANOR:--60
 {60, "haste self (20+d20 turns) every 50..200 turns"},
 --case ART_DAL:--61
@@ -119,7 +119,7 @@ true_art_activation = {
 --case ART_AVAVIR:--109
 {109, "word of recall every 100..200 turns"},
 --case ART_DAWN:--110
-{110, "banishing undead (100..130) every 100..500+d100 turns"},
+{110, "banishing droids (100..130) every 100..500+d100 turns"},
 --[[
 --case ART_ROBINTON:--137
 music_info[3].desc},
@@ -159,9 +159,9 @@ music_info[10].desc},
 --case ART_ERU:--147
 {147, "healing (1000), curing every 250..500 turns"},
 --case ART_GANDALF:--127
-{127, "restoring mana every 222..666 turns"},
+{127, "restoring energy every 222..666 turns"},
 --case ART_ORCHAST:--156
-{156, "detecting orcs every 10 turns"},
+{156, "detecting Tuskens every 10 turns"},
 --case ART_NIGHT:--157
 {157, "draining life (3*7%) every 50..250 turns"},
 --case ART_NATUREBANE:--158
@@ -179,7 +179,7 @@ music_info[10].desc},
 --case ART_CELEBRIMBOR:--170
 {170, "temporary ESP (dur 20+d20) every 25..50+d25 turns"},
 --case ART_UMBAR:--171
-{171, "a magic arrow (10..30d10) every 5..20+d10 turns"},
+{171, "a charged bolt (10..30d10) every 5..20+d10 turns"},
 --case ART_NAIN:--174
 {174, "stone-to-mud every 4..7+d5 turns"},
 --case ART_FUNDIN:--175
@@ -189,15 +189,15 @@ music_info[10].desc},
 --case ART_SKULLCLEAVER:--177
 {177, "destruction every 100..200+d200 turns"},
 --case ART_EOL:--178
-{178, "a mana bolt (9..29d8) 2..7+d3 turns"},
+{178, "an energy bolt (9..29d8) 2..7+d3 turns"},
 --case ART_UNDEATH:--200
 {200, "darkness and ruination every 5..10+d10 turns"},
 --case ART_PALANTIR:--202
 {202, "clairvoyance every 200..1000+d150 turns"},
 --case ART_PHASING:--203
-{203, "opening the final gate to the shores of Valinor every 1000 turns"},
+{203, "a way to the Quiet Oasis every 1000 turns"},
 --case ART_ELESSAR:--206
-{206, "healing and curing black breath every 100..200 turns"},
+{206, "healing and curing wasting sickness every 100..200 turns"},
 --case ART_EVENSTAR:--207
 {207, "restoration every 50..150 turns"},
 --case ART_PALANTIR_ITHIL:--208
@@ -205,11 +205,11 @@ music_info[10].desc},
 --case ART_BILBO:--214
 {214, "destroying locks and traps every 5..30+d10 turns"},
 --case ART_SOULGRIP:--232
-{232, "holy prayer (+20 AC) every 50..150+d100 turns"},
+{232, "a rush of strength (+20 AC) every 50..150+d100 turns"},
 --case ART_AMUGROM:--233
 {233, "temporary resistance boost every 50..150+d50 turns"},
 --case ART_HELLFIRE:--236
-{236, "invoking hellfire (400..600) every 30+d10 turns"},
+{236, "invoking baradium fire (400..600) every 30+d10 turns"},
 --case ART_COBALT:--237
 {237, "mirage mirror for 30+d10 turns every 30..80+d10 turns"},
 --case ART_SPIRITSHARD:--244
@@ -221,11 +221,11 @@ music_info[10].desc},
 --case ART_SMASHER:--276
 {276, "destroying doors every 10..15+d3 turns"},
 --case ART_FISTS:--278
-{278, "hellfire brand every 150..350+d50 turns"},
+{278, "baradium fire brand every 150..350+d50 turns"},
 --case ART_WARPSPEAR:--280
-{280, "teleport-to every 15..40+d5 turns"},
+{280, "move-to every 15..40+d5 turns"},
 --case ART_SEVENLEAGUE:--283
-{283, "teleportation every 5..15 turns"},
+{283, "transit every 5..15 turns"},
 --case ART_ANTIRIAD:--284
 {284, "fire a plasma bolt (50..65d20) every 2 turns"},
 }

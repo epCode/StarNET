@@ -1,6 +1,6 @@
 /*
  * File: snd-sdl.c
- * Purpose: SDL sound support for TomeNET
+ * Purpose: SDL sound support for StarNET
  *
  * Written in 2010 by C. Blue, inspired by old angband sdl code.
  * New custom sound structure, ambient sound, background music and weather.
@@ -664,8 +664,8 @@ static bool sound_sdl_init(bool no_cache) {
 	if (!win_dontmoveuser && getenv("HOMEDRIVE") && getenv("HOMEPATH")) {
 		strcpy(path, getenv("HOMEDRIVE"));
 		strcat(path, getenv("HOMEPATH"));
-		strcat(path, "\\TomeNET-sound.cfg");
-	} else path_build(path, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "TomeNET-sound.cfg"); //paranoia
+		strcat(path, "\\StarNET-sound.cfg");
+	} else path_build(path, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "StarNET-sound.cfg"); //paranoia
 
 	fff = my_fopen(path, "r");
 	if (!fff) {
@@ -954,8 +954,8 @@ static bool sound_sdl_init(bool no_cache) {
 	if (!win_dontmoveuser && getenv("HOMEDRIVE") && getenv("HOMEPATH")) {
 		strcpy(path, getenv("HOMEDRIVE"));
 		strcat(path, getenv("HOMEPATH"));
-		strcat(path, "\\TomeNET-nosound.cfg");
-	} else path_build(path, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "TomeNET-nosound.cfg"); //paranoia
+		strcat(path, "\\StarNET-nosound.cfg");
+	} else path_build(path, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "StarNET-nosound.cfg"); //paranoia
 
 	fff = my_fopen(path, "r");
 	if (fff) {
@@ -975,10 +975,10 @@ static bool sound_sdl_init(bool no_cache) {
 	if (!win_dontmoveuser && getenv("HOMEDRIVE") && getenv("HOMEPATH")) {
 		strcpy(path, getenv("HOMEDRIVE"));
 		strcat(path, getenv("HOMEPATH"));
-		strcat(path, "\\TomeNET-soundvol.cfg");
-	} else path_build(path, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "TomeNET-soundvol.cfg"); //paranoia
+		strcat(path, "\\StarNET-soundvol.cfg");
+	} else path_build(path, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "StarNET-soundvol.cfg"); //paranoia
 #else
-	path_build(path, 1024, ANGBAND_DIR_XTRA_SOUND, "TomeNET-soundvol.cfg");
+	path_build(path, 1024, ANGBAND_DIR_XTRA_SOUND, "StarNET-soundvol.cfg");
 #endif
 
 	fff = my_fopen(path, "r");
@@ -1016,8 +1016,8 @@ static bool sound_sdl_init(bool no_cache) {
 	if (!win_dontmoveuser && getenv("HOMEDRIVE") && getenv("HOMEPATH")) {
 		strcpy(path, getenv("HOMEDRIVE"));
 		strcat(path, getenv("HOMEPATH"));
-		strcat(path, "\\TomeNET-music.cfg");
-	} else path_build(path, sizeof(path), ANGBAND_DIR_XTRA_MUSIC, "TomeNET-music.cfg"); //paranoia
+		strcat(path, "\\StarNET-music.cfg");
+	} else path_build(path, sizeof(path), ANGBAND_DIR_XTRA_MUSIC, "StarNET-music.cfg"); //paranoia
 
 	fff = my_fopen(path, "r");
 	if (!fff) {
@@ -1399,8 +1399,8 @@ static bool sound_sdl_init(bool no_cache) {
 	if (!win_dontmoveuser && getenv("HOMEDRIVE") && getenv("HOMEPATH")) {
 		strcpy(path, getenv("HOMEDRIVE"));
 		strcat(path, getenv("HOMEPATH"));
-		strcat(path, "\\TomeNET-nomusic.cfg");
-	} else path_build(path, sizeof(path), ANGBAND_DIR_XTRA_MUSIC, "TomeNET-nomusic.cfg"); //paranoia
+		strcat(path, "\\StarNET-nomusic.cfg");
+	} else path_build(path, sizeof(path), ANGBAND_DIR_XTRA_MUSIC, "StarNET-nomusic.cfg"); //paranoia
 
 	fff = my_fopen(path, "r");
 	if (fff) {
@@ -1418,10 +1418,10 @@ static bool sound_sdl_init(bool no_cache) {
 	if (!win_dontmoveuser && getenv("HOMEDRIVE") && getenv("HOMEPATH")) {
 		strcpy(path, getenv("HOMEDRIVE"));
 		strcat(path, getenv("HOMEPATH"));
-		strcat(path, "\\TomeNET-musicvol.cfg");
+		strcat(path, "\\StarNET-musicvol.cfg");
 	} else
 #endif
-	path_build(path, sizeof(path), ANGBAND_DIR_XTRA_MUSIC, "TomeNET-musicvol.cfg"); //paranoia
+	path_build(path, sizeof(path), ANGBAND_DIR_XTRA_MUSIC, "StarNET-musicvol.cfg"); //paranoia
 
 	fff = my_fopen(path, "r");
 	if (fff) {
@@ -3782,8 +3782,8 @@ void do_cmd_options_sfx_sdl(void) {
 			if (!win_dontmoveuser && getenv("HOMEDRIVE") && getenv("HOMEPATH")) {
 				strcpy(buf2, getenv("HOMEDRIVE"));
 				strcat(buf2, getenv("HOMEPATH"));
-				strcat(buf2, "\\TomeNET-nosound.cfg");
-			} else path_build(buf2, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "TomeNET-nosound.cfg"); //paranoia
+				strcat(buf2, "\\StarNET-nosound.cfg");
+			} else path_build(buf2, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "StarNET-nosound.cfg"); //paranoia
 #endif
 			fff = my_fopen(buf, "r");
 			fff2 = my_fopen(buf2, "w");
@@ -3875,13 +3875,13 @@ void do_cmd_options_sfx_sdl(void) {
 
 			path_build(buf, 1024, ANGBAND_DIR_XTRA_SOUND, "sound.cfg");
 #ifndef WINDOWS
-			path_build(buf2, 1024, ANGBAND_DIR_XTRA_SOUND, "TomeNET-soundvol.cfg");
+			path_build(buf2, 1024, ANGBAND_DIR_XTRA_SOUND, "StarNET-soundvol.cfg");
 #else
 			if (!win_dontmoveuser && getenv("HOMEDRIVE") && getenv("HOMEPATH")) {
 				strcpy(buf2, getenv("HOMEDRIVE"));
 				strcat(buf2, getenv("HOMEPATH"));
-				strcat(buf2, "\\TomeNET-soundvol.cfg");
-			} else path_build(buf2, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "TomeNET-soundvol.cfg"); //paranoia
+				strcat(buf2, "\\StarNET-soundvol.cfg");
+			} else path_build(buf2, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "StarNET-soundvol.cfg"); //paranoia
 #endif
 			fff = my_fopen(buf, "r");
 			fff2 = my_fopen(buf2, "w");
@@ -4594,8 +4594,8 @@ void do_cmd_options_mus_sdl(void) {
 			if (!win_dontmoveuser && getenv("HOMEDRIVE") && getenv("HOMEPATH")) {
 				strcpy(buf2, getenv("HOMEDRIVE"));
 				strcat(buf2, getenv("HOMEPATH"));
-				strcat(buf2, "\\TomeNET-nomusic.cfg");
-			} else path_build(buf2, sizeof(path), ANGBAND_DIR_XTRA_MUSIC, "TomeNET-nomusic.cfg"); //paranoia
+				strcat(buf2, "\\StarNET-nomusic.cfg");
+			} else path_build(buf2, sizeof(path), ANGBAND_DIR_XTRA_MUSIC, "StarNET-nomusic.cfg"); //paranoia
 #endif
 			fff = my_fopen(buf, "r");
 			fff2 = my_fopen(buf2, "w");
@@ -4687,13 +4687,13 @@ void do_cmd_options_mus_sdl(void) {
 
 			path_build(buf, 1024, ANGBAND_DIR_XTRA_MUSIC, "music.cfg");
 #ifndef WINDOWS
-			path_build(buf2, 1024, ANGBAND_DIR_XTRA_MUSIC, "TomeNET-musicvol.cfg");
+			path_build(buf2, 1024, ANGBAND_DIR_XTRA_MUSIC, "StarNET-musicvol.cfg");
 #else
 			if (!win_dontmoveuser && getenv("HOMEDRIVE") && getenv("HOMEPATH")) {
 				strcpy(buf2, getenv("HOMEDRIVE"));
 				strcat(buf2, getenv("HOMEPATH"));
-				strcat(buf2, "\\TomeNET-musicvol.cfg");
-			} else path_build(buf2, sizeof(path), ANGBAND_DIR_XTRA_MUSIC, "TomeNET-musicvol.cfg"); //paranoia
+				strcat(buf2, "\\StarNET-musicvol.cfg");
+			} else path_build(buf2, sizeof(path), ANGBAND_DIR_XTRA_MUSIC, "StarNET-musicvol.cfg"); //paranoia
 #endif
 			fff = my_fopen(buf, "r");
 			fff2 = my_fopen(buf2, "w");

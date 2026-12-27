@@ -1,12 +1,12 @@
-## TomeNET configuration file for clients running on *NIX platforms:
+## StarNET configuration file for clients running on *NIX platforms:
 ##
 ##                   *** !!!     NOTE:     !!! ***
-##   TomeNET will read .tomenetrc IN YOUR HOME FOLDER, not in the
-##   TomeNET folder (can be changed via -f<cfgfile> cmdline option)!
+##   StarNET will read .starnetrc IN YOUR HOME FOLDER, not in the
+##   StarNET folder (can be changed via -f<cfgfile> cmdline option)!
 ##
 ## You should copy this file to your home directory. The client will read the
 ## settings in this file and update some of them after you quit.
-## If you start TomeNET without a .tomenetrc file in your home folder, it will
+## If you start StarNET without a .starnetrc file in your home folder, it will
 ## automatically create a basic one there.
 ##
 ## Lines that start with '#' will ignored. Please make sure that each line
@@ -15,21 +15,21 @@
 ## Automatic login settings
 
 ## - Account name - can be left empty
-#nick		Gandalf
+#nick		Luke
 
 ## - Account password - can be left empty
 #pass		mithrandir
 
 ## - Character name (this is only for the 'fullauto' feature further below)
-#name		Gandalf
+#name		Luke
 
 ## - Meta server providing a list of game servers
-##   leave commented out to use default (meta.tomenet.eu)
-#meta		meta.tomenet.eu
+##   leave commented out to use default ()
+#meta		
 
 ## - Server and port you wish to connect to;
 ##   leave commented out to get a list of servers
-#server		europe.tomenet.eu
+#server		localhost
 #port		18348
 
 ## - Perform automatic login with nick, pass and also character name
@@ -70,7 +70,7 @@ lighterDarkBlue
 ## - Your unix user name (best left disabled)
 #realname	xxx
 
-## - Your TomeNET path (best left disabled)
+## - Your StarNET path (best left disabled)
 #path		xxx
 
 
@@ -138,7 +138,7 @@ audioVolumeWeather	70
 ##   Possible fonts (depending on your system) might be for example:
 ##   4x6, 5x7, 5x8, 6x9, 6x10, 6x12, 7x13, 7x14, 8x13, 9x15, 10x20, 12x24.
 
-## 'TomeNET' Main window
+## 'StarNET' Main window
 Term-Main_X		0
 Term-Main_Y		0
 Term-Main_Columns	80

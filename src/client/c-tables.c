@@ -77,7 +77,7 @@ cptr stat_names_reduced[6] = { "Str: ", "Int: ", "Wis: ", "Dex: ", "Con: ", "Chr
  * Standard window names
  */
 char ang_term_name[ANGBAND_TERM_MAX][40] = {
-	"TomeNET",
+	"StarNET",
 	"Msg/Chat",
 	"Inventory",
 	"Character",

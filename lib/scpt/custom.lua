@@ -169,8 +169,13 @@ function last_player_has_left(num, id, name, timestamp)
 end
 
 -- Run once every hour:
+starnet_events = 0
 function cron_1h(timestamp, h, m, s)
 	lua_s_print(timestamp.."_CRON1H_"..h..":"..m..":"..s.."\n")
+
+	-- Tournaments only make sense on a server with several players.
+	-- Set this to 1 to have them announced automatically.
+	if starnet_events ~= 1 then return end
 
 	if mod(h,2) == 0 then
 		lua_start_global_event(0, 1, ">")

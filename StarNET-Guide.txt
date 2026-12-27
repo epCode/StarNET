@@ -1,0 +1,1156 @@
+
+                               S t a r N E T
+                             The complete guide
+
+  Press / to search for a word, c to jump to a topic, for example "c Wookiee"
+  or "c 6.1". ESC leaves the guide.
+
+Contents
+(0) Quickstart
+    (0.1) Getting into the game
+    (0.2) The most important keys
+    (0.3) The first hour
+    (0.4) Tips that keep you alive
+(1) The story
+    (1.1) How to win
+    (1.2) Jabba's Palace and the people in it
+    (1.3) After the victory
+    (1.4) Losing
+(2) Species
+(3) Classes
+    (3.1) Jedi Masters and Sith Masters
+(4) Skills
+(5) The Force
+(6) Weapons
+    (6.1) Blasters
+    (6.2) Power packs
+    (6.3) Making power packs
+    (6.4) Demolition charges
+    (6.5) Close combat
+(7) Items
+(8) The world
+    (8.1) Towns
+    (8.2) Dungeons
+    (8.3) The desert
+    (8.4) Useful places
+(9) Playing with friends, and credits
+    (9.1) Friends
+    (9.2) The Dungeonmaster
+    (9.3) Where this game comes from
+
+
+===============================================================================
+(0) Quickstart
+===============================================================================
+
+Everything you need for the first hour. The rest of the guide is for looking
+things up.
+
+
+(0.1) Getting into the game
+-------------------------------------------------------------------------------
+
+  * Start the server and the client with './play.sh' in the StarNET folder. It
+    starts both for you.
+  * Type an account name and a password of your choice. The first time, this
+    creates your account.
+  * In the character list press 'n' (or 'N' if it says so) for a new
+    character. Pick a sex, a species and a class. A Human Soldier is the
+    easiest start; a Gunslinger is the easiest start with a blaster.
+  * Normal mode gives you five lives. 'Hard' is slower and harder, 'Unworldly'
+    and 'Hellish' give you only one life.
+
+
+(0.2) The most important keys
+-------------------------------------------------------------------------------
+
+  number pad / arrows   move, and hit what stands in the way
+  SHIFT + direction     run
+  > and <               take a staircase down or up
+  g                     pick something up
+  i   e                 look at your backpack / your equipment
+  w   t                 put something on / take it off
+  f                     fire your blaster (then ' for the nearest enemy)
+  v                     throw something
+  q   r   E             use a stim / read a datachip / eat
+  a   u   z   A         use an emitter / field generator / module / other
+  m                     use an ability (Force powers, charges, traps)
+  b                     browse a holocron
+  G                     spend skill points
+  I                     look at an item closely
+  l   *                 look around / target an enemy
+  M   L                 map
+  C                     your character
+  ~                     what you know: monsters, items, towns, dungeons
+  R                     rest until you are better (R, then Enter)
+  _                     drink or refill at a fountain
+  T                     tunnel through rock, rubble
+  :                     chat (only needed with other players)
+  =                     options
+  ?                     key list; press ? again for this guide
+  CTRL+S or CTRL+Q      save and leave. The game also saves by itself.
+
+
+(0.3) The first hour
+-------------------------------------------------------------------------------
+
+  * You start in Anchorhead, a small and safe town. The numbers are shops: 1
+    General Store, 2 Armoury, 3 Weapon Shop, 4 Med Clinic, 5 Medicine Shop, 6
+    Gadget Shop, 7 Black Market, 8 your home if you own one.
+  * Put on everything you have ('w'), the glow rod too, and load a power pack:
+    packs are worn, just like the blaster.
+  * Buy two stims of Bacta and a datachip of Transit. If you have credits
+    left, buy a datachip of Speeder Recall. It brings you from a dungeon to
+    town and back.
+  * The farm cellars below Anchorhead are the first dungeon. Look for the '>'
+    and press '>' on it.
+  * After each level press 'G' and spend your skill points. Pick two or three
+    skills and stay with them.
+  * Go back to town when your backpack is full. Selling is worth it.
+  * When level 8 or 10 feels easy, go to the Womp Rat Dens or to Mos Eisley.
+
+
+(0.4) Tips that keep you alive
+-------------------------------------------------------------------------------
+
+  * Never fight at less than half of your health if you can leave.
+  * Datachips of Transit jump you a few steps, Teleportation far away. Always
+    carry both.
+  * Do not go down faster than your own level at the beginning.
+  * Droids do not feel pain, do not sleep and do not bleed. Ion weapons and
+    ion packs hurt them most.
+  * Krayt dragons spit acid, fire and worse. Bring the right protection or
+    stay away.
+  * If something invisible hits you, leave. Come back with something that lets
+    you see it.
+  * Look at an enemy with 'l' and at your knowledge about it with '~'.
+
+
+===============================================================================
+(1) The story
+===============================================================================
+
+Tatooine is a desert with two suns, and everything on it belongs to Jabba the
+Hutt: the water, the shops, the races, the people who owe him, and the people
+who hunt those who owe him. You are nobody, you have a cheap weapon, and you
+have had enough.
+
+
+(1.1) How to win
+-------------------------------------------------------------------------------
+
+You win by killing Jabba the Hutt. He sits at the bottom of his palace, 100
+levels below the Dune Sea. The way to him is guarded by Boba Fett on level 99,
+and Jabba's door stays shut as long as Fett is alive.
+
+
+(1.2) Jabba's Palace and the people in it
+-------------------------------------------------------------------------------
+
+The palace begins at dungeon level 40, so do not come here early. Each of
+Jabba's eight henchmen waits on a floor of his own. You do not have to beat
+all of them, but all of them are in your way.
+
+  Salacious Crumb        level  40
+  Zuckuss                level  43
+  Greedo                 level  45
+  IG-88                  level  48
+  Dengar                 level  56
+  Bossk                  level  64
+  The Rancor             level  72
+  Bib Fortuna            level  80
+  Boba Fett              level  99
+  Jabba the Hutt         level 100
+
+
+(1.3) After the victory
+-------------------------------------------------------------------------------
+
+SPOILER: Stop reading here if you want to be surprised.
+
+When Jabba is dead, Docking Bay 94 in Mos Eisley is worth a visit. A ship
+stands there, and nobody else has a claim on it. With it you can fly to ten
+other worlds. Each of them is a dangerous place with its own creatures and its
+own boss, and about half of all legendary items in the game exist only there.
+When you leave a planet you land in Mos Eisley again.
+
+  Hoth                       levels  90 - 101   General Veers
+  Endor                      levels  90 - 101   Commander Igar
+  Kashyyyk                   levels  95 - 107   The Webweaver Queen
+  Dagobah                    levels  95 - 107   The Great Dragonsnake
+  Geonosis                   levels 100 - 113   Karina the Great
+  Mustafar                   levels 105 - 117   The Grand Inquisitor
+  Coruscant                  levels 110 - 121   Grand Admiral Thrawn
+  Korriban                   levels 110 - 121   Darth Krayt
+  Bespin                     levels 122 - 135   The Living Lightning
+  The Death Star             levels 166 - 180   Darth Vader
+
+
+(1.4) Losing
+-------------------------------------------------------------------------------
+
+When you die, you become a med drone: you can fly through walls but you cannot
+touch anything. Fly to a town and into the med clinic (4) and they put you
+back together, minus some experience. Your things stay where you died. You can
+come back five times, then it is over. If you have an extra-life item or a
+friend with a datachip of Life, that is much cheaper.
+
+
+===============================================================================
+(2) Species
+===============================================================================
+
+Your species decides your starting attributes and gives you a talent or two.
+Strong species need more experience for each level.
+
+- Human
+    Humans have no special strengths and no weaknesses. They learn faster
+    than most others and can be anything they want. They are a little
+    better at marksmanship, climbing and stopping others from getting
+    away.
+
+- Twi'lek
+    Twi'leks are quick, charming and clever, with two long head-tails that
+    make them hard to confuse. They dodge well, talk well, shoot pistols
+    well and have a talent for mind tricks. They are not very strong.
+
+- Togruta
+    Togruta feel the space around them with their hollow horns, so nothing
+    invisible can hide from them, and bright light does not blind them.
+    They are nimble, wise hunters with a talent for the Force and for
+    rifles, but they are a bit fragile.
+
+- Ewok
+    Ewoks are small, furry and easy to underestimate. They are very quiet,
+    good with traps and thrown weapons and hard to hit. Their dexterity
+    cannot be drained, they are even quicker without shoes, and they slip
+    between trees and rocks. They do not have much health.
+
+- Sullustan
+    Sullustans have huge ears and never lose their way. Loud noise does
+    not hurt them and they cannot be paralyzed. They are great with
+    gadgets, good with pistols and stealth, and love to dig. They are not
+    strong fighters.
+
+- Ugnaught
+    Ugnaughts are small, tough mechanics and miners. They cannot be
+    blinded, they dig very well, are good with heavy blasters and blunt
+    weapons and learn to climb the mesas at level 30. They are loud, so do
+    not try to sneak.
+
+- Weequay
+    Weequay have skin like old leather. It works like armour and it does
+    not mind heat. They are strong, reliable fighters who are good with
+    polearms and heavy blasters. They have little talent for the Force and
+    shopkeepers do not like them much.
+
+- Gamorrean
+    Gamorreans are huge, green and not very bright. They are the strongest
+    of all, they heal quickly, their strength cannot be drained and their
+    hide works like armour. They are bad at shooting, sneaking, gadgets
+    and thinking, and always hungry.
+
+- Zabrak
+    Zabraks have two hearts and can take a lot of pain. They are better
+    than humans at almost everything, their constitution cannot be drained
+    and from level 20 on nothing frightens them. They learn a bit more
+    slowly.
+
+- Chiss
+    Chiss come from a cold place and do not mind frost. Their red eyes see
+    the invisible and see heat in the dark. They are clever, precise and
+    among the best shots there are. They learn very slowly.
+
+- Gungan
+    Gungans swim like fish and water cannot hurt them. They always land
+    softly. They are weak and clumsy at most things, but they learn faster
+    than anyone else.
+
+- Rodian
+    Rodians are born hunters. Their big eyes cannot be blinded and their
+    antennae sense heat. They are quick, shoot well, track well and are
+    good with traps. They are not very wise.
+
+- Wookiee
+    Wookiees are tall, furry and immensely strong. Their strength cannot
+    be drained, their fur works like armour, they climb and pass through
+    woods, nothing scares them from level 15 on and they heal quickly from
+    level 30 on. They are good with bowcasters and heavy blasters. They
+    are a bit slow, bad at sneaking and learn slowly.
+
+- Trandoshan
+    Trandoshans are reptile hunters. They heal quickly, even lost limbs,
+    and have scales like armour. Their constitution cannot be drained.
+    They sense animals from level 5 on and resist poison from level 20 on.
+    They are strong and mean but not quick, and nobody gives them a good
+    price.
+
+- Jawa
+    Jawas are small, quick and always looking for something to sell. They
+    resist poison, see well in the dark, and from level 15 on they see
+    invisible things too. They are the best with gadgets and traps, good
+    at sneaking and stealing, and very weak in a fight.
+
+- Umbaran
+    Umbarans come from a place without light. Darkness does not bother
+    them but bright light hurts them. They are clever, quiet and cunning,
+    good at mind tricks and at stabbing people in the back. They see
+    invisible things from level 20 on.
+
+- Droid
+    Droids do not eat, breathe or bleed. Poison does nothing to them,
+    nothing drains their life or scares them, and little can upset their
+    mind. They see invisible things from level 20 on. But lightning fries
+    them, stims work only half as well on them, and they can never use the
+    Force.
+
+- Miraluka
+    Miralukas have no eyes and see through the Force instead. They cannot
+    be blinded, need no lamp and sense living things around them. Of all
+    species they are the strongest in the Force. As Jedi or Sith they pass
+    the same trial as everybody else. They have little health and learn
+    slowly.
+
+
+===============================================================================
+(3) Classes
+===============================================================================
+
+- Soldier
+    Soldiers solve most problems by hitting them. They are the best in
+    close combat, tough, and good enough with every kind of blaster. They
+    can wield a vibroblade in each hand, or a big one in both, or no
+    weapon at all if they learn martial arts. They have no Force powers,
+    but they can train Force Resistance, which makes powers and gadgets
+    fail around them. A very good first class.
+
+- Jedi
+    Jedi fight with a lightsaber and the Force. They train Telekinesis,
+    Force Speed, Mind Tricks, Force Sense, Healing, Protection and
+    Lightsaber Forms. Wisdom gives them energy. Whoever defeats a Sith
+    acolyte before level 20 becomes a Jedi Master and learns Jedi Mastery.
+    Everyone else stays a Jedi for life. Look for the Sith on dungeon
+    levels 12 to 20. Heavy armour and most blasters are not for them.
+
+- Smuggler
+    Smugglers live by their wits. They are quick with pistols and light
+    blades, find and open anything that is locked, set traps, steal from
+    shops and can wear a cloaking field from level 15 on. A stab from the
+    shadows does terrible damage. They also know how to make power packs
+    out of rubble and bones. Dexterity is what they need most.
+
+- Infiltrator
+    Infiltrators use holo-disguises. Once they have beaten enough enemies
+    of a kind they can take their shape, with its strength, its health and
+    even its powers and breath. They get the most health of all in a good
+    disguise, and they can build disguise cuffs. They fight well with
+    blades or bare hands and can use any common blaster. Disguised as an
+    animal you cannot hold a weapon.
+
+- Gunslinger
+    Nobody does more damage with a blaster than a Gunslinger. They start
+    with pistols and can master rifles and heavy blasters too, fire faster
+    than anyone else and learn trick shots. They make their own power
+    packs out of rubble and bones. They are poor fighters up close.
+    Dexterity is what they need, and light armour keeps their hands free.
+
+- Jedi Temple Guard
+    Jedi Temple Guards wear armour, carry a saber pike and stand in front
+    of others. They are nearly as tough as a Soldier, the best with
+    shields, and hard to fool or frighten. They use the Force to protect
+    and to heal: Protection, Healing, Force Sense and Lightsaber Forms.
+    Wisdom gives them energy. They cannot become Masters, but they do not
+    have to pass a trial either.
+
+- Bounty Hunter
+    Bounty Hunters have a tool for everything. They are good with rifles,
+    blades and traps, track their target, move quietly and use gadgets
+    well. They can carry a weapon in each hand. They have no Force powers.
+    They are good all-rounders with no big weakness, and a fine choice if
+    you want to try a bit of everything without the Force.
+
+- Adventurer
+    Adventurers can learn almost anything, blasters, blades, gadgets,
+    traps, stealth and even some of the Force, but they are not the best
+    at any of it. They let you build a strange mix that no other class
+    can. Their energy comes from wisdom and intelligence. With so much to
+    choose from, they are hard to play well for beginners.
+
+- Specialist
+    The Specialist is a sniper. One shot from far away, best at a target
+    that has not noticed you, does more damage than anything else in the
+    game. But they have little health, bad armour and weak hands, and
+    sniper rifles are slow and useless when somebody stands next to you.
+    Use distance, stealth, mines and transit chips. They are very hard to
+    level. Not for beginners.
+
+- Sith
+    Sith use anger. They train Lightning, Choke and Rage, and also
+    Telekinesis, Force Speed, Mind Tricks, Force Sense and Lightsaber
+    Forms. Intelligence gives them energy. They hit harder than Jedi but
+    cannot heal or shield themselves. Whoever defeats a fugitive Jedi
+    before level 20 becomes a Sith Master and learns Sith Mastery.
+    Everyone else misses out for life. Look for the Jedi on dungeon levels
+    12 to 20.
+
+- Demolitionist
+    Demolitionists build charges out of components: flash, smoke, pulse,
+    radiation, plasma and thermal, thrown as bolts, balls, waves or set as
+    mines. Stronger mixes need more skill and sometimes blow up in your
+    face. They are fair with pistols and heavy blasters and like to dig.
+    Intelligence and dexterity help them. Powerful, but not simple. Not
+    for beginners.
+
+
+(3.1) Jedi Masters and Sith Masters
+-------------------------------------------------------------------------------
+
+A Jedi who kills a Sith before reaching level 20 becomes a Jedi Master at
+level 20. A Sith who kills a Jedi before level 20 becomes a Sith Master. If
+you reach level 20 without it, you stay what you are for the rest of your
+life, and the Mastery skill stays closed.
+
+Look for them on dungeon levels 12 to 20: the Sith acolyte (for a Jedi) and
+the fugitive Jedi (for a Sith). They only show up for those who need them.
+Both of them can fight, so do not go before level 14 or so.
+
+
+===============================================================================
+(4) Skills
+===============================================================================
+
+Every level gives you points to spend with 'G'. A skill can go up to 50, but
+never more than 1 or 2 above your own level. The factor behind a skill says
+how much one point is worth to you: a Jedi gets far less out of heavy blasters
+than a Soldier. Some skills raise related skills a little.
+
+.Combat
+    Lets you wear heavier armour and makes you better at every kind of
+    fighting. You judge unknown weapons and armour faster.
+
+.Melee Weapons
+    Makes you better with every melee weapon and better at parrying. Works
+    on top of the skill for each weapon type.
+
+.Vibroblades
+    Better use of knives, vibroblades and vibroswords.
+
+.Critical Strikes
+    More chance to land a devastating hit. Only for blades and polearms of
+    up to 10 lbs, and lightsabers.
+
+.Polearms
+    Better use of gaffi sticks, force pikes and vibro-axes.
+
+.Batons and Clubs
+    Better use of stun batons, electrostaffs and anything else that is
+    blunt.
+
+.Marksmanship
+    Improves every kind of blaster and teaches special shots. At 10+
+    Gunslingers and Smugglers can make power packs from bones and rubble.
+
+.Blaster Pistols
+    Faster and more accurate with pistols. Shots can bounce to more
+    enemies.
+
+.Blaster Rifles
+    Faster and more accurate with blaster rifles and carbines.
+
+.Heavy Blasters
+    Harder hits with heavy repeaters, and their weight slows you less.
+
+.Sniper Rifles
+    Huge single shots, especially against enemies who have not noticed
+    you. Hard to use against anything standing right next to you.
+
+.Backstabbing
+    Extra damage against sleeping and fleeing enemies. Needs a blade or
+    polearm of up to 10 lbs, or bare hands.
+
+.The Force
+    Gives you more energy to use your powers with. For Infiltrators and
+    Demolitionists it is skill with their equipment.
+
+.Holo-Disguise
+    Lets you take on the form of enemies you have beaten. The disguise is
+    solid enough to fight like the real thing.
+
+.Gadgets
+    Better use of emitters, field generators and modules.
+
+.Sneakiness
+    Makes you quicker on your feet and better at noticing things.
+
+.Disarming
+    Better at disarming traps and opening locks.
+
+.Stealth
+    Enemies take longer to notice you.
+
+.Stealing
+    Steal from shops. Getting caught is expensive.
+
+.Force Resistance
+    Smothers the Force and enemy powers around you. You cannot use the
+    Force yourself while you train this.
+
+.Calmness
+    Annoys fewer enemies, and helps you keep your cool.
+
+.Swimming
+    Lets you cross deep water.
+
+.Unarmed Combat
+    Teras Kasi, the art of fighting without weapons. Needs empty hands and
+    light armour.
+
+.Throwing Discs
+    Better use of returning discs.
+
+.Interception
+    Interrupts enemies next to you when they try to shoot or use powers.
+
+.Dodging
+    Lets you dodge blows and shots. Heavy gear makes it much harder.
+
+.Health
+    Gives you more health.
+
+.Digging
+    Digs faster, and finds more in the rock. At high skill you can mix
+    your own blast charges.
+
+.Traps
+    Set traps for your enemies.
+
+.Lightsaber Forms
+    Better use of lightsabers, and the forms that go with them. At 25+ you
+    bat blaster bolts away.
+
+.Force Speed
+    Leaps, dashes and bursts of speed.
+
+.Force Potency
+    Your powers act as if they were higher level.
+
+.Telekinesis
+    Push, pull and throw things with the Force.
+
+.Lightning
+    Force lightning. Sith only.
+
+.Force Sense
+    Feel creatures, traps and hidden things around you.
+
+.Sith Mastery
+    Powers that only a Sith Master can learn.
+
+.Rage
+    Turn hate and pain into strength. Sith only.
+
+.Mind Tricks
+    Confuse, calm and mislead weak minds.
+
+.Choke
+    Crush and hold enemies from a distance. Sith only.
+
+.Protection
+    Barriers and shields. Jedi only.
+
+.Healing
+    Heal yourself and others. Jedi only.
+
+.Jedi Mastery
+    Powers that only a Jedi Master can learn.
+
+.Force Powers
+    Powers that both Jedi and Sith can learn.
+
+.Light Side
+    Powers of the Jedi.
+
+.Dark Side
+    Powers of the Sith.
+
+.Climbing
+    Lets you climb mountains and cliffs.
+
+.Explosives
+    Mix two components into charges with very different effects. Your
+    lower skill of the two counts.
+
+.Flash Charges
+    Light. Mixes into stun gas, glue, ion, incendiary and concussion
+    charges.
+
+.Smoke Charges
+    Darkness. Mixes into stun gas, gravity, cryo, acid and toxic charges.
+
+.Pulse Charges
+    Throws enemies around. Mixes into glue, gravity, stasis and sonic
+    charges.
+
+.Radiation Charges
+    Saps life. Mixes into ion, cryo, stasis, baradium and shockwave
+    charges.
+
+.Plasma Charges
+    Burns and confuses. Mixes into incendiary, acid, sonic and baradium
+    charges.
+
+.Thermal Charges
+    Raw energy. Mixes into concussion, toxic, shrapnel and disruptor
+    charges.
+
+
+===============================================================================
+(5) The Force
+===============================================================================
+
+Jedi, Sith and Jedi Temple Guards use the Force. Powers are written in
+holocrons ('b' to browse), and you use them with 'm'. Each power costs energy.
+You need the right skill at the right level. The Force does not like thick
+gloves or heavy armour, and it cannot be used while you train Force
+Resistance.
+
+Force crystals hold a single power. You can put them into a blank holocron and
+make a book of your own.
+
+- Telekinesis
+
+    Force Push  
+      Level 1, energy 3. Shoves an enemy with the Force.
+    Force Blast  
+      Level 20, energy 10. A much harder shove that can knock an enemy
+      senseless.
+    Force Hammer  
+      Level 40, energy 25. Slams an enemy with crushing force.
+    Force Unlock  
+      Level 5, energy 4. Breaks traps and pops locks open without
+      touching them.
+    Force Pull  
+      Level 8, energy 6. Yanks an enemy over to you.
+    Throw Debris  
+      Level 12, energy 8. Picks up loose rock and scrap and hurls it at
+      a group.
+    Force Toss  
+      Level 15, energy 10. Sends one of your items to another player.
+      Inscribe your holocron with @Pplayername first, then pick an item.
+    Repulse  
+      Level 26, energy 18. Throws back everything around you at once.
+    Ground Slam  
+      Level 35, energy 30. Shakes the ground hard enough to bring walls
+      down.
+
+- Force Speed
+
+    Force Leap  
+      Level 2, energy 3. A quick jump out of harm's way.
+    Force Dash  
+      Level 10, energy 12. You blur, and are suddenly far away.
+    Force Jump  
+      Level 14, energy 10. Long, floating jumps carry you over water,
+      lava and rough ground.
+    Burst of Speed  
+      Level 16, energy 30. You move much faster for a while. ***Also
+      speeds up nearby party members***
+    Force Charge  
+      Level 20, energy 14. Rushes you right up to your target.
+    Slow Enemies  
+      Level 28, energy 20. Drags at everyone in sight until they can
+      barely keep up.
+
+- Mind Tricks
+
+    Confuse  
+      Level 1, energy 3. Clouds one enemy's mind so they stumble around.
+    Go Home and Rest  
+      Level 4, energy 5. Suggests to an enemy that they would like a
+      nap.
+    Mind Probe  
+      Level 7, energy 5. Pushes painfully into an enemy's mind. Has no
+      effect on droids and other mindless things.
+    Mind Spike  
+      Level 25, energy 14. Drives a spike of pain into an enemy's mind.
+      Has no effect on droids and other mindless things.
+    Break Concentration  
+      Level 12, energy 18. Stops an enemy from using their own powers
+      for a while.
+    Confuse the Crowd  
+      Level 18, energy 14. Clouds the mind of everyone you can see.
+    Force Cloak  
+      Level 22, energy 24. Makes others look right past you.
+    You Are Not Needed  
+      Level 33, energy 6. Convinces an enemy to ignore you completely.
+      Holding on to them slowly drains your energy.
+    Release Minds  
+      Level 33, energy 0. Lets go of every mind you are holding.
+
+- Force Sense
+
+    Sense Presence  
+      Level 1, energy 3. You feel every creature close to you, even
+      through walls.
+    Sense Danger  
+      Level 4, energy 3. Feels out traps nearby.
+    Sense Passages  
+      Level 7, energy 5. Finds doors, stairs and hidden ways nearby.
+    Study Object  
+      Level 10, energy 10. Tells you what an item does. At level 17 it
+      covers everything you carry.
+    Sense Surroundings  
+      Level 14, energy 14. Builds a picture of the area in your mind.
+    See the Hidden  
+      Level 18, energy 10. Cloaks and camouflage no longer fool you.
+    Battle Awareness  
+      Level 28, energy 30. For a while you constantly feel every mind
+      around you.
+    Know Object  
+      Level 36, energy 30. Reveals absolutely everything about one item.
+
+- Lightsaber
+
+    Ignite  
+      Level 1, energy 2. Lights up the area with the glow of your blade.
+    Form I: Shii-Cho  
+      Level 3, energy 5. The basic form. You defend better and hit more
+      often.
+    Saber Throw  
+      Level 8, energy 7. Throws your lightsaber through everyone in a
+      line. It comes back to your hand.
+    Form III: Soresu  
+      Level 18, energy 16. Pure defense. Blaster bolts bounce off your
+      blade.
+    Form IV: Ataru  
+      Level 28, energy 28. Fast and acrobatic. You get one more attack
+      each turn.
+    Form V: Djem So  
+      Level 38, energy 40. Turns every block into an attack. Stops about
+      half of all blows and gives you two more attacks.
+
+- Healing
+
+    Purge Toxins  
+      Level 1, energy 4. Cures poison, sickness and bleeding. ***Also
+      helps players next to you***
+    Soothe Wounds  
+      Level 3, energy 8. Heals part of your health, up to a limit that
+      grows with skill. ***Also heals players next to you for 3/4 of the
+      amount***
+    Heal Wounds  
+      Level 18, energy 25. Heals part of your health, up to a limit that
+      grows with skill. ***Also heals players next to you for 3/4 of the
+      amount***
+    Restore Health  
+      Level 39, energy 60. Heals part of your health, up to a limit that
+      grows with skill. ***Also heals players next to you for 3/4 of the
+      amount***
+    Clear the Mind  
+      Level 10, energy 12. Shakes off fear, confusion, blindness and
+      stun. Also heals some of your sanity.
+    Healing Trance  
+      Level 22, energy 20. Your wounds keep closing by themselves for a
+      while.
+    Restore the Body  
+      Level 28, energy 45. Repairs lost attributes and lost experience.
+    Revive Ally  
+      Level 30, energy 100. Revives a fallen player whose med drone is
+      right next to you. The higher your skill, the less experience they
+      lose.
+
+- Protection
+
+    Force Barrier  
+      Level 1, energy 2. Wraps you in a barrier that softens blows.
+    Endure Elements  
+      Level 7, energy 6. Fire and cold hurt you much less. At level 10
+      also lightning and acid, at level 20 also poison. ***Also protects
+      players next to you***
+    Repel Aggression  
+      Level 14, energy 16. Villains struggle to get close enough to hit
+      you, and you shrug off their tricks.
+    Kinetic Shield  
+      Level 24, energy 24. Stops about half of all blows and shots.
+    Force Field  
+      Level 30, energy 40. Leaves a standing field where you are.
+      Enemies have to break it before they can step inside.
+    Energy Shield  
+      Level 36, energy 50. Damage drains your energy instead of your
+      health.
+
+- Lightning
+
+    Shock  
+      Level 1, energy 3. A crackling jolt from your fingertips. It
+      sometimes arcs through everyone in line.
+    Force Lightning  
+      Level 18, energy 9. A steady stream of lightning. It sometimes
+      arcs through everyone in line.
+    Lightning Strike  
+      Level 38, energy 24. All your hate in a single, blinding bolt. It
+      sometimes arcs through everyone in line.
+    Chain Lightning  
+      Level 12, energy 8. Jumps from one enemy to the next.
+    Lightning Burst  
+      Level 24, energy 16. Lightning explodes over a whole group.
+    Living Storm  
+      Level 30, energy 22. Lightning crackles around you and strikes
+      enemies by itself.
+
+- Choke
+
+    Force Choke  
+      Level 1, energy 4. Squeezes an enemy's throat from across the
+      room. Does nothing to droids or anything else that does not
+      breathe.
+    Force Strangle  
+      Level 22, energy 12. A much tighter grip. Does nothing to droids
+      or anything else that does not breathe.
+    Hold in Place  
+      Level 9, energy 8. Freezes one enemy in place until something
+      hurts them, and leaves them slow afterwards.
+    Force Crush  
+      Level 30, energy 20. Crumples an enemy like a ration tin. Works on
+      droids too.
+    Strangle the Room  
+      Level 38, energy 45. Chokes every living enemy you can see.
+
+- Rage
+
+    Fury  
+      Level 1, energy 4. Anger drives out fear and steadies your hand.
+    Instill Fear  
+      Level 4, energy 4. Sends enemies around you running.
+    Feed on Pain  
+      Level 10, energy 0. Hurts you, and turns the pain into energy.
+    Hateful Endurance  
+      Level 16, energy 16. Too angry to die. You heal over time and
+      resist mental attacks.
+    Unleash Rage  
+      Level 26, energy 28. Wild, reckless attacks. You hit harder and
+      more often, but leave yourself open.
+    Terrify the Room  
+      Level 32, energy 26. Everyone you can see panics.
+
+- Jedi Mastery
+
+    Tutaminis  
+      Level 1, energy 20. Catch energy with your bare hands. You resist
+      all the elements and raw energy.
+    Force Wave  
+      Level 10, energy 35. A huge wave of the Force rolls outward from
+      you.
+    Inspire Allies  
+      Level 18, energy 40. You and everyone near you fight harder and
+      take less damage.
+    Serenity  
+      Level 28, energy 90. A great wash of calm that heals you and
+      everyone nearby.
+
+- Sith Mastery
+
+    Drain Life  
+      Level 1, energy 22. Rips the life out of an enemy and heals you
+      with it.
+    Mass Crush  
+      Level 10, energy 38. Crushes every enemy you can see.
+    Force Storm  
+      Level 18, energy 55. A raging storm that keeps tearing at an area.
+    Unlimited Power  
+      Level 28, energy 85. Everything around you burns. Then you go
+      berserk.
+
+
+===============================================================================
+(6) Weapons
+===============================================================================
+
+
+(6.1) Blasters
+-------------------------------------------------------------------------------
+
+A blaster needs a power pack. Both are worn ('w'). Fire with 'f'. Everybody
+can use a blaster; the skills Marksmanship and Blaster Pistols, Blaster
+Rifles, Heavy Blasters or Sniper Rifles make the difference. The weapon
+multiplies the damage of the pack, and big weapons drain more charges per
+shot. Heavy and sniper blasters are hard to handle if you have no skill in
+them.
+
+The table shows the dungeon level where a blaster starts to show up, the
+damage multiplier, hit and damage bonus, the charges for one shot, and extra
+shots.
+
+  Pistols
+                                       level  mult    hit    dam  drain
+    DL-18 Blaster Pistol                   0    x2     +1     +0      1 
+    RG-4D Blaster Pistol                   3    x2     +2     +0      1 
+    DH-17 Blaster Pistol                   6    x2     +3     +0      1 
+    SE-14C Blaster Pistol                 10    x2     +1     +0      1 +1 shot
+    S-5 Blaster Pistol                    12    x2     +5     +0      1 
+    Defender Pistol                       14    x2     +4     +0      1 
+    DT-12 Heavy Pistol                    16    x3     +3     +0      2 
+    Blurrg-1120 Pistol                    24    x3     +5     +0      2 
+    DC-17 Hand Blaster                    28    x2     +6     +0      1 +1 shot
+    SE-44 Pistol                          30    x3     +5     +0      2 
+    X-8 Night Sniper                      32    x3     +6     +0      2 
+    Glie-44 Pistol                        34    x3     +7     +0      2 
+    A180 Pistol                           36    x3     +8     +0      2 
+    SE-44C Pistol                         38    x3     +5     +0      2 +1 shot
+    K-16 Bryar Pistol                     42    x4     +8     +0      3 
+    DT-29 Heavy Pistol                    45    x4     +8     +0      3 
+    DL-44 Heavy Pistol                    50    x4    +13     +0      3 
+
+  Rifles
+                                       level  mult    hit    dam  drain
+    E-5 Blaster Rifle                      4    x3     +1     +0      1 
+    A280C Blaster Rifle                   10    x3     +3     +0      2 
+    E-11 Blaster Rifle                    12    x3     +4     +0      2 
+    EE-4 Carbine                          16    x2     +4     +0      1 +1 shot
+    CR-2 Carbine                          22    x2     +3     +0      1 +2 shot
+    DC-15 Blaster Rifle                   24    x3     +6     +0      2 
+    A280 Blaster Rifle                    26    x3     +6     +0      2 
+    EL-16 Blaster Rifle                   30    x3     +8     +0      2 
+    E-11D Carbine                         32    x4     +8     +0      3 
+    F-11D Blaster Rifle                   34    x4     +7     +0      3 
+    EE-3 Carbine                          38    x3     +8     +0      2 +1 shot
+    ST-W48 Blaster Rifle                  40    x4     +9     +0      3 
+    DC-15A Blaster Rifle                  44    x4    +10     +0      3 
+    EL-16HFE Blaster Rifle                50    x5    +11     +0      4 
+
+  Heavy blasters
+                                       level  mult    hit    dam  drain
+    RT-97C Heavy Blaster                  18    x3     +5     +0      2 +1 shot
+    T-21 Heavy Blaster                    20    x4     +6     +0      3 
+    DLT-19 Heavy Blaster                  26    x3     +7     +0      2 +1 shot
+    E-5C Heavy Blaster                    30    x3     +5     +0      2 +2 shot
+    M-45 Repeating Blaster                34    x4     +8     +0      3 
+    T-21B Heavy Blaster                   38    x5     +9     +0      4 
+    DC-15LE Repeating Blaster             42    x4     +9     +0      3 +1 shot
+    FWMB-10 Repeating Blaster             46    x4     +8     +0      3 +2 shot
+    TL-50 Heavy Repeater                  52    x5    +10     +0      4 +1 shot
+    FWMB-10K Repeating Blaster            58    x5    +11     +0      4 +2 shot
+
+  Sniper rifles
+                                       level  mult    hit    dam  drain
+    Cycler Rifle                           1    x4     +3     +0      3 
+    Valken-38X Sniper Rifle               14    x5     +6     +0      4 
+    DLT-20A Sniper Rifle                  20    x5     +9     +0      4 
+    E-5S Sniper Rifle                     22    x5     +9     +0      4 
+    Relby-V10 Sniper Rifle                28    x6    +10     +0      5 
+    A280-CFE Sniper Rifle                 34    x6    +11     +0      5 
+    DLT-19X Sniper Rifle                  40    x7    +12     +0      6 
+    IQA-11 Sniper Rifle                   44    x7    +12     +0      6 
+    DLT-19D Sniper Rifle                  50    x8    +14     +0      7 
+    NT-242 Sniper Rifle                   58    x9    +17     +0      8 
+
+  Special
+                                       level  mult    hit    dam  drain
+    SX-21 Scatter Gun                     12    x4     +8     +0      3 
+    Bowcaster                             20    x5    +10     +0      3 
+    CA-87 Shock Blaster                   28    x5     +9     +0      4 
+    DE-10 Disruptor Pistol                35    x6    +12     +0      8 
+    Smart Rocket Launcher                 40    x6    +14     +0     10 
+    DXR-6 Disruptor Rifle                 52    x8    +16     +0     12 
+
+
+(6.2) Power packs
+-------------------------------------------------------------------------------
+
+  * Scrap Power Pack (1d4): Junk that a Jawa has soldered back together. It
+    holds 25 shots and sometimes misfires.
+  * Power Pack (1d6): The common power pack. It holds 40 shots.
+  * High-Capacity Power Pack (1d6): A bulky pack that holds 120 shots.
+  * Overcharged Power Pack (2d6): Hits much harder, but drains twice as
+    fast. It holds 40 shots.
+  * Focused Power Pack (1d7): Tighter bolts that hit more often. It holds 40
+    shots.
+  * Ion Power Pack (1d6): Fries circuits. Deadly to droids. It holds 40
+    shots.
+  * Stun Power Pack (1d4): Its bolts can knock enemies out. It holds 40
+    shots.
+  * Incendiary Power Pack (1d6): Sets whatever it hits on fire. It holds 40
+    shots.
+  * Cryo Power Pack (1d6): Freezes and slows whatever it hits. It holds 40
+    shots.
+  * Explosive Power Pack (2d5): Every shot explodes. Very rare. It holds 20
+    shots.
+
+Packs show up about as often as arrows do in other games of this kind. An
+empty pack is gone.
+
+
+(6.3) Making power packs
+-------------------------------------------------------------------------------
+
+Smugglers and Gunslingers with Marksmanship 10 or more can make power packs
+out of rubble, and out of bones and skeletons. Press 'm' and choose the
+ability, then choose the material or a direction with rubble next to you. The
+better your skill, the better the packs.
+
+
+(6.4) Demolition charges
+-------------------------------------------------------------------------------
+
+A Demolitionist mixes two components into a charge, then chooses how big it is
+and how it goes off ('m'). Every pair of components makes something different:
+flash and plasma burn, radiation and smoke freeze, pulse and plasma make noise
+that stuns. Pure thermal is the strongest and the most expensive. Your lower
+skill of the two counts.
+
+
+(6.5) Close combat
+-------------------------------------------------------------------------------
+
+  * Vibroblades are light and fast and good for critical hits and
+    backstabbing.
+  * Polearms (gaffi sticks, force pikes, vibro-axes) hit hard but slowly.
+  * Batons and clubs are in between, and some of them stun.
+  * Lightsabers are the best weapons in the game in trained hands. Jedi, Sith
+    and Temple Guards can bat blaster bolts away with them.
+  * Unarmed Combat needs empty hands and no heavy armour, and gets better with
+    your level.
+
+
+===============================================================================
+(7) Items
+===============================================================================
+
+  * Stims: you inject them. Bacta heals, others protect, speed you up or
+    make you stronger.
+  * Datachips: you read them. They map, teleport, identify, upgrade or
+    explode.
+  * Emitters: you point them at something.
+  * Field generators: they work on everything around you.
+  * Modules: like both of the above, but they recharge by themselves.
+  * Cuffs and pendants: you wear two cuffs and one pendant.
+  * Cactus fruit: you never know until you eat it.
+  * Holocrons and Force crystals: powers for Jedi, Sith and Temple Guards.
+  * Schematics: plans for custom droids that fight for you.
+  * Glow rods and lamps: without light you cannot read, and you will not see
+    it coming.
+
+Unknown items show what they look like (a 'humming field generator') until you
+try them or identify them. Items have levels: if the level is higher than
+yours, you cannot use it yet. Items that you find are yours.
+
+Better items have a name after them, for example a blaster 'of Accuracy'.
+Legendary items exist only once, and the best ones are guarded by bosses.
+
+Sabotaged items are worse than they look. A datachip of Repair Sabotage can
+help.
+
+
+===============================================================================
+(8) The world
+===============================================================================
+
+
+(8.1) Towns
+-------------------------------------------------------------------------------
+
+Five towns, from safe to dangerous. The more dangerous the surroundings, the
+better the shops.
+
+- Anchorhead
+    Where you start. Quiet, dusty, friendly. The farm cellars are below
+    it.
+
+- Tosche Station
+    A repair station with bored people and good power converters. The
+    Smugglers' Tunnels start here.
+
+- Mos Eisley
+    A big port town full of people you should not trust. The sewers are
+    below it.
+
+- Jawa Trading Camp
+    The Jawas sell everything they found, and some of it before you lost
+    it. A shipwreck is buried nearby.
+
+- Mos Espa
+    Podraces, gamblers and a big arena, with tunnels below.
+
+Datachips of Speeder Recall bring you between towns and dungeons that you have
+seen.
+
+
+(8.2) Dungeons
+-------------------------------------------------------------------------------
+
+Dungeons outside of the towns are found somewhere in the desert. Ask around,
+read signs, or walk. The names on the right are their masters; most of them
+guard something special.
+
+  Moisture Farm Cellars      levels   1 -  12   The Slug Queen
+  Womp Rat Dens              levels   5 -  15   The Womp Rat King
+  Mos Eisley Sewers          levels   8 -  20   The Botched Experiment
+  Wrecked Sandcrawler        levels  10 -  20   Vorta
+  Jundland Caves             levels  12 -  30   Saen
+  Fort Tusken                levels  15 -  28   A'Yark
+  Slot Canyons               levels  20 -  35   Thorwing
+  Smugglers' Tunnels         levels  22 -  36   Ulgo the Black
+  Podrace Arena Tunnels      levels  25 -  38   Sebulba
+  The Old Mines              levels  30 -  50   The Walker of the Old Mines
+  Buried Shipwreck           levels  32 -  48   The Commander in Yellow
+  The Underground Lake       levels  32 -  44   The Dianoga in the Water
+  The Spice Den              levels  38 -  52   Ar-Phaz the Golden Baron
+  The Gladiator Pits         levels  40 -  55   Baphor
+  The Imperial Garrison      levels  45 -  66   Moff Jerjer
+  The Tusken Stronghold      levels  50 -  62   T'ron
+  The Krayt Dragon Lair      levels  52 -  66   Smog the Golden
+  Inside the Sarlacc         levels  55 -  72   The Heart of the Sarlacc
+  Jabba's Palace             levels  40 - 100   
+
+
+(8.3) The desert
+-------------------------------------------------------------------------------
+
+Leave a town by walking off the edge of the map. The desert gets more
+dangerous the farther you go. Nights are dark and there are more things
+around. Sandstorms make it hard to see and to shoot.
+
+
+(8.4) Useful places
+-------------------------------------------------------------------------------
+
+  * Med Clinic: heals, cures, repairs sabotage and brings back the dead.
+  * Mayor's office: rewards for bounties. Type /xo for a contract.
+  * Cantina: food, a bed, rumours, gambling.
+  * Docking Bay 94 in Mos Eisley: an old hangar. Nothing to see.
+
+
+===============================================================================
+(9) Playing with friends, and credits
+===============================================================================
+
+
+(9.1) Friends
+-------------------------------------------------------------------------------
+
+StarNET is made for several players. One of you runs the server, the others
+start the client with the address: './starnet 192.168.1.20'. The server
+listens on port 18348. For people outside of your home, your router has to
+forward that port. SHIFT+P makes a party that shares experience.
+
+
+(9.2) The Dungeonmaster
+-------------------------------------------------------------------------------
+
+The account named 'Dungeonmaster' is the administrator. Create it first if you
+run a server for others, so nobody else gets it. It has commands like /help
+admin.
+
+
+(9.3) Where this game comes from
+-------------------------------------------------------------------------------
+
+StarNET is made out of TomeNET 4.9.3 (www.tomenet.eu), which was made by C.
+Blue, Mikael, Kurzel, the_sandman, Evileye, Jir, DarkGod and many others, and
+goes back to MAngband, PernAngband, Angband, Moria and Umoria. The old licence
+of those games still applies: you may copy and change it, but not make money
+with it. See the file COPYING.
+
+This is a fan project. Star Wars belongs to Lucasfilm. Nobody involved is
+connected to them.
+

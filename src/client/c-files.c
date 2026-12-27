@@ -14,7 +14,7 @@
 #endif
 
 
-/* Does WINDOWS client use the user's home folder instead of the TomeNET folder for 'scpt' and 'user' subfolders?
+/* Does WINDOWS client use the user's home folder instead of the StarNET folder for 'scpt' and 'user' subfolders?
    This may be required in Windows 7 and higher, where access rights could cause problems when writing to these folders. - C. Blue */
 #define WINDOWS_USER_HOME
 
@@ -697,7 +697,7 @@ void init_file_paths(char *path) {
 		btail = buf + strlen(buf);
 
 		/* Set 'scpt' folder */
-		strcpy(btail, "\\TomeNET-scpt");
+		strcpy(btail, "\\StarNET-scpt");
 		ANGBAND_DIR_SCPT = string_make(buf);
 		/* make sure it exists, just in case the installer didn't create it */
 		if (!check_dir(ANGBAND_DIR_SCPT)) {
@@ -708,7 +708,7 @@ void init_file_paths(char *path) {
 		}
 
 		/* Set 'user' folder */
-		strcpy(btail, "\\TomeNET-user");
+		strcpy(btail, "\\StarNET-user");
 		ANGBAND_DIR_USER = string_make(buf);
 		/* make sure it exists, just in case the installer didn't create it */
 		if (!check_dir(ANGBAND_DIR_USER)) {
@@ -2760,7 +2760,7 @@ void load_birth_file(cptr cname) {
 	}
 
 	/* scan header for version */
-	if ((p = strstr(buf, "TomeNET v"))) {
+	if ((p = strstr(buf, "StarNET v"))) {
 		vm = atoi(p + 9);
 		vi = atoi(p + 11);
 		vp = atoi(p + 13);
@@ -2854,7 +2854,7 @@ int check_guide_checksums(bool forced) {
 	FILE *fp;
 	char buf[MAX_CHARS_WIDE], buf2[MAX_CHARS_WIDE], *c;
 
-	/* TODO: Make this a .tomenetrc / tomenet.ini switch */
+	/* TODO: Make this a .starnetrc / starnet.ini switch */
 #ifdef WINDOWS
  #if 1	/* 1: Don't check guide checksums on client startup. \
 	      Disabled now as nobody has the required sha256sum.exe/bat files in their 'updater' folder anyway. Reenable on next release. */

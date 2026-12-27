@@ -60,13 +60,13 @@ bool WriteAccount(struct account *r_acc, bool new) {
 	char buf[1024];
 	size_t retval;
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb+");
 
 	/* Attempt to create a new file */
 	if (!fp) fp = fopen(buf, "wb+");
 
-	if (!fp) s_printf("Could not open tomenet.acc file! (errno = %d)\n", errno);
+	if (!fp) s_printf("Could not open starnet.acc file! (errno = %d)\n", errno);
 	else {
 		while (!feof(fp) && !found) {
 			retval = fread(&c_acc, sizeof(struct account), 1, fp);
@@ -529,20 +529,20 @@ bool GetAccount(struct account *c_acc, cptr name, char *pass, bool leavepass, ch
 	char buf[1024];
 	WIPE(c_acc, struct account);
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb+");
 	if (!fp) {
 		if (errno == ENOENT) {	/* ONLY if non-existent */
-			s_printf("WARNING (GetAccount): tomenet.acc file does not exist.\n (path=<%s>)\n", buf);
+			s_printf("WARNING (GetAccount): starnet.acc file does not exist.\n (path=<%s>)\n", buf);
 			fp = fopen(buf, "wb+");
 			if (!fp) {
-				s_printf("CRITICAL ERROR (GetAccount): Couldn't create a new tomenet.acc file!\n");
+				s_printf("CRITICAL ERROR (GetAccount): Couldn't create a new starnet.acc file!\n");
 				KILL(c_acc, struct account);
 				return(FALSE);
 			}
 			s_printf("Generated new account file!\n");
 		} else {
-			s_printf("CRITICAL ERROR (GetAccount): tomenet.acc file exists but is inaccessible!\n (path=<%s>)\n", buf);
+			s_printf("CRITICAL ERROR (GetAccount): starnet.acc file exists but is inaccessible!\n (path=<%s>)\n", buf);
 			KILL(c_acc, struct account);
 			return(FALSE);	/* failed */
 		}
@@ -675,20 +675,20 @@ bool GetcaseAccount(struct account *c_acc, cptr name, char *correct_name, bool l
 	/* Hack: Assume empty pass, because case-insensitive accountname lookup does not allow new accounts to be created for now */
 	char *pass = NULL;
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb+");
 	if (!fp) {
 		if (errno == ENOENT) {	/* ONLY if non-existent */
-			s_printf("WARNING (GetcaseAccount): tomenet.acc file does not exist.\n (path=<%s>)\n", buf);
+			s_printf("WARNING (GetcaseAccount): starnet.acc file does not exist.\n (path=<%s>)\n", buf);
 			fp = fopen(buf, "wb+");
 			if (!fp) {
-				s_printf("CRITICAL ERROR (GetcaseAccount): Couldn't create a new tomenet.acc file!\n");
+				s_printf("CRITICAL ERROR (GetcaseAccount): Couldn't create a new starnet.acc file!\n");
 				KILL(c_acc, struct account);
 				return(FALSE);
 			}
 			s_printf("Generated new account file!\n");
 		} else {
-			s_printf("CRITICAL ERROR (GetcaseAccount): tomenet.acc file exists but is inaccessible!\n (path=<%s>)\n", buf);
+			s_printf("CRITICAL ERROR (GetcaseAccount): starnet.acc file exists but is inaccessible!\n (path=<%s>)\n", buf);
 			KILL(c_acc, struct account);
 			return(FALSE);	/* failed */
 		}
@@ -775,7 +775,7 @@ bool Admin_GetAccount(struct account *c_acc, cptr name) {
 	char buf[1024];
 	WIPE(c_acc, struct account);
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb");
 	if (!fp) return(FALSE); /* cannot access account file */
 	while (fread(c_acc, sizeof(struct account), 1, fp)) {
@@ -795,7 +795,7 @@ bool Admin_GetcaseAccount(struct account *c_acc, cptr name, char *correct_name) 
 	char buf[1024];
 	WIPE(c_acc, struct account);
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb");
 	if (!fp) return(FALSE); /* cannot access account file */
 	while (fread(c_acc, sizeof(struct account), 1, fp)) {
@@ -840,7 +840,7 @@ bool lookup_similar_account(cptr name, cptr accname) {
 
 	condense_name(tmpname, name);
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb");
 	if (!fp) {
 		s_printf("ERROR: COULDN'T ACCESS ACCOUNT FILE IN lookup_similar_account()!\n");
@@ -917,7 +917,7 @@ return(FALSE); //TODO: Implement
 
 	condense_name(tmpname, name);
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb");
 	if (!fp) {
 		s_printf("ERROR: COULDN'T ACCESS ACCOUNT FILE IN lookup_similar_character()!\n");
@@ -976,7 +976,7 @@ cptr lookup_accountname(int p_id) {
 	static struct account acc;
 	u32b acc_id = lookup_player_account(p_id);
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb");
 	if (!fp) return(NULL); /* cannot access account file */
 	while (fread(&acc, sizeof(struct account), 1, fp)) {
@@ -1004,7 +1004,7 @@ cptr lookup_accountname2(u32b acc_id) {
 	/* Static memory used for the return value */
 	static struct account acc;
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb");
 	if (!fp) return(""); /* cannot access account file */
 	while (fread(&acc, sizeof(struct account), 1, fp)) {
@@ -1270,7 +1270,7 @@ bool GetAccountID(struct account *c_acc, u32b id, bool leavepass) {
 	   id/name/filepos lookups in the future */
 	WIPE(c_acc, struct account);
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb");
 	if (!fp) return(FALSE);	/* failed */
 	while (fread(c_acc, sizeof(struct account), 1, fp)) {
@@ -1294,7 +1294,7 @@ static u32b new_accid() {
 	int num_entries = 0;
 	id = account_id;
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb");
 	if (!fp) return(0L);
 
@@ -2765,10 +2765,10 @@ static void erase_guild_key(int id) {
 
 #if 0 /* account-based */
 	/* objects in player inventories */
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb+");
 	if (!fp) {
-		s_printf("GUILD_KEY_ERASE: failed to open tomenet.acc\n");
+		s_printf("GUILD_KEY_ERASE: failed to open starnet.acc\n");
 		return;
 	}
 	while (fread(&acc, sizeof(struct account), 1, fp)) {
@@ -5156,7 +5156,7 @@ void scan_accounts() {
 
 	s_printf("Starting account inactivity check..\n");
 
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	fp = fopen(buf, "rb+");
 	if (!fp) return;
 

@@ -2442,9 +2442,9 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 			c_message_add("\377y Try updating it via =U or the StarNET-Updater or download it manually.");
 		} else {
 			if (guide_errno == ENOENT) {
-				c_msg_format("\377yThe file StarNET-Guide.txt wasn't found in your TomeNET folder.");
+				c_msg_format("\377yThe file StarNET-Guide.txt wasn't found in your StarNET folder.");
 				c_message_add("\377y Try updating it via =U or the StarNET-Updater or download it manually.");
-			} else c_msg_format("\377yThe file StarNET-Guide.txt couldn't be opened from your TomeNET folder (%d).", guide_errno);
+			} else c_msg_format("\377yThe file StarNET-Guide.txt couldn't be opened from your StarNET folder (%d).", guide_errno);
 		}
 		return;
 	}
@@ -2455,7 +2455,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 	fff = my_fopen(path, "r");
 	/* mysteriously can't open file anymore? */
 	if (!fff) {
-		c_msg_format("\377yThe file StarNET-Guide.txt was not found in your TomeNET folder anymore (%d).", errno);
+		c_msg_format("\377yThe file StarNET-Guide.txt was not found in your StarNET folder anymore (%d).", errno);
 		if (errno == ENOENT) c_message_add("\377y Try updating it via =U or the StarNET-Updater or download it manually.");
 		return;
 	}
@@ -3568,439 +3568,56 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 					tmpbuf[0] = 0;
 				}
 
-				if (!strcasecmp(buf, "about")) strcpy(buf, "introduction");
+				/* Shortcuts for the StarNET guide: what people type -> chapter title */
+				{
+					static const char *shortcut[][2] = {
+						{ "about", "The story" },
+						{ "ac", "Items" },
+						{ "win", "How to win" },
+						{ "jabba", "Jabba's Palace and the people in it" },
+						{ "palace", "Jabba's Palace and the people in it" },
+						{ "boss", "Jabba's Palace and the people in it" },
+						{ "lieutenant", "Jabba's Palace and the people in it" },
+						{ "henchmen", "Jabba's Palace and the people in it" },
+						{ "fett", "Jabba's Palace and the people in it" },
+						{ "planet", "After the victory" },
+						{ "planets", "After the victory" },
+						{ "race", "Species" },
+						{ "races", "Species" },
+						{ "class", "Classes" },
+						{ "skill", "Skills" },
+						{ "force", "The Force" },
+						{ "powers", "The Force" },
+						{ "gun", "Blasters" },
+						{ "guns", "Blasters" },
+						{ "ammo", "Power packs" },
+						{ "pack", "Power packs" },
+						{ "crafting", "Making power packs" },
+						{ "craft", "Making power packs" },
+						{ "charge", "Demolition charges" },
+						{ "charges", "Demolition charges" },
+						{ "town", "Towns" },
+						{ "dungeon", "Dungeons" },
+						{ "shop", "Towns" },
+						{ "shops", "Towns" },
+						{ "death", "Losing" },
+						{ "lives", "Losing" },
+						{ "key", "The most important keys" },
+						{ "keys", "The most important keys" },
+						{ "commands", "The most important keys" },
+						{ "tips", "Tips that keep you alive" },
+						{ "master", "Jedi Masters and Sith Masters" },
+						{ "party", "Friends" },
+						{ "credits", "Playing with friends, and credits" },
+						{ NULL, NULL }
+					};
 
-				/* Expand 'AC' to 'Armour Class' */
-				if (!strcasecmp(buf, "ac")) strcpy(buf, "armour class:");
-				else if (my_strcasestr(buf, "armo") && my_strcasestr(buf, "clas")) strcpy(buf, "armour class:"); //translate armor class to armour class
-				/* Expand 'tc' to 'Treasure Class' */
-				if (!strcasecmp(buf, "tc")) strcpy(buf, "treasure class");
-				/* Expand 'am' to 'Anti-Magic' */
-				if (!strcasecmp(buf, "am")) strcpy(buf, "anti-magic");
-				/* Bag/Bags redirect to own subchapter */
-				if (!strcasecmp(buf, "bag") || !strcasecmp(buf, "bags") || my_strcasestr(buf, "container") ||
-				    my_strcasestr(buf, "subinv") || my_strcasestr(buf, "sub-inv") || my_strcasestr(buf, "sub inv"))
-					strcpy(buf, "Subinventory aka Bags");
-				/* Expand 'Update' to 'Updating' */
-				if (!strcasecmp(buf, "update")) strcpy(buf, "updating");
-
-				if (my_strcasestr(buf, "auto") && !my_strcasestr(buf, "/auto") && my_strcasestr(buf, "ret")) strcpy(buf, "auto-ret"); //auto-retaliation, but not slash command
-
-				/* Note: Class/race shortcuts such as hk, rm, mc, cp / ho, ht, he/he, de
-				   aren't feasible because they are already partially in use for other things or colliding. */
-
-				/* Melee weapon classes */
-				if (my_strcasestr(buf, "weap") && my_strcasestr(buf, "clas")) strcpy(buf, "weapon types");
-				else if (my_strcasestr(buf, "weap") && my_strcasestr(buf, "typ")) strcpy(buf, "weapon types");
-
-				/* ENABLE_DEMOLITIONIST */
-				if ((my_strcasestr("obtaining ", buf) && strlen(buf) >= 3) ||
-				    my_strcasestr(buf, "chemic")) {
-					strcpy(buf, "OBTAINING CHEMICALS/INGREDIENTS");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					continue;
-				}
-				if ((my_strcasestr("charges", buf) && strlen(buf) >= 5 && !my_strcasestr(buf, "re")) ||
-				    (my_strcasestr(buf, "reci") && !my_strcasestr(buf, "preci"))) { //recipes
-					strcpy(buf, "CHARGE TYPE");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					continue;
-				}
-				if (my_strcasestr(buf, "xp") && (my_strcasestr(buf, "table") || my_strcasestr(buf, "tabl") || my_strcasestr(buf, "tab"))) strcpy(buf, "Experience Points Table");
-				if (my_strcasestr(buf, "demo") && my_strcasestr(buf, "char")) strcpy(buf, "Demolition Charges");
-				/* Demolitionist perk */
-				if (!strncasecmp(buf, "demol", 5) && !my_strcasestr(buf, "char")) { /* don't overlook chapter 'Demolition Charges'! */
-					strcpy(buf, "DEMOLITIONIST");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					line = 0; /* paranoia? */
-					continue;
-				}
-
-				if (my_strcasestr(buf, "load") && (my_strcasestr(buf, "trap") || my_strcasestr(buf, "kit"))) strcpy(buf, "Trap kit load");
-				else if (my_strcasestr(buf, "trap") && ((my_strcasestr(buf, "kit") && !my_strcasestr(buf, "bag")) || my_strcasestr(buf, "mon"))) { /* not 'trap kit bag'! */
-					strcpy(buf, "ABOUT TRAP KITS:");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					continue;
-				} else if ((my_strcasestr(buf, "trap") || my_strcasestr(buf, "kit")) && my_strcasestr(buf, "bag")) {
-					strcpy(buf, "Trap Kit Bag");
-					fallback = TRUE;
-					continue;
-				}
-
-				/* Race/class boni/mali table */
-				if ((my_strcasestr(buf, "race") || my_strcasestr(buf, "racial"))
-				    && (my_strcasestr(buf, "bonus") || my_strcasestr(buf, "boni") || my_strcasestr(buf, "malus") || my_strcasestr(buf, "mali") || my_strcasestr(buf, "tab"))) {//(table)
-					//strcpy(buf, "boni/mali of the different races");
-					strcpy(buf, "Race        STR");
-					fallback = TRUE;
-					continue;
-				}
-				/* Since there is nothing significant starting on 'table', actually accept this shortcut too */
-				if (my_strcasestr("table", buf) && strlen(buf) >= 3) {
-					//strcpy(buf, "boni/mali of the different races");
-					strcpy(buf, "Race        STR");
-					fallback = TRUE;
-					continue;
-				}
-				if (my_strcasestr(buf, "class")
-				    && (my_strcasestr(buf, "bonus") || my_strcasestr(buf, "boni") || my_strcasestr(buf, "malus") || my_strcasestr(buf, "mali") || my_strcasestr(buf, "tab"))) {//(table)
-					//strcpy(buf, "boni/mali of the different classes");
-					strcpy(buf, "Class         STR");
-					fallback = TRUE;
-					continue;
-				}
-
-				/* Expand 'pfe' to 'Protection from evil' */
-				if (!strcasecmp(buf, "pfe")) strcpy(buf, "Protection from evil");
-				/* Expand 'rll' to 'Restore Life Levels' and fall back to caps-search */
-				if (!strcasecmp(buf, "rll")) {
-					strcpy(buf, "RESTORE LIFE LEVELS");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					continue;
-				}
-				/* Expand 'wor' to 'Word of Recall' and fall back to caps-search */
-				if (!strcasecmp(buf, "wor") || !strcasecmp(buf, "rec") || !strcasecmp(buf, "word of recall")) {
-					strcpy(buf, "WORD OF RECALL");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					continue;
-				}
-				/* Note: 'rop' is already ring of power (slang paragraph) */
-				/* Slaying/Nothingness/Morgul weapons */
-				if (!strcasecmp("slaying", buf)) {
-					strcpy(buf, "WEAPONS OF SLAYING");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					continue;
-				}
-				if (!strcasecmp("nothing", buf)) {
-					strcpy(buf, "WEAPONS OF NOTHINGNESS");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					continue;
-				}
-				if (!strcasecmp("morgul", buf)) {
-					strcpy(buf, "WEAPONS OF MORGUL");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					continue;
-				}
-				/* Ethereal/magic/silver ammo */
-				if (my_strcasestr("amm", buf)) {
-					if (my_strcasestr(buf, "mag")) {
-						strcpy(buf, "SPECIAL POWER PACKS");
-						fallback = TRUE;
-						fallback_uppercase = 4;
-						continue;
-					} else if (my_strcasestr(buf, "sil")) {
-						strcpy(buf, "SILVER POWER PACKS");
-						fallback = TRUE;
-						fallback_uppercase = 4;
-						continue;
-					} else if (my_strcasestr(buf, "eth")) {
-						strcpy(buf, "ETHEREAL POWER PACKS");
-						fallback = TRUE;
-						fallback_uppercase = 4;
-						continue;
+					for (i = 0; shortcut[i][0]; i++) {
+						if (strcasecmp(buf, shortcut[i][0])) continue;
+						strcpy(buf, shortcut[i][1]);
+						break;
 					}
 				}
-
-				/* Maia initiation (could just chapter-search "init", but somehow this seems more intuitive..) */
-				if (!strncasecmp(buf, "enl", 3) && my_strcasestr("Enlightened:", buf)) {
-					strcpy(buf, "ENLIGHTENED:");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					line = 0; /* The correct chapter currently has the first hit from the beginning, while there are more 'wrong' hits coming up afterwards.. */
-					continue;
-				}
-				if (!strncasecmp(buf, "cor", 3) && my_strcasestr("Corrupted:", buf)) {
-					strcpy(buf, "CORRUPTED:");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					line = 0; /* The correct chapter currently has the first hit from the beginning, while there are more 'wrong' hits coming up afterwards.. */
-					continue;
-				}
-				/* Draconian traits */
-				if (!strncasecmp(buf, "trai", 4) && my_strcasestr("traits:", buf)) {
-					strcpy(buf, "Table of their traits:");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					line = 0; /* The correct chapter currently has the first hit from the beginning, while there are more 'wrong' hits coming up afterwards.. */
-					continue;
-				}
-
-				/* Rogue 'Cloaking' ability has no dedicated paragraph, use key list for it */
-				if (!strcasecmp(buf, "cloak") || !strcasecmp(buf, "cloaking")) {
-					strcpy(buf, "'cloaking mode'");
-					fallback = TRUE;
-					fallback_uppercase = 0;
-					line = 0; /* The correct chapter currently has the first hit from the beginning, while there are more 'wrong' hits coming up afterwards.. */
-					continue;
-				}
-
-				/* There is no Black Breath chapter but it is explained fully in the chapter containing Nazgul info */
-				if ((my_strcasestr(buf, "black") == buf && my_strcasestr(buf, "brea")) || !strcasecmp(buf, "bb")) strcpy(buf, "nazgul");
-
-				if (my_strcasestr(buf, "art") && my_strcasestr(buf, "cre")) strcpy(buf, "Legendary item creation");
-
-				/* The chapter explaining 'stats' is actually titled 'Attributes' */
-				if (!strcasecmp(buf, "stats") || !strcasecmp(buf, "stat")) strcpy(buf, "Attributes");
-				/* Also allow directly jumping to any attribute */
-				if (!strcasecmp(buf, "str") || !strcasecmp(buf, "strength")) {
-					strcpy(buf, "Strength (STR)");
-					fallback = TRUE;
-					continue;
-				}
-				if (!strcasecmp(buf, "int") || !strcasecmp(buf, "intelligence")) {
-					strcpy(buf, "Intelligence (INT)");
-					fallback = TRUE;
-					continue;
-				}
-				if (!strcasecmp(buf, "wis") || !strcasecmp(buf, "wisdom")) {
-					strcpy(buf, "Wisdom (WIS)");
-					fallback = TRUE;
-					continue;
-				}
-				if (!strcasecmp(buf, "dex") || !strcasecmp(buf, "dexterity")) {
-					strcpy(buf, "Dexterity (DEX)");
-					fallback = TRUE;
-					continue;
-				}
-				if (!strcasecmp(buf, "con") || !strcasecmp(buf, "constitution")) {
-					strcpy(buf, "Constitution (CON)");
-					fallback = TRUE;
-					continue;
-				}
-				if (!strcasecmp(buf, "chr") || !strcasecmp(buf, "charisma")) {
-					strcpy(buf, "Charisma (CHR)");
-					fallback = TRUE;
-					continue;
-				}
-
-				/* Make searches for abilities not end up in 'probability travel'.. */
-				if (my_strcasestr(buf, "abi") == buf) strcpy(buf, "Abilities");
-
-				/* Expand 'pxx' and 'Pxx' to 'PROBLEM xx' */
-				if ((buf[0] == 'p' || buf[0] == 'P') && buf[1] && buf[1] >= '0' && buf[1] <= '9') {
-					sprintf(tmpbuf, "PROBLEM %d:", atoi(buf + 1));
-					strcpy(buf, tmpbuf);
-					fallback = TRUE;
-					continue;
-				}
-
-				/* Misc chapters, hardcoded: */
-				if ((my_strcasestr(buf, "inst") && !my_strcasestr(buf, "install"))
-				    || (my_strcasestr(buf, "auto") && my_strcasestr(buf, "res"))
-				    ) { /* mustn't overlap with 'install'; "res" is already taken by "resurrection" spell but we can accept 'auto-res' */
-					strcpy(buf, "Temple  ");
-					fallback = TRUE;
-					continue;
-				}
-
-				if (!strcasecmp(buf, "Bree")
-				    || my_strcasestr(buf, "Barrow") /* "Barr" is too short, collides with Frost Barrier */
-				    //|| my_strcasestr(buf, "Downs")
-				    || (!my_strcasestr(buf, "strain") && my_strcasestr(buf, "Train") && my_strcasestr(buf, "Tow"))
-				    || !strcasecmp(buf, "tt")) {
-					strcpy(chapter, "Bree  ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Gond")
-				    || my_strcasestr(buf, "Mord")
-				    || !strcasecmp(buf, "mor")) {
-					strcpy(chapter, "Gondolin  ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Minas") || my_strcasestr(buf, "Anor")
-				    || my_strcasestr(buf, "Paths")
-				    || my_strcasestr(buf, "Path of ")
-				    || !strcasecmp(buf, "potd")) {
-					strcpy(chapter, "Mos Eisley  ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Loth")
-				    || my_strcasestr(buf, "Angband")
-				    || !strcasecmp(buf, "ang")) {
-					strcpy(chapter, "Lothlorien  ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Khaz")) {
-					strcpy(chapter, "Khazad-dum  ");
-					continue;
-				}
-
-				if (my_strcasestr(buf, "Fate") || !strcasecmp(buf, "df")) {
-					strcpy(chapter, "Death Fate   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Mandos") || my_strcasestr(buf, "Halls") || !strcasecmp(buf, "hom")) {
-					strcpy(chapter, "The Old Arena   ");
-					continue;
-				}
-				if ((my_strcasestr(buf, "Orc") && my_strcasestr(buf, "Cav")) || !strcasecmp(buf, "oc")) {
-					strcpy(chapter, "The Tusken Cave   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Mirk") || !strcasecmp(buf, "mw")) {
-					strcpy(chapter, "Mirkwood   ");
-					continue;
-				}
-				if ((my_strcasestr(buf, "Old") && my_strcasestr(buf, "For")) || !strcasecmp(buf, "of")) {
-					strcpy(chapter, "The Old Forest   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Helc") || !strcasecmp(buf, "hc")) {
-					strcpy(chapter, "The Helcaraxe   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Sandw") || (my_strcasestr(buf, "Lair") && !my_strcasestr(buf, "clair")) || !strcasecmp(buf, "swl") || !strcasecmp(buf, "sl")) {
-					strcpy(chapter, "The Sandworm Lair   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Heart") || !strcasecmp(buf, "hote")) {
-					strcpy(chapter, "The Heart of the Earth   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Maze")) {
-					strcpy(chapter, "The Maze   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Ciri") || ((s = my_strcasestr(buf, "Ung")) && (s == buf || s[-1] == ' ') && !my_strcasestr(buf, "Ungoli")) || !strcasecmp(buf, "cu")) { //Ungoliant check is just paranoia, not a dungeon boss
-					strcpy(chapter, "Cirith Ungol   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Rhun") || !strcasecmp(buf, "lor")) {
-					strcpy(chapter, "The Land of Rhun   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Moria") || my_strcasestr(buf, "Mines") || !strcasecmp(buf, "mom")) { //was Mori, but collides with "memories"
-					strcpy(chapter, "The Mines of Moria   ");
-					continue;
-				}
-				find = 0;
-				if (my_strcasestr(buf, "Smal")) find++;
-				if (my_strcasestr(buf, "Wate")) find++;
-				if (my_strcasestr(buf, "Cav")) find++;
-				if (find >= 2 || my_strcasestr(buf, "SWC")) {
-					strcpy(chapter, "The Small Water Cave   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Subm") || (my_strcasestr(buf, "Ruin") && !my_strcasestr(buf, "Ruina")) || !strcasecmp(buf, "sr")) {//potion of ruination
-					strcpy(chapter, "Submerged Ruins   ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Illu") || my_strcasestr(buf, "Cast") || !strcasecmp(buf, "ic")) {
-					strcpy(chapter, "The Illusory Mansion   ");
-					continue;
-				}
-				find = 0;
-				if (my_strcasestr(buf, "Sacr")) find++;
-				if (my_strcasestr(buf, "Land")) find++;
-				if (my_strcasestr(buf, "Mou")) find++;
-				if (find >= 2 || !strcasecmp(buf, "slom")) {
-					strcpy(chapter, "The Sacred Land of Mountains  ");
-					continue;
-				}
-				if (my_strcasestr(buf, "Ereb")) {
-					strcpy(chapter, "Erebor   ");
-					continue;
-				}
-				if (!strcasecmp(buf, "Dol") || my_strcasestr(buf, "Guld") || !strcasecmp(buf, "dg")) {
-					strcpy(chapter, "Dol Guldur   ");
-					continue;
-				}
-				if ((my_strcasestr(buf, "Moun")
-				    && !my_strcasestr(buf, "Mounta")) //don't confuse with Sacred Lands of Mountains
-				    || (my_strcasestr(buf, "Doom")
-				    && !my_strcasestr(buf, "Doome")) //don't confuse with Doomed Grounds spell
-				    || !strcasecmp(buf, "mtd")) { //note: TSLoM has been filtered out before us already
-					strcpy(chapter, "Jabba's Palace   ");
-					continue;
-				}
-				if ((my_strcasestr(buf, "Clou") && my_strcasestr(buf, "Pla")) || !strcasecmp(buf, "cp")) {
-					strcpy(chapter, "The Cloud Planes   ");
-					continue;
-				}
-				if ((my_strcasestr(buf, "Neth") && my_strcasestr(buf, "Rea")) || !strcasecmp(buf, "nr")) {
-					strcpy(chapter, "Death Star   ");
-					continue;
-				}
-
-				find = 0;
-				if (my_strcasestr(buf, "Iron")) find++;
-				if (my_strcasestr(buf, "Deep")) find++;
-				if (my_strcasestr(buf, "Dive")) find++;
-				if (my_strcasestr(buf, "Chal")) find++;
-				if (!strcasecmp(buf, "Descent") || !strcasecmp(buf, "Endless Descent") || find >= 2) {
-					strcpy(chapter, "Endless Descent (Descent)");
-					continue;
-				}
-				if ((!strcasecmp(buf, "HT") || !strcasecmp(buf, "HL") || my_strcasestr(buf, "Highla") || my_strcasestr(buf, "Tourn"))
-				    || (my_strcasestr(buf, "Hi") && my_strcasestr(buf, "Tou"))) {
-					strcpy(chapter, "Highlander Tournament");
-					continue;
-				}
-				if (!strcasecmp(buf, "AMC") || (my_strcasestr(buf, "Arena"))) {// && my_strcasestr("Challenge", buf))) {
-					strcpy(chapter, "Arena Monster Challenge");
-					continue;
-				}
-				if (!strcasecmp(buf, "DK") || !strcasecmp(buf, "Dungeon Keeper") || my_strcasestr(buf, "Keeper")
-				    || (my_strcasestr(buf, "Dun") && my_strcasestr(buf, "Kee"))) { //sorry, Death Knights
-					strcpy(chapter, "Dungeon Keeper");
-					continue;
-				}
-				if ((my_strcasestr(buf, "De") && my_strcasestr(buf, "Kn"))) { //I just hope this isn't toooo short
-					strcpy(chapter, "- Death Knight");
-					continue;
-				}
-				if ((my_strcasestr(buf, "He") && my_strcasestr(buf, "Kn"))) { //^
-					strcpy(chapter, "- Hell Knight");
-					continue;
-				}
-				if ((my_strcasestr(buf, "Co") && my_strcasestr(buf, "Pr"))) { //^
-					strcpy(chapter, "- Corrupted Medic");
-					continue;
-				}
-				if (!strcasecmp(buf, "XO") || !strcasecmp(buf, "Extermination Orders")
-				    || my_strcasestr(buf, "Extermination")
-				    || (my_strcasestr(buf, "Ex") && my_strcasestr(buf, "ord"))) {
-					strcpy(chapter, "Extermination orders");
-					continue;
-				}
-				if (my_strcasestr(buf, "Halloween")) {
-					strcpy(chapter, "Halloween");
-					continue;
-				}
-				if (!strcasecmp(buf, "Christmas") || !strcasecmp(buf, "xmas")) {
-					strcpy(chapter, "Christmas");
-					continue;
-				}
-				find = 0;
-				if (my_strcasestr(buf, "New")) find++;
-				if (my_strcasestr(buf, "Year")) find++;
-				if (my_strcasestr(buf, "Eve")) find++;
-				if (my_strcasestr(buf, "nye") || find >= 2) {
-					strcpy(chapter, "New year's eve");
-					continue;
-				}
-
-				if (!strcasecmp(buf, "ma")) {
-					strcpy(chapter, ".Martial Arts");
-					continue;
-				}
-				if (!strcasecmp(buf, "Io") || my_strcasestr(buf, "orders")
-				    || (my_strcasestr(buf, "ord") && my_strcasestr(buf, "Item"))) {
-					strcpy(buf, "Item orders");
-					fallback = TRUE;
-					continue;
-				}
-				if (!strcasecmp("macro", buf) || !strcasecmp("macros", buf))
-					strcpy(buf, "basic macros"); //3.6
 
 				/* -- Lua-defined chapters -- */
 
@@ -6800,7 +6417,7 @@ static void monster_lore(void) {
 	Term_load();
 }
 
-//#define SCREENSHOT_TARGET "tomenet-screenshot.png"
+//#define SCREENSHOT_TARGET "starnet-screenshot.png"
 #define SCREENSHOT_TARGET (format("%s.png", screenshot_filename))
 bool png_screenshot(void) {
 #ifdef WINDOWS
@@ -6834,7 +6451,7 @@ bool png_screenshot(void) {
 	}
 	while ((c2 = strchr(c, '\\'))) c = c2 + 1;
 	if (c == path) return(FALSE); /* Error: No valid path. */
-	*c = 0; //remove 'TomeNET.exe' from path
+	*c = 0; //remove 'StarNET.exe' from path
 
 	/* Build source xthml filename with full path */
 	strcpy(buf, "file://");
@@ -7112,7 +6729,7 @@ bool png_screenshot(void) {
 #endif
 }
 
-/* Browse spoiler files, ie *_info.txt in TomeNET's lib/game/ folder. - C. Blue */
+/* Browse spoiler files, ie *_info.txt in StarNET's lib/game/ folder. - C. Blue */
 static void cmd_spoilers(void) {
 	char i = 0;
 	int row = 2, col = 10;
@@ -7132,7 +6749,7 @@ static void cmd_spoilers(void) {
 	Term_putstr(col, row++, -1, TERM_WHITE, "(\377ys\377w) st_info.txt - Stores");
 
 	while (i != ESCAPE) {
-		Term_putstr(0,  0, -1, TERM_BLUE, "Browse spoiler files (in TomeNET's lib/game folder)");
+		Term_putstr(0,  0, -1, TERM_BLUE, "Browse spoiler files (in StarNET's lib/game folder)");
 		Term->scr->cx = Term->wid;
 		Term->scr->cu = 1;
 
@@ -7236,7 +6853,7 @@ static void cmd_notes(void) {
 	inkey_msg = TRUE;
 
 	while (ch != ESCAPE) {
-		Term_putstr(0,  0, -1, TERM_BLUE, "Browse notes-*.txt files (in TomeNET's lib/user folder)");
+		Term_putstr(0,  0, -1, TERM_BLUE, "Browse notes-*.txt files (in StarNET's lib/user folder)");
 
 		row = 1;
 		if (!notes_files) Term_putstr(col, row++, -1, TERM_WHITE, format("You have not receveid any notes yet. (To write a note, use the \377y/note\377w command.)"));
@@ -7647,23 +7264,23 @@ void cmd_check_misc(void) {
 			FILEMAN(ANGBAND_DIR_XTRA);
 			break;
 		case 'G':
-			URLMAN("https://github.com/TomenetGame/");
+			URLMAN("https://github.com/epCode/StarNET");
 			break;
 		case 'W':
 			/* Le quality de liferino~ */
-			URLMAN(format("https://www.tomenet.eu/?mode=%s&server=%s",
+			URLMAN(format("https://github.com/epCode/StarNET",
 			    (p_ptr->mode & MODE_EVERLASTING) ? "el" : "nel", server_name));
 			break;
 		case 'P':
 			/* Le quality de liferino~ */
-			URLMAN(format("https://www.tomenet.eu/pstores.php?mode=%s&server=%s",
+			URLMAN(format("https://github.com/epCode/StarNET",
 			    (p_ptr->mode & MODE_EVERLASTING) ? "el" : "nel", server_name));
 			break;
 		case 'R':
-			URLMAN("https://muuttuja.org/tomenet/monsters/index.php");
+			URLMAN("https://github.com/epCode/StarNET");
 			break;
 		case 'L': //ow http
-			URLMAN("http://angband.oook.cz/ladder-browse.php?v=TomeNET"); //https fails, NET::ERR_CERT_COMMON_NAME_INVALID
+			URLMAN("https://github.com/epCode/StarNET"); //https fails, NET::ERR_CERT_COMMON_NAME_INVALID
 			break;
 #else
 		/* USE_GCU (without USE_X11) and any other unknown OS.. */

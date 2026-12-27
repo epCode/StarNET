@@ -369,7 +369,7 @@ void init_lua() {
 	/* Register the bitlib */
 	luaL_openl(L, bitlib);
 
-	/* Register the TomeNET main APIs */
+	/* Register the StarNET main APIs */
 	tolua_util_open(L);
 	tolua_player_open(L);
 	tolua_spells_open(L);

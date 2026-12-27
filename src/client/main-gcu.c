@@ -1108,7 +1108,7 @@ errr init_gcu(void) {
 	if (window_hgt == MAX_WINDOW_HGT) logprint("\rRunning in BIG_MAP mode.\n"); /* For some reason, the cursor isn't at the beginning of the line */
 
 	/*** Now prepare the term(s) ***/
-	/* TODO: Create the term layout from the term info we read from .tomenetrc instead, like for X11 clients.
+	/* TODO: Create the term layout from the term info we read from .starnetrc instead, like for X11 clients.
 		 Allow increasing MAX_TERM_DATA_GCU up to 10 like for ANGBAND_TERM_MAX,
 		 see occurances of "if (strcmp(ANGBAND_SYS, "gcu"))". */
 	for (i = 0; i < MAX_TERM_DATA_GCU; i++) {

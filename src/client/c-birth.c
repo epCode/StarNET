@@ -2355,7 +2355,7 @@ static bool enter_server_name(void) {
 	move_cursor(4, 3);
 
 	/* Default */
-	strcpy(server_name, "europe.tomenet.eu");
+	strcpy(server_name, "localhost");
 
 	/* Ask for server name */
 	return(askfor_aux(server_name, 79, 0));

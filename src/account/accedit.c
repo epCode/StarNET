@@ -38,7 +38,7 @@ void purge_duplicates(void);
 FILE *fp;
 WINDOW *listwin, *mainwin;
 
-char *fname = "tomenet.acc";
+char *fname = "starnet.acc";
 char newpass[21], newmail[81];
 char *crypass;
 
@@ -73,9 +73,9 @@ void setupscreen() {
 unsigned short recwrite(struct account *rec, long filepos) {
 	int wfd;
 #ifdef NETBSD
-	wfd = open("tomenet.acc", O_RDWR|O_EXLOCK);	/* blocked open */
+	wfd = open("starnet.acc", O_RDWR|O_EXLOCK);	/* blocked open */
 #else
-	wfd = open("tomenet.acc", O_RDWR);
+	wfd = open("starnet.acc", O_RDWR);
 #endif
 	if (wfd < 0) return(0);
 #ifndef NETBSD

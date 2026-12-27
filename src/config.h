@@ -7,7 +7,7 @@
 /* Purpose: Angband specific configuration stuff */
 
 /* Note : Much of the functionality of this file is being phased into
- * tomenet.cfg.  This will allow server reconfiguration without recompilation.
+ * starnet.cfg.  This will allow server reconfiguration without recompilation.
  */
 
 /*
@@ -216,7 +216,7 @@
  */
 
 /* NOTE: client uses these values.
- * server uses those in tomenet.cfg.
+ * server uses those in starnet.cfg.
  * bad design.
  */
 
@@ -236,12 +236,12 @@
 /* for local testing - if you see this commented out, that means
  * I committed it by mistake.  please just make it revert back.	-Jir
  */
-/* Would you make it a tomenet.cfg option? */
+/* Would you make it a starnet.cfg option? */
 #ifndef WIN32
  #define TOMENET_WORLDS
 #endif
 
-#if 0 /* moved to tomenet.cfg.. */
+#if 0 /* moved to starnet.cfg.. */
  #define BIND_NAME "tomenet.eu"
  #define	BIND_IP "64.53.71.115"
 #endif
@@ -298,7 +298,7 @@
  * that people can hit each other to do damage, and spells will now
  * harm other players when they hit.
  */
-/* obsolete - set USE_PK_RULES in tomenet.cfg instead. */
+/* obsolete - set USE_PK_RULES in starnet.cfg instead. */
 /*#define PLAYER_INTERACTION */
 
 /*
@@ -695,7 +695,7 @@
 #define PREPARE_RADIUS	16
 
 /*
- * OPTION: verbosity of server for debug msgs in stdout/tomenet.log.
+ * OPTION: verbosity of server for debug msgs in stdout/starnet.log.
  *
  * 0 - no debug msgs
  * 1 - very recent debug msgs
@@ -706,7 +706,7 @@
 #define DEBUG_LEVEL 1
 
 /*
- * OPTION: verbosity of server for anti-cheeze msgs in stdout/tomenet.log.
+ * OPTION: verbosity of server for anti-cheeze msgs in stdout/starnet.log.
  *
  * 0 - no cheeze msgs
  * 1 - very limited cheeze msgs

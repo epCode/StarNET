@@ -3124,7 +3124,7 @@ struct account {
 	unsigned char unused2;
 	unsigned char unused3;
 };
-/* Used for updating tomenet.acc structure: -- MAKE SURE YOU EDIT src/account/account.h ACCORDINGLY to reflect current struct account! */
+/* Used for updating starnet.acc structure: -- MAKE SURE YOU EDIT src/account/account.h ACCORDINGLY to reflect current struct account! */
 struct account_old {
 	u32b id;	/* account id */
 	u32b flags;	/* account flags */
@@ -4300,7 +4300,7 @@ struct player_type {
 	char weather_influence;		/* irritating effects of really bad weather */
 #endif
 
-	/* buffer for anti-cheeze system, just to reduce file access to tomenet.acc */
+	/* buffer for anti-cheeze system, just to reduce file access to starnet.acc */
 	s32b cheeze_value, cheeze_self_value;
 
 	int mcharming;			/* for mindcrafters' charming */

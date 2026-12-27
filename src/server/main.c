@@ -149,8 +149,8 @@ static void migrate_files(void) {
 			path_build(buf, 1024, ANGBAND_DIR_CONFIG, "swearing.txt");
 			rename("swearing.txt", buf);
 
-			path_build(buf, 1024, ANGBAND_DIR_CONFIG, "tomenet.cfg");
-			rename("tomenet.cfg", buf);
+			path_build(buf, 1024, ANGBAND_DIR_CONFIG, "starnet.cfg");
+			rename("starnet.cfg", buf);
 		}
 	} else {
 		printf("ok.\n");
@@ -158,20 +158,20 @@ static void migrate_files(void) {
 	}
 
 	/* Check the new location of account file */
-	path_build(buf, 1024, ANGBAND_DIR_SAVE, "tomenet.acc");
+	path_build(buf, 1024, ANGBAND_DIR_SAVE, "starnet.acc");
 	printf("Verifying account file location: %s ...", buf);
 	fp = fopen(buf, "r");
 	if (!fp) {
 		printf("failed.\nTrying to locate it in working folder instead ...");
 		/* Check the old location */
-		fp = fopen("tomenet.acc", "r");
+		fp = fopen("starnet.acc", "r");
 		if (fp) {
 			fclose(fp);
 
 			printf("ok.\nTrying to move it to ANGBAND_DIR_SAVE ...");
 
 			/* Move from old to new location */
-			if (rename("tomenet.acc", buf) != 0) {
+			if (rename("starnet.acc", buf) != 0) {
 				printf("failed.\n");
 				fprintf(stderr, "Could not move StarNET.acc to new location in %s!\n", buf);
 			} else printf("ok.\n");
@@ -263,20 +263,20 @@ int main(int argc, char *argv[]) {
 	migrate_files();
 
 	/* Initialize the server log file */
-	path_build(buf, 1024, ANGBAND_DIR_DATA, "tomenet.log");
+	path_build(buf, 1024, ANGBAND_DIR_DATA, "starnet.log");
 	/* Make a backup of an existing file instead of just overwriting it */
 	fd_move(buf, format("%s.bak", buf));
 	/* Open the file */
 	s_setup(buf);
 
 	/* Initialize the server rfe file */
-	path_build(buf, 1024, ANGBAND_DIR_DATA, "tomenet.rfe");
+	path_build(buf, 1024, ANGBAND_DIR_DATA, "starnet.rfe");
 
 	/* Open the file */
 	s_setupr(buf);
 
 	/* Initiliaze PID file */
-	path_build(buf, 1024, ANGBAND_DIR_DATA, "tomenet.pid");
+	path_build(buf, 1024, ANGBAND_DIR_DATA, "starnet.pid");
 
 	/* Write PID */
 	writepid(buf);
@@ -299,7 +299,7 @@ int main(int argc, char *argv[]) {
 
 #endif
 
-	path_build(buf, 1024, ANGBAND_DIR_CONFIG, "tomenet.cfg");
+	path_build(buf, 1024, ANGBAND_DIR_CONFIG, "starnet.cfg");
 	MANGBAND_CFG = string_make(buf);
 
 	/* Process the command line arguments */
@@ -405,7 +405,7 @@ int main(int argc, char *argv[]) {
 	/* Display the 'news' file */
 	show_news();
 
-	/* Load the tomenet.cfg options */
+	/* Load the starnet.cfg options */
 	if (!load_server_cfg() && config_specified)
 		quit(NULL);
 

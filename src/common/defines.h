@@ -86,7 +86,7 @@
 /*
  * Base version strings of TomeNET (see version_build)
  */
-#define TOMENET_VERSION_SHORT		"TomeNET"
+#define TOMENET_VERSION_SHORT		"StarNET"
 
 
 /* Minimum client version required to be allowed to log in */
@@ -243,7 +243,7 @@
 /* Minimum length of account and character names */
 #define ACC_CHAR_MIN_LEN	2
 
-/* Lengths + 1 of fields used in tomenet.acc file (account name, normalised account name and password) */
+/* Lengths + 1 of fields used in starnet.acc file (account name, normalised account name and password) */
 #define ACCFILE_NAME_LEN	30
 #define ACCFILE_PASSWD_LEN	20
 
@@ -806,7 +806,7 @@
 #define MAX_PATH_LENGTH	128
 
 
-/* Maximum amount of invalid account names to keep in memory for admin QoL review without requiring to look through tomenet.log. */
+/* Maximum amount of invalid account names to keep in memory for admin QoL review without requiring to look through starnet.log. */
 #define MAX_LIST_INVALID	1024
 
 

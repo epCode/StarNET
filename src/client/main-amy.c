@@ -857,7 +857,7 @@ int init_amy(void)
              SA_DisplayID, scr_m,
 //           SA_Font, scrattr,
              SA_Type, CUSTOMSCREEN,
-             SA_Title, "TomeNET Screen",
+             SA_Title, "StarNET Screen",
              SA_ShowTitle, FALSE,
              SA_Quiet, FALSE,
              SA_Behind, FALSE,
