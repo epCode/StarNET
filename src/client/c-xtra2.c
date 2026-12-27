@@ -1123,7 +1123,7 @@ errr dump_messages(cptr name, int lines, int mode) {
 	}
 
 	/* Begin dump */
-	fprintf(fff, "  [TomeNET %d.%d.%d%s @ %s %s Dump]\n\n",
+	fprintf(fff, "  [StarNET %d.%d.%d%s @ %s %s Dump]\n\n",
 		VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, CLIENT_VERSION_TAG, server_name, what);
 
 	/* Do it */

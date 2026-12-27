@@ -2,7 +2,7 @@
 
 This is help screen for Slash-commands.
 If you want a help for gameplay itself, try '?' key in the game instead
-or read the full manual file 'TomeNET-Guide.txt', latest version is
+or read the full manual file 'StarNET-Guide.txt', latest version is
 available online at http://www.tomenet.eu/ -> 'The Guide'
 
 'Slash-commands' are set of expanded commands available via chat-command(':').
@@ -36,19 +36,19 @@ Note:
 
 /bed (any letters) {alias: /naked} 
     Take the armours off from the equipment slots.
-    Items with {!t} tag or those cursed cannot be taken off this way.
+    Items with {!t} tag or those sabotaged cannot be taken off this way.
     If any arguments are given, take everything off.
 
 /broadcast [message]
     Tell the [message] to everyone, overriding 'limit_chat' option.
     Please don't abuse it to spam the server.. (see /ignore)
 
-/cast (book no. or slot no.) (spell sign) [target player's name] 
+/cast (book no. or slot no.) (power sign) [target player's name] 
     *** BROKEN ***  not available for now
-    Cast the specified spell.
-    This is especially useful to cast an assistant spell to another player.
+    Cast the specified power.
+    This is especially useful to cast an assistant power to another player.
     Exapmle: /cast 1 b DG
-        This casts 'b' spell of a book inscribed {@m1}(or {@p1} etc) to
+        This casts 'b' power of a book inscribed {@m1}(or {@p1} etc) to
         a player named 'DG', if he is within your sight.
         You can macro this like '\e:/cast 1 b DG\n'.
     This command consumes 1 (casting) turn.
@@ -73,7 +73,7 @@ Note:
 
 /dress [inscription] {shorthand: /dr} 
     Try to fill the equipment slots as much as possible.
-    Items with {!w} or {cursed}(or below) tags cannot be worn this way.
+    Items with {!w} or {sabotaged}(or below) tags cannot be worn this way.
     Be careful not to wield unexpected items using this!
     If [inscription] is given, only items with matching tag are used. In this
     case, you'll take off already-worn items if needed.
@@ -110,7 +110,7 @@ Note:
 /monster [monster letter/monster name] {shorthand: /mo}
     Displays how many monsters of that kind you've slain so far.
     If nothing is specified, it shows all the monsters.
-    Mimics receive the 'learning' status also.
+    Infiltrators receive the 'learning' status also.
     ex) /mo Z
 
 /news
@@ -138,7 +138,7 @@ Note:
     Force the server to reflesh your states manually.
 
 /recall {worldpos} {shorthand: /rec} 
-    If you have an item with inscription {@R} (eg. WoR, RoR, spellbooks etc),
+    If you have an item with inscription {@R} (eg. WoR, RoR, holocron etc),
     attempt to use that.
     You can specify the destination, like:
         /rec -1500
@@ -162,7 +162,7 @@ Note:
     Usually, this command is used in combination with /dis command.
 
 /target (X) (Y) 
-    Set the target(for spellcasting etc) to the specified location.
+    Set the target(for using powers etc) to the specified location.
     eg. '/target -4 1' sets the target to the position x:
 
     ......@..

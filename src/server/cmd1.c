@@ -892,7 +892,7 @@ s16b brand_dam_aux(int Ind, object_type *o_ptr, int tdam, monster_type *m_ptr, b
 
 #if 0
 #ifdef TEST_SERVER
-	msg_format(Ind, "bonus %d, tdam %d, mult %d, FAC-MUL %d, thr: %d, ammo: %d, MA: %d, weap: %d", bonus, tdam, mult, FACTOR_MULT,
+	msg_format(Ind, "bonus %d, tdam %d, mult %d, FAC-MUL %d, thr: %d, power pack: %d, MA: %d, weap: %d", bonus, tdam, mult, FACTOR_MULT,
 	    (tdam * (((mult - FACTOR_MULT) * 10L) / 4 + 10 * FACTOR_MULT)) / (10 * FACTOR_MULT),
 	    (tdam * (((mult - FACTOR_MULT) * 20L) / 5 + 10 * FACTOR_MULT)) / (10 * FACTOR_MULT),
 	    (tdam * (((mult - FACTOR_MULT) * 10L) / 3 + 10 * FACTOR_MULT)) / (10 * FACTOR_MULT),
@@ -1788,7 +1788,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 	if (p_ptr->ghost && !is_admin(p_ptr)) {
 		if (pickup) {
 			//anti-spam? p_ptr->energy -= level_speed(&p_ptr->wpos) / 2;
-			msg_print(Ind, "\377yGhosts cannot pick up things. You need to get resurrected first.");
+			msg_print(Ind, "\377yMed drones cannot pick up things. You need to get revived first.");
 		}
 		/* Don't even do the "You see/feel ... here" messages */
 		return;
@@ -1909,7 +1909,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 #endif
 #ifdef IDDC_RESTRICTED_TRADING
 		if (o_ptr->owner && o_ptr->owner != p_ptr->id && in_irondeepdive(&p_ptr->wpos) && !o_ptr->xtra3) { //xtra3: money from chests is exempt
-			msg_print(Ind, "\377yYou cannot transfer money in the Ironman Deep Dive Challenge.");
+			msg_print(Ind, "\377yYou cannot transfer money in the Endless Descent.");
 			if (!is_admin(p_ptr)) return;
 		}
 #endif
@@ -1918,13 +1918,13 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 		/* Avoid people picking up things that they cannot drop again? */
 		if (in_bree(wpos) &&
 		    p_ptr->max_plv < cfg.newbies_cannot_drop && o_ptr->owner && p_ptr->id != o_ptr->owner) {
-			msg_format(Ind, "You cannot take gold from other people in Bree until you are level %d.", cfg.newbies_cannot_drop);
+			msg_format(Ind, "You cannot take credits from other people in Anchorhead until you are level %d.", cfg.newbies_cannot_drop);
 			if (!is_admin(p_ptr)) return;
 		}
 #endif
 
 		if (p_ptr->inval && o_ptr->owner && p_ptr->id != o_ptr->owner) {
-			msg_print(Ind, "\377oYou cannot take gold of other players without a valid account.");
+			msg_print(Ind, "\377oYou cannot take credits of other players without a valid account.");
 			return;
 		}
 
@@ -1959,7 +1959,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 			/* Paranoia-check on ourself, rough 'worst case' estimate.
 			   If we don't pass, we don't touch the gold at all and hence won't distribute it either */
 			if (PY_MAX_GOLD - amount / 2 < p_ptr->au) {
-				msg_format(Ind, "\377yYou cannot carry more than %d gold!", PY_MAX_GOLD);
+				msg_format(Ind, "\377yYou cannot carry more than %d credits!", PY_MAX_GOLD);
 				return;
 			}
 
@@ -1998,7 +1998,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 					for (i = 0; i < p; i++) {
 						(void)gain_au(PInd[i], amount_dist, FALSE, TRUE);
  #if 1 /* hm, spammy? */
-						msg_format(PInd[i], "You have gained a share of %d gold pieces worth of %s.", amount_dist, o_name);
+						msg_format(PInd[i], "You have gained a share of %d credits worth of %s.", amount_dist, o_name);
  #endif
  #ifdef USE_SOUND_2010
 						sound(PInd[i], "pickup_gold", NULL, SFX_TYPE_COMMAND, FALSE);
@@ -2015,7 +2015,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 		if (!gain_au(Ind, amount, FALSE, p_ptr->id == o_ptr->owner)) return;
 
 		/* Message */
-		msg_format(Ind, "You have found %d gold pieces worth of %s.", amount, o_name);
+		msg_format(Ind, "You have found %d credits worth of %s.", amount, o_name);
 #ifdef USE_SOUND_2010
 		sound(Ind, "pickup_gold", NULL, SFX_TYPE_COMMAND, FALSE);
 		inven_carried = TRUE;
@@ -2045,14 +2045,14 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 					s_printf("%s -CHEEZY- Money transaction: %dau from %s(%d) to %s(%d) at (%d,%d,%d)\n",
 							showtime(), amount, name ? name : "(Dead player)", lev,
 							p_ptr->name, p_ptr->lev, p_ptr->wpos.wx, p_ptr->wpos.wy, p_ptr->wpos.wz);
-					c_printf("%s GOLD %s(%d,%s) %s(%d,%s) %d\n",
+					c_printf("%s CREDITS %s(%d,%s) %s(%d,%s) %d\n",
 							showtime(), name ? name : "(---)", lev, acc_name,
 							p_ptr->name, p_ptr->lev, p_ptr->accountname, amount);
 				} else {
 					s_printf("%s Money transaction: %dau from %s(%d) to %s(%d) at (%d,%d,%d)\n",
 							showtime(), amount, name ? name : "(Dead player)", lev,
 							p_ptr->name, p_ptr->lev, p_ptr->wpos.wx, p_ptr->wpos.wy, p_ptr->wpos.wz);
-					c_printf("%s gold %s(%d,%s) %s(%d,%s) %d\n",
+					c_printf("%s credits %s(%d,%s) %s(%d,%s) %d\n",
 							showtime(), name ? name : "(---)", lev, acc_name,
 							p_ptr->name, p_ptr->lev, p_ptr->accountname, amount);
 				}
@@ -2062,7 +2062,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 						p_ptr->name, p_ptr->lev,
 						p_ptr->total_winner ? ",W" : (p_ptr->once_winner ? ",O" : ""),
 						p_ptr->wpos.wx, p_ptr->wpos.wy, p_ptr->wpos.wz);
-				c_printf("%s GOLD %s(%d,%s) : %s(%d,%s%s) : %d\n",
+				c_printf("%s CREDITS %s(%d,%s) : %s(%d,%s%s) : %d\n",
 						showtime(), name ? name : "(---)", lev, acc_name,
 						p_ptr->name, p_ptr->lev, p_ptr->accountname,
 						p_ptr->total_winner ? ",W" : (p_ptr->once_winner ? ",O" : ""),
@@ -2198,7 +2198,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 				if (!is_admin(p_ptr)) return;
 			}
 			else if (!o_ptr->iron_trade || !o_ptr->iron_turn) { /* includes the extra items every character who enters the IDDC gains as a starter bonus */
-				msg_print(Ind, "\377yYou cannot trade items that haven't been found in the IDDC.");
+				msg_print(Ind, "\377yYou cannot trade items that haven't been found in the Descent.");
 				if (!is_admin(p_ptr)) return;
 			}
 			else if (!p_ptr->party) {
@@ -2247,7 +2247,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 		    p_ptr->max_plv < cfg.newbies_cannot_drop && o_ptr->owner && p_ptr->id != o_ptr->owner
 		    && p_ptr->max_plv < o_ptr->level /* added this to allow giving revived level 1 newbies basic items which they lost, to avoid suicide */
 		    ) {
-			msg_format(Ind, "You cannot take items from other people in Bree until you are level %d.", cfg.newbies_cannot_drop);
+			msg_format(Ind, "You cannot take items from other people in Anchorhead until you are level %d.", cfg.newbies_cannot_drop);
 			if (!is_admin(p_ptr)) return;
 		}
 #endif
@@ -2294,7 +2294,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 		/* prevent winners picking up true arts accidentally */
 		if (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
 		    p_ptr->total_winner && cfg.kings_etiquette) {
-			msg_print(Ind, "Royalties may not own true artifacts!");
+			msg_print(Ind, "Daimyos may not own true legendary items!");
 			if (!is_admin(p_ptr)) return;
 		}
 
@@ -2324,7 +2324,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 		    !p_ptr->total_winner
 #endif
 		    ) {
-			msg_print(Ind, "Only royalties are powerful enough to pick up that item!");
+			msg_print(Ind, "Only Daimyos are powerful enough to pick up that item!");
 			if (!is_admin(p_ptr)) return;
 		}
 
@@ -2385,8 +2385,8 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 			else if (true_artifact_p(o_ptr) && cfg.anti_arts_pickup)
 			//else if (artifact_p(o_ptr) && cfg.anti_arts_pickup)
 			{
-				if (o_ptr->level == 0) msg_print(Ind, "You cannot pick up a zero-level artifact that you don't own.");
-				else msg_format(Ind, "You must be level %d or higher to pick up that artifact!", o_ptr->level);
+				if (o_ptr->level == 0) msg_print(Ind, "You cannot pick up a zero-level legendary item that you don't own.");
+				else msg_format(Ind, "You must be level %d or higher to pick up that legendary item!", o_ptr->level);
 				if (!is_admin(p_ptr)) return;
 			}
 			else if (o_ptr->tval == TV_JUNK && o_ptr->sval == SV_GLASS_SHARD) {
@@ -2441,7 +2441,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 			//note: 'pick_one' is not implemented here!
 			int slot = INVEN_AMMO, num = o_ptr->number;
 
-			msg_print(Ind, "You add the ammo to your quiver.");
+			msg_print(Ind, "You add the power pack to your power pack slot.");
 
 			/* Check whether this item was requested by an item-retrieval quest */
 			if (p_ptr->quest_any_r_within_target) quest_check_goal_r(Ind, o_ptr);
@@ -2490,7 +2490,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 
 			object_flags(o_ptr, &f1, &f2, &f3, &f4, &f5, &f6, &esp);
 
-			msg_print(Ind, "You put the ammo into your quiver.");
+			msg_print(Ind, "You put the power pack into your power pack slot.");
 
 			o_ptr->marked = 0;
 			o_ptr->marked2 = ITEM_REMOVAL_NORMAL;
@@ -2577,7 +2577,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 			int slot = INVEN_BOW;
 
 			object_flags(o_ptr, &f1, &f2, &f3, &f4, &f5, &f6, &esp);
-			msg_print(Ind, "You ready the boomerang.");
+			msg_print(Ind, "You ready the returning disc.");
 
 			o_ptr->marked = 0;
 			o_ptr->marked2 = ITEM_REMOVAL_NORMAL;
@@ -2721,7 +2721,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 		/* Actually ensure that there is at least one slot left in case we filled the whole inventory with CURSE_NO_DROP items */
 		if (try_pickup && pick_some == -1 && !inven_carry_cursed_okay(Ind, o_ptr, 0x0)) {
 			/* Give a somewhat misleading message, to not spoil him that he actually was protected */
-			msg_print(Ind, "A divine force stops you from picking up that item!");
+			msg_print(Ind, "A mighty force stops you from picking up that item!");
 			s_printf("NO_PICKUP_CURSE_NO_DROP: Player '%s', item '%s'.\n", p_ptr->name, o_name);
 			Send_floor(Ind, o_ptr->tval);
 
@@ -3058,7 +3058,7 @@ s_printf("bugtracking: name1=%d, owner=%d(%s), carrier=%d, p-id=%d(%s)\n", o_ptr
 #if 0 /* Maybe spammy/unnecessary */
 #ifdef SI_WRAPPING_SKILL
 					if (o_ptr->sval == SV_SI_MDEVP_WRAPPING && p_ptr->newbie_hints && get_skill(p_ptr, SKILL_DEVICE) < SI_WRAPPING_SKILL && get_skill(p_ptr, SKILL_TRAPPING) < SI_WRAPPING_SKILL)
-						msg_format(Ind, "\377yYou need %d in 'Magic Device' or 'Trapping' skill to use antistatic wrappings!", SI_WRAPPING_SKILL);
+						msg_format(Ind, "\377yYou need %d in 'Gadget' or 'Trapping' skill to use antistatic wrappings!", SI_WRAPPING_SKILL);
 #endif
 #endif
 				}
@@ -3722,7 +3722,7 @@ static void py_attack_player(int Ind, int y, int x, byte old) {
 							//msg_format(Ind, "~\377s%s\377w~", Rumor);
 							case 0: msg_print(Ind, "'Break their backs!'"); break;
 							case 1: msg_print(Ind, "'KILL! MAIM! BURN!'"); break;
-							case 2: msg_print(Ind, "'Blood for the Blood god!'"); break;
+							case 2: msg_print(Ind, "'Blood for the Rancor!'"); break;
 							case 3: msg_print(Ind, "'Skulls for the Skull Throne!'"); break;
 							}
 						}
@@ -7015,7 +7015,7 @@ void py_touch_zap_player(int Ind, int Ind2) {
 #ifdef USE_SOUND_2010
 		sound(Ind, "am_field", NULL, SFX_TYPE_MISC, FALSE);
 #endif
-		msg_format(Ind, "\377%cYour anti-magic field disrupts your aura%s.", COLOUR_AM_OWN, auras_failed == 1 ? "" : "s");
+		msg_format(Ind, "\377%cYour Force resistance field disrupts your aura%s.", COLOUR_AM_OWN, auras_failed == 1 ? "" : "s");
 	}
 }
 
@@ -7046,12 +7046,12 @@ void do_nazgul(int Ind, int *k, monster_race *r_ptr, int slot) {
 	if (!o_ptr) {
 		/* Martial arts or bare-handed attacks */
 		if (!(f1 & (TR1_SLAY_EVIL | TR1_SLAY_UNDEAD | TR1_KILL_UNDEAD))) {
-			msg_print(Ind, "The Ringwraith is IMPERVIOUS to your mundane strikes.");
+			msg_print(Ind, "The lieutenant shrugs off your blows.");
 			*k = 0;
 		}
 	} else if ((!o_ptr->name2) && (!artifact_p(o_ptr))) {
 		if (!(f1 & (TR1_SLAY_EVIL | TR1_SLAY_UNDEAD | TR1_KILL_UNDEAD))) {
-			msg_print(Ind, "The Ringwraith is IMPERVIOUS to the mundane weapon.");
+			msg_print(Ind, "The lieutenant shrugs off that ordinary weapon.");
 			*k = 0;
 		}
 
@@ -7073,7 +7073,7 @@ void do_nazgul(int Ind, int *k, monster_race *r_ptr, int slot) {
 	} else if (like_artifact_p(o_ptr)) {
 		if (!(f1 & (TR1_SLAY_EVIL | TR1_SLAY_UNDEAD | TR1_KILL_UNDEAD))
 		    && !(f4 & TR4_BLACK_BREATH)) { /* there are no (pseudo)artifact Morgul weapons atm, but anyway.. */
-			msg_print(Ind, "The Ringwraith is IMPERVIOUS to the mundane weapon.");
+			msg_print(Ind, "The lieutenant shrugs off that ordinary weapon.");
 			*k = 0;
 		}
 
@@ -7101,7 +7101,7 @@ void do_nazgul(int Ind, int *k, monster_race *r_ptr, int slot) {
 	} else if (o_ptr->name2) {
 		if (!(f1 & (TR1_SLAY_EVIL | TR1_SLAY_UNDEAD | TR1_KILL_UNDEAD))
 		    && !(f4 & TR4_BLACK_BREATH)) { /* :-O for Morgul weapons */
-			msg_print(Ind, "The Ringwraith is IMPERVIOUS to the mundane weapon.");
+			msg_print(Ind, "The lieutenant shrugs off that ordinary weapon.");
 			*k = 0;
 		}
 
@@ -7159,8 +7159,8 @@ void set_black_breath(int Ind, int cause) {
 	}
 
 	if (!p_ptr->black_breath) {
-		msg_print(Ind, "\376\377DYour foe calls upon your soul!");
-		msg_print(Ind, "\376\377DYou feel the Black Breath slowly draining you of life...");
+		msg_print(Ind, "\376\377DYour foe calls upon your mind!");
+		msg_print(Ind, "\376\377DYou feel the Wasting sickness slowly draining you of life...");
 		p_ptr->black_breath = 1;
 	}
 }
@@ -7489,7 +7489,7 @@ static void moved_player(int Ind, player_type *p_ptr, cave_type **zcave, int ox,
 			    ((WPOS_IRONDEEPDIVE_Z > 0 && (c_ptr->feat == FEAT_LESS || c_ptr->feat == FEAT_WAY_LESS)) ||
 			    (WPOS_IRONDEEPDIVE_Z < 0 && (c_ptr->feat == FEAT_MORE || c_ptr->feat == FEAT_WAY_MORE)))) {
 				msg_print(Ind, "\374\377oWARNING: \377yThe dark grey staircase indicates an 'Ironman' dungeon,");
-				msg_print(Ind, "\374\377y         this particular one being the 'Ironman Deep Dive Challenge'!");
+				msg_print(Ind, "\374\377y         this particular one being the 'Endless Descent'!");
 				if (p_ptr->mode & MODE_DED_IDDC)
 					msg_print(Ind, "\374\377y         If you enter, you cannot escape until you make it to the bottom!");
 				else
@@ -7502,7 +7502,7 @@ static void moved_player(int Ind, player_type *p_ptr, cave_type **zcave, int ox,
 			    && ((hallsofmandos_wpos_z > 0 && (c_ptr->feat == FEAT_LESS || c_ptr->feat == FEAT_WAY_LESS)) ||
 			    (hallsofmandos_wpos_z < 0 && (c_ptr->feat == FEAT_MORE || c_ptr->feat == FEAT_WAY_MORE)))) {
 				msg_print(Ind, "\374\377oWARNING: \377yThe dark grey staircase indicates an 'Ironman' dungeon,");
-				msg_print(Ind, "\374\377y         this particular one being the otherworldly Halls of Mandos!");
+				msg_print(Ind, "\374\377y         this particular one being the otherworldly Old Arena!");
 				msg_print(Ind, "\374\377y         If you enter, you cannot escape until you make it to the bottom!");
 				s_printf("warning_staircase_mandos: %s\n", p_ptr->name);
 				p_ptr->warning_staircase_mandos = 1;
@@ -7511,19 +7511,19 @@ static void moved_player(int Ind, player_type *p_ptr, cave_type **zcave, int ox,
 				if (d_ptr->flags2 & DF2_IRON) {
 					msg_print(Ind, "\374\377oWARNING: \377yThe dark grey staircase indicates an 'Ironman' dungeon!");
 					msg_print(Ind, "\374\377y         That means that you cannot escape until you reach the bottom and");
-					msg_print(Ind, "\374\377y         read a scroll of word-of-recall there! Also, death is \377opermanent\377y!");
+					msg_print(Ind, "\374\377y         read a datachip of word-of-recall there! Also, death is \377opermanent\377y!");
 					s_printf("warning_staircase_oneway(iron): %s\n", p_ptr->name);
 					p_ptr->warning_staircase_oneway = 1;
 				} else if (d_ptr->flags1 & DF1_NO_UP) {
 					msg_print(Ind, "\374\377oWARNING: \377yThe orange staircase indicates a 'No-up' dungeon!");
 					msg_print(Ind, "\374\377y         That means that you cannot take a staircase back up. You can");
-					msg_print(Ind, "\374\377y         only escape by reading a scroll of word-of-recall!");
+					msg_print(Ind, "\374\377y         only escape by reading a datachip of word-of-recall!");
 					s_printf("warning_staircase_oneway(no_up): %s\n", p_ptr->name);
 					p_ptr->warning_staircase_oneway = 1;
 				} else if (d_ptr->flags1 & DF1_FORCE_DOWN) {
 					msg_print(Ind, "\374\377oWARNING: \377yThe light red staircase indicates a 'Force-down' dungeon!");
 					msg_print(Ind, "\374\377y         That means that you cannot escape until you reach the bottom and");
-					msg_print(Ind, "\374\377y         read a scroll of word-of-recall there!");
+					msg_print(Ind, "\374\377y         read a datachip of word-of-recall there!");
 					s_printf("warning_staircase_oneway(force_down): %s\n", p_ptr->name);
 					p_ptr->warning_staircase_oneway = 1;
 				}
@@ -7532,7 +7532,7 @@ static void moved_player(int Ind, player_type *p_ptr, cave_type **zcave, int ox,
 	}
 
 	if (!p_ptr->warning_voidjumpgate && c_ptr->feat == FEAT_BETWEEN) {
-		msg_print(Ind, "\374\377yHINT: You found a void jump gate. You may press '\377o>\377y' to teleport!");
+		msg_print(Ind, "\374\377yHINT: You found a shortcut tunnel. You may press '\377o>\377y' to move!");
 		s_printf("warning_voidjumpgate: %s\n", p_ptr->name);
 		//p_ptr->warning_voidjumpgate = 1;
 	}
@@ -8125,7 +8125,7 @@ void move_player(int Ind, int dir, int do_pickup, char *consume_full_energy) {
 					return;
 				}
 				if (p_ptr->tim_wraith || p_ptr->ghost) msg_print(Ind, "You pass through the house wall.");
-				else msg_print(Ind, "You swiftly change into vampiric mist to pass through the house wall."); /* Vampire race QoL */
+				else msg_print(Ind, "You swiftly change into life-draining mist to pass through the house wall."); /* Vampire race QoL */
 				my_home = TRUE;
 			}
 		}
@@ -8366,7 +8366,7 @@ void move_player(int Ind, int dir, int do_pickup, char *consume_full_energy) {
 		    (cs_ptr = GetCS(c_ptr, CS_SHOP)) && cs_ptr->sc.omni == 3) {
 #ifdef PROHIBIT_GHOST_TRAVEL /* disallow ghost-travelling to other towns? */
 			if (!(p_ptr->wild_map[(p_ptr->wpos.wx + p_ptr->wpos.wy * MAX_WILD_X) / 8] & (1U << ((p_ptr->wpos.wx + p_ptr->wpos.wy * MAX_WILD_X) % 8))))
-				msg_print(Ind, "\377rThe temple priest turns you away!");
+				msg_print(Ind, "\377rThe medic turns you away!");
 			else
 #endif
 			{
@@ -8384,7 +8384,7 @@ void move_player(int Ind, int dir, int do_pickup, char *consume_full_energy) {
 #else
 					int i = 300 + (p_ptr->lev * p_ptr->lev * p_ptr->lev) / 4 + p_ptr->lev * 15;
 #endif
-					msg_format(Ind, "The temple priest gives you %d gold pieces for your revival!", i);
+					msg_format(Ind, "The medic gives you %d credits for your revival!", i);
 					gain_au(Ind, i, FALSE, FALSE);
 				}
 			}

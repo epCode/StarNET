@@ -294,7 +294,7 @@ static void arena_comm(int cmd) {
 			clear_bldg(5,19);
 			prt("               Arena Victor!", 5, 0);
 			prt("Congratulations!  You have defeated all before you.", 7, 0);
-			prt("For that, receive the prize: 10,000 gold pieces", 8, 0);
+			prt("For that, receive the prize: 10,000 credits", 8, 0);
 			prt("",10,0);
 			prt("", 11, 0);
 
@@ -385,7 +385,7 @@ static void display_fruit(int Ind, int row, int col, int fruit) {
 		Send_store_special_str(Ind, row + 5, col, TERM_SLATE, "   ##   ");
 		Send_store_special_str(Ind, row + 6, col, TERM_UMBER, " ###### ");
 		Send_store_special_str(Ind, row + 7, col, TERM_UMBER, "   ##   ");
-		Send_store_special_str(Ind, row + 9, col, TERM_SLATE, "[SWORD ]");
+		Send_store_special_str(Ind, row + 9, col, TERM_SLATE, "[BLADE ]");
 		break;
 
 	case 4: /* shield */
@@ -577,14 +577,14 @@ static bool gamble_comm(int Ind, int cmd, int gold) {
 	wager = gold;
 
 	if (wager > p_ptr->au) {
-		msg_print(Ind, "Hey! You don't have the gold - get out of here!");
+		msg_print(Ind, "Hey! You don't have the credits - get out of here!");
 		store_kick(Ind, FALSE);
 		return(FALSE);
 	} else if (wager > maxbet) {
-		msg_format(Ind, "I'll take %d Au of that. Keep the rest.", maxbet);
+		msg_format(Ind, "I'll take %d cr of that. Keep the rest.", maxbet);
 		wager = maxbet;
 	} else if (wager < 1) {
-		msg_print(Ind, "Ok, we'll start with 1 Au.");
+		msg_print(Ind, "Ok, we'll start with 1 cr.");
 		wager = 1;
 	}
 
@@ -868,7 +868,7 @@ void casino_result(int Ind, bool win) {
 #endif
 		/* hack: prevent s32b overflow */
 		if (PY_MAX_GOLD - (p_ptr->casino_odds * p_ptr->casino_wager) < p_ptr->au) {
-			msg_format(Ind, "\377oYou won! But you cannot carry more than %d gold!", PY_MAX_GOLD);
+			msg_format(Ind, "\377oYou won! But you cannot carry more than %d credits!", PY_MAX_GOLD);
 		} else {
 			p_ptr->au = p_ptr->au + (p_ptr->casino_odds * p_ptr->casino_wager);
 #ifdef USE_SOUND_2010
@@ -879,12 +879,12 @@ void casino_result(int Ind, bool win) {
 				msg_print(Ind, "You gain a tiny bit of experience from gambling.");
 				gain_exp(Ind, 1);
 			}
-			if (p_ptr->casino_odds) msg_format(Ind, "\377GYou won %d Au! (Payoff: %d)", p_ptr->casino_odds * p_ptr->casino_wager, p_ptr->casino_odds);
-			else msg_format(Ind, "\377GYou won and got your wager of %d Au back.", p_ptr->casino_wager);
+			if (p_ptr->casino_odds) msg_format(Ind, "\377GYou won %d cr! (Payoff: %d)", p_ptr->casino_odds * p_ptr->casino_wager, p_ptr->casino_odds);
+			else msg_format(Ind, "\377GYou won and got your wager of %d cr back.", p_ptr->casino_wager);
 		}
 	} else {
 		p_ptr->au -= p_ptr->casino_wager;
-		msg_format(Ind, "\377sYou lost your wager of %d Au.", p_ptr->casino_wager);
+		msg_format(Ind, "\377sYou lost your wager of %d cr.", p_ptr->casino_wager);
 #ifdef USE_SOUND_2010
 		sound(Ind, "casino_lose", NULL, SFX_TYPE_MISC, FALSE);
 #endif
@@ -920,7 +920,7 @@ static bool inn_comm(int Ind, int cmd) {
 			sound(Ind, "store_food_and_drink", NULL, SFX_TYPE_MISC, FALSE);
 #endif
 		} else {
-			msg_print(Ind, "You're a vampire and I don't have any food for you!");
+			msg_print(Ind, "You're a hunter droid and I don't have any food for you!");
 			return(FALSE);
 		}
 
@@ -1050,7 +1050,7 @@ static void share_gold(void) {
 
 	if (!gain_au(Ind, i, FALSE, FALSE)) return;
 
-	msg_format("You collect %d gold pieces", i);
+	msg_format("You collect %d credits", i);
 	msg_print(NULL);
 }
 
@@ -1189,34 +1189,34 @@ static void compare_weapon_aux1(object_type *o_ptr, int col, int r) {
 		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_HURT, FLAT_HURT_BONUS, "Animals:",
 		                    f1, f2, f3, TERM_YELLOW);
 	if (f1 & (TR1_SLAY_ORC))
-		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Orcs:",
+		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Tuskens:",
 		                    f1, f2, f3, TERM_YELLOW);
 	if (f1 & (TR1_SLAY_TROLL))
-		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Trolls:",
+		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Gamorreans:",
 		                    f1, f2, f3, TERM_YELLOW);
 	if (f1 & (TR1_SLAY_GIANT))
 		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Giants:",
 		                    f1, f2, f3, TERM_YELLOW);
 	if (f1 & (TR1_SLAY_EVIL))
-		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_HURT, FLAT_HURT_BONUS, "Evil:",
+		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_HURT, FLAT_HURT_BONUS, "Villains:",
 		                    f1, f2, f3, TERM_YELLOW);
 	if (f1 & (TR1_KILL_UNDEAD))
-		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_KILL, FLAT_KILL_BONUS, "Undead:",
+		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_KILL, FLAT_KILL_BONUS, "Droids:",
 		                    f1, f2, f3, TERM_YELLOW);
 	else if (f1 & (TR1_SLAY_UNDEAD))
-		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Undead:",
+		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Droids:",
 		                    f1, f2, f3, TERM_YELLOW);
 	if (f1 & (TR1_KILL_DEMON))
-		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_KILL, FLAT_KILL_BONUS, "Demons:",
+		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_KILL, FLAT_KILL_BONUS, "Imperials:",
 		                    f1, f2, f3, TERM_YELLOW);
 	else if (f1 & (TR1_SLAY_DEMON))
-		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Demons:",
+		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Imperials:",
 		                    f1, f2, f3, TERM_YELLOW);
 	if (f1 & (TR1_KILL_DRAGON))
-		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_KILL, FLAT_KILL_BONUS, "Dragons:",
+		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_KILL, FLAT_KILL_BONUS, "Krayts:",
 		                    f1, f2, f3, TERM_YELLOW);
 	else if (f1 & (TR1_SLAY_DRAGON))
-		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Dragons:",
+		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_SLAY, FLAT_SLAY_BONUS, "Krayts:",
 		                    f1, f2, f3, TERM_YELLOW);
 	if (f1 & (TR1_BRAND_ACID))
 		compare_weapon_aux2(o_ptr, p_ptr->num_blow, r++, col, FACTOR_BRAND, FLAT_BRAND_BONUS, "Acid:",
@@ -1383,7 +1383,7 @@ static bool fix_item(int Ind, int istart, int iend, int ispecific, bool iac, int
 
 #if 0
 	if (maxenchant <= 15) msg_format(Ind, "  Based on your skill, we can improve up to +%d", maxenchant);
-	else msg_format(Ind, "  Based on your skill, we can improve up to +%d (+15 for ammunition)", maxenchant);
+	else msg_format(Ind, "  Based on your skill, we can improve up to +%d (+15 for power packs)", maxenchant);
 #endif
 
 	for (i = istart; i <= iend; i++) {
@@ -1423,7 +1423,7 @@ static bool fix_item(int Ind, int istart, int iend, int ispecific, bool iac, int
 			if (o_ptr->to_a >= maxenchant_eff) continue;
 			o_ptr->to_a = maxenchant_eff;
 			if (o_ptr->level < maxenchant_eff) o_ptr->level = maxenchant_eff;
-			msg_format(Ind, "Your %s has been enchanted to [+%d].", tmp_str, maxenchant_eff);
+			msg_format(Ind, "Your %s has been modified to [+%d].", tmp_str, maxenchant_eff);
 			break;
 		} else {
 			if (!is_weapon(o_ptr->tval) && !is_ammo(o_ptr->tval)) continue;
@@ -1431,7 +1431,7 @@ static bool fix_item(int Ind, int istart, int iend, int ispecific, bool iac, int
 			if (o_ptr->to_h < maxenchant_eff) o_ptr->to_h = maxenchant_eff;
 			if (o_ptr->to_d < maxenchant_eff) o_ptr->to_d = maxenchant_eff;
 			if (o_ptr->level < maxenchant_eff) o_ptr->level = maxenchant_eff;
-			msg_format(Ind, "Your %s %s been enchanted to (+%d,+%d).",
+			msg_format(Ind, "Your %s %s been modified to (+%d,+%d).",
 			    tmp_str, o_ptr->number == 1 ? "has" : "have", o_ptr->to_h, o_ptr->to_d);
 			break;
 		}
@@ -1549,7 +1549,7 @@ static bool repair_item(int Ind, int i, bool iac, u16b flags) {
 			if (t != 1 && t != 3) {
 				msg_print(Ind, "\374'Hmm, this broken sword seems special..");
 				msg_print(Ind, "\374 I have to admit it is beyond my abilities to repair this item!");
-				msg_print(Ind, "\374 You might try to seek out a famed elven smith in one of their cities.'");
+				msg_print(Ind, "\374 You might try to find a famous Togruta smith in one of their cities.'");
 				return(FALSE);
 			}
 
@@ -1558,14 +1558,14 @@ static bool repair_item(int Ind, int i, bool iac, u16b flags) {
 			if (!strstr(ow_name + ot_ptr->name, "Elf)")) {
 				msg_print(Ind, "\374'Hmm, I must admit it is beyond my ability to repair this sword.");
 				msg_print(Ind, "\374 But fret not, you have come to the right place!");
-				msg_print(Ind, "\374 Just wait for an elven smith I share shifts with, to look at this.'");
+				msg_print(Ind, "\374 Just wait for a Togruta smith I share shifts with, to look at this.'");
 				return(FALSE);
 			}
 
 			msg_print(Ind, "'That is a quite special broken sword you have there!'");
 
 			/* Cost should be the a_info.txt cost diff between those two! [70000] */
-			Send_request_cfr(Ind, RID_REPAIR_WEAPON, format("'That'll cost %d Au to repair, accept?'", a_info[ART_ANDURIL].cost - a_info[ART_NARSIL].cost), 0);
+			Send_request_cfr(Ind, RID_REPAIR_WEAPON, format("'That'll cost %d cr to repair, accept?'", a_info[ART_ANDURIL].cost - a_info[ART_NARSIL].cost), 0);
 			p_ptr->request_extra = i + 1;
 			return(TRUE);
 		}
@@ -1593,7 +1593,7 @@ static bool repair_item(int Ind, int i, bool iac, u16b flags) {
 
 	/* Artifacts cannot be repaired. */
 	if (artifact_p(o_ptr)) {
-		msg_print(Ind, "'Sorry, but artifacts cannot be repaired.'");
+		msg_print(Ind, "'Sorry, but legendary items cannot be repaired.'");
 		return(FALSE);
 	}
 
@@ -1608,14 +1608,14 @@ static bool repair_item(int Ind, int i, bool iac, u16b flags) {
 
 	/* No easy fix for nothingness/morgul items */
 	if (cursed_p(o_ptr)) {
-		msg_print(Ind, "'Cursed items cannot be repaired!'");
+		msg_print(Ind, "'Sabotaged items cannot be repaired!'");
 		return(FALSE);
 	}
 
 	object_desc(Ind, tmp_str, o_ptr, FALSE, 1);
 
-	if (iac) Send_request_cfr(Ind, RID_REPAIR_ARMOUR, format("'That'll cost %d Au to repair, accept?'", cost), 0);
-	else Send_request_cfr(Ind, RID_REPAIR_WEAPON, format("'That'll cost %d Au to repair, accept?'", cost), 0);
+	if (iac) Send_request_cfr(Ind, RID_REPAIR_ARMOUR, format("'That'll cost %d cr to repair, accept?'", cost), 0);
+	else Send_request_cfr(Ind, RID_REPAIR_WEAPON, format("'That'll cost %d cr to repair, accept?'", cost), 0);
 	p_ptr->request_extra = i + 1;
 	return(TRUE);
 }
@@ -1742,7 +1742,7 @@ bool repair_item_aux(int Ind, int i, bool iac) {
 
 	/* Artifacts cannot be repaired. */
 	if (artifact_p(o_ptr)) {
-		msg_print(Ind, "'Sorry, but artifacts cannot be repaired.'");
+		msg_print(Ind, "'Sorry, but legendary items cannot be repaired.'");
 		return(FALSE);
 	}
 
@@ -1757,7 +1757,7 @@ bool repair_item_aux(int Ind, int i, bool iac) {
 
 	/* No easy fix for nothingness/morgul items */
 	if (cursed_p(o_ptr)) {
-		msg_print(Ind, "'Cursed items cannot be repaired!'");
+		msg_print(Ind, "'Sabotaged items cannot be repaired!'");
 		return(FALSE);
 	}
 
@@ -1919,7 +1919,7 @@ static void sell_corpses(void) {
 			sound(Ind, "pickup_gold", NULL, SFX_TYPE_MISC, FALSE);
 #endif
 
-			msg_format("Sold for %d gold pieces.", value);
+			msg_format("Sold for %d credits.", value);
 			msg_print(NULL);
 
 			/* Increase the number of collected bounties */
@@ -2192,7 +2192,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 
 	/* check gold */
 	if (bcost > p_ptr->au) {
-		msg_print(Ind, "You do not have the gold!");
+		msg_print(Ind, "You do not have the credits!");
 //		msg_print(NULL);
 		return(FALSE);
 	}
@@ -2385,7 +2385,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 			set_cut(Ind, 0, 0);
 			set_stun(Ind, 0);
 			if (p_ptr->black_breath == 1) {
-				msg_print(Ind, "The hold of the Black Breath on you is broken!");
+				msg_print(Ind, "The hold of the Wasting sickness on you is broken!");
 				p_ptr->black_breath = FALSE;
 			}
 			paid = TRUE;
@@ -2496,7 +2496,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 					object_known(q_ptr);
 					drop_near(TRUE, 0, q_ptr, -1, py, px);
 				}
-				else msg_print(Ind, "You do not have the gold!");
+				else msg_print(Ind, "You do not have the credits!");
 			}
 			break;
 		case BACT_COMEBACKTIME:
@@ -2511,7 +2511,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 				if (p_ptr->chp <= 0) p_ptr->chp = 1;
 			} else {
 				msg_print(Ind, "Hum .. you are NOT a DragonRider, "
-						"you need a dragon to go between!");
+						"you need a krayt dragon to go between!");
 			}
 			break;
 #endif	// 0
@@ -2544,7 +2544,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 				/* Window stuff */
 				p_ptr->window |= (PW_INVEN | PW_EQUIP | PW_PLAYER);
 			}
-			if (paid) msg_print(Ind, "You are polymorphed back to normal form!");
+			if (paid) msg_print(Ind, "You are disguised back to normal form!");
 			break;
 #if 1
 		case BACT_VIEW_BOUNTIES:
@@ -2628,7 +2628,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 			if (req > 100000) req = 100000;
 
 			if (PY_MAX_GOLD - req < p_ptr->loan) {
-				msg_format(Ind, "\377yYou cannot have a greater loan than %d gold!", PY_MAX_GOLD);
+				msg_format(Ind, "\377yYou cannot have a greater loan than %d credits!", PY_MAX_GOLD);
 				break;
 			}
 
@@ -2637,7 +2637,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 			p_ptr->loan += req;
 			p_ptr->loan_time += req;
 
-			msg_format(Ind, "You receive %i gold pieces", req);
+			msg_format(Ind, "You receive %i credits", req);
 #ifdef USE_SOUND_2010
 			sound(Ind, "pickup_gold", NULL, SFX_TYPE_MISC, FALSE);
 #endif
@@ -2662,7 +2662,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 
 			if (!p_ptr->loan) p_ptr->loan_time = 0;
 
-			msg_format(Ind, "You pay back %i gold pieces", req);
+			msg_format(Ind, "You pay back %i credits", req);
 #ifdef USE_SOUND_2010
 			sound(Ind, "drop_gold", NULL, SFX_TYPE_MISC, FALSE);
 #endif
@@ -2677,7 +2677,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 
 			/* hack: prevent s32b overflow */
 			if (PY_MAX_GOLD - gold < p_ptr->balance) {
-				msg_format(Ind, "\377yYou cannot deposit more than %d gold!", PY_MAX_GOLD);
+				msg_format(Ind, "\377yYou cannot deposit more than %d credits!", PY_MAX_GOLD);
 				break;
 			}
 
@@ -2687,7 +2687,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 			sound(Ind, "drop_gold", NULL, SFX_TYPE_COMMAND, FALSE);
 #endif
 
-			msg_format(Ind, "You deposit %i gold pieces.", gold);
+			msg_format(Ind, "You deposit %i credits.", gold);
 			s_printf("Deposit: %s - %d Au.\n", p_ptr->name, gold);
 
 			paid = TRUE;
@@ -2698,7 +2698,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 
 			/* hack: prevent s32b overflow */
 			if (PY_MAX_GOLD - gold < p_ptr->au) {
-				msg_format(Ind, "\377yYou cannot carry more than %d gold!", PY_MAX_GOLD);
+				msg_format(Ind, "\377yYou cannot carry more than %d credits!", PY_MAX_GOLD);
 				break;
 			}
 
@@ -2708,7 +2708,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 			sound(Ind, "pickup_gold", NULL, SFX_TYPE_COMMAND, FALSE);
 #endif
 
-			msg_format(Ind, "You withdraw %i gold pieces.", gold);
+			msg_format(Ind, "You withdraw %i credits.", gold);
 			s_printf("Withdraw: %s - %d Au.\n", p_ptr->name, gold);
 
 			paid = TRUE;
@@ -2743,19 +2743,19 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 			if (p_ptr->mode & MODE_EVERLASTING) {
 				if (p_ptr->insta_res) {
 					p_ptr->insta_res = FALSE;
-					msg_print(Ind, "\377rYou decide that you do not require the Instant Resurrection service!");
+					msg_print(Ind, "\377rYou decide that you do not require the Instant Revival service!");
 				} else {
 					//int instant_res_cost = p_ptr->lev * p_ptr->lev * 10 + 10;
 
 					p_ptr->insta_res = TRUE;
-					msg_print(Ind, "\377GYou engage the Instant Resurrection service.");
+					msg_print(Ind, "\377GYou engage the Instant Revival service.");
 					//msg_format(Ind, "(At depth %d it would cost \377%c%d\377- Au.)", p_ptr->lev, (instant_res_cost > p_ptr->au + p_ptr->balance) ? 'R' : 'w', instant_res_cost);
 				}
 			} else {
-				msg_print(Ind, "\377oInstant Resurrection is only available to everlasting characters.");
+				msg_print(Ind, "\377oInstant Revival is only available to everlasting characters.");
 			}
 #else
-			msg_print(Ind, "\377oInstant Resurrection has not been enabled on this server.");
+			msg_print(Ind, "\377oInstant Revival has not been enabled on this server.");
 #endif
 			break;
 		case BACT_LOOK_AROUND:
@@ -2778,7 +2778,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 				msg_print(Ind, "You need an up-to-date client to rename a guild.");
 				break;
 			}
-			Send_request_cfr(Ind, RID_GUILD_RENAME, format("Renaming your guild costs %d Au. Are you sure?", GUILD_PRICE), 2);
+			Send_request_cfr(Ind, RID_GUILD_RENAME, format("Renaming your guild costs %d cr. Are you sure?", GUILD_PRICE), 2);
 			break;
 #if 1
 		case BACT_STATIC:
@@ -2913,7 +2913,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 				msg_print(Ind, "You need an up-to-date client to donate.");
 				break;
 			}
-			Send_request_amt(Ind, RID_SR_DONATE, "Donate how much gold to the temple? ", p_ptr->au);
+			Send_request_amt(Ind, RID_SR_DONATE, "Donate how many credits to the med clinic? ", p_ptr->au);
 			break;
 #endif
 #ifdef ENABLE_ITEM_ORDER
@@ -2923,7 +2923,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 				break;
 			}
 			if (is_bookstore(p_ptr->store_num))
-				Send_request_str(Ind, RID_ITEM_ORDER, "Which item or spell would you like to order? (Or \"cancel\") ", "");
+				Send_request_str(Ind, RID_ITEM_ORDER, "Which item or power would you like to order? (Or \"cancel\") ", "");
 			else
 				Send_request_str(Ind, RID_ITEM_ORDER, "Which item would you like to order? (Or \"cancel\") ", "");
 			break;
@@ -2979,14 +2979,14 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 			p_ptr->mail_fee = fee;
 			p_ptr->mail_xfee = 0;
 			Send_request_cfr(Ind, bact == BACT_SEND_ITEM ? RID_SEND_ITEM : RID_SEND_ITEM_PAY,
-			    format("The fee for sending this item is %d Au, accept?", fee), 2);
+			    format("The fee for sending this item is %d cr, accept?", fee), 2);
 			break; }
 		case BACT_SEND_GOLD: {
 			int i;
 			u32b fee;
 
 			if (is_older_than(&p_ptr->version, 4, 4, 6, 2, 0, 0)) {
-				msg_print(Ind, "\377oYou need an up-to-date client to send gold.");
+				msg_print(Ind, "\377oYou need an up-to-date client to send credits.");
 				break;
 			}
 
@@ -3012,7 +3012,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 			p_ptr->mail_gold = gold;
 			p_ptr->mail_fee = fee;
 			p_ptr->mail_xfee = 0;
-			Send_request_cfr(Ind, RID_SEND_GOLD, format("The fee for sending %d Au is %d Au, accept?", gold, fee), 2);
+			Send_request_cfr(Ind, RID_SEND_GOLD, format("The fee for sending %d cr is %d cr, accept?", gold, fee), 2);
 			break; }
 #endif
 		case BACT_REPAIR_WEAPON:
@@ -3032,22 +3032,22 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 				break;
 			}
 			if (p_ptr->mode & MODE_PVP) {
-				msg_print(Ind, "\377yThis spell does not work on PVP-mode characters.");
+				msg_print(Ind, "\377yThis power does not work on PVP-mode characters.");
 				break;
 			}
 			if (p_ptr->reskill_possible & RESKILL_F_RESET) {
-				msg_print(Ind, "\377yThis spell will never work twice on the same brain.");
+				msg_print(Ind, "\377yThis power will never work twice on the same brain.");
 				break;
 			}
 			if (p_ptr->max_plv != RESET_SKILL) {
-				msg_format(Ind, "\377yThis spell only works on minds that have freshly attained level %d.", RESET_SKILL);
+				msg_format(Ind, "\377yThis power only works on minds that have freshly attained level %d.", RESET_SKILL);
 				break;
 			}
 			if (bact == BACT_LOSE_MEMORIES_I)
 				Send_request_str(Ind, RID_LOSE_MEMORIES_I_SKILL, "Which skill do you wish to reset? ", "");
 			else {
 				if (p_ptr->au < RESET_SKILL_FEE) {
-					msg_format(Ind, "\377yYou need to carry %d Au to donate it for this advanced spell!", RESET_SKILL_FEE);
+					msg_format(Ind, "\377yYou need to carry %d cr to donate it for this advanced power!", RESET_SKILL_FEE);
 					break;
 				}
 				Send_request_str(Ind, RID_LOSE_MEMORIES_II_SKILL, "Which skill do you wish to reset? ", "");

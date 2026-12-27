@@ -422,7 +422,7 @@ void prt_gold(int gold) {
 
 		sprintf(tmp, "%10d", gold);
 		if (tmp[0] != ' ') put_str("$ ", ROW_GOLD, COL_GOLD);
-		else put_str("AU ", ROW_GOLD, COL_GOLD);
+		else put_str("CR ", ROW_GOLD, COL_GOLD);
 
 		c_put_str(gold != PY_MAX_GOLD ? TERM_L_GREEN : TERM_L_UMBER, tmp, ROW_GOLD, COL_GOLD + 2);
 	} else {
@@ -436,7 +436,7 @@ void prt_gold(int gold) {
 
 		/* Very large gold amount? Reduce AU to just $ to make room for 1 more digit */
 		if (tmp[2] != ' ') put_str("$ ", ROW_GOLD, COL_GOLD);
-		else put_str("AU ", ROW_GOLD, COL_GOLD);
+		else put_str("CR ", ROW_GOLD, COL_GOLD);
 
 		c_put_str(TERM_YELLOW, tmp, ROW_GOLD, COL_GOLD + 2); /* Make up for 10 -> 12 (and +1 for colour code, we skip the first one!) number size expansion for triplet-processing */
 	}
@@ -1253,7 +1253,7 @@ void prt_bpr_wraith(byte bpr, byte attr, cptr bpr_str) {
 
 	/* hack: display active wraithform indicator instead */
 	if (bpr_str[0]) c_put_str(attr, bpr_str, ROW_BPR, COL_BPR);
-	else if (bpr == 255) c_put_str(attr, "Wraith", ROW_BPR, COL_BPR);
+	else if (bpr == 255) c_put_str(attr, "Phase", ROW_BPR, COL_BPR);
 	else c_put_str(attr, format("%2d BpR", bpr), ROW_BPR, COL_BPR);
 
 	/* restore cursor position */
@@ -3710,7 +3710,7 @@ void display_player(int hist) {
 			desc = likert(p_ptr->skill_thn, 120, 0);
 			c_put_str(likert_color, desc, y_row3, 15);
 
-			put_str("Bows/Throw  :", y_row3 + 1, 1);
+			put_str("Blasters/Throw  :", y_row3 + 1, 1);
 			desc = likert(p_ptr->skill_thb, 120, 0);
 			c_put_str(likert_color, desc, y_row3 + 1, 15);
 
@@ -3735,7 +3735,7 @@ void display_player(int hist) {
 			desc = likert(p_ptr->skill_dis, 80, 100);
 			c_put_str(likert_color, desc, y_row3 + 2, 42);
 
-			put_str("Magic Device:", y_row3 + 3, 28);
+			put_str("Gadget:", y_row3 + 3, 28);
 			//desc = likert(p_ptr->skill_dev, 60, 0);
 			//desc = likert(p_ptr->skill_dev, 80, 0);
 			//about 161 is max mdev reachable atm (2014/07/24)
@@ -3804,7 +3804,7 @@ void display_player(int hist) {
 		} else {
 			prt_lnum("Exp to Adv.", exp_adv, y_row2 + 3, SECOND2_COL, TERM_L_GREEN);
 		}
-		prt_lnum("Gold (Au)  ", p_ptr->au, y_row2 + 4, SECOND2_COL, p_ptr->au < PY_MAX_GOLD ? TERM_L_GREEN : TERM_L_UMBER);
+		prt_lnum("Gold (cr)  ", p_ptr->au, y_row2 + 4, SECOND2_COL, p_ptr->au < PY_MAX_GOLD ? TERM_L_GREEN : TERM_L_UMBER);
 #ifndef NEW_COMPRESSED_DUMP_AC
  #ifdef HIDE_UNAVAILABLE_TRAIT
 		if (trait != 0)
@@ -3833,20 +3833,20 @@ void display_player(int hist) {
 			prt_num("Cur Hit Points ", p_ptr->chp, y_row2 + 1, 52, TERM_RED);
 
 		if (p_ptr->mmp == -9999) {
-			put_str("Max MP (Mana)          ", y_row2 + 2, 52);
+			put_str("Max MP (Energy)          ", y_row2 + 2, 52);
 			c_put_str(TERM_L_GREEN, "-", y_row2 + 2, 75);
 		} else
-			prt_num("Max MP (Mana)  ", p_ptr->mmp, y_row2 + 2, 52, TERM_L_GREEN);
+			prt_num("Max MP (Energy)  ", p_ptr->mmp, y_row2 + 2, 52, TERM_L_GREEN);
 
 		if (p_ptr->cmp == -9999) {
-			put_str("Cur MP (Mana)          ", y_row2 + 3, 52);
+			put_str("Cur MP (Energy)          ", y_row2 + 3, 52);
 			c_put_str(TERM_L_GREEN, "-", y_row2 + 3, 75);
 		} else if (p_ptr->cmp >= p_ptr->mmp)
-			prt_num("Cur MP (Mana)  ", p_ptr->cmp, y_row2 + 3, 52, TERM_L_GREEN);
+			prt_num("Cur MP (Energy)  ", p_ptr->cmp, y_row2 + 3, 52, TERM_L_GREEN);
 		else if (p_ptr->cmp > (p_ptr->mmp) / 10)
-			prt_num("Cur MP (Mana)  ", p_ptr->cmp, y_row2 + 3, 52, TERM_YELLOW);
+			prt_num("Cur MP (Energy)  ", p_ptr->cmp, y_row2 + 3, 52, TERM_YELLOW);
 		else
-			prt_num("Cur MP (Mana)  ", p_ptr->cmp, y_row2 + 3, 52, TERM_RED);
+			prt_num("Cur MP (Energy)  ", p_ptr->cmp, y_row2 + 3, 52, TERM_RED);
  #ifdef SHOW_SANITY
 		put_str("Cur Sanity", y_row2 + 4, 52);
 
@@ -3870,10 +3870,10 @@ void display_player(int hist) {
 		}
 
 		if (p_ptr->mmp == -9999) {
-			put_str("MP (Mana)", y_row2 + 1, 52);
+			put_str("MP (Energy)", y_row2 + 1, 52);
 			c_put_str(TERM_L_GREEN, "-", y_row2 + 1, 71);
 		} else {
-			prt_num("MP (Mana)      ", p_ptr->mmp, y_row2 + 1, 52, TERM_L_GREEN);
+			prt_num("MP (Energy)      ", p_ptr->mmp, y_row2 + 1, 52, TERM_L_GREEN);
 			c_put_str(TERM_L_GREEN, "/", y_row2 + 1, 71);
 			if (p_ptr->cmp >= p_ptr->mmp)
 				prt_num("", p_ptr->cmp, y_row2 + 1, 62, TERM_L_GREEN);
@@ -3905,7 +3905,7 @@ void display_player(int hist) {
 		/* Display 'WINNER' status */
 		put_str("Status", y_row2 + 4, 52);
 		if (p_ptr->chp < 0 || c_p_ptr->sanity_attr == TERM_RED) c_put_str(TERM_L_DARK, "        DEAD", y_row2 + 4, 64);
-		else if (p_ptr->ghost) c_put_str(TERM_RED, "Ghost (dead)", y_row2 + 4, 64);
+		else if (p_ptr->ghost) c_put_str(TERM_RED, "Med drone (dead)", y_row2 + 4, 64);
 		else if (p_ptr->total_winner) c_put_str(TERM_VIOLET, "***WINNER***", y_row2 + 4, 64);
 		else c_put_str(TERM_L_GREEN, "       Alive", y_row2 + 4, 64);
 #endif
@@ -4445,7 +4445,7 @@ void display_player(int hist) {
 			c_put_str(header_color[0][14], "Dise:", row++,  0);
 			c_put_str(header_color[0][15], "Watr:", row++,  0);
 			c_put_str(header_color[0][16], "Time:", row++,  0);
-			c_put_str(header_color[0][17], "Mana:", row++,  0);
+			c_put_str(header_color[0][17], "Energy:", row++,  0);
 			c_put_str(header_color[0][18], "Mind:", row++,  0);
 
 			row = 1;
@@ -4493,13 +4493,13 @@ void display_player(int hist) {
 			row = 1;
 			c_put_str(header_color[3][0], "Spid:", row++,  60);
 			c_put_str(header_color[3][1], "Anim:", row++,  60);
-			c_put_str(header_color[3][2], "Orcs:", row++,  60);
+			c_put_str(header_color[3][2], "Tuskens:", row++,  60);
 			c_put_str(header_color[3][3], "Trol:", row++,  60);
 			c_put_str(header_color[3][4], "Gian:", row++,  60);
 			c_put_str(header_color[3][5], "Drgn:", row++,  60);
 			c_put_str(header_color[3][6], "Demn:", row++,  60);
 			c_put_str(header_color[3][7], "Undd:", row++,  60);
-			c_put_str(header_color[3][8], "Evil:", row++,  60);
+			c_put_str(header_color[3][8], "Villains:", row++,  60);
 			c_put_str(header_color[3][9], "Dgri:", row++,  60);
 			c_put_str(header_color[3][10], "Good:", row++,  60);
 			c_put_str(header_color[3][11], "Nonl:", row++,  60);
@@ -5005,7 +5005,7 @@ void display_player(int hist) {
 			c_put_str_vert(header_color[0][14], "Dise", (row = (row + 1) % 6), ++col + x_offset);
 			c_put_str_vert(header_color[0][15], "Watr", (row = (row + 1) % 6), ++col + x_offset);
 			c_put_str_vert(header_color[0][16], "Time", (row = (row + 1) % 6), ++col + x_offset);
-			c_put_str_vert(header_color[0][17], "Mana", (row = (row + 1) % 6), ++col + x_offset);
+			c_put_str_vert(header_color[0][17], "Engy", (row = (row + 1) % 6), ++col + x_offset);
 			c_put_str_vert(header_color[0][18], "Mind", (row = (row + 1) % 6), ++col + x_offset);
 
 			c_put_str_vert(header_color[0][19 + 0], "Fear", (row = (row + 1) % 6), ++col + x_offset);

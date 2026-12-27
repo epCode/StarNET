@@ -810,7 +810,7 @@ void go_challenge(int Ind) {
 	   And making a new proposal accordingly. */
 	wager = wager_lvl[p_ptr->go_level / 2];
 	if (in_irondeepdive(&p_ptr->wpos)) wager /= 10; //anti-cheeze: shouldn't have a big advantage from knowing Go..
-	strcpy(challenge_req, format("Bet %d Au?", wager));
+	strcpy(challenge_req, format("Bet %d cr?", wager));
 	switch (p_ptr->go_level) {
 	case 0:
 		Send_store_special_str(Ind, 6, 3, TERM_ORANGE, "So you think you're any good at this huh?");
@@ -2415,7 +2415,7 @@ static void go_engine_move_result(int move_result) {
   #endif
  #endif
 					} else {
-						Send_store_special_str(Ind, 9, GO_BOARD_X + 13, TERM_ORANGE, "Holy.. you're not causing a draw");
+						Send_store_special_str(Ind, 9, GO_BOARD_X + 13, TERM_ORANGE, "Righteous.. you're not causing a draw");
 						Send_store_special_str(Ind, 10, GO_BOARD_X + 13, TERM_ORANGE, "on purpose, are you? Can you even");
 						Send_store_special_str(Ind, 11, GO_BOARD_X + 13, TERM_ORANGE, "do that?..");
 					}

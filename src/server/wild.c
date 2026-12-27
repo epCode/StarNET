@@ -4919,7 +4919,7 @@ void paint_house(int Ind, int x, int y, int k) {
 		return;
 	}
 	if (o_ptr->tval != TV_POTION && o_ptr->tval != TV_POTION2) { /* please don't waste POTION2 for this oO */
-		msg_print(Ind, "\377oThat inventory slot does not hold potions!");
+		msg_print(Ind, "\377oThat inventory slot does not hold stims!");
 		return;
 	}
 
@@ -5316,7 +5316,7 @@ void dunfound_reward(int Ind, dungeon_type *d_ptr) {
   #else /* Monetary reward */
 		reward = dam_roll(4000, 50);
    #ifndef DUNFOUND_REWARDS_MONEY_DROP /* Auto-pick it up? */
-		msg_format(Ind, "The Mathom House sends %d gold pieces to support your exploration efforts!", reward);
+		msg_format(Ind, "The Mathom House sends %d credits to support your exploration efforts!", reward);
 		(void)gain_au(Ind, reward, FALSE, FALSE);
    #else
 		invcopy(&forge, lookup_kind(TV_GOLD, 1));
@@ -5374,7 +5374,7 @@ void dunfound_reward(int Ind, dungeon_type *d_ptr) {
 	//reward = 55556 * (1 + 44 / (((dun_total_normal - dun_total_normal_known) * 5 + 1) / 6)); // scales from 167k (none of 27 found) to 2.5M (last two remaining of 27)
 	reward = 34247 * (1 + 72 / (((dun_total_normal - dun_total_normal_known) * 9 + 1) / 10)); // scales from 137k (none of 27 found) to 2.5M (last two remaining of 27)
   #ifndef DUNFOUND_REWARDS_MONEY_DROP /* Auto-pick it up? */
-	msg_format(Ind, "The Mathom House sends %d gold pieces to support your exploration efforts!", reward);
+	msg_format(Ind, "The Mathom House sends %d credits to support your exploration efforts!", reward);
 	(void)gain_au(Ind, reward, FALSE, FALSE);
   #else
 	invcopy(&forge, lookup_kind(TV_GOLD, 1));

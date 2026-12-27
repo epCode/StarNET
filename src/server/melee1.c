@@ -149,7 +149,7 @@ static cptr desc_moan[] =
 	"seems sad about something.",
 	"asks if you have seen his dogs.",
 	"tells you to get off his land.",
-	"mumbles something about mushrooms."
+	"mumbles something about cactus fruit."
 };
 /* for the Great Pumpkin on Halloween - C. Blue >:) */
 cptr desc_moan_halloween[] =
@@ -740,7 +740,7 @@ bool make_attack_melee(int Ind, int m_idx) {
 		/* Stair-GoI now also works on physical attacks! */
 		if (p_ptr->invuln && (!bypass_invuln)) {// && !p_ptr->invuln_applied) {
 			if (magik(40)) {
-				msg_print(Ind, "The attack is fully deflected by a magic shield.");
+				msg_print(Ind, "The attack is fully deflected by an energy shield.");
 				//if (who != PROJECTOR_TERRAIN) break_cloaking(Ind, 0);
 				continue;
 			}
@@ -1300,11 +1300,11 @@ bool make_attack_melee(int Ind, int m_idx) {
  #endif
 					    ) {
 						if (p_ptr->tim_mimic >= 1000) {
-							msg_print(Ind, "\377LThe magical force stabilizing your form fades *rapidly*...");
+							msg_print(Ind, "\377LThe strange force stabilizing your form fades *rapidly*...");
 							set_mimic(Ind, (p_ptr->tim_mimic * 3) / 4, p_ptr->tim_mimic_what);
 						}
 						else {
-							msg_print(Ind, "\377LThe magical force stabilizing your form fades *rapidly*...");
+							msg_print(Ind, "\377LThe strange force stabilizing your form fades *rapidly*...");
 							set_mimic(Ind, p_ptr->tim_mimic - 200, p_ptr->tim_mimic_what);
 						}
 					}
@@ -3390,7 +3390,7 @@ bool make_attack_melee(int Ind, int m_idx) {
 #ifdef USE_SOUND_2010
 					sound(Ind, "am_field", NULL, SFX_TYPE_MISC, FALSE);
 #endif
-					msg_format(Ind, "\377%cYour anti-magic field disrupts your aura%s.", COLOUR_AM_OWN, auras_failed == 1 ? "" : "s");
+					msg_format(Ind, "\377%cYour Force resistance field disrupts your aura%s.", COLOUR_AM_OWN, auras_failed == 1 ? "" : "s");
 				}
 
 				touched = FALSE;

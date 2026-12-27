@@ -431,7 +431,7 @@ magic_type innate_powers[128] = {
 
 monster_spell_type monster_spells4[32] = {
   {"Shriek", FALSE},
-  {"Negate magic", FALSE},
+  {"Stop powers", FALSE},
   {"XXX", TRUE},
   {"Fire Rocket", TRUE},
 
@@ -446,16 +446,16 @@ monster_spell_type monster_spells4[32] = {
   {"Breathe Cold", TRUE},
 
   {"Breathe Poison", TRUE},
-  {"Breathe Nether", TRUE},
+  {"Breathe Radiation", TRUE},
   {"Breathe Light", TRUE},
   {"Breathe Darkness", TRUE},
 
   {"Breathe Confusion", TRUE},
   {"Breathe Sound", TRUE},
-  {"Breathe Chaos", TRUE},
-  {"Breathe Disenchantment", TRUE},
+  {"Breathe Plasma", TRUE},
+  {"Breathe Disruptor fire", TRUE},
 
-  {"Breathe Nexus", TRUE},
+  {"Breathe Pulse", TRUE},
   {"Breathe Time", TRUE},
   {"Breathe Inertia", TRUE},
   {"Breathe Gravity", TRUE},
@@ -463,7 +463,7 @@ monster_spell_type monster_spells4[32] = {
   {"Breathe Shards", TRUE},
   {"Breathe Plasma", TRUE},
   {"Breathe Force", TRUE},
-  {"Breathe Mana", TRUE},
+  {"Breathe Energy", TRUE},
 
   {"Breathe Disintegration", TRUE},
   {"Breathe Toxic Waste", TRUE},
@@ -478,19 +478,19 @@ monster_spell_type monster_spells5[32] = {
   {"Cold Ball", TRUE},
 
   {"Poison Ball", TRUE},
-  {"Nether Ball", TRUE},
+  {"Radiation Ball", TRUE},
   {"Water Ball", TRUE},
-  {"Mana Storm", TRUE},
+  {"Energy Storm", TRUE},
 
   {"Darkness Storm", TRUE},
-  {"Drain Mana", TRUE},
+  {"Drain Energy", TRUE},
   {"Mind Blast", TRUE},
   {"Brain Smash", TRUE},
 
   {"Cause Wounds", TRUE},
   {"XXX", TRUE},
   {"Toxic Waste Ball", TRUE},
-  {"Raw Chaos", TRUE},
+  {"Raw plasma", TRUE},
 
   {"Acid Bolt", TRUE},
   {"Lightning Bolt", TRUE},
@@ -498,13 +498,13 @@ monster_spell_type monster_spells5[32] = {
   {"Cold Bolt", TRUE},
 
   {"Poison Bolt", TRUE},
-  {"Nether Bolt", TRUE},
+  {"Radiation Bolt", TRUE},
   {"Water Bolt", TRUE},
-  {"Mana Bolt", TRUE},
+  {"Energy Bolt", TRUE},
 
   {"Plasma Bolt", TRUE},
   {"Ice Bolt", TRUE},
-  {"Magic Missile", TRUE},
+  {"Energy dart", TRUE},
   {"Scare", TRUE},
 
   {"Blind", TRUE},
@@ -524,9 +524,9 @@ monster_spell_type monster_spells6[32] = {
   {"XXX", TRUE},
   {"XXX", TRUE},
 
-  {"Teleport To", TRUE},
-  {"Teleport Away", TRUE},
-  {"Teleport Level", FALSE},
+  {"Move To", TRUE},
+  {"Move Away", TRUE},
+  {"Move Level", FALSE},
   {"XXX", TRUE},
 
   {"Darkness", FALSE},
@@ -565,9 +565,9 @@ monster_spell_type monster_spells0[32] = {
   {"XXX", TRUE},
   {"XXX", TRUE},
   {"XXX", TRUE},
-  {"Disenchantment Bolt", TRUE},
+  {"Disruptor fire Bolt", TRUE},
 
-  {"Disenchantment Ball", TRUE},
+  {"Disruptor fire Ball", TRUE},
   {"XXX", TRUE},
   {"XXX", TRUE},
   {"XXX", TRUE},

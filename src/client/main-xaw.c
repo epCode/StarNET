@@ -873,14 +873,14 @@ XtAppContext appcon;
  */
 static String fallback[] =
 {
-	"Angband.angband.iconName:            Angband",
-	"Angband.angband.title:               Angband",
-	"Angband.mirror.iconName:             Mirror",
-	"Angband.mirror.title:                Mirror",
-	"Angband.recall.iconName:             Recall",
-	"Angband.recall.title:                Recall",
-	"Angband.choice.iconName:             Choice",
-	"Angband.choice.title:                Choice",
+	"Jabba's Palace.Jabba's Palace.iconName:            Jabba's Palace",
+	"Jabba's Palace.Jabba's Palace.title:               Jabba's Palace",
+	"Jabba's Palace.mirror.iconName:             Mirror",
+	"Jabba's Palace.mirror.title:                Mirror",
+	"Jabba's Palace.recall.iconName:             Recall",
+	"Jabba's Palace.recall.title:                Recall",
+	"Jabba's Palace.choice.iconName:             Choice",
+	"Jabba's Palace.choice.title:                Choice",
 	NULL
 };
 

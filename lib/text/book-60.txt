@@ -3,7 +3,7 @@
            |                                              |
            |       This deed confirms victory in          |
            |                                              |
-           |      ** The Highlander Tournament **         |
+           |      ** The Canyon Tournament **         |
            |                                              |
            |         "There can only be one!"             |
            |                                              |
@@ -16,4 +16,4 @@
           /                                              /
          +----------------------------------------------"
 
-(This deed can be redeemed for a blessing by someone else than you)
+(This deed can be redeemed for a tuning by someone else than you)

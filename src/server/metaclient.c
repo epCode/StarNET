@@ -198,17 +198,17 @@ static int meta_write(int flag) {
 		}
 
 #ifdef TEST_SERVER
-		strcat(buf_meta, "<game>TomeNET TEST-ONLY</game>");
+		strcat(buf_meta, "<game>StarNET TEST-ONLY</game>");
 #else
  #ifdef ARCADE_SERVER /* made this one higher priority since using RPG_SERVER as an "ARCADE-addon" might be desired :) */
 		//removed "Smash." -Moltor
-		strcat(buf_meta, "<game>TomeNET Arcade</game>");
+		strcat(buf_meta, "<game>StarNET Arcade</game>");
  #else
   #ifdef RPG_SERVER
-		strcat(buf_meta, "<game>TomeNET Ironman</game>");
+		strcat(buf_meta, "<game>StarNET Ironman</game>");
   #else
    #ifdef FUN_SERVER
-		strcat(buf_meta, "<game>TomeNET Fun</game>");
+		strcat(buf_meta, "<game>StarNET Fun</game>");
    #else
 		strcat(buf_meta, "<game>TomeNET</game>");
    #endif

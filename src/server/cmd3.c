@@ -56,7 +56,7 @@ s16b inven_takeoff(int Ind, int item, int amt, bool called_from_wield, bool forc
 		if (true_artifact_p(o2_ptr) &&
 		    ((inside_house(&p_ptr->wpos, p_ptr->px, p_ptr->py) && undepositable_artifact_p(o2_ptr) && cfg.anti_arts_house) ||
 		    (!is_admin(p_ptr) && ((cfg.anti_arts_hoard && undepositable_artifact_p(o2_ptr)) || (p_ptr->total_winner && !winner_artifact_p(o2_ptr) && cfg.kings_etiquette))))) {
-			msg_print(Ind, "\374\377yYour inventory is full and a true artifact would overflow and disappear here!");
+			msg_print(Ind, "\374\377yYour inventory is full and a true legendary item would overflow and disappear here!");
 			return(-1);
 		}
 	}
@@ -106,7 +106,7 @@ s16b inven_takeoff(int Ind, int item, int amt, bool called_from_wield, bool forc
 		act = "Light source was";
 	/* Took off ammo */
 	else if (item == INVEN_AMMO)
-		act = "You were carrying in your quiver";
+		act = "You were carrying in your power pack slot";
 	/* Took off tool */
 	else if (item == INVEN_TOOL)
 		act = "You were using";
@@ -125,7 +125,7 @@ s16b inven_takeoff(int Ind, int item, int amt, bool called_from_wield, bool forc
 		    ((p_ptr->r_mimicry[p_ptr->body_monster] < r_info[p_ptr->body_monster].level) ||
 		    (get_skill_scale(p_ptr, SKILL_MIMIC, 100) < r_info[p_ptr->body_monster].level))) {
 			/* If player hasn't got high enough kill count anymore now, poly back to player form! */
-			msg_print(Ind, "You polymorph back to your normal form.");
+			msg_print(Ind, "You change back to your normal form.");
 			do_mimic_change(Ind, 0, TRUE);
 		}
 	}
@@ -259,7 +259,7 @@ void equip_thrown(int Ind, int slot, object_type *o_ptr, int original_number) {
 		act = "Light source was";
 	/* Took off ammo */
 	else if (slot == INVEN_AMMO)
-		act = "You were carrying in your quiver";
+		act = "You were carrying in your power pack slot";
 	/* Took off tool */
 	else if (slot == INVEN_TOOL)
 		act = "You were using";
@@ -281,7 +281,7 @@ void equip_thrown(int Ind, int slot, object_type *o_ptr, int original_number) {
 		    ((p_ptr->r_mimicry[p_ptr->body_monster] < r_info[p_ptr->body_monster].level) ||
 		    (get_skill_scale(p_ptr, SKILL_MIMIC, 100) < r_info[p_ptr->body_monster].level))) {
 			/* If player hasn't got high enough kill count anymore now, poly back to player form! */
-			msg_print(Ind, "You polymorph back to your normal form.");
+			msg_print(Ind, "You change back to your normal form.");
 			do_mimic_change(Ind, 0, TRUE);
 		}
 	}
@@ -461,7 +461,7 @@ int inven_drop(bool handle_d, int Ind, int item, int amt, bool force) {
 		{
 			/* If player hasn't got high enough kill count anymore now, poly back to player form! */
  #if 1
-			msg_print(Ind, "You polymorph back to your normal form.");
+			msg_print(Ind, "You change back to your normal form.");
 			do_mimic_change(Ind, 0, TRUE);
  #endif
 			s_printf("DROP_EXPLOIT (poly): %s dropped %s\n", p_ptr->name, o_name);
@@ -814,10 +814,10 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 		}
 		if (num == 2) { //num abused as marker: anything cursed?
 			if (all_cursed)
-				msg_format(Ind, "Both items you are wielding appear to be cursed.");
+				msg_format(Ind, "Both items you are wielding appear to be sabotaged.");
 			else {
 				object_desc(Ind, o_name, &(p_ptr->inventory[slot]), FALSE, 0);
-				msg_format(Ind, "The %s you are %s appears to be cursed.", o_name, describe_use(Ind, slot));
+				msg_format(Ind, "The %s you are %s appears to be sabotaged.", o_name, describe_use(Ind, slot));
 			}
 
 			/* Cancel the command */
@@ -989,7 +989,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 	    !p_ptr->total_winner
  #endif
 	    ) {
-		msg_print(Ind, "Only royalties are powerful enough to use that item!");
+		msg_print(Ind, "Only Daimyos are powerful enough to use that item!");
 		if (!is_admin(p_ptr)) return(-1);
 	}
 #endif
@@ -1055,9 +1055,9 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 
 		/* Message */
 		if (all_cursed)
-			msg_format(Ind, "The items you are already %s both appear to be cursed.", describe_use(Ind, slot));
+			msg_format(Ind, "The items you are already %s both appear to be sabotaged.", describe_use(Ind, slot));
 		else
-			msg_format(Ind, "The %s you are %s appears to be cursed.", o_name, describe_use(Ind, slot));
+			msg_format(Ind, "The %s you are %s appears to be sabotaged.", o_name, describe_use(Ind, slot));
 
 		/* Cancel the command */
 		Send_confirm(Ind, (alt_slots & 0x2) ? PKT_WIELD2 : PKT_WIELD);
@@ -1083,7 +1083,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 			return(-1);
 		};
 		if (cursed_p(&p_ptr->inventory[INVEN_ARM]) && !is_admin(p_ptr)) {
-			msg_print(Ind, "Hmmm, the secondary item you're wielding seems to be cursed.");
+			msg_print(Ind, "Hmmm, the secondary item you're wielding seems to be sabotaged.");
 			Send_confirm(Ind, (alt_slots & 0x2) ? PKT_WIELD2 : PKT_WIELD);
 			return(-1);
 		}
@@ -1118,7 +1118,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 			return(-1);
 		};
 		if (cursed_p(&p_ptr->inventory[INVEN_ARM]) && !is_admin(p_ptr)) {
-			msg_print(Ind, "Hmmm, the secondary weapon you're wielding seems to be cursed.");
+			msg_print(Ind, "Hmmm, the secondary weapon you're wielding seems to be sabotaged.");
 			Send_confirm(Ind, (alt_slots & 0x2) ? PKT_WIELD2 : PKT_WIELD);
 			return(-1);
 		}
@@ -1156,7 +1156,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 				return(-1);
 			};
 			if (cursed_p(&p_ptr->inventory[INVEN_WIELD]) && !is_admin(p_ptr)) {
-				msg_print(Ind, "Hmmm, the weapon you're wielding seems to be cursed.");
+				msg_print(Ind, "Hmmm, the weapon you're wielding seems to be sabotaged.");
 				Send_confirm(Ind, (alt_slots & 0x2) ? PKT_WIELD2 : PKT_WIELD);
 				return(-1);
 			}
@@ -1233,7 +1233,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 			msg_print(Ind, "You are blasted by the Crown's power!");
 			/* This should pierce invulnerability */
 			bypass_invuln = TRUE;
-			take_hit(Ind, 10000, "the Massive Iron Crown of Morgoth", 0);
+			take_hit(Ind, 10000, "the Massive Iron Crown of Jabba", 0);
 			bypass_invuln = FALSE;
 			Send_confirm(Ind, (alt_slots & 0x2) ? PKT_WIELD2 : PKT_WIELD);
 			return(-1);
@@ -1318,7 +1318,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 		o_ptr->to_a += tmp_obj.to_a;
 		o_ptr->bpval += tmp_obj.bpval; /* this is normal, when it is generated via invcopy() */
 		o_ptr->pval += tmp_obj.pval; /* unused, except if it was wished for */
-		msg_print(Ind, "\377GThe amulets merge into one!");
+		msg_print(Ind, "\377GThe pendants merge into one!");
 	} else {
 		/* Hack for exchanging a 2h-weapon with a shield (or secondary weapon), while the primary wield slot is empty */
 		object_type *ot_ptr;
@@ -1368,7 +1368,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 			break;
 		case INVEN_BOW: act = "You are shooting with"; break;
 		case INVEN_LITE: act = "Your light source is"; break;
-		case INVEN_AMMO: act = "In your quiver you have"; break;
+		case INVEN_AMMO: act = "In your power pack slot you have"; break;
 		case INVEN_TOOL: act = "You are using"; break;
 		default: act = "You are wearing";
 		}
@@ -1421,7 +1421,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 
 		/* For priests, easy recognition of easily usable BLESSED weapons */
 		if (p_ptr->pclass == CLASS_PRIEST && is_melee_weapon(o_ptr->tval) && (f3 & TR3_BLESSED) && !(o_ptr->ident & ID_KNOWN))
-			msg_print(Ind, "This weapon appears to be blessed by the gods.");
+			msg_print(Ind, "This weapon appears to be tuned by a master.");
 	}
 
 	/* already done elsewhere */
@@ -1476,7 +1476,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 #ifndef ENABLE_MA_BOOMERANG
 		msg_print(Ind, "\374\377RWarning: Using any sort of weapon renders Martial Arts skill effectless.");
 #else
-		msg_print(Ind, "\374\377RWarning: Using any melee weapon or bow renders Martial Arts skill effectless.");
+		msg_print(Ind, "\374\377RWarning: Using any melee weapon or blaster renders Martial Arts skill effectless.");
 #endif
 		warn_takeoff = TRUE;
 
@@ -1574,8 +1574,8 @@ void do_cmd_takeoff(int Ind, int item, int amt) {
 #endif
 		    )) {
 			/* Oops */
-			if (o_ptr->number == 1) msg_print(Ind, "Hmmm, it seems to be cursed.");
-			else msg_print(Ind, "Hmmm, they seem to be cursed.");
+			if (o_ptr->number == 1) msg_print(Ind, "Hmmm, it seems to be sabotaged.");
+			else msg_print(Ind, "Hmmm, they seem to be sabotaged.");
 			/* Nope */
 			Send_confirm(Ind, PKT_TAKE_OFF); //+PKT_TAKE_OFF_AMT
 			return;
@@ -1687,7 +1687,7 @@ void do_cmd_drop(int Ind, int item, int quantity) {
 			if (override) override = 2;
 			else {
 				/* Oops */
-				msg_print(Ind, "Hmmm, it seems to be cursed.");
+				msg_print(Ind, "Hmmm, it seems to be sabotaged.");
 				/* Nope */
 				return;
 			}
@@ -1730,7 +1730,7 @@ void do_cmd_drop(int Ind, int item, int quantity) {
 		    //((f4 & TR4_CURSE_NO_DROP) && (f3 & (TR3_HEAVY_CURSE | TR3_PERMA_CURSE | TR3_AUTO_CURSE)))
 		    (f4 & TR4_CURSE_NO_DROP)
 		    ) {
-			msg_print(Ind, "\377yYou may not drop this dangerously cursed item here.");
+			msg_print(Ind, "\377yYou may not drop this dangerously sabotaged item here.");
 			if (!is_admin(p_ptr)) return;
 		}
 		/* No other items that people might not be able to pick up and that hence block space */
@@ -1739,11 +1739,11 @@ void do_cmd_drop(int Ind, int item, int quantity) {
 			if (!is_admin(p_ptr)) return;
 		}
 		if (true_artifact_p(o_ptr) && cfg.anti_arts_pickup) {
-			msg_print(Ind, "\377yYou may not drop a true artifact inside an inn.");
+			msg_print(Ind, "\377yYou may not drop a true legendary item inside an inn.");
 			if (!is_admin(p_ptr)) return;
 		}
 		if (k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) {
-			msg_print(Ind, "\377yYou may not drop an item inside an inn that can only be picked up by royalties.");
+			msg_print(Ind, "\377yYou may not drop an item inside an inn that can only be picked up by Daimyos.");
 			if (!is_admin(p_ptr)) return;
 		}
 	}
@@ -1753,7 +1753,7 @@ void do_cmd_drop(int Ind, int item, int quantity) {
 #if 0 /* would prevent ppl from getting rid of unsellable artifacts */
 		if (true_artifact_p(o_ptr) && !is_admin(p_ptr) &&
 		    ((cfg.anti_arts_hoard && undepositable_artifact_p(o_ptr)) || (p_ptr->total_winner && !winner_artifact_p(o_ptr) && cfg.kings_etiquette))) {
-			msg_print(Ind, "\377yThis item is a true artifact and cannot be dropped!");
+			msg_print(Ind, "\377yThis item is a true legendary item and cannot be dropped!");
 			return;
 		}
 #endif
@@ -1761,12 +1761,12 @@ void do_cmd_drop(int Ind, int item, int quantity) {
 		    undepositable_artifact_p(o_ptr)) {
 			if (inside_house(&p_ptr->wpos, p_ptr->px, p_ptr->py)) {
 				if (cfg.anti_arts_house) {
-					msg_print(Ind, "\377yThis item is a true artifact and cannot be dropped in a house!");
+					msg_print(Ind, "\377yThis item is a true legendary item and cannot be dropped in a house!");
 					return;
 				}
 			} else { //if (!istown(&p_ptr->wpos))
 			    //cfg.anti_arts_wild only?
-				msg_print(Ind, "\377RWarning! If you leave this map sector, the artifact will likely disappear!");
+				msg_print(Ind, "\377RWarning! If you leave this map sector, the legendary item will likely disappear!");
 				Send_warning_beep(Ind);
 			}
 		}
@@ -1837,12 +1837,12 @@ void do_cmd_drop_gold(int Ind, s32b amt) {
 
 	/* Handle the newbies_cannot_drop option */
 	if ((p_ptr->max_plv < cfg.newbies_cannot_drop) && !is_admin(p_ptr)) {
-		msg_print(Ind, "You are not experienced enough to drop gold.");
+		msg_print(Ind, "You are not experienced enough to drop credits.");
 		return;
 	}
 
 	if (p_ptr->inval) {
-		msg_print(Ind, "You may not drop gold, wait for an admin to validate your account.");
+		msg_print(Ind, "You may not drop credits, wait for an admin to validate your account.");
 		return;
 	}
 
@@ -1876,7 +1876,7 @@ void do_cmd_drop_gold(int Ind, s32b amt) {
 
 	/* Message */
 	//msg_format(Ind, "You drop %d pieces of gold.", amt);
-	msg_format(Ind, "You drop %d pieces of gold in %s.", amt, k_name + k_info[tmp_obj.k_idx].name);
+	msg_format(Ind, "You drop %d pieces of credits in %s.", amt, k_name + k_info[tmp_obj.k_idx].name);
 
 #ifdef USE_SOUND_2010
 	sound(Ind, "drop_gold", NULL, SFX_TYPE_COMMAND, FALSE);
@@ -2001,7 +2001,7 @@ bool do_cmd_destroy(int Ind, int item, int quantity) {
 		if (override) override = 2;
 		else {
 			/* Message */
-			msg_print(Ind, "Hmm, that seems to be cursed.");
+			msg_print(Ind, "Hmm, that seems to be sabotaged.");
 			/* Done */
 			return(FALSE);
 		}
@@ -2017,7 +2017,7 @@ bool do_cmd_destroy(int Ind, int item, int quantity) {
 		{
 			/* If player hasn't got high enough kill count anymore now, poly back to player form! */
  #if 1
-			msg_print(Ind, "You polymorph back to your normal form.");
+			msg_print(Ind, "You change back to your normal form.");
 			do_mimic_change(Ind, 0, TRUE);
  #endif
 			s_printf("DESTROY_EXPLOIT (poly): %s destroyed %s\n", p_ptr->name, o_name);
@@ -2402,13 +2402,13 @@ void power_inscribe(object_type *o_ptr, bool redux, char *powins) {
 	if (f5 & (TR5_REFLECT)) strcat(powins, "Refl");
 	if (f5 & (TR5_INVIS)) strcat(powins, "Inv");
 	if (f3 & (TR3_NO_MAGIC)) strcat(powins, "AM");
-	if (f3 & (TR3_BLESSED)) strcat(powins, "Bless");
+	if (f3 & (TR3_BLESSED)) strcat(powins, "Tune");
 	if (f3 & (TR3_AUTO_ID)) strcat(powins, "ID");
 
 	/* -- movement flags -- */
 	if (f4 & (TR4_CLIMB)) strcat(powins, "Climb"); /* Can only spawn on randarts and climbing sets */
 	if (f5 & (TR5_PASS_WATER)) strcat(powins, "Swim"); /* Ocean Soul only! */
-	if (f3 & (TR3_WRAITH)) strcat(powins, "Wraith"); /* Ethereal DSM only */
+	if (f3 & (TR3_WRAITH)) strcat(powins, "Phase"); /* Ethereal DSM only */
 
 	/* Specialty: Trap kits use TRAP2_ flags instead of normal TR2_ flags,
 	   and they probably fit best at this position here: */
@@ -3131,7 +3131,7 @@ void do_cmd_steal_from_monster(int Ind, int m_idx) {
 
 #ifdef IDDC_RESTRICTED_TRADING
 			if (in_irondeepdive(&p_ptr->wpos)) {
-				msg_print(Ind, "\377yYou cannot steal money in the Ironman Deep Dive Challenge.");
+				msg_print(Ind, "\377yYou cannot steal money in the Endless Descent.");
 				if (!is_admin(p_ptr)) amt = 0;
 			}
 #endif
@@ -3145,7 +3145,7 @@ void do_cmd_steal_from_monster(int Ind, int m_idx) {
 				q_ptr->redraw |= (PR_GOLD);
 
 				/* Tell thief */
-				msg_format(Ind, "You steal %d gold.", amt);
+				msg_format(Ind, "You steal %d credits.", amt);
 				s_printf("StealingPvP: %s steals %d gold from %s (chance %d%%).\n", p_ptr->name, amt, q_ptr->name, success);
 			}
 
@@ -3158,7 +3158,7 @@ void do_cmd_steal_from_monster(int Ind, int m_idx) {
 			/* Check for target noticing */
 			if (rand_int(100) < notice) {
 				/* Message */
-				msg_format(0 - c_ptr->m_idx, "\377rYou notice %s stealing %d gold!", p_ptr->name, amt);
+				msg_format(0 - c_ptr->m_idx, "\377rYou notice %s stealing %d credits!", p_ptr->name, amt);
 				caught = TRUE;
 			}
 		} else {
@@ -3620,7 +3620,7 @@ void do_cmd_steal(int Ind, int dir) {
 
 #ifdef IDDC_RESTRICTED_TRADING
 			if (in_irondeepdive(&p_ptr->wpos)) {
-				msg_print(Ind, "\377yYou cannot steal money in the Ironman Deep Dive Challenge.");
+				msg_print(Ind, "\377yYou cannot steal money in the Endless Descent.");
 				if (!is_admin(p_ptr)) amt = 0;
 			}
 #endif
@@ -3634,7 +3634,7 @@ void do_cmd_steal(int Ind, int dir) {
 				q_ptr->redraw |= (PR_GOLD);
 
 				/* Tell thief */
-				msg_format(Ind, "You steal %d gold.", amt);
+				msg_format(Ind, "You steal %d credits.", amt);
 				s_printf("StealingPvP: %s steals %d gold from %s (chance %d%%).\n", p_ptr->name, amt, q_ptr->name, success);
 			}
 
@@ -3647,8 +3647,8 @@ void do_cmd_steal(int Ind, int dir) {
 			/* Check for target noticing */
 			if (rand_int(100) < notice) {
 				/* Message */
-				if (!amt) msg_format(0 - c_ptr->m_idx, "\377rYou notice %s trying to steal gold!", p_ptr->name);
-				else msg_format(0 - c_ptr->m_idx, "\377rYou notice %s stealing %d gold!", p_ptr->name, amt);
+				if (!amt) msg_format(0 - c_ptr->m_idx, "\377rYou notice %s trying to steal credits!", p_ptr->name);
+				else msg_format(0 - c_ptr->m_idx, "\377rYou notice %s stealing %d credits!", p_ptr->name, amt);
 				caught = TRUE;
 			}
 		} else {
@@ -4134,15 +4134,15 @@ static void do_cmd_refill_torch(int Ind, int item) {
 	else j_ptr->timeout -= o_ptr->timeout / (2 + rand_int(5));
 
 	/* Message */
-	msg_print(Ind, "You combine the torches.");
+	msg_print(Ind, "You combine the glow rods.");
 
 	/* Over-fuel message */
 	if (j_ptr->timeout >= FUEL_TORCH) {
 		j_ptr->timeout = FUEL_TORCH;
-		msg_print(Ind, "Your torch is fully fueled.");
+		msg_print(Ind, "Your glow rod is fully fueled.");
 	}
 	/* Refuel message */
-	else msg_print(Ind, "Your torch glows more brightly.");
+	else msg_print(Ind, "Your glow rod glows more brightly.");
 
 	/* Decrease the item (from the pack) */
 	if (item >= 0) {
@@ -5076,10 +5076,10 @@ void do_cmd_locate(int Ind, int dir) {
  */
 static cptr ident_info[] = {
 	" :A dark grid",
-	"!:A potion (or oil)",
-	"\":An amulet (or necklace)",
+	"!:A stim (or oil)",
+	"\":A pendant (or necklace)",
 	"#:A wall (or secret door)",
-	"$:Treasure (gold or gems)",
+	"$:Credits or gems",
 	"%:A vein (magma or quartz)",
 	/* "&:unused", */
 	"':An open door",
@@ -5087,88 +5087,88 @@ static cptr ident_info[] = {
 	"):A shield",
 	"*:A vein with treasure",
 	"+:A closed door",
-	",:Food (or mushroom patch)",
-	"-:A wand (or rod)",
+	",:Food (or cactus fruit patch)",
+	"-:An emitter (or module)",
 	".:Floor",
-	"/:A polearm (Axe/Pike/etc)",
+	"/:A polearm (gaffi stick/pike/etc)",
 	/* "0:unused", */
 	"1:Entrance to General Store",
 	"2:Entrance to Armory",
 	"3:Entrance to Weaponsmith",
-	"4:Entrance to Temple",
-	"5:Entrance to Alchemy shop",
-	"6:Entrance to Magic store",
+	"4:Entrance to Med clinic",
+	"5:Entrance to Pharmacy",
+	"6:Entrance to Gadget shop",
 	"7:Entrance to Black Market",
 	"8:Entrance to Tavern",
 	/* "9:unused", */
 	"::Rubble",
-	";:A glyph of warding",
+	";:A force field marker",
 	"<:An up staircase",
-	"=:A ring",
+	"=:A cuff",
 	">:A down staircase",
-	"?:A scroll",
+	"?:A datachip",
 	"@:You",
-	"A:Angel",
+	"A:Rebel/Jedi",
 	"B:Bird",
 	"C:Canine",
-	"D:Ancient Dragon/Wyrm",
+	"D:Greater krayt krayt dragon",
 	"E:Elemental",
-	"F:Dragon Fly",
-	"G:Ghost",
-	"H:Hybrid",
+	"F:Sand fly",
+	"G:Probe/Seeker droid",
+	"H:Arena beast",
 	"I:Insect",
 	"J:Snake",
 	"K:Killer Beetle",
-	"L:Lich",
+	"L:Tactical droid",
 	"M:Multi-Headed Reptile",
 	/* "N:unused", */
-	"O:Ogre",
-	"P:Giant Humanoid",
-	"Q:Quylthulg (Pulsing Flesh Mound)",
+	"O:Brute",
+	"P:Gundark/Rancor",
+	"Q:Comm beacon",
 	"R:Reptile/Amphibian",
 	"S:Spider/Scorpion/Tick",
-	"T:Troll",
-	"U:Major Demon",
-	"V:Vampire",
-	"W:Wight/Wraith/etc",
+	"T:Gamorrean",
+	"U:Imperial officer/Walker",
+	"V:Hunter droid",
+	"W:Commando droid",
 	"X:Xorn/Xaren/etc",
-	"Y:Yeti",
-	"Z:Zephyr Hound",
+	"Y:Wampa/Ape",
+	"Z:Combat drone",
 	"[:Hard armour",
-	"\\:A blunt weapon (mace/whip/etc)",
+	"\\:A blunt weapon (mace/electro-whip/etc)",
 	"]:Misc. armour",
 	"^:A trap",
-	"_:A staff",
+	"_:A field generator",
 	/* "`:unused", */
 	"a:Ant",
-	"b:Bat",
+	"b:Mynock/Hawk-bat",
 	"c:Centipede",
-	"d:Dragon",
-	"e:Floating Eye",
-	"f:Feline",
-	"g:Golem",
-	"h:Hobbit/Elf/Dwarf",
+	"d:Krayt krayt dragon",
+	"e:Sensor eye",
+	"f:Nexu/Tooka",
+	"g:Labor droid",
+	"h:Alien",
 	"i:Icky Thing",
 	"j:Jelly",
-	"k:Kobold",
+	"k:Jawa",
 	"l:Louse",
 	"m:Mold",
-	"n:Naga",
-	"o:Orc",
+	"n:Sluissi",
+	"o:Tusken",
 	"p:Person/Human",
-	"q:Quadruped",
-	"r:Rodent",
-	"s:Skeleton",
+	"q:Bantha/Riding beast",
+	"r:Womp rat",
+	"s:Battle droid",
 	"t:Townsperson",
-	"u:Minor Demon",
-	"v:Vortex",
+	"u:Imperial trooper",
+	"v:Dust devil",
 	"w:Worm/Worm-Mass",
 	/* "x:unused", */
-	"y:Yeek",
-	"z:Zombie/Mummy",
-	"{:A missile (arrow/bolt/shot)",
-	"|:An edged weapon (sword/dagger/etc)",
-	"}:A launcher (bow/crossbow/sling)",
+	"y:Monkey-lizard/Light",
+	"z:Damaged droid",
+	"{:A power pack",
+	"|:An edged weapon (vibroblade/lightsaber/etc)",
+	"}:A blaster",
 	"~:A tool (or miscellaneous item)",
 	NULL
 };
@@ -5606,7 +5606,7 @@ void do_cmd_subinven_move(int Ind, int islot, int amt) {
 	}
 	/* A bit annoying to handle maybe, just forbid for now */
 	if (true_artifact_p(i_ptr)) {
-		msg_print(Ind, "\377yYou cannot stow true artifacts.");
+		msg_print(Ind, "\377yYou cannot stow true legendary items.");
 		return;
 	}
 	/* TODO: Implement mdev recharging and items melting/going bad for subinvens */
@@ -5615,7 +5615,7 @@ void do_cmd_subinven_move(int Ind, int islot, int amt) {
 		return;
 	}
 	if (i_ptr->tval == TV_POTION && i_ptr->sval == SV_POTION_BLOOD) {
-		msg_print(Ind, "\377yYou cannot stow blood potions.");
+		msg_print(Ind, "\377yYou cannot stow blood stims.");
 		return;
 	}
 
@@ -5655,11 +5655,11 @@ void do_cmd_subinven_move(int Ind, int islot, int amt) {
 			/* Extra hint for unidentified rods, instead of simply claiming that there is no bag space (as no chest is found and wrapping isn't eligible for unid'ed rods): */
 			if (i_ptr->tval == TV_ROD && !object_aware_p(Ind, i_ptr)) {
 				/* The reason is that rod_requires_direction() will always return(TRUE) for unknown rods anyway. */
-				msg_print(Ind, "Rod types must be known in order to stow it in your antistatic wrapping!");
+				msg_print(Ind, "Module types must be known in order to stow it in your antistatic wrapping!");
 				continue;
 			}
 			if (i_ptr->tval == TV_ROD && object_aware_p(Ind, i_ptr) && rod_requires_direction(Ind, i_ptr)) {
-				msg_print(Ind, "Rods must be non-directional in order to stow it in your antistatic wrapping!");
+				msg_print(Ind, "Modules must be non-directional in order to stow it in your antistatic wrapping!");
 				continue;
 			}
 
@@ -5668,7 +5668,7 @@ void do_cmd_subinven_move(int Ind, int islot, int amt) {
 
  #ifdef SI_WRAPPING_SKILL
 			if (get_skill(p_ptr, SKILL_DEVICE) < SI_WRAPPING_SKILL && get_skill(p_ptr, SKILL_TRAPPING) < SI_WRAPPING_SKILL) {
-				msg_format(Ind, "You need %d in 'Magic Device' or 'Trapping' skill to use antistatic wrappings!", SI_WRAPPING_SKILL);
+				msg_format(Ind, "You need %d in 'Gadget' or 'Trapping' skill to use antistatic wrappings!", SI_WRAPPING_SKILL);
 				continue;
 			}
  #endif
@@ -5706,7 +5706,7 @@ void do_cmd_subinven_move(int Ind, int islot, int amt) {
 		//break;  -- replaced by 'continue;' further above
  #endif
 	}
-	if (client_outdated) msg_print(Ind, "\377yYou need to use at least the \377RTEST client 4.9.1\377o or a higher client version to use your Potion Belt, or it won't be accessible!");
+	if (client_outdated) msg_print(Ind, "\377yYou need to use at least the \377RTEST client 4.9.1\377o or a higher client version to use your Stim Belt, or it won't be accessible!");
 	if (!any_bag) {
 		msg_print(Ind, "\377yYou don't have any bags to stow items.");
 		return;
@@ -5846,7 +5846,7 @@ bool do_cmd_subinven_fill(int Ind, int slot, bool quiet) {
 		/* We managed to stow something at least */
 		if (res != 0) nothing = FALSE;
 	}
-	if (client_outdated) msg_print(Ind, "\377yYou need to use at least the \377RTEST client 4.9.1\377o or a higher client version to use your Potion Belt, or it won't be accessible!");
+	if (client_outdated) msg_print(Ind, "\377yYou need to use at least the \377RTEST client 4.9.1\377o or a higher client version to use your Stim Belt, or it won't be accessible!");
 	if (!eligible_item) {
 		//msg_print(Ind, "\377yNo eligible item found to stow into that type of container.");
 		return(FALSE);

@@ -66,7 +66,7 @@ void divine_vengeance(int Ind, int power) {
 	if (p_ptr->ptrait == TRAIT_ENLIGHTENED) {
 		int i;
 
-		msg_print(Ind, "You invoke a divine summoning.");
+		msg_print(Ind, "You invoke a mighty summoning.");
 
 		/* players TELE_TO */
 		if (p_ptr->party) {
@@ -103,7 +103,7 @@ void divine_vengeance(int Ind, int power) {
 					(void)summon_specific(&p_ptr->wpos, p_ptr->py, p_ptr->px, getlevel(&p_ptr->wpos), 100, SUMMON_MONSTER, 0, 100);
 #endif
 
-				msg_print(i, "You are called by a divine summoning.");
+				msg_print(i, "You are called by a mighty summoning.");
 				teleport_player_to(i, p_ptr->py, p_ptr->px, FALSE);
 			}
 		}
@@ -123,12 +123,12 @@ int py_create_gateway(int Ind) {
 	struct dun_level *l_ptr = getfloor(wpos);
 
 	if (!wpos->wz || !(zcave = getcave(wpos)) || !cave_clean_bold(zcave, p_ptr->py, p_ptr->px)) {
-		msg_format(Ind, "\377wThis spell has no effect here.");
+		msg_format(Ind, "\377wThis power has no effect here.");
 		return(0);
 	}
 
 	if ((l_ptr->flags1 & LF1_CUSTOM_GATEWAY)) {
-		msg_print(Ind, "\377yThe presence of another active gateway spell is disturbing your attempt.");
+		msg_print(Ind, "\377yThe presence of another active gateway power is disturbing your attempt.");
 		return(0);
 	}
 
@@ -173,7 +173,7 @@ void divine_gateway(int Ind) {
 
 		//XXX call set_recall ?
 		if (istown(&p_ptr->wpos) || !p_ptr->wpos.wz) {
-			msg_format(Ind, "\377wThis spell has no effect here.");
+			msg_format(Ind, "\377wThis power has no effect here.");
 			return;
 		}
 
@@ -218,7 +218,7 @@ void do_autokinesis_to(int Ind, int dis) {
 	int i;
 
 	if (p_ptr->party == 0) {
-		msg_print(Ind, "You can only teleport to party members.");
+		msg_print(Ind, "You can only move to party members.");
 		return;
 	}
 
@@ -434,7 +434,7 @@ bool do_xtra_stats(int Ind, int s, int p, int v, bool demonic) {
 	bool notice = (FALSE);
 
 	if (p_ptr->suscep_evil && demonic) {
-		msg_print(Ind, "\375\377yDemonic Strength has no effect while using a good-aligned form!");
+		msg_print(Ind, "\375\377yImperial Strength has no effect while using a good-aligned form!");
 		return(FALSE);
 	}
 
@@ -1204,7 +1204,7 @@ int remove_curse_aux(int Ind, int all, int pInd) {
 	u32b f1, f2, f3, f4, f5, f6, esp;
 
 #ifdef NEW_REMOVE_CURSE
-	if (pInd) msg_format(Ind, "%s recites some holy words..", Players[pInd]->name);
+	if (pInd) msg_format(Ind, "%s recites some righteous words..", Players[pInd]->name);
 #endif
 
 	for (j = 0; j < INVEN_TOTAL; j++) {
@@ -1464,7 +1464,7 @@ void self_knowledge(int Ind) {
 	if (p_ptr->teleport) fprintf(fff, "Your position is very uncertain.\n");
 
 	if (p_ptr->blessed > 0) fprintf(fff, "You feel rightous.\n");
-	else if (p_ptr->blessed < 0) fprintf(fff, "You are enveloped in cursed moonlight.\n");
+	else if (p_ptr->blessed < 0) fprintf(fff, "You are enveloped in strange light.\n");
 	if (p_ptr->hero) fprintf(fff, "You feel heroic.\n");
 	if (p_ptr->shero) fprintf(fff, "You are in a berserk rage.\n");
 	if (p_ptr->fury) fprintf(fff, "You are in a wild fury.\n");
@@ -1478,7 +1478,7 @@ void self_knowledge(int Ind) {
 	if (p_ptr->stunning) fprintf(fff, "Your hands are very heavy.\n");
 	if (p_ptr->searching) fprintf(fff, "You are looking around very carefully.\n");
 #if 0
-	if (p_ptr->new_spells) fprintf(fff, "You can learn some more spells.\n");
+	if (p_ptr->new_spells) fprintf(fff, "You can learn some more powers.\n");
 #endif
 	if (p_ptr->word_recall) fprintf(fff, "You will soon be recalled.\n");
 	if (p_ptr->see_infra) fprintf(fff, "Your eyes are sensitive to infrared light.\n");
@@ -1497,10 +1497,10 @@ void self_knowledge(int Ind) {
 	if (p_ptr->free_act) fprintf(fff, "You have free action.\n");
 	if (p_ptr->regenerate) fprintf(fff, "You regenerate quickly.\n");
 	if (p_ptr->resist_time) fprintf(fff, "You are resistant to time.\n");
-	if (p_ptr->resist_mana) fprintf(fff, "You are resistant to magical energy.\n");
+	if (p_ptr->resist_mana) fprintf(fff, "You are resistant to raw energy.\n");
 	if (p_ptr->immune_water) fprintf(fff, "You are completely protected from unleashed water.\n");
 	else if (p_ptr->resist_water) fprintf(fff, "You are resistant to unleashed water.\n");
-	if (p_ptr->regen_mana) fprintf(fff, "You accumulate mana quickly.\n");
+	if (p_ptr->regen_mana) fprintf(fff, "You accumulate energy quickly.\n");
 
 	if (p_ptr->prace == RACE_MAIA && p_ptr->ptrait) fprintf(fff, "You have no need for worldly food.\n");
 	else if (get_skill(p_ptr, SKILL_HSUPPORT) >= 50) fprintf(fff, "You have no need for worldly food.\n");
@@ -1512,13 +1512,13 @@ void self_knowledge(int Ind) {
 //		fprintf(fff, "You have ESP.\n");
 		if (p_ptr->telepathy & ESP_ALL) fprintf(fff, "You have ESP.\n");
 		else {
-			if (p_ptr->telepathy & ESP_ORC) fprintf(fff, "You can sense the presence of orcs.\n");
-			if (p_ptr->telepathy & ESP_TROLL) fprintf(fff, "You can sense the presence of trolls.\n");
-			if (p_ptr->telepathy & ESP_DRAGON) fprintf(fff, "You can sense the presence of dragons.\n");
+			if (p_ptr->telepathy & ESP_ORC) fprintf(fff, "You can sense the presence of Tuskens.\n");
+			if (p_ptr->telepathy & ESP_TROLL) fprintf(fff, "You can sense the presence of Gamorreans.\n");
+			if (p_ptr->telepathy & ESP_DRAGON) fprintf(fff, "You can sense the presence of krayt dragons.\n");
 			if (p_ptr->telepathy & ESP_SPIDER) fprintf(fff, "You can sense the presence of spiders.\n");
 			if (p_ptr->telepathy & ESP_GIANT) fprintf(fff, "You can sense the presence of giants.\n");
-			if (p_ptr->telepathy & ESP_DEMON) fprintf(fff, "You can sense the presence of demons.\n");
-			if (p_ptr->telepathy & ESP_UNDEAD) fprintf(fff, "You can sense presence of undead.\n");
+			if (p_ptr->telepathy & ESP_DEMON) fprintf(fff, "You can sense the presence of Imperials.\n");
+			if (p_ptr->telepathy & ESP_UNDEAD) fprintf(fff, "You can sense presence of droids.\n");
 			if (p_ptr->telepathy & ESP_EVIL) fprintf(fff, "You can sense the presence of evil beings.\n");
 			if (p_ptr->telepathy & ESP_ANIMAL) fprintf(fff, "You can sense the presence of animals.\n");
 			if (p_ptr->telepathy & ESP_DRAGONRIDER) fprintf(fff, "You can sense the presence of dragonriders.\n");
@@ -1531,26 +1531,26 @@ void self_knowledge(int Ind) {
 	{
 //		fprintf(fff, "You are surrounded by an anti-magic field.\n");
 		if (p_ptr->antimagic >= ANTIMAGIC_CAP) /* AM cap */
-			fprintf(fff, "You are surrounded by a complete anti-magic field.\n");
+			fprintf(fff, "You are covered by a complete Force resistance field.\n");
 		else if (p_ptr->antimagic >= ANTIMAGIC_CAP - 10)
-			fprintf(fff, "You are surrounded by a mighty anti-magic field.\n");
+			fprintf(fff, "You are covered by a mighty Force resistance field.\n");
 		else if (p_ptr->antimagic >= ANTIMAGIC_CAP - 20)
-			fprintf(fff, "You are surrounded by a strong anti-magic field.\n");
+			fprintf(fff, "You are covered by a strong Force resistance field.\n");
 		else if (p_ptr->antimagic >= 50)
-			fprintf(fff, "You are surrounded by an anti-magic field.\n");
+			fprintf(fff, "You are covered by a Force resistance field.\n");
 		else if (p_ptr->antimagic >= 30)
-			fprintf(fff, "You are surrounded by a weaker anti-magic field.\n");
-		else fprintf(fff, "You are surrounded by a feeble anti-magic field.\n");
+			fprintf(fff, "You are covered by a weaker Force resistance field.\n");
+		else fprintf(fff, "You are covered by a feeble Force resistance field.\n");
 
 	}
 
 	if (p_ptr->anti_magic)	// newer (saving-throw boost)
-		fprintf(fff, "You are surrounded by an anti-magic shell.\n");
+		fprintf(fff, "You are covered by a Force resistance shell.\n");
 	if (p_ptr->hold_life) fprintf(fff, "You have a firm hold on your life force.\n");
 	if (p_ptr->lite) fprintf(fff, "You are carrying a permanent light.\n");
-	if (p_ptr->auto_id) fprintf(fff, "You can instantly sense magic properties of items.\n");
+	if (p_ptr->auto_id) fprintf(fff, "You can instantly sense the special properties of items.\n");
 
-	if (p_ptr->reflect) fprintf(fff, "You reflect arrows and bolts.\n");
+	if (p_ptr->reflect) fprintf(fff, "You reflect blaster bolts and bolts.\n");
 	if (p_ptr->no_cut) fprintf(fff, "You cannot be cut.\n");
 
 	switch (p_ptr->reduce_insanity) {
@@ -1566,15 +1566,15 @@ void self_knowledge(int Ind) {
 	if (p_ptr->suscep_lite) fprintf(fff, "You are susceptible to light.\n");
 	if (p_ptr->suscep_good) fprintf(fff, "You are susceptible to evil-vanquishing effects.\n");
 	if (p_ptr->suscep_evil) fprintf(fff, "You are susceptible to good-vanquishing effects.\n");
-	if (p_ptr->suscep_life) fprintf(fff, "You are susceptible to undead-vanquishing effects.\n");
+	if (p_ptr->suscep_life) fprintf(fff, "You are susceptible to droids-vanquishing effects.\n");
 
 	if (p_ptr->sh_fire) fprintf(fff, "You are surrounded with a fiery aura.\n");
 	if (p_ptr->sh_elec) fprintf(fff, "You are surrounded with electricity.\n");
 	if (p_ptr->sh_cold) fprintf(fff, "You are surrounded with a freezing aura.\n");
 
 	if (p_ptr->st_anchor) fprintf(fff, "The space-time continuum around you cannot be disrupted.\n");
-	if (p_ptr->anti_tele) fprintf(fff, "You are surrounded by an anti-teleportation field.\n");
-	if (p_ptr->res_tele) fprintf(fff, "You resist incoming teleportation effects.\n");
+	if (p_ptr->anti_tele) fprintf(fff, "You are covered by an anti-transit field.\n");
+	if (p_ptr->res_tele) fprintf(fff, "You resist incoming transit effects.\n");
 
 	if (p_ptr->immune_acid) fprintf(fff, "You are completely immune to acid.\n");
 	else if ((p_ptr->resist_acid) && (p_ptr->oppose_acid))
@@ -1610,12 +1610,12 @@ void self_knowledge(int Ind) {
 	if (p_ptr->resist_dark) fprintf(fff, "You are resistant to darkness.\n");
 	if (p_ptr->resist_conf) fprintf(fff, "You are resistant to confusion.\n");
 	if (p_ptr->resist_sound) fprintf(fff, "You are resistant to sonic attacks.\n");
-	if (p_ptr->resist_disen) fprintf(fff, "You are resistant to disenchantment.\n");
-	if (p_ptr->resist_chaos) fprintf(fff, "You are resistant to chaos.\n");
+	if (p_ptr->resist_disen) fprintf(fff, "You are resistant to disruptor fire.\n");
+	if (p_ptr->resist_chaos) fprintf(fff, "You are resistant to plasma.\n");
 	if (p_ptr->resist_shard) fprintf(fff, "You are resistant to blasts of shards.\n");
-	if (p_ptr->resist_nexus) fprintf(fff, "You are resistant to nexus attacks.\n");
-	if (p_ptr->immune_neth) fprintf(fff, "You are immune to nether forces.\n");
-	else if (p_ptr->resist_neth) fprintf(fff, "You are resistant to nether forces.\n");
+	if (p_ptr->resist_nexus) fprintf(fff, "You are resistant to pulse attacks.\n");
+	if (p_ptr->immune_neth) fprintf(fff, "You are immune to radiation forces.\n");
+	else if (p_ptr->resist_neth) fprintf(fff, "You are resistant to radiation forces.\n");
 	if (p_ptr->resist_fear) fprintf(fff, "You are completely fearless.\n");
 	if (p_ptr->resist_blind) fprintf(fff, "Your eyes are resistant to blindness.\n");
 
@@ -1625,7 +1625,7 @@ void self_knowledge(int Ind) {
 	if (p_ptr->sustain_dex) fprintf(fff, "Your dexterity is sustained.\n");
 	if (p_ptr->sustain_con) fprintf(fff, "Your constitution is sustained.\n");
 	if (p_ptr->sustain_chr) fprintf(fff, "Your charisma is sustained.\n");
-	if (p_ptr->black_breath) fprintf(fff, "You suffer from Black Breath.\n");
+	if (p_ptr->black_breath) fprintf(fff, "You suffer from Wasting sickness.\n");
 
 	if (f1 & TR1_STR) fprintf(fff, "Your strength is affected by your equipment.\n");
 	if (f1 & TR1_INT) fprintf(fff, "Your intelligence is affected by your equipment.\n");
@@ -1637,7 +1637,7 @@ void self_knowledge(int Ind) {
 	if (f1 & TR1_STEALTH) fprintf(fff, "Your stealth is affected by your equipment.\n");
 	if (f1 & TR1_SEARCH) fprintf(fff, "Your searching ability is affected by your equipment.\n");
 	if (f5 & TR5_DISARM) fprintf(fff, "Your disarming ability is affected by your equipment.\n");
-	if (f1 & TR1_INFRA) fprintf(fff, "Your infra-vision is affected by your equipment.\n");
+	if (f1 & TR1_INFRA) fprintf(fff, "Your heat vision is affected by your equipment.\n");
 	if (f1 & TR1_TUNNEL) fprintf(fff, "Your digging ability is affected by your equipment.\n");
 	if (f1 & TR1_SPEED) fprintf(fff, "Your speed is affected by your equipment.\n");
 	if (f1 & TR1_BLOWS) fprintf(fff, "Your melee attack speed is affected by your equipment.\n");
@@ -1661,7 +1661,7 @@ void self_knowledge(int Ind) {
 	    (p_ptr->inventory[INVEN_ARM].k_idx && p_ptr->inventory[INVEN_ARM].tval != TV_SHIELD)) /* dual-wield */
 	{
 		/* Indicate Blessing */
-		if (f3 & TR3_BLESSED) fprintf(fff, "Your weapon has been blessed by the gods.\n");
+		if (f3 & TR3_BLESSED) fprintf(fff, "Your weapon has been tuned by a master.\n");
 		//if (f5 & TR5_CHAOTIC) fprintf(fff, "Your weapon is branded with the Sign of Chaos.\n"); --unify message, for guide search:
 		if (f5 & TR5_CHAOTIC) fprintf(fff, "Your weapon produces chaotic effects.\n");
 		/* Hack */
@@ -1677,17 +1677,17 @@ void self_knowledge(int Ind) {
 		if (f1 & TR1_BRAND_POIS) fprintf(fff, "Your weapon poisons your foes.\n");
 
 		/* Special "slay" flags */
-		if (f1 & TR1_SLAY_ORC) fprintf(fff, "Your weapon is especially deadly against orcs.\n");
-		if (f1 & TR1_SLAY_TROLL) fprintf(fff, "Your weapon is especially deadly against trolls.\n");
+		if (f1 & TR1_SLAY_ORC) fprintf(fff, "Your weapon is especially deadly against Tuskens.\n");
+		if (f1 & TR1_SLAY_TROLL) fprintf(fff, "Your weapon is especially deadly against Gamorreans.\n");
 		if (f1 & TR1_SLAY_GIANT) fprintf(fff, "Your weapon is especially deadly against giants.\n");
-		if (f1 & TR1_SLAY_ANIMAL) fprintf(fff, "Your weapon strikes at animals with extra force.\n");
-		if (f1 & TR1_KILL_UNDEAD) fprintf(fff, "Your weapon is a great bane of undead.\n");
-		else if (f1 & TR1_SLAY_UNDEAD) fprintf(fff, "Your weapon strikes at undead with holy wrath.\n");
-		if (f1 & TR1_KILL_DEMON) fprintf(fff, "Your weapon is a great bane of demons.\n");
-		else if (f1 & TR1_SLAY_DEMON) fprintf(fff, "Your weapon strikes at demons with holy wrath.\n");
-		if (f1 & TR1_KILL_DRAGON) fprintf(fff, "Your weapon is a great bane of dragons.\n");
-		else if (f1 & TR1_SLAY_DRAGON) fprintf(fff, "Your weapon is especially deadly against dragons.\n");
-		if (f1 & TR1_SLAY_EVIL) fprintf(fff, "Your weapon strikes at evil with extra force.\n");
+		if (f1 & TR1_SLAY_ANIMAL) fprintf(fff, "Your weapon strikes hard at animals with extra force.\n");
+		if (f1 & TR1_KILL_UNDEAD) fprintf(fff, "Your weapon is a terror for droids.\n");
+		else if (f1 & TR1_SLAY_UNDEAD) fprintf(fff, "Your weapon strikes hard at droids with fury.\n");
+		if (f1 & TR1_KILL_DEMON) fprintf(fff, "Your weapon is a terror for Imperials.\n");
+		else if (f1 & TR1_SLAY_DEMON) fprintf(fff, "Your weapon strikes hard at Imperials with fury.\n");
+		if (f1 & TR1_KILL_DRAGON) fprintf(fff, "Your weapon is a terror for krayt dragons.\n");
+		else if (f1 & TR1_SLAY_DRAGON) fprintf(fff, "Your weapon is especially deadly against krayt dragons.\n");
+		if (f1 & TR1_SLAY_EVIL) fprintf(fff, "Your weapon strikes hard at evil with extra force.\n");
 	}
 //	info[i] = NULL;
 
@@ -2256,7 +2256,7 @@ bool detect_creatures_xxx(int Ind, u32b match_flag) {
 		desc_monsters = "demons";
 		break;
 	case RF3_UNDEAD:
-		desc_monsters = "the undead";
+		desc_monsters = "the droids";
 		break;
 	case RF3_ORC:
 		desc_monsters = "orcs";
@@ -3580,10 +3580,10 @@ void stair_creation(int Ind) {
 	c_ptr = &zcave[p_ptr->py][p_ptr->px];
 
 	if ((f_info[c_ptr->feat].flags2 & FF2_NO_TFORM) || (c_ptr->info & CAVE_NO_TFORM)) {
-		msg_print(Ind, "The floor resists the spell.");
+		msg_print(Ind, "The floor resists the power.");
 		return;
 	} else if (!cave_valid_bold(zcave, p_ptr->py, p_ptr->px)) {
-		msg_print(Ind, "The object resists the spell.");
+		msg_print(Ind, "The object resists the power.");
 		return;
 	}
 
@@ -3747,7 +3747,7 @@ bool enchant(int Ind, object_type *o_ptr, int n, int eflag) {
 				    (!(f3 & TR3_PERMA_CURSE)) &&
 				    //(o_ptr->to_h >= 0) && (rand_int(100) < 25))
 				    (rand_int(100) < 10 + 10 * o_ptr->to_h)) {
-					msg_print(Ind, "The curse is broken!");
+					msg_print(Ind, "The sabotage is broken!");
 
 #ifdef VAMPIRES_INV_CURSED
 					if (eflag & ENCH_EQUIP) {
@@ -3791,7 +3791,7 @@ bool enchant(int Ind, object_type *o_ptr, int n, int eflag) {
 				    (!(f3 & TR3_PERMA_CURSE)) &&
 				    //(o_ptr->to_d >= 0) && (rand_int(100) < 25))
 				    (rand_int(100) < 10 + 10 * o_ptr->to_d)) {
-					msg_print(Ind, "The curse is broken!");
+					msg_print(Ind, "The sabotage is broken!");
 
 #ifdef VAMPIRES_INV_CURSED
 					if (eflag & ENCH_EQUIP) {
@@ -3834,7 +3834,7 @@ bool enchant(int Ind, object_type *o_ptr, int n, int eflag) {
 				if (cursed_p(o_ptr) &&
 				    (!(f3 & TR3_PERMA_CURSE)) &&
 				    (o_ptr->to_a >= 0) && (rand_int(100) < 25)) {
-					msg_print(Ind, "The curse is broken!");
+					msg_print(Ind, "The sabotage is broken!");
 
 #ifdef VAMPIRES_INV_CURSED
 					if (eflag & ENCH_EQUIP) {
@@ -3913,12 +3913,12 @@ bool create_artifact_aux(int Ind, int item) {
 		return(FALSE);
 	}
 	if (o_ptr->name1) {
-		msg_print(Ind, "\376\377yThe creation fails due to the powerful magic of the target object!");
+		msg_print(Ind, "\376\377yThe creation fails due to the powerful technology of the target object!");
 		s_printf("ART_CREATION failed: %s (2): %s\n", p_ptr->name, o_name);
 		return(FALSE);
 	}
 	if (o_ptr->name2 || o_ptr->name2b) {
-		msg_print(Ind, "\376\377yThe creation fails due to the strong magic of the target object!");
+		msg_print(Ind, "\376\377yThe creation fails due to the strong technology of the target object!");
 		s_printf("ART_CREATION failed: %s (3): %s\n", p_ptr->name, o_name);
 		return(FALSE);
 		//o_ptr->name2 = 0;
@@ -3929,7 +3929,7 @@ bool create_artifact_aux(int Ind, int item) {
 		/*msg_print(Ind, "The creation fails because the magic is split to multiple targets!");
 		return(FALSE);*/
 		o_ptr->number = 1;
-		msg_print(Ind, "The stack of objects magically dissolves, leaving only a single item!");
+		msg_print(Ind, "The stack of objects mysteriously dissolves, leaving only a single item!");
 	}
 
 	/* Describe */
@@ -4027,7 +4027,7 @@ bool curse_spell_aux(int Ind, int item) {
 	object_desc(Ind, o_name, o_ptr, FALSE, 0);
 
 	if (artifact_p(o_ptr) && (randint(10) < 8)) {
-		msg_print(Ind, "The artifact resists your attempts.");
+		msg_print(Ind, "The legendary item resists your attempts.");
 		return(FALSE);
 	}
 
@@ -4040,7 +4040,7 @@ bool curse_spell_aux(int Ind, int item) {
 		switch (o_ptr->tval) {
 			case TV_RING:
 			default:
-				msg_print(Ind, "You cannot curse that item!");
+				msg_print(Ind, "You cannot sabotage that item!");
 				return(FALSE);
 		}
 	}
@@ -4120,7 +4120,7 @@ bool enchant_spell_aux(int Ind, int item, int num_hit, int num_dam, int num_ac, 
 	if (num_ac) item_tester_hook = item_tester_hook_armour;
 
 	if (!item_tester_hook(o_ptr) || !is_enchantable_kind(o_ptr)) {
-		msg_print(Ind, "Sorry, you cannot enchant that item.");
+		msg_print(Ind, "Sorry, you cannot modify that item.");
 #ifndef NEW_SHIELDS_NO_AC
 		get_item(Ind, num_ac ? ITH_ENCH_AC : ITH_ENCH_WEAP);
 #else
@@ -4149,7 +4149,7 @@ bool enchant_spell_aux(int Ind, int item, int num_hit, int num_dam, int num_ac, 
 	/* Failure */
 	if (!okay) {
 		/* Message */
-		msg_print(Ind, "The enchantment failed.");
+		msg_print(Ind, "The modification failed.");
 	} else Send_item_newest_2nd(Ind, item);
 
 #if 0
@@ -4173,7 +4173,7 @@ bool enchant_spell_aux(int Ind, int item, int num_hit, int num_dam, int num_ac, 
 	if (okay && (flags & ENCH_STOLEN) &&
 	    object_value_real(0, o_ptr) < 15000 && o_ptr->discount != 100 &&
 	    isdungeontown(&p_ptr->wpos) && in_irondeepdive(&p_ptr->wpos)) {
-		msg_format(Ind, "The stolen enchantment scroll spoiled the appearence of %s %s!",
+		msg_format(Ind, "The stolen modification datachip spoiled the appearence of %s %s!",
 		    ((item >= 0) ? "your" : "the"), o_name);
 		o_ptr->discount = 100;
 		if (!o_ptr->note) o_ptr->note = quark_add("devalued");
@@ -4728,10 +4728,10 @@ bool recharge_aux(int Ind, int item, int pow) {
 		if (pow <= 60) { /* not possible with scrolls of recharging */
 #ifdef MSTAFF_MDEV_COMBO
 			if (o_ptr->tval == TV_MSTAFF && o_ptr->xtra3)
-				msg_print(Ind, "The flow of mana seems not powerful enough to recharge the staff.");
+				msg_print(Ind, "The flow of energy seems not powerful enough to recharge the field generator.");
 			else
 #endif
-			msg_print(Ind, "The flow of mana seems not powerful enough to recharge a rod.");
+			msg_print(Ind, "The flow of energy seems not powerful enough to recharge a module.");
 			return(TRUE);
 		}
 
@@ -5170,7 +5170,7 @@ bool away_evil(int Ind, int dist) {
 /* Turn undead */
 bool turn_undead(int Ind) {
 	player_type *p_ptr = Players[Ind];
-	return(project_los(Ind, GF_TURN_UNDEAD, p_ptr->lev, " calls against all undead"));
+	return(project_los(Ind, GF_TURN_UNDEAD, p_ptr->lev, " calls against all droids"));
 }
 /* Turn everyone */
 bool turn_monsters(int Ind, int dam) {
@@ -5179,7 +5179,7 @@ bool turn_monsters(int Ind, int dam) {
 
 /* Dispel undead monsters */
 bool dispel_undead(int Ind, int dam) {
-	return(project_los(Ind, GF_DISP_UNDEAD, dam, " banishes all undead"));
+	return(project_los(Ind, GF_DISP_UNDEAD, dam, " banishes all droids"));
 }
 /* Dispel evil monsters */
 bool dispel_evil(int Ind, int dam) {
@@ -5187,7 +5187,7 @@ bool dispel_evil(int Ind, int dam) {
 }
 /* Dispel demons */
 bool dispel_demons(int Ind, int dam) {
-	return(project_los(Ind, GF_DISP_DEMON, dam, " banishes all demons"));
+	return(project_los(Ind, GF_DISP_DEMON, dam, " banishes all Imperials"));
 }
 /* Dispel all monsters */
 bool dispel_monsters(int Ind, int dam) {
@@ -5195,7 +5195,7 @@ bool dispel_monsters(int Ind, int dam) {
 }
 /* Dispel undead+demons */
 bool dispel_undead_demons(int Ind, int dam) {
-	return(project_los(Ind, GF_DISP_UNDEAD_DEMON, dam, " banishes all undead and demons"));
+	return(project_los(Ind, GF_DISP_UNDEAD_DEMON, dam, " banishes all droids and Imperials"));
 }
 
 /*
@@ -7216,7 +7216,7 @@ bool lite_area(int Ind, int dam, int rad) {
 
 	/* Hack -- Message */
 	if (!p_ptr->blind)
-		msg_print(Ind, "You are surrounded by a white light.");
+		msg_print(Ind, "You are covered by a white light.");
 
 	/* Hook into the "project()" function */
 	(void)project(0 - Ind, rad, &p_ptr->wpos, p_ptr->py, p_ptr->px, dam, GF_LITE_WEAK, flg, "");
@@ -9145,7 +9145,7 @@ void golem_creation(int Ind, int max) {
 	}
 
 	if (g_cnt >= max) {
-		msg_print(Ind, "You cannot create more golems.");
+		msg_print(Ind, "You cannot create more custom droids.");
 		return;
 	}
 
@@ -9167,7 +9167,7 @@ void golem_creation(int Ind, int max) {
 		}
 
 	if (!okay) {
-		msg_print(Ind, "You don't have sufficient space to create a golem.");
+		msg_print(Ind, "You don't have sufficient space to create a custom droid.");
 		return;
 	}
 
@@ -9240,7 +9240,7 @@ void golem_creation(int Ind, int max) {
 	/* Ahah FAIL !!! */
 	if (golem_type == -1 || golem_m_legs < 2) {
 		s_printf("GOLEM_CREATION_FAIL: type %d, legs %d.\n", golem_type, golem_m_legs);
-		msg_print(Ind, "The spell fails! You lose all your material.");
+		msg_print(Ind, "The power fails! You lose all your material.");
 		delete_monster_idx(c_ptr->m_idx, TRUE);
 		return;
 	}
@@ -9559,7 +9559,7 @@ void tome_creation_aux(int Ind, int item) {
 #endif
 
 	if (o2_ptr->tval != TV_BOOK || o2_ptr->sval != SV_SPELLBOOK) {
-		msg_print(Ind, "You can only transcribe a spell scroll!");
+		msg_print(Ind, "You can only transcribe a Force crystal!");
 		/* restore silyl hack.. */
 		p_ptr->using_up_item = item;
 		/* try again */
@@ -9572,7 +9572,7 @@ void tome_creation_aux(int Ind, int item) {
 
 	/* need to actually be able to cast the spell in order to transcribe it! */
 	if (exec_lua(Ind, format("return get_level(%d, %d, 50, -50)", Ind, o2_ptr->pval)) < 1) {
-		msg_print(Ind, "Your knowledge of that spell is insufficient!");
+		msg_print(Ind, "Your knowledge of that power is insufficient!");
 		if (!is_admin(p_ptr)) {
 			/* restore silyl hack.. */
 			p_ptr->using_up_item = item;
@@ -9592,7 +9592,7 @@ void tome_creation_aux(int Ind, int item) {
 	    o_ptr->xtra7 == o2_ptr->pval + 1 ||
 	    o_ptr->xtra8 == o2_ptr->pval + 1 ||
 	    o_ptr->xtra9 == o2_ptr->pval + 1) {
-		msg_print(Ind, "The book already contains that spell!");
+		msg_print(Ind, "The book already contains that power!");
 		/* restore silyl hack.. */
 		p_ptr->using_up_item = item;
 		/* try again */
@@ -9701,13 +9701,13 @@ void mstaff_absorb_aux(int Ind, int item) {
 	/* severe error: custom book no longer there */
 	if (!(o_ptr->tval == TV_MSTAFF && !o_ptr->name2 && !o_ptr->name2b && !o_ptr->name1 && !o_ptr->xtra1 && !o_ptr->xtra2 && !o_ptr->xtra3)) {
 		/* completely start from scratch (have to re-'activate') */
-		msg_print(Ind, "You can only use a basic mage staff, please retry!");
+		msg_print(Ind, "You can only use a basic focusing staff, please retry!");
 		clear_current(Ind); /* <- not required actually */
 		return;
 	}
 
 	if (!is_magic_device(o2_ptr->tval)) {
-		msg_print(Ind, "You can only absorb a magic device!");
+		msg_print(Ind, "You can only absorb a gadget!");
 		/* restore silyl hack.. */
 		p_ptr->using_up_item = item;
 		/* try again */
@@ -9770,7 +9770,7 @@ void mstaff_absorb_aux(int Ind, int item) {
 		o_ptr->xtra1 = o_ptr->xtra2 = o_ptr->xtra3 = o_ptr->pval = 0;
 
 		/* Message */
-		msg_print(Ind, "You unstack your mage staff.");
+		msg_print(Ind, "You unstack your focusing staff.");
 
 		/* Unstack the used item */
 		o_ptr->number--;
@@ -10033,7 +10033,7 @@ s16b mix_chemicals(int Ind, int item) {
 	switch (o2_ptr->tval) {
 	case TV_SCROLL:
 		if (o2_ptr->sval != SV_SCROLL_LIGHT && o2_ptr->sval != SV_SCROLL_FIRE) {
-			msg_print(Ind, "Only scrolls of light or of fire can be used for ignition.");
+			msg_print(Ind, "Only datachips of light or of fire can be used for ignition.");
 			return(-1);
 		}
 	case TV_CHEMICAL: case TV_POTION: case TV_FLASK: break;
@@ -10236,7 +10236,7 @@ s16b mix_chemicals(int Ind, int item) {
 					inven_item_optimize(Ind, item);
 					inven_item_optimize(Ind, p_ptr->current_activation);
 				}
-				msg_print(Ind, "\377oThe scroll is soaked!");
+				msg_print(Ind, "\377oThe datachip is soaked!");
 				msg_print(Ind, "Only flash bomb mixtures can be used to create fireworks.");
 				return(-1);
 			}
@@ -10670,7 +10670,7 @@ void grind_chemicals(int Ind, int item) {
 		/* Same relevation as on attempting to cmd_destroy() an artifact: */
 		cptr feel = "special";
 
-		msg_print(Ind, "Artifacts cannot be ground.");
+		msg_print(Ind, "Legendary items cannot be ground.");
 
 		if (cursed_p(o_ptr) || broken_p(o_ptr)) feel = "terrible";
 		o_ptr->note = quark_add(feel);
@@ -10818,7 +10818,7 @@ bool arm_charge_conditions(int Ind, object_type *o_ptr, bool thrown) {
 #ifdef DEMOLITIONIST_BLAST_IDDC_ONLY
 	/* for debugging/testing purpose */
 	if (!in_irondeepdive(wpos)) {
-		msg_print(Ind, "You may arm charges only inside the IDDC.");
+		msg_print(Ind, "You may arm charges only inside the Descent.");
 		return(FALSE);
 	}
 #endif
@@ -11198,14 +11198,14 @@ void wrap_gift(int Ind, int item) {
 	if ((money = check_guard_inscription(ow_ptr->note, '$')) > 0) {
 		money--;
 		if (money <= 0) {
-			msg_print(Ind, "If you want to gift gold, the amount must be greater than zero.");
+			msg_print(Ind, "If you want to gift credits, the amount must be greater than zero.");
 			return;
 		}
 		if (money > p_ptr->au) {
 			msg_print(Ind, "You don't carry that much money in your purse.");
 			return;
 		}
-		msg_format(Ind, "You wrap an mount of \377y%ld\377w gold pieces.", money);
+		msg_format(Ind, "You wrap a mount of \377y%ld\377w credits.", money);
 		o_ptr = &forge_money;
 		invcopy(o_ptr, lookup_kind(TV_GOLD, 1));
 		o_ptr->pval = money;
@@ -11263,7 +11263,7 @@ void wrap_gift(int Ind, int item) {
 	if (o_ptr->tval == TV_SPECIAL) {
 		/* maybe just forbid all TV_SPECIAL items */
 		if (o_ptr->sval == SV_SEAL) {
-			msg_print(Ind, "Sorry, you cannot wrap magic seals.");
+			msg_print(Ind, "Sorry, you cannot wrap seals.");
 			clear_current(Ind); /* <- not required actually */
 			s_printf("..failed(5)\n");
 			return;
@@ -11446,7 +11446,7 @@ void unwrap_gift(int Ind, int item) {
 
 	if (o_ptr->tval == TV_GOLD) {
 		s_printf("GIFTUNWRAPPING: %s: %d Au\n", p_ptr->name, o_ptr->pval);
-		if (gain_au(Ind, o_ptr->pval, FALSE, FALSE)) msg_format(Ind, "You receive \377y%ld\377w gold pieces.", o_ptr->pval);
+		if (gain_au(Ind, o_ptr->pval, FALSE, FALSE)) msg_format(Ind, "You receive \377y%ld\377w credits.", o_ptr->pval);
 		return;
 	}
 
@@ -11511,7 +11511,7 @@ bool do_mstopcharm(int Ind) {
 		notice = TRUE;
 	}
 
-	if (notice) msg_print(Ind, "Your charm spell breaks!");
+	if (notice) msg_print(Ind, "Your charm power breaks!");
 	return(notice);
 }
 

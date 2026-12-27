@@ -149,15 +149,15 @@ static void prt_title(int Ind) {
 	cptr p = "";
 
 	/* Ghost */
-	if (p_ptr->ghost) p = "\377rGhost (dead)";
+	if (p_ptr->ghost) p = "\377rMed drone (dead)";
 
 	/* Winner */
 #if 0
 	else if (p_ptr->total_winner) {
 		if (p_ptr->mode & (MODE_HARD | MODE_NO_GHOST))
-			p = (p_ptr->male ? "**EMPEROR**" : "**EMPRESS**");
+			p = (p_ptr->male ? "**DAIMYO**" : "**DAIMYO**");
 		else
-			p = (p_ptr->male ? "**KING**" : "**QUEEN**");
+			p = (p_ptr->male ? "**DAIMYO**" : "**DAIMYO**");
 	}
 #else
 	else if (p_ptr->total_winner) {
@@ -1619,9 +1619,9 @@ void calc_mana(int Ind) {
 	if (p_ptr->old_cumber_glove != p_ptr->cumber_glove) {
 		/* Message */
 		if (p_ptr->cumber_glove)
-			msg_print(Ind, "\377oYour covered hands feel unsuitable for spellcasting.");
+			msg_print(Ind, "\377oYour covered hands feel unsuitable for using powers.");
 		else
-			msg_print(Ind, "\377gYour hands feel more suitable for spellcasting.");
+			msg_print(Ind, "\377gYour hands feel more suitable for using powers.");
 
 		/* Save it */
 		p_ptr->old_cumber_glove = p_ptr->cumber_glove;
@@ -1645,7 +1645,7 @@ void calc_mana(int Ind) {
 		if (p_ptr->pclass != CLASS_WARRIOR && p_ptr->pclass != CLASS_ARCHER) {
 			/* Message */
 			if (p_ptr->awkward_armor)
-				msg_print(Ind, "\377oThe weight of your armour strains your spellcasting.");
+				msg_print(Ind, "\377oThe weight of your armour strains your using powers.");
 			else
 				msg_print(Ind, "\377gYou feel able to cast more freely.");
 		}
@@ -4155,7 +4155,7 @@ void calc_boni(int Ind) {
 		if (!(p_ptr->temp_misc_3 & 0x01)) msg_print(Ind, "\377B*Both your weapons glow more brightly!*");
 	} else if ((comboset_flags[0] != 0x3) && (p_ptr->combosets & 0x1)) {
 		p_ptr->combosets &= ~0x1;
-		if (!(p_ptr->temp_misc_3 & 0x01)) msg_format(Ind, "Your dagger '%s' glows less brightly!", comboset_flags[0] & 0x1 ? "Judgement" : "Mercy");
+		if (!(p_ptr->temp_misc_3 & 0x01)) msg_format(Ind, "Your knife '%s' glows less brightly!", comboset_flags[0] & 0x1 ? "Judgement" : "Mercy");
 	}
 	/* - comboset #1 -> bit 2 */
 	if (comboset_flags_cnt[1] == 2 && !(p_ptr->combosets & 0x2)) {
@@ -4164,9 +4164,9 @@ void calc_boni(int Ind) {
 	} else if ((comboset_flags_cnt[1] != 2) && (p_ptr->combosets & 0x2)) {
 		p_ptr->combosets &= ~0x2;
 		if (!(p_ptr->temp_misc_3 & 0x01)) switch (comboset_flags[1]) {
-			case 0x1: msg_print(Ind, "Your dagger 'Narthanc' glows less brightly!"); break;
-			case 0x2: msg_print(Ind, "Your dagger 'Nimthanc' glows less brightly!"); break;
-			case 0x4: msg_print(Ind, "Your dagger 'Dethanc' glows less brightly!"); break;
+			case 0x1: msg_print(Ind, "Your knife 'Narthanc' glows less brightly!"); break;
+			case 0x2: msg_print(Ind, "Your knife 'Nimthanc' glows less brightly!"); break;
+			case 0x4: msg_print(Ind, "Your knife 'Dethanc' glows less brightly!"); break;
 		}
 	}
 	/* - comboset #2 -> bit 3 */
@@ -4180,10 +4180,10 @@ void calc_boni(int Ind) {
 	/* - comboset #3 -> bit 4 */
 	if ((comboset_flags[3] == 0x7) && !(p_ptr->combosets & 0x8)) {
 		p_ptr->combosets |= 0x8;
-		if (!(p_ptr->temp_misc_3 & 0x01)) msg_print(Ind, "\377B*Your ring of Durin glows brightly!*");
+		if (!(p_ptr->temp_misc_3 & 0x01)) msg_print(Ind, "\377B*Your cuff of Durin glows brightly!*");
 	} else if ((comboset_flags[3] != 0x7) && (p_ptr->combosets & 0x8)) {
 		p_ptr->combosets &= ~0x8;
-		if (!(p_ptr->temp_misc_3 & 0x01) && (comboset_flags[3] & 0x2)) msg_print(Ind, "Your ring of Durin glows less brightly!");
+		if (!(p_ptr->temp_misc_3 & 0x01) && (comboset_flags[3] & 0x2)) msg_print(Ind, "Your cuff of Durin glows less brightly!");
 	}
 	/* - comboset #4 -> bit 5 */
 	if ((comboset_flags[4] == 0x3) && !(p_ptr->combosets & 0x10)) {
@@ -6859,11 +6859,11 @@ void calc_boni(int Ind) {
 	if (p_ptr->old_heavy_shoot != p_ptr->heavy_shoot) {
 		/* Message */
 		if (p_ptr->heavy_shoot)
-			msg_print(Ind, "\377oYou have trouble wielding such a heavy bow.");
+			msg_print(Ind, "\377oYou have trouble wielding such a heavy blaster.");
 		else if (p_ptr->inventory[INVEN_BOW].k_idx)
-			msg_print(Ind, "\377gYou have no trouble wielding your bow.");
+			msg_print(Ind, "\377gYou have no trouble wielding your blaster.");
 		else if (!p_ptr->ghost)
-			msg_print(Ind, "\377gYou feel relieved to put down your heavy bow.");
+			msg_print(Ind, "\377gYou feel relieved to put down your heavy blaster.");
 
 		/* Save it */
 		p_ptr->old_heavy_shoot = p_ptr->heavy_shoot;
@@ -7224,18 +7224,18 @@ void calc_boni(int Ind) {
 	}
 	if (old_suscep_life != p_ptr->suscep_life) {
 		if (get_skill(p_ptr, SKILL_HOFFENSE) >= 30) {
-			if (p_ptr->suscep_life) msg_print(Ind, "\375\377yYour intrinsic undead-slaying effect is inactive while in undead form.");
-			else msg_print(Ind, "\375\377gYour intrinsic undead-slaying effect is active again.");
+			if (p_ptr->suscep_life) msg_print(Ind, "\375\377yYour intrinsic droids-slaying effect is inactive while in droids form.");
+			else msg_print(Ind, "\375\377gYour intrinsic droids-slaying effect is active again.");
 		}
 		else if (get_skill(p_ptr, SKILL_HCURING) >= 50) {
-			if (p_ptr->suscep_life) msg_print(Ind, "\375\377yYour intrinsic unead-slaying melee effect is inactive while in undead form.");
-			else msg_print(Ind, "\375\377gYour intrinsic undead-slaying melee effect is active again.");
+			if (p_ptr->suscep_life) msg_print(Ind, "\375\377yYour intrinsic unead-slaying melee effect is inactive while in droids form.");
+			else msg_print(Ind, "\375\377gYour intrinsic droids-slaying melee effect is active again.");
 		}
 	}
 	if (old_demon != p_ptr->demon) {
 		if (get_skill(p_ptr, SKILL_HOFFENSE) >= 40) {
-			if (p_ptr->demon) msg_print(Ind, "\375\377yYour intrinsic demon-slaying effect is inactive while in demon form.");
-			else msg_print(Ind, "\375\377gYour intrinsic demon-slaying effect is active again.");
+			if (p_ptr->demon) msg_print(Ind, "\375\377yYour intrinsic Imperial-slaying effect is inactive while in Imperial form.");
+			else msg_print(Ind, "\375\377gYour intrinsic Imperial-slaying effect is active again.");
 		}
 	}
 
@@ -7631,30 +7631,30 @@ void calc_boni(int Ind) {
 			}
 			switch (p_ptr->pclass) {
 			case CLASS_WARRIOR:
-				msg_print(Ind, "\374\377y    Warriors should try either a dagger, whip, spear or cleaver.");
+				msg_print(Ind, "\374\377y    Warriors should try either a knife, electro-whip, spear or light mace.");
 				break;
 			case CLASS_PALADIN:
-				msg_print(Ind, "\374\377y    Paladins should try either a dagger, whip, spear or cleaver.");
+				msg_print(Ind, "\374\377y    Temple Guards should try either a knife, electro-whip, spear or light mace.");
 				break;
 #ifdef ENABLE_DEATHKNIGHT
 			case CLASS_DEATHKNIGHT:
-				msg_print(Ind, "\374\377y    Death Knights should try either a dagger, spear or cleaver.");
+				msg_print(Ind, "\374\377y    Death Knights should try either a knife, spear or light mace.");
 				break;
 #endif
 #ifdef ENABLE_HELLKNIGHT
 			case CLASS_HELLKNIGHT:
 				//msg_print(Ind, "\374\377y    Hell Knights should try either a dagger, spear or cleaver.");
-				msg_print(Ind, "\374\377y    Hell Knights should try either a dagger, whip, spear or cleaver.");
+				msg_print(Ind, "\374\377y    Hell Knights should try either a knife, electro-whip, spear or light mace.");
 				break;
 #endif
 			case CLASS_MIMIC:
-				msg_print(Ind, "\374\377y    Mimics should try either a dagger, whip, spear or cleaver.");
+				msg_print(Ind, "\374\377y    Infiltrators should try either a knife, electro-whip, spear or light mace.");
 				break;
 			case CLASS_ROGUE:
-				msg_print(Ind, "\374\377y    Rogues should try dual-wielding two daggers or main gauches.");
+				msg_print(Ind, "\374\377y    Smugglers should try dual-wielding two knife or parrying knives.");
 				break;
 			case CLASS_RANGER:
-				msg_print(Ind, "\374\377y    Rangers should try dual-wielding two daggers or sword & dagger.");
+				msg_print(Ind, "\374\377y    Bounty Hunters should try dual-wielding two knife or sword & knife.");
 				break;
 			}
 			s_printf("warning_bpr23: %s\n", p_ptr->name);
@@ -8613,13 +8613,13 @@ int start_global_event(int Ind, int getype, char *parm) {
 
 		strcpy(ge->title, "Highlander Tournament");
 		strcpy(ge->description[0], " Create a new level 1 character, then sign him on for this deathmatch! ");
-		strcpy(ge->description[1], " You're teleported into a dungeon and you have 10 minutes to level up. ");
+		strcpy(ge->description[1], " You're moved into a dungeon and you have 10 minutes to level up. ");
 		strcpy(ge->description[2], " After that, everyone will meet under the sky for a bloody slaughter.  ");
-		strcpy(ge->description[3], " Add amulets of defeated opponents to yours to increase its power!     ");
-		strcpy(ge->description[4], " Hints: When it starts you receive an amulet, don't forget to wear it! ");
+		strcpy(ge->description[3], " Add pendants of defeated opponents to yours to increase its power!     ");
+		strcpy(ge->description[4], " Hints: When it starts you receive a pendant, don't forget to wear it! ");
 		strcpy(ge->description[5], "        Buy your equipment BEFORE it starts. Or you'll go naked.       ");
 		strcpy(ge->description[6], " Rules: Make sure that you don't gain ANY experience until it starts.  ");
-		strcpy(ge->description[7], "        Also, you aren't allowed to pick up ANY gold/items from another");
+		strcpy(ge->description[7], "        Also, you aren't allowed to pick up ANY credits/items from another");
 		strcpy(ge->description[8], "        player before the tournament begins!                           ");
 		ge->noghost = TRUE;
 		ge->end_turn = ge->start_turn + cfg.fps * 60 * 90 ; /* 90 minutes max. duration,
@@ -8645,16 +8645,16 @@ int start_global_event(int Ind, int getype, char *parm) {
 		/* parameters: none */
 
 		strcpy(ge->title, "Arena Monster Challenge");
-		strcpy(ge->description[0], " During the duration of Bree's Arena Monster Challenge, you just type  ");
+		strcpy(ge->description[0], " During the duration of Anchorhead's Arena Monster Challenge, you just type  ");
 		strcpy(ge->description[1], format(" '\377U/evsign %d <Monster Name>\377w' and you'll have a chance to challenge  ", n + 1));
-		strcpy(ge->description[2], " it for an illusion death match in Bree's upper training tower floor.  ");
+		strcpy(ge->description[2], " it for an illusion death match in Anchorhead's upper Training Yard floor.  ");
 		strcpy(ge->description[3], " Neither the monster nor you will really die in person, just illusions ");
-		strcpy(ge->description[4], " of you, created by the wizards of 'Arena Monster Challenge (tm)' will ");
-		strcpy(ge->description[5], " actually do the fighting. For the duration of the spell it will seem  ");
+		strcpy(ge->description[4], " of you, created by the Force users of 'Arena Monster Challenge (tm)' will ");
+		strcpy(ge->description[5], " actually do the fighting. For the duration of the power it will seem  ");
 		strcpy(ge->description[6], " completely real to you though, and you can even use and consume items!");
 		strcpy(ge->description[7], " (PvP-mode characters are an exception and will actually die for real!)");
 		//strcpy(ge->description[7], " (Note: Some creatures might be beyond the wizards' abilities.)");
-		strcpy(ge->description[8], format(" (Example: '\377U/evsign %d black orc vet\377w' gets you a veteran archer!)", n + 1));
+		strcpy(ge->description[8], format(" (Example: '\377U/evsign %d black Tusken vet\377w' gets you a veteran shooter!)", n + 1));
 		ge->end_turn = ge->start_turn + cfg.fps * 60 * 30 ; /* 30 minutes max. duration, insta-start */
 #if 0
 		switch (rand_int(2)) { /* Determine terrain type! */
@@ -8886,11 +8886,11 @@ void global_event_signup(int Ind, int n, cptr parm) {
 #if 0 /* need to be in Bree or in the arena? */
 		if (!in_bree(&p_ptr->wpos) &&
 		    !in_arena(&p_ptr->wpos)) {
-			msg_print(Ind, "\377yYou have to be in Bree or in the arena to sign up for this event!");
+			msg_print(Ind, "\377yYou have to be in Anchorhead or in the arena to sign up for this event!");
 #else /* need to be in Bree or in the training tower? */
 		if (!in_bree(&p_ptr->wpos) && !in_trainingtower(&p_ptr->wpos)
 		    && !is_admin(p_ptr)) {
-			msg_print(Ind, "\377yYou have to be in Bree or in the training tower to sign up for this event!");
+			msg_print(Ind, "\377yYou have to be in Anchorhead or in the Training Yard to sign up for this event!");
 #endif
 			return;
 		}
@@ -9064,7 +9064,7 @@ void global_event_signup(int Ind, int n, cptr parm) {
 		}
 #ifdef GE_ARENA_ALLOW_EGO
 		if (re_impossible) {
-			msg_print(Ind, "\377ySorry, that ego creature is beyond the wizards' abilities.");
+			msg_print(Ind, "\377ySorry, that ego creature is beyond the Force users' abilities.");
 			return;
 		}
 		/* if we didn't find a race+ego combo, we at least found a raw race, use it */
@@ -9084,7 +9084,7 @@ void global_event_signup(int Ind, int n, cptr parm) {
 		    (r_info[r_found].flags7 & (RF7_NO_DEATH | RF7_PET | RF7_NEUTRAL | RF7_FRIENDLY)) ||
 		    (r_info[r_found].flags8 & (RF8_GENO_NO_THIN | RF8_JOKEANGBAND)) ||
 		    (r_info[r_found].rarity == 255))) {
-			msg_print(Ind, "\377ySorry, that creature is beyond the wizards' abilities.");
+			msg_print(Ind, "\377ySorry, that creature is beyond the Force users' abilities.");
 			return;
 		}
 
@@ -9129,7 +9129,7 @@ void global_event_signup(int Ind, int n, cptr parm) {
 		}
 #endif
 		if (p_ptr->ghost) {
-			msg_print(Ind, "\377ySorry, ghosts may not participate in this event.");
+			msg_print(Ind, "\377ySorry, med drones may not participate in this event.");
 			if (!is_admin(p_ptr)) return;
 		}
 		if (p_ptr->global_event_participated[ge->getype]) {
@@ -9167,11 +9167,11 @@ void global_event_signup(int Ind, int n, cptr parm) {
 		}
 #endif
 		if (p_ptr->ghost) {
-			msg_print(Ind, "\377ySorry, ghosts may not participate in this event.");
+			msg_print(Ind, "\377ySorry, med drones may not participate in this event.");
 			if (!is_admin(p_ptr)) return;
 		}
 		if (!in_bree(&p_ptr->wpos)) {
-			msg_print(Ind, "\377yYou have to be in Bree to sign up for this event!");
+			msg_print(Ind, "\377yYou have to be in Anchorhead to sign up for this event!");
 			if (!is_admin(p_ptr)) return;
 		}
 
@@ -9780,7 +9780,7 @@ static void process_global_event(int ge_id) {
 			/* TODO: also spawn something if a player is AFK (or highlandering himself on friend's account -_-) */
 			//if (elapsed_turns - (ge->announcement_time * cfg.fps) - 600 == 600) { /* after 10 minutes of deathmatch phase */
 			if ((!ge->state[3]) && ((turn - ge->start_turn) - ge->state[2] >= 400 * cfg.fps)) {
-				msg_broadcast(0, "\377aThe gods of highlands are displeased by the lack of blood flowing.");
+				msg_broadcast(0, "\377aThe Hutts are displeased by the lack of blood flowing.");
 				summon_override_checks = SO_ALL & ~(SO_GRID_EMPTY);
 				while (!(summon_detailed_one_somewhere(&wpos, RI_BAD_LUCK_BAT, 0, FALSE, 101)) && (++tries < 1000));
 				summon_override_checks = SO_NONE;
@@ -9931,7 +9931,7 @@ static void process_global_event(int ge_id) {
 					Players[i]->recall_pos.wx = wpos.wx;
 					Players[i]->recall_pos.wy = wpos.wy;
 					Players[i]->recall_pos.wz = 0;
-					recall_player(i, "\377yThe arena wizards teleport you out of here!");
+					recall_player(i, "\377yThe arena Force users move you out of here!");
 				}
 			if (getcave(&wpos)) /* check that the level is allocated - mikaelh */
 				dealloc_dungeon_level(&wpos);
@@ -9996,7 +9996,7 @@ static void process_global_event(int ge_id) {
 						Players[i]->recall_pos.wx = wpos.wx;
 						Players[i]->recall_pos.wy = wpos.wy;
 						Players[i]->recall_pos.wz = 0;
-						recall_player(i, "\377yThe arena wizards teleport you out of here!");
+						recall_player(i, "\377yThe arena Force users move you out of here!");
 #ifdef USE_SOUND_2010
 						sound(i, "failure", NULL, SFX_TYPE_MISC, FALSE);
 #endif
@@ -10846,9 +10846,9 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 18) {
 				strcpy(str2, str + 18);
-				strcpy(str, "Spell Crystals");
+				strcpy(str, "Force crystals");
 			} else {
-				msg_print(Ind, "I need to know which spell you want in the spell crystals.");
+				msg_print(Ind, "I need to know which power you want in the Force crystals.");
 				return;
 				//*str2 = 0;
 			}
@@ -10856,9 +10856,9 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 18) {
 				strcpy(str2, str + 18);
-				strcpy(str, "Prayer Scrolls");
+				strcpy(str, "Power Datachips");
 			} else {
-				msg_print(Ind, "I need to know which prayer you want in the prayer scrolls.");
+				msg_print(Ind, "I need to know which power you want in the power datachips.");
 				return;
 				//*str2 = 0;
 			}
@@ -10866,9 +10866,9 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 17) {
 				strcpy(str2, str + 17);
-				strcpy(str, "Spell Scrolls");
+				strcpy(str, "Force crystals");
 			} else {
-				msg_print(Ind, "I need to know which spell you want in the spell scrolls.");
+				msg_print(Ind, "I need to know which power you want in the Force crystals.");
 				return;
 				//*str2 = 0;
 			}
@@ -10876,9 +10876,9 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 17) {
 				strcpy(str2, str + 17);
-				strcpy(str, "Spell Crystal");
+				strcpy(str, "Force crystal");
 			} else {
-				msg_print(Ind, "I need to know which spell you want in the spell crystal.");
+				msg_print(Ind, "I need to know which power you want in the Force crystal.");
 				return;
 				//*str2 = 0;
 			}
@@ -10886,9 +10886,9 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 17) {
 				strcpy(str2, str + 17);
-				strcpy(str, "Prayer Scroll");
+				strcpy(str, "Power Datachip");
 			} else {
-				msg_print(Ind, "I need to know which prayer you want in the prayer scroll.");
+				msg_print(Ind, "I need to know which power you want in the power datachip.");
 				return;
 				//*str2 = 0;
 			}
@@ -10896,9 +10896,9 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			/* extract spell name, error if not speficied */
 			if (strlen(str) > 16) {
 				strcpy(str2, str + 16);
-				strcpy(str, "Spell Scroll");
+				strcpy(str, "Force crystal");
 			} else {
-				msg_print(Ind, "I need to know which spell you want in the spell scroll.");
+				msg_print(Ind, "I need to know which power you want in the Force crystal.");
 				return;
 				//*str2 = 0;
 			}
@@ -10930,7 +10930,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 				}
 			}
 			if (i == max_spells && extra == -1) {
-				msg_print(Ind, "Sorry, I have never heard of such a spell or prayer.");
+				msg_print(Ind, "Sorry, I have never heard of such such a power.");
 				return;
 			}
 		}
@@ -11009,7 +11009,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 				}
 				/* still failure? */
 				if (i == max_spells && extra == -1) {
-					msg_print(Ind, "Sorry, I don't know of such an item, spell or prayer.");
+					msg_print(Ind, "Sorry, I don't know of such an item or power.");
 					return;
 				}
 				/* success */
@@ -11025,7 +11025,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 				}
 				/* still failure? */
 				if (i == max_k_idx) {
-					msg_print(Ind, "Sorry, I don't know of such an item or rune.");
+					msg_print(Ind, "Sorry, I don't know of such an item or component.");
 					return;
 				}
 				/* success */
@@ -11158,28 +11158,28 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			/* special hack: spell scrolls get a unique message */
 			if (extra != -1) {
 				if (strstr(o_name, "Scroll"))
-					Send_request_cfr(Ind, RID_ITEM_ORDER, format("I can keep that particular scroll for you, that will be %d Au!", price), 2);
+					Send_request_cfr(Ind, RID_ITEM_ORDER, format("I can keep that particular datachip for you, that will be %d cr!", price), 2);
 				else
-					Send_request_cfr(Ind, RID_ITEM_ORDER, format("I can keep that particular crystal for you, that will be %d Au!", price), 2);
+					Send_request_cfr(Ind, RID_ITEM_ORDER, format("I can keep that particular crystal for you, that will be %d cr!", price), 2);
 			}
-			else if (j >= 90) Send_request_cfr(Ind, RID_ITEM_ORDER, format("That will be %d gold pieces!", price), 2);
-			else if (j >= 50) Send_request_cfr(Ind, RID_ITEM_ORDER, format("That item is somewhat less common, that will be %d Au!", price), 2);
-			else if (j >= 20) Send_request_cfr(Ind, RID_ITEM_ORDER, format("That item is uncommon, I could promise you delivery for %d Au!", price), 2);
-			else if (j >= 5) Send_request_cfr(Ind, RID_ITEM_ORDER, format("That item is rare, I'll try to get it for you for %d Au!", price), 2);
-			else Send_request_cfr(Ind, RID_ITEM_ORDER, format("That's very rare, I might be able to get hold of one for %d Au!", price), 2);
+			else if (j >= 90) Send_request_cfr(Ind, RID_ITEM_ORDER, format("That will be %d credits!", price), 2);
+			else if (j >= 50) Send_request_cfr(Ind, RID_ITEM_ORDER, format("That item is somewhat less common, that will be %d cr!", price), 2);
+			else if (j >= 20) Send_request_cfr(Ind, RID_ITEM_ORDER, format("That item is uncommon, I could promise you delivery for %d cr!", price), 2);
+			else if (j >= 5) Send_request_cfr(Ind, RID_ITEM_ORDER, format("That item is rare, I'll try to get it for you for %d cr!", price), 2);
+			else Send_request_cfr(Ind, RID_ITEM_ORDER, format("That's very rare, I might be able to get hold of one for %d cr!", price), 2);
 		} else {
 			/* special hack: spell scrolls get a unique message */
 			if (extra != -1) {
 				if (strstr(o_name, "Scroll"))
-					Send_request_cfr(Ind, RID_ITEM_ORDER, format("I can keep those specific scrolls for you, that will be %d Au!", price), 2);
+					Send_request_cfr(Ind, RID_ITEM_ORDER, format("I can keep those specific datachips for you, that will be %d cr!", price), 2);
 				else
-					Send_request_cfr(Ind, RID_ITEM_ORDER, format("I can keep those specific crystals for you, that will be %d Au!", price), 2);
+					Send_request_cfr(Ind, RID_ITEM_ORDER, format("I can keep those specific crystals for you, that will be %d cr!", price), 2);
 			}
-			else if (j >= 90) Send_request_cfr(Ind, RID_ITEM_ORDER, format("That will be %d gold pieces!", price), 2);
-			else if (j >= 50) Send_request_cfr(Ind, RID_ITEM_ORDER, format("Those are somewhat less common, that will be %d Au!", price), 2);
-			else if (j >= 20) Send_request_cfr(Ind, RID_ITEM_ORDER, format("Those are uncommon, I could promise you delivery for %d Au!", price), 2);
-			else if (j >= 5) Send_request_cfr(Ind, RID_ITEM_ORDER, format("Those are rare, I'll try to get those for you for %d Au!", price), 2);
-			else Send_request_cfr(Ind, RID_ITEM_ORDER, format("Those are very rare, I might be able to obtain them for %d Au!", price), 2);
+			else if (j >= 90) Send_request_cfr(Ind, RID_ITEM_ORDER, format("That will be %d credits!", price), 2);
+			else if (j >= 50) Send_request_cfr(Ind, RID_ITEM_ORDER, format("Those are somewhat less common, that will be %d cr!", price), 2);
+			else if (j >= 20) Send_request_cfr(Ind, RID_ITEM_ORDER, format("Those are uncommon, I could promise you delivery for %d cr!", price), 2);
+			else if (j >= 5) Send_request_cfr(Ind, RID_ITEM_ORDER, format("Those are rare, I'll try to get those for you for %d cr!", price), 2);
+			else Send_request_cfr(Ind, RID_ITEM_ORDER, format("Those are very rare, I might be able to obtain them for %d cr!", price), 2);
 		}
 		return;
 		}
@@ -11225,7 +11225,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 		olev = o_ptr->level;
 
 		if (p_ptr->au < p_ptr->mail_fee && !p_ptr->mail_COD) {
-			msg_format(Ind, "\377yYou do not carry enough money to pay the fee of %d Au!", p_ptr->mail_fee);
+			msg_format(Ind, "\377yYou do not carry enough money to pay the fee of %d cr!", p_ptr->mail_fee);
 			return;
 		}
 
@@ -11264,7 +11264,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
  #endif
  #ifdef IDDC_RESTRICTED_TRADING
 			if (in_irondeepdive(&wpos)) {
-				msg_print(Ind, "\377yUnfortunately the Ironman Deep Dive Challenge is out of our reach.");
+				msg_print(Ind, "\377yUnfortunately the Endless Descent is out of our reach.");
 				return;
 			}
  #endif
@@ -11284,7 +11284,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			    )) {
 				if ((p_ptr->mail_item >= INVEN_WIELD) ) {
 					/* Oops */
-					msg_print(Ind, "\377yHmmm, the item seems to be cursed.");
+					msg_print(Ind, "\377yHmmm, the item seems to be sabotaged.");
 					/* Nope */
 					return;
 				} else if (f4 & TR4_CURSE_NO_DROP) {
@@ -11298,20 +11298,20 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			/* true artifact restrictions */
 			if (true_artifact_p(o_ptr)) {
 				if (cfg.anti_arts_hoard || p_ptr->total_winner) {
-					msg_print(Ind, "\377yAs a royalty, you cannot hand over true artifacts.");
+					msg_print(Ind, "\377yAs a Daimyos, you cannot hand over true legendary items.");
 					return;
 				}
 				if (!winner_artifact_p(o_ptr) && cfg.kings_etiquette && total_winner) {
-					msg_print(Ind, "\377yRoyalties may not own true artifacts.");
+					msg_print(Ind, "\377yDaimyos may not own true legendary items.");
 					return;
 				}
 				if (cfg.anti_arts_pickup) {
 					if (olev > plev) {
-						msg_print(Ind, "\377yThe receipient must match the level of a true artifact.");
+						msg_print(Ind, "\377yThe receipient must match the level of a true legendary item.");
 						return;
 					}
 					if (!olev) {
-						msg_print(Ind, "\377yA receipient may not receive a zero-level artifact.");
+						msg_print(Ind, "\377yA receipient may not receive a zero-level legendary item.");
 						return;
 					}
 
@@ -11331,7 +11331,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			}
 
 			if ((f4 & TR4_CURSE_NO_DROP) && (cursed_p(o_ptr) || (f3 & TR3_AUTO_CURSE))) {
-				msg_print(Ind, "\377ySorry, we don't ship items cursed in a way that may prevent dropping them.");
+				msg_print(Ind, "\377ySorry, we don't ship items sabotaged in a way that may prevent dropping them.");
 				return;
 			}
 		}
@@ -11345,7 +11345,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 		    !total_winner
  #endif
 		    ) {
-			msg_print(Ind, "That item may only be sent to royalties!");
+			msg_print(Ind, "That item may only be sent to Daimyos!");
 			return;
 		}
 
@@ -11421,7 +11421,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 		}
 		if (!p_ptr->mail_COD) total += p_ptr->mail_fee;
 		if (p_ptr->au < total) {
-			msg_format(Ind, "\377yYou do not carry enough money to pay the total amount of %d Au, including the fee of %d Au!", total, p_ptr->mail_fee);
+			msg_format(Ind, "\377yYou do not carry enough money to pay the total amount of %d cr, including the fee of %d cr!", total, p_ptr->mail_fee);
 			return;
 		}
 
@@ -11471,7 +11471,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
  #endif
  #ifdef IDDC_RESTRICTED_TRADING
 			if (in_irondeepdive(&wpos)) {
-				msg_print(Ind, "\377yUnfortunately the Ironman Deep Dive Challenge is out of our reach.");
+				msg_print(Ind, "\377yUnfortunately the Endless Descent is out of our reach.");
 				return;
 			}
  #endif
@@ -11485,7 +11485,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			return;
 		}
 
-		msg_format(Ind, "Thanks, %s! We have sent %d Au on its way.", p_ptr->male ? "sir" : "ma'am", p_ptr->mail_gold);
+		msg_format(Ind, "Thanks, %s! We have sent %d cr on its way.", p_ptr->male ? "sir" : "ma'am", p_ptr->mail_gold);
 		p_ptr->au -= total;
 		p_ptr->redraw |= PR_GOLD;
 
@@ -11526,10 +11526,10 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			return;
 		} else {
 			if (p_ptr->au < RESET_SKILL_FEE) {
-				msg_format(Ind, "\377yYou need to carry %d Au to donate them for this advanced spell!", RESET_SKILL_FEE);
+				msg_format(Ind, "\377yYou need to carry %d cr to donate them for this advanced power!", RESET_SKILL_FEE);
 				return;
 			}
-			Send_request_cfr(Ind, RID_LOSE_MEMORIES_II, format("Are you sure you want to pay %d Au? ", RESET_SKILL_FEE), 0);
+			Send_request_cfr(Ind, RID_LOSE_MEMORIES_II, format("Are you sure you want to pay %d cr? ", RESET_SKILL_FEE), 0);
 			p_ptr->request_extra = i;
 			return;
 		}
@@ -11634,13 +11634,13 @@ void handle_request_return_amt(int Ind, int id, int num) {
 #ifdef SOLO_REKING
 	case RID_SR_DONATE: /* added for SOLO_REKING */
 		if (num > p_ptr->au) {
-			msg_print(Ind, "You do not have that much gold with you!");
+			msg_print(Ind, "You do not have that many credits with you!");
 			return;
 		}
 		msg_print(Ind, " ");
 		if (num <= 0) {
 			msg_print(Ind, "\377BYou decide not to donate at this time.");
-			msg_print(Ind, "\377BYou pray to the gods.");
+			msg_print(Ind, "\377BYou ask the Hutts for a favor.");
 
 			/* Check how far we are away from rekinging actually */
 			if (p_ptr->once_winner && !p_ptr->total_winner) {
@@ -11655,9 +11655,9 @@ void handle_request_return_amt(int Ind, int id, int num) {
 
 		p_ptr->au -= num;
 		p_ptr->redraw |= PR_GOLD;
-		if (num == 1) msg_format(Ind, "\377BYour donation of %d gold piece is well received.", num);
-		else msg_format(Ind, "\377BYour donation of %d gold pieces is well received.", num);
-		msg_print(Ind, "\377BYou pray to the gods.");
+		if (num == 1) msg_format(Ind, "\377BYour donation of %d credits is well received.", num);
+		else msg_format(Ind, "\377BYour donation of %d credits is well received.", num);
+		msg_print(Ind, "\377BYou ask the Hutts for a favor.");
 
 		/* no fallen winner yet or already donated enough and changed our fate? */
 		if (!p_ptr->once_winner || p_ptr->total_winner) return;
@@ -11693,11 +11693,11 @@ void handle_request_return_amt(int Ind, int id, int num) {
 #ifdef ENABLE_MERCHANT_MAIL
 	case RID_SEND_ITEM_PAY:
 		if (num < 1) {
-			msg_print(Ind, "\377yThe requested payment must be at least 1 Au.");
+			msg_print(Ind, "\377yThe requested payment must be at least 1 cr.");
 			return;
 		}
 		if (num > PY_MAX_GOLD / 2) { //let's play it safe..
-			msg_format(Ind, "\377yThat is too much, the maximum allowed amount is %d Au.", PY_MAX_GOLD / 2);
+			msg_format(Ind, "\377yThat is too much, the maximum allowed amount is %d cr.", PY_MAX_GOLD / 2);
 			return;
 		}
 		p_ptr->mail_xfee = num;
@@ -12050,7 +12050,7 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 		if (p_ptr->store_num == -1) return;
 		if (!cfr) return;
 		if (p_ptr->item_order_cost > p_ptr->au) {
-			msg_print(Ind, "You do not have that much gold with you!");
+			msg_print(Ind, "You do not have that many credits with you!");
 			return;
 		}
 		p_ptr->au -= p_ptr->item_order_cost;
@@ -12113,7 +12113,7 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 			char sender[NAME_LEN];
 
 			if (p_ptr->au < p_ptr->mail_fee) {
-				msg_format(Ind, "\377yYou do not carry enough money to pay the fee of %d Au!", p_ptr->mail_fee);
+				msg_format(Ind, "\377yYou do not carry enough money to pay the fee of %d cr!", p_ptr->mail_fee);
 				return;
 			}
 
@@ -12178,7 +12178,7 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 		return;
 	case RID_SEND_ITEM_PAY2:
 		p_ptr->mail_COD = !cfr;
-		Send_request_amt(Ind, RID_SEND_ITEM_PAY, "How much gold does the receipient have to pay you? ", -1);
+		Send_request_amt(Ind, RID_SEND_ITEM_PAY, "How many credits does the receipient have to pay you? ", -1);
 		return;
 #endif
 
@@ -12222,20 +12222,20 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 
 		/* Double-check restrictions */
 		if (p_ptr->mode & MODE_PVP) {
-			msg_print(Ind, "\377yThis spell does not work on PVP-mode characters.");
+			msg_print(Ind, "\377yThis power does not work on PVP-mode characters.");
 			break;
 		}
 		if (p_ptr->reskill_possible & RESKILL_F_RESET) {
-			msg_print(Ind, "\377yThis spell will never work twice on the same brain.");
+			msg_print(Ind, "\377yThis power will never work twice on the same brain.");
 			break;
 		}
 		if (p_ptr->max_plv != RESET_SKILL) {
-			msg_format(Ind, "\377yThis spell only works on minds that have freshly attained level %d.", RESET_SKILL);
+			msg_format(Ind, "\377yThis power only works on minds that have freshly attained level %d.", RESET_SKILL);
 			break;
 		}
 		if (id == RID_LOSE_MEMORIES_II) {
 			if (p_ptr->au < RESET_SKILL_FEE) {
-				msg_format(Ind, "\377yYou need to carry %d Au to donate them for this advanced spell!", RESET_SKILL_FEE);
+				msg_format(Ind, "\377yYou need to carry %d cr to donate them for this advanced power!", RESET_SKILL_FEE);
 				return;
 			}
 			/* Success */
@@ -12246,7 +12246,7 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 			sound(Ind, "levelup", NULL, SFX_TYPE_MISC, FALSE);
  #endif
 
-			msg_print(Ind, "The spell chirurgically wipes your memories while keeping your brain flexible..");
+			msg_print(Ind, "The power chirurgically wipes your memories while keeping your brain flexible..");
 		} else {
 			/* Success */
 			p_ptr->max_lev -= 5;
@@ -12272,7 +12272,7 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
  #ifdef USE_SOUND_2010
 			sound(Ind, "levelup", NULL, SFX_TYPE_MISC, FALSE);
  #endif
-			msg_print(Ind, "The spell roughly wipes your memories while keeping your brain flexible..");
+			msg_print(Ind, "The power roughly wipes your memories while keeping your brain flexible..");
 		}
 		s_printf("RESET_SKILL(done): %s (%s): %s (%d).\n", p_ptr->name, id == RID_LOSE_MEMORIES_I ? "I" : "II", s_name + s_info[i].name, i);
 		respec_skill(Ind, i, FALSE, FALSE);

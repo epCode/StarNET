@@ -148,7 +148,7 @@ int validate(char *name) {
 
 		effect = TRUE;
 		Players[i]->inval = 0;
-		msg_print(i, "\377G -- Welcome to TomeNET, your account has just been validated!");
+		msg_print(i, "\377G -- Welcome to StarNET, your account is ready!");
 		msg_print(i, "\377G    You can press \377B?\377G key to see a list of all command keys.");
 		msg_print(i, "\377G    Just ask in chat if you have any questions or need help. Enjoy! --");
 	}
@@ -1660,11 +1660,11 @@ int guild_create(int Ind, cptr name) {
 	/* This could probably be improved. */
 	if (p_ptr->au < GUILD_PRICE) {
 		if (GUILD_PRICE >= 1000000)
-			msg_format(Ind, "\377yYou need %d,000,000 gold pieces to start a guild.", GUILD_PRICE / 1000000);
+			msg_format(Ind, "\377yYou need %d,000,000 credits to start a guild.", GUILD_PRICE / 1000000);
 		else if (GUILD_PRICE >= 1000)
-			msg_format(Ind, "\377yYou need %d,000 gold pieces to start a guild.", GUILD_PRICE / 1000);
+			msg_format(Ind, "\377yYou need %d,000 credits to start a guild.", GUILD_PRICE / 1000);
 		else
-			msg_format(Ind, "\377yYou need %d gold pieces to start a guild.", GUILD_PRICE);
+			msg_format(Ind, "\377yYou need %d credits to start a guild.", GUILD_PRICE);
 		return(FALSE);
 	}
 
@@ -1858,13 +1858,13 @@ int party_create(int Ind, cptr name) {
 
 #ifdef IDDC_IRON_COOP
 	if (in_irondeepdive(&p_ptr->wpos)) {
-		msg_print(Ind, "\377yCharacters must be outside the Ironman Deep Dive Challenge to form a party.");
+		msg_print(Ind, "\377yCharacters must be outside the Endless Descent to form a party.");
 		return(FALSE);
 	}
  #ifdef IDDC_IRON_TEAM_ONLY
 	/* we might just be passing by and not intending to enter IDDC, but we probably do intend to enter */
 	if (on_irondeepdive(&p_ptr->wpos)) {
-		msg_print(Ind, "\377yYou can only form 'Iron Team' parties for the Ironman Deep Dive Challenge.");
+		msg_print(Ind, "\377yYou can only form 'Iron Team' parties for the Endless Descent.");
 		return(FALSE);
 	}
  #endif
@@ -1872,7 +1872,7 @@ int party_create(int Ind, cptr name) {
  #ifdef IDDC_IRON_TEAM_ONLY
 	/* we might just be passing by and not intending to enter IDDC, but we probably do intend to enter */
 	if (at_irondeepdive(&p_ptr->wpos)) {
-		msg_print(Ind, "\377yYou can only form 'Iron Team' parties for the Ironman Deep Dive Challenge.");
+		msg_print(Ind, "\377yYou can only form 'Iron Team' parties for the Endless Descent.");
 		return(FALSE);
 	}
  #endif
@@ -1989,7 +1989,7 @@ int party_create_ironteam(int Ind, cptr name) {
 
 #ifdef IDDC_IRON_COOP
 	if (in_irondeepdive(&p_ptr->wpos)) {
-		msg_print(Ind, "\377yCharacters must be outside the Ironman Deep Dive Challenge to form a party.");
+		msg_print(Ind, "\377yCharacters must be outside the Endless Descent to form a party.");
 		return(FALSE);
 	}
 #endif
@@ -2399,7 +2399,7 @@ int party_add(int adder, cptr name) {
 
 #ifdef IDDC_IRON_COOP
 	if (in_irondeepdive(&p_ptr->wpos) || in_irondeepdive(&q_ptr->wpos)) {
-		msg_print(adder, "\377yCharacters must be outside the Ironman Deep Dive Challenge to form a party.");
+		msg_print(adder, "\377yCharacters must be outside the Endless Descent to form a party.");
 		return(FALSE);
 	}
 #endif
@@ -2408,7 +2408,7 @@ int party_add(int adder, cptr name) {
 	/* Prevent someone inside IDDC adding someone outside or vice versa. */
 	if ((in_irondeepdive(&p_ptr->wpos) || in_irondeepdive(&q_ptr->wpos)) &&
 	    !(in_irondeepdive(&p_ptr->wpos) && in_irondeepdive(&q_ptr->wpos))) {
-		msg_print(adder, "\377yCharacters outside of the IDDC cannot team up with characters inside.");
+		msg_print(adder, "\377yCharacters outside of the Descent cannot team up with characters inside.");
 		return(FALSE);
 	}
 	/* Disallow adding someone to an IDDC party who already has another character in that party. */
@@ -2443,7 +2443,7 @@ int party_add(int adder, cptr name) {
 
 		/* success = fail! */
 		if (success) {
-			msg_print(adder, "\377yThat player already has another character in that same IDDC party.");
+			msg_print(adder, "\377yThat player already has another character in that same Descent party.");
 			return(FALSE);
 		}
 
@@ -2459,7 +2459,7 @@ int party_add(int adder, cptr name) {
 			}
 		}
 		if (ABS(p_ptr->wpos.wz) < ABS(max_depth)) {
-			msg_format(adder, "\377yPlayers to be added must at least match the depth of the party member currently farthest into the IDDC, which is %s at %dft!", max_depth_name, max_depth * 50);
+			msg_format(adder, "\377yPlayers to be added must at least match the depth of the party member currently farthest into the Descent, which is %s at %dft!", max_depth_name, max_depth * 50);
 			return(FALSE);
 		}
  #endif
@@ -2555,7 +2555,7 @@ int party_add_self(int Ind, cptr party) {
 
 #ifdef IDDC_RESTRICTED_PARTYING
 	if (in_irondeepdive(&p_ptr->wpos)) {
-		msg_print(Ind, "You cannot add yourself to a party when inside the IDDC.");
+		msg_print(Ind, "You cannot add yourself to a party when inside the Descent.");
 		return(FALSE);
 	}
 #endif
@@ -2592,7 +2592,7 @@ int party_add_self(int Ind, cptr party) {
 
 #ifdef IDDC_IRON_COOP
 	if (in_irondeepdive(&p_ptr->wpos) || in_irondeepdive(&wpos_other)) {
-		msg_print(Ind, "\377yCharacters must be outside the Ironman Deep Dive Challenge to form a party.");
+		msg_print(Ind, "\377yCharacters must be outside the Endless Descent to form a party.");
 		return(FALSE);
 	}
 #endif
@@ -3373,11 +3373,11 @@ bool guild_rename(int Ind, char *new_name) {
 	/* This could probably be improved. */
 	if (p_ptr->au < GUILD_PRICE) {
 		if (GUILD_PRICE >= 1000000 && ((int)(GUILD_PRICE / 1000000)) * 1000000 == GUILD_PRICE)
-			msg_format(Ind, "\377yYou need %d,000,000 gold pieces to rename a guild.", GUILD_PRICE / 1000000);
+			msg_format(Ind, "\377yYou need %d,000,000 credits to rename a guild.", GUILD_PRICE / 1000000);
 		else if (GUILD_PRICE >= 1000 && ((int)(GUILD_PRICE / 1000)) * 1000 == GUILD_PRICE)
-			msg_format(Ind, "\377yYou need %d,000 gold pieces to rename a guild.", GUILD_PRICE / 1000);
+			msg_format(Ind, "\377yYou need %d,000 credits to rename a guild.", GUILD_PRICE / 1000);
 		else
-			msg_format(Ind, "\377yYou need %d gold pieces to rename a guild.", GUILD_PRICE);
+			msg_format(Ind, "\377yYou need %d credits to rename a guild.", GUILD_PRICE);
 		return(FALSE);
 	}
 

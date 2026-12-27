@@ -1430,7 +1430,7 @@ void peruse_file(void) {
 	 that case - ideal for the new 21-lines feature (odd_line / div-3 lines). \
 	 This should be kept in sync with Receive_special_line() in nclient.c! */
 		//prt(format("[%s]", shortVersion), 0, 0);
-		prt(format("[TomeNET %d.%d.%d%s]",
+		prt(format("[StarNET %d.%d.%d%s]",
 			VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, CLIENT_VERSION_TAG), 0, 0);
 #endif
 
@@ -1730,7 +1730,7 @@ errr file_character(cptr name, bool quiet) {
 	Term_save();
 
 	/* Begin dump */
-	fprintf(fff, "  [TomeNET %d.%d.%d%s @ %s Character Dump]\n\n",
+	fprintf(fff, "  [StarNET %d.%d.%d%s @ %s Character Dump]\n\n",
 		VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, CLIENT_VERSION_TAG, server_name);
 
 	/* Display player */
@@ -2201,7 +2201,7 @@ void xhtml_screenshot(cptr name, byte redux) {
 		     "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"DTD/xhtml1-strict.dtd\">\n"
 		     "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n"
 		     "<head>\n");
-	fprintf(fp, "<meta name=\"GENERATOR\" content=\"TomeNET %d.%d.%d%s\"/>\n",
+	fprintf(fp, "<meta name=\"GENERATOR\" content=\"StarNET %d.%d.%d%s\"/>\n",
 		VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, CLIENT_VERSION_TAG);
 	fprintf(fp, "<title>%s</title>\n", file_name);
 	fprintf(fp, "</head>\n"
@@ -2405,7 +2405,7 @@ void save_auto_inscriptions(cptr name) {
 	}
 
 	/* write header (1 line) */
-	fprintf(fp, "Auto-Inscriptions file for TomeNET v%d.%d.%d%s\n",
+	fprintf(fp, "Auto-Inscriptions file for StarNET v%d.%d.%d%s\n",
 		VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, CLIENT_VERSION_TAG);
 
 	/* write inscriptions (2 lines each) */
@@ -2463,7 +2463,7 @@ void load_auto_inscriptions(cptr name) {
 		return;
 	}
 	/* extract version */
-	sscanf(buf, "Auto-Inscriptions file for TomeNET v%d.%d.%d%s\n", &vmaj, &vmin, &vpatch, vtag);
+	sscanf(buf, "Auto-Inscriptions file for StarNET v%d.%d.%d%s\n", &vmaj, &vmin, &vpatch, vtag);
 	if (vmaj < 4 || /* at most 4.7.1a */
 	    (vmaj == 4 && (vmin < 7 ||
 	    (vmin == 7 && (vpatch < 1 ||
@@ -2678,7 +2678,7 @@ void save_birth_file(cptr cname, bool touch) {
 	}
 
 	/* Header (1 line) */
-	fprintf(fp, "Character birth file for TomeNET v%d.%d.%d%s\n",
+	fprintf(fp, "Character birth file for StarNET v%d.%d.%d%s\n",
 		VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, CLIENT_VERSION_TAG);
 
 	if (!touch) {
@@ -2886,42 +2886,42 @@ int check_guide_checksums(bool forced) {
 #ifdef WINDOWS
 	(void)_spawnl(_P_WAIT, "updater\\sha256sum.bat", "updater\\sha256sum.bat", NULL);
 #else /* assume POSIX */
-	(void)system("sha256sum TomeNET-Guide.txt > TomeNET-Guide.sha256.local");
+	(void)system("sha256sum StarNET-Guide.txt > StarNET-Guide.sha256.local");
 #endif
-	fp = fopen("TomeNET-Guide.sha256.local", "r");
+	fp = fopen("StarNET-Guide.sha256.local", "r");
 	if (fp) {
 		if (fgets(buf2, MAX_CHARS_WIDE - 1, fp) == NULL) {
-			c_msg_print("\377yError verifying Guide version: 'TomeNET-Guide.sha256.local' is empty.");
+			c_msg_print("\377yError verifying Guide version: 'StarNET-Guide.sha256.local' is empty.");
 			fclose(fp);
 			return(4);
 		}
 		buf[MAX_CHARS_WIDE - 1] = 0; //paranoia
 		fclose(fp);
 	} else {
-		c_msg_print("\377yError verifying Guide version: Cannot read 'TomeNET-Guide.sha256.local'.");
+		c_msg_print("\377yError verifying Guide version: Cannot read 'StarNET-Guide.sha256.local'.");
 		return(2);
 	}
-	remove("TomeNET-Guide.sha256.local");
+	remove("StarNET-Guide.sha256.local");
 	if ((c = strchr(buf2, ' '))) *c = 0; //cut off file name, only keep the actual hash
 #ifdef WINDOWS
-	(void)_spawnl(_P_WAIT, "updater\\wget.exe", "wget.exe", "--dot-style=mega", "https://www.tomenet.eu/TomeNET-Guide.sha256", NULL);
+	(void)_spawnl(_P_WAIT, "updater\\wget.exe", "wget.exe", "--dot-style=mega", "https://www.tomenet.eu/StarNET-Guide.sha256", NULL);
 #else /* assume POSIX */
-	(void)system("wget --timeout=3 https://www.tomenet.eu/TomeNET-Guide.sha256");
+	(void)system("wget --timeout=3 https://www.tomenet.eu/StarNET-Guide.sha256");
 #endif
-	fp = fopen("TomeNET-Guide.sha256", "r");
+	fp = fopen("StarNET-Guide.sha256", "r");
 	if (fp) {
 		if (fgets(buf, MAX_CHARS_WIDE - 1, fp) == NULL) {
-			c_msg_print("\377yError verifying Guide version: 'TomeNET-Guide.sha256' is empty.");
+			c_msg_print("\377yError verifying Guide version: 'StarNET-Guide.sha256' is empty.");
 			fclose(fp);
 			return(5);
 		}
 		buf[MAX_CHARS_WIDE - 1] = 0; //paranoia
 		fclose(fp);
 	} else {
-		c_msg_print("\377yError verifying Guide version: Cannot download 'TomeNET-Guide.sha256'.");
+		c_msg_print("\377yError verifying Guide version: Cannot download 'StarNET-Guide.sha256'.");
 		return(3);
 	}
-	remove("TomeNET-Guide.sha256");
+	remove("StarNET-Guide.sha256");
 	if ((c = strchr(buf, ' '))) *c = 0; //cut off file name, only keep the actual hash
 	//printf("old <%s>, new <%s>\n", buf2, buf);
 	guide_outdated = strcmp(buf2, buf);

@@ -245,7 +245,7 @@ void cast_rune_spell (int Ind, int dir) {
 						break;
 				}
 			}
-			what = "bolt spell";
+			what = "bolt power";
 			break;
 		case SV_RUNE1_BEAM:
 			if (ability_lvl < RSAFE_BEAM)
@@ -270,7 +270,7 @@ void cast_rune_spell (int Ind, int dir) {
 						break;
 				}
 			}
-			what = "beam spell";
+			what = "beam power";
 			break;
 		case SV_RUNE1_BALL:
 			if (ability_lvl < RSAFE_BALL)
@@ -283,7 +283,7 @@ void cast_rune_spell (int Ind, int dir) {
 				);
 				fire_ball(Ind, elem, dir, rball_dmg(rune_dmg), rad, p_ptr->attacker);
 			}
-			what = "ball spell";
+			what = "ball power";
 			break;
 		case SV_RUNE1_CLOUD:
 			if (ability_lvl < RSAFE_CLOUD)
@@ -296,7 +296,7 @@ void cast_rune_spell (int Ind, int dir) {
 				);
 				fire_cloud(Ind, elem, dir, rcloud_dmg(rune_dmg), rad, RCLOUD_DURATION, 10, p_ptr->attacker);
 			}
-			what = "cloud spell";
+			what = "cloud power";
 			break;
 		case SV_RUNE1_SELF:
 		{
@@ -335,7 +335,7 @@ void cast_rune_spell (int Ind, int dir) {
 						} else {
 							p_ptr->rune_speed = 7;
 							p_ptr->rune_num_of_buffs++;
-							what = "Speed Spell";
+							what = "Speed Power";
 						}
 						p_ptr->redraw |= PR_SPEED;
 						break;
@@ -349,7 +349,7 @@ void cast_rune_spell (int Ind, int dir) {
 						} else {
 							p_ptr->rune_stealth = 7;
 							p_ptr->rune_num_of_buffs++;
-							what = "Stealth Spell";
+							what = "Stealth Power";
 						}
 						p_ptr->redraw |= PR_EXTRA;
 						break;
@@ -359,12 +359,12 @@ void cast_rune_spell (int Ind, int dir) {
 						if (p_ptr->rune_IV) {
 							p_ptr->rune_IV = 0;
 							p_ptr->rune_num_of_buffs--;
-							what = "Half Infravision spell";
+							what = "Half Heat vision power";
 						/* Set */
 						} else {
 							p_ptr->rune_IV = 7;
 							p_ptr->rune_num_of_buffs++;
-							what = "Boost Infravision spell";
+							what = "Boost Heat vision power";
 						}
 						p_ptr->redraw |= PR_EXTRA;
 						break;
@@ -401,7 +401,7 @@ void cast_rune_spell (int Ind, int dir) {
 #else
 	} else if (magik(1) && magik(10)) {
 #endif
-		msg_print(Ind, "\377rThe rune cracks and becomes unusable.");
+		msg_print(Ind, "\377rThe component cracks and becomes unusable.");
 		/* Break me! */
 		inven_item_increase(Ind, mod_rune, -1); //Only the mod...
 		inven_item_describe(Ind, mod_rune);

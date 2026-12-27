@@ -191,9 +191,9 @@ static void print_skills(int table[MAX_SKILLS][2], int max, int sel, int start) 
 	Term_get_size(&wid, &hgt);
 
 	if (c_cfg.rogue_like_commands)
-		Term_putstr(0, 0, -1, TERM_WHITE, " Character Skills   [help:\377R?\377- move:\377sj\377-,\377sk\377-,\377sg\377-,\377sG\377-,\377s#\377-,\377ss\377- fold:\377s<CR>\377-,\377sc\377-,\377so\377- train:\377sl\377-,\377sarrow-right\377-]");
+		Term_putstr(0, 0, -1, TERM_WHITE, " Character Skills   [help:\377R?\377- move:\377sj\377-,\377sk\377-,\377sg\377-,\377sG\377-,\377s#\377-,\377ss\377- fold:\377s<CR>\377-,\377sc\377-,\377so\377- train:\377sl\377-,\377sblaster bolt-right\377-]");
 	else
-		Term_putstr(0, 0, -1, TERM_WHITE, " Character Skills   [help:\377R?\377- move:\377s2\377-,\377s8\377-,\377sg\377-,\377sG\377-,\377s#\377-,\377ss\377- fold:\377s<CR>\377-,\377sc\377-,\377so\377- train:\377s6\377-,\377sarrow-right\377-]");
+		Term_putstr(0, 0, -1, TERM_WHITE, " Character Skills   [help:\377R?\377- move:\377s2\377-,\377s8\377-,\377sg\377-,\377sG\377-,\377s#\377-,\377ss\377- fold:\377s<CR>\377-,\377sc\377-,\377so\377- train:\377s6\377-,\377sblaster bolt-right\377-]");
 
 	Term_putstr(0, 1, -1, TERM_WHITE, format(" Skill points left: \377%c%-5d   \377wType \377R/undoskills\377- in chat immediately after mistake.", (p_ptr->skill_points) ? 'B': 's', p_ptr->skill_points));
 	print_desc_aux((char*)s_info[table[sel][0]].desc, 2, 0);
@@ -527,7 +527,7 @@ static void print_skill_batch(int *p, int start, int max, bool mode) {
 	if (mode) prt("", 2 + j, 20);
 	//note: since the "skill screen" contains "skills", these 'meta' skills have been dubbed "abilities" for now,
 	//just to avoid (er hopefully) confusion.. (keep consistent with tomenet*.hlp files):
-	prompt_topline(format("Select an ability (a-%c), * to list, @ to select by name/No., +/- to scroll:", I2A(j - 1)));
+	prompt_topline(format("Select an ability (a-%c), * to list, @ to select by name/No., +/- to datachip:", I2A(j - 1)));
 
 	screen_line_icky = 2 + j + 1;
 	screen_column_icky = 20 - 1;
@@ -621,7 +621,7 @@ static int do_cmd_activate_skill_aux() {
 			char buf[80];
 			int nb;
 
-			strcpy(buf, "Cast a spell");
+			strcpy(buf, "Use a power");
 			if (!get_string("Skill action? ", buf, 79)) {
 				if (term_saved) Term_load();
 				screen_line_icky = -1;

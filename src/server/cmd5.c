@@ -157,24 +157,24 @@ bool check_antimagic(int Ind, int percentage) {
 #ifdef USE_SOUND_2010
 				sound(Ind, "am_field", NULL, SFX_TYPE_MISC, FALSE);
 #endif
-				msg_format(Ind, "\377%cYour own anti-magic field disrupts your attempts.", COLOUR_AM_OWN);
+				msg_format(Ind, "\377%cYour own Force resistance field disrupts your attempts.", COLOUR_AM_OWN);
 			} else {
 #ifdef USE_SOUND_2010
 				sound_pair(Ind, i, "am_field", NULL, SFX_TYPE_MISC);
 #endif
 				switch (q_ptr->name[strlen(q_ptr->name) - 1]) {
 				case 's': case 'x': case 'z':
-					msg_format(Ind, "\377%c%s' anti-magic field disrupts your attempts.", COLOUR_AM_PLY, q_ptr->name);
+					msg_format(Ind, "\377%c%s' Force resistance field disrupts your attempts.", COLOUR_AM_PLY, q_ptr->name);
 					break;
 				default:
-					msg_format(Ind, "\377%c%s's anti-magic field disrupts your attempts.", COLOUR_AM_PLY, q_ptr->name);
+					msg_format(Ind, "\377%c%s's Force resistance field disrupts your attempts.", COLOUR_AM_PLY, q_ptr->name);
 				}
 				switch (p_ptr->name[strlen(p_ptr->name) - 1]) {
 				case 's': case 'x': case 'z':
-					msg_format(i, "\377%cYour anti-magic field disrupts %s' attempts.", COLOUR_AM_PLY, p_ptr->name);
+					msg_format(i, "\377%cYour Force resistance field disrupts %s' attempts.", COLOUR_AM_PLY, p_ptr->name);
 					break;
 				default:
-					msg_format(i, "\377%cYour anti-magic field disrupts %s's attempts.", COLOUR_AM_PLY, p_ptr->name);
+					msg_format(i, "\377%cYour Force resistance field disrupts %s's attempts.", COLOUR_AM_PLY, p_ptr->name);
 				}
 			}
 			return(TRUE);
@@ -217,13 +217,13 @@ bool check_antimagic(int Ind, int percentage) {
 				monster_desc(Ind, m_name, m_idx, 0);
 				switch (m_name[strlen(m_name) - 1]) {
 				case 's': case 'x': case 'z':
-					msg_format(Ind, "\377%c%^s' anti-magic field disrupts your attempts.", COLOUR_AM_MON, m_name);
+					msg_format(Ind, "\377%c%^s' Force resistance field disrupts your attempts.", COLOUR_AM_MON, m_name);
 					break;
 				default:
-					msg_format(Ind, "\377%c%^s's anti-magic field disrupts your attempts.", COLOUR_AM_MON, m_name);
+					msg_format(Ind, "\377%c%^s's Force resistance field disrupts your attempts.", COLOUR_AM_MON, m_name);
 				}
 			} else {
-				msg_format(Ind, "\377%cAn anti-magic field disrupts your attempts.", COLOUR_AM_MON);
+				msg_format(Ind, "\377%cA Force resistance field disrupts your attempts.", COLOUR_AM_MON);
 			}
 #ifdef USE_SOUND_2010
 			sound(Ind, "am_field", NULL, SFX_TYPE_MON_MISC, FALSE);
@@ -350,7 +350,7 @@ void do_cmd_ghost_power(int Ind, int ability) {
 	p_ptr->energy -= level_speed(&p_ptr->wpos);
 
 	take_xp_hit(Ind, s_ptr->slevel * s_ptr->smana,
-	    "the strain of ghostly powers", TRUE, TRUE, TRUE, 0);
+	    "the strain of cloaked powers", TRUE, TRUE, TRUE, 0);
 }
 
 
@@ -380,11 +380,11 @@ void do_cmd_ghost_power_aux(int Ind, int dir) {
 		confuse_monster(Ind, dir, 10 + p_ptr->lev + get_skill_scale(p_ptr, SKILL_DEVICE, 50));
 		break;
 	case 4:
-		sprintf(p_ptr->attacker, " casts a nether bolt for");
+		sprintf(p_ptr->attacker, " casts a radiation bolt for");
 		fire_bolt_or_beam(Ind, p_ptr->lev * 2, GF_NETHER, dir, 50 + damroll(5, 5) + p_ptr->lev, p_ptr->attacker);
 		break;
 	case 5:
-		sprintf(p_ptr->attacker, " casts a nether ball for");
+		sprintf(p_ptr->attacker, " casts a radiation ball for");
 		fire_ball(Ind, GF_NETHER, dir, 100 + 2 * p_ptr->lev, 2, p_ptr->attacker);
 		break;
 	case 6:
@@ -400,7 +400,7 @@ void do_cmd_ghost_power_aux(int Ind, int dir) {
 	p_ptr->energy -= level_speed(&p_ptr->wpos);
 
 	take_xp_hit(Ind, s_ptr->slevel * s_ptr->smana,
-	    "the strain of ghostly powers", TRUE, TRUE, TRUE, 0);
+	    "the strain of cloaked powers", TRUE, TRUE, TRUE, 0);
 }
 
 /* old spinning, now unused. Added spin_attack() to replace it - C. Blue */
@@ -424,7 +424,7 @@ bool mimic_power_hindered(int Ind) {
 
 	/* No magic */
 	if (p_ptr->anti_magic) {
-		msg_format(Ind, "\377%cYour anti-magic shell disrupts your attempt.", COLOUR_AM_OWN);
+		msg_format(Ind, "\377%cYour Force resistance shell disrupts your attempt.", COLOUR_AM_OWN);
 		Send_confirm(Ind, PKT_ACTIVATE_SKILL);
 		return(TRUE);
 	}
@@ -432,7 +432,7 @@ bool mimic_power_hindered(int Ind) {
 #ifdef USE_SOUND_2010
 		sound(Ind, "am_field", NULL, SFX_TYPE_MISC, FALSE);
 #endif
-		msg_format(Ind, "\377%cYour anti-magic field disrupts your attempt.", COLOUR_AM_OWN);
+		msg_format(Ind, "\377%cYour Force resistance field disrupts your attempt.", COLOUR_AM_OWN);
 		Send_confirm(Ind, PKT_ACTIVATE_SKILL);
 		return(TRUE);
 	}
@@ -488,7 +488,7 @@ static void do_mimic_power(int Ind, int power, int dir) {
 
 	/* Check mana */
 	if (s_ptr->smana > p_ptr->cmp) {
-		msg_print(Ind, "You do not have enough mana to use this power.");
+		msg_print(Ind, "You do not have enough energy to use this power.");
 		//msg_format(Ind, "You need %d mana to use this power.", s_ptr->smana);
 
 		/* Cease fire-till-kill! */
@@ -891,8 +891,8 @@ void do_mimic_power_aux(int Ind, int dir) {
 		//cool stuff, needs some testing:
 		//int k;
 		//for (k = 0; k < 1 + rlev / 20; k++) {
-			sprintf(p_ptr->attacker, " fires an arrow for");
-			msg_print(Ind, "You fire an arrow.");
+			sprintf(p_ptr->attacker, " fires a blaster bolt for");
+			msg_print(Ind, "You fire a blaster bolt.");
 			fire_bolt(Ind, GF_ARROW, dir, damroll(1 + rlev / 8, 6), p_ptr->attacker);
 			break;
 		//}
@@ -947,8 +947,8 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 //#define RF4_BR_NETH			0x00002000	/* Breathe Nether */
     case 13:
-	sprintf(p_ptr->attacker, " breathes nether for");
-	msg_print(Ind, "You breathe nether.");
+	sprintf(p_ptr->attacker, " breathes radiation for");
+	msg_print(Ind, "You breathe radiation.");
 	fire_ball(Ind, GF_NETHER, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 450) ? 450 : ((p_ptr->chp * 10) / MIMIC_DIV4), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_LITE			0x00004000	/* Breathe Lite */
@@ -977,20 +977,20 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 //#define RF4_BR_CHAO			0x00040000	/* Breathe Chaos */
     case 18:
-	sprintf(p_ptr->attacker, " breathes chaos for");
-	msg_print(Ind, "You breathe chaos.");
+	sprintf(p_ptr->attacker, " breathes plasma for");
+	msg_print(Ind, "You breathe plasma.");
 	fire_ball(Ind, GF_CHAOS, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 450) ? 450 : ((p_ptr->chp * 10) / MIMIC_DIV4), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_DISE			0x00080000	/* Breathe Disenchant */
     case 19:
-	sprintf(p_ptr->attacker, " breathes disenchantment for");
-	msg_print(Ind, "You breathe disenchantment.");
+	sprintf(p_ptr->attacker, " breathes disruptor fire for");
+	msg_print(Ind, "You breathe disruptor fire.");
 	fire_ball(Ind, GF_DISENCHANT, dir, (((p_ptr->chp * 10) / MIMIC_DIV4) > 400) ? 400 : ((p_ptr->chp * 10) / MIMIC_DIV4), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_NEXU			0x00100000	/* Breathe Nexus */
     case 20:
-	sprintf(p_ptr->attacker, " breathes nexus for");
-	msg_print(Ind, "You breathe nexus.");
+	sprintf(p_ptr->attacker, " breathes pulse for");
+	msg_print(Ind, "You breathe pulse.");
 	fire_ball(Ind, GF_NEXUS, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 250) ? 250 : ((p_ptr->chp * 10) / MIMIC_DIV3), rad, p_ptr->attacker);
 	break;
 //#define RF4_BR_TIME			0x00200000	/* Breathe Time */
@@ -1031,8 +1031,8 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 //#define RF4_BR_MANA			0x08000000	/* Breathe Mana */
     case 27:
-	sprintf(p_ptr->attacker, " breathes mana for");
-	msg_print(Ind, "You breathe mana.");
+	sprintf(p_ptr->attacker, " breathes energy for");
+	msg_print(Ind, "You breathe energy.");
 	fire_ball(Ind, GF_MANA, dir, (((p_ptr->chp * 10) / MIMIC_DIV3) > 300) ? 300 : ((p_ptr->chp * 10) / MIMIC_DIV3) , rad, p_ptr->attacker);
 	break;
 /* RF4_BR_DISI */
@@ -1091,7 +1091,7 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 // RF5_BA_NETH			0x00000020	/* Nether Ball */
     case 37:
-	sprintf(p_ptr->attacker, " casts a nether ball for");
+	sprintf(p_ptr->attacker, " casts a radiation ball for");
 	msg_print(Ind, "You cast a nether ball.");
 	fire_ball(Ind, GF_NETHER, dir, 50  + damroll(10, 10) + rlev + rlev_bonus, rad, p_ptr->attacker);
 	break;
@@ -1103,8 +1103,8 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 // RF5_BA_MANA			0x00000080	/* Mana Storm */
     case 39:
-	sprintf(p_ptr->attacker, " invokes a mana storm for");
-	msg_print(Ind, "You invoke a mana storm.");
+	sprintf(p_ptr->attacker, " invokes an energy storm for");
+	msg_print(Ind, "You invoke an energy storm.");
 	fire_ball(Ind, GF_MANA, dir, damroll(10, 10) + (rlev * 2) + rlev_bonus, rad, p_ptr->attacker);
 	break;
 // RF5_BA_DARK			0x00000100	/* Darkness Storm */
@@ -1136,8 +1136,8 @@ void do_mimic_power_aux(int Ind, int dir) {
 	int power = 10 + rlev / 2 + randint(rlev / 2);
 
 	sprintf(p_ptr->attacker, " causes wounds for");
-	if (power < 15) msg_print(Ind, "You point and curse!");
-	else if (power < 35) msg_print(Ind, "You point and curse horribly!");
+	if (power < 15) msg_print(Ind, "You shoot a needle!");
+	else if (power < 35) msg_print(Ind, "You shoot a poisoned needle!");
 	else if (power < 50) msg_print(Ind, "You point and incant terribly!");
 	else msg_print(Ind, "You scream the word 'DIE'!");
 	fire_bolt(Ind, GF_CAUSE, dir, power, p_ptr->attacker);
@@ -1155,8 +1155,8 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 /* RF5_BA_CHAO */
     case 32 + 15:
-	sprintf(p_ptr->attacker, " invokes raw chaos for");
-	msg_print(Ind, "You invoke raw chaos.");
+	sprintf(p_ptr->attacker, " invokes raw plasma for");
+	msg_print(Ind, "You invoke raw plasma.");
 	fire_ball(Ind, GF_CHAOS, dir, (rlev * 2) + damroll(10, 10) + rlev_bonus, 4, p_ptr->attacker);
 	break;
 // RF5_BO_ACID			0x00010000	/* Acid Bolt */
@@ -1191,7 +1191,7 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 // RF5_BO_NETH			0x00200000	/* Nether Bolt */
     case 53:
-	sprintf(p_ptr->attacker, " casts a nether bolt for");
+	sprintf(p_ptr->attacker, " casts a radiation bolt for");
 	msg_print(Ind, "You cast a nether bolt.");
 	fire_bolt(Ind, GF_NETHER, dir, 30 + damroll(5, 5) + (rlev * 3) / 2 + rlev_bonus / 3, p_ptr->attacker);
 	break;
@@ -1203,7 +1203,7 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 // RF5_BO_MANA			0x00800000	/* Mana Bolt */
     case 55:
-	sprintf(p_ptr->attacker, " casts a mana bolt for");
+	sprintf(p_ptr->attacker, " casts an energy bolt for");
 	msg_print(Ind, "You cast a mana bolt.");
 	fire_bolt(Ind, GF_MANA, dir, randint(rlev * 7 / 4) + 50 + rlev_bonus / 3, p_ptr->attacker);
 	break;
@@ -1221,8 +1221,8 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 // RF5_MISSILE			0x04000000	/* Magic Missile */
     case 58:
-	sprintf(p_ptr->attacker, " fires a magic missile for");
-	msg_print(Ind, "You fire a magic missile.");
+	sprintf(p_ptr->attacker, " fires an energy dart for");
+	msg_print(Ind, "You fire an energy dart.");
 	fire_bolt(Ind, GF_MISSILE, dir, damroll(2, 6) + (rlev / 3) + rlev_bonus / 5, p_ptr->attacker);
 	break;
 // RF5_SCARE			0x08000000	/* Frighten Player */
@@ -1263,7 +1263,7 @@ void do_mimic_power_aux(int Ind, int dir) {
 	break;
 // RF6_TELE_AWAY
     case 73:
-	sprintf(p_ptr->attacker, " invokes a teleportation spell");
+	sprintf(p_ptr->attacker, " invokes a transit power");
 	(void)fire_beam(Ind, GF_AWAY_ALL, dir, rlev, p_ptr->attacker);
 	break;
 // RF6_FORGET
@@ -1275,15 +1275,15 @@ void do_mimic_power_aux(int Ind, int dir) {
 //TODO: implement 96+ mimic spells, aka RF0_, aka innate_spells[3]
 /* RF0_BO_DISE */
     case 96 + 3:
-	sprintf(p_ptr->attacker, " casts a disenchantment bolt for");
+	sprintf(p_ptr->attacker, " casts a disruptor fire bolt for");
 	msg_print(Ind, "You cast a disenchantment bolt.");
 	//fire_bolt(Ind, GF_DISENCHANT, dir, damroll(7, 8) + (rlev / 3) + rlev_bonus / 3, p_ptr->attacker);
 	fire_bolt(Ind, GF_DISENCHANT, dir, 25 + damroll(4, 5) + (rlev * 3) / 2 + rlev_bonus / 3, p_ptr->attacker);
 	break;
 // RF0_BA_DISE			0x00010000	/* Acid Bolt */
     case 96 + 4:
-	sprintf(p_ptr->attacker, " casts a disenchantment ball");
-	msg_print(Ind, "You cast a  disenchantment ball.");
+	sprintf(p_ptr->attacker, " casts a disruptor fire ball");
+	msg_print(Ind, "You cast a  disruptor fire ball.");
 	//fire_ball(Ind, GF_DISENCHANT, dir, (rlev * 2) + damroll(10, 10) + rlev_bonus, 4, p_ptr->attacker);
 	fire_ball(Ind, GF_DISENCHANT, dir, 60 + damroll(10, 10) + rlev + rlev_bonus, rad, p_ptr->attacker);
 	break;
@@ -1405,7 +1405,7 @@ bool do_mimic_change(int Ind, int r_idx, bool force) {
 
 	/* Insufficient skill */
 	if (!force && r_info[r_idx].level > get_skill_scale(p_ptr, SKILL_MIMIC, 100)) {
-		msg_print(Ind, "You do need a higher mimicry skill to use that shape.");
+		msg_print(Ind, "You do need a higher holo-disguise skill to use that shape.");
 		Send_confirm(Ind, PKT_ACTIVATE_SKILL);
 		return(FALSE);
 	}
@@ -1443,11 +1443,11 @@ bool do_mimic_change(int Ind, int r_idx, bool force) {
 	if (!force) p_ptr->warning_mimic = 1;
 
 	if (r_idx) {
-		msg_format(Ind, "You polymorph into a %s!", r_info[r_idx].name + r_name);
-		msg_format_near(Ind, "%s polymorphs into a %s!", p_ptr->name, r_info[r_idx].name + r_name);
+		msg_format(Ind, "You change into a %s!", r_info[r_idx].name + r_name);
+		msg_format_near(Ind, "%s changes into a %s!", p_ptr->name, r_info[r_idx].name + r_name);
 	} else {
-		msg_print(Ind, "You polymorph back to normal form.");
-		msg_format_near(Ind, "%s polymorphs back to normal form.", p_ptr->name);
+		msg_print(Ind, "You change back to normal form.");
+		msg_format_near(Ind, "%s changes back to normal form.", p_ptr->name);
 	}
 
 	break_cloaking(Ind, 0); /* can happen, if vampire rogue! */
@@ -1627,7 +1627,7 @@ void do_cmd_mimic(int Ind, int spell, int dir) {
 			}
 		} else {
 			if ((j >= MAX_R_IDX - 1) || (j < 0)) {
-				msg_print(Ind, "That form does not exist in the realm!");
+				msg_print(Ind, "That form does not exist in this world!");
 				Send_confirm(Ind, PKT_ACTIVATE_SKILL);
 				return;
 			} else if (k == j) {
@@ -1743,7 +1743,7 @@ void cast_school_spell(int Ind, int book, int spell, int dir, int item, int aux)
 	if (!can_use_verbose(Ind, o_ptr)) return;
 
 	if (p_ptr->no_house_magic && inside_house(&p_ptr->wpos, p_ptr->px, p_ptr->py)) {
-		msg_print(Ind, "You decide to better not cast a spell inside a house.");
+		msg_print(Ind, "You decide to better not use a power inside a house.");
 		p_ptr->energy -= level_speed(&p_ptr->wpos) / 2;
 		return;
 	}
@@ -1802,7 +1802,7 @@ void cast_school_spell(int Ind, int book, int spell, int dir, int item, int aux)
 	/* No magic */
 	if (p_ptr->anti_magic) {
 		p_ptr->energy -= level_speed(&p_ptr->wpos); //full turn lost
-		msg_format(Ind, "\377%cYour anti-magic shell disrupts any magic attempts.", COLOUR_AM_OWN);
+		msg_format(Ind, "\377%cYour Force resistance shell disrupts any attempt to use powers.", COLOUR_AM_OWN);
 #ifdef ENABLE_XID_SPELL
  #ifndef XID_REPEAT
 		p_ptr->current_item = -1;
@@ -1816,7 +1816,7 @@ void cast_school_spell(int Ind, int book, int spell, int dir, int item, int aux)
 		sound(Ind, "am_field", NULL, SFX_TYPE_MISC, FALSE);
 #endif
 		p_ptr->energy -= level_speed(&p_ptr->wpos); //full turn lost
-		msg_format(Ind, "\377%cYour anti-magic field disrupts any magic attempts.", COLOUR_AM_OWN);
+		msg_format(Ind, "\377%cYour Force resistance field disrupts any attempt to use powers.", COLOUR_AM_OWN);
 #ifdef ENABLE_XID_SPELL
  #ifndef XID_REPEAT
 		p_ptr->current_item = -1;
@@ -1881,8 +1881,8 @@ void cast_school_spell(int Ind, int book, int spell, int dir, int item, int aux)
 #endif
 
 		if (!p_ptr->warning_macros && dir != 5 && dir < 10) {
-			msg_print(Ind, "\374\377oHINT: Create a '\377Rmacro\377o' aka hotkey to cast a spell with a single keypress!");
-			msg_print(Ind, "\374\377o      Press '\377R%\377o' and then '\377Rz\377o' to invoke the macro wizard.");
+			msg_print(Ind, "\374\377oHINT: Create a '\377Rmacro\377o' aka hotkey to use a power with a single keypress!");
+			msg_print(Ind, "\374\377o      Press '\377R%\377o' and then '\377Rz\377o' to invoke the macro Force user.");
 			p_ptr->warning_macros = 1;
 			s_printf("warning_macros (spell): %s\n", p_ptr->name);
 		}
@@ -1938,7 +1938,7 @@ bool cast_rune_spell(int Ind, u16b lo, u16b hi, int dir) {
 	}
 
 	if (p_ptr->no_house_magic && inside_house(&p_ptr->wpos, p_ptr->px, p_ptr->py)) {
-		msg_print(Ind, "You decide to better not cast a spell inside a house.");
+		msg_print(Ind, "You decide to better not use a power inside a house.");
 		p_ptr->energy -= level_speed(&p_ptr->wpos) / 2;
 		return(FALSE);
 	}

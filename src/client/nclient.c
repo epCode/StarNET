@@ -1003,7 +1003,7 @@ void Receive_login(void) {
 		}
 		if (mode & MODE_DED_IDDC) {
 			ded_iddc++;
-			sprintf(tmp, "%s%s", colour_sequence, "IDDC");
+			sprintf(tmp, "%s%s", colour_sequence, "Descent");
 			c_put_str(TERM_WHITE, tmp, offset + i, 52);
 		}
 
@@ -1029,7 +1029,7 @@ void Receive_login(void) {
 					continue;
 				}
 				if (ded_iddc_shown < max_ded_iddc_chars) {
-					c_put_str(TERM_SLATE, "<free IDDC-exclusive slot>", offset + i + n - 1, COL_CHARS);
+					c_put_str(TERM_SLATE, "<free Descent-exclusive slot>", offset + i + n - 1, COL_CHARS);
 					ded_iddc_shown++;
 					create_character_ok_iddc = TRUE;
 					continue;
@@ -1043,7 +1043,7 @@ void Receive_login(void) {
 					continue;
 				}
 				if (!ded_iddc_shown) {
-					c_put_str(TERM_SLATE, "<free IDDC-exclusive slot>", offset + i + n - 1, COL_CHARS);
+					c_put_str(TERM_SLATE, "<free Descent-exclusive slot>", offset + i + n - 1, COL_CHARS);
 					ded_iddc_shown = max_ded_iddc_chars;//hack: 'TRUE'
 					continue;
 				}
@@ -1072,7 +1072,7 @@ void Receive_login(void) {
 			if ((!firstrun || existing_characters)
 			    /* We have still exclusive slots left? */
 			    && (create_character_ok_pvp || create_character_ok_iddc))
-				c_put_str(CHARSCREEN_COLOUR, "E) Create a new slot-exclusive character (IDDC or PvP only)", offset + 1, 2);
+				c_put_str(CHARSCREEN_COLOUR, "E) Create a new slot-exclusive character (Descent or PvP only)", offset + 1, 2);
 		}
 	} else {
 		c_put_str(CHARSCREEN_COLOUR, format("(Maximum of %d character reached.", max_cpa), offset, 2);
@@ -3051,7 +3051,7 @@ int Receive_mp(void) {
 
 	if (c_cfg.alert_mana && max != -9999 && (cur < max / 5)) {
 		warning_page();
-		c_msg_print("\377R*** LOW MANA WARNING! ***");
+		c_msg_print("\377R*** LOW ENERGY WARNING! ***");
 	}
 
 	p_ptr->mmp = max;
@@ -4657,7 +4657,7 @@ static void display_fruit(int row, int col, int fruit) {
 		Term_putstr(col, row + 5, -1, TERM_SLATE, "   ##   ");
 		Term_putstr(col, row + 6, -1, TERM_UMBER, " ###### ");
 		Term_putstr(col, row + 7, -1, TERM_UMBER, "   ##   ");
-		Term_putstr(col + 1, row + 9, -1, TERM_L_WHITE, "SWORD ");
+		Term_putstr(col + 1, row + 9, -1, TERM_L_WHITE, "BLADE ");
 		break;
 
 	case 4: /* shield */
@@ -5058,7 +5058,7 @@ int Receive_sell(void) {
 	if (c_cfg.no_verify_sell) Send_store_confirm();
 	else {
 		if (store_num == STORE_MATHOM_HOUSE) sprintf(buf, "Really donate it?");
-		else sprintf(buf, "Accept %d gold?", price);
+		else sprintf(buf, "Accept %d credits?", price);
 
 		if (get_check2(buf, FALSE))
 			Send_store_confirm();
@@ -5660,7 +5660,7 @@ int Receive_guild_config(void) {
 		Term_putstr(5, 4, -1, TERM_WHITE,  format("adders     : %s", guild.flags & GFLG_ALLOW_ADDERS ? "\377GYES" : "\377rno "));
 		Term_putstr(5, 5, -1, TERM_L_WHITE,       "    Allows players designated via /guild_adder command to add others.");
 		Term_putstr(5, 6, -1, TERM_WHITE,  format("autoreadd  : %s", guild.flags & GFLG_AUTO_READD ? "\377GYES" : "\377rno "));
-		Term_putstr(5, 7, -1, TERM_L_WHITE,      "    If a guild mate ghost-dies then the next character he logs on with");
+		Term_putstr(5, 7, -1, TERM_L_WHITE,      "    If a guild mate med drone-dies then the next character he logs on with");
 		Term_putstr(5, 8, -1, TERM_L_WHITE,      "    - if it is newly created - is automatically added to the guild again.");
 		Term_putstr(5, 9, -1, TERM_WHITE, format("minlev     : \377%c%d   ", guild.minlev <= 1 ? 'w' : (guild.minlev <= 10 ? 'G' : (guild.minlev < 20 ? 'g' :
 		    (guild.minlev < 30 ? 'y' : (guild.minlev < 40 ? 'o' : (guild.minlev <= 50 ? 'r' : 'v'))))), guild.minlev));

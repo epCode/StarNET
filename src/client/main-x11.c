@@ -3165,7 +3165,7 @@ static errr term_data_init(int index, term_data *td, bool fixed, cptr name, cptr
 	if (!strcmp(name, ang_term_name[0])) {
 		char version[MAX_CHARS];
 
-		sprintf(version, "TomeNET %d.%d.%d%s",
+		sprintf(version, "StarNET %d.%d.%d%s",
 		    VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, CLIENT_VERSION_TAG);
 		Infowin_set_name(version);
 	} else Infowin_set_name(name);
@@ -4618,7 +4618,7 @@ int get_misc_fonts(char *output_list, int max_misc_fonts, int max_font_name_leng
 	list = XListFonts(Metadpy->dpy, "*x*", 16 * 1024, &fonts_found);
 	if (!list) return(0);
 	for (i = 0; i < fonts_found && fonts_match < max_misc_fonts; i++) {
-		system(format("echo '%s' | grep -E '%s' > /tmp/tomenet-grep.tmp", list[i], regex)); // -E: REG_EXTENDED; -P (perl) would also work
+		system(format("echo '%s' | grep -E '%s' > /tmp/StarNET-grep.tmp", list[i], regex)); // -E: REG_EXTENDED; -P (perl) would also work
 		fff = fopen("/tmp/tomenet-grep.tmp", "r");
 		if (fff) {
 			if (!fgets(tmp, 256, fff)) {

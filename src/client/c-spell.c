@@ -24,7 +24,7 @@ static void print_spells(object_type *o_ptr) {
 	/* Title the list */
 	prt("", 1, col);
 	put_str("Name", 1, col + 5);
-	put_str("Lv Mana Fail", 1, col + 35);
+	put_str("Lv Energy Fail", 1, col + 35);
 
 	/* Dump the spells */
 	for (i = 0; i < 9; i++) {
@@ -62,13 +62,13 @@ static void print_mimic_spells() {
 	c_put_str(TERM_WHITE, "Fail", 1, col + 4 + 22 + 6 - 2);
 
 	prt("", j, col);
-	c_put_str(TERM_L_WHITE, " a) Polymorph Self into next known form", j++, col);
+	c_put_str(TERM_L_WHITE, " a) Change Self into next known form", j++, col);
 
 	prt("", j, col);
-	c_put_str(TERM_L_WHITE, " b) Polymorph Self into next known form with fitting extremities", j++, col);
+	c_put_str(TERM_L_WHITE, " b) Change Self into next known form with fitting extremities", j++, col);
 
 	prt("", j, col);
-	c_put_str(TERM_L_WHITE, " c) Polymorph Self into a specific form", j++, col);
+	c_put_str(TERM_L_WHITE, " c) Change Self into a specific form", j++, col);
 
 	prt("", j, col);
 	c_put_str(TERM_L_WHITE, " d) Set preferred immunity", j++, col);
@@ -888,7 +888,7 @@ bool get_item_hook_find_spell(int *item, int mode) {
 	(void) mode; /* suppress compiler warning */
 
 	strcpy(buf, "");
-	if (!get_string("Spell name? ", buf, 79))
+	if (!get_string("Power name? ", buf, 79))
 		return(FALSE);
 	sprintf(buf2, "return find_spell(\"%s\")", buf);
 	spell = exec_lua(0, buf2);
@@ -933,7 +933,7 @@ bool get_item_hook_find_spell(int *item, int mode) {
 
 
 	strcpy(buf, "");
-	if (!get_string("Spell name? ", buf, 79)) return(FALSE);
+	if (!get_string("Power name? ", buf, 79)) return(FALSE);
 
 	if (strlen(buf) >= 4) {
 		bufptr = buf + strlen(buf);
@@ -1131,10 +1131,10 @@ s32b get_school_spell(cptr do_what, int *item_book) {
 
 		/* Build a prompt (accept all spells) */
 		if (num)
-			strnfmt(out_val2, 78, "(Spells %c-%c, Descs %c-%c, *=List, ESC=exit) %^s which spell? ",
+			strnfmt(out_val2, 78, "(Powers %c-%c, Descs %c-%c, *=List, ESC=exit) %^s which power? ",
 			    I2A(0), I2A(num - 1), I2A(0) - 'a' + 'A', I2A(num - 1) - 'a' + 'A',  do_what);
 		else
-			strnfmt(out_val2, 78, "No spells available - ESC=exit");
+			strnfmt(out_val2, 78, "No powers available - ESC=exit");
 
 		if (c_cfg.always_show_lists) {
 			/* Show list */
@@ -1220,7 +1220,7 @@ s32b get_school_spell(cptr do_what, int *item_book) {
 				sprintf(out_val, "return is_ok_spell(0, %d)", spell);
 				if (!exec_lua(0, out_val)) {
 					bell();
-					c_msg_format("You may not %s that spell.", do_what);
+					c_msg_format("You may not %s that power.", do_what);
 					spell = -1;
 					continue;
 				}
@@ -1237,7 +1237,7 @@ s32b get_school_spell(cptr do_what, int *item_book) {
 			spell = hack_force_spell;
 		} else {
 			bell();
-			c_msg_format("You may not %s that spell.", do_what);
+			c_msg_format("You may not %s that power.", do_what);
 			spell = -1;
 		}
 	}
@@ -1272,9 +1272,9 @@ void browse_school_spell(int item, int book, int pval) {
 
 	/* Build a prompt (accept all spells) */
 	if (num)
-		strnfmt(out_val2, 78, "(Spells %c-%c, Paste to chat %c-%c, ESC=exit) which spell? ", I2A(0), I2A(num - 1), I2A(0) - 'a' + 'A', I2A(num - 1) - 'a' + 'A');
+		strnfmt(out_val2, 78, "(Powers %c-%c, Paste to chat %c-%c, ESC=exit) which power? ", I2A(0), I2A(num - 1), I2A(0) - 'a' + 'A', I2A(num - 1) - 'a' + 'A');
 	else
-		strnfmt(out_val2, 78, "No spells available - ESC=exit");
+		strnfmt(out_val2, 78, "No powers available - ESC=exit");
 
 	/* Save the screen */
 	Term_save();
@@ -1967,10 +1967,10 @@ static void print_breaths() {
 		put_str(" k) Shards", j++, col);
 
 		prt("", j, col);
-		put_str(" l) Chaos", j++, col);
+		put_str(" l) Plasma", j++, col);
 
 		prt("", j, col);
-		put_str(" m) Disenchantment", j++, col);
+		put_str(" m) Disruptor fire", j++, col);
 	}
 
 	/* Clear the bottom line */

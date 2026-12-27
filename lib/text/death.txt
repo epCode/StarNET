@@ -1,11 +1,9 @@
 N:*:Default
-348
+343
 Live and let live, right..?
 AAAAAAAAARRRRRRRRRRRRRRGGGGGGGGGGGGGHHHHHHHHHHHHHHH!!!!!!!!!!!!
 AAAARRRGGGHHH!!!
 Somehow, I have a bad feeling about this...
-Strangely, all of a sudden I don't feel so good.
-You can see armoured women on winged horses coming for you.
 Oh well, you can't always win.
 I'm too young to die!
 I'll be back!
@@ -36,7 +34,6 @@ Violence is no solution!
 Yes?
 #&%#&#%*#*&%!!!!!
 F***!
-No time to make a testament?
 Ugh!
 Aargh!
 Aaagghhh!
@@ -47,7 +44,6 @@ Did somebody knock?
 Later, dude...
 CU!
 What? Who? Me? Oh, s..t!
-...amen!
 Eeek!
 Aacch!
 I hate it when that happens.
@@ -114,7 +110,7 @@ Trust me.
 Dammit, this thing won't die!
 He hit me for HOW MUCH?????
 Look, behind you!!!
-Who fed steroids to that kobold?
+Who fed steroids to that Jawa?
 Don't worry, be happy!
 I don't believe this!
 Oops.
@@ -132,7 +128,6 @@ All clear, guys.
 AGAIN!?!?!
 I don't like this dungeon...
 Maybe this wasn't such a good idea.
-My God will protect me.
 You wouldn't dare!
 But what about my Parry Skill? Tumbling?
 Don't worry - I have Pilot-7.
@@ -156,13 +151,12 @@ I'm sure reinforcements will get here on time. They promised.
 Funny, didn't *look* like a cyberpsycho....
 I have a very bad feeling about this.
 Do something, SCHMUCK!
-I feel I could cast 'Speak with Dead' and talk to myself.
 Oh, that's just a light wound.
 Ach, is doch nur 'ne Fleischwunde...
 I thought you were on MY side...
 Next time, try talking!
-Oh shit... I'll try to teleport again.
-Somebody get me a Rod of Resurrection... QUICK!
+Oh shit... I'll try to move again.
+Somebody get me a Module of Revival... QUICK!
 Uhh... oh-oh...
 Gee, where'd everybody go?
 I see it coming...aaargllhhhh! {sough}
@@ -173,11 +167,10 @@ Et tu, Caesar! Then fall, Brute!
 Even the best laid plans...
 Hey, not too rough!
 The Random Number Generator hates me!
-So when I die, the first thing I will see in heaven is a score list?
 Can't we talk this thing over?
 Wait! Spare me and I'll make you rich! Money is not a problem!
 I hate you!
-By the kind gods, 'twas most ignobly done!
+By the kind Hutts, 'twas most ignobly done!
 Mein Leben!
 Meine Lieder!
 I'm the hero of this story! I CAN'T die!
@@ -223,10 +216,10 @@ Been nice knowing you.
 But I just got a little prick!
 And I just wanted that fancy suit of armour you were carrying...
 Hey guys, where are you?
-Hey look... ARCHERS!
+Hey look... SHOOTERS!
 I can't probably miss...
-I don't care. I have a Scroll of Raise Dead.
-I don't care. I have a Ring of Regeneration.
+I don't care. I have a Datachip of Raise Dead.
+I don't care. I have a Cuff of Regeneration.
 I have this dungeon at home, I know where everything is!
 This HAS to be an illusion. I attempt to disbelieve it.
 I thought you could be trusted.
@@ -253,11 +246,9 @@ What do you mean, how many hit points do I have?
 What do you mean, my GOI expired?
 Yeah, I knew it was dangerous, but I was thinking about the experience points.
 You mean you get to use the critical hit chart too?
-You'd have to be a GOD to smile after that hit!
 I'm not afraid of death. I just don't want to be there when it happens.
 I have such sweet thoughts.
-I pray you all pray for me.
-I shall hear in heaven.
+I train you all train for me.
 Is not this dying with courage and true greatness?
 I must sleep now.
 Nurse, nurse, what murder! What blood! I have done wrong!
@@ -271,7 +262,6 @@ Dying, dying.
 I feel the flowers growing over me.
 Now it is come.
 Let me die to the sound of sweet music.
-I will now enter the Halls of Mandos.
 Ungrateful traitors!
 We perish, we disappear, but the march of time goes on forever.
 Youth, I forgive thee.
@@ -282,7 +272,6 @@ It is well. I die hard, but am not afraid to go.
 Do let me die in peace.
 Nothing is real but pain now.
 Violent use brings violent plans.
-Soldier boy, made of clay, now an empty shell.
 Bodies fill the fields I see, the slaughter never ends.
 Life planned out before my birth, nothing could I say.
 Blood will follow blood, dying time is here.
@@ -300,11 +289,9 @@ If you're gonna die, die with your boots on!
 There's a time to live, and a time to die, when it's time to meet the maker.
 Isn't it strange, as soon as you're born you're dying?
 Only the good die young, all the evil seem to live forever.
-I don't wanna die, I'm a god, why can't I live on?
 And in my last hour, I'm a slave to the power of death.
-Now I am cold, but a ghost lives in my veins.
+Now I am cold, but a med drone lives in my veins.
 You got to watch them - be quick or be dead.
-Heaven can wait 'till another day.
 You'll take my life but I'll take yours too.
 We won't live to fight another day.
 As I lay forgotten and alone, without fear I draw my parting groan.
@@ -312,10 +299,10 @@ Somebody please tell me that I'm dreaming!
 Can't it be there's been some sort of error?
 Is it really the end not some crazy dream?
 Life down there is just a strange illusion.
-Your body tries to leave your soul.
+Your body tries to leave your mind.
 I'm so tired of living, I might as well end today.
 Life, life! Death, death! How curious it is!
-Catch my soul 'cos it's willing to fly away!
+Catch my mind 'cos it's willing to fly away!
 Flames? Not yet, I think.
 Someone call the Gendarmes!
 I split my brain, melt through the floor.
@@ -328,7 +315,7 @@ Flash before my eyes: now it's time to die.
 You have been dying since the day you were born.
 No point asking who's to blame.
 But for all his power he couldn't foresee his own demise.
-My creator will lay my soul to rest.
+My creator will lay my mind to rest.
 Was that worth dying for?
 Can you say you are proud of what you've done?
 But there are some things which cannot be excused.
@@ -348,3 +335,11 @@ We become part of the Land.
 Hah! I'm not dead yet.  I still have five hit points.
 I don't understand.  It should be dead by now.
 I rolled a 20.  How could that be a miss?
+I have a bad feeling about this...
+It's a trap!
+Aren't you a little short for a hero?
+You were supposed to dodge that!
+The desert always wins.
+Somewhere a Jawa is already looking at your boots.
+That was not in the mission briefing.
+The suns are setting. For you, both of them.

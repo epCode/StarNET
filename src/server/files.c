@@ -950,7 +950,7 @@ static bool do_cmd_help_aux(int Ind, cptr name, cptr what, s32b line, int color,
  */
 void do_cmd_help(int Ind, int line) {
 	/* Peruse the main help file */
-	(void)do_cmd_help_aux(Ind, Players[Ind]->rogue_like_commands ? "tomenet-rl.hlp" : "tomenet.hlp", "Welcome to TomeNET", line, FALSE, 0, NULL);
+	(void)do_cmd_help_aux(Ind, Players[Ind]->rogue_like_commands ? "tomenet-rl.hlp" : "tomenet.hlp", "Welcome to StarNET", line, FALSE, 0, NULL);
 }
 
 
@@ -1973,7 +1973,7 @@ static void display_scores_aux(int Ind, int line, int note, int erased_slot, hig
 
 		/* Hack ;) Remember if the player was a former winner */
 		if (*the_score.how && the_score.how[strlen(the_score.how) - 1] == '\001') {
-			strcpy(extra_info, ". (Defeated Morgoth)");
+			strcpy(extra_info, ". (Defeated Jabba)");
 			the_score.how[strlen(the_score.how) - 1] = '\0';
 		}
 
@@ -1992,7 +1992,7 @@ static void display_scores_aux(int Ind, int line, int note, int erased_slot, hig
 		/* Prepare 2nd line for next info: What floor we stopped on, max floor reached, extra info (killed Morgoth or not) */
 		if (!strcasecmp(the_score.how, "*Winner*")) { /* Valinor - omit showing current dungeon level */
 			cdun = 0; //hack: "town"
-			strcpy(out_val_floor, "in Valinor");
+			strcpy(out_val_floor, "in Coruscant");
 		} else strcpy(out_val_floor, "in town");
 		snprintf(out_val2, sizeof(out_val2),
 		    "%s%s%s", cdun ? format(
@@ -2007,7 +2007,7 @@ static void display_scores_aux(int Ind, int line, int note, int erased_slot, hig
 		else if (!strcasecmp(the_score.how, "Winner"))
 			snprintf(out_val, sizeof(out_val), "               \377vRetired after a legendary career\n%s", out_val2);
 		else if (!strcasecmp(the_score.how, "*Winner*"))
-			snprintf(out_val, sizeof(out_val), "               \377vRetired on the shores of Valinor\n%s", out_val2);
+			snprintf(out_val, sizeof(out_val), "               \377vRetired on the Quiet Oasis\n%s", out_val2);
 		else if (!strcasecmp(the_score.how, "Iron Champion"))
 			snprintf(out_val, sizeof(out_val), "               \377sRetired Iron Champion\n%s", out_val2);
 		else if (!strcasecmp(the_score.how, "Iron Emperor"))
@@ -2263,7 +2263,7 @@ void kingly(int Ind, int type) {
 	case 1: strcpy(p_ptr->died_from_list, "Winner"); break; //retirement
 	case 2: strcpy(p_ptr->died_from_list, "*Winner*"); break; //valinor retirement
 	case 3: strcpy(p_ptr->died_from_list, "Iron Champion"); break; //made it through IDDC
-	case 4: strcpy(p_ptr->died_from_list, "Iron Emperor"); break; //made it through IDDC and killed Morgoth
+	case 4: strcpy(p_ptr->died_from_list, "Iron Daimyo"); break; //made it through IDDC and killed Morgoth
 	}
 	p_ptr->died_from_ridx = 0;
 

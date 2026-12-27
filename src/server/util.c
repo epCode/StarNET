@@ -4044,7 +4044,7 @@ void toggle_dual_mode(int Ind) {
 
 	if (p_ptr->dual_mode) {
 		if (cursed_p(&p_ptr->inventory[INVEN_WIELD]) || (p_ptr->dual_wield && cursed_p(&p_ptr->inventory[INVEN_ARM]))) {
-			msg_print(Ind, "\377yYou cannot switch to main-hand mode while wielding a cursed weapon!");
+			msg_print(Ind, "\377yYou cannot switch to main-hand mode while wielding a sabotaged weapon!");
 			return;
 		}
 		msg_print(Ind, "\377wDual-wield mode: Main-hand. (This disables all dual-wield boni.)");
@@ -6998,12 +6998,12 @@ bool show_floor_feeling(int Ind, bool dungeon_feeling) {
 		msg_print(Ind, "\377RYou feel that your life hangs in the balance!"); //credits to Moltor actually, ha!:)
 #if 0
 	if (l_ptr->flags1 & DF1_NO_RECALL)
-		msg_print(Ind, "\377oThere is strong magic enclosing this dungeon.");
+		msg_print(Ind, "\377oThere is a strong field around this dungeon.");
 #endif
 	/* Can leave IRONMAN? */
 	if (((l_ptr->flags1 & LF1_IRON_RECALL) || ((d_ptr->flags1 & DF1_FORCE_DOWN) && d_ptr->maxdepth == ABS(p_ptr->wpos.wz)))
 	    && !(d_ptr->flags2 & DF2_NO_EXIT_WOR))
-		msg_print(Ind, "\374\377gYou don't sense a magic barrier here!");
+		msg_print(Ind, "\374\377gYou don't sense a energy barrier here!");
 
 	return((l_ptr->flags1 & LF1_FEELING_MASK) ? TRUE : felt);
 }
@@ -7163,12 +7163,12 @@ void lua_intrusion(int Ind, char *problem_diz) {
 	msg_print(Ind, "\377rThat was close huh?!");
 #else
 	if (!strcmp(problem_diz, "bad spell level")) {
-		msg_print(Ind, "\376\377RERROR: You need higher skill to cast this spell. However, your book shows");
-		msg_print(Ind, "\376\377R       that you may cast it because your LUA spell scripts are out of date!");
+		msg_print(Ind, "\376\377RERROR: You need higher skill to cast this power. However, your book shows");
+		msg_print(Ind, "\376\377R       that you may cast it because your LUA power scripts are out of date!");
 		msg_print(Ind, "\376\377R       Please update your client (or at least the LUA files in lib/scpt).");
 		// (and don't use '-u' command-line option)
 	} else {
-		msg_print(Ind, "\376\377RERROR: Your LUA spell scripts seem to be out of date!");
+		msg_print(Ind, "\376\377RERROR: Your LUA power scripts seem to be out of date!");
 		msg_print(Ind, "\376\377R       Please update your client (or at least the LUA files in lib/scpt).");
 		// (and don't use '-u' command-line option)
 	}
@@ -8135,11 +8135,11 @@ char *get_dun_name(int x, int y, bool tower, dungeon_type *d_ptr, int type, bool
 	static char *jail = "an escape tunnel"; //"a Jail Dungeon";
 	static char *pvp_arena = "The PvP Arena";
 	static char *highlander = "The Highlands";
-	static char *irondeepdive = "The Ironman Deep Dive Challenge";
+	static char *irondeepdive = "The Endless Descent";
 
 	/* hacks for 'extra' info, ugh */
-	static char *angband_lothlorien = "Angband (Lothlorien)";
-	static char *angband_khazaddum = "Angband (Khazad-dum)";
+	static char *angband_lothlorien = "Jabba's Palace (The Jawa Trading Camp)";
+	static char *angband_khazaddum = "Jabba's Palace (Mos Espa)";
 
 	if (d_ptr) type = d_ptr->type;
 
@@ -8195,7 +8195,7 @@ bool gain_au(int Ind, u32b amt, bool quiet, bool exempt) {
 
 	/* hack: prevent s32b overflow */
 	if (PY_MAX_GOLD - amt < p_ptr->au) {
-		if (!quiet) msg_format(Ind, "\377yYou cannot carry more than %d gold!", PY_MAX_GOLD);
+		if (!quiet) msg_format(Ind, "\377yYou cannot carry more than %d credits!", PY_MAX_GOLD);
 		return(FALSE);
 	} else {
 #ifdef EVENT_TOWNIE_GOLD_LIMIT
@@ -8687,7 +8687,7 @@ void restore_estate(int Ind) {
 			/* give gold to player if it doesn't overflow,
 			   otherwise relay rest to temporary file, swap and exit */
 			if (!gain_au(Ind, au, FALSE, FALSE)) {
-				msg_print(Ind, "\377yDrop/deposite some gold to be able to receive more gold.");
+				msg_print(Ind, "\377yDrop/deposite some credits to be able to receive more credits.");
 
 				/* write failed gold gain back into new buffer file */
 				fprintf(fp_tmp, "AU:%lu\n", au);
@@ -8697,7 +8697,7 @@ void restore_estate(int Ind) {
 			}
 			gained_anything = TRUE;
 			s_printf("  gained %ld Au.\n", au);
-			msg_format(Ind, "You receive %ld gold pieces.", au);
+			msg_format(Ind, "You receive %ld credits.", au);
 			continue;
 		}
 		/* get object from backup file */
@@ -9945,7 +9945,7 @@ void restore_estate(int Ind) {
 				   otherwise relay rest to temporary file, swap and exit */
 				au = o_ptr->pval;
 				if (!gain_au(Ind, au, FALSE, FALSE)) {
-					msg_print(Ind, "\377yDrop/deposite some gold to be able to receive more gold.");
+					msg_print(Ind, "\377yDrop/deposite some credits to be able to receive more credits.");
 
 					/* write failed gold gain back into new buffer file */
 					fprintf(fp_tmp, "OB:");
@@ -9999,7 +9999,7 @@ void restore_estate(int Ind) {
 				}
 				gained_anything = TRUE;
 				s_printf("  gained %ld Au.\n", au);
-				msg_format(Ind, "You receive %ld gold pieces.", au);
+				msg_format(Ind, "You receive %ld credits.", au);
 				continue;
 			}
 
@@ -10469,7 +10469,7 @@ bool activate_magic_device(int Ind, object_type *o_ptr, bool bonus) {
 
 	/* Certain items are heavily restricted (todo: use WINNERS_ONLY flag instead for cleanliness) */
 	if (o_ptr->name1 == ART_PHASING && !p_ptr->total_winner) {
-		msg_print(Ind, "Only royalties may activate this Ring!");
+		msg_print(Ind, "Only Daimyos may activate this Cuff!");
 		if (!is_admin(p_ptr)) return(FALSE);
 	}
 

@@ -130,7 +130,7 @@ static void validate_dir(cptr s) {
 void init_stuff(void) {
  #if defined(AMIGA) || defined(VM)
 	/* Hack -- prepare "path" */
-	strcpy(path, "TomeNET:");
+	strcpy(path, "StarNET:");
  #else /* All systems except Amiga / VM: */
 	/* Change current directory to the location of the binary - mikaelh */
 	if (argv0) {
@@ -991,7 +991,7 @@ void monster_stats_aux(int ridx, int rlidx, char paste_lines[18][MSG_LEN], bool 
 			case 'E': /* weapons, torso, arms, fingers, head, legs */
 				any_except_fingers = FALSE;
 				hands_or_claws = FALSE;
-				sprintf(info, "Usable limbs (mimicry users): \377%c", a_val);
+				sprintf(info, "Usable limbs (holo-disguise users): \377%c", a_val);
 				strcpy(info_tmp, "");
 				info_val = 0;
 			    /* weapons */
@@ -1065,7 +1065,7 @@ void monster_stats_aux(int ridx, int rlidx, char paste_lines[18][MSG_LEN], bool 
 
 				if (!info_val) strcat(info_tmp, "None");
 				strcat(info_tmp, ".");
-				sprintf(paste_lines[++pl], "\377%cLimbs (mimicry): \377%c", a_key, a_val);
+				sprintf(paste_lines[++pl], "\377%cLimbs (holo-disguise): \377%c", a_key, a_val);
 				strcat(paste_lines[pl], info_tmp);
 				strcat(info, info_tmp);
 				Term_putstr(1, 7 + (l++), -1, ta_key, info);
@@ -1103,8 +1103,8 @@ void monster_stats_aux(int ridx, int rlidx, char paste_lines[18][MSG_LEN], bool 
 						strcat(info_tmp, ", ");
 						strcat(info, ", ");
 					}
-					strcat(info_tmp, format("\377%c%d%% magic\377%c", a_val, atoi(p1), a_key));
-					strcat(info, format("\377%c%d%% magic items\377%c", a_val, atoi(p1), a_key));
+					strcat(info_tmp, format("\377%c%d%% powers\377%c", a_val, atoi(p1), a_key));
+					strcat(info, format("\377%c%d%% gadgets\377%c", a_val, atoi(p1), a_key));
 					info_val = 1;
 					drops += atoi(p1);
 				}
@@ -2360,7 +2360,7 @@ void artifact_stats_aux(int aidx, int alidx, char paste_lines[18][MSG_LEN], bool
 				if (tval == TV_FOOD)
 					sprintf(info_tmp, "%s.", s_rarity); /* hide saturation bonus */
 				else
-					sprintf(info_tmp, "%s. Magical bonus (to stats and/or abilities): \377%c(%s%d)\377%c.", s_rarity, a_val, info_val < 0 ? "" : "+", info_val, a_key);
+					sprintf(info_tmp, "%s. Strange bonus (to stats and/or abilities): \377%c(%s%d)\377%c.", s_rarity, a_val, info_val < 0 ? "" : "+", info_val, a_key);
 				s_rarity = NULL;
 				strcpy(info, info_tmp);
 			    /* all done, display: */
@@ -2390,7 +2390,7 @@ void artifact_stats_aux(int aidx, int alidx, char paste_lines[18][MSG_LEN], bool
 				/* hack, 255 counts as disabled */
 				if (atoi(p1) == 255) {
 					/* overwrite previous rarity/depth information */
-					sprintf(info_tmp, "This artifact is unfindable. ");
+					sprintf(info_tmp, "This legendary item is unfindable. ");
 					strcpy(info, info_tmp);
 				}
 				p1 = p2;
@@ -2400,7 +2400,7 @@ void artifact_stats_aux(int aidx, int alidx, char paste_lines[18][MSG_LEN], bool
 				strcat(info, info_tmp);
 				p1 = p2;
 			    /* price */
-				sprintf(info_tmp, "Value: \377%c%d Au\377%c.", a_val, atoi(p1), a_key);
+				sprintf(info_tmp, "Value: \377%c%d cr\377%c.", a_val, atoi(p1), a_key);
 				strcat(info, info_tmp);
 			    /* all done, display: */
 				strcpy(paste_lines[++pl], format("\377%c", a_key));
@@ -2965,15 +2965,15 @@ void init_guide(void) {
 	guide_chapters = 0;
 	guide_endofcontents = -1;
 
-	path_build(path, 1024, "", "TomeNET-Guide.txt");
+	path_build(path, 1024, "", "StarNET-Guide.txt");
 	guide_errno = errno = 0;
 	fff = my_fopen(path, "r");
 	if (!fff) {
 		guide_errno = errno;
 		if (errno == ENOENT) {
-			c_msg_format("\377yThe file TomeNET-Guide.txt wasn't found in your TomeNET folder.");
-			c_message_add("\377y Try updating it via =U or the TomeNET-Updater or download it manually.");
-		} else c_msg_format("\377yThe file TomeNET-Guide.txt couldn't be opened from your TomeNET folder (%d).", errno);
+			c_msg_format("\377yThe file StarNET-Guide.txt wasn't found in your TomeNET folder.");
+			c_message_add("\377y Try updating it via =U or the StarNET-Updater or download it manually.");
+		} else c_msg_format("\377yThe file StarNET-Guide.txt couldn't be opened from your TomeNET folder (%d).", errno);
 		return;
 	}
 
@@ -3039,16 +3039,16 @@ void init_guide(void) {
 
 	/* empty file? */
 	if (guide_lastline == -1) {
-		c_message_add("\377yThe file TomeNET-Guide.txt seems to be empty.");
-		c_message_add("\377y Try updating it via =U or the TomeNET-Updater or download it manually.");
+		c_message_add("\377yThe file StarNET-Guide.txt seems to be empty.");
+		c_message_add("\377y Try updating it via =U or the StarNET-Updater or download it manually.");
 		return;
 	}
 
 #ifdef BUFFER_GUIDE
 	/* too big file? */
 	if (guide_lastline >= GUIDE_LINES_MAX) {
-		c_message_add(format("\377yThe file TomeNET-Guide.txt was too big (%d/%d lines) to load completely!", guide_lastline, GUIDE_LINES_MAX));
-		c_message_add("\377y Update your client via TomeNET-Updater or install the latest client manually.");
+		c_message_add(format("\377yThe file StarNET-Guide.txt was too big (%d/%d lines) to load completely!", guide_lastline, GUIDE_LINES_MAX));
+		c_message_add("\377y Update your client via StarNET-Updater or install the latest client manually.");
 		/* cap */
 		guide_lastline = GUIDE_LINES_MAX - 1;
 	}

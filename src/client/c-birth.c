@@ -68,8 +68,8 @@ static void choose_name(void) {
 
 	/* Prompt and ask */
 #ifndef SIMPLE_LOGIN
-	c_put_str(TERM_SLATE, "If you are new to TomeNET, read this:", 7, 2);
-	prt("https://www.tomenet.eu/guide.php", 8, 2);
+	c_put_str(TERM_SLATE, "If you are new to StarNET, read this:", 7, 2);
+	prt("README and StarNET-Guide.txt", 8, 2);
 	c_put_str(TERM_SLATE, "*** Logging in with an account ***", 12, 2);
 	prt("In order to play, you need to create an account.", 14, 2);
 	prt("Your account can hold a maximum of 7 different characters to play with!", 15, 2);
@@ -154,8 +154,8 @@ static void choose_name(void) {
 	c_put_str(TERM_SLATE, "If you don't have an account yet, just enter one of your choice. Remember", LOGIN_ROW + 1, 2);
 	c_put_str(TERM_SLATE, "your name and password. Players may only own one account each at a time.", LOGIN_ROW + 2, 2);
 
-	c_put_str(TERM_SLATE, "If you are new to TomeNET, this guide may prove useful:", LOGIN_ROW + 10, 2);
-	prt("https://www.tomenet.eu/guide.php", LOGIN_ROW + 11, 2);
+	c_put_str(TERM_SLATE, "If you are new to StarNET, this guide may prove useful:", LOGIN_ROW + 10, 2);
+	prt("README and StarNET-Guide.txt", LOGIN_ROW + 11, 2);
 #endif
 #ifndef SIMPLE_LOGIN
 	prt("Enter your account name above.", 21, 2);
@@ -891,7 +891,7 @@ static bool choose_class(void) {
 	c_put_str(TERM_SLATE, "Important - These classes are NOT RECOMMENDED for beginners:", n - 3, 2);
 	//c_put_str(TERM_SLATE, "Important: For beginners, classes easy to play are:", n - 3, 2);
 	c_put_str(TERM_ORANGE, "Important", n - 3, 2);
-	c_put_str(TERM_SLATE, "Istar, Priest, Archer, Ranger, Adventurer, Shaman, Runemaster.", n - 2, 2);
+	c_put_str(TERM_SLATE, "Jedi, Medic, Shooter, Ranger, Adventurer, Tribal healer, Demolitionists.", n - 2, 2);
 	//c_put_str(TERM_SLATE, "Warrior, Rogue, Paladin, Druid, and maybe Archer.", n - 2, 2);
 
 	for (i = 18; i < 24; i++) Term_erase(1, i, 255);
@@ -1277,7 +1277,7 @@ static bool choose_stat_order(void) {
  #if 0 /* Just query best weapon type? */
 		if (show_bpr) c_put_str(TERM_L_WHITE, "BpR this character gets with extremely light weapons (up to 3.0 lbs):", 23, col1);
  #else /* Actually query and display ALL four weapon types */
-		if (show_bpr) c_put_str(TERM_L_WHITE, "BpR this character gets with lightest sword/blunt/axe/polearm:", 23, col1 - 1);
+		if (show_bpr) c_put_str(TERM_L_WHITE, "BpR this character gets with lightest sword/blunt/lightsaber/polearm:", 23, col1 - 1);
  #endif
 #endif
 
@@ -1511,11 +1511,11 @@ static bool choose_mode(void) {
 	/* specialty: slot-exclusive-mode char? */
 	if (dedicated) {
 		if (create_character_ok_iddc) {
-			put_str("i) Ironman Deep Dive Challenge", 16, 2);
+			put_str("i) Endless Descent", 16, 2);
 			c_put_str(TERM_SLATE, "(Unworldly - one life only.)", 16, 33);
-			put_str("s) Ironman Deep Dive Challenge Soloist", 17, 2);
+			put_str("s) Endless Descent Soloist", 17, 2);
 			c_put_str(TERM_SLATE, "(Cannot trade with other players)", 17, 41);
-			put_str("H) Hellish Ironman Deep Dive Challenge", 18, 2);
+			put_str("H) Hellish Endless Descent", 18, 2);
 			c_put_str(TERM_SLATE, "(Extra hard, sort of ridiculous)", 18, 41);
 		}
 		if (create_character_ok_pvp) {
@@ -1530,7 +1530,7 @@ static bool choose_mode(void) {
 #if 1
 			if (((dna_sex & MODE_HARD) == MODE_HARD) && ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST)) c_put_str(TERM_SLATE, "Hellish", 9, CHAR_COL);
 			else if (((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) && ((dna_sex & MODE_SOLO) == MODE_SOLO)) c_put_str(TERM_SLATE, "Soloist", 9, CHAR_COL);
-			else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) c_put_str(TERM_SLATE, "No Ghost", 9, CHAR_COL);// -- redundant wording, instead:
+			else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) c_put_str(TERM_SLATE, "No Med drone", 9, CHAR_COL);// -- redundant wording, instead:
 			else if ((dna_sex & MODE_EVERLASTING) == MODE_EVERLASTING) c_put_str(TERM_SLATE, "Everlasting", 9, CHAR_COL);
 			else if ((dna_sex & MODE_PVP) == MODE_PVP) c_put_str(TERM_SLATE, "PvP", 9, CHAR_COL);
 			else c_put_str(TERM_SLATE, "Normal", 9, CHAR_COL);
@@ -1538,12 +1538,12 @@ static bool choose_mode(void) {
 			if (dna_sex & MODE_DED_IDDC) {
 				if (((dna_sex & MODE_HARD) == MODE_HARD) && ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST)) c_put_str(TERM_SLATE, "Hellish", 9, CHAR_COL);
 				else if (((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) && ((dna_sex & MODE_SOLO) == MODE_SOLO)) c_put_str(TERM_SLATE, "Soloist", 9, CHAR_COL);
-				else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) c_put_str(TERM_SLATE, "No Ghost", 9, CHAR_COL);// -- redundant wording, instead:
-				else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) c_put_str(TERM_SLATE, "IDDC", 9, CHAR_COL);
+				else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) c_put_str(TERM_SLATE, "No Med drone", 9, CHAR_COL);// -- redundant wording, instead:
+				else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) c_put_str(TERM_SLATE, "Descent", 9, CHAR_COL);
 				//invalid -- else if ((dna_sex & MODE_EVERLASTING) == MODE_EVERLASTING) c_put_str(TERM_SLATE, "Everlasting", 9, CHAR_COL);
 				//invalid -- must be in ded-pvp bracket below -- else if ((dna_sex & MODE_PVP) == MODE_PVP) c_put_str(TERM_SLATE, "PvP", 9, CHAR_COL);
 				//invalid -- else c_put_str(TERM_SLATE, "Normal", 9, CHAR_COL);
-				else c_put_str(TERM_SLATE, "IDDC", 9, CHAR_COL); //paranoia
+				else c_put_str(TERM_SLATE, "Descent", 9, CHAR_COL); //paranoia
 			} else { /* MODE_DED_PVP */
 				c_put_str(TERM_SLATE, "PvP", 9, CHAR_COL); //must be MODE_PVP
 			}
@@ -1598,7 +1598,7 @@ static bool choose_mode(void) {
 				}
 				sex |= MODE_NO_GHOST | MODE_DED_IDDC;
 				c_put_str(TERM_L_BLUE, "                    ", 9, CHAR_COL);
-				c_put_str(TERM_L_BLUE, "No Ghost", 9, CHAR_COL);
+				c_put_str(TERM_L_BLUE, "No Med drone", 9, CHAR_COL);
 				break;
 			} else if (c == 'H') {
 				if (!create_character_ok_iddc) {
@@ -1707,13 +1707,13 @@ static bool choose_mode(void) {
 		put_str("n) Normal", 16, 2);
 		c_put_str(TERM_SLATE, "(3 lives)", 16, 12);
 	}
-	put_str("g) No Ghost", 17, 2);
+	put_str("g) No Med drone", 17, 2);
 	c_put_str(TERM_SLATE, "('Unworldly' - One life only. The traditional rogue-like way)", 17, 14);
 	put_str("s) Soloist", 18, 2);
-	c_put_str(TERM_SLATE, "(Same as 'No Ghost' but cannot exchange gold/items with anybody)", 18, 14);
+	c_put_str(TERM_SLATE, "(Same as 'No Med drone' but cannot exchange credits/items with anybody)", 18, 14);
 	if (!s_RPG) {
 		put_str("e) Everlasting", 19, 2);
-		c_put_str(TERM_SLATE, "(You may resurrect infinite times but cannot enter highscore)", 19, 17);
+		c_put_str(TERM_SLATE, "(You may revive infinite times but cannot enter highscore)", 19, 17);
 	}
 	/* hack: no weird modi on first client startup!
 	   To find out whether it's 1st or not we check firstrun and # of existing characters.
@@ -1731,7 +1731,7 @@ static bool choose_mode(void) {
 	if (valid_dna) {
 		if (((dna_sex & MODE_HARD) == MODE_HARD) && ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST)) c_put_str(TERM_SLATE, "Hellish", 9, CHAR_COL);
 		else if (((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) && ((dna_sex & MODE_SOLO) == MODE_SOLO)) c_put_str(TERM_SLATE, "Soloist", 9, CHAR_COL);
-		else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) c_put_str(TERM_SLATE, "No Ghost", 9, CHAR_COL);
+		else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) c_put_str(TERM_SLATE, "No Med drone", 9, CHAR_COL);
 		else if ((dna_sex & MODE_EVERLASTING) == MODE_EVERLASTING && !s_RPG) c_put_str(TERM_SLATE, "Everlasting", 9, CHAR_COL);
 		else if ((dna_sex & MODE_PVP) == MODE_PVP && !s_RPG) c_put_str(TERM_SLATE, "PvP", 9, CHAR_COL);
 		else if (!s_RPG) c_put_str(TERM_SLATE, "Normal", 9, CHAR_COL);
@@ -1790,7 +1790,7 @@ static bool choose_mode(void) {
 		} else if (c == 'g') {
 			sex |= MODE_NO_GHOST;
 			c_put_str(TERM_L_BLUE, "                    ", 9, CHAR_COL);
-			c_put_str(TERM_L_BLUE, "No Ghost", 9, CHAR_COL);
+			c_put_str(TERM_L_BLUE, "No Med drone", 9, CHAR_COL);
 			break;
 		} else if (c == 's') {
 			sex |= MODE_NO_GHOST | MODE_SOLO;
@@ -1884,11 +1884,11 @@ static bool choose_body_modification(void) {
 		put_str("f) Fruit bat", 21, 2);
 		if (class == CLASS_ARCHER) {
 			c_put_str(TERM_L_DARK, "f) Fruit bat", 21, 2);
-			c_put_str(TERM_L_DARK, "(WARNING: Do not pick this as Archer, as bats cannot use bows!)", 21, 15);
+			c_put_str(TERM_L_DARK, "(WARNING: Do not pick this as Shooter, as bats cannot use blasters!)", 21, 15);
 		} else if (class == CLASS_MIMIC || class == CLASS_DRUID || class == CLASS_SHAMAN)
-			c_put_str(TERM_SLATE, "(not recommended for shapeshifters: Mimics, Druids, Shamans!)", 21, 15);
+			c_put_str(TERM_SLATE, "(not recommended for shapeshifters: Infiltrators, Beast trainers, Tribal healers!)", 21, 15);
 		else
-			c_put_str(TERM_SLATE, "(Bats are faster and vampiric, but can't wear certain items)", 21, 15);
+			c_put_str(TERM_SLATE, "(Bats are faster and life-draining, but can't wear certain items)", 21, 15);
 	}
 
 	c_put_str(TERM_L_BLUE, "                    ", 8, CHAR_COL);
@@ -2154,7 +2154,7 @@ void get_char_info(void) {
 		if (((dna_sex & MODE_HARD) == MODE_HARD) && ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST)) c_put_str(TERM_SLATE, "Hellish", 9, CHAR_COL);
 		else if ((dna_sex & MODE_HARD) == MODE_HARD) c_put_str(TERM_SLATE, "Hard", 9, CHAR_COL);
 		else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST && (dna_sex & MODE_SOLO) == MODE_SOLO) c_put_str(TERM_SLATE, "Soloist", 9, CHAR_COL);
-		else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) c_put_str(TERM_SLATE, "No Ghost", 9, CHAR_COL);
+		else if ((dna_sex & MODE_NO_GHOST) == MODE_NO_GHOST) c_put_str(TERM_SLATE, "No Med drone", 9, CHAR_COL);
 		else if ((dna_sex & MODE_EVERLASTING) == MODE_EVERLASTING) c_put_str(TERM_SLATE, "Everlasting", 9, CHAR_COL);
 		else if ((dna_sex & MODE_PVP) == MODE_PVP) c_put_str(TERM_SLATE, "PvP", 9, CHAR_COL);
 		else c_put_str(TERM_SLATE, "Normal", 9, CHAR_COL);
@@ -2286,7 +2286,7 @@ cstats:
 		if (!choose_mode()) goto cstats;
 	} else {
 		c_put_str(TERM_L_BLUE, "                    ", 9, CHAR_COL);
-		c_put_str(TERM_L_BLUE, "No Ghost", 9, CHAR_COL);
+		c_put_str(TERM_L_BLUE, "No Med drone", 9, CHAR_COL);
 	}
 #else
 	if (!choose_mode()) goto cstats;
@@ -2346,10 +2346,10 @@ static bool enter_server_name(void) {
 
 	/* Message */
 	Term_putstr(0, 6, -1, TERM_L_BLUE, "In case the meta server seems unreachable or reports no servers, you can try");
-	Term_putstr(0, 7, -1, TERM_L_BLUE, "looking in your TomeNET folder for the script files named '\377RTomeNET-direct-xxxx\377B'");
+	Term_putstr(0, 7, -1, TERM_L_BLUE, "looking in your StarNET folder for the script files named '\377RStarNET-direct-xxxx\377B'");
 	Term_putstr(0, 8, -1, TERM_L_BLUE, "where xxxx denote the region of each script, ie \377oEU\377B for europe, \377oNA\377B for north");
 	Term_putstr(0, 9, -1, TERM_L_BLUE, "america, \377oAPAC\377B for asia-pacific, and double-click one of them to connect directly");
-	Term_putstr(0, 10, -1, TERM_L_BLUE, "to a TomeNET server of the region of your choice, bypassing DNS and meta server.");
+	Term_putstr(0, 10, -1, TERM_L_BLUE, "to a StarNET server of the region of your choice, bypassing DNS and meta server.");
 
 	/* Move cursor */
 	move_cursor(4, 3);

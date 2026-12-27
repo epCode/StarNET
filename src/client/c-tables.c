@@ -186,7 +186,7 @@ cptr window_flag_desc[NR_OPTIONS_SHOWN] = {
 //page layout up to 4.9.2: #(ui:)1,4,6,7,(audio:)5,9,(gameplay):2,3,8
 option_type option_info[OPT_MAX] = { // there is room for 22 options per page on the (non-bigmap) screen
 	{ &c_cfg.rogue_like_commands,	FALSE,	1,	0, 0, TRUE,
-	    "rogue_like_commands",	"Rogue-like keyset (for covering lack of a numpad)" },
+	    "rogue_like_commands",	"rogue-like keyset (for covering lack of a numpad)" },
 	{ &c_cfg.newbie_hints,		TRUE,	1,	0, 1, TRUE,
 	    "newbie_hints",		"Display tips/warnings for new players" },
 	{ &c_cfg.censor_swearing,	TRUE,	1,	0, 2, TRUE,
@@ -232,7 +232,7 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	{ &c_cfg.alert_hitpoint,	FALSE,	7,	0, 17, TRUE,
 	    "alert_hitpoint",		"Beep/message about critical hitpoints/sanity" },
 	{ &c_cfg.alert_mana,		FALSE,	7,	0, 18, TRUE,
-	    "alert_mana",		"Beep/message about critically low mana pool" },
+	    "alert_mana",		"Beep/message about critically low energy pool" },
 	{ &c_cfg.alert_afk_dam,		FALSE,	7,	0, 19, TRUE,
 	    "alert_afk_dam",		"Beep when taking damage while AFK" },
 	{ &c_cfg.alert_offpanel_dam,	TRUE,	7,	0, 20, TRUE,
@@ -330,9 +330,9 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	{ &c_cfg.stack_allow_items,	TRUE,	8,	0, 59, TRUE,
 	    "stack_allow_items",	"Allow weapons and armor to stack" },
 	{ &c_cfg.stack_allow_devices,	TRUE,	8,	0, 60, TRUE,
-	    "stack_allow_devices",	"Allow wands/staffs/rods to stack" },
+	    "stack_allow_devices",	"Allow emitters/field generators/modules to stack" },
 	{ &c_cfg.whole_ammo_stack,	FALSE,	8,	0, 61, TRUE,
-	    "whole_ammo_stack",		"For ammo/misc items always operate on whole stack" },
+	    "whole_ammo_stack",		"For power pack/misc items always operate on whole stack" },
 	{ &c_cfg.always_repeat,		TRUE,	2,	0, 62, TRUE,
 	    "always_repeat",		"Repeat obvious commands (eg search/tunnel)" },
 	{ &c_cfg.always_pickup,		FALSE,	8,	0, 63, TRUE,
@@ -375,7 +375,7 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	{ &c_cfg.view_perma_grids,	TRUE,	3,	0, 81, TRUE,
 	    "view_perma_grids",		"Map remembers all perma-lit grids" },
 	{ &c_cfg.view_torch_grids,	FALSE,	3,	0, 82, TRUE,
-	    "view_torch_grids",		"Map remembers all torch-lit grids" },
+	    "view_torch_grids",		"Map remembers all glow rod-lit grids" },
 
 	//inactive
 	{ &c_cfg.view_reduce_lite,	FALSE,	3,	0, 83, FALSE, /* Doesn't make sense */
@@ -403,7 +403,7 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	{ &c_cfg.no_combat_sfx,		FALSE,	5,	0, 93, TRUE,
 	    "no_combat_sfx",		"Don't play melee/launcher attack/miss sound fx" },
 	{ &c_cfg.no_magicattack_sfx,	FALSE,	5,	0, 94, TRUE,
-	    "no_magicattack_sfx",	"Don't play basic spell/device attack sound fx" },
+	    "no_magicattack_sfx",	"Don't play basic power/device attack sound fx" },
 	{ &c_cfg.no_defense_sfx,	FALSE,	5,	0, 95, TRUE,
 	    "no_defense_sfx",		"Don't play attack-avoiding/neutralizing sound fx" },
 	{ &c_cfg.half_sfx_attack,	FALSE,	5,	0, 96, TRUE,
@@ -417,7 +417,7 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	{ &c_cfg.ovl_sfx_mon_attack,	TRUE,	5,	0, 100, TRUE,
 	    "ovl_sfx_mon_attack",	"Allow overlapping monster attack sfx of same type" },
 	{ &c_cfg.ovl_sfx_mon_spell,	TRUE,	5,	0, 101, TRUE, /* includes breaths, basically it's all S-flags */
-	    "ovl_sfx_mon_spell",	"Allow ovl. monster spell/breath sfx of same type" },
+	    "ovl_sfx_mon_spell",	"Allow ovl. monster power/breath sfx of same type" },
 	{ &c_cfg.ovl_sfx_mon_misc,	TRUE,	5,	0, 102, TRUE,
 	    "ovl_sfx_mon_misc",		"Allow overlapping misc monster sfx of same type" },
 	{ &c_cfg.no_monsterattack_sfx,	FALSE,	5,	0, 103, TRUE,
@@ -438,7 +438,7 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	{ &c_cfg.use_color,		TRUE,	1,	0, 109, FALSE,//works, but pretty useless - disabled to make room (we always use colours nowadays)		//HOLE if we really want to completely remove it
 	    "use_color",		"(deprecated) Use color if possible" },
 	{ &c_cfg.other_query_flag,	FALSE,	2,	0, 110, FALSE, /* deprecated/not enabled: Verifies on mimic form change and warns about overflow/loss on various magic device/item handling */		//HOLE if we really want to completely remove it
-	    "other_query_flag",		"Prompt for various information (mimic polymorph)" },
+	    "other_query_flag",		"Prompt for various information (infiltrator change)" },
 
 	//inactive
     /* deprecated/broken/todo options */
@@ -507,7 +507,7 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	{ &c_cfg.hp_bar,		FALSE,	1,	0, 127, TRUE,
 	    "hp_bar",			"Display hit points as bar instead of numbers" },
 	{ &c_cfg.mp_bar,		FALSE,	1,	0, 128, TRUE,
-	    "mp_bar",			"Display mana pool as bar instead of numbers" },
+	    "mp_bar",			"Display energy pool as bar instead of numbers" },
 	{ &c_cfg.st_bar,		FALSE,	1,	0, 129, TRUE,
 	    "st_bar",			"Display stamina as bar instead of numbers" },
 
@@ -523,12 +523,12 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	{ &c_cfg.item_error_beep,	TRUE,	7,	0, 134, TRUE,
 	    "item_error_beep",		"Beep when an item selection fails" },
 	{ &c_cfg.keep_bottle,		FALSE,	8,	0, 135, TRUE,
-	    "keep_bottle",		"Keep the empty bottle when you quaff a potion" },
+	    "keep_bottle",		"Keep the empty bottle when you inject a stim" },
 
 	{ &c_cfg.easy_disarm_montraps,	FALSE,	3,	0, 136, TRUE,
 	    "easy_disarm_montraps",	"Automatically disarm monster traps ('/edmt')" },
 	{ &c_cfg.no_house_magic,	FALSE,	2,	0, 137, TRUE,
-	    "no_house_magic",		"Prevent using magic inside houses" },
+	    "no_house_magic",		"Prevent using powers inside houses" },
 	{ &c_cfg.no_lite_fainting,	FALSE,	4,	0, 138, TRUE,
 	    "no_light_fainting",	"Disable shading effect for fainting light source" },
 
@@ -540,7 +540,7 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	    "destroy_all_unmatched",	"Destroys ALL unmatched items. (Like A'#' in &.)" },
 
 	{ &c_cfg.mp_huge_bar,		TRUE,	1,	0, 142, TRUE,
-	    "mp_huge_bar",		"Also show mana pool as huge bar (big_map only)" },
+	    "mp_huge_bar",		"Also show energy pool as huge bar (big_map only)" },
 	{ &c_cfg.sn_huge_bar,		TRUE,	1,	0, 143, TRUE,
 	    "sn_huge_bar",		"Also show sanity as huge bar (big_map only)" },
 	{ &c_cfg.hp_huge_bar,		TRUE,	1,	0, 144, TRUE,
@@ -591,7 +591,7 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	{ &c_cfg.add_kind_diz,		TRUE,	0,	0, 163, TRUE,
 	    "add_kind_diz",		"Inv/eq window only: Item-to-chat-paste extra info" },
 	{ &c_cfg.hide_lore_paste,	FALSE,	0,	0, 164, TRUE,
-	    "hide_lore_paste",		"Hide artifact/monster lore pastes in public chat" },
+	    "hide_lore_paste",		"Hide legendary item/monster lore pastes in public chat" },
 
 	{ &c_cfg.instant_retaliator,	TRUE,	2,	0, 165, TRUE,
 	    "instant_retaliator",	"Autoretaliate instantly but forego reserve energy" }, //note: includes FTK
@@ -656,7 +656,7 @@ cptr melee_techniques[16] = {
 cptr ranged_techniques[16] = {
   "Flare Missile",
   "Precision Shot",
-  "Craft Ammunition",
+  "Craft Power packs",
   "Double Shot",
 
   "Barrage",

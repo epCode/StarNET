@@ -21,13 +21,13 @@ D:It will be day soon.
 #E:0559
 S:0445
 E:0459
-D:The sun is rising.
+D:The first sun is rising.
 
 #S:0600
 #E:0614
 S:0500
 E:0514
-D:The sun has risen.
+D:Both suns have risen.
 
 #S:0615
 #E:0659
@@ -91,7 +91,7 @@ D:It is evening.
 #E:1959
 S:2030
 E:2059
-D:The sun is setting.
+D:The suns are setting.
 
 #S:2000
 #E:2029

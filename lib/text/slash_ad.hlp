@@ -22,8 +22,8 @@ Admin Commands: art cfg cheeze clv cp en eq geno id kick lua purge respawn
 
 /less [filename]
     Displays specified file in lib/text directory.
-    If filename is omitted, tomenet.rfe is shown.
-        /less tomenet.log
+    If filename is omitted, StarNET.rfe is shown.
+        /less StarNET.log
 
 /pet
     (not implemented yet) summon a pet??
@@ -40,7 +40,7 @@ Admin Commands: art cfg cheeze clv cp en eq geno id kick lua purge respawn
 
 [Admin-level commands]
 
-Only Dungeon Master(DM) and Wizard character can use these commands.
+Only Dungeon Master(DM) and Force user character can use these commands.
 Those commands are intended for administrative/debugging purpose -
 Now that an admin can do everything without using tomenetconsole.
 (Most of them should be replaced with LUA scripts, btw)
@@ -65,7 +65,7 @@ Note: {worldpos} is interpreted in the following ways.
 
 
 /art (id, or 'show', 'fix', 'ban!' and 'reset!') 
-    Toggle artifact status findable/unfindable.
+    Toggle legendary item status findable/unfindable.
     Following commands are also available (but use with *CARE*!)
         show  : make 'found but unknown' arts appear on the list
         fix   : make 'found but unknown' arts findable once more
@@ -75,10 +75,10 @@ Note: {worldpos} is interpreted in the following ways.
 /cfg [configuration filename] 
     Reload configuration file.
     If filename is ommitted, the default one will be loaded again (which is
-    'tomenet.cfg', or a file specified with '-m' option when booting.)
+    'StarNET.cfg', or a file specified with '-m' option when booting.)
 
 /cheeze
-    Scan all the houses to check suspicious cheeze, and display tomenet.log.
+    Scan all the houses to check suspicious cheeze, and display StarNET.log.
     This check is also (usually) done automatically every 60 min.
 
 /clv {worldpos} 
@@ -94,7 +94,7 @@ Note: {worldpos} is interpreted in the following ways.
     Do 'Enlightenment'. If any arguments given, it also does self-knowledge.
     
 /eq
-    Re-equip you with starting stuffs (eg.Amulets of Pure Cheeze).
+    Re-equip you with starting stuffs (eg.Pendants of Pure Cheeze).
 
 /geno {worldpos} 
     Clear(genocide) every monster on the level.
@@ -115,7 +115,7 @@ Note: {worldpos} is interpreted in the following ways.
     Purge(erase) non-used monsters/objects/traps(mainly on wilderness).
         monsters, traps: all
         objects: all non-owned ones (it's to protect house-contents).
-    (cf. AUTO_PURGE in tomenet.cfg)
+    (cf. AUTO_PURGE in StarNET.cfg)
 
 /quit [runlevel] {alias: /shutdown} 
     Set the server runlevel. If runlevel is omitted, toggle between 5/6.
@@ -168,10 +168,10 @@ Note: {worldpos} is interpreted in the following ways.
     /wish (tval) (sval) 
     /wish (tval) (sval) (discount) 
     /wish (tval) (sval) (discount) (name1) 
-    name1 is ID of an artifact. If name1 is less than zero, ego item will be
-    generated instead. If 0, it'll be randarts.
+    name1 is ID of a legendary item. If name1 is less than zero, ego item will be
+    generated instead. If 0, it'll be custom legendary item.
     (You cannot omit (discount) when wishing for arts/ego.)
-    eg. '/wish 242' or '/wish 75 37' for 99 potions of healing.
+    eg. '/wish 242' or '/wish 75 37' for 99 stims of healing.
         '/wish 23 30 0 -187' for 'Stormbringer'.
 
 
@@ -203,9 +203,9 @@ difference between LUA and C). (or use players() instead)
 / id_all(state)  set objects' "known" states for you.
 / id_all2()      trap_k() + id_all(1)
 / res_uni(state) set uniques' "killed" No. for you.
-/ learn()        set all the skills to 50 (cept 'Antimagic')
+/ learn()        set all the skills to 50 (cept 'Force resistance')
 / skill(skill,val)   set the skill value [eg. '/ skill(SKILL_PRAY, 3000)']
-/ antimagic(val) set 'Antimagic' skill to the specified value.
+/ Force resistance(val) set 'Force resistance' skill to the specified value.
 
 / adj_xp(Ind, amount)    adjust exp of specified player.(refresh needed)
 / healup(Ind)    cures the player of all troubles.

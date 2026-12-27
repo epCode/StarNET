@@ -248,7 +248,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 #ifndef ENABLE_MA_BOOMERANG
 				msg_print(Ind, "\374\377RWarning: Using any sort of weapon renders Unarmed Combat skill effectless.");
 #else
-				msg_print(Ind, "\374\377RWarning: Using any melee weapon or bow renders Unarmed Combat skill effectless.");
+				msg_print(Ind, "\374\377RWarning: Using any melee weapon or blaster renders Unarmed Combat skill effectless.");
 #endif
 				warn_takeoff = TRUE;
 			}
@@ -520,10 +520,10 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		if (old_value < 300 && new_value >= 300
 		    && p_ptr->prace != RACE_YEEK && p_ptr->prace != RACE_ENT
 		    && p_ptr->pclass != CLASS_RANGER && p_ptr->pclass != CLASS_DRUID)
-			msg_print(Ind, "\374\377GYour magic allows you to pass trees and forests easily.");
+			msg_print(Ind, "\374\377GThe Force allows you to pass trees and forests easily.");
 		if (old_value < 300 && new_value >= 300
 		    && p_ptr->prace != RACE_ENT && p_ptr->pclass != CLASS_RANGER)
-			msg_print(Ind, "\374\377GYour magic allows you to pass water easily.");
+			msg_print(Ind, "\374\377GThe Force allows you to pass water easily.");
 		if (old_value < 300 && new_value >= 300 && p_ptr->prace != RACE_HALF_TROLL)
 			msg_print(Ind, "\374\377GYour health regenerates especially fast.");
 		if (old_value < 400 && new_value >= 400)
@@ -559,11 +559,11 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		p_ptr->suscep_life = p_ptr->suscep_good = p_ptr->demon = FALSE;
 
 		if (old_value < 300 && new_value >= 300)
-			msg_print(Ind, "\374\377GYou fight against undead with holy wrath.");
+			msg_print(Ind, "\374\377GYou fight against droids with fury.");
 		if (old_value < 400 && new_value >= 400)
-			msg_print(Ind, "\374\377GYou fight against demons with holy wrath.");
+			msg_print(Ind, "\374\377GYou fight against Imperials with fury.");
 		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYou fight against evil with holy fury.");
+			msg_print(Ind, "\374\377GYou fight against evil with righteous fury.");
 		break;
 	case SKILL_HDEFENSE:
 		if (old_value < 300 && new_value >= 300)
@@ -628,9 +628,9 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		    && p_ptr->prace != RACE_VAMPIRE) //Vampires obviously cannot train Spirit anyway, but w/e..
 			msg_print(Ind, "\374\377GYou keep strong hold of your life force.");
 		if (old_value < 400 && new_value >= 400)
-			msg_print(Ind, "\374\377GYou fight against undead with holy wrath.");
+			msg_print(Ind, "\374\377GYou fight against droids with fury.");
 		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYour soul escapes less quickly on death.");
+			msg_print(Ind, "\374\377GYour mind escapes less quickly on death.");
 		break;
  #ifdef ENABLE_OHERETICISM
 	case SKILL_OHERETICISM:
@@ -641,7 +641,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
   #if 1
 		if (old_value < 450 && new_value >= 450
 		    && p_ptr->ptrait != TRAIT_CHAOS)
-			msg_print(Ind, "\374\377GYou feel resistant against chaos.");
+			msg_print(Ind, "\374\377GYou feel resistant against plasma.");
   #endif
 		break;
  #endif
@@ -653,7 +653,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		}
   #if 0
 		if (old_value < 450 && new_value >= 450 && p_ptr->prace != RACE_VAMPIRE)
-			msg_print(Ind, "\374\377GYou feel resistant against nether.");
+			msg_print(Ind, "\374\377GYou feel resistant against radiation.");
   #endif
 		if (old_value < 500 && new_value >= 500 && get_skill(p_ptr, SKILL_NECROMANCY) >= 50) msg_print(Ind, "\374\377GYou gain ultimate hold of your life force.");
  #endif
@@ -733,7 +733,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
  #ifndef DEMOLITIONIST_IDDC_ONLY
 			msg_print(Ind, "\374\377GYou've acquired the blast charge know-how.");
  #else
-			msg_print(Ind, "\374\377GYou've acquired the blast charge know-how (only active within the IDDC).");
+			msg_print(Ind, "\374\377GYou've acquired the blast charge know-how (only active within the Descent).");
  #endif
 		if (old_value < 100 && new_value >= 100 && get_skill(p_ptr, SKILL_TRAPPING) < 10)
 			msg_print(Ind, "\374\377GYou learn how to use the fighting technique 'Steam Blast'!");
@@ -811,14 +811,14 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		if (p_ptr->prace == RACE_VAMPIRE
 		    && new_value >= 250 && n >= 250 && new_value + n > 500
 		    && (old_value < 250 || old_value + n <= 500))
-			msg_print(Ind, "\374\377GYour intrinsic vampirism begins to become more powerful.");
+			msg_print(Ind, "\374\377GYour life drain begins to become more powerful.");
 		break;
 	case SKILL_TRAUMATURGY:
 		n = get_skill_scale(p_ptr, SKILL_NECROMANCY, 500);
 		if (p_ptr->prace == RACE_VAMPIRE
 		    && new_value >= 250 && n >= 250 && new_value + n > 500
 		    && (old_value < 250 || old_value + n <= 500))
-			msg_print(Ind, "\374\377GYour intrinsic vampirism begins to become more powerful.");
+			msg_print(Ind, "\374\377GYour life drain begins to become more powerful.");
 #ifdef ENABLE_OHERETICISM
 		n = get_skill_scale(p_ptr, SKILL_OHERETICISM, 500);
 		if (n >= 150 && old_value < 150 && new_value >= 150)
@@ -830,7 +830,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 #endif
 #ifdef ENABLE_BLOOD_FRENZY
 		if (old_value < 170 && new_value >= 170 && get_skill(p_ptr, SKILL_DUAL))
-			msg_print(Ind, "\374\377GYou can enter a blood frenzy when dual-wielding axes.");
+			msg_print(Ind, "\374\377GYou can enter a blood frenzy when dual-wielding lightsabers.");
 #endif
 		break;
 #ifdef ENABLE_OHERETICISM

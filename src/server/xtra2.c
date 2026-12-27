@@ -905,7 +905,7 @@ bool set_melee_brand(int Ind, int v, u16b t, unsigned char flags, bool cast, boo
 		case 0:
 			//actually we don't have limbs! oops?
 			/* If this buff wasn't applied by ourself, prevent msg-spam */
-			if (v && cast && !(flags & TBRAND_F_EXTERN)) msg_print(Ind, "You don't have any limbs to enchant."); /* failure */
+			if (v && cast && !(flags & TBRAND_F_EXTERN)) msg_print(Ind, "You don't have any limbs to modify."); /* failure */
 			/* Ensure no brand */
 			p_ptr->melee_brand = 0;
 			p_ptr->melee_brand_t = 0;
@@ -977,12 +977,12 @@ bool set_melee_brand(int Ind, int v, u16b t, unsigned char flags, bool cast, boo
 			else msg_format(Ind, "\377w%s vibrates!", weapons); //not used
 			break;
 		case TBRAND_HELLFIRE:
-			if (plural) msg_format(Ind, "\377w%s are branded with hellfire!", weapons);
-			else msg_format(Ind, "\377w%s is branded with hellfire!", weapons);
+			if (plural) msg_format(Ind, "\377w%s are branded with baradium fire!", weapons);
+			else msg_format(Ind, "\377w%s is branded with baradium fire!", weapons);
 			break;
 		case TBRAND_VAMPIRIC:
-			if (plural) msg_format(Ind, "\377w%s are branded with vampiric hunger!", weapons);
-			else msg_format(Ind, "\377w%s is branded with vampiric hunger!", weapons);
+			if (plural) msg_format(Ind, "\377w%s are branded with life-draining hunger!", weapons);
+			else msg_format(Ind, "\377w%s is branded with life-draining hunger!", weapons);
 			break;
 		}
 		notice = TRUE;
@@ -1031,8 +1031,8 @@ bool set_melee_brand(int Ind, int v, u16b t, unsigned char flags, bool cast, boo
 			else msg_format(Ind, "\377w%s stops \377yvibrating\377W.", weapons); //not used
 			break;
 		case TBRAND_HELLFIRE:
-			if (plural) msg_format(Ind, "\377W%s are no longer branded with \377rhellfire\377W.", weapons);
-			else msg_format(Ind, "\377W%s is no longer branded with \377rhellfire\377W.", weapons);
+			if (plural) msg_format(Ind, "\377W%s are no longer branded with \377rbaradium fire\377W.", weapons);
+			else msg_format(Ind, "\377W%s is no longer branded with \377rbaradium fire\377W.", weapons);
 			break;
 		case TBRAND_VAMPIRIC:
 			if (plural) msg_format(Ind, "\377W%s are no longer branded with \377Dvampirism\377W.", weapons);
@@ -1083,7 +1083,7 @@ bool set_ammo_brand(int Ind, int v, u16b t, int p) {
 	bool notice = FALSE;
 
 	if (!p_ptr->inventory[INVEN_AMMO].k_idx) {
-		if (v) msg_print(Ind, "Your quiver does not hold any ammunition to brand."); /* failure */
+		if (v) msg_print(Ind, "Your power pack slot does not hold any power packs to brand."); /* failure */
 		else { /* Shut */
 			p_ptr->ammo_brand = 0;
 			p_ptr->ammo_brand_t = 0;
@@ -1101,40 +1101,40 @@ bool set_ammo_brand(int Ind, int v, u16b t, int p) {
 			switch (t) {
 			case TBRAND_ELEC:
 			case TBRAND_BALL_ELEC:
-				msg_print(Ind, "Your ammunition sparkles with lightnings!");
+				msg_print(Ind, "Your power packs sparkles with lightnings!");
 				break;
 			case TBRAND_BALL_COLD:
 			case TBRAND_COLD:
-				msg_print(Ind, "Your ammunition freezes!");
+				msg_print(Ind, "Your power packs freezes!");
 				break;
 			case TBRAND_BALL_FIRE:
 			case TBRAND_FIRE:
-				msg_print(Ind, "Your ammunition burns!");
+				msg_print(Ind, "Your power packs burns!");
 				break;
 			case TBRAND_BALL_ACID:
 			case TBRAND_ACID:
-				msg_print(Ind, "Your ammunition drips acid!");
+				msg_print(Ind, "Your power packs drips acid!");
 				break;
 			case TBRAND_POIS:
-				msg_print(Ind, "Your ammunition is covered with venom!");
+				msg_print(Ind, "Your power packs is covered with venom!");
 				break;
 			case TBRAND_BASE:
-				msg_print(Ind, "Your ammunition glows in many colours!");
+				msg_print(Ind, "Your power packs glows in many colours!");
 				break;
 			case TBRAND_CHAO:
-				msg_print(Ind, "Your ammunition seems to twist and warp!");
+				msg_print(Ind, "Your power packs seems to twist and warp!");
 				break;
 			case TBRAND_VORP:
-				msg_print(Ind, "Your ammunition sharpens!");
+				msg_print(Ind, "Your power packs sharpens!");
 				break;
 			case TBRAND_BALL_SOUN:
-				msg_print(Ind, "Your ammunition vibrates!");
+				msg_print(Ind, "Your power packs vibrates!");
 				break;
 			case TBRAND_HELLFIRE:
-				msg_print(Ind, "Your ammunition burns hellishly!");
+				msg_print(Ind, "Your power packs burns hellishly!");
 				break;
 			case TBRAND_VAMPIRIC:
-				msg_print(Ind, "Your ammunition hungers for life force!");
+				msg_print(Ind, "Your power packs hungers for life force!");
 				break;
 			}
 			notice = TRUE;
@@ -1144,7 +1144,7 @@ bool set_ammo_brand(int Ind, int v, u16b t, int p) {
 	/* Shut */
 	else {
 		if (p_ptr->ammo_brand) {
-			msg_print(Ind, "\377WThe branding magic on your ammunition ceases again.");
+			msg_print(Ind, "\377WThe special charge on your power packs ceases again.");
 			notice = TRUE;
 			t = 0;
 			p = 0;
@@ -1242,7 +1242,7 @@ bool set_mimic(int Ind, int v, int p) {
 			msg_print(Ind, "Your form changes!");
 			notice = TRUE;
 		} else if (p_ptr->tim_mimic > 100 && v <= 100) {
-			msg_print(Ind, "\376\377LThe magical force stabilizing your form starts to fade...");
+			msg_print(Ind, "\376\377LThe strange force stabilizing your form starts to fade...");
 		}
 	}
 
@@ -1724,7 +1724,7 @@ bool set_blind(int Ind, int v) { /* bad status effect */
 			notice = TRUE;
 
 			if (!p_ptr->warning_status_blindness) {
-				msg_print(Ind, "\374\377yHINT:\377w One way to cure \377yblindness\377w are potions of cure serious wounds (or better).");
+				msg_print(Ind, "\374\377yHINT:\377w One way to cure \377yblindness\377w are stims of cure serious wounds (or better).");
 				p_ptr->warning_status_blindness = 1;
 				s_printf("warning_status_blindness: %s\n", p_ptr->name);
 			}
@@ -1863,7 +1863,7 @@ bool set_confused(int Ind, int v) { /* bad status effect */
 			notice = TRUE;
 
 			if (!p_ptr->warning_status_confusion) {
-				msg_print(Ind, "\374\377yHINT:\377w One way to cure \377yconfusion\377w are potions of cure serious wounds (or better).");
+				msg_print(Ind, "\374\377yHINT:\377w One way to cure \377yconfusion\377w are stims of cure serious wounds (or better).");
 				p_ptr->warning_status_confusion = 1;
 				s_printf("warning_status_confusion: %s\n", p_ptr->name);
 			}
@@ -2139,8 +2139,8 @@ bool set_stopped(int Ind, int v) { /* bad status effect */
 	/* Open */
 	if (v) {
 		if (!p_ptr->stopped) {
-			msg_format_near(Ind, "%s is confined in place by a rune!", p_ptr->name);
-			msg_print(Ind, "You are confined in place by a rune!");
+			msg_format_near(Ind, "%s is confined in place by a component!", p_ptr->name);
+			msg_print(Ind, "You are confined in place by a component!");
 			notice = TRUE;
 			s_printf("%s EFFECT: Stopped %s.\n", showtime(), p_ptr->name);
 		}
@@ -2468,11 +2468,11 @@ bool set_blessed(int Ind, int v, bool own) {
 	else {
 		if (p_ptr->blessed) {
 			if (p_ptr->blessed < 0) {
-				msg_format_near(Ind, "%s is no longer enveloped by cursed moonlight.", p_ptr->name);
-				msg_print(Ind, "The cursed moonlight has faded.");
+				msg_format_near(Ind, "%s is no longer enveloped by strange light.", p_ptr->name);
+				msg_print(Ind, "The strange light has faded.");
 			} else {
 				msg_format_near(Ind, "%s has become less righteous.", p_ptr->name);
-				msg_print(Ind, "The prayer has expired.");
+				msg_print(Ind, "The power has expired.");
 			}
 			notice = TRUE;
 			p_ptr->blessed_power = 0;
@@ -2810,9 +2810,9 @@ bool set_zeal(int Ind, int p, int v) {
 	if (v) {
 		if (!p_ptr->zeal) {
 #ifndef ENABLE_OHERETICISM
-			msg_print(Ind, "You heed a holy call!");
+			msg_print(Ind, "You heed a righteous call!");
 #else
-			if (p_ptr->ptrait != TRAIT_CORRUPTED) msg_print(Ind, "You heed a holy call!");
+			if (p_ptr->ptrait != TRAIT_CORRUPTED) msg_print(Ind, "You heed a righteous call!");
 			else msg_print(Ind, "You let your rage reign freely!");
 #endif
 			notice = TRUE;
@@ -2823,9 +2823,9 @@ bool set_zeal(int Ind, int p, int v) {
 	else {
 		if (p_ptr->zeal) {
 #ifndef ENABLE_OHERETICISM
-			msg_print(Ind, "The holy call fades.");
+			msg_print(Ind, "The righteous call fades.");
 #else
-			if (p_ptr->ptrait != TRAIT_CORRUPTED) msg_print(Ind, "The holy call fades.");
+			if (p_ptr->ptrait != TRAIT_CORRUPTED) msg_print(Ind, "The righteous call fades.");
 			else msg_print(Ind, "Your rage is contained again, for now.");
 #endif
 			notice = TRUE;
@@ -2879,8 +2879,8 @@ bool set_martyr(int Ind, int v) {
 			notice = TRUE;
 			s_printf("MARTYRDOM: %s\n", p_ptr->name);
 		} else {
-			msg_print(Ind, "\377wYou burn in holy fire!");
-			msg_format_near(Ind, "\377w%s burns in holy fire!", p_ptr->name);
+			msg_print(Ind, "\377wYou burn in righteous fire!");
+			msg_format_near(Ind, "\377w%s burns in righteous fire!", p_ptr->name);
 			/* assumes that martyr starts at -15 turns! : */
 			p_ptr->chp = (p_ptr->mhp * p_ptr->martyr) / p_ptr->martyr_dur;
 			/* Update health bars */
@@ -3415,7 +3415,7 @@ bool set_stun_raw(int Ind, int v) { /* bad status effect */
 		notice = TRUE;
 
 		if (!p_ptr->warning_status_stun && !old_aux) {
-			msg_print(Ind, "\374\377yHINT:\377w One way to cure \377ystun\377w are potions of cure critical wounds (or better).");
+			msg_print(Ind, "\374\377yHINT:\377w One way to cure \377ystun\377w are stims of cure critical wounds (or better).");
 			p_ptr->warning_status_stun = 1;
 			s_printf("warning_status_stun: %s\n", p_ptr->name);
 		}
@@ -3532,7 +3532,7 @@ bool set_stun(int Ind, int v) { /* bad status effect */
 		notice = TRUE;
 
 		if (!p_ptr->warning_status_stun && !old_aux) {
-			msg_print(Ind, "\374\377yHINT:\377w One way to cure \377ystun\377w are potions of cure critical wounds (or better).");
+			msg_print(Ind, "\374\377yHINT:\377w One way to cure \377ystun\377w are stims of cure critical wounds (or better).");
 			p_ptr->warning_status_stun = 1;
 			s_printf("warning_status_stun: %s\n", p_ptr->name);
 		}
@@ -3876,17 +3876,17 @@ bool set_spirit_shield(int Ind, int power, int v) {
 			if (p_ptr->kinetic_shield) set_kinetic_shield(Ind, 0);
 
 			p_ptr->spirit_shield_pow = power;
-			msg_print(Ind, "\376\377wYou feel the spirits watching over you.");
+			msg_print(Ind, "\376\377wYou feel the drones watching over you.");
 			notice = TRUE;
 		} else if (p_ptr->spirit_shield > 10 && v <= 10) {
-			msg_print(Ind, "\376\377vYou feel the spirits weakening");
+			msg_print(Ind, "\376\377vYou feel the drones weakening");
 		}
 	}
 
 	/* Shut */
 	else {
 		if (p_ptr->spirit_shield) {
-			msg_print(Ind, "\376\377vYou feel the spirits watching over you are disappearing.");
+			msg_print(Ind, "\376\377vYou feel the drones watching over you are disappearing.");
 			notice = TRUE;
 		}
 	}
@@ -4013,7 +4013,7 @@ bool do_divine_xtra_res(int Ind, int v) {
 	if (v) {
 		if (!p_ptr->divine_xtra_res) {
 			//msg_print(Ind, "You feel resistant to \377Btime\377w.");
-			msg_print(Ind, "You feel resistant to \377vmana\377w.");
+			msg_print(Ind, "You feel resistant to \377venergy\377w.");
 			notice = (TRUE);
 		}
 	}
@@ -4022,7 +4022,7 @@ bool do_divine_xtra_res(int Ind, int v) {
 	else { //v = 0;
 		if (p_ptr->divine_xtra_res) {
 			//msg_print(Ind, "You feel less resistant to \377Btime\377w.");
-			msg_print(Ind, "You feel less resistant to \377vmana\377w.");
+			msg_print(Ind, "You feel less resistant to \377venergy\377w.");
 			notice = (TRUE);
 		}
 	}
@@ -4353,7 +4353,7 @@ bool set_food(int Ind, int v) {
 					msg_print(Ind, "\374\377R         (\377oSHIFT+r\377R) on earth/dirt/grass/water floor tiles for a while.");
 				} else {
 					msg_print(Ind, "\374\377RWARNING: You are 'weak' from hunger. Press \377oSHIFT+e\377R to eat something");
-					msg_print(Ind, "\374\377R         or read a 'scroll of satisfy hunger' if you have one.");
+					msg_print(Ind, "\374\377R         or read a 'datachip of satisfy hunger' if you have one.");
 				}
 				s_printf("warning_hungry(weak): %s\n", p_ptr->name);
 			}
@@ -4372,7 +4372,7 @@ bool set_food(int Ind, int v) {
 					msg_print(Ind, "\374\377o         (\377RSHIFT+r\377o) on earth/dirt/grass/water floor tiles for a while.");
 				} else {
 					msg_print(Ind, "\374\377oWARNING: Your character is 'hungry'. Press \377RSHIFT+e\377o to eat something");
-					msg_print(Ind, "\374\377o         or read a 'scroll of satisfy hunger' if you have one.");
+					msg_print(Ind, "\374\377o         or read a 'datachip of satisfy hunger' if you have one.");
 				}
 				s_printf("warning_hungry(hungry): %s\n", p_ptr->name);
 			}
@@ -4880,7 +4880,7 @@ void check_experience(int Ind) {
 				found_items = TRUE;
 		}
 		if (!found_items) {
-			msg_print(Ind, "\374\377yHINT: You can use scrolls of \377Rword-of-recall\377y to teleport out of a dungeon");
+			msg_print(Ind, "\374\377yHINT: You can use datachips of \377Rword-of-recall\377y to move out of a dungeon");
 			msg_print(Ind, "\374\377y      or back into it, making the tedious search for stairs obsolete!");
 			s_printf("warning_wor: %s\n", p_ptr->name);
 		}
@@ -4901,7 +4901,7 @@ void check_experience(int Ind) {
 		/* give a warning if it seems as if this character doesn't use any macros ;) */
 		if (!found_macroishness) {
 			msg_print(Ind, "\374\377oHINT: Create '\377Rmacros\377o' aka hotkeys to ensure survival in critical situations!");
-			msg_print(Ind, "\374\377o      Press '\377R%\377o' and then '\377Rz\377o' to start the macro wizard.");
+			msg_print(Ind, "\374\377o      Press '\377R%\377o' and then '\377Rz\377o' to start the macro Force user.");
 			s_printf("warning_macros (levup): %s\n", p_ptr->name);
 		}
 	}
@@ -4925,7 +4925,7 @@ void check_experience(int Ind) {
 		if (!found_items)
 #endif
 		{
-			msg_print(Ind, "\374\377oHINT: Buy potions of cure wounds from the \377Rtemple\377o in Bree. They will");
+			msg_print(Ind, "\374\377oHINT: Buy stims of cure wounds from the \377Rmed clinic\377o in Anchorhead. They will");
 			msg_print(Ind, "\374\377o      restore your hit points, ensuring your survival in critical situations.");
 			msg_print(Ind, "\374\377o      Ideally, create a \377Rmacro\377o for using them by a single key press!");
 			s_printf("warning_potions: %s\n", p_ptr->name);
@@ -4942,7 +4942,7 @@ void check_experience(int Ind) {
 		else
 			msg_print(Ind, "\374\377yHINT: You can change auto-attacking with the \377oinstant_retaliator\377y option in \377o= 7\377y:");
 		msg_print(Ind, "\374\377y      If \377ooff\377y, you will take an extra turn on initiating auto-attacking, but you");
-		msg_print(Ind, "\374\377y      will be able to perform a near-instantanous action during it, eg teleport.");
+		msg_print(Ind, "\374\377y      will be able to perform a near-instantanous action during it, eg move.");
 		s_printf("warning_newautoret: %s\n", p_ptr->name);
 	}
 #endif
@@ -4951,15 +4951,15 @@ void check_experience(int Ind) {
 	if (old_lev < 15 && p_ptr->lev >= 15) {
 		if (p_ptr->warning_technique_melee == 0 && p_ptr->warning_technique_ranged == 0) {
 			msg_print(Ind, "\374\377yHINT: Press '\377om\377y' to access 'Fighting Techniques' and 'Shooting Techniques'!");
-			msg_print(Ind, "\374\377y      You can also create macros for these. See the TomeNET guide for details.");
+			msg_print(Ind, "\374\377y      You can also create macros for these. See the StarNET guide for details.");
 			s_printf("warning_techniques: %s\n", p_ptr->name);
 		} else if (p_ptr->warning_technique_melee == 0) {
 			msg_print(Ind, "\374\377yHINT: Press '\377om\377y' to access 'Fighting Techniques'!");
-			msg_print(Ind, "\374\377y      You can also create macros for these. See the TomeNET guide for details.");
+			msg_print(Ind, "\374\377y      You can also create macros for these. See the StarNET guide for details.");
 			s_printf("warning_technique_melee: %s\n", p_ptr->name);
 		} else if (p_ptr->warning_technique_ranged == 0) {
 			msg_print(Ind, "\374\377yHINT: Press '\377om\377y' to access 'Shooting Techniques'!");
-			msg_print(Ind, "\374\377y      You can also create macros for these. See the TomeNET guide for details.");
+			msg_print(Ind, "\374\377y      You can also create macros for these. See the StarNET guide for details.");
 			s_printf("warning_technique_ranged: %s\n", p_ptr->name);
 		}
 		p_ptr->warning_technique_melee = p_ptr->warning_technique_ranged = 1;
@@ -4985,8 +4985,8 @@ void check_experience(int Ind) {
 		if (!found_items)
 #endif
 		{
-			msg_print(Ind, "\374\377oHINT: Buy scrolls of teleportation from the \377RBlack Market\377o or a staff");
-			msg_print(Ind, "\374\377o      of teleportation from the \377RMagic Shop\377o to get out of trouble!");
+			msg_print(Ind, "\374\377oHINT: Buy datachips of transit from the \377RBlack Market\377o or a field generator");
+			msg_print(Ind, "\374\377o      of transit from the \377RGadget Shop\377o to get out of trouble!");
 			msg_print(Ind, "\374\377o      Ideally, create a \377Rmacro\377o for using them by a single key press.");
 			s_printf("warning_tele: %s\n", p_ptr->name);
 		}
@@ -5002,15 +5002,15 @@ void check_experience(int Ind) {
 	case RACE_ENT:
 		if (old_lev < 4 && p_ptr->lev >= 4) msg_print(Ind, "\374\377GYou learn to see the invisible!");
 		if (old_lev < 10 && p_ptr->lev >= 10) msg_print(Ind, "\374\377GYou learn to telepathically sense animals!");
-		if (old_lev < 15 && p_ptr->lev >= 15) msg_print(Ind, "\374\377GYou learn to telepathically sense orcs!");
-		if (old_lev < 20 && p_ptr->lev >= 20) msg_print(Ind, "\374\377GYou learn to telepathically sense trolls!");
+		if (old_lev < 15 && p_ptr->lev >= 15) msg_print(Ind, "\374\377GYou learn to telepathically sense Tuskens!");
+		if (old_lev < 20 && p_ptr->lev >= 20) msg_print(Ind, "\374\377GYou learn to telepathically sense Gamorreans!");
 	if (old_lev < 25 && p_ptr->lev >= 25) msg_print(Ind, "\374\377GYou learn to telepathically sense giants!");
-		if (old_lev < 30 && p_ptr->lev >= 30) msg_print(Ind, "\374\377GYou learn to telepathically sense dragons!");
-		if (old_lev < 40 && p_ptr->lev >= 40) msg_print(Ind, "\374\377GYou learn to telepathically sense demons!");
+		if (old_lev < 30 && p_ptr->lev >= 30) msg_print(Ind, "\374\377GYou learn to telepathically sense krayt dragons!");
+		if (old_lev < 40 && p_ptr->lev >= 40) msg_print(Ind, "\374\377GYou learn to telepathically sense Imperials!");
 		if (old_lev < 50 && p_ptr->lev >= 50) msg_print(Ind, "\374\377GYou learn to telepathically sense evil!");
 	break;
 	case RACE_DRACONIAN:
-		if (old_lev < 5 && p_ptr->lev >= 5) msg_print(Ind, "\374\377GYou learn to telepathically sense dragons!");
+		if (old_lev < 5 && p_ptr->lev >= 5) msg_print(Ind, "\374\377GYou learn to telepathically sense krayt dragons!");
 #ifndef ENABLE_DRACONIAN_TRAITS
 		if (old_lev < 10 && p_ptr->lev >= 10) msg_print(Ind, "\374\377GYou become more resistant to fire!");
 		if (old_lev < 15 && p_ptr->lev >= 15) msg_print(Ind, "\374\377GYou become more resistant to cold!");
@@ -5071,11 +5071,11 @@ void check_experience(int Ind) {
 			break;
 		case TRAIT_CHAOS: /* Draconic Chaos */
 			if (old_lev < 5 && p_ptr->lev >= 5) msg_print(Ind, "\374\377GYou develop intrinsic resistance to confusion!");
-			if (old_lev < 15 && p_ptr->lev >= 15) msg_print(Ind, "\374\377GYou develop intrinsic resistance to chaos!");
-			if (old_lev < 20 && p_ptr->lev >= 20) msg_print(Ind, "\374\377GYou develop intrinsic resistance to disenchantment!");
+			if (old_lev < 15 && p_ptr->lev >= 15) msg_print(Ind, "\374\377GYou develop intrinsic resistance to plasma!");
+			if (old_lev < 20 && p_ptr->lev >= 20) msg_print(Ind, "\374\377GYou develop intrinsic resistance to disruptor fire!");
 			break;
 		case TRAIT_BALANCE: /* Draconic Balance */
-			if (old_lev < 10 && p_ptr->lev >= 10) msg_print(Ind, "\374\377GYou develop intrinsic resistance to disenchantment!");
+			if (old_lev < 10 && p_ptr->lev >= 10) msg_print(Ind, "\374\377GYou develop intrinsic resistance to disruptor fire!");
 			if (old_lev < 20 && p_ptr->lev >= 20) msg_print(Ind, "\374\377GYou develop intrinsic resistance to sound!");
 			break;
 		case TRAIT_POWER: /* Draconic Power */
@@ -5101,11 +5101,11 @@ void check_experience(int Ind) {
 		if (old_lev < 90 && p_ptr->lev >= 90) msg_print(Ind, "\374\377GYour vision extends.");
 		//if (old_lev < 30 && p_ptr->lev >= 30) msg_print(Ind, "\374\377GYou learn how to levitate!");
 		if (old_lev < VAMPIRE_XFORM_LEVEL_BAT && p_ptr->lev >= VAMPIRE_XFORM_LEVEL_BAT) {
-			msg_print(Ind, "\374\377GYou are now able to turn into a vampire bat (#391)!");
+			msg_print(Ind, "\374\377GYou are now able to turn into a hunter droid bat (#391)!");
 			msg_print(Ind, "\374\377G(Press '\377gm\377G' key and choose '\377guse innate power\377G' to polymorph.)");
 		}
 #ifdef VAMPIRIC_MIST
-		if (old_lev < VAMPIRE_XFORM_LEVEL_MIST && p_ptr->lev >= VAMPIRE_XFORM_LEVEL_MIST) msg_print(Ind, "\374\377GYou are now able to turn into vampiric mist (#365)!");
+		if (old_lev < VAMPIRE_XFORM_LEVEL_MIST && p_ptr->lev >= VAMPIRE_XFORM_LEVEL_MIST) msg_print(Ind, "\374\377GYou are now able to turn into life-draining mist (#365)!");
 #endif
 		break;
 #ifdef ENABLE_MAIA
@@ -5116,11 +5116,11 @@ void check_experience(int Ind) {
 				/* Warning messages to not forget killing one of the two harbinger types */
 				if (old_lev < 13 && p_ptr->lev >= 13) msg_print(Ind, "\374\377yWe all have to pick our own path some time...");
 				//if (old_lev < 14 && p_ptr->lev >= 14) msg_print(Ind, "\374\377GYou are thirsty for blood: be it good or evil");
-				if (old_lev < 19 && p_ptr->lev >= 19) msg_print(Ind, "\374\377oYour soul thirsts for shaping, either enlightenment or corruption!");
+				if (old_lev < 19 && p_ptr->lev >= 19) msg_print(Ind, "\374\377oYour mind thirsts for shaping, either enlightenment or corruption!");
 				/* You had one job to do.. */
 				if (old_lev <= 19 && p_ptr->lev >= 20) {
 					//msg_print(Ind, "\377RYou don't deserve to live.");
-					msg_print(Ind, "\377RYour indecision proves you aren't ready yet to stay in this realm!");
+					msg_print(Ind, "\377RYour indecision proves you aren't ready yet to stay here!");
 					strcpy(p_ptr->died_from, "indecisiveness");
 					s_printf("MAIA-INITFAIL(init): %s killed 0+0.\n", p_ptr->name);
 					p_ptr->died_from_ridx = 0;
@@ -5137,7 +5137,7 @@ void check_experience(int Ind) {
 
 				/* Killed both? -> you die */
 				if (p_ptr->r_killed[RI_CANDLEBEARER] != 0 && p_ptr->r_killed[RI_DARKLING] != 0) {
-					msg_print(Ind, "\377RYour indecision proves you aren't ready yet to stay in this realm!");
+					msg_print(Ind, "\377RYour indecision proves you aren't ready yet to stay here!");
 					strcpy(p_ptr->died_from, "indecisiveness");
 					s_printf("MAIA-INITFAIL(init): %s killed %d+%d.\n", p_ptr->name, p_ptr->r_killed[RI_CANDLEBEARER], p_ptr->r_killed[RI_DARKLING]);
 					p_ptr->died_from_ridx = 0;
@@ -5155,7 +5155,7 @@ void check_experience(int Ind) {
 					msg_print(Ind, "\374\377GYou resist attacks based on fire or darkness!");
 				} else {
 					//An angel appears!
-					msg_print(Ind, "\374\377p*** \377sYou have been ordained to be order in presence of chaos. \377p***");
+					msg_print(Ind, "\374\377p*** \377sYou have been ordained to be order in presence of plasma. \377p***");
 					p_ptr->ptrait = TRAIT_ENLIGHTENED;
 					msg_print(Ind, "\374\377GYou resist light-based attacks and you can now see the invisible!");
 				}
@@ -5316,7 +5316,7 @@ void check_experience(int Ind) {
 		msg_print(Ind, "\374\377GYou learn the fighting technique 'Berserk'!");
 	if (old_lev < mtech_lev[p_ptr->pclass][15] && p_ptr->lev >= mtech_lev[p_ptr->pclass][15]
 	    && p_ptr->total_winner)
-		msg_print(Ind, "\374\377GYou learn the royal fighting technique 'Shadow Run'!");
+		msg_print(Ind, "\374\377GYou learn the Daimyo's fighting technique 'Shadow Run'!");
 
 	/* update the client's 'm' menu for fighting techniques */
 	calc_techniques(Ind);
@@ -5342,7 +5342,7 @@ void check_experience(int Ind) {
 
 #ifdef RESET_SKILL
 	if (old_lev < RESET_SKILL && p_ptr->lev == RESET_SKILL && p_ptr->newbie_hints) {
-		msg_print(Ind, "\374\377GYou may utilize the grand 'Lose Memories' spells of 'The Mirror' in Lothlorien");
+		msg_print(Ind, "\374\377GYou may utilize the grand 'Lose Memories' powers of 'The Mirror' in The Jawa Trading Camp");
 		msg_print(Ind, "\374\377G to reset one skill of your choice -with a few exceptions- once, if you wish!");
 		msg_format(Ind, "\374\377G This is only possible now while you are exactly level %d! (See '/? lose mem'.)", RESET_SKILL);
 	}
@@ -5351,7 +5351,7 @@ void check_experience(int Ind) {
 #ifdef KINGCAP_LEV
 	/* Added a check that (s)he's not already a king - mikaelh */
 	//if (p_ptr->lev == 50 && !p_ptr->total_winner) msg_print(Ind, "\374\377GYou can't gain more levels until you defeat Morgoth, Lord of Darkness!");
-	if (p_ptr->lev == 50 && !p_ptr->total_winner) msg_print(Ind, "\374\377G* To level up further, you must defeat Morgoth, Lord of Darkness! *");
+	if (p_ptr->lev == 50 && !p_ptr->total_winner) msg_print(Ind, "\374\377G* To level up further, you must defeat Jabba the Hutt! *");
 #endif
 
 	if (p_ptr->lev == 99) msg_print(Ind, "\374\377GYou gain ultimate hold of your life force.");
@@ -5361,7 +5361,7 @@ void check_experience(int Ind) {
 		if (get_skill(p_ptr, SKILL_MIMIC) &&
 		    p_ptr->pclass != CLASS_DRUID &&
 		    p_ptr->prace != RACE_VAMPIRE) {
-			msg_print(Ind, "\375\377GYou gain one free mimicry transformation of your choice!");
+			msg_print(Ind, "\375\377GYou gain one free holo-disguise transformation of your choice!");
 			p_ptr->free_mimic = 1;
 		}
 		if (old_lev < MID_PVP_LEVEL && p_ptr->lev >= MID_PVP_LEVEL) {
@@ -5415,7 +5415,7 @@ void gain_exp(int Ind, s64b amount) {
 #endif
 	    ) {
 #if 0 /* poof when gaining exp prematurely */
-		msg_print(Ind, "\377RYou failed to enter the Ironman Deep Dive Challenge!");
+		msg_print(Ind, "\377RYou failed to enter the Endless Descent!");
 		strcpy(p_ptr->died_from, "indetermination");
 		p_ptr->died_from_ridx = 0;
 		p_ptr->deathblow = 0;
@@ -5881,7 +5881,7 @@ bool monster_death(int Ind, int m_idx) {
 			p_ptr->mcharming--;
 			if (!p_ptr->mcharming) {
 				p_ptr->redraw2 |= (PR2_INDICATORS); /* Redraw indicator */
-				msg_print(Ind, "Your charm spell breaks!");
+				msg_print(Ind, "Your charm power breaks!");
 			}
 		}
 		m_ptr->charmedignore = 0;
@@ -5947,9 +5947,9 @@ bool monster_death(int Ind, int m_idx) {
 	if (season_halloween) {
 		/* let everyone know, so they are prepared.. >:) */
 		if (r_idx == RI_PUMPKIN && !m_ptr->clone) {
-			msg_broadcast_format(0, "\374\377L**\377o%s has defeated a tasty halloween spirit!\377L**", p_ptr->name);
+			msg_broadcast_format(0, "\374\377L**\377o%s has defeated a tasty halloween drone!\377L**", p_ptr->name);
 #ifdef TOMENET_WORLDS
-			if (cfg.worldd_events) world_msg(format("\374\377L**\377o%s has defeated a tasty halloween spirit!\377L**", p_ptr->name));
+			if (cfg.worldd_events) world_msg(format("\374\377L**\377o%s has defeated a tasty halloween drone!\377L**", p_ptr->name));
 #endif
 			s_printf("HALLOWEEN: %s (%d/%d) has defeated %s on %d,%d,%d.\n", p_ptr->name, p_ptr->max_plv, p_ptr->max_lev, m_name, wpos->wx, wpos->wy, wpos->wz);
 			great_pumpkin_duration = 0;
@@ -6217,7 +6217,7 @@ bool monster_death(int Ind, int m_idx) {
 		if (is_Sauron) {
 			if (d_ptr->type == DI_MT_DOOM) {
 				l_ptr->flags1 |= LF1_IRON_RECALL;
-				floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense a magic barrier here!");
+				floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense a energy barrier here!");
 			}
 		}
 
@@ -6716,7 +6716,7 @@ bool monster_death(int Ind, int m_idx) {
 		if (found_chemical && !p_ptr->warning_ingredients) {
 			msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
 			msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
-			msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
+			msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the chemist in town.");
 			p_ptr->warning_ingredients = 1;
 			s_printf("warning_ingredients: %s\n", p_ptr->name);
 		}
@@ -6751,7 +6751,7 @@ bool monster_death(int Ind, int m_idx) {
 			drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 			//found_chemical = TRUE;
 			if (!p_ptr->warning_ingredients) {
-				msg_print(Ind, "\374\377yHINT: You sometimes refine poison potions from monsters in addition to normal");
+				msg_print(Ind, "\374\377yHINT: You sometimes refine poison stims from monsters in addition to normal");
 				msg_print(Ind, "\374\377y      loot because you possess the 'Apply Poison' fighting technique. You can");
 				msg_print(Ind, "\374\377y      toggle these drops via the '\377o/ing\377y' command.");
 				p_ptr->warning_ingredients = 1;
@@ -6795,14 +6795,14 @@ bool monster_death(int Ind, int m_idx) {
 		switch (r_idx) {
 		case RI_CANDLEBEARER:
 			if (p_ptr->r_killed[RI_DARKLING] != 0) {
-				msg_print(Ind, "\377rYour presence in the realm is forfeit!");
+				msg_print(Ind, "\377rYour presence here is forfeit!");
 				s_printf("MAIA-INITFAIL(kill): %s killed %d+%d.\n", p_ptr->name, p_ptr->r_killed[RI_CANDLEBEARER], p_ptr->r_killed[RI_DARKLING]);
 			} else if (p_ptr->r_killed[RI_CANDLEBEARER] == 0)
 				msg_print(Ind, "\377yYou have stepped on the path to corruption..");
 			break;
 		case RI_DARKLING:
 			if (p_ptr->r_killed[RI_CANDLEBEARER] != 0) {
-				msg_print(Ind, "\377rYour presence in the realm is forfeit!");
+				msg_print(Ind, "\377rYour presence here is forfeit!");
 				s_printf("MAIA-INITFAIL(kill): %s killed %d+%d.\n", p_ptr->name, p_ptr->r_killed[RI_CANDLEBEARER], p_ptr->r_killed[RI_DARKLING]);
 			} else if (p_ptr->r_killed[RI_DARKLING] == 0)
 				msg_print(Ind, "\377yYou have stepped on the path to enlightenment..");
@@ -7078,7 +7078,7 @@ bool monster_death(int Ind, int m_idx) {
 			/* Allow exceptional recalling.. */
 			l_ptr->flags1 |= LF1_IRON_RECALL;
 			/* ..and notify everyone on the level about it */
-			floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense a magic barrier here!");
+			floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense a energy barrier here!");
 		}
 	}
 	else if (is_Sauron) {
@@ -7090,7 +7090,7 @@ bool monster_death(int Ind, int m_idx) {
 		/* If Sauron is killed in Mt Doom, allow the player to recall! */
 		if (d_ptr->type == DI_MT_DOOM) {
 			l_ptr->flags1 |= LF1_IRON_RECALL;
-			floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense a magic barrier here!");
+			floor_msg_format(0, &p_ptr->wpos, "\374\377gYou don't sense a energy barrier here!");
 		}
 
 		/* for The One Ring.. */
@@ -7449,18 +7449,18 @@ bool monster_death(int Ind, int m_idx) {
 					/* Congratulations */
 					msg_print(i, "\377G*** CONGRATULATIONS ***");
 					if (q_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) {
-						msg_format(i, "\374\377GYou have won the game and are henceforth titled '%s'!", (q_ptr->male) ? "Emperor" : "Empress");
-						msg_broadcast_format(i, "\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Emperor" : "Empress", q_ptr->name);
+						msg_format(i, "\374\377GYou have won the game and are henceforth titled '%s'!", (q_ptr->male) ? "Daimyo" : "Daimyo");
+						msg_broadcast_format(i, "\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Daimyo" : "Daimyo", q_ptr->name);
 						if (!is_admin(q_ptr)) l_printf("%s \\{v%s (%d) has been crowned %s\n", showdate(), q_ptr->name, q_ptr->lev, q_ptr->male ? "emperor" : "empress");
 #ifdef TOMENET_WORLDS
-						if (cfg.worldd_pwin) world_msg(format("\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Emperor" : "Empress", q_ptr->name));
+						if (cfg.worldd_pwin) world_msg(format("\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Daimyo" : "Daimyo", q_ptr->name));
 #endif
 					} else {
-						msg_format(i, "\374\377GYou have won the game and are henceforth titled '%s!'", (q_ptr->male) ? "King" : "Queen");
-						msg_broadcast_format(i, "\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "King" : "Queen", q_ptr->name);
+						msg_format(i, "\374\377GYou have won the game and are henceforth titled '%s!'", (q_ptr->male) ? "Daimyo" : "Daimyo");
+						msg_broadcast_format(i, "\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Daimyo" : "Daimyo", q_ptr->name);
 						if (!is_admin(q_ptr)) l_printf("%s \\{v%s (%d) has been crowned %s\n", showdate(), q_ptr->name, q_ptr->lev, q_ptr->male ? "king" : "queen");
 #ifdef TOMENET_WORLDS
-						if (cfg.worldd_pwin) world_msg(format("\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "King" : "Queen", q_ptr->name));
+						if (cfg.worldd_pwin) world_msg(format("\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Daimyo" : "Daimyo", q_ptr->name));
 #endif
 					}
 					msg_print(i, "\377G(You may retire (by committing suicide) when you are ready.)");
@@ -7491,19 +7491,19 @@ bool monster_death(int Ind, int m_idx) {
 					/* increase SKILL_STANCE by +1 automatically (just for show :-p) if we actually have that skill */
 					if (get_skill(q_ptr, SKILL_STANCE) >= 45) {
 						/* give message if we learn a new stance (compare cmd6.c! keep it synchronized */
-						msg_print(i, "\374\377GYou learn how to enter Royal Rank combat stances.");
+						msg_print(i, "\374\377GYou learn how to enter Daimyo's Rank combat stances.");
 						/* automatically upgrade currently taken stance power */
 						if (q_ptr->combat_stance) q_ptr->combat_stance_power = 3;
 					}
 #endif
 
 					if (get_skill(q_ptr, SKILL_MARTIAL_ARTS) >= 48) {
-						msg_print(i, "\374\377GYou learn the Royal Titan's Fist technique.");
-						msg_print(i, "\374\377GYou learn the Royal Phoenix Claw technique.");
+						msg_print(i, "\374\377GYou learn the Daimyo's Titan's Fist technique.");
+						msg_print(i, "\374\377GYou learn the Daimyo's Phoenix Claw technique.");
 					}
 
 					if (q_ptr->lev >= 50 && q_ptr->pclass == CLASS_ROGUE) {
-						msg_print(i, "\374\377GYou learn the royal fighting technique 'Shadow Run'");
+						msg_print(i, "\374\377GYou learn the Daimyo's fighting technique 'Shadow Run'");
 						calc_techniques(i);
 						Send_skill_info(i, SKILL_TECHNIQUE, TRUE);
 					}
@@ -8119,7 +8119,7 @@ bool monster_death(int Ind, int m_idx) {
 			for (i = 1; i <= NumPlayers; i++) {
 				if (inarea(&Players[i]->wpos, &p_ptr->wpos)
 				    && !is_admin(Players[i]))
-					l_printf("%s \\{U%s made it through the Nether Realm\n", showdate(), Players[i]->name);
+					l_printf("%s \\{U%s made it through the Death Star\n", showdate(), Players[i]->name);
 			}
 #endif
 
@@ -8442,7 +8442,7 @@ bool monster_death(int Ind, int m_idx) {
 		delete_object(wpos, y, x, TRUE);
 
 		/* Explain the stairway */
-		msg_print(Ind, "A magical stairway appears...");
+		msg_print(Ind, "A strange stairway appears...");
 
 		/* Access the grid */
 		c_ptr = &zcave[y][x];
@@ -9245,7 +9245,7 @@ void player_death(int Ind) {
 		strcpy(died_from_msg, "\377minsanity\377r");
 		strcpy(died_from_tomb, "\377oi\377Gn\377bs\377Ba\377sn\377Ri\377vt\377yy\377r");
 	} else if (divine_wrath) {
-		strcpy(died_from_msg, "\377Jdivine wrath\377r");
+		strcpy(died_from_msg, "\377Jmighty wrath\377r");
 		strcpy(died_from_tomb, "\377od\377yi\377ov\377wi\377on\377ye \377ow\377wr\377oa\377yt\377oh\377r");
 	} else if (!strcmp(p_ptr->died_from, "herself") || !strcmp(p_ptr->died_from, "himself")) {
 		strcpy(died_from_msg, p_ptr->died_from);
@@ -9486,7 +9486,7 @@ void player_death(int Ind) {
 		s_printf("%s - %s (%d%s) was pseudo-killed by %s for %d damage at %d, %d, %d.\n", time_str, p_ptr->name, p_ptr->lev, p_ptr->admin_dm ? " DM" : (p_ptr->admin_wiz ? " DW" : ""), p_ptr->really_died_from, p_ptr->deathblow, p_ptr->wpos.wx, p_ptr->wpos.wy, p_ptr->wpos.wz);
 
 		if (!secure) {
-			msg_print(Ind, "\377oYour amulet shatters into pieces!");
+			msg_print(Ind, "\377oYour pendant shatters into pieces!");
 			inven_item_increase(Ind, INVEN_NECK, -99);
 			//inven_item_describe(Ind, INVEN_NECK);
 			inven_item_optimize(Ind, INVEN_NECK);
@@ -9724,7 +9724,7 @@ void player_death(int Ind) {
 
 		/* Check that the player has enough money */
 		if (instant_res_cost > p_ptr->au + p_ptr->balance) {
-			msg_print(Ind, "\376\377yYou do not have sufficient funds for instant-resurrection!");
+			msg_print(Ind, "\376\377yYou do not have sufficient funds for instant-revival!");
 			s_printf("INSTARES: Not enough funds (%d of %d): %s.\n", instant_res_cost, p_ptr->au + p_ptr->balance, p_ptr->name);
 			instant_res_possible = FALSE;
 		}
@@ -9770,13 +9770,13 @@ void player_death(int Ind) {
 			/* Add to legends log if he was a winner or very high level */
 			if (!is_admin(p_ptr)) {
 				if (p_ptr->total_winner)
-					l_printf("%s \\{r%s royalty %s (%d) died and was instantly resurrected\n", date_str, p_ptr->male ? "His" : "Her", p_ptr->name, p_ptr->lev);
+					l_printf("%s \\{r%s Daimyos %s (%d) died and was instantly revived\n", date_str, p_ptr->male ? "His" : "Her", p_ptr->name, p_ptr->lev);
 				else if (p_ptr->lev >= 50)
-					l_printf("%s \\{r%s (%d) died and was instantly resurrected\n", date_str, p_ptr->name, p_ptr->lev);
+					l_printf("%s \\{r%s (%d) died and was instantly revived\n", date_str, p_ptr->name, p_ptr->lev);
 			}
 
 			/* Tell him what happened -- moved the messages up here so they get onto the chardump! */
-			msg_format(Ind, "\374\377RYou were defeated by %s, but the priests have saved you.", died_from_tomb);
+			msg_format(Ind, "\374\377RYou were defeated by %s, but the medics have saved you.", died_from_tomb);
 
  #if CHATTERBOX_LEVEL > 2
   #ifdef WHO_LET_THE_DOGS_OUT
@@ -9802,7 +9802,7 @@ void player_death(int Ind) {
  #endif
 
 			/* Hm, this doesn't need to be on the char dump actually */
-			msg_format(Ind, "\377oThey have requested a fee of %d gold pieces.", instant_res_cost);
+			msg_format(Ind, "\377oThey have requested a fee of %d credits.", instant_res_cost);
 
 			/* Cure him from various maladies */
 			if (p_ptr->image) (void)set_image(Ind, 0);
@@ -10140,7 +10140,7 @@ void player_death(int Ind) {
 		/* Tell players */
 		if (p_ptr->ghost) {
 			/* Tell him */
-			msg_format(Ind, "\374\377a**\377rYour ghost was destroyed by %s.\377a**", died_from_tomb);
+			msg_format(Ind, "\374\377a**\377rYour med drone was destroyed by %s.\377a**", died_from_tomb);
 #if CHATTERBOX_LEVEL > 2
  #ifdef WHO_LET_THE_DOGS_OUT
 			if (strstr(p_ptr->died_from, "Farmer Maggot's dog") && magik(WHO_LET_THE_DOGS_OUT)) {
@@ -10163,18 +10163,18 @@ void player_death(int Ind) {
 			if (cfg.unikill_format) {
 				switch (p_ptr->name[strlen(p_ptr->name) - 1]) {
 				case 's': case 'x': case 'z':
-					snprintf(buf, sizeof(buf), "\374\377a**\377r%s %s' (%d) ghost was destroyed by %s.\377a**", titlebuf, p_ptr->name, p_ptr->lev, died_from_msg);
+					snprintf(buf, sizeof(buf), "\374\377a**\377r%s %s' (%d) med drone was destroyed by %s.\377a**", titlebuf, p_ptr->name, p_ptr->lev, died_from_msg);
 					break;
 				default:
-					snprintf(buf, sizeof(buf), "\374\377a**\377r%s %s's (%d) ghost was destroyed by %s.\377a**", titlebuf, p_ptr->name, p_ptr->lev, died_from_msg);
+					snprintf(buf, sizeof(buf), "\374\377a**\377r%s %s's (%d) med drone was destroyed by %s.\377a**", titlebuf, p_ptr->name, p_ptr->lev, died_from_msg);
 				}
 			} else {
 				switch (p_ptr->name[strlen(p_ptr->name) - 1]) {
 				case 's': case 'x': case 'z':
-					snprintf(buf, sizeof(buf), "\374\377a**\377r%s' (%d) ghost was destroyed by %s.\377a**", p_ptr->name, p_ptr->lev, died_from_msg);
+					snprintf(buf, sizeof(buf), "\374\377a**\377r%s' (%d) med drone was destroyed by %s.\377a**", p_ptr->name, p_ptr->lev, died_from_msg);
 					break;
 				default:
-					snprintf(buf, sizeof(buf), "\374\377a**\377r%s's (%d) ghost was destroyed by %s.\377a**", p_ptr->name, p_ptr->lev, died_from_msg);
+					snprintf(buf, sizeof(buf), "\374\377a**\377r%s's (%d) med drone was destroyed by %s.\377a**", p_ptr->name, p_ptr->lev, died_from_msg);
 				}
 			}
 			s_printf("%s%s - %s%s's (%d%s) ghost was destroyed by %s for %d damage on %d, %d, %d.\n", FORMATDEATH, time_str, logtitlebuf, p_ptr->name, p_ptr->lev, p_ptr->admin_dm ? " DM" : (p_ptr->admin_wiz ? " DW" : ""), p_ptr->died_from, p_ptr->deathblow, p_ptr->wpos.wx, p_ptr->wpos.wy, p_ptr->wpos.wz);
@@ -10415,12 +10415,12 @@ void player_death(int Ind) {
 		/* Add to legends log if he was at least 50 or died vs Morgoth */
 		if (!is_admin(p_ptr)) {
 			if (p_ptr->total_winner)
-				l_printf("%s \\{r%s royalty %s (%d) died\n", date_str, p_ptr->male ? "His" : "Her", p_ptr->name, p_ptr->lev);
+				l_printf("%s \\{r%s Daimyos %s (%d) died\n", date_str, p_ptr->male ? "His" : "Her", p_ptr->name, p_ptr->lev);
 			else if (l_ptr && (l_ptr->flags1 & LF1_NO_GHOST)
 			    /* actually verify that Morgoth hasn't despawned meanwhile */
 			    && (r_info[RI_MORGOTH].cur_num) && Morgoth_x == p_ptr->wpos.wx && Morgoth_y == p_ptr->wpos.wy && Morgoth_z == p_ptr->wpos.wz
 			    ) {
-				l_printf("%s \\{r%s (%d) died facing Morgoth\n", date_str, p_ptr->name, p_ptr->lev);
+				l_printf("%s \\{r%s (%d) died facing Jabba\n", date_str, p_ptr->name, p_ptr->lev);
 			}
 #ifndef RPG_SERVER
 			/* for non-ghost deaths, display somewhat "lower" levels (below 50) too */
@@ -10443,7 +10443,7 @@ void player_death(int Ind) {
 
 	/* Add to legends log if he was a winner */
 	if (p_ptr->total_winner && !is_admin(p_ptr) && !p_ptr->suicided) {
-		l_printf("%s \\{r%s (%d) lost %s royal title by death\n", date_str, p_ptr->name, p_ptr->lev, p_ptr->male ? "his" : "her");
+		l_printf("%s \\{r%s (%d) lost %s Daimyo's title by death\n", date_str, p_ptr->name, p_ptr->lev, p_ptr->male ? "his" : "her");
 #ifdef SOLO_REKING
 		p_ptr->solo_reking = p_ptr->solo_reking_au = SOLO_REKING;
 #endif
@@ -10502,7 +10502,7 @@ void player_death(int Ind) {
 	}
 	else if (p_ptr->iron_winner) {
 		if (p_ptr->total_winner) {
-			snprintf(buf, sizeof(buf), "\374\377vThe Iron Emperor %s (%d) has retired to a warm, sunny climate.", p_ptr->name, p_ptr->lev);
+			snprintf(buf, sizeof(buf), "\374\377vThe Iron Daimyo %s (%d) has retired to a warm, sunny climate.", p_ptr->name, p_ptr->lev);
 			if (!is_admin(p_ptr)) l_printf("%s \\{v%s (%d) retired from the Iron Throne\n", date_str, p_ptr->name, p_ptr->lev);
 		} else {
 			snprintf(buf, sizeof(buf), "\374\377sThe Iron Champion %s (%d) has retired to a warm, sunny climate.", p_ptr->name, p_ptr->lev);
@@ -10535,8 +10535,8 @@ void player_death(int Ind) {
 #endif
 	} else {
 		if (in_valinor(&p_ptr->wpos)) {
-			snprintf(buf, sizeof(buf), "\374\377vThe unbeatable %s (%d) has retired to the shores of valinor.", p_ptr->name, p_ptr->lev);
-			if (!is_admin(p_ptr)) l_printf("%s \\{v%s (%d) retired to the shores of valinor\n", date_str, p_ptr->name, p_ptr->lev);
+			snprintf(buf, sizeof(buf), "\374\377vThe unbeatable %s (%d) has retired to the Quiet Oasis.", p_ptr->name, p_ptr->lev);
+			if (!is_admin(p_ptr)) l_printf("%s \\{v%s (%d) retired to the Quiet Oasis\n", date_str, p_ptr->name, p_ptr->lev);
 		} else {
 			snprintf(buf, sizeof(buf), "\374\377vThe unbeatable %s (%d) has retired to a warm, sunny climate.", p_ptr->name, p_ptr->lev);
 			if (!is_admin(p_ptr)) l_printf("%s \\{v%s (%d) retired to a warm, sunny climate\n", date_str, p_ptr->name, p_ptr->lev);
@@ -10550,7 +10550,7 @@ void player_death(int Ind) {
 	}
 
 	if (is_admin(p_ptr)) {
-		if (death_type == DEATH_NORMAL) snprintf(buf, sizeof(buf), "\376\377D%s enters a ghostly state.", p_ptr->name);
+		if (death_type == DEATH_NORMAL) snprintf(buf, sizeof(buf), "\376\377D%s enters a cloaked state.", p_ptr->name);
 		else snprintf(buf, sizeof(buf), "\376\377D%s bids farewell to this plane.", p_ptr->name);
 	}
 
@@ -10780,7 +10780,7 @@ void player_death(int Ind) {
 		else if (p_ptr->wpos.wz > 0) msg_print(Ind, "\374\377oIf you don't like to do that, use '\377R>\377o' to float back to town,");
 		else if (in_bree(&p_ptr->wpos)) msg_print(Ind, "\374\377oIf you don't like to do that, of course you may just continue");
 		else msg_print(Ind, "\374\377oIf you don't like to do that, just continue by flying back to town");
-		msg_print(Ind, "\374\377oand enter the temple (\377g4\377o) to be revived and handed some money.");
+		msg_print(Ind, "\374\377oand enter the med clinic (\377g4\377o) to be revived and handed some money.");
 	} else
 #endif
 	if (!p_ptr->warning_death) {
@@ -10791,18 +10791,18 @@ void player_death(int Ind) {
 			msg_print(Ind, "\374\377yIf you leave this floor and nobody else stays on it, it will change and");
 			msg_print(Ind, "\374\377ytherefore all your items would be lost! You now have two choices:");
 			if (p_ptr->wpos.wz > 0)
-				msg_print(Ind, "\374\377ya) Float back to town with '\377o>\377y' key and revive yourself in the temple ('\377g4\377y').");
+				msg_print(Ind, "\374\377ya) Float back to town with '\377o>\377y' key and revive yourself in the med clinic ('\377g4\377y').");
 			else
-				msg_print(Ind, "\374\377ya) Float back to town with '\377o<\377y' key and revive yourself in the temple ('\377g4\377y').");
-			msg_print(Ind, "\374\377yb) Stay here as a ghost and ask someone else to come and revive you.");
+				msg_print(Ind, "\374\377ya) Float back to town with '\377o<\377y' key and revive yourself in the med clinic ('\377g4\377y').");
+			msg_print(Ind, "\374\377yb) Stay here as a med drone and ask someone else to come and revive you.");
 		} else {
 		/* specialty - on worldmap */
 			if (in_bree(&p_ptr->wpos))
-				msg_print(Ind, "\374\377yRevive yourself by floating over to the temple ('\377g4\377y') and entering it.");
+				msg_print(Ind, "\374\377yRevive yourself by floating over to the med clinic ('\377g4\377y') and entering it.");
 			else {
 				msg_print(Ind, "\374\377yYou now have two choices:");
-				msg_print(Ind, "\374\377ya) Float back to town and revive yourself by entering the temple ('\377g4\377y').");
-				msg_print(Ind, "\374\377yb) Stay here as a ghost and ask someone else to come and revive you.");
+				msg_print(Ind, "\374\377ya) Float back to town and revive yourself by entering the med clinic ('\377g4\377y').");
+				msg_print(Ind, "\374\377yb) Stay here as a med drone and ask someone else to come and revive you.");
 			}
 		}
 	}
@@ -10818,7 +10818,7 @@ void player_death(int Ind) {
 	if (p_ptr->warning_ghost == 0) {
 		p_ptr->warning_ghost = 1;
 		msg_print(Ind, "\375\377RHINT: You died! You can wait for someone to revive you or use \377o<\377R or \377o>");
-		msg_print(Ind, "\375\377R      keys to float back to town and revive yourself in the temple (the \377g4\377R).");
+		msg_print(Ind, "\375\377R      keys to float back to town and revive yourself in the med clinic (the \377g4\377R).");
 		msg_print(Ind, "\375\377R      If you wish to start over, press \377oSHIFT+q\377R to erase this character.");
 		s_printf("warning_ghost: %s\n", p_ptr->name);
 	}
@@ -11019,7 +11019,7 @@ void death_drop_object(player_type *p_ptr, int slot, object_type *o_ptr) {
 	if (!p_ptr->warning_away && warning_away) {
 		p_ptr->warning_away = 1;
 		msg_print(p_ptr->Ind, "\375\377yHINT: If items cannot drop because there is not enough space on your grid,");
-		msg_print(p_ptr->Ind, "\375\377y      they are instead teleported to random locations on your dungeon floor.");
+		msg_print(p_ptr->Ind, "\375\377y      they are instead moved to random locations on your dungeon floor.");
 		s_printf("warning_away: %s\n", p_ptr->name);
 	}
 }
@@ -11093,7 +11093,7 @@ void resurrect_player(int Ind, int loss_factor) {
 
 	/* Message */
 	msg_print(Ind, "\376\377GYou feel life force return to your body!");
-	msg_format_near(Ind, "%s is resurrected!", p_ptr->name);
+	msg_format_near(Ind, "%s is revived!", p_ptr->name);
 	everyone_lite_spot(&p_ptr->wpos, p_ptr->py, p_ptr->px);
 
 	/* (was in player_death: Take care of ghost suiciding before final resurrection (!p_ptr->suicided check, C. Blue)) */
@@ -11106,7 +11106,7 @@ void resurrect_player(int Ind, int loss_factor) {
 			if (p_ptr->lives == 1 + 1)
 				msg_print(Ind, "\376\377GYou have no more resurrections left!");
 			else {
-				if (p_ptr->lives - 1 - 1 == 1) msg_print(Ind, "\376\377GYou have 1 resurrection left.");
+				if (p_ptr->lives - 1 - 1 == 1) msg_print(Ind, "\376\377GYou have 1 revival left.");
 				else msg_format(Ind, "\376\377GYou have %d resurrections left.", p_ptr->lives - 1 - 1);
 			}
 		}
@@ -11125,7 +11125,7 @@ void resurrect_player(int Ind, int loss_factor) {
 	/* Inform him of instant resurrection option */
 	if (p_ptr->warning_instares == 0) {
 		p_ptr->warning_instares = 1;
-		msg_print(Ind, "\375\377yHINT: You can turn on \377oInstant Resurrection\377y in the temple by pressing '\377or\377y'.");
+		msg_print(Ind, "\375\377yHINT: You can turn on \377oInstant Revival\377y in the med clinic by pressing '\377or\377y'.");
 		msg_print(Ind, "\375\377y      Make sure to read up on it in the \377oguide\377y to understand pros and cons!");
 		s_printf("warning_instares: %s\n", p_ptr->name);
 	}
@@ -11485,9 +11485,9 @@ bool prepare_xorder(int Ind, int j, u16b flags, int *level, u16b *type, u16b *nu
 	if (!iddc && !mandos) {
 		if (p_ptr->mode & MODE_DED_IDDC) {
 #ifdef DED_IDDC_MANDOS
-			msg_print(Ind, "\377yYou can only acquire an ex-order when you are inside IDDC or Halls of Mandos!");
+			msg_print(Ind, "\377yYou can only acquire an ex-order when you are inside Descent or Old Arena!");
 #else
-			msg_print(Ind, "\377yYou can only acquire an extermination order when you are inside the IDDC!");
+			msg_print(Ind, "\377yYou can only acquire an extermination order when you are inside the Descent!");
 #endif
 			msg_print(Ind, "\377yUse the /xo (short for /xorder) command after you entered it.");
 			return(FALSE);
@@ -11793,7 +11793,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 			p_ptr->mcharming--;
 			if (!p_ptr->mcharming) {
 				p_ptr->redraw2 |= (PR2_INDICATORS); /* Redraw indicator */
-				msg_print(Ind, "Your charm spell breaks!");
+				msg_print(Ind, "Your charm power breaks!");
 			}
 		}
 		m_ptr->charmedignore = 0;
@@ -11822,7 +11822,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 #ifdef USE_SOUND_2010
 			sound(Ind, "am_field", NULL, SFX_TYPE_MISC, FALSE);
 #endif
-			msg_format(Ind, "\377%cYour anti-magic field disrupts your traumaturgy.", COLOUR_AM_OWN);
+			msg_format(Ind, "\377%cYour Force resistance field disrupts your traumaturgy.", COLOUR_AM_OWN);
 			skill_trauma = FALSE;
 		}
 	} else skill_trauma = FALSE;
@@ -12184,7 +12184,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 #ifdef USE_SOUND_2010
 				sound(Ind, "am_field", NULL, SFX_TYPE_MISC, FALSE);
 #endif
-				msg_format(Ind, "\377%cYour anti-magic field disrupts your necromancy.", COLOUR_AM_OWN);
+				msg_format(Ind, "\377%cYour Force resistance field disrupts your dark powers.", COLOUR_AM_OWN);
 				necro = FALSE;
 			}
 		} else necro = FALSE;
@@ -12221,7 +12221,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 			    && !p_ptr->martyr
 #endif
 			    ) {
-				msg_print(Ind, "You absorb the energy of the dying soul.");
+				msg_print(Ind, "You absorb the energy of the dying mind.");
 				if (!p_ptr->martyr) hp_player(Ind, gain, TRUE, TRUE);
 				p_ptr->cmp += gain_mp;
 				if (p_ptr->cmp > p_ptr->mmp) p_ptr->cmp = p_ptr->mmp;
@@ -14646,18 +14646,18 @@ void telekinesis_aux(int Ind, int item) {
 	}
 
 	if (p2_ptr->ghost && !is_admin(p_ptr)) {
-		msg_print(Ind, "You cannot send items to ghosts!");
+		msg_print(Ind, "You cannot send items to med drones!");
 		return;
 	}
 
 	if ((in_irondeepdive(&p_ptr->wpos) || in_irondeepdive(&p2_ptr->wpos)) &&
 	    !(in_irondeepdive(&p_ptr->wpos) && in_irondeepdive(&p2_ptr->wpos))) {
-		msg_print(Ind, "\377yYou cannot send items into or out of the Ironman Deep Dive Challenge.");
+		msg_print(Ind, "\377yYou cannot send items into or out of the Endless Descent.");
 		return;
 	}
 	if ((in_hallsofmandos(&p_ptr->wpos) || in_hallsofmandos(&p2_ptr->wpos)) &&
 	    !(in_hallsofmandos(&p_ptr->wpos) && in_hallsofmandos(&p2_ptr->wpos))) {
-		msg_print(Ind, "\377yYou cannot send items into or out of The Halls of Mandos.");
+		msg_print(Ind, "\377yYou cannot send items into or out of The Old Arena.");
 		return;
 	}
 
@@ -14695,12 +14695,12 @@ void telekinesis_aux(int Ind, int item) {
 		}
  #endif
 		if (p2_ptr->IDDC_logscum) {
-			msg_print(Ind, "\377yYou cannot send items to players who are on stale floors in the IDDC.");
+			msg_print(Ind, "\377yYou cannot send items to players who are on stale floors in the Descent.");
 			if (!is_admin(p_ptr)) return;
 		}
 	} else if (in_hallsofmandos(&p2_ptr->wpos) &&
 	    p2_ptr->IDDC_logscum) {
-		msg_print(Ind, "\377yYou cannot send items to players who are on stale floors in The Halls of Mandos.");
+		msg_print(Ind, "\377yYou cannot send items to players who are on stale floors in The Old Arena.");
 		if (!is_admin(p_ptr)) return;
 	}
 #endif
@@ -14708,7 +14708,7 @@ void telekinesis_aux(int Ind, int item) {
 	/* prevent winners picking up true arts accidentally */
 	if (true_artifact_p(q_ptr) && !winner_artifact_p(q_ptr) &&
 	    p2_ptr->total_winner && cfg.kings_etiquette) {
-		msg_print(Ind, "Royalties may not own true artifacts!");
+		msg_print(Ind, "Daimyos may not own true legendary items!");
 		if (!is_admin(p2_ptr)) return;
 	}
 
@@ -14723,7 +14723,7 @@ void telekinesis_aux(int Ind, int item) {
 		if (true_artifact_p(q_ptr) && cfg.anti_arts_pickup)
 		//if (artifact_p(q_ptr) && cfg.anti_arts_pickup)
 		{
-			msg_print(Ind, "The target isn't powerful enough yet to receive that artifact!");
+			msg_print(Ind, "The target isn't powerful enough yet to receive that legendary item!");
 			if (!is_admin(p_ptr)) return;
 		}
 	}
@@ -14735,7 +14735,7 @@ void telekinesis_aux(int Ind, int item) {
 	    !p2_ptr->total_winner
 #endif
 	    ) {
-		msg_print(Ind, "Only royalties are powerful enough to receive that item!");
+		msg_print(Ind, "Only Daimyos are powerful enough to receive that item!");
 		if (!is_admin(p_ptr)) return;
 	}
 
@@ -14755,7 +14755,7 @@ void telekinesis_aux(int Ind, int item) {
 #endif
 
 	if (cfg.anti_arts_send && artifact_p(q_ptr) && !is_admin(p_ptr)) {
-		msg_print(Ind, "The artifact resists telekinesis!");
+		msg_print(Ind, "The legendary item resists telekinesis!");
 		return;
 	}
 
@@ -14784,7 +14784,7 @@ void telekinesis_aux(int Ind, int item) {
 	}
 
 	if (q_ptr->tval == TV_JUNK && q_ptr->sval == SV_GLASS_SHARD) {
-		msg_print(Ind, "The shard seems to be unaffected by telekinesis magic.");
+		msg_print(Ind, "The shard seems to be unaffected by telekinesis.");
 		if (!is_admin(p_ptr)) return;
 	}
 
@@ -14855,7 +14855,7 @@ void telekinesis_aux(int Ind, int item) {
 		/* Window stuff */
 		p2_ptr->window |= (PW_INVEN | PW_EQUIP);
 
-		msg_format(Ind2, "You are hit by a powerful magic wave from %s.", p_ptr->name);
+		msg_format(Ind2, "You are hit by a powerful energy wave from %s.", p_ptr->name);
 	}
 
 #ifdef USE_SOUND_2010
@@ -15148,8 +15148,8 @@ bool do_scroll_life(int Ind) {
 				}
 				/* A scroll cannot resurrect more than 1 player at a time -> return */
 				return(TRUE);
-			} else if (c_ptr->info & CAVE_ICKY) msg_format(Ind, "The scroll fails for %s because there is a vault!", q_ptr->name);
-			else msg_format(Ind, "The scroll fails for %s because there is no solid ground!", q_ptr->name);
+			} else if (c_ptr->info & CAVE_ICKY) msg_format(Ind, "The datachip fails for %s because there is a vault!", q_ptr->name);
+			else msg_format(Ind, "The datachip fails for %s because there is no solid ground!", q_ptr->name);
 		}
 	}
 	/* we did not ressurect anyone */
@@ -15668,9 +15668,9 @@ static u16b master_summon_aux_monster_type(int Ind, char monster_type, char * mo
 		/* random orc */
 		else switch (rand_int(6)) {
 			case 0: return(race_index("Snaga"));
-			case 1: return(race_index("Cave orc"));
-			case 2: return(race_index("Hill orc"));
-			case 3: return(race_index("Dark orc"));
+			case 1: return(race_index("Cave Tusken"));
+			case 2: return(race_index("Hill Tusken"));
+			case 3: return(race_index("Dark Tusken"));
 			case 4: return(race_index("Half-orc"));
 			case 5: return(race_index("Uruk"));
 		}
@@ -15683,16 +15683,16 @@ static u16b master_summon_aux_monster_type(int Ind, char monster_type, char * mo
 		/* random low undead */
 		else switch (rand_int(11)) {
 			case 0: return(race_index("Poltergeist"));
-			case 1: return(race_index("Green glutton ghost"));
-			case 2: return(race_index("Lost soul"));
-			case 3: return(race_index("Skeleton kobold"));
-			case 4: return(race_index("Skeleton orc"));
+			case 1: return(race_index("Green glutton med drone"));
+			case 2: return(race_index("Lost mind"));
+			case 3: return(race_index("Skeleton Jawa"));
+			case 4: return(race_index("Skeleton Tusken"));
 			case 5: return(race_index("Skeleton human"));
-			case 6: return(race_index("Zombified orc"));
+			case 6: return(race_index("Zombified Tusken"));
 			case 7: return(race_index("Zombified human"));
-			case 8: return(race_index("Mummified orc"));
-			case 9: return(race_index("Moaning spirit"));
-			case 10: return(race_index("Vampire bat"));
+			case 8: return(race_index("Mummified Tusken"));
+			case 9: return(race_index("Moaning drone"));
+			case 10: return(race_index("Hunter droid bat"));
 		}
 		break;
 
@@ -15703,15 +15703,15 @@ static u16b master_summon_aux_monster_type(int Ind, char monster_type, char * mo
 		/* random low undead */
 		else switch (rand_int(13)) {
 			case 0: return(race_index("Vampire"));
-			case 1: return(race_index("Giant skeleton troll"));
+			case 1: return(race_index("Giant skeleton Gamorrean"));
 			case 2: return(race_index("Lich"));
-			case 3: return(race_index("Master vampire"));
+			case 3: return(race_index("Master hunter droid"));
 			case 4: return(race_index("Dread"));
-			case 5: return(race_index("Nether wraith"));
+			case 5: return(race_index("Radiation wraith"));
 			case 6: return(race_index("Night mare"));
-			case 7: return(race_index("Vampire lord"));
+			case 7: return(race_index("Hunter droid lord"));
 			case 8: return(race_index("Archpriest"));
-			case 9: return(race_index("Undead beholder"));
+			case 9: return(race_index("Droids beholder"));
 			case 10: return(race_index("Dreadmaster"));
 			case 11: return(race_index("Nightwing"));
 			case 12: return(race_index("Nightcrawler"));
@@ -16023,7 +16023,7 @@ bool imprison(int Ind, u16b time, char *reason) {
 			id = TRUE;
 		}
 	}
-	if (id) msg_format(Ind, "\376\377oThe jailer confiscates your word-of-recall scroll%s.", i ? "" : "s");
+	if (id) msg_format(Ind, "\376\377oThe jailer confiscates your word-of-recall datachip%s.", i ? "" : "s");
 #endif
 
 	everyone_lite_spot(&p_ptr->wpos, p_ptr->py, p_ptr->px);
@@ -16082,7 +16082,7 @@ bool master_player(int Ind, char *parms) {
 			player_type *p_ptr2 = Players[Ind2];
 			acquirement(0, &p_ptr2->wpos, p_ptr2->py, p_ptr2->px, 1, TRUE, TRUE, make_resf(p_ptr2));
 			msg_format(Ind, "%s is granted an item.", p_ptr2->name);
-			msg_print(Ind2, "You feel a divine favor!");
+			msg_print(Ind2, "You feel a mighty favor!");
 			return(FALSE);
 		}
 		//msg_print(Ind, "That player is not in the game.");
@@ -16135,7 +16135,7 @@ bool master_player(int Ind, char *parms) {
 			}
 
 			msg_print(Ind2, "\377rYou are hit by a bolt from the blue!");
-			strcpy(q_ptr->died_from, "divine wrath");
+			strcpy(q_ptr->died_from, "mighty wrath");
 			q_ptr->died_from_ridx = 0;
 			if (i == 2) q_ptr->global_event_temp |= PEVF_NOGHOST_00; //hack: no-ghost death
 			q_ptr->deathblow = 0;
@@ -16365,11 +16365,11 @@ void toggle_aura(int Ind, int aura) {
 
 	if (!p_ptr->aura[aura]) {
 		if (p_ptr->anti_magic) {
-			msg_format(Ind, "\377%cYour anti-magic shell disrupts your attempt.", COLOUR_AM_OWN);
+			msg_format(Ind, "\377%cYour Force resistance shell disrupts your attempt.", COLOUR_AM_OWN);
 			return;
 		}
 		if (get_skill(p_ptr, SKILL_ANTIMAGIC)) {
-			msg_format(Ind, "\377%cYou don't believe in magic.", COLOUR_AM_OWN);
+			msg_format(Ind, "\377%cYou don't believe in the Force.", COLOUR_AM_OWN);
 			return;
 		}
 	}

@@ -181,7 +181,7 @@ void do_cmd_check_artifacts(int Ind, int line, char *srcstr) {
 		if (!okay[i]) continue;
 
 		/* Paranoia */
-		strcpy(base_name, "Unknown Artifact");
+		strcpy(base_name, "Unknown Legendary item");
 
 		/* Obtain the base object type */
 		k = lookup_kind(a_ptr->tval, a_ptr->sval);
@@ -351,13 +351,13 @@ void do_cmd_check_artifacts(int Ind, int line, char *srcstr) {
 		shown = TRUE;
 	}
 
-	if (!shown) fprintf(fff, "\377sNo artifacts are witnessed so far.\n");
+	if (!shown) fprintf(fff, "\377sNo legendary items are witnessed so far.\n");
 
 	/* Close the file */
 	my_fclose(fff);
 
 	/* Display the file contents */
-	show_file(Ind, file_name, "Artifacts Owned", line, 0, 0, srcstr);
+	show_file(Ind, file_name, "Legendary items Owned", line, 0, 0, srcstr);
 
 	/* Remove the file */
 	fd_kill(file_name);
@@ -471,7 +471,7 @@ void do_cmd_check_uniques(int Ind, int line, char *srcstr, int mode, int Ind2) {
 	} else {
 		fprintf(fff, "\377UYou have killed %d of %d known unique monsters.\n", killed, total);
 		fprintf(fff, "\377yYou have killed %d of %d known dungeon bosses.\n", bosses_killed, bosses_total);
-		fprintf(fff, "\377oYou have killed %d of %d known Nazgul.\n\n", nazgul_killed, nazgul_total);
+		fprintf(fff, "\377oYou have killed %d of %d known Lieutenants.\n\n", nazgul_killed, nazgul_total);
 	}
 
 	if (total) {
@@ -770,15 +770,15 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			if (q_ptr->admin_dm) {
 				if (q_ptr->male) fprintf(fff, "\377bDungeon Master ");
 				else fprintf(fff, "\377bDungeon Mistress ");
-			} else if (q_ptr->admin_wiz) fprintf(fff, "\377bDungeon Wizard ");
+			} else if (q_ptr->admin_wiz) fprintf(fff, "\377bDungeon Force user ");
 			else if (q_ptr->mode & MODE_PVP) fprintf(fff, "\377%cGladiator ", COLOUR_MODE_PVP);
 			else if (q_ptr->ghost) fprintf(fff, "\377rGhost ");
 			else if (q_ptr->total_winner) {
 				fprintf(fff, "\377v%s ",
-				    q_ptr->iron_winner ? (q_ptr->male ? "Iron Emperor" : "Iron Empress") :
+				    q_ptr->iron_winner ? (q_ptr->male ? "Iron Daimyo" : "Iron Daimyo") :
 				    ((q_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) ?
-					(q_ptr->male ? "Emperor" : "Empress") :
-					(q_ptr->male ? "King" : "Queen")));
+					(q_ptr->male ? "Daimyo" : "Daimyo") :
+					(q_ptr->male ? "Daimyo" : "Daimyo")));
 			}
 			else if (q_ptr->iron_winner) fprintf(fff, "\377DIron Champion ");
 			else fprintf(fff, "\377%c", attr);
@@ -906,15 +906,15 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			if (q_ptr->admin_dm) {
 				if (q_ptr->male) fprintf(fff, "\377bDungeon Master ");
 				else fprintf(fff, "\377bDungeon Mistress ");
-			} else if (q_ptr->admin_wiz) fprintf(fff, "\377bDungeon Wizard ");
+			} else if (q_ptr->admin_wiz) fprintf(fff, "\377bDungeon Force user ");
 			else if (q_ptr->mode & MODE_PVP) fprintf(fff, "\377%cGladiator ", COLOUR_MODE_PVP);
 			else if (q_ptr->ghost) fprintf(fff, "\377rGhost ");
 			else if (q_ptr->total_winner) {
 				fprintf(fff, "\377v%s ",
-				    q_ptr->iron_winner ? (q_ptr->male ? "Iron Emperor" : "Iron Empress") :
+				    q_ptr->iron_winner ? (q_ptr->male ? "Iron Daimyo" : "Iron Daimyo") :
 				    ((q_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) ?
-					(q_ptr->male ? "Emperor" : "Empress") :
-					(q_ptr->male ? "King" : "Queen")));
+					(q_ptr->male ? "Daimyo" : "Daimyo") :
+					(q_ptr->male ? "Daimyo" : "Daimyo")));
 			}
 			else if (q_ptr->iron_winner) fprintf(fff, "\377DIron Champion ");
 			else fprintf(fff, "\377%c", attr);
@@ -1261,9 +1261,9 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			    q_ptr->name, (q_ptr->mode & MODE_HARD) ? "hellish " : "",
 			    race_info[q_ptr->prace].title, class_info[q_ptr->pclass].title,
 			    q_ptr->total_winner ?
-			    (q_ptr->iron_winner ? (q_ptr->male ? "Iron Emperor" : "Iron Empress") :
+			    (q_ptr->iron_winner ? (q_ptr->male ? "Iron Daimyo" : "Iron Daimyo") :
 			    ((p_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) ?
-			    (q_ptr->male ? "Emperor":"Empress") : (q_ptr->male ? "King, ":"Queen, "))) :
+			    (q_ptr->male ? "Daimyo":"Daimyo") : (q_ptr->male ? "Daimyo, ":"Daimyo, "))) :
 			    (q_ptr->iron_winner ? "\377DIron Champion " : (q_ptr->male ? "Male, ":"Female, ")),
 			    q_ptr->fruit_bat ? "Fruit bat, " : "",
 			    q_ptr->lev, parties[q_ptr->party].name);
@@ -1308,8 +1308,8 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			switch (modify_number) {
 			case 1: fprintf(fff, "Cheezer "); break;
 			case 2: fprintf(fff, "Slacker "); break;
-			case 3: if (q_ptr->male) fprintf(fff, "Swordsman ");
-				else fprintf(fff, "Swordswoman ");
+			case 3: if (q_ptr->male) fprintf(fff, "Blademaster ");
+				else fprintf(fff, "Blademaster ");
 				break; //Judge for Highlander games
 			default:
 				fprintf(fff, "%s", class_info[q_ptr->pclass].title);
@@ -1455,13 +1455,13 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			case 4: if (q_ptr->male) fprintf(fff, "\377bDungeon Master\377U ");
 				else fprintf(fff, "\377bDungeon Mistress\377U ");
 				break; //Server Admin
-			case 5: if (q_ptr->male) fprintf(fff, "\377bDungeon Wizard\377U ");
-				else fprintf(fff, "\377bDungeon Wizard\377U ");
+			case 5: if (q_ptr->male) fprintf(fff, "\377bDungeon Force user\377U ");
+				else fprintf(fff, "\377bDungeon Force user\377U ");
 				break; //Server Admin
 			default: fprintf(fff, "%s",
 				    q_ptr->ghost ? "\377rGhost\377U " :
 				    (q_ptr->total_winner ?
-				    (q_ptr->iron_winner ? (q_ptr->male ? "\377DIron Emperor" : "\377DIron Empress") :
+				    (q_ptr->iron_winner ? (q_ptr->male ? "\377DIron Daimyo" : "\377DIron Daimyo") :
 				    ((q_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) ?
 				    (q_ptr->male ? "\377vEmperor\377U " : "\377vEmpress\377U ") :
 				    (q_ptr->male ? "\377vKing\377U " : "\377vQueen\377U "))) :
@@ -2605,7 +2605,7 @@ void do_cmd_check_server_settings(int Ind) {
 	} else {
 		fprintf(fff, "Inactive characters will be deleted after %d days.\n", CHARACTER_EXPIRY_DAYS);
 		fprintf(fff, "Player accounts without characters will be deleted after %d days.\n", ACCOUNT_EXPIRY_DAYS);
-		if (is_admin(p_ptr) && cfg.admins_never_expire) fprintf(fff, "\377UAdmin characters (dungeon masters/wizards) never expire, however.!\n");
+		if (is_admin(p_ptr) && cfg.admins_never_expire) fprintf(fff, "\377UAdmin characters (dungeon masters/Force users) never expire, however.!\n");
 #ifdef SAFETY_BACKUP_PLAYER
 		fprintf(fff, "Characters that are at least level %d will be backed up (houses included).\n", SAFETY_BACKUP_PLAYER);
 #endif
@@ -2615,9 +2615,9 @@ void do_cmd_check_server_settings(int Ind) {
 
 	/* level preservation */
 	if (cfg.lifes)
-		fprintf(fff, "Normal mode characters can be resurrected up to %d times until their soul\n will escape and their bodies will be permanently destroyed.\n", cfg.lifes);
+		fprintf(fff, "Normal mode characters can be revived up to %d times until their mind\n will escape and their bodies will be permanently destroyed.\n", cfg.lifes);
 	if (cfg.no_ghost)
-		fprintf(fff, "You disappear the moment you die, without becoming a ghost.\n");
+		fprintf(fff, "You disappear the moment you die, without becoming a med drone.\n");
 	switch (cfg.replace_hiscore & 0x7) {
 	case 0: fprintf(fff, "High-score entries are added to the high-score table.\n"); break;
 	case 1: fprintf(fff, "Instead of getting added, newer score replaces older entries.\n"); break;
@@ -2653,21 +2653,21 @@ void do_cmd_check_server_settings(int Ind) {
 
 	if ((k = cfg.newbies_cannot_drop)) {
 #if STARTEQ_TREATMENT == 1
-		fprintf(fff, "Characters under exp.level %d are not allowed to drop items/gold.\n", k);
+		fprintf(fff, "Characters under exp.level %d are not allowed to drop items/credits.\n", k);
 #elif STARTEQ_TREATMENT > 1
 		fprintf(fff, "Level of items dropped by characters under exp.level %d will become 0,\n", k);
 		fprintf(fff, " making the item unusable by any other character than this player.\n");
-		fprintf(fff, "Characters under exp.level %d are not allowed to drop gold.\n", k);
+		fprintf(fff, "Characters under exp.level %d are not allowed to drop credits.\n", k);
 #else
-		fprintf(fff, "Characters under exp.level %d are not allowed to drop gold.\n", k);
+		fprintf(fff, "Characters under exp.level %d are not allowed to drop credits.\n", k);
 #endif
 	}
 
 	if ((k = cfg.spell_interfere))
-		fprintf(fff, "Monsters adjacent to you have %d%% chance of interfering your spellcasting.\n", k);
+		fprintf(fff, "Monsters adjacent to you have %d%% chance of interfering your using powers.\n", k);
 
 	if ((k = cfg.spell_stack_limit))
-		fprintf(fff, "Duration of assistance spells is limited to %d turns.\n", k);
+		fprintf(fff, "Duration of assistance powers is limited to %d turns.\n", k);
 
 	if (cfg.clone_summoning != 999)
 		fprintf(fff, "Monsters may summon up to %d times until the summons start to become clones.\n", cfg.clone_summoning);
@@ -2700,30 +2700,30 @@ void do_cmd_check_server_settings(int Ind) {
 		//fprintf(fff, "Characters may own up to level/%d houses (caps at level 50) at once", cfg.houses_per_player);
 		fprintf(fff, "Characters may own up to level/%d houses (caps at level %d) at once", cfg.houses_per_player, (50 / cfg.houses_per_player) * cfg.houses_per_player);
 		if (cfg.castles_per_player == 1) {
-			fprintf(fff, "\n of which one may be a castle (house with moat)");
-			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a king, queen, emperor or empress.\n");
+			fprintf(fff, "\n of which one may be a mansion (house with moat)");
+			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a Daimyo.\n");
 			else fprintf(fff, ".\n");
 		} else if (cfg.castles_per_player) {
-			fprintf(fff, "\n of which %d may be a castles (houses with moat)", cfg.castles_per_player);
-			if (cfg.castles_for_kings) fprintf(fff, "\n provided the player is a king, queen, emperor or empress.\n");
+			fprintf(fff, "\n of which %d may be a mansions (houses with moat)", cfg.castles_per_player);
+			if (cfg.castles_for_kings) fprintf(fff, "\n provided the player is a Daimyo.\n");
 			else fprintf(fff, ".\n");
 		} else {
-			if (cfg.castles_for_kings) fprintf(fff, "\n or castles if the player is a king, queen, emperor or empress.\n");
+			if (cfg.castles_for_kings) fprintf(fff, "\n or mansions if the player is a Daimyo.\n");
 			else fprintf(fff, ".\n");
 		}
 	} else {
 		if (!cfg.acc_house_limit) fprintf(fff, "Players may own as many houses as they like");
 		else fprintf(fff, "Players may as many houses as they like unless hitting the account-wide limit");
 		if (cfg.castles_per_player == 1) {
-			fprintf(fff, "\n of which one may be a castle (house with moat)");
-			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a king, queen, emperor or empress.\n");
+			fprintf(fff, "\n of which one may be a mansion (house with moat)");
+			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a Daimyo.\n");
 			else fprintf(fff, ".\n");
 		} else if (cfg.castles_per_player) {
-			fprintf(fff, "\n of which %d may be a castles (houses with moat)", cfg.castles_per_player);
-			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a king, queen, emperor or empress.\n");
+			fprintf(fff, "\n of which %d may be a mansions (houses with moat)", cfg.castles_per_player);
+			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a Daimyo.\n");
 			else fprintf(fff, ".\n");
 		} else {
-			if (cfg.castles_for_kings) fprintf(fff, "\n or castles if the character is a king, queen, emperor or empress.\n");
+			if (cfg.castles_for_kings) fprintf(fff, "\n or mansions if the character is a Daimyo.\n");
 			else fprintf(fff, ".\n");
 		}
 	}
@@ -2732,7 +2732,7 @@ void do_cmd_check_server_settings(int Ind) {
 
 	fprintf(fff, "\n");
 
-	if (cfg.henc_strictness) fprintf(fff, "Monster exp for non-kings is affected in the following way:\n");
+	if (cfg.henc_strictness) fprintf(fff, "Monster exp for non-Daimyos is affected in the following way:\n");
 	switch (cfg.henc_strictness) {
 	case 4:
 		fprintf(fff, "Monster exp value adjusts towards highest player on the same dungeon level.\n");
@@ -2741,7 +2741,7 @@ void do_cmd_check_server_settings(int Ind) {
 		fprintf(fff, "Non-sleeping monsters adjust to highest player within their awareness area.\n");
 		/* Fall through */
 	case 2:
-		fprintf(fff, "Level of a player casting support spells on you affects exp for %d turns.\n", (cfg.spell_stack_limit ? cfg.spell_stack_limit : 200));
+		fprintf(fff, "Level of a player casting support powers on you affects exp for %d turns.\n", (cfg.spell_stack_limit ? cfg.spell_stack_limit : 200));
 		/* Fall through */
 	case 1:
 		fprintf(fff, "Monsters' exp value is affected by highest attacking or targetted player.\n");
@@ -2754,11 +2754,11 @@ void do_cmd_check_server_settings(int Ind) {
 	fprintf(fff, "An empty, non-static level will be erased after %d seconds minimum lifetime.\n", cfg.anti_scum); //distributed purge_old() isn't called every 10s anymore; use creationtime instead of lastused
 	if ((k = cfg.level_unstatic_chance) && cfg.min_unstatic_level) {
 		if (cfg.preserve_death_level < 201)
-			fprintf(fff, "Ghost-dying on dungeon level %d or deeper, or logging out on dungeon level %d\n or deeper keeps the floor static for %d*dunlevel minutes\n", cfg.preserve_death_level, cfg.min_unstatic_level, k);
+			fprintf(fff, "Med drone-dying on dungeon level %d or deeper, or logging out on dungeon level %d\n or deeper keeps the floor static for %d*dunlevel minutes\n", cfg.preserve_death_level, cfg.min_unstatic_level, k);
 		else
 			fprintf(fff, "Logging out on dungeon level %d or deeper keeps the floor static for\n %d*dunlevel minutes.\n", cfg.min_unstatic_level, k);
 #ifdef SAURON_FLOOR_FAST_UNSTAT
-		fprintf(fff, " Sauron's floor is an exception and will stay static for 60 minutes.\n");
+		fprintf(fff, " Boba Fett's floor is an exception and will stay static for 60 minutes.\n");
 #endif
 	}
 
@@ -2771,11 +2771,11 @@ void do_cmd_check_server_settings(int Ind) {
 		fprintf(fff, "Items cannot be sent via telekinesis to a character of too low level.\n");
 	if (cfg.surface_item_removal) {
 		fprintf(fff, "Items on the world surface will be removed after %d minutes.\n", cfg.surface_item_removal);
-		fprintf(fff, "(This timeout is tripled for artifacts and unlooted unique-monster drops.)\n");
+		fprintf(fff, "(This timeout is tripled for legendary items and unlooted unique-monster drops.)\n");
 	}
 	if (cfg.dungeon_item_removal) {
 		fprintf(fff, "Items on a dungeon/tower floor will be removed after %d minutes.\n", cfg.dungeon_item_removal);
-		fprintf(fff, "(This timeout is tripled for artifacts and unlooted unique-monster drops.)\n");
+		fprintf(fff, "(This timeout is tripled for legendary items and unlooted unique-monster drops.)\n");
 	}
 	if (cfg.death_wild_item_removal)
 		fprintf(fff, "Dead player's items in town will be removed after %d minutes.\n", cfg.death_wild_item_removal);
@@ -2787,16 +2787,16 @@ void do_cmd_check_server_settings(int Ind) {
 	/* arts & winners */
 #ifdef FLUENT_ARTIFACT_RESETS
 	if (!cfg.persistent_artifacts) {
-		fprintf(fff, "True artifacts will disappear in %d weeks after being found. *Identify* it.\n", FLUENT_ARTIFACT_WEEKS);
-		fprintf(fff, " The time is doubled on Iron server and further doubled for winner-artifacts.\n");
+		fprintf(fff, "True legendary items will disappear in %d weeks after being found. *Identify* it.\n", FLUENT_ARTIFACT_WEEKS);
+		fprintf(fff, " The time is doubled on Iron server and further doubled for winner-legendary items.\n");
  #ifdef IDDC_ARTIFACT_FAST_TIMEOUT
-		fprintf(fff, " Within the Ironman Deep Dive Challenge the timeout speed is doubled.\n");
+		fprintf(fff, " Within the Endless Descent the timeout speed is doubled.\n");
  #endif
  #ifdef WINNER_ARTIFACT_FAST_TIMEOUT
-		fprintf(fff, " For artifacts held by winners the timeout speed is doubled.\n");
+		fprintf(fff, " For legendary items held by winners the timeout speed is doubled.\n");
  #endif
 	} else {
-		fprintf(fff, "True artifacts will not time out (while being held by a player).\n");
+		fprintf(fff, "True legendary items will not time out (while being held by a player).\n");
 	}
 #else
 	/*unknown, since it's done arbitrarily in lua files only (in custom.lua):
@@ -2804,24 +2804,24 @@ void do_cmd_check_server_settings(int Ind) {
 #endif
 
 	if (cfg.anti_arts_hoard)
-		fprintf(fff, "True artifacts will disappear if you drop/leave them.\n");
+		fprintf(fff, "True legendary items will disappear if you drop/leave them.\n");
 	else {
 		if (cfg.anti_arts_house)
-			fprintf(fff, "True artifacts will disappear if you drop/leave them inside a house.\n");
+			fprintf(fff, "True legendary items will disappear if you drop/leave them inside a house.\n");
 		if (cfg.anti_arts_wild)
-			fprintf(fff, "True artifacts will disappear if they are left behind in the wild.\n");
+			fprintf(fff, "True legendary items will disappear if they are left behind in the wild.\n");
 	}
 	if (cfg.anti_arts_pickup)
-		fprintf(fff, "Artifacts cannot be transferred to a character of too low a level.\n");
+		fprintf(fff, "Legendary items cannot be transferred to a character of too low a level.\n");
 	if (cfg.anti_arts_send)
-		fprintf(fff, "Artifacts cannot be sent via telekinesis.\n");
+		fprintf(fff, "Legendary items cannot be sent via telekinesis.\n");
 
 	fprintf(fff, "\n");
 
 	if ((k = cfg.retire_timer) > 0)
 		fprintf(fff, "The winner will automatically retire after %d minutes.\n", k);
 	else if (k == 0)
-		fprintf(fff, "The game ends the moment you beat the final foe, Morgoth.\n");
+		fprintf(fff, "The game ends the moment you beat the final foe, Jabba.\n");
 
 	if (k != 0) {
 		player_type p_dummy;
@@ -2829,18 +2829,18 @@ void do_cmd_check_server_settings(int Ind) {
 		bool found = FALSE;
 
 		if ((k = cfg.unique_respawn_time))
-			fprintf(fff, "After winning the game, unique monsters will resurrect randomly.(%d)\n", k);
+			fprintf(fff, "After winning the game, unique monsters will revive randomly.(%d)\n", k);
 
 		if (cfg.strict_etiquette) {
 			if (cfg.kings_etiquette)
-				fprintf(fff, "Winners are not allowed to find/carry/use static artifacts (save Grond/Crown).\n");
+				fprintf(fff, "Winners are not allowed to find/carry/use static legendary items (save Grond/Crown).\n");
 			if (cfg.fallenkings_etiquette)
-				fprintf(fff, "Fallen winners are not allowed to find/carry/use static artifacts.\n");
+				fprintf(fff, "Fallen winners are not allowed to find/carry/use static legendary items.\n");
 		} else {
 			if (cfg.kings_etiquette)
-				fprintf(fff, "Winners cannot find/pick up static artifacts (save Grond/Crown).\n");
+				fprintf(fff, "Winners cannot find/pick up static legendary items (save Grond/Crown).\n");
 			if (cfg.fallenkings_etiquette)
-				fprintf(fff, "Fallen winners cannot find/pick up static artifacts.\n");
+				fprintf(fff, "Fallen winners cannot find/pick up static legendary items.\n");
 		}
 
 		p_dummy.lev = 1;
@@ -2886,7 +2886,7 @@ void do_cmd_check_server_settings(int Ind) {
 #endif
 		fprintf(fff, ".\n");
 
-		fprintf(fff, "+LIFE randarts are findable/usable by: ");
+		fprintf(fff, "+LIFE custom legendary item are findable/usable by: ");
 		if (resf_all & RESF_LIFE) {
 			fprintf(fff, "Everyone");
 			found = TRUE;
@@ -2915,9 +2915,9 @@ void do_cmd_check_server_settings(int Ind) {
 	fprintf(fff, "Monsters:\n");
 	if (is_admin(p_ptr)) {
 		if (cfg.vanilla_monsters)
-			fprintf(fff, "  Vanilla-angband(default) monsters (%d%%)\n", cfg.vanilla_monsters);
+			fprintf(fff, "  Vanilla-Jabba's Palace(default) monsters (%d%%)\n", cfg.vanilla_monsters);
 		if (cfg.zang_monsters)
-			fprintf(fff, "  Zelasny Angband additions (%d%%)\n", cfg.zang_monsters);
+			fprintf(fff, "  Zelasny Jabba's Palace additions (%d%%)\n", cfg.zang_monsters);
 		if (cfg.pern_monsters)
 			fprintf(fff, "  Pern additions (%d%%)\n", cfg.pern_monsters);
 		if (cfg.cth_monsters)
@@ -2930,9 +2930,9 @@ void do_cmd_check_server_settings(int Ind) {
 			fprintf(fff, "  Pet/neutral monsters (%d%%)\n", cfg.pet_monsters);
 	} else {
 		if (cfg.vanilla_monsters > TELL_MONSTER_ABOVE)
-			fprintf(fff, "  Vanilla-angband(default) monsters\n");
+			fprintf(fff, "  Vanilla-Jabba's Palace(default) monsters\n");
 		if (cfg.zang_monsters > TELL_MONSTER_ABOVE)
-			fprintf(fff, "  Zelasny Angband additions\n");
+			fprintf(fff, "  Zelasny Jabba's Palace additions\n");
 		if (cfg.pern_monsters > TELL_MONSTER_ABOVE)
 			fprintf(fff, "  Pern additions\n");
 		if (cfg.cth_monsters > TELL_MONSTER_ABOVE)
@@ -2966,10 +2966,10 @@ void do_cmd_check_server_settings(int Ind) {
 
 #ifdef IDDC_REFUGES
 	if (p_ptr->depth_in_feet) {
-		fprintf(fff, "\nThe Ironman Deep Dive Challenge has refuge hubs every -%3dft,", 50 * IDDC_REFUGE_INTERVAL);
+		fprintf(fff, "\nThe Endless Descent has refuge hubs every -%3dft,", 50 * IDDC_REFUGE_INTERVAL);
 		fprintf(fff, "\n within each -1000ft interval.\n");
 	} else {
-		fprintf(fff, "\nThe Ironman Deep Dive Challenge has refuge hubs every %d floors,", IDDC_REFUGE_INTERVAL);
+		fprintf(fff, "\nThe Endless Descent has refuge hubs every %d floors,", IDDC_REFUGE_INTERVAL);
 		fprintf(fff, "\n within each 20-floor interval.\n");
 	}
 #endif
@@ -3888,12 +3888,12 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 #ifdef ENABLE_INSTANT_RES
 	if (p_ptr->insta_res) {
  #ifdef INSTANT_RES_EXCEPTION
-		if (in_netherrealm(&p_ptr->wpos)) msg_print(Ind, "\377RInstant Resurrection does not work in the Nether Realm!");
+		if (in_netherrealm(&p_ptr->wpos)) msg_print(Ind, "\377RInstant Revival does not work in the Death Star!");
 		else
  #endif
 		if (p_ptr->wpos.wz) {
 			instant_res_cost = dlev * dlev * 10 + 10;
-			msg_format(Ind, "\377GInstant Resurrection is active.\377w (Would cost \377%c%d Au\377w at your current depth.)", (instant_res_cost > p_ptr->au + p_ptr->balance) ? 'R' : 'G', instant_res_cost);
+			msg_format(Ind, "\377GInstant Revival is active.\377w (Would cost \377%c%d cr\377w at your current depth.)", (instant_res_cost > p_ptr->au + p_ptr->balance) ? 'R' : 'G', instant_res_cost);
 		} else {
 			/* Start sqrt() approx with first estimate */
 			int l = 13 + p_ptr->lev / 5, k = 0, m = 200, lp = l;
@@ -3901,9 +3901,9 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 			instant_res_cost = (p_ptr->au + p_ptr->balance - 10) / 10;
 			/* Special case */
  #if 0
-			if (instant_res_cost < 0) msg_print(Ind, "\377GInstant Resurrection is active.\377w (But you have \377Rinsufficient\377w funds.)");
+			if (instant_res_cost < 0) msg_print(Ind, "\377GInstant Revival is active.\377w (But you have \377Rinsufficient\377w funds.)");
  #else //optimize (luls): no need to calc dlev 0 insta-res, since it gives the same msg atm.
-			if (instant_res_cost < 1) msg_print(Ind, "\377GInstant Resurrection is active.\377w (But you have \377Rinsufficient\377w funds.)");
+			if (instant_res_cost < 1) msg_print(Ind, "\377GInstant Revival is active.\377w (But you have \377Rinsufficient\377w funds.)");
  #endif
 			else {
 				/* Cap at dlev 200 */
@@ -3918,13 +3918,13 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 						l = (l + k) / 2;
 					} else break;
 				}
-				if (l == 200) msg_print(Ind, "\377GInstant Resurrection is active.\377w (Your funds suffice for any dungeon level.)");
+				if (l == 200) msg_print(Ind, "\377GInstant Revival is active.\377w (Your funds suffice for any dungeon level.)");
  #if 0 //true, but silyl and not very exact..
-				else if (!l) msg_print(Ind, "\377GInstant Resurrection is active.\377w (Your funds suffice only for the Bree area.)");
+				else if (!l) msg_print(Ind, "\377GInstant Revival is active.\377w (Your funds suffice only for the Anchorhead area.)");
  #else //better maybe
-				else if (!l) msg_print(Ind, "\377GInstant Resurrection is active.\377w (But you have \377Rinsufficient\377w funds.)");
+				else if (!l) msg_print(Ind, "\377GInstant Revival is active.\377w (But you have \377Rinsufficient\377w funds.)");
  #endif
-				else msg_format(Ind, "\377GInstant Resurrection is active.\377w (Your funds suffice for dungeon level %d.)", l);
+				else msg_format(Ind, "\377GInstant Revival is active.\377w (Your funds suffice for dungeon level %d.)", l);
 			}
 		}
 	}
@@ -3932,9 +3932,9 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 
 	if (!(p_ptr->mode & MODE_DED_IDDC)) { //IDDC-exclusive characters may not own houses
 		if (p_ptr->castles_owned) {
-			if (p_ptr->houses_owned == 1) strcpy(buf, "You own a castle.");
-			else if (p_ptr->houses_owned == 2) strcpy(buf, "You own a castle and a house.");
-			else sprintf(buf, "You own a castle and %d houses.", p_ptr->houses_owned - 1);
+			if (p_ptr->houses_owned == 1) strcpy(buf, "You own a mansion.");
+			else if (p_ptr->houses_owned == 2) strcpy(buf, "You own a mansion and a house.");
+			else sprintf(buf, "You own a mansion and %d houses.", p_ptr->houses_owned - 1);
 		} else if (p_ptr->houses_owned == 0) strcpy(buf, "You are currently homeless.");
 		else if (p_ptr->houses_owned == 1) strcpy(buf, "You own a house.");
 		else sprintf(buf, "You own %d houses.", p_ptr->houses_owned);
@@ -4032,13 +4032,13 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 			case 0: msg_print(Ind, "You are currently in defensive combat stance rank I."); break;
 			case 1: msg_print(Ind, "You are currently in defensive combat stance rank II."); break;
 			case 2: msg_print(Ind, "You are currently in defensive combat stance rank III."); break;
-			case 3: msg_print(Ind, "You are currently in Royal Rank defensive combat stance."); break;
+			case 3: msg_print(Ind, "You are currently in Daimyo's Rank defensive combat stance."); break;
 			} break;
 		case 2: switch (p_ptr->combat_stance_power) {
 			case 0: msg_print(Ind, "You are currently in offensive combat stance rank I."); break;
 			case 1: msg_print(Ind, "You are currently in offensive combat stance rank II."); break;
 			case 2: msg_print(Ind, "You are currently in offensive combat stance rank III."); break;
-			case 3: msg_print(Ind, "You are currently in Royal Rank offensive combat stance."); break;
+			case 3: msg_print(Ind, "You are currently in Daimyo's Rank offensive combat stance."); break;
 			} break;
 		}
 	}
@@ -4082,11 +4082,11 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 		else msg_print(Ind, "  you cannot wield shields.");
 		if (item_tester_hook_wear(Ind, INVEN_BOW)) msg_print(Ind, "  you are able to wield a ranged weapon.");
 		else msg_print(Ind, "  you cannot wield ranged weapons.");
-		if (item_tester_hook_wear(Ind, INVEN_LEFT)) msg_print(Ind, "  you are able to wear rings.");
-		else if (item_tester_hook_wear(Ind, INVEN_RIGHT)) msg_print(Ind, "  you are able to wear a ring.");
-		else msg_print(Ind, "  you cannot wear rings.");
-		if (item_tester_hook_wear(Ind, INVEN_NECK)) msg_print(Ind, "  you are able to wear an amulet.");
-		else msg_print(Ind, "  you cannot wear amulets.");
+		if (item_tester_hook_wear(Ind, INVEN_LEFT)) msg_print(Ind, "  you are able to wear cuffs.");
+		else if (item_tester_hook_wear(Ind, INVEN_RIGHT)) msg_print(Ind, "  you are able to wear a cuff.");
+		else msg_print(Ind, "  you cannot wear cuffs.");
+		if (item_tester_hook_wear(Ind, INVEN_NECK)) msg_print(Ind, "  you are able to wear a pendant.");
+		else msg_print(Ind, "  you cannot wear pendants.");
 		if (item_tester_hook_wear(Ind, INVEN_LITE)) msg_print(Ind, "  you are able to wield a light source.");
 		else msg_print(Ind, "  you cannot wield light sources.");
 		if (item_tester_hook_wear(Ind, INVEN_BODY)) msg_print(Ind, "  you are able to wear body armour.");
@@ -4101,8 +4101,8 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 		else msg_print(Ind, "  you cannot wear gloves.");
 		if (item_tester_hook_wear(Ind, INVEN_FEET)) msg_print(Ind, "  you are able to wear boots.");
 		else msg_print(Ind, "  you cannot wear boots.");
-		if (item_tester_hook_wear(Ind, INVEN_AMMO)) msg_print(Ind, "  you are able to carry ammunition.");
-		else msg_print(Ind, "  you cannot carry ammunition.");
+		if (item_tester_hook_wear(Ind, INVEN_AMMO)) msg_print(Ind, "  you are able to carry power packs.");
+		else msg_print(Ind, "  you cannot carry power packs.");
 		if (item_tester_hook_wear(Ind, INVEN_TOOL)) msg_print(Ind, "  you are able to use tools.");
 		else msg_print(Ind, "  you cannot use tools.");
 	} else if (p_ptr->fruit_bat) {
@@ -4110,21 +4110,21 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 		if (!item_tester_hook_wear(Ind, INVEN_WIELD)) msg_print(Ind, "  you cannot wield weapons.");
 		if (!item_tester_hook_wear(Ind, INVEN_ARM)) msg_print(Ind, "  you cannot wield shields.");
 		if (!item_tester_hook_wear(Ind, INVEN_BOW)) msg_print(Ind, "  you cannot wield ranged weapons.");
-		if (!item_tester_hook_wear(Ind, INVEN_RIGHT)) msg_print(Ind, "  you cannot wear rings.");
-		if (!item_tester_hook_wear(Ind, INVEN_NECK)) msg_print(Ind, "  you cannot wear amulets.");
+		if (!item_tester_hook_wear(Ind, INVEN_RIGHT)) msg_print(Ind, "  you cannot wear cuffs.");
+		if (!item_tester_hook_wear(Ind, INVEN_NECK)) msg_print(Ind, "  you cannot wear pendants.");
 		if (!item_tester_hook_wear(Ind, INVEN_LITE)) msg_print(Ind, "  you cannot wield light sources.");
 		if (!item_tester_hook_wear(Ind, INVEN_BODY)) msg_print(Ind, "  you cannot wear body armour.");
 		if (!item_tester_hook_wear(Ind, INVEN_OUTER)) msg_print(Ind, "  you cannot wear cloaks.");
 		if (!item_tester_hook_wear(Ind, INVEN_HEAD)) msg_print(Ind, "  you cannot wear head gear.");
 		if (!item_tester_hook_wear(Ind, INVEN_HANDS)) msg_print(Ind, "  you cannot wear gloves.");
 		if (!item_tester_hook_wear(Ind, INVEN_FEET)) msg_print(Ind, "  you cannot wear boots.");
-		if (!item_tester_hook_wear(Ind, INVEN_AMMO)) msg_print(Ind, "  you cannot carry ammunition.");
+		if (!item_tester_hook_wear(Ind, INVEN_AMMO)) msg_print(Ind, "  you cannot carry power packs.");
 		if (!item_tester_hook_wear(Ind, INVEN_TOOL)) msg_print(Ind, "  you cannot use tools.");
 	}
 
 	if (p_ptr->pclass == CLASS_DRUID) { /* compare mimic_druid in defines.h */
 		if (lev >= 5) {
-			msg_print(Ind, "\377BAs a druid you have learned how to shapeshift into a...");
+			msg_print(Ind, "\377BAs a beast trainer you have learned how to change disguise into a...");
 			msg_format(Ind, "\377B Cave Bear (#160) and Panther (#198)%s", lev >= 10 ? "," : "");
 		}
 		if (lev >= 10) msg_format(Ind, "\377B Grizzly Bear (#191) and Yeti (#154)%s", lev >= 15 ? "," : ".");
@@ -4146,18 +4146,18 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 		    r_name + r_info[p_ptr->tim_mimic_what].name, p_ptr->tim_mimic_what, p_ptr->tim_mimic);
 
 	if (p_ptr->prace == RACE_VAMPIRE) {
-		if (lev >= VAMPIRE_XFORM_LEVEL_BAT) msg_print(Ind, "\377BYou are able to change into a vampire bat (#391).");
+		if (lev >= VAMPIRE_XFORM_LEVEL_BAT) msg_print(Ind, "\377BYou are able to change into a hunter droid bat (#391).");
 #ifdef VAMPIRIC_MIST
-		if (lev >= VAMPIRE_XFORM_LEVEL_MIST) msg_print(Ind, "\377BYou are able to change into vampiric mist (#365).");
+		if (lev >= VAMPIRE_XFORM_LEVEL_MIST) msg_print(Ind, "\377BYou are able to change into life-draining mist (#365).");
 #endif
 	}
 
 #ifdef EVENT_TOWNIE_GOLD_LIMIT
 	if (!p_ptr->max_exp && EVENT_TOWNIE_GOLD_LIMIT != -1) {
 		if (EVENT_TOWNIE_GOLD_LIMIT - p_ptr->gold_picked_up)
-			msg_format(Ind, "You may still collect \377y%d Au\377w before receiving 1 experience point.",
+			msg_format(Ind, "You may still collect \377y%d cr\377w before receiving 1 experience point.",
 			    EVENT_TOWNIE_GOLD_LIMIT - p_ptr->gold_picked_up);
-		else msg_print(Ind, "You may not collect \377yany more gold\377w or you will gain 1 experience point.");
+		else msg_print(Ind, "You may not collect \377ymore credits\377w or you will gain 1 experience point.");
 	}
 #endif
 
@@ -4217,7 +4217,7 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 
 #if 0 /* not really needed */
 #ifdef SOLO_REKING
-		msg_format(Ind, "SR %d, SR_Au %d, SR_laston %ld", p_ptr->solo_reking, p_ptr->solo_reking_au, p_ptr->solo_reking_laston);
+		msg_format(Ind, "SR %d, SR_cr %d, SR_laston %ld", p_ptr->solo_reking, p_ptr->solo_reking_au, p_ptr->solo_reking_laston);
 #endif
 #endif
 		msg_format(Ind, "Firework dungeon: %s", get_dun_name(-1, -1, FALSE, NULL, firework_dungeon, FALSE));
@@ -4275,12 +4275,12 @@ void show_autoret(int Ind, byte typ, bool verbose) {
 	/* Mimic power */
 	if (typ & 0x2) {
 		if (!(ar_mu & 0x8000) && (ar_mu & 0x0FFF)) { /* Not set to 'runecraft' instead, and power is set to != 0? */
-			msg_format(Ind, "You have set mimic power '%c)' for auto-retaliation%s%s%s.",
+			msg_format(Ind, "You have set infiltrator power '%c)' for auto-retaliation%s%s%s.",
 			    (ar_mu & 0x0FFF) - 1 + 'a',
 			    (ar_mu & 0x4000) ? " in town" : "",
 			    (ar_mu & 0x2000) ? " (no sleepers)" : "",
 			    (ar_mu & 0x1000) ? " with fallback" : "");
-		} else if (verbose) msg_print(Ind, "You have not set a mimic power for auto-retaliation. ('/arm help' for details.)");
+		} else if (verbose) msg_print(Ind, "You have not set an infiltrator power for auto-retaliation. ('/arm help' for details.)");
 	}
 
 	/* Rune spell */
@@ -4294,7 +4294,7 @@ void show_autoret(int Ind, byte typ, bool verbose) {
 			u |= ((1 << ((ar_mu & 0x01C0) >> 6)) << 16); // Mode   (3-bit) to byte
 			u |= ((1 << ((ar_mu & 0x0E00) >> 9)) << 24); // Type   (3-bit) to byte
 			if (!exec_lua(Ind, format("return rcraft_arr_set(%d)", u)))
-				msg_format(Ind, "You have set an invalid runespell for auto-retaliation (%s).",
+				msg_format(Ind, "You have set an invalid charge for auto-retaliation (%s).",
 				    string_exec_lua(0, format("return rspell_name(%d)", u)));
 			else
 				msg_format(Ind, "You have set %s for auto-retaliation%s%s%s.",
@@ -4302,6 +4302,6 @@ void show_autoret(int Ind, byte typ, bool verbose) {
 				    (ar_mu & 0x4000) ? " in town" : "",
 				    (ar_mu & 0x2000) ? " (no sleepers)" : "",
 				    (ar_mu & 0x1000) ? " + fallback" : "");
-		} else if (verbose) msg_print(Ind, "You have not set a runespell for auto-retaliation. ('/arr help' for details.)");
+		} else if (verbose) msg_print(Ind, "You have not set a charge for auto-retaliation. ('/arr help' for details.)");
 	}
 }

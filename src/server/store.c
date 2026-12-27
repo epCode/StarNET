@@ -91,18 +91,18 @@ static cptr comment_2a[MAX_COMMENT_2A] = {
 #define MAX_COMMENT_2B	12
 
 static cptr comment_2b[MAX_COMMENT_2B] = {
-	"I can take no less than %s gold pieces.",
-	"I will accept no less than %s gold pieces.",
-	"Ha!  No less than %s gold pieces.",
-	"You knave!  No less than %s gold pieces.",
-	"That's a pittance!  I want %s gold pieces.",
-	"That's an insult!  I want %s gold pieces.",
-	"As if!  How about %s gold pieces?",
-	"My arse!  How about %s gold pieces?",
-	"May the fleas of 1000 orcs molest you!  Try %s gold pieces.",
-	"May your most favourite parts go moldy!  Try %s gold pieces.",
-	"May Morgoth find you tasty!  Perhaps %s gold pieces?",
-	"Your mother was an Ogre!  Perhaps %s gold pieces?"
+	"I can take no less than %s credits.",
+	"I will accept no less than %s credits.",
+	"Ha!  No less than %s credits.",
+	"You knave!  No less than %s credits.",
+	"That's a pittance!  I want %s credits.",
+	"That's an insult!  I want %s credits.",
+	"As if!  How about %s credits?",
+	"My arse!  How about %s credits?",
+	"May the fleas of 1000 Tuskens molest you!  Try %s credits.",
+	"May your most favourite parts go moldy!  Try %s credits.",
+	"May Jabba find you tasty!  Perhaps %s credits?",
+	"Your mother was a Brute!  Perhaps %s credits?"
 };
 
 #define MAX_COMMENT_3A	2
@@ -116,18 +116,18 @@ static cptr comment_3a[MAX_COMMENT_3A] = {
 #define MAX_COMMENT_3B	12
 
 static cptr comment_3b[MAX_COMMENT_3B] = {
-	"Perhaps %s gold pieces?",
-	"How about %s gold pieces?",
-	"I will pay no more than %s gold pieces.",
-	"I can afford no more than %s gold pieces.",
-	"Be reasonable.  How about %s gold pieces?",
-	"I'll buy it as scrap for %s gold pieces.",
-	"That is too much!  How about %s gold pieces?",
-	"That looks war surplus!  Say %s gold pieces?",
+	"Perhaps %s credits?",
+	"How about %s credits?",
+	"I will pay no more than %s credits.",
+	"I can afford no more than %s credits.",
+	"Be reasonable.  How about %s credits?",
+	"I'll buy it as scrap for %s credits.",
+	"That is too much!  How about %s credits?",
+	"That looks war surplus!  Say %s credits?",
 	"Never!  %s is more like it.",
 	"That's an insult!  %s is more like it.",
-	"%s gold pieces and be thankful for it!",
-	"%s gold pieces and not a copper more!"
+	"%s credits and be thankful for it!",
+	"%s credits and not a copper more!"
 };
 
 #define MAX_COMMENT_4A	4
@@ -1377,7 +1377,7 @@ static bool store_will_buy(int Ind, object_type *o_ptr) {
 	case 0: return(TRUE);
 	case 1: msg_print(Ind, "I don't want that!"); break;
 	case 2: msg_print(Ind, "I am only selling goods, not buying them."); break;
-	case 3: msg_print(Ind, "Sorry, we do not accept true artifacts."); break;
+	case 3: msg_print(Ind, "Sorry, we do not accept true legendary items."); break;
 	case 4: msg_print(Ind, "You cannot sell house keys."); break;
 	case 5: msg_print(Ind, "You cannot sell level-0 items that you don't own."); break;
 	case 6: msg_print(Ind, "You cannot sell starter items."); break;
@@ -3278,7 +3278,7 @@ int autostow_or_carry(int Ind, object_type *o_ptr, bool quiet) {
 			msg_print(Ind, "\377oYou need to use at least the \377RTEST client 4.9.1\377o or a higher client version to use this bag! Your current client won't work!");
  #ifdef SI_WRAPPING_SKILL
 		if (o_ptr->sval == SV_SI_MDEVP_WRAPPING && p_ptr->newbie_hints && get_skill(p_ptr, SKILL_DEVICE) < SI_WRAPPING_SKILL && get_skill(p_ptr, SKILL_TRAPPING) < SI_WRAPPING_SKILL)
-			msg_format(Ind, "\377yYou need %d in 'Magic Device' or 'Trapping' skill to use antistatic wrappings!", SI_WRAPPING_SKILL);
+			msg_format(Ind, "\377yYou need %d in 'Gadget' or 'Trapping' skill to use antistatic wrappings!", SI_WRAPPING_SKILL);
  #endif
 		break;
 	case TV_CHEMICAL: /* DEMOLITIONIST stuff */
@@ -3424,7 +3424,7 @@ void store_stole(int Ind, int item) {
 	/* prevent winners picking up true arts accidentally */
 	if (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
 	    p_ptr->total_winner && cfg.kings_etiquette) {
-		msg_print(Ind, "Royalties may not own true artifacts!");
+		msg_print(Ind, "Daimyos may not own true legendary items!");
 		if (!is_admin(p_ptr)) return;
 	}
 	if ((k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) &&
@@ -3434,7 +3434,7 @@ void store_stole(int Ind, int item) {
 	    !p_ptr->total_winner
 #endif
 	    ) {
-		msg_print(Ind, "Only royalties are powerful enough to pick up that item!");
+		msg_print(Ind, "Only Daimyos are powerful enough to pick up that item!");
 		if (!is_admin(p_ptr)) return;
 	}
 
@@ -4127,7 +4127,7 @@ void store_purchase(int Ind, int item, int amt) {
 	/* prevent winners picking up true arts accidentally */
 	if (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
 	    p_ptr->total_winner && cfg.kings_etiquette) {
-		msg_print(Ind, "Royalties may not own true artifacts!");
+		msg_print(Ind, "Daimyos may not own true legendary items!");
 		if (!is_admin(p_ptr)) return;
 	}
 
@@ -4140,8 +4140,8 @@ void store_purchase(int Ind, int item, int amt) {
 			if (!is_admin(p_ptr)) return;
 		}
 		if (true_artifact_p(o_ptr) && cfg.anti_arts_pickup) {
-			if (!o_ptr->level) msg_print(Ind, "Only its owner can pick up that artifact!");
-			else msg_format(Ind, "You must be level %d or higher to pick up that artifact!", o_ptr->level);
+			if (!o_ptr->level) msg_print(Ind, "Only its owner can pick up that legendary item!");
+			else msg_format(Ind, "You must be level %d or higher to pick up that legendary item!", o_ptr->level);
 			if (!is_admin(p_ptr)) return;
 		}
 	}
@@ -4153,7 +4153,7 @@ void store_purchase(int Ind, int item, int amt) {
 	    !p_ptr->total_winner
 #endif
 	    ) {
-		msg_print(Ind, "Only royalties are powerful enough to pick up that item!");
+		msg_print(Ind, "Only Daimyos are powerful enough to pick up that item!");
 		if (!is_admin(p_ptr)) return;
 	}
 
@@ -4283,7 +4283,7 @@ void store_purchase(int Ind, int item, int amt) {
 				object_desc(Ind, o_name, &sell_obj, TRUE, 3);
 
 				/* Message */
-				msg_format(Ind, "You bought %s for %d gold.", o_name, (int)price);
+				msg_format(Ind, "You bought %s for %d credits.", o_name, (int)price);
 if (sell_obj.tval == TV_SCROLL && sell_obj.sval == SV_SCROLL_ARTIFACT_CREATION)
 	s_printf("ARTSCROLL bought by %s for %d gold (#=%d).\n", p_ptr->name, (int)price, sell_obj.number);
 #ifdef USE_SOUND_2010
@@ -4347,7 +4347,7 @@ if (sell_obj.tval == TV_SCROLL && sell_obj.sval == SV_SCROLL_ARTIFACT_CREATION)
 			/* Player cannot afford it */
 			else {
 				/* Simple message (no insult) */
-				msg_print(Ind, "You do not have enough gold.");
+				msg_print(Ind, "You do not have enough credits.");
 			}
 		}
 	}
@@ -4476,7 +4476,7 @@ void store_sell(int Ind, int item, int amt) {
 
 		object_flags(o_ptr, &fx, &fx, &fx, &f4, &fx, &fx, &fx);
 		if ((item % SUBINVEN_INVEN_MUL >= INVEN_WIELD) ) { /* ENABLE_SUBINVEN */
-			msg_print(Ind, "Hmmm, it seems to be cursed.");
+			msg_print(Ind, "Hmmm, it seems to be sabotaged.");
 			return;
 		} else if (f4 & TR4_CURSE_NO_DROP) {
 			msg_print(Ind, "Hmmm, you seem to be unable to drop it.");
@@ -4653,7 +4653,7 @@ void store_confirm(int Ind) {
 
 		object_flags(o_ptr, &fx, &fx, &fx, &f4, &fx, &fx, &fx);
 		if ((item % SUBINVEN_INVEN_MUL >= INVEN_WIELD) ) { /* ENABLE_SUBINVEN */
-			msg_print(Ind, "Hmmm, it seems to be cursed.");
+			msg_print(Ind, "Hmmm, it seems to be sabotaged.");
 			return;
 		} else if (f4 & TR4_CURSE_NO_DROP) {
 			msg_print(Ind, "Hmmm, you seem to be unable to drop it.");
@@ -4722,7 +4722,7 @@ void store_confirm(int Ind) {
 	    !p_ptr->max_exp && EVENT_TOWNIE_GOLD_LIMIT != -1 &&
 	    p_ptr->gold_picked_up < EVENT_TOWNIE_GOLD_LIMIT && price > EVENT_TOWNIE_GOLD_LIMIT - p_ptr->gold_picked_up) {
 		price = EVENT_TOWNIE_GOLD_LIMIT - p_ptr->gold_picked_up;
-		msg_format(Ind, "\377yYou accept only %d gold, or your life would be forfeit.", (int) price);
+		msg_format(Ind, "\377yYou accept only %d credits, or your life would be forfeit.", (int) price);
 	}
 #endif
 	if (!gain_au(Ind, price, FALSE, FALSE)) return;
@@ -4763,7 +4763,7 @@ void store_confirm(int Ind) {
 
 		/* Actually this warning is rather specifically a warning about selling unid'ed but already aware-of magic devices with charges! */
 		if (!p_ptr->warning_sellunid && object_aware_p(Ind, o_ptr) && (o_ptr->tval == TV_WAND || o_ptr->tval == TV_STAFF)) {
-			msg_print(Ind, "\374\377yHint: Identify wands and staves before selling even if you already know what");
+			msg_print(Ind, "\374\377yHint: Identify emitters and field generators before selling even if you already know what");
 			msg_print(Ind, "\377\377y      they do, because if their number of charges is known it will further");
 			msg_print(Ind, "\377\377y      increase their value!");
 			p_ptr->warning_sellunid = 1;
@@ -4809,7 +4809,7 @@ void store_confirm(int Ind) {
 	object_desc(Ind, o_name, &sold_obj, TRUE, 3);
 
 	/* Describe the result (in message buffer) */
-	if (!museum) msg_format(Ind, "You sold %s for %d gold.", o_name, (int)price);
+	if (!museum) msg_format(Ind, "You sold %s for %d credits.", o_name, (int)price);
 	else {
 		msg_format(Ind, "You donate %s.", o_name);
 		s_printf("MUSEUM (%d,%d): %s donates %s.\n", p_ptr->wpos.wx, p_ptr->wpos.wy, p_ptr->name, o_name);
@@ -5132,12 +5132,12 @@ void do_cmd_store(int Ind) {
 	/* Temple cures some maladies and gives some bread if starving ;-o */
 	if (!p_ptr->ghost &&
 	    !p_ptr->tim_blacklist && (which == STORE_TEMPLE || which == STORE_TEMPLE_DUN) && !p_ptr->suscep_good) {
-		if (p_ptr->chp < p_ptr->mhp / 2 || p_ptr->cut) msg_print(Ind, "A temple priest applies a bandage."); /* Note: Doesn't make that much sense if HP loss was caused by poison */
+		if (p_ptr->chp < p_ptr->mhp / 2 || p_ptr->cut) msg_print(Ind, "A medic applies a bandage."); /* Note: Doesn't make that much sense if HP loss was caused by poison */
 		if (p_ptr->chp < p_ptr->mhp / 2) hp_player(Ind, p_ptr->mhp / 3, TRUE, TRUE);
 		if (p_ptr->cut) set_cut(Ind, 0, 0);
 
 		if (p_ptr->blind || p_ptr->confused || p_ptr->poisoned || p_ptr->diseased) {
-			msg_print(Ind, "A temple priest speaks a prayer of curing.");
+			msg_print(Ind, "A medic speaks a power of curing.");
 #ifdef USE_SOUND_2010
 			sound(Ind, "store_prayer", NULL, SFX_TYPE_MISC, FALSE);
 #endif
@@ -5149,13 +5149,13 @@ void do_cmd_store(int Ind) {
 
 		if (p_ptr->food < PY_FOOD_ALERT) {
 			if (p_ptr->prace == RACE_ENT) {
-				msg_print(Ind, "A temple priest hands you a bowl of water.");
+				msg_print(Ind, "A medic hands you a bowl of water.");
 				set_food(Ind, (PY_FOOD_FULL - PY_FOOD_ALERT) / 2);
 #ifdef USE_SOUND_2010
 				sound(Ind, "quaff_potion", NULL, SFX_TYPE_MISC, FALSE);
 #endif
 			} else {
-				msg_print(Ind, "A temple priest hands you a slice of bread.");
+				msg_print(Ind, "A medic hands you a slice of bread.");
 				set_food(Ind, (PY_FOOD_FULL - PY_FOOD_ALERT) / 2);
 #ifdef USE_SOUND_2010
 				sound(Ind, "eat", NULL, SFX_TYPE_MISC, FALSE);
@@ -5320,10 +5320,10 @@ bool merchant_mail_carry(int Ind, int i) {
 
 	if (mail_forge[i].tval == TV_GOLD) {
 		if (PY_MAX_GOLD - mail_forge[i].pval < p_ptr->au) {
-			msg_print(Ind, "\374\377yYou are currently carrying too much gold to receive a payment!");
+			msg_print(Ind, "\374\377yYou are currently carrying too many credits to receive a payment!");
 			return(FALSE);
 		}
-		msg_format(Ind, "\374\377yThe accountant hands you a bag of %d gold pieces from %s.", mail_forge[i].pval, mail_sender[i]);
+		msg_format(Ind, "\374\377yThe accountant hands you a bag of %d credits from %s.", mail_forge[i].pval, mail_sender[i]);
 		p_ptr->au += mail_forge[i].pval;
 		p_ptr->redraw |= PR_GOLD;
  #ifdef USE_SOUND_2010
@@ -5389,7 +5389,7 @@ void merchant_mail_delivery(int Ind) {
 
 			p_ptr->mail_item = i; //reuse mail_item for this
 			msg_print(Ind, "\374\377yA mail package for you has arrived! The sender has made a payment request.");
-			Send_request_cfr(Ind, RID_SEND_FEE_PAY, format("Do you accept the sender's payment request over %d Au?", p_ptr->mail_fee), 0);
+			Send_request_cfr(Ind, RID_SEND_FEE_PAY, format("Do you accept the sender's payment request over %d cr?", p_ptr->mail_fee), 0);
 			/* get those COD mails one by one.. */
 			return;
 		}
@@ -5402,7 +5402,7 @@ void merchant_mail_delivery(int Ind) {
 
 			p_ptr->mail_item = i; //reuse mail_item for this
 			msg_print(Ind, "\374\377yA COD mail package for you has arrived!");
-			Send_request_cfr(Ind, RID_SEND_FEE, format("Do you accept the fee of %d Au?", p_ptr->mail_fee), 0);
+			Send_request_cfr(Ind, RID_SEND_FEE, format("Do you accept the fee of %d cr?", p_ptr->mail_fee), 0);
 			/* get those COD mails one by one.. */
 			return;
 		}
@@ -6470,7 +6470,7 @@ void home_sell(int Ind, int item, int amt) {
 		u32b f1, f2, f3, f4, f5, f6, esp;
 
 		if (item >= INVEN_WIELD) {
-			msg_print(Ind, "Hmmm, it seems to be cursed.");
+			msg_print(Ind, "Hmmm, it seems to be sabotaged.");
 			return;
 		}
 
@@ -6490,7 +6490,7 @@ void home_sell(int Ind, int item, int amt) {
 	}
 
 	if (cfg.anti_arts_house && undepositable_artifact_p(o_ptr)) {
-		msg_print(Ind, "You cannot stock this artifact.");
+		msg_print(Ind, "You cannot stock this legendary item.");
 		return;
 	}
 
@@ -6747,7 +6747,7 @@ void home_purchase(int Ind, int item, int amt) {
 	/* prevent winners picking up true arts accidentally */
 	if (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
 	    p_ptr->total_winner && cfg.kings_etiquette) {
-		msg_print(Ind, "Royalties may not own true artifacts!");
+		msg_print(Ind, "Daimyos may not own true legendary items!");
 		if (!is_admin(p_ptr)) return;
 	}
 #endif
@@ -6768,8 +6768,8 @@ void home_purchase(int Ind, int item, int amt) {
 #endif
 		}
 		if (true_artifact_p(o_ptr) && cfg.anti_arts_pickup) {
-			if (!o_ptr->level) msg_print(Ind, "You cannot pick up a zero-level artifact that doesn't belong to you.");
-			else msg_format(Ind, "You must be level %d or higher to pick up that artifact!", o_ptr->level);
+			if (!o_ptr->level) msg_print(Ind, "You cannot pick up a zero-level legendary item that doesn't belong to you.");
+			else msg_format(Ind, "You must be level %d or higher to pick up that legendary item!", o_ptr->level);
 			if (!is_admin(p_ptr)) return;
 		}
 	}
@@ -6781,7 +6781,7 @@ void home_purchase(int Ind, int item, int amt) {
 	    !p_ptr->total_winner
 #endif
 	    ) {
-		msg_print(Ind, "Only royalties are powerful enough to pick up that item!");
+		msg_print(Ind, "Only Daimyos are powerful enough to pick up that item!");
 		if (!is_admin(p_ptr)) return;
 	}
 
@@ -7557,7 +7557,7 @@ void reward_deed_item(int Ind, int item) {
 	case SV_DEED2_HIGHLANDER: /* participant's deed */
 	case SV_DEED2_DUNGEONKEEPER:
 		msg_print(Ind, "\377yAfter examining the deed, the mayor tells you that they don't have any");
-		msg_print(Ind, "\377yitems for rewards, but he suggests that you get a blessing instead!");
+		msg_print(Ind, "\377yitems for rewards, but he suggests that you get a tuning instead!");
 		return;
 	case SV_DEED_PVP_MAX:
 		create_reward(Ind, o_ptr, 95, 95, TRUE, TRUE, RESF_HIGH, 3000);
@@ -7641,7 +7641,7 @@ void reward_deed_blessing(int Ind, int item) {
 	switch (o2_ptr->sval) {
 	case SV_DEED_DUNGEONKEEPER:
 	case SV_DEED_HIGHLANDER: /* winner's deed */
-		msg_print(Ind, "\377GThe town priest speaks a blessing, while everyone applaudes!");
+		msg_print(Ind, "\377GThe town medic speaks a tuning, while everyone applaudes!");
 		msg_print_near(Ind, "You hear some applause coming out of the mayor's office!");
 		/* it's inaccurate, due to hack-like process_player_end_aux call timing
 		   (about once every 31 turns on wz=0), but who cares :) */
@@ -7653,7 +7653,7 @@ void reward_deed_blessing(int Ind, int item) {
 		break;
 	case SV_DEED2_DUNGEONKEEPER:
 	case SV_DEED2_HIGHLANDER: /* participant's deed */
-		msg_print(Ind, "\377GThe town priest speaks a blessing.");
+		msg_print(Ind, "\377GThe town medic speaks a tuning.");
 #ifdef RPG_SERVER /* longer duration since dungeons are all ironman; also you can hardly trade parchments on RPG */
 		bless_temp_luck(Ind, 1, 60 * 45 * 2); /* somewhat above 45 minutes at surface-speed */
 #else

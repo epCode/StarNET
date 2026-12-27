@@ -879,12 +879,12 @@ bool teleport_player(int Ind, int dis, bool ignore_pvp) {
 			}
 		}
 		if (p_ptr->anti_tele || check_st_anchor(wpos, p_ptr->py, p_ptr->px)) {
-			msg_print(Ind, "\377oYou are surrounded by an anti-teleportation field!");
+			msg_print(Ind, "\377oYou are covered by an anti-transit field!");
 			s_printf("%s TELEPORT_FAIL: Anti-Tele for %s.\n", showtime(), p_ptr->name);
 			return(FALSE);
 		}
 		if (zcave[p_ptr->py][p_ptr->px].info & CAVE_STCK) {
-			msg_print(Ind, "\377RThis location suppresses teleportation!");
+			msg_print(Ind, "\377RThis location suppresses transit!");
 			s_printf("%s TELEPORT_FAIL: Cave-Stck for %s.\n", showtime(), p_ptr->name);
 			return(FALSE);
 		}
@@ -1010,7 +1010,7 @@ bool teleport_player(int Ind, int dis, bool ignore_pvp) {
 	/* No empty field on this map o_O */
 	if (!tries) {
 		s_printf("%s TELEPORT_FAIL: No empty field found for %s.\n", showtime(), p_ptr->name);
-		msg_print(Ind, "\377oThe teleportation spell strangely fizzles!");
+		msg_print(Ind, "\377oThe transit power strangely fizzles!");
 		return(FALSE);
 	}
 
@@ -1427,7 +1427,7 @@ void teleport_player_level(int Ind, bool force) {
 			}
 		} while (inarea(wpos, &new_depth) && --tries);
 		if (!tries) {
-			msg = "There is a large magical discharge in the air.";
+			msg = "There is a large strange discharge in the air.";
 			return;
 		}
 
@@ -1455,7 +1455,7 @@ void teleport_player_level(int Ind, bool force) {
 		msg = "You rise up through the ceiling.";
 		p_ptr->new_level_method = (new_depth.wz || (istown(&new_depth)) ? LEVEL_RAND : LEVEL_OUTSIDE_RAND);
 	} else {
-		msg = "There is a large magical discharge in the air.";
+		msg = "There is a large strange discharge in the air.";
 		return;
 	}
 
@@ -1524,27 +1524,27 @@ void teleport_players_level(struct worldpos *wpos) {
 			case DIR_NORTH:
 				if (new_wpos.wy < MAX_WILD_Y - 1)
 					new_wpos.wy++;
-				msg = "A sudden magical gust of wind blows you north.";
+				msg = "A sudden strange gust of wind blows you north.";
 				break;
 			case DIR_EAST:
 				if (new_wpos.wx < MAX_WILD_X - 1)
 					new_wpos.wx++;
-				msg = "A sudden magical gust of wind blows you east.";
+				msg = "A sudden strange gust of wind blows you east.";
 				break;
 			case DIR_SOUTH:
 				if (new_wpos.wy > 0)
 					new_wpos.wy--;
-				msg = "A sudden magical gust of wind blows you south.";
+				msg = "A sudden strange gust of wind blows you south.";
 				break;
 			case DIR_WEST:
 				if (new_wpos.wx > 0)
 					new_wpos.wx--;
-				msg = "A sudden magical gust of wind blows you west.";
+				msg = "A sudden strange gust of wind blows you west.";
 				break;
 			}
 		} while (inarea(wpos, &new_wpos) && --tries);
 		if (!tries) {
-			msg = "There is a large magical discharge in the air.";
+			msg = "There is a large strange discharge in the air.";
 			s_printf("Warning: teleport_players_level() failed.");
 			return;
 		}
@@ -1556,7 +1556,7 @@ void teleport_players_level(struct worldpos *wpos) {
 	     (wpos->wz < 0 && (wild_info[wpos->wy][wpos->wx].dungeon->flags2 & DF2_IRON))))
 	    || (can_go_down_simple(wpos))) {
 		new_wpos.wz--;
-		msg = "Some arcane magic suddenly makes you sink through the floor.";
+		msg = "A strange force suddenly makes you sink through the floor.";
 		method = (new_wpos.wz || (istown(&new_wpos)) ? LEVEL_RAND : LEVEL_OUTSIDE_RAND);
 	}
 	/* else go up */
@@ -1564,10 +1564,10 @@ void teleport_players_level(struct worldpos *wpos) {
 	    !(wpos->wz > 0 && (wild_info[wpos->wy][wpos->wx].tower->flags2 & DF2_IRON)))
 	    || (can_go_up_simple(wpos))) {
 		new_wpos.wz++;
-		msg = "Some arcane magic suddenly makes you rise up through the ceiling.";
+		msg = "A strange force suddenly makes you rise up through the ceiling.";
 		method = (new_wpos.wz || (istown(&new_wpos)) ? LEVEL_RAND : LEVEL_OUTSIDE_RAND);
 	} else {
-		msg = "There is a large magical discharge in the air.";
+		msg = "There is a large strange discharge in the air.";
 		s_printf("Warning: teleport_players_level() failed.");
 		return;
 	}
@@ -1657,12 +1657,12 @@ bool retreat_player(int Ind, int dis) {
 	}
 
 	if (p_ptr->anti_tele || check_st_anchor(wpos, p_ptr->py, p_ptr->px)) {
-		msg_print(Ind, "\377oYou are surrounded by an anti-teleportation field!");
+		msg_print(Ind, "\377oYou are covered by an anti-transit field!");
 		s_printf("%s TELEPORT_FAIL: Anti-Tele for %s.\n", showtime(), p_ptr->name);
 		return(FALSE);
 	}
 	if (zcave[p_ptr->py][p_ptr->px].info & CAVE_STCK) {
-		msg_print(Ind, "\377RThis location suppresses teleportation!");
+		msg_print(Ind, "\377RThis location suppresses transit!");
 		s_printf("%s TELEPORT_FAIL: Cave-Stck for %s.\n", showtime(), p_ptr->name);
 		return(FALSE);
 	}
@@ -2168,7 +2168,7 @@ void take_hit(int Ind, int damage, cptr hit_from, int Ind_attacker) {
 	if (p_ptr->invuln && (!bypass_invuln) && !p_ptr->invuln_applied) {
 		/* 1 in 2 chance to fully deflect the damage */
 		if (magik(40)) {
-			msg_print(Ind, "The attack is fully deflected by a magic shield.");
+			msg_print(Ind, "The attack is fully deflected by an energy shield.");
 			if (-Ind_attacker != PROJECTOR_TERRAIN && !drain) break_cloaking(Ind, 0);
 			return;
 		}
@@ -2430,7 +2430,7 @@ void take_sanity_hit(int Ind, int damage, cptr hit_from, int Ind_attacker) {
 	if (p_ptr->invuln && (!bypass_invuln) && !p_ptr->invuln_applied) {
 		/* 1 in 2 chance to fully deflect the damage */
 		if (magik(40)) {
-			msg_print(Ind, "The attack is fully deflected by a magic shield.");
+			msg_print(Ind, "The attack is fully deflected by an energy shield.");
 			return;
 		}
 
@@ -4139,7 +4139,7 @@ bool apply_disenchant(int Ind, int mode) {
 		if ((o_ptr->to_a > 15) && (rand_int(100) < 25)) o_ptr->to_a--;
 	}
 	/* Message */
-	msg_format(Ind, "\376\377oYour %s (%c) %s disenchanted!",
+	msg_format(Ind, "\376\377oYour %s (%c) %s degraded!",
 			   o_name, index_to_label(t),
 			   ((o_ptr->number != 1) ? "were" : "was"));
 
@@ -4853,7 +4853,7 @@ static bool project_f(int Ind, int who, int r, struct worldpos *wpos, int y, int
 				if (!p_ptr->warning_ingredients) {
 					msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
 					msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
-					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
+					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the chemist in town.");
 					p_ptr->warning_ingredients = 1;
 					s_printf("warning_ingredients: %s\n", p_ptr->name);
 				}
@@ -6082,7 +6082,7 @@ static bool project_i(int Ind, int who, int r, struct worldpos *wpos, int y, int
 					if (!p_ptr->warning_ingredients) {
 						msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
 						msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
-						msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
+						msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the chemist in town.");
 						p_ptr->warning_ingredients = 1;
 						s_printf("warning_ingredients: %s\n", p_ptr->name);
 					}
@@ -9846,8 +9846,8 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 	/* hack -- by shattering potion */
 	else if (who == PROJECTOR_POTION) {
 		/* TODO: add potion name */
-		sprintf(killer, "an evaporating potion");
-		sprintf(m_name, "an evaporating potion");
+		sprintf(killer, "an evaporating stim");
+		sprintf(m_name, "an evaporating stim");
 		sprintf(m_name_gen, "the");
 	}
 	/* hack -- by malformed invocation (runespell backlash) */
@@ -10153,7 +10153,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		}
 		/* MEGAHACK -- allow to dodge 'bolt' traps */
 		else if (rad < 2 && who == PROJECTOR_TRAP) {
-			msg_format(Ind, "\377%cYou disperse around %s magical attack!", COLOUR_DODGE_GOOD, m_name_gen);
+			msg_format(Ind, "\377%cYou disperse around %s strange attack!", COLOUR_DODGE_GOOD, m_name_gen);
 			if (magik(p_ptr->dispersion)) use_stamina(p_ptr, 1);
 			return(TRUE);
 		}
@@ -10199,7 +10199,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 			int chance = (p_ptr->dodge_level - dam / 4) / 4;
 
 			if (chance > 0 && magik(chance)) {
-				msg_format(Ind, "\377%cYou dodge a magical attack!", COLOUR_DODGE_GOOD);
+				msg_format(Ind, "\377%cYou dodge a strange attack!", COLOUR_DODGE_GOOD);
 				return(TRUE);
 			}
 		}
@@ -10214,7 +10214,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		}
 		/* MEGAHACK -- allow to dodge 'bolt' traps */
 		else if (rad < 2 && who == PROJECTOR_TRAP) {
-			msg_format(Ind, "\377%cYou dodge %s magical attack!", COLOUR_DODGE_GOOD, m_name_gen);
+			msg_format(Ind, "\377%cYou dodge %s strange attack!", COLOUR_DODGE_GOOD, m_name_gen);
 			return(TRUE);
 		}
 	}
@@ -10350,7 +10350,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 	if (!friendly_player && p_ptr->invuln && (!bypass_invuln)) {
 		/* 1 in 2 chance to fully deflect the damage */
 		if (magik(40)) {
-			msg_print(Ind, "The attack is fully deflected by a magic shield.");
+			msg_print(Ind, "The attack is fully deflected by an energy shield.");
 			if (who != PROJECTOR_TERRAIN) break_cloaking(Ind, 0);
 			return(TRUE);
 		}
@@ -11178,7 +11178,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		switch (randint(3)) {
 		case 1: //Slow
 			if (fuzzy) msg_print(Ind, "Your body seems difficult to move!");
-			else msg_format(Ind, "%s curses at you, slowing your movements!", killer);
+			else msg_format(Ind, "%s shoots a dart at you, slowing your movements!", killer);
 			if (p_ptr->pspeed <= 100) {
 				/* unaffected */
 			} else if (p_ptr->mindboost && magik(p_ptr->mindboost_power)) {
@@ -11206,7 +11206,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 			break;
 		default: //Blind
 			if (fuzzy) msg_print(Ind, "Your eyes suddenly burn!");
-			else msg_format(Ind, "%s casts a spell, burning your eyes!", killer);
+			else msg_format(Ind, "%s uses a power, burning your eyes!", killer);
 			if (!blind && !p_ptr->resist_blind) (void)set_blind(Ind, p_ptr->blind + randint(5) + 2);
 			dam = 0;
 		}
@@ -11514,13 +11514,13 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 			    p_ptr->wpos.wx, p_ptr->wpos.wy, p_ptr->wpos.wz);
 
 			/* Tell the one who caused it */
-			msg_format(0 - who, "You teleport %s away.", Players[0 - who]->play_vis[Ind] ? p_ptr->name : "It");
+			msg_format(0 - who, "You move %s away.", Players[0 - who]->play_vis[Ind] ? p_ptr->name : "It");
 		}
 
 		if (p_ptr->res_tele) chance >>= 1;
 		if (rand_int(100) < chance) {
-			if (fuzzy) msg_print(Ind, "Someone teleports you away!");
-			else msg_format(Ind, "%^s teleports you away!", killer);
+			if (fuzzy) msg_print(Ind, "Someone moves you away!");
+			else msg_format(Ind, "%^s moves you away!", killer);
 
 			teleport_player(Ind, dam, TRUE);
 		} else msg_print(Ind, "You resist the effect!");
@@ -11585,7 +11585,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		}
 		if (dam & 0x08) { /* Black breath (herbal tea) */
 			if (p_ptr->black_breath == 1) {
-				msg_print(Ind, "The hold of the Black Breath on you is broken!");
+				msg_print(Ind, "The hold of the Wasting sickness on you is broken!");
 				p_ptr->black_breath = FALSE;
 			}
 		}
@@ -11670,11 +11670,11 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 	case GF_SOULCURE_PLAYER:
 		/* priest variant hurts undead, druid tea is fine */
 		if (p_ptr->suscep_life) {
-			msg_print(Ind, "You feel a calming warmth touching your soul.");
+			msg_print(Ind, "You feel a calming warmth touching your mind.");
 			take_hit(Ind, (p_ptr->chp / 3) * 2, killer, -who);
 		}
 		if (p_ptr->black_breath == 1) {
-			msg_print(Ind, "The hold of the Black Breath on you is broken!");
+			msg_print(Ind, "The hold of the Wasting sickness on you is broken!");
 			p_ptr->black_breath = FALSE;
 		}
 		dam = 0;
@@ -11697,9 +11697,9 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 		if (p_ptr->resist_conf ||
 		    (p_ptr->mindboost && magik(p_ptr->mindboost_power)))
-			msg_print(Ind, "You disbelieve the feeble spell.");
+			msg_print(Ind, "You disbelieve the feeble power.");
 		else if (rand_int(100 + dam * 6) < p_ptr->skill_sav)
-			msg_print(Ind, "You disbelieve the feeble spell.");
+			msg_print(Ind, "You disbelieve the feeble power.");
 		//else set_confused(Ind, p_ptr->confused + dam); too much for pvp
 		else set_confused(Ind, p_ptr->confused + 2 + rand_int(3));
 
@@ -11719,9 +11719,9 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 		if (p_ptr->resist_conf ||
 		    (p_ptr->mindboost && magik(p_ptr->mindboost_power)))
-			msg_print(Ind, "You disbelieve the feeble spell.");
+			msg_print(Ind, "You disbelieve the feeble power.");
 		else if (rand_int(100 + dam*6) < p_ptr->skill_sav && !(p_ptr->esp_link_flags & LINKF_OPEN)) /* An open mind invites psi attacks */
-			msg_print(Ind, "You disbelieve the feeble spell.");
+			msg_print(Ind, "You disbelieve the feeble power.");
 		//else set_confused(Ind, p_ptr->confused + dam); too much for pvp
 		else set_confused(Ind, p_ptr->confused + 2 + rand_int(3));
 
@@ -11800,24 +11800,24 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		s_printf("PLAYER_POLY: %s -> %s ", Players[0 - who]->name, p_ptr->name);
 		if (p_ptr->afk) {
 			if (fuzzy || self) msg_print(Ind, "You feel bizzare for a moment, but being AFK you are unaffected!");
-			else msg_format(Ind, "%^s tries to polymorph you, but being AFK you are unaffected!", killer);
+			else msg_format(Ind, "%^s tries to change you, but being AFK you are unaffected!", killer);
 			dam = 0;
 			break;
 		}
 		if ((zcave = getcave(wpos)) && (f_info[zcave[p_ptr->py][p_ptr->px].feat].flags1 & FF1_PROTECTED)) {
 			if (fuzzy || self) msg_print(Ind, "You feel bizzare for a moment, but this location prevents the effect!");
-			else msg_format(Ind, "%^s polymorphs you, but this location prevents the effect!", killer);
+			else msg_format(Ind, "%^s changes you, but this location prevents the effect!", killer);
 			dam = 0;
 			break;
 		}
 		if (fuzzy || self) msg_print(Ind, "You feel bizzare!");
-		else msg_format(Ind, "%^s polymorphs you!", killer);
+		else msg_format(Ind, "%^s changes you!", killer);
 		if (p_ptr->resist_nexus) {
 			s_printf("resists\n");
 			msg_print(Ind, "You resist the effects!");
 		} else {
 			s_printf("morphs\n");
-			msg_print(Ind, "The magic continuum twists around you!");
+			msg_print(Ind, "The space twists around you!");
 			apply_morph(Ind, dam, killer, -who);
 		}
 		/* No "real" damage */
@@ -12076,8 +12076,8 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 			if (p_ptr->res_tele) chance >>= 1;
 			if (rand_int(100) < chance) {
-				if (fuzzy) msg_print(Ind, "Someone teleports you away!");
-				else msg_format(Ind, "%^s teleports you away!", killer);
+				if (fuzzy) msg_print(Ind, "Someone moves you away!");
+				else msg_format(Ind, "%^s moves you away!", killer);
 				//teleport_player(Ind, 200, TRUE);
 				teleport_player(Ind, dam, TRUE);
 			}
@@ -12123,8 +12123,8 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 			if (p_ptr->res_tele) chance >>= 1;
 			if (rand_int(100) < chance) {
-				if (fuzzy) msg_print(Ind, "Someone teleports you away!");
-				else msg_format(Ind, "%^s teleports you away!", killer);
+				if (fuzzy) msg_print(Ind, "Someone moves you away!");
+				else msg_format(Ind, "%^s moves you away!", killer);
 				//teleport_player(Ind, 200, TRUE);
 				teleport_player(Ind, dam, TRUE);
 			}
@@ -12167,8 +12167,8 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 		if (p_ptr->res_tele) chance >>= 1;
 		if (rand_int(100) < chance) {
-			if (fuzzy) msg_print(Ind, "Someone teleports you away!");
-			else msg_format(Ind, "%^s teleports you away!", killer);
+			if (fuzzy) msg_print(Ind, "Someone moves you away!");
+			else msg_format(Ind, "%^s moves you away!", killer);
 			//teleport_player(Ind, 200, TRUE);
 			teleport_player(Ind, dam, TRUE);
 		}

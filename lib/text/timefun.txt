@@ -4,11 +4,11 @@ D:It's the witching hour!
 
 S:0100
 E:0259
-D:There may be Vampires around!
+D:There may be hunter droids around!
 
 S:0200
 E:0459
-D:Only TomeNET players are up now!
+D:Only StarNET players are up now!
 
 S:0100
 #E:0459
@@ -31,7 +31,7 @@ D:It doesn't matter what you found!
 #E:0759
 S:0500
 E:0659
-D:The sun is up. Time to have fun!
+D:The suns are up. Time to have fun!
 
 #S:0601
 #E:0800
@@ -43,11 +43,11 @@ D:Are you having fun yet?
 #E:0615
 S:0500
 E:0515
-D:The morning sun vanquishes the horrible night.
+D:The twin suns chase the cold night away.
 
 S:0800
 E:0905
-D:Cereals or buns?
+D:Blue milk or no blue milk?
 
 S:0800
 E:1059
@@ -75,7 +75,7 @@ D:Uh oh, now you've done it!
 
 S:1400
 E:1729
-D:What did you do with the Phial?
+D:What did you do with the droid?
 
 S:1730
 E:1744
@@ -83,7 +83,7 @@ D:You need your chocolate vitamin!
 
 S:1745
 E:1759
-D:Tornado Warning!
+D:Sandstorm warning!
 
 #S:1955
 #E:1959
@@ -95,18 +95,18 @@ D:Night is coming. Danger! Danger!
 #E:2059
 S:2100
 E:2159
-D:Take a Vampire out for dinner!
+D:Take a Hutt out for dinner! Bring credits.
 
 #S:2000
 #E:2015
 S:2100
 E:2115
-D:What a horrible night to have a curse.
+D:What a horrible night to have a broken heater.
 
 #S:2100
 S:2115
 E:2159
-D:Warp Nine. Engage!
+D:Punch it!
 
 S:2200
 E:2359

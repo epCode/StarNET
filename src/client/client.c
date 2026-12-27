@@ -791,7 +791,7 @@ bool write_mangrc(bool creds_only, bool update_creds, bool audiopacks_only) {
 
 		} else {
 			/* create .tomenetrc file, because it doesn't exist yet */
-			fputs("# TomeNET config file\n", config2);
+			fputs("# StarNET config file\n", config2);
 			fputs("# (basic version - generated automatically because it was missing)\n", config2);
 			fputs("\n\n", config2);
 
@@ -1177,7 +1177,7 @@ int main(int argc, char **argv) {
 			/* Since ALSA might spam underrun errors.. */
 			FILE *fr = freopen("tomenet.log", "w", stderr);
 			if (!fr) {
-				fprintf(stderr, "Failed to open tomenet.log for writing!\n");
+				fprintf(stderr, "Failed to open StarNET.log for writing!\n");
 			}
 			break;
 		case 'a': override_graphics = UG_NONE; ask_for_graphics = FALSE; break; // ASCII
@@ -1203,13 +1203,13 @@ int main(int argc, char **argv) {
 		/* Dump usage information */
 		puts(longVersion);
 		puts(format("Running on %s.", os_version));
-		puts("Usage  : tomenet [options] [servername]");
-		puts("Example: tomenet -lMorgoth MorgyPass -p18348 europe.tomenet.eu");
-		puts("       : tomenet -f.myrc -lOlorin_archer");
+		puts("Usage  : StarNET [options] [servername]");
+		puts("Example: StarNET -lMorgoth MorgyPass -p18348 localhost");
+		puts("       : StarNET -f.myrc -lOlorin_archer");
 		puts("  -h                 Display this help");
 		puts("  -c                 Always use CUI(GCU) interface");
 		puts("  -C                 Compatibility mode for very old servers");
-		puts("  -e                 Create file 'tomenet.log' instead of displaying");
+		puts("  -e                 Create file 'StarNET.log' instead of displaying");
 		puts("                     error messages in the terminal");
 		puts("  -i                 Ignore .tomenetrc (must come before any '-f' !)");
 		puts("  -f                 Specify an additional rc-file to read. The last file");

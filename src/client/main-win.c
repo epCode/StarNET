@@ -3775,7 +3775,7 @@ static void init_windows(void) {
 	td = &data[0];
 	WIPE(td, term_data);
 
-	sprintf(version, "TomeNET %d.%d.%d%s",
+	sprintf(version, "StarNET %d.%d.%d%s",
 			VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, CLIENT_VERSION_TAG);
 	td->s = version;
 	td->keys = 1024;
@@ -5482,8 +5482,8 @@ int FAR PASCAL WinMain(HINSTANCE hInst, HINSTANCE hPrevInst, LPSTR lpCmdLine, in
 					    longVersion,
 					    os_version,
 					    //"Usage:    tomenet [options] [server]",
-					    "Example: tomenet -lMorgoth MorgyPass",
-					    "                              -p18348 europe.tomenet.eu",
+					    "Example: StarNET -lMorgoth MorgyPass",
+					    "                              -p18348 localhost",
 					    /* "  -h              Display this help",
 					    "  -C              Compatibility mode for OLD servers",
 					    "  -F              Client FPS", */
@@ -5510,8 +5510,8 @@ int FAR PASCAL WinMain(HINSTANCE hInst, HINSTANCE hPrevInst, LPSTR lpCmdLine, in
 					plog(format("%s\nRunning on %s.\n\n%s\n%s\n\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s",
 					    longVersion,
 					    os_version,
-					    "Usage:    tomenet [options] [server]",
-					    "Example:  tomenet -lMorgoth MorgyPass -p18348 europe.tomenet.eu",
+					    "Usage:    StarNET [options] [server]",
+					    "Example:  StarNET -lMorgoth MorgyPass -p18348 localhost",
 					    /* "  -h              Display this help",
 					    "  -C              Compatibility mode for OLD servers",
 					    "  -F              Client FPS", */
@@ -5622,9 +5622,9 @@ int FAR PASCAL WinMain(HINSTANCE hInst, HINSTANCE hPrevInst, LPSTR lpCmdLine, in
 		plog(format("%s\nRunning on %s.\n\n%s\n%s\n%s\n\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s\n%s",
 		    longVersion,
 		    os_version,
-		    "Usage:    tomenet [options] [server]",
-		    "Example: tomenet -lMorgoth MorgyPass",
-		    "                              -p18348 europe.tomenet.eu",
+		    "Usage:    StarNET [options] [server]",
+		    "Example: StarNET -lMorgoth MorgyPass",
+		    "                              -p18348 localhost",
 		    /* "  -h              Display this help",
 		    "  -C              Compatibility mode for OLD servers",
 		    "  -F              Client FPS", */

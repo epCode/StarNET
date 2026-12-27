@@ -445,7 +445,7 @@ void delete_monster_idx(int i, bool unfound_arts) {
 			p_ptr->mcharming--;
 			if (!p_ptr->mcharming) {
 				p_ptr->redraw2 |= (PR2_INDICATORS); /* Redraw indicator */
-				msg_print(Ind, "Your charm spell breaks!");
+				msg_print(Ind, "Your charm power breaks!");
 			}
 		}
 		m_ptr->charmedignore = 0;
@@ -3258,7 +3258,7 @@ if (PMO_DEBUG == r_idx) s_printf("PMO_DEBUG 6a\n");
 				    /* allow Sauron in Halls of Mandos, at any depth starting at his native depth (99) */
 				    && !(r_idx == RI_SAURON && ABS(wpos->wz) >= r_ptr->level)) {
  #if DEBUG_LEVEL > 2
-					s_printf("rejected FINAL_GUARDIAN %d in Halls of Mandos\n", r_idx);
+					s_printf("rejected FINAL_GUARDIAN %d in Old Arena\n", r_idx);
  #endif
 					return(25);
 				}
@@ -5532,35 +5532,35 @@ cptr r_name_get(monster_type *m_ptr) {
 			bgen[0] = 's';
 			bgen[1] = 0;
 		}
-	---> snprintf(buf, sizeof(buf), "%s'%s Wood Golem", p, bgen);
+	---> snprintf(buf, sizeof(buf), "%s'%s Wood Custom droid", p, bgen);
 #endif
 		switch (m_ptr->r_idx - 1) {
 		case SV_GOLEM_WOOD:
-			strcpy(buf, "Wood Golem");
+			strcpy(buf, "Wood Custom droid");
 			break;
 		case SV_GOLEM_COPPER:
-			strcpy(buf, "Copper Golem");
+			strcpy(buf, "Copper Custom droid");
 			break;
 		case SV_GOLEM_IRON:
-			strcpy(buf, "Iron Golem");
+			strcpy(buf, "Iron Custom droid");
 			break;
 		case SV_GOLEM_ALUM:
-			strcpy(buf, "Aluminium Golem");
+			strcpy(buf, "Aluminium Custom droid");
 			break;
 		case SV_GOLEM_SILVER:
-			strcpy(buf, "Silver Golem");
+			strcpy(buf, "Silver Custom droid");
 			break;
 		case SV_GOLEM_GOLD:
-			strcpy(buf, "Gold Golem");
+			strcpy(buf, "Gold Custom droid");
 			break;
 		case SV_GOLEM_MITHRIL:
-			strcpy(buf, "Mithril Golem");
+			strcpy(buf, "Beskar Custom droid");
 			break;
 		case SV_GOLEM_ADAM:
-			strcpy(buf, "Adamantite Golem");
+			strcpy(buf, "Cortosis Custom droid");
 			break;
 		default: //paranoia
-			strcpy(buf, "Unknown Golem");
+			strcpy(buf, "Unknown Custom droid");
 			break;
 		}
 		return(buf);

@@ -63,18 +63,18 @@ static void init_GF_names(void) {
 	strcpy(GF_name[GF_CONFUSION], "confusion"); strcpy(GF_name_short[GF_CONFUSION], "conf");
 	strcpy(GF_name[GF_FORCE], "force"); strcpy(GF_name_short[GF_FORCE], "force");
 	strcpy(GF_name[GF_INERTIA], "inertia"); strcpy(GF_name_short[GF_INERTIA], "inert");
-	strcpy(GF_name[GF_MANA], "mana"); strcpy(GF_name_short[GF_MANA], "mana");
+	strcpy(GF_name[GF_MANA], "energy"); strcpy(GF_name_short[GF_MANA], "energy");
 	strcpy(GF_name[GF_METEOR], "mini-meteors"); strcpy(GF_name_short[GF_METEOR], "meteor");
 	strcpy(GF_name[GF_ICE], "ice"); strcpy(GF_name_short[GF_ICE], "ice");
 	strcpy(GF_name[GF_CHAOS], "chaos"); strcpy(GF_name_short[GF_CHAOS], "chaos");
-	strcpy(GF_name[GF_NETHER], "nether"); strcpy(GF_name_short[GF_NETHER], "nether");
+	strcpy(GF_name[GF_NETHER], "radiation"); strcpy(GF_name_short[GF_NETHER], "radiation");
 	strcpy(GF_name[GF_NEXUS], "nexus"); strcpy(GF_name_short[GF_NEXUS], "nexus");
 	//strcpy(GF_name[GF_TIME], "time"); strcpy(GF_name_short[GF_TIME], "time");
 	strcpy(GF_name[GF_GRAVITY], "gravity"); strcpy(GF_name_short[GF_GRAVITY], "grav");
 	strcpy(GF_name[GF_KILL_WALL], "stone-to-mud"); strcpy(GF_name_short[GF_KILL_WALL], "s2mud");
-	strcpy(GF_name[GF_DISP_UNDEAD], "dispelling undead"); strcpy(GF_name_short[GF_DISP_UNDEAD], "undead");
+	strcpy(GF_name[GF_DISP_UNDEAD], "dispelling droids"); strcpy(GF_name_short[GF_DISP_UNDEAD], "droids");
 	strcpy(GF_name[GF_STUN], "stun"); strcpy(GF_name_short[GF_STUN], "stun");
-	strcpy(GF_name[GF_HOLY_FIRE], "holy fire"); strcpy(GF_name_short[GF_HOLY_FIRE], "holy");
+	strcpy(GF_name[GF_HOLY_FIRE], "righteous fire"); strcpy(GF_name_short[GF_HOLY_FIRE], "righteous");
 	//strcpy(GF_name[GF_AWAY_ALL], "teleportation"); strcpy(GF_name_short[GF_AWAY_ALL], "tele");
 	//strcpy(GF_name[GF_TURN_ALL], "fear"); strcpy(GF_name_short[GF_TURN_ALL], "fear");
 	strcpy(GF_name[GF_DISINTEGRATE], "disintegration"); strcpy(GF_name_short[GF_DISINTEGRATE], "disi");
@@ -82,9 +82,9 @@ static void init_GF_names(void) {
 	strcpy(GF_name[GF_DETONATION], "a detonation"); strcpy(GF_name_short[GF_DETONATION], "deto");
 	strcpy(GF_name[GF_NUKE], "radiation"); strcpy(GF_name_short[GF_NUKE], "rad");
 	//strcpy(GF_name[GF_BLIND, "blindness"); strcpy(GF_name_short[GF_BLIND], "blind");
-	strcpy(GF_name[GF_DISP_DEMON], "dispelling demons"); strcpy(GF_name_short[GF_DISP_DEMON], "demons");
+	strcpy(GF_name[GF_DISP_DEMON], "dispelling Imperials"); strcpy(GF_name_short[GF_DISP_DEMON], "Imperials");
 	strcpy(GF_name[GF_STASIS], "stasis"); strcpy(GF_name_short[GF_STASIS], "stasis");
-	strcpy(GF_name[GF_STOP], "a rune of holding"); strcpy(GF_name_short[GF_STOP], "hold");
+	strcpy(GF_name[GF_STOP], "a component of holding"); strcpy(GF_name_short[GF_STOP], "hold");
 	strcpy(GF_name[GF_FLARE], "a flare"); strcpy(GF_name_short[GF_FLARE], "flare");
 	strcpy(GF_name[GF_ANNIHILATION], "annihilation"); strcpy(GF_name_short[GF_ANNIHILATION], "anni");
 }
@@ -92,7 +92,7 @@ static void init_GF_names(void) {
 #if EXTRA_FLAVORS
  #define MAX_MODIFIERS	6       /* Used with rings (see below) */
 static cptr ring_adj2[MAX_ROCKS2] = {
-	"", "Brilliant", "Dark", "Enchanting", "Murky", "Bright"
+	"", "Brilliant", "Dark", "Modifying", "Murky", "Bright"
 };
 #endif	// EXTRA_FLAVORS
 
@@ -194,11 +194,11 @@ static cptr amulet_adj[MAX_AMULETS] = {
 	"Amber", "Driftwood", "Coral", "Agate", "Ivory",
 	"Obsidian", "Bone", "Brass", "Bronze", "Pewter",
 	"Tortoise Shell", "Golden", "Azure", "Crystal", "Silver",
-	"Copper", "Amethyst", "Mithril", "Sapphire", "Dragon Tooth",
+	"Copper", "Amethyst", "Mithril", "Sapphire", "Krayt Tooth",
 
 	"Carved Oak", "Sea Shell", "Flint Stone", "Ruby", "Scarab",
 	"Origami Paper", "Meteoric Iron", "Platinum", "Glass", "Beryl",
-	"Malachite", "Adamantite", "Mother-of-pearl", "Runed", "Sandalwood",
+	"Malachite", "Adamantite", "Mother-of-pearl", "Etched", "Sandalwood",
 	"Emerald", "Aquamarine", "Orichalcum", "Shining", "Ebony",
 
 	"Meerschaum", "Jade", "Red Opal", "Glimmer-Stone",
@@ -250,7 +250,7 @@ static cptr staff_adj[MAX_WOODS] = {
 	"Hemlock", "Hickory", "Ironwood", "Locust", "Mahogany",
 	"Maple", "Mulberry", "Oak", "Pine", "Redwood",
 	"Rosewood", "Spruce", "Sycamore", "Teak", "Walnut",
-	"Mistletoe", "Hawthorn", "Bamboo", "Silver", "Runed",
+	"Mistletoe", "Hawthorn", "Bamboo", "Silver", "Etched",
 	"Golden", "Ashen", "Gnarled", "Ivory", "Willow",
 	"Cryptomeria"
 };
@@ -276,7 +276,7 @@ cptr wand_adj[MAX_METALS] = {
 	"Silver", "Steel", "Tin", "Titanium", "Tungsten",
 	"Zirconium", "Zinc", "Aluminium-Plated", "Copper-Plated", "Gold-Plated",
 	"Nickel-Plated", "Silver-Plated", "Steel-Plated", "Tin-Plated", "Zinc-Plated",
-	"Mithril-Plated", "Mithril", "Runed", "Bronze", "Brass",
+	"Mithril-Plated", "Mithril", "Etched", "Bronze", "Brass",
 	"Platinum", "Lead", "Lead-Plated", "Ivory" , "Adamantite",
 	"Uridium", "Long", "Short", "Hexagonal"
 };
@@ -2352,8 +2352,8 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		if (!seed_flavor) modstr = ""; else //hack: Allow object_desc() calls early on in load2.c before flavours are actually initialised
 		modstr = amulet_adj[indexx];
 		if (aware) append_name = TRUE;
-		if (short_item_names) basenm = aware ? "& Amulet~" : "& # Amulet~";
-		else basenm = "& # Amulet~";
+		if (short_item_names) basenm = aware ? "& Pendant~" : "& # Pendant~";
+		else basenm = "& # Pendant~";
 		break;
 
 	/* Rings (including a few "Specials") */
@@ -2362,8 +2362,8 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		if (!seed_flavor) modstr = ""; else //hack: Allow object_desc() calls early on in load2.c before flavours are actually initialised
 		modstr = ring_adj[indexx];
 		if (aware) append_name = TRUE;
-		if (short_item_names) basenm = aware ? "& Ring~" : "& # Ring~";
-		else basenm = "& # Ring~";
+		if (short_item_names) basenm = aware ? "& Cuff~" : "& # Cuff~";
+		else basenm = "& # Cuff~";
 		break;
 
 	case TV_STAFF:
@@ -2371,8 +2371,8 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		if (!seed_flavor) modstr = ""; else //hack: Allow object_desc() calls early on in load2.c before flavours are actually initialised
 		modstr = staff_adj[indexx];
 		if (aware) append_name = TRUE;
-		if (short_item_names) basenm = aware ? "& Staff~" : "& # Staff~";
-		else basenm = "& # Staff~";
+		if (short_item_names) basenm = aware ? "& Field generator~" : "& # Field generator~";
+		else basenm = "& # Field generator~";
 		break;
 
 	case TV_WAND:
@@ -2380,8 +2380,8 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		if (!seed_flavor) modstr = ""; else //hack: Allow object_desc() calls early on in load2.c before flavours are actually initialised
 		modstr = wand_adj[indexx];
 		if (aware) append_name = TRUE;
-		if (short_item_names) basenm = aware ? "& Wand~" : "& # Wand~";
-		else basenm = "& # Wand~";
+		if (short_item_names) basenm = aware ? "& Emitter~" : "& # Emitter~";
+		else basenm = "& # Emitter~";
 		break;
 
 	case TV_ROD:
@@ -2389,8 +2389,8 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		if (!seed_flavor) modstr = ""; else //hack: Allow object_desc() calls early on in load2.c before flavours are actually initialised
 		modstr = rod_adj[indexx];
 		if (aware) append_name = TRUE;
-		if (short_item_names) basenm = aware ? "& Rod~" : "& # Rod~";
-		else basenm = "& # Rod~";
+		if (short_item_names) basenm = aware ? "& Module~" : "& # Module~";
+		else basenm = "& # Module~";
 		break;
 
 	case TV_ROD_MAIN: {
@@ -2420,7 +2420,7 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 			if (mode & 256)
 				basenm = "& Cheque~";
 			else
-				basenm = "& Cheque~ worth $ Au";
+				basenm = "& Cheque~ worth $ cr";
 			hacked_base_name = TRUE;
 			break;
 		}
@@ -2429,8 +2429,8 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		if (!seed_flavor) modstr = ""; else //hack: Allow object_desc() calls early on in load2.c before flavours are actually initialised
 		modstr = scroll_adj[indexx];
 		if (aware) append_name = TRUE;
-		if (short_item_names) basenm = aware ? "& Scroll~" : "& Scroll~ titled \"#\"";
-		else basenm = aware ? "& Scroll~ \"#\"" : "& Scroll~ titled \"#\"";
+		if (short_item_names) basenm = aware ? "& Datachip~" : "& Datachip~ titled \"#\"";
+		else basenm = aware ? "& Datachip~ \"#\"" : "& Datachip~ titled \"#\"";
 		break;
 
 	case TV_POTION:
@@ -2439,8 +2439,8 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		if (!seed_flavor) modstr = ""; else //hack: Allow object_desc() calls early on in load2.c before flavours are actually initialised
 		modstr = potion_adj[indexx + (o_ptr->tval == TV_POTION2 ? STATIC_COLORS : 0)]; /* the first n potions have static flavours */
 		if (aware) append_name = TRUE;
-		if (short_item_names) basenm = aware ? "& Potion~" : "& # Potion~";
-		else basenm = "& # Potion~";
+		if (short_item_names) basenm = aware ? "& Stim~" : "& # Stim~";
+		else basenm = "& # Stim~";
 		break;
 
 	case TV_FOOD:
@@ -2452,14 +2452,14 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		modstr = food_adj[indexx];
 
 		if (aware) append_name = TRUE;
-		if (short_item_names) basenm = aware ? "& Mushroom~" : "& # Mushroom~";
-		else basenm = "& # Mushroom~";
+		if (short_item_names) basenm = aware ? "& Cactus fruit~" : "& # Cactus fruit~";
+		else basenm = "& # Cactus fruit~";
 		break;
 
 	case TV_PARCHMENT:
 		modstr = basenm;
 		switched_ego_prefix_and_modstr = TRUE;
-		basenm = "& Parchment~ - #";
+		basenm = "& Note~ - #";
 		break;
 
 		/* Hack -- Gold/Gems */
@@ -2470,21 +2470,21 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 	case TV_BOOK:
 		/* hack for mindcrafter spell scrolls -> spell crystals - C. Blue */
 		if (o_ptr->pval >= __lua_M_FIRST && o_ptr->pval <= __lua_M_LAST)
-			basenm = "& Spell Crystal~ of #";
+			basenm = "& Force crystal~ of #";
 		/* hack for priest spell scrolls -> prayer scrolls - C. Blue */
 		if (o_ptr->pval >= __lua_P_FIRST && o_ptr->pval <= __lua_P_LAST)
-			basenm = "& Prayer Scroll~ of #";
+			basenm = "& Power Datachip~ of #";
 		//basenm = k_name + k_ptr->name;
 		if (o_ptr->sval == SV_SPELLBOOK) {
 			if (school_spells[o_ptr->pval].name)
 				modstr = school_spells[o_ptr->pval].name;
-			else modstr = "Unknown spell";
+			else modstr = "Unknown power";
 		}
 		break;
 
 	case TV_RUNE:
 		append_name = TRUE;
-		basenm = "& Rune~";
+		basenm = "& Component~";
 		break;
 
 	case TV_MONSTER:
@@ -3355,7 +3355,7 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 					} else if (k_ptr->flags5 & (TR5_CRIT)) t = object_desc_str(t, !(mode & 8) ? " critical hits" : "crt");
 					else if (k_ptr->flags1 & TR1_STEALTH) t = object_desc_str(t, !(mode & 8) ? " to stealth" : "stl");
 					else if (k_ptr->flags1 & TR1_SEARCH) t = object_desc_str(t, !(mode & 8) ? " to searching" : "srch");
-					else if (k_ptr->flags1 & TR1_INFRA) t = object_desc_str(t, !(mode & 8) ? " to infra-vision" : "infr");
+					else if (k_ptr->flags1 & TR1_INFRA) t = object_desc_str(t, !(mode & 8) ? " to heat vision" : "infr");
 					else if (k_ptr->flags5 & TR5_LUCK) t = object_desc_str(t, !(mode & 8) ? " to luck" : "luck");
 					else if (k_ptr->flags1 & TR1_TUNNEL) {}
 				}
@@ -3418,7 +3418,7 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 				}
 				/* Infravision */
 				else if (f1 & TR1_INFRA) {
-					t = object_desc_str(t, !(mode & 8) ? " to infra-vision" : "infr");
+					t = object_desc_str(t, !(mode & 8) ? " to heat vision" : "infr");
 				}
 				else if (f5 & TR5_LUCK) {
 					t = object_desc_str(t, !(mode & 8) ? " to luck" : "luck");
@@ -3608,7 +3608,7 @@ cptr item_activation(object_type *o_ptr) {
 	/* Some artifacts can be activated */
 	switch (o_ptr->name1) {
 	case ART_EOL:
-		return("a mana bolt (9..29d8) 2..7+d3 turns");
+		return("an energy bolt (9..29d8) 2..7+d3 turns");
 	case ART_SKULLCLEAVER:
 		return("destruction every 100..200+d200 turns");
 	case ART_HARADRIM:
@@ -3620,7 +3620,7 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_CELEBRIMBOR:
 		return("temporary ESP (dur 20+d20) every 25..50+d25 turns");
 	case ART_UMBAR:
-		return("a magic arrow (10..30d10) every 5..20+d10 turns");
+		return("a charged bolt (10..30d10) every 5..20+d10 turns");
 	case ART_GILGALAD:
 		return("starlight (75..225) every 15..75+d50 turns");
 	case ART_HIMRING:
@@ -3645,7 +3645,7 @@ cptr item_activation(object_type *o_ptr) {
 		return("healing (1000), curing every 250..500 turns");
 	case ART_DAWN:
 		//return("summon the Legion of the Dawn every 500+d500 turns");
-		return("banishing undead (100..130) every 100..500+d100 turns");
+		return("banishing droids (100..130) every 100..500+d100 turns");
 	case ART_ANDURIL:
 		return("a fire ball (72..222) every 100..400 turns");
 	case ART_FIRESTAR:
@@ -3689,7 +3689,7 @@ cptr item_activation(object_type *o_ptr) {
 		return("healing (1000) every 222..888 turns");
 	case ART_BELEGENNON:
 		//return("healing (777), curing and heroism every 300 turns");
-		return("teleport every 2..10 turns");
+		return("move every 2..10 turns");
 	case ART_CELEBORN:
 		return("genocide every 100..500 turns");
 	case ART_LUTHIEN:
@@ -3703,11 +3703,11 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_THINGOL:
 		return("recharging (60..100) an item every 20..70 turns");
 	case ART_COLANNON:
-		return("teleportation every 10..45 turns");
+		return("transit every 10..45 turns");
 	case ART_TOTILA:
 		return("confusing a monster (lev +10..60) every 10..50 turns");
 	case ART_CAMMITHRIM:
-		return("a magic missile (2..10d6) every 1..2 turns");
+		return("an energy dart (2..10d6) every 1..2 turns");
 	case ART_PAURHACH:
 		return("a fire bolt (9..29d8) every 2..8+d4 turns");
 	case ART_PAURNIMMEN:
@@ -3717,7 +3717,7 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_PAURNEN:
 		return("an acid bolt (5..25d8) every 2..5+d2 turns");
 	case ART_FINGOLFIN:
-		return("a magical arrow (150) every 15..90+d30 turns");
+		return("a charged bolt (150) every 15..90+d30 turns");
 	case ART_HOLHENNETH:
 		return("detection every 15..55+d25 turns");
 	case ART_GONDOR:
@@ -3738,7 +3738,7 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_UNDEATH:
 		return("darkness and ruination every 5..10+d10 turns");
 	case ART_ELENDIL:
-		return("magic mapping and light every 10..50+d25 turns");
+		return("mapping and light every 10..50+d25 turns");
 	case ART_THRAIN:
 		//return("detection every 30+d30 turns");
 		return("clairvoyance every 200..1000+d150 turns");
@@ -3777,14 +3777,14 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_DOR: case ART_GORLIM:
 		return("rays of fear in every direction every 3x(lev+10) turns");
 	case ART_GANDALF:
-		return("restoring mana every 222..666 turns");
+		return("restoring energy every 222..666 turns");
 	case ART_EVENSTAR:
 		return("restoration every 50..150 turns");
 	case ART_ELESSAR:
-		return("healing and curing black breath every 100..200 turns");
+		return("healing and curing wasting sickness every 100..200 turns");
 	case ART_MARDRA:
 		//return("summon a dragonrider every 1000 turns");
-		return("banishing dragons (100..130) every 500..1000 turns");
+		return("banishing krayt dragons (100..130) every 500..1000 turns");
 	case ART_PALANTIR_ITHIL:
 	case ART_PALANTIR_ORTHANC:
 		return("clairvoyance every 200..1000+d150 turns");
@@ -3816,7 +3816,7 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_GROND:
 		return("altering reality every 20000 turns");
 	case ART_ORCHAST:
-		return("detecting orcs every 10 turns");
+		return("detecting Tuskens every 10 turns");
 	case ART_NIGHT:
 		return("draining life (3*7%) every 50..250 turns");
 	case ART_NATUREBANE:
@@ -3824,17 +3824,17 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_BILBO:
 		return("destroying locks and traps every 5..30+d10 turns");
 	case ART_SOULGRIP:
-		return("holy prayer (+20 AC) every 50..150+d100 turns");
+		return("righteous power (+20 AC) every 50..150+d100 turns");
 	case ART_GOGGLES_DM:
 		return("identifying possessions");
 	case ART_AMUGROM:
 		return("temporary resistance boost every 50..150+d50 turns");
 	case ART_HELLFIRE:
-		return("invoking hellfire (400..600) every 30+d10 turns");
+		return("invoking baradium fire (400..600) every 30+d10 turns");
 	case ART_SPIRITSHARD:
 		return("turning into a wraith every 50..100+d50 turns");
 	case ART_PHASING:
-		return("opening the final gate to the shores of Valinor every 1000 turns");
+		return("opening the final gate to the Quiet Oasis every 1000 turns");
 	case ART_LEBOHAUM:
 		return("singing a cheerful song every 30 turns");
 	case ART_HAVOC:
@@ -3844,11 +3844,11 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_COBALTFOCUS:
 		return("mirage mirror for 30+d10 turns every 30..80+d10 turns");
 	case ART_FIST:
-		return("hellfire brand every 150..350+d50 turns");
+		return("baradium fire brand every 150..350+d50 turns");
 	case ART_WARPSPEAR:
-		return("teleport-to every 15..40+d5 turns");
+		return("move-to every 15..40+d5 turns");
 	case ART_SEVENLEAGUE:
-		return("teleportation every 5..15 turns");
+		return("transit every 5..15 turns");
 	case ART_ANTIRIAD:
 		return("fire a plasma bolt (50..65d20) every 2 turns");
 
@@ -3862,7 +3862,7 @@ cptr item_activation(object_type *o_ptr) {
 
 	/* Some ego items can be activated */
 	if (is_ego_p(o_ptr, EGO_DRAGON))
-		return("teleportation every 25..50+d50 turns");
+		return("transit every 25..50+d50 turns");
 	if (is_ego_p(o_ptr, EGO_JUMP))
 		return("phase jump every 4..13+d3 turns");
 	if (is_ego_p(o_ptr, EGO_SPINNING))
@@ -3920,13 +3920,13 @@ cptr item_activation(object_type *o_ptr) {
 			return("breathing sound (400..800) every 200+d100 turns");
 			//return("polymorph into an Ancient Gold Dragon every 200+d100 turns");
 		case SV_DRAGON_CHAOS:
-			return("breathing chaos (600..1200) every 200+d100 turns");
+			return("breathing plasma (600..1200) every 200+d100 turns");
 			//return("polymorph into a Great Wyrm of Chaos every 200+d100 turns");
 		case SV_DRAGON_LAW:
 			return("breathing shards/sound (400..800) every 200+d100 turns");
 			//return("polymorph into a Great Wyrm of Law every 200+d100 turns");
 		case SV_DRAGON_BALANCE:
-			return("breathing disenchantment (500..1000) every 200+d100 turns");
+			return("breathing disruptor fire (500..1000) every 200+d100 turns");
 			//return("polymorph into a Great Wyrm of Balance every 200+d100 turns");
 		case SV_DRAGON_SHINING:
 			return("breathing light/dark (400..800) every 200+d100 turns");
@@ -3935,16 +3935,16 @@ cptr item_activation(object_type *o_ptr) {
 			return("breathing havoc (675..1675) every 200+d100 turns");
 			//return("polymorph into a Great Wyrm of Power every 200+d100 turns");
 		case SV_DRAGON_DEATH:
-			return("breathing nether (550..1050) every 200+d100 turns");
+			return("breathing radiation (550..1050) every 200+d100 turns");
 			//return("polymorph into a death drake every 200+d100 turns");
 		case SV_DRAGON_CRYSTAL:
 			return("breathing shards (400..800) every 200+d100 turns");
 			//return("polymorph into a great crystal drake every 200+d100 turns");
 		case SV_DRAGON_DRACOLICH:
-			return("breathing nether/cold (400..1200) every 200+d100 turns");
+			return("breathing radiation/cold (400..1200) every 200+d100 turns");
 			//return("polymorph into a dracolich every 200+d100 turns");
 		case SV_DRAGON_DRACOLISK:
-			return("breathing fire/nexus (250..1200) every 200+d100 turns");
+			return("breathing fire/pulse (250..1200) every 200+d100 turns");
 			//return("polymorph into a dracolisk every 200+d100 turns");
 		case SV_DRAGON_SKY:
 			return("breathing electricity/light/gravity (300..1200) every 200+d100 turns");
@@ -3966,7 +3966,7 @@ cptr item_activation(object_type *o_ptr) {
 		case SV_RING_ACID:
 			return("a ball of acid (50..200) and resist acid every 25..50+d25 turns");
 		case SV_RING_TELEPORTATION:
-			return("teleportation and destruction of the ring");
+			return("transit and destruction of the cuff");
 		case SV_RING_POLYMORPH:
 			if (o_ptr->pval) {
 				char m_name[MNAME_LEN] = { 0 };
@@ -3980,7 +3980,7 @@ cptr item_activation(object_type *o_ptr) {
 				strcat(m_name, r_info[o_ptr->pval].name + r_name);
 				return(format("polymorphing into %s", m_name));
 			} else
-				return("transferring the form you are currently mimicking into the ring");
+				return("transferring the form you are currently mimicking into the cuff");
 		}
 	}
 
@@ -3999,11 +3999,11 @@ cptr item_activation(object_type *o_ptr) {
 	if (o_ptr->tval == TV_GOLEM) {
 		switch (o_ptr->sval) {
 		case SV_GOLEM_ATTACK:
-			return("commanding your golem to attack your target or stop doing so");
+			return("commanding your custom droid to attack your target or stop doing so");
 		case SV_GOLEM_GUARD:
-			return("commanding your golem to stay and guard its position or stop doing so");
+			return("commanding your custom droid to stay and guard its position or stop doing so");
 		case SV_GOLEM_FOLLOW:
-			return("commanding your golem to follow you or stop doing so");
+			return("commanding your custom droid to follow you or stop doing so");
 		}
 	}
 
@@ -4025,16 +4025,16 @@ cptr item_activation(object_type *o_ptr) {
 
 	if (o_ptr->tval == TV_BOOK && is_custom_tome(o_ptr->sval))
 		//return("transcribing a spell scroll or spell crystal into it");
-		return(format("transcribing up to %d spell/prayer scrolls or spell crystals into it", o_ptr->bpval));
+		return(format("transcribing up to %d power datachips or Force crystals into it", o_ptr->bpval));
 
 	if (o_ptr->tval == TV_RUNE) return("tracing a sigil onto equipment");
 
 #ifdef MSTAFF_MDEV_COMBO
 	if (o_ptr->tval == TV_MSTAFF && !o_ptr->name2 && !o_ptr->name2b && !o_ptr->name1) {
-		if (!o_ptr->xtra1 && !o_ptr->xtra2 && !o_ptr->xtra3) return("absorbing the power of a magic device - staff, wand or rod");
-		else if (o_ptr->xtra1) return("releasing the absorbed power of a magic staff");
-		else if (o_ptr->xtra2) return("releasing the absorbed power of a magic wand");
-		else if (o_ptr->xtra3) return("releasing the absorbed power of a magic rod");
+		if (!o_ptr->xtra1 && !o_ptr->xtra2 && !o_ptr->xtra3) return("absorbing the power of a gadget - field generator, emitter or module");
+		else if (o_ptr->xtra1) return("releasing the absorbed power of a field generator");
+		else if (o_ptr->xtra2) return("releasing the absorbed power of an emitter");
+		else if (o_ptr->xtra3) return("releasing the absorbed power of a module");
 	}
 #endif
 
@@ -4317,10 +4317,10 @@ static void display_weapon_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f
 		if (f1 & TR1_SLAY_GIANT) output_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "giants", NULL);
 		if (f1 & TR1_KILL_DRAGON) output_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "dragons", NULL);
 		else if (f1 & TR1_SLAY_DRAGON) output_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "dragons", NULL);
-		if (f1 & TR1_KILL_UNDEAD) output_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "undead", NULL);
-		else if (f1 & TR1_SLAY_UNDEAD) output_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "undead", NULL);
-		if (f1 & TR1_KILL_DEMON) output_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "demons", NULL);
-		else if (f1 & TR1_SLAY_DEMON) output_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "demons", NULL);
+		if (f1 & TR1_KILL_UNDEAD) output_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "droids", NULL);
+		else if (f1 & TR1_SLAY_UNDEAD) output_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "droids", NULL);
+		if (f1 & TR1_KILL_DEMON) output_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "Imperials", NULL);
+		else if (f1 & TR1_SLAY_DEMON) output_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "Imperials", NULL);
 
 		if (f1 & TR1_BRAND_FIRE) output_dam(Ind, fff, o_ptr, FACTOR_BRAND, FACTOR_BRAND_SUSC, FLAT_BRAND_BONUS, FLAT_BRAND_BONUS, "non fire resistant creatures", "fire susceptible creatures");
 		if (f1 & TR1_BRAND_COLD) output_dam(Ind, fff, o_ptr, FACTOR_BRAND, FACTOR_BRAND_SUSC, FLAT_BRAND_BONUS, FLAT_BRAND_BONUS, "non cold resistant creatures", "cold susceptible creatures");
@@ -4479,10 +4479,10 @@ static void display_boomerang_damage(int Ind, object_type *o_ptr, FILE *fff, u32
 	if (f1 & TR1_SLAY_GIANT) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "giants", NULL);
 	if (f1 & TR1_KILL_DRAGON) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "dragons", NULL);
 	else if (f1 & TR1_SLAY_DRAGON) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "dragons", NULL);
-	if (f1 & TR1_KILL_UNDEAD) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "undead", NULL);
-	else if (f1 & TR1_SLAY_UNDEAD) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "undead", NULL);
-	if (f1 & TR1_KILL_DEMON) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "demons", NULL);
-	else if (f1 & TR1_SLAY_DEMON) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "demons", NULL);
+	if (f1 & TR1_KILL_UNDEAD) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "droids", NULL);
+	else if (f1 & TR1_SLAY_UNDEAD) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "droids", NULL);
+	if (f1 & TR1_KILL_DEMON) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "Imperials", NULL);
+	else if (f1 & TR1_SLAY_DEMON) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "Imperials", NULL);
 
 	if (f1 & TR1_BRAND_FIRE) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_BRAND, FACTOR_BRAND_SUSC, FLAT_BRAND_BONUS, FLAT_BRAND_BONUS, "non fire resistant creatures", "fire susceptible creatures");
 	if (f1 & TR1_BRAND_COLD) output_boomerang_dam(Ind, fff, o_ptr, FACTOR_BRAND, FACTOR_BRAND_SUSC, FLAT_BRAND_BONUS, FLAT_BRAND_BONUS, "non cold resistant creatures", "cold susceptible creatures");
@@ -4597,13 +4597,13 @@ static void display_ammo_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f1,
 		break;
 	case TV_ARROW:
 		if (ob_ptr->tval != TV_BOW || (ob_ptr->sval != SV_SHORT_BOW && ob_ptr->sval != SV_LONG_BOW)) {
-			fprintf(fff, "\n\377s(You need to have a bow equipped to calculate ammunition damage.)\n");
+			fprintf(fff, "\n\377s(You need to have a blaster equipped to calculate power packs damage.)\n");
 			return;
 		}
 		break;
 	case TV_BOLT:
 		if (ob_ptr->tval != TV_BOW || (ob_ptr->sval != SV_LIGHT_XBOW && ob_ptr->sval != SV_HEAVY_XBOW)) {
-			fprintf(fff, "\n\377s(You need to have a crossbow equipped to calculate ammunition damage.)\n");
+			fprintf(fff, "\n\377s(You need to have a heavy blaster equipped to calculate power packs damage.)\n");
 			return;
 		}
 		break;
@@ -4634,10 +4634,10 @@ static void display_ammo_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f1,
 	if (f1 & TR1_SLAY_GIANT) output_ammo_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "giants", NULL);
 	if (f1 & TR1_KILL_DRAGON) output_ammo_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "dragons", NULL);
 	else if (f1 & TR1_SLAY_DRAGON) output_ammo_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "dragons", NULL);
-	if (f1 & TR1_KILL_UNDEAD) output_ammo_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "undead", NULL);
-	else if (f1 & TR1_SLAY_UNDEAD) output_ammo_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "undead", NULL);
-	if (f1 & TR1_KILL_DEMON) output_ammo_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "demons", NULL);
-	else if (f1 & TR1_SLAY_DEMON) output_ammo_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "demons", NULL);
+	if (f1 & TR1_KILL_UNDEAD) output_ammo_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "droids", NULL);
+	else if (f1 & TR1_SLAY_UNDEAD) output_ammo_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "droids", NULL);
+	if (f1 & TR1_KILL_DEMON) output_ammo_dam(Ind, fff, o_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "Imperials", NULL);
+	else if (f1 & TR1_SLAY_DEMON) output_ammo_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "Imperials", NULL);
 
 	if (f1 & TR1_BRAND_FIRE) output_ammo_dam(Ind, fff, o_ptr, FACTOR_BRAND, FACTOR_BRAND_SUSC, FLAT_BRAND_BONUS, FLAT_BRAND_BONUS, "non fire resistant creatures", "fire susceptible creatures");
 	if (f1 & TR1_BRAND_COLD) output_ammo_dam(Ind, fff, o_ptr, FACTOR_BRAND, FACTOR_BRAND_SUSC, FLAT_BRAND_BONUS, FLAT_BRAND_BONUS, "non cold resistant creatures", "cold susceptible creatures");
@@ -4705,7 +4705,7 @@ static void display_shooter_damage(int Ind, object_type *o_ptr, FILE *fff, u32b 
 	/* combine slay flags of ammo and bow */
 	f1 |= ammo_f1;
 
-	fprintf(fff, "\n\377sUsing it with your ammo you would have %d shot%s and do an average damage of:\n", p_ptr->num_fire, (p_ptr->num_fire > 1) ? "s" : "");
+	fprintf(fff, "\n\377sUsing it with your power pack you would have %d shot%s and do an average damage of:\n", p_ptr->num_fire, (p_ptr->num_fire > 1) ? "s" : "");
 	if (f1 & TR1_SLAY_ANIMAL) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_HURT, 0, FLAT_HURT_BONUS, 0, "animals", NULL);
 	if (f1 & TR1_SLAY_EVIL) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_HURT, 0, FLAT_HURT_BONUS, 0, "evil creatures", NULL);
 	if (f1 & TR1_SLAY_ORC) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "orcs", NULL);
@@ -4713,10 +4713,10 @@ static void display_shooter_damage(int Ind, object_type *o_ptr, FILE *fff, u32b 
 	if (f1 & TR1_SLAY_GIANT) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "giants", NULL);
 	if (f1 & TR1_KILL_DRAGON) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "dragons", NULL);
 	else if (f1 & TR1_SLAY_DRAGON) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "dragons", NULL);
-	if (f1 & TR1_KILL_UNDEAD) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "undead", NULL);
-	else if (f1 & TR1_SLAY_UNDEAD) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "undead", NULL);
-	if (f1 & TR1_KILL_DEMON) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "demons", NULL);
-	else if (f1 & TR1_SLAY_DEMON) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "demons", NULL);
+	if (f1 & TR1_KILL_UNDEAD) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "droids", NULL);
+	else if (f1 & TR1_SLAY_UNDEAD) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "droids", NULL);
+	if (f1 & TR1_KILL_DEMON) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_KILL, 0, FLAT_KILL_BONUS, 0, "Imperials", NULL);
+	else if (f1 & TR1_SLAY_DEMON) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "Imperials", NULL);
 
 	if (f1 & TR1_BRAND_FIRE) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_BRAND, FACTOR_BRAND_SUSC, FLAT_BRAND_BONUS, FLAT_BRAND_BONUS, "non fire resistant creatures", "fire susceptible creatures");
 	if (f1 & TR1_BRAND_COLD) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_BRAND, FACTOR_BRAND_SUSC, FLAT_BRAND_BONUS, FLAT_BRAND_BONUS, "non cold resistant creatures", "cold susceptible creatures");
@@ -4819,9 +4819,9 @@ static void display_armour_handling(int Ind, object_type *o_ptr, FILE *fff, int 
 
 		if (fff) {
 			if (p_ptr->cumber_armor && !old_cumber_armor) fprintf(fff, "\377r    Your movement.\n");
-			if (p_ptr->awkward_armor && !old_awkward_armor) fprintf(fff, "\377r    Your spellcasting abilities.\n");
-			if (p_ptr->cumber_glove && !old_cumber_glove) fprintf(fff, "\377r    Your spellcasting abilities.\n");
-			if (p_ptr->cumber_helm && !old_cumber_helm) fprintf(fff, "\377r    Your spellcasting abilities.\n");
+			if (p_ptr->awkward_armor && !old_awkward_armor) fprintf(fff, "\377r    Your using powers abilities.\n");
+			if (p_ptr->cumber_glove && !old_cumber_glove) fprintf(fff, "\377r    Your using powers abilities.\n");
+			if (p_ptr->cumber_helm && !old_cumber_helm) fprintf(fff, "\377r    Your using powers abilities.\n");
 			if (p_ptr->heavy_shield && !old_heavy_shield) {
 				if (o_ptr->tval == TV_SHIELD) fprintf(fff, "\377r    Your strength will be too low for wielding this shield.\n");
 				else fprintf(fff, "\377r    Your strength will be too low for wielding your shield.\n");
@@ -4854,9 +4854,9 @@ static void display_armour_handling(int Ind, object_type *o_ptr, FILE *fff, int 
 
 			if (fff) {
 				if (!p_ptr->cumber_armor && old_cumber_armor) fprintf(fff, "\377g    Your movement.\n");
-				if (!p_ptr->awkward_armor && old_awkward_armor) fprintf(fff, "\377g    Your spellcasting abilities.\n");
-				if (!p_ptr->cumber_glove && old_cumber_glove) fprintf(fff, "\377g    Your spellcasting abilities.\n");
-				if (!p_ptr->cumber_helm && old_cumber_helm) fprintf(fff, "\377g    Your spellcasting abilities.\n");
+				if (!p_ptr->awkward_armor && old_awkward_armor) fprintf(fff, "\377g    Your using powers abilities.\n");
+				if (!p_ptr->cumber_glove && old_cumber_glove) fprintf(fff, "\377g    Your using powers abilities.\n");
+				if (!p_ptr->cumber_helm && old_cumber_helm) fprintf(fff, "\377g    Your using powers abilities.\n");
 				if (!p_ptr->heavy_shield && old_heavy_shield) {
 					if (o_ptr->tval == TV_SHIELD) fprintf(fff, "\377r    Your strength will be sufficient for wielding this shield.\n");
 					else fprintf(fff, "\377r    Your strength will be sufficient for wielding your shield.\n");
@@ -4963,9 +4963,9 @@ static void display_weapon_handling(int Ind, object_type *o_ptr, FILE *fff, int 
 				    || p_ptr->pclass == CLASS_HELLKNIGHT
 #endif
 				    ))
-					fprintf(fff, "\377r    It is blessed.\n");
+					fprintf(fff, "\377r    It is well-tuned.\n");
 				else
-					fprintf(fff, "\377r    It is edged and not blessed.\n");
+					fprintf(fff, "\377r    It is edged and not well-tuned.\n");
 			}
 			//fprintf(fff, "\n");
 		}
@@ -4974,7 +4974,7 @@ static void display_weapon_handling(int Ind, object_type *o_ptr, FILE *fff, int 
 			if (p_ptr->awkward_wield && !old_awkward_wield) msg_print(Ind, "\377s  One-handed use reduces its efficiency.");
 			if (k_info[o_ptr->k_idx].flags4 & TR4_COULD2H) msg_print(Ind, "\377s  Wielding it two-handedly might make it even more effective.");
 			if (p_ptr->heavy_wield && !old_heavy_wield) msg_print(Ind, "\377s  It seems to be too heavy for you to hold it properly.");
-			if (p_ptr->pclass == CLASS_PRIEST && o_ptr->tval != TV_BLUNT && o_ptr->tval != TV_MSTAFF) msg_print(Ind, "\377s  It is an edged weapon and might not be blessed.");
+			if (p_ptr->pclass == CLASS_PRIEST && o_ptr->tval != TV_BLUNT && o_ptr->tval != TV_MSTAFF) msg_print(Ind, "\377s  It is an edged weapon and might not be well-tuned.");
 		}
 	}
 
@@ -5003,10 +5003,10 @@ static void display_weapon_handling(int Ind, object_type *o_ptr, FILE *fff, int 
 					    || p_ptr->pclass == CLASS_HELLKNIGHT
 #endif
 					    )
-						fprintf(fff, "\377g    It is not blessed.\n");
+						fprintf(fff, "\377g    It is not well-tuned.\n");
 					else {
 						if (o_ptr->tval == TV_BLUNT || o_ptr->tval == TV_MSTAFF) fprintf(fff, "\377g    It is not an edged weapon.\n");
-						else fprintf(fff, "\377g    It is an edged weapon, but it is blessed.\n");
+						else fprintf(fff, "\377g    It is an edged weapon, but it is well-tuned.\n");
 					}
 				}
 			}
@@ -5293,7 +5293,7 @@ void observe_aux(int Ind, object_type *o_ptr) {
  #ifdef PLAYER_STORES
 	if (p_ptr->store_num <= -2 && o_ptr->note) player_stores_cut_inscription(o_name);
 	if (o_ptr->tval == TV_SCROLL && o_ptr->sval == SV_SCROLL_CHEQUE) {
-		msg_format(Ind, "\377sIt's a cheque worth \377y%d\377s gold pieces.", ps_get_cheque_value(o_ptr));
+		msg_format(Ind, "\377sIt's a cheque worth \377y%d\377s credits.", ps_get_cheque_value(o_ptr));
 		return;
 	}
  #endif
@@ -5332,7 +5332,7 @@ void observe_aux(int Ind, object_type *o_ptr) {
 	case TV_SWORD:
 		msg_print(Ind, "\377s  It's a sword-type weapon."); break;
 	case TV_AXE:
-		msg_print(Ind, "\377s  It's an axe-type weapon."); break;
+		msg_print(Ind, "\377s  It's a lightsaber-type weapon."); break;
 	}
 
 	if (f4 & TR4_SHOULD2H) msg_print(Ind, "\377s  It can be wielded one-handed, but should be wielded two-handed.");
@@ -5483,7 +5483,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 
 		/* Catch money gifts, or it'll just print "copper" */
 		if (o_ptr->tval == TV_GOLD) {
-			fprintf(fff, "An amount of \377y%d\377w gold pieces.\n", o_ptr->pval);
+			fprintf(fff, "An amount of \377y%d\377w credits.\n", o_ptr->pval);
 			my_fclose(fff);
 			Send_special_other(Ind);
 
@@ -5693,7 +5693,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 
 	/* Hack for cheques - display special name and info instead */
 	if (o_ptr->tval == TV_SCROLL && o_ptr->sval == SV_SCROLL_CHEQUE) {
-		fprintf(fff, "\377sIt's a cheque worth \377y%d\377s gold pieces.\n", ps_get_cheque_value(o_ptr));
+		fprintf(fff, "\377sIt's a cheque worth \377y%d\377s credits.\n", ps_get_cheque_value(o_ptr));
  #ifdef KIND_DIZ
 		fprintf(fff, "%s", k_text + k_info[o_ptr->k_idx].text);
  #endif
@@ -5835,7 +5835,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 			fprintf(fff, "\377GVenom has been applied to it temporarily.\n");
 			break;
 		case TBRAND_HELLFIRE:
-			fprintf(fff, "\377GHellfire brand has been applied to it temporarily.\n");
+			fprintf(fff, "\377GBaradium fire brand has been applied to it temporarily.\n");
 			break;
 		case TBRAND_VAMPIRIC:
 			fprintf(fff, "\377GVampirism brand has been applied to it temporarily.\n");
@@ -5884,13 +5884,13 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 				else if (timeout < 60 * 24 * 2) sprintf(timeleft, " (\377y%d hours\377%c till reset)", timeout / 60, a);
 				else sprintf(timeleft, " (%d days till reset)", timeout / 60 / 24);
 #endif
-				ca_ptr = " true artifact";
+				ca_ptr = " true legendary item";
 			} else {
-				if (!is_admin(p_ptr)) ca_ptr = " random artifact";
-				else ca_ptr = format(" random artifact (ap = %d, %d Au)", artifact_power(randart_make(o_ptr)), object_value_real(0, o_ptr));
+				if (!is_admin(p_ptr)) ca_ptr = " random legendary item";
+				else ca_ptr = format(" random legendary item (ap = %d, %d cr)", artifact_power(randart_make(o_ptr)), object_value_real(0, o_ptr));
 			}
 #ifdef NEW_ID_SCREEN
-		} else ca_ptr = "n artifact";
+		} else ca_ptr = "n legendary item";
 #endif
 	}
 
@@ -5902,7 +5902,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	case TV_SWORD:
 		fprintf(fff, "\377%cIt's a%s sword-type weapon%s.\377w\n", a, ca_ptr, timeleft); break;
 	case TV_AXE:
-		fprintf(fff, "\377%cIt's a%s axe-type weapon%s.\377w\n", a, ca_ptr, timeleft); break;
+		fprintf(fff, "\377%cIt's a%s lightsaber-type weapon%s.\377w\n", a, ca_ptr, timeleft); break;
 	default:
 		if (artifact_p(o_ptr)
 #ifdef NEW_ID_SCREEN
@@ -5932,9 +5932,9 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 #endif
 
 	/* Kings/Queens only warning */
-	if (f5 & TR5_WINNERS_ONLY) fprintf(fff, "\377vIt is to be used by royalties exclusively.\377w\n");
+	if (f5 & TR5_WINNERS_ONLY) fprintf(fff, "\377vIt is to be used by Daimyos exclusively.\377w\n");
 	/* Morgoth crown hardcoded note to give a warning!- C. Blue */
-	else if (o_ptr->name1 == ART_MORGOTH && full) fprintf(fff, "\377vIt may only be worn by kings and queens!\377w\n");
+	else if (o_ptr->name1 == ART_MORGOTH && full) fprintf(fff, "\377vIt may only be worn by Daimyos!\377w\n");
 
 	if (o_ptr->tval == TV_BOW) display_shooter_handling(Ind, &forge, fff, Ind_target);
 	else if (is_melee_weapon(o_ptr->tval)) display_weapon_handling(Ind, &forge, fff, Ind_target);
@@ -5944,8 +5944,8 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	/* specialty: recognize custom spell books and display their contents! - C. Blue */
 	if (o_ptr->tval == TV_BOOK) {
 		if (is_custom_tome(o_ptr->sval)) {
-			if (!o_ptr->xtra1) fprintf(fff, "It contains no spells yet.\n");
-			else fprintf(fff, "It contains spells:\n");
+			if (!o_ptr->xtra1) fprintf(fff, "It contains no powers yet.\n");
+			else fprintf(fff, "It contains powers:\n");
 			if (o_ptr->xtra1) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra1 - 1)));
 			if (o_ptr->xtra2) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra2 - 1)));
 			if (o_ptr->xtra3) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra3 - 1)));
@@ -6039,15 +6039,15 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 					byte chance, permille;
 
 					chance = activate_magic_device_chance(pt_ptr->Ind, o_ptr, &permille, is_magic_device(o_ptr->tval) && slot == INVEN_WIELD);
-					if (chance == 99) fprintf(fff, "\377WYou have a 99.%d%% chance to successfully activate this magic device.\n", permille);
-					else fprintf(fff, "\377WYou have a %d%% chance to successfully activate this magic device.\n", chance);
+					if (chance == 99) fprintf(fff, "\377WYou have a 99.%d%% chance to successfully activate this gadget.\n", permille);
+					else fprintf(fff, "\377WYou have a %d%% chance to successfully activate this gadget.\n", chance);
 					if (o_ptr->tval == TV_ROD) {
 						j = rod_base_cd[o_ptr->sval] - get_skill_scale(pt_ptr, SKILL_DEVICE, rod_cd_reduction[o_ptr->sval]);
 						if (f4 & TR4_CHARGING) j = (j + 1) / 2;
-						fprintf(fff, "\377WIt recovers its mana fully in %d turns.\n", j);
+						fprintf(fff, "\377WIt recovers its energy fully in %d turns.\n", j);
 					}
 				} else
-					fprintf(fff, "\377DAs an unbeliever you cannot activate this magic device.\n");
+					fprintf(fff, "\377DAs a Force sceptic you cannot activate this gadget.\n");
 			}
  #endif
 		}
@@ -6060,7 +6060,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 		if ((inside_house(&p_ptr->wpos, p_ptr->px, p_ptr->py) || p_ptr->store_num == STORE_HOME)
 		    && !(true_artifact_p(o_ptr) && (cfg.anti_arts_hoard || cfg.anti_arts_house)))
 			//if (istownarea(&p_ptr->wpos, MAX_TOWNAREA))
-			fprintf(fff, "\377WThis item would be appraised at \377y%ld Au\377W if put up for sale in your store.\n", (long int)price_item_player_store(Ind, o_ptr));
+			fprintf(fff, "\377WThis item would be appraised at \377y%ld cr\377W if put up for sale in your store.\n", (long int)price_item_player_store(Ind, o_ptr));
  #endif
 #endif
 
@@ -6154,19 +6154,19 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 #endif
 
 #ifndef NEW_ID_SCREEN
-	if (am > 0) fprintf(fff, "It generates an anti-magic field that has %d%% chance of supressing magic.\n", am);
-	else if (am < 0) fprintf(fff, "It generates a suppressed anti-magic field.\n");
+	if (am > 0) fprintf(fff, "It generates a Force resistance field that has %d%% chance of stopping powers and gadgets.\n", am);
+	else if (am < 0) fprintf(fff, "It generates a suppressed Force resistance field.\n");
 #else
 	if (full || (!o_ptr->name1 && id_ok)) {
-		if (am > 0) fprintf(fff, "It generates an anti-magic field that has %d%% chance of supressing magic.\n", am);
-		else if (am < 0) fprintf(fff, "It generates a suppressed anti-magic field.\n");
+		if (am > 0) fprintf(fff, "It generates a Force resistance field that has %d%% chance of stopping powers and gadgets.\n", am);
+		else if (am < 0) fprintf(fff, "It generates a suppressed Force resistance field.\n");
 	}
-	else if (am_unknown) fprintf(fff, "It generates an unknown anti-magic field.\n");
+	else if (am_unknown) fprintf(fff, "It generates an unknown Force resistance field.\n");
 #endif
 
 	/* And then describe it fully */
 
-	if (f1 & TR1_LIFE) ff_print(format("It affects your hit points%s.", o_ptr->name1 == ART_RANDART ? " \377v(royalties only)\377w" : ""), 1, TR1_LIFE);
+	if (f1 & TR1_LIFE) ff_print(format("It affects your hit points%s.", o_ptr->name1 == ART_RANDART ? " \377v(Daimyos only)\377w" : ""), 1, TR1_LIFE);
 	if (f1 & TR1_STR) ff_print("It affects your strength.", 1, TR1_STR);
 	if (f1 & TR1_INT) ff_print("It affects your intelligence.", 1, TR1_INT);
 	if (f1 & TR1_WIS) ff_print("It affects your wisdom.", 1, TR1_WIS);
@@ -6184,7 +6184,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 #endif
 	if (f1 & TR1_SEARCH) ff_print("It affects your searching.", 1, TR1_SEARCH);
 	if (f5 & TR5_DISARM) ff_print("It affects your disarming.", 5, TR5_DISARM);
-	if (f1 & TR1_INFRA) ff_print("It affects your infra-vision.", 1, TR1_INFRA);
+	if (f1 & TR1_INFRA) ff_print("It affects your heat vision.", 1, TR1_INFRA);
 	if (f1 & TR1_TUNNEL) ff_print("It affects your ability to tunnel.", 1, TR1_TUNNEL);
 	if (f1 & TR1_SPEED) ff_print("It affects your speed.", 1, TR1_SPEED);
 	if (f1 & TR1_BLOWS) ff_print("It affects your melee attack speed.", 1, TR1_BLOWS);
@@ -6201,18 +6201,18 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	if (f5 & TR5_IMPACT) ff_print("It can cause earthquakes.", 5, TR5_IMPACT);
 	if (f5 & TR5_VORPAL) ff_print("It is very sharp and can cut your foes.", 5, TR5_VORPAL);
 	/*if (f5 & (TR5_WOUNDING)) ff_print("It is very sharp and makes your foes bleed.", 5, TR5_WOUNDING);*/
-	if (f1 & TR1_SLAY_ORC) ff_print("It is especially deadly against orcs.", 1, TR1_SLAY_ORC);
-	if (f1 & TR1_SLAY_TROLL) ff_print("It is especially deadly against trolls.", 1, TR1_SLAY_TROLL);
+	if (f1 & TR1_SLAY_ORC) ff_print("It is especially deadly against Tuskens.", 1, TR1_SLAY_ORC);
+	if (f1 & TR1_SLAY_TROLL) ff_print("It is especially deadly against Gamorreans.", 1, TR1_SLAY_TROLL);
 	if (f1 & TR1_SLAY_GIANT) ff_print("It is especially deadly against giants.", 1, TR1_SLAY_GIANT);
 	if (f1 & TR1_SLAY_ANIMAL) ff_print("It is especially deadly against natural creatures.", 1, TR1_SLAY_ANIMAL);
-	if (f1 & TR1_KILL_UNDEAD) ff_print("It is a great bane of undead.", 1, TR1_KILL_UNDEAD);
-	else if (f1 & TR1_SLAY_UNDEAD) ff_print("It strikes at undead with holy wrath.", 1, TR1_SLAY_UNDEAD);
-	if (f1 & TR1_KILL_DEMON) ff_print("It is a great bane of demons.", 1, TR1_KILL_DEMON);
-	else if (f1 & TR1_SLAY_DEMON) ff_print("It strikes at demons with holy wrath.", 1, TR1_SLAY_DEMON);
-	if (f1 & TR1_KILL_DRAGON) ff_print("It is a great bane of dragons.", 1, TR1_KILL_DRAGON);
-	else if (f1 & TR1_SLAY_DRAGON) ff_print("It is especially deadly against dragons.", 1, TR1_SLAY_DRAGON);
-	if (f1 & TR1_SLAY_EVIL) ff_print("It fights against evil with holy fury.", 1, TR1_SLAY_EVIL);
-	if (f1 & TR1_MANA) ff_print("It affects your mana capacity.", 1, TR1_MANA);
+	if (f1 & TR1_KILL_UNDEAD) ff_print("It is a terror for droids.", 1, TR1_KILL_UNDEAD);
+	else if (f1 & TR1_SLAY_UNDEAD) ff_print("It strikes hard at droids with fury.", 1, TR1_SLAY_UNDEAD);
+	if (f1 & TR1_KILL_DEMON) ff_print("It is a terror for Imperials.", 1, TR1_KILL_DEMON);
+	else if (f1 & TR1_SLAY_DEMON) ff_print("It strikes hard at Imperials with fury.", 1, TR1_SLAY_DEMON);
+	if (f1 & TR1_KILL_DRAGON) ff_print("It is a terror for krayt dragons.", 1, TR1_KILL_DRAGON);
+	else if (f1 & TR1_SLAY_DRAGON) ff_print("It is especially deadly against krayt dragons.", 1, TR1_SLAY_DRAGON);
+	if (f1 & TR1_SLAY_EVIL) ff_print("It fights against evil with righteous fury.", 1, TR1_SLAY_EVIL);
+	if (f1 & TR1_MANA) ff_print("It affects your energy capacity.", 1, TR1_MANA);
 	if (f5 & TR5_INVIS) ff_print("It makes you invisible.", 5, TR5_INVIS);
 	if (o_ptr->tval != TV_TRAPKIT) {
 		if (f2 & TR2_SUST_STR) ff_print("It sustains your strength.", 2, TR2_SUST_STR);
@@ -6231,10 +6231,10 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 		if (f2 & TRAP2_AUTOMATIC_5) fprintf(fff, "It can rearm itself.\n");
 		if (f2 & TRAP2_AUTOMATIC_99) fprintf(fff, "It rearms itself.\n");
 		if (f2 & TRAP2_KILL_GHOST) fprintf(fff, "It can affect wraithed creatures too.\n");
-		if (f2 & TRAP2_TELEPORT_TO) fprintf(fff, "It can teleport monsters to you.\n");
-		if (f2 & TRAP2_ONLY_DRAGON) fprintf(fff, "It can only be set off by dragons.\n");
-		if (f2 & TRAP2_ONLY_DEMON) fprintf(fff, "It can only be set off by demons.\n");
-		if (f2 & TRAP2_ONLY_UNDEAD) fprintf(fff, "It can only be set off by undead.\n");
+		if (f2 & TRAP2_TELEPORT_TO) fprintf(fff, "It can move monsters to you.\n");
+		if (f2 & TRAP2_ONLY_DRAGON) fprintf(fff, "It can only be set off by krayt dragons.\n");
+		if (f2 & TRAP2_ONLY_DEMON) fprintf(fff, "It can only be set off by Imperials.\n");
+		if (f2 & TRAP2_ONLY_UNDEAD) fprintf(fff, "It can only be set off by droids.\n");
 		if (f2 & TRAP2_ONLY_ANIMAL) fprintf(fff, "It can only be set off by animals.\n");
 		if (f2 & TRAP2_ONLY_EVIL) fprintf(fff, "It can only be set off by evil creatures.\n");
 	}
@@ -6276,18 +6276,18 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 
 	if (f2 & TR2_IM_WATER) ff_print("It provides \377Ucomplete protection\377- from unleashed water.", 2, TR2_IM_WATER);
 	else if (f2 & TR2_RES_WATER) ff_print("It provides resistance to unleashed water.", 2, TR2_RES_WATER);
-	if (f2 & TR2_IM_NETHER) ff_print("It provides \377Uimmunity\377- to nether.", 2, TR2_IM_NETHER);
-	else if (f2 & TR2_RES_NETHER) ff_print("It provides resistance to nether.", 2, TR2_RES_NETHER);
+	if (f2 & TR2_IM_NETHER) ff_print("It provides \377Uimmunity\377- to radiation.", 2, TR2_IM_NETHER);
+	else if (f2 & TR2_RES_NETHER) ff_print("It provides resistance to radiation.", 2, TR2_RES_NETHER);
 
-	if (f2 & TR2_RES_NEXUS) ff_print("It provides resistance to nexus.", 2, TR2_RES_NEXUS);
-	if (f2 & TR2_RES_CHAOS) ff_print("It provides resistance to chaos.", 2, TR2_RES_CHAOS);
-	if (f2 & TR2_RES_DISEN) ff_print("It provides resistance to disenchantment.", 2, TR2_RES_DISEN);
+	if (f2 & TR2_RES_NEXUS) ff_print("It provides resistance to pulse.", 2, TR2_RES_NEXUS);
+	if (f2 & TR2_RES_CHAOS) ff_print("It provides resistance to plasma.", 2, TR2_RES_CHAOS);
+	if (f2 & TR2_RES_DISEN) ff_print("It provides resistance to disruptor fire.", 2, TR2_RES_DISEN);
 	if (f2 & TR2_RES_SOUND) ff_print("It provides resistance to sound.", 2, TR2_RES_SOUND);
 	if (f2 & TR2_RES_SHARDS) ff_print("It provides resistance to shards.", 2, TR2_RES_SHARDS);
 
 	if (f5 & TR5_RES_TIME) ff_print("It provides resistance to time.", 5, TR5_RES_TIME);
-	if (f5 & TR5_RES_MANA) ff_print("It provides resistance to magical energy.", 5, TR5_RES_MANA);
-	if (f5 & TR5_RES_TELE) ff_print("It provides resistance to teleportation attacks.", 5, TR5_RES_TELE);
+	if (f5 & TR5_RES_MANA) ff_print("It provides resistance to raw energy.", 5, TR5_RES_MANA);
+	if (f5 & TR5_RES_TELE) ff_print("It provides resistance to transit attacks.", 5, TR5_RES_TELE);
 
 	if (f2 & TR2_RES_LITE) ff_print("It provides resistance to light.", 2, TR2_RES_LITE);
 	if (f2 & TR2_RES_DARK) ff_print("It provides resistance to dark.", 2, TR2_RES_DARK);
@@ -6309,13 +6309,13 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	if (esp) {
 		if (esp & ESP_ALL) ff_print("It gives telepathic powers.", 0, ESP_ALL);
 		else {
-			if (esp & ESP_ORC) ff_print("It allows you to sense the presence of orcs.", 0, ESP_ORC);
-			if (esp & ESP_TROLL) ff_print("It allows you to sense the presence of trolls.", 0, ESP_TROLL);
-			if (esp & ESP_DRAGON) ff_print("It allows you to sense the presence of dragons.", 0, ESP_DRAGON);
+			if (esp & ESP_ORC) ff_print("It allows you to sense the presence of Tuskens.", 0, ESP_ORC);
+			if (esp & ESP_TROLL) ff_print("It allows you to sense the presence of Gamorreans.", 0, ESP_TROLL);
+			if (esp & ESP_DRAGON) ff_print("It allows you to sense the presence of krayt dragons.", 0, ESP_DRAGON);
 			if (esp & ESP_SPIDER) ff_print("It allows you to sense the presence of spiders.", 0, ESP_SPIDER);
 			if (esp & ESP_GIANT) ff_print("It allows you to sense the presence of giants.", 0, ESP_GIANT);
-			if (esp & ESP_DEMON) ff_print("It allows you to sense the presence of demons.", 0, ESP_DEMON);
-			if (esp & ESP_UNDEAD) ff_print("It allows you to sense the presence of undead.", 0, ESP_UNDEAD);
+			if (esp & ESP_DEMON) ff_print("It allows you to sense the presence of Imperials.", 0, ESP_DEMON);
+			if (esp & ESP_UNDEAD) ff_print("It allows you to sense the presence of droids.", 0, ESP_UNDEAD);
 			if (esp & ESP_EVIL) ff_print("It allows you to sense the presence of evil beings.", 0, ESP_EVIL);
 			if (esp & ESP_ANIMAL) ff_print("It allows you to sense the presence of animals.", 0, ESP_ANIMAL);
 			if (esp & ESP_DRAGONRIDER) ff_print("It allows you to sense the presence of dragonriders.", 0, ESP_DRAGONRIDER);
@@ -6326,13 +6326,13 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	}
 	if (f3 & TR3_SLOW_DIGEST) ff_print("It slows your metabolism.", 3, TR3_SLOW_DIGEST);
 	if (f3 & TR3_REGEN) ff_print("It speeds your hit point regeneration.", 3, TR3_REGEN);
-	if (f3 & TR3_REGEN_MANA) ff_print("It speeds your mana recharging.", 3, TR3_REGEN_MANA);
-	if (f5 & TR5_REFLECT) ff_print("It reflects bolts and arrows.", 5, TR5_REFLECT);
+	if (f3 & TR3_REGEN_MANA) ff_print("It speeds your energy recharging.", 3, TR3_REGEN_MANA);
+	if (f5 & TR5_REFLECT) ff_print("It reflects bolts and blaster bolts.", 5, TR5_REFLECT);
 	if (f3 & TR3_SH_FIRE) ff_print("It produces a fiery aura.", 3, TR3_SH_FIRE);
 	if (f3 & TR3_SH_COLD) ff_print("It produces an icy aura.", 3, TR3_SH_COLD);
 	if (f3 & TR3_SH_ELEC) ff_print("It produces an electric aura.", 3, TR3_SH_ELEC);
-	if (f3 & TR3_NO_MAGIC) ff_print("It produces an anti-magic shell.", 3, TR3_NO_MAGIC);
-	if (f3 & TR3_BLESSED) ff_print("It has been blessed by the gods.", 3, TR3_BLESSED);
+	if (f3 & TR3_NO_MAGIC) ff_print("It produces a Force resistance shell.", 3, TR3_NO_MAGIC);
+	if (f3 & TR3_BLESSED) ff_print("It has been tuned by a master.", 3, TR3_BLESSED);
 	if (f3 & TR3_AUTO_ID) ff_print("It identifies all items for you.", 3, TR3_AUTO_ID);
 
 	if (f3 & TR3_XTRA_MIGHT) ff_print("It fires missiles with extra might.", 3, TR3_XTRA_MIGHT);
@@ -6344,10 +6344,10 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	if (f6 & TR6_RETURNING) ff_print("It returns to you when thrown while equipped.", 6, TR6_RETURNING);
 
 	if (f4 & TR4_EASY_USE) ff_print("It is especially easy to activate.", 4, TR4_EASY_USE);
-	if (f4 & TR4_CAPACITY) ff_print("It can hold more mana.", 4, TR4_CAPACITY);
-	if (f4 & TR4_CHEAPNESS) ff_print("It can cast spells for a lesser mana cost.", 4, TR4_CHEAPNESS);
-	if (f4 & TR4_FAST_CAST) ff_print("It can cast spells faster.", 4, TR4_FAST_CAST);
-	if (f4 & TR4_CHARGING) ff_print("It regenerates its mana faster.", 4, TR4_CHARGING);
+	if (f4 & TR4_CAPACITY) ff_print("It can hold more energy.", 4, TR4_CAPACITY);
+	if (f4 & TR4_CHEAPNESS) ff_print("It can use powers for a lesser energy cost.", 4, TR4_CHEAPNESS);
+	if (f4 & TR4_FAST_CAST) ff_print("It can use powers faster.", 4, TR4_FAST_CAST);
+	if (f4 & TR4_CHARGING) ff_print("It regenerates its energy faster.", 4, TR4_CHARGING);
 
 	/* exploding ammo */
 	if (is_ammo(o_ptr->tval) && o_ptr->pval) fprintf(fff, "It explodes with %s.\n", GF_name[o_ptr->pval]);
@@ -6370,31 +6370,31 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	   so there'd be a colour collision here vs ff_print()'s light blue... so for now keeping them as dark grey simply:
 	   (And same for TR5_NO_ENCHANT and TR3/5_IGNORE_xxx flags.) */
 
-	if (f3 & TR3_TELEPORT) fprintf(fff, "\377DIt induces random teleportation.\n");
-	if (f3 & TR3_NO_TELE) fprintf(fff, "\377DIt prevents teleportation.\n");
-	if (f5 & TR5_DRAIN_MANA) fprintf(fff, "\377DIt drains your magic.\n");
+	if (f3 & TR3_TELEPORT) fprintf(fff, "\377DIt induces random transit.\n");
+	if (f3 & TR3_NO_TELE) fprintf(fff, "\377DIt prevents transit.\n");
+	if (f5 & TR5_DRAIN_MANA) fprintf(fff, "\377DIt drains your energy.\n");
 	if (f5 & TR5_DRAIN_HP) {
 		/* Note: This assumes that there is no possible double-ego power that also has DRAIN_HP besides 'Spectral', otherwise this message might turn out incorrect.. */
 		if (pt_ptr->prace == RACE_VAMPIRE && (o_ptr->name2 == EGO_SPECTRAL || o_ptr->name2b == EGO_SPECTRAL))
-			fprintf(fff, "\377DIt drains health, but as a true vampire you are unaffected.\n");
+			fprintf(fff, "\377DIt drains health, but as a droid you are unaffected.\n");
 		else fprintf(fff, "\377DIt drains your health.\n");
 	}
 	if (f3 & TR3_DRAIN_EXP) fprintf(fff, "\377DIt drains your life force.\n");
 	if (f3 & TR3_AGGRAVATE) fprintf(fff, "\377DIt aggravates nearby creatures.\n");
 	if (f4 & TR4_NEVER_BLOW) fprintf(fff, "\377DIt can't attack.\n");
-	if (f4 & TR4_BLACK_BREATH) fprintf(fff, "\377DIt fills you with the Black Breath.\n");
+	if (f4 & TR4_BLACK_BREATH) fprintf(fff, "\377DIt fills you with the Wasting sickness.\n");
 	if (f4 & TR4_CLONE) fprintf(fff, "\377DIt can clone monsters.\n");
 
 	if (cursed_p(o_ptr) && aware_cursed) {
-		if (f3 & TR3_PERMA_CURSE) fprintf(fff, "\377DIt is permanently cursed.\n");
-		else if (f3 & TR3_HEAVY_CURSE) fprintf(fff, "\377DIt is heavily cursed.\n");
-		else fprintf(fff, "\377DIt is cursed.\n");
+		if (f3 & TR3_PERMA_CURSE) fprintf(fff, "\377DIt is permanently sabotaged.\n");
+		else if (f3 & TR3_HEAVY_CURSE) fprintf(fff, "\377DIt is heavily sabotaged.\n");
+		else fprintf(fff, "\377DIt is sabotaged.\n");
 
-		if (f3 & TR3_TY_CURSE) fprintf(fff, "\377DIt carries an ancient foul curse.\n");
-		if (f4 & TR4_DG_CURSE) fprintf(fff, "\377DIt carries an ancient morgothian curse.\n");
-		if (f4 & TR4_CURSE_NO_DROP) fprintf(fff, "\377DIt cannot be dropped while cursed.\n");
+		if (f3 & TR3_TY_CURSE) fprintf(fff, "\377DIt carries an ancient shock from your sabotaged gear.\n");
+		if (f4 & TR4_DG_CURSE) fprintf(fff, "\377DIt carries an ancient terrible sabotage.\n");
+		if (f4 & TR4_CURSE_NO_DROP) fprintf(fff, "\377DIt cannot be dropped while sabotaged.\n");
 	}
-	if (f3 & (TR3_AUTO_CURSE)) fprintf(fff, "\377DIt can re-curse itself.\n");
+	if (f3 & (TR3_AUTO_CURSE)) fprintf(fff, "\377DIt can re-sabotage itself.\n");
 
 	/* Stormbringer hardcoded note to give a warning!- C. Blue */
 	if (o_ptr->name2 == EGO_STORMBRINGER) fprintf(fff, "\377RIt is possessed by mad wrath, distinguishing not between friend or foe!\n");
@@ -6405,25 +6405,25 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	am = wield_slot(Ind, o_ptr); //abuse am
 	am = (am == INVEN_HEAD || am == INVEN_HANDS);
 	if (j >= k) switch (j) {
-		case 1: fprintf(fff, "\377oIts power is adverse to undead, draining your %s.\n", am ? "mana" : "health"); break;
+		case 1: fprintf(fff, "\377oIts power is adverse to droids, draining your %s.\n", am ? "energy" : "health"); break;
 		case 2: //fprintf(fff, "\377oIts power is adverse to undead, preventing your %s from regenerating.\n", am ? "mana" : "health"); break;
-			fprintf(fff, "\377oIts power is adverse to undead, hampering your %s regeneration.\n", am ? "mana" : "health"); break;
+			fprintf(fff, "\377oIts power is adverse to droids, hampering your %s regeneration.\n", am ? "energy" : "health"); break;
 		}
 	else switch (k) {
-		case 1: fprintf(fff, "\377oIts power is adverse to demons, draining your %s.\n", am ? "mana" : "health"); break;
+		case 1: fprintf(fff, "\377oIts power is adverse to Imperials, draining your %s.\n", am ? "energy" : "health"); break;
 		case 2: //fprintf(fff, "\377oIts power is adverse to demons, preventing your %s from regenerating.\n", am ? "mana" : "health"); break;
-			fprintf(fff, "\377oIts power is adverse to demons, hampering your %s regeneration.\n", am ? "mana" : "health"); break;
+			fprintf(fff, "\377oIts power is adverse to Imperials, hampering your %s regeneration.\n", am ? "energy" : "health"); break;
 	}
 
 	/* magically returning ranged weapon? */
-	if (o_ptr->tval == TV_BOOMERANG && (o_ptr->name1 || o_ptr->name2 || o_ptr->name2b)) fprintf(fff, "\377WIt always returns to your quiver.\n");
+	if (o_ptr->tval == TV_BOOMERANG && (o_ptr->name1 || o_ptr->name2 || o_ptr->name2b)) fprintf(fff, "\377WIt always returns to your power pack slot.\n");
 	else if (is_ammo(o_ptr->tval)) {
-		if (o_ptr->name2 == EGO_ETHEREAL || o_ptr->name2b == EGO_ETHEREAL) fprintf(fff, "\377WIt magically returns to your quiver most of the time.\n");
-		else if (o_ptr->sval == SV_AMMO_MAGIC || o_ptr->name1) fprintf(fff, "\377WIt always magically returns to your quiver.\n");
+		if (o_ptr->name2 == EGO_ETHEREAL || o_ptr->name2b == EGO_ETHEREAL) fprintf(fff, "\377WIt mysteriously returns to your power pack slot most of the time.\n");
+		else if (o_ptr->sval == SV_AMMO_MAGIC || o_ptr->name1) fprintf(fff, "\377WIt always mysteriously returns to your power pack slot.\n");
 	}
 
 	if (((f5 & TR5_NO_ENCHANT) || o_ptr->name1) && is_enchantable_kind(o_ptr))
-		fprintf(fff, "\377WIt cannot be enchanted by any means.\n");
+		fprintf(fff, "\377WIt cannot be modified by any means.\n");
 
 	strcpy(buf_tmp, "\377WUnaffected by ");
 	buf_tmp_i = buf_tmp_n = 0;
@@ -6460,7 +6460,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	}
 	if (f5 & TR5_IGNORE_MANA) {
 		if (buf_tmp_i) strcat(buf_tmp, buf_tmp_i == buf_tmp_n - 1 ? " and " : ", ");
-		strcat(buf_tmp, "mana");
+		strcat(buf_tmp, "energy");
 		buf_tmp_i++;
 	}
 	if (f5 & TR5_IGNORE_DISEN) {
@@ -6571,15 +6571,15 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 			byte chance, permille;
 
 			chance = activate_magic_device_chance(p_ptr->Ind, o_ptr, &permille, is_magic_device(o_ptr->tval) && slot == INVEN_WIELD);
-			if (chance == 99) fprintf(fff, "\377WYou have a 99.%d%% chance to successfully activate this magic device.\n", permille);
-			else fprintf(fff, "\377WYou have a %d%% chance to successfully activate this magic device.\n", chance);
+			if (chance == 99) fprintf(fff, "\377WYou have a 99.%d%% chance to successfully activate this gadget.\n", permille);
+			else fprintf(fff, "\377WYou have a %d%% chance to successfully activate this gadget.\n", chance);
 			if (o_ptr->tval == TV_ROD) {
 				j = rod_base_cd[o_ptr->sval] - get_skill_scale(pt_ptr, SKILL_DEVICE, rod_cd_reduction[o_ptr->sval]);
 				if (f4 & TR4_CHARGING) j = (j + 1) / 2;
-				fprintf(fff, "\377WIt recovers its mana fully in %d turns.\n", j);
+				fprintf(fff, "\377WIt recovers its energy fully in %d turns.\n", j);
 			}
 		} else
-			fprintf(fff, "\377DAs an unbeliever you cannot activate this magic device.\n");
+			fprintf(fff, "\377DAs a Force sceptic you cannot activate this gadget.\n");
 	}
 #endif
 
@@ -6590,7 +6590,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	if ((inside_house(&p_ptr->wpos, p_ptr->px, p_ptr->py) || p_ptr->store_num == STORE_HOME)
 	    && !(true_artifact_p(o_ptr) && (cfg.anti_arts_hoard || cfg.anti_arts_house)))
 		//if (istownarea(&p_ptr->wpos, MAX_TOWNAREA))
-		fprintf(fff, "\377WThis item would be appraised at \377y%ld Au\377W if put up for sale in your store.\n", (long int)price_item_player_store(Ind, o_ptr));
+		fprintf(fff, "\377WThis item would be appraised at \377y%ld cr\377W if put up for sale in your store.\n", (long int)price_item_player_store(Ind, o_ptr));
  #endif
 #endif
 
@@ -6613,10 +6613,10 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 
 
 				/* note: some high-cost base items can be excellent without ego power */
-				fprintf(fff, "\377yIt seems to be enchanted or have hidden powers.\n"); //good/excellent
+				fprintf(fff, "\377yIt seems to be modified or have hidden powers.\n"); //good/excellent
 
 				fprintf(fff, "\377yIt seems to have hidden powers.\n"); //special
-			} else fprintf(fff, "\377yIt might be enchanted or have hidden powers.\n"); //no pseudo-id
+			} else fprintf(fff, "\377yIt might be modified or have hidden powers.\n"); //no pseudo-id
  #else
 			/* no message maybe */
 			//fprintf(fff, "\377yIt has not been identified yet.\n");
@@ -7612,7 +7612,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 
 		/* Can't use them? skip */
 		if (p_ptr->antimagic || get_skill(p_ptr, SKILL_ANTIMAGIC)) {
-			msg_format(Ind, "\377%cYour anti-magic prevents you from using your magic device.", COLOUR_AM_OWN);
+			msg_format(Ind, "\377%cYour Force resistance prevents you from using your gadget.", COLOUR_AM_OWN);
 			failure |= 0x2;
 			break; /* can't activate any other items either */
 		}
@@ -7694,7 +7694,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 		else if (tc == 2 && object_has_flavor(o_ptr->k_idx)) continue;
 
 		if (p_ptr->antimagic || get_skill(p_ptr, SKILL_ANTIMAGIC)) {
-			msg_format(Ind, "\377%cYour anti-magic prevents you from using your magic device.", COLOUR_AM_OWN);
+			msg_format(Ind, "\377%cYour Force resistance prevents you from using your gadget.", COLOUR_AM_OWN);
 			failure |= 0x2;
 			break; /* can't activate any other items either */
 		}
@@ -7739,7 +7739,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 		}
 
 		if (p_ptr->antimagic || get_skill(p_ptr, SKILL_ANTIMAGIC)) {
-			msg_format(Ind, "\377%cYour anti-magic prevents you from casting your spell.", COLOUR_AM_OWN);
+			msg_format(Ind, "\377%cYour Force resistance prevents you from casting your power.", COLOUR_AM_OWN);
 			failure |= 0x8;
 			break; /* can't activate any other items either */
 		}
@@ -7755,7 +7755,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 				if (!exec_lua(Ind, format("return is_ok_spell(%d, %d)", Ind, i_ptr->pval))) {
 					/* Just continue&ignore instead of return, since we
 					   might just have picked up someone else's book! */
-					msg_print(Ind, "\377oYou cannot cast the identify spell of your inscribed spell scroll.");
+					msg_print(Ind, "\377oYou cannot cast the identify power of your inscribed Force crystal.");
 					continue;
 				}
 				/* If so then use it */
@@ -7765,7 +7765,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 					p_ptr->current_item = slot;
 			} else {
 				/* Be severe and point out the wrong inscription: */
-				msg_print(Ind, "\377oThe inscribed spell scroll isn't an eligible identify spell.");
+				msg_print(Ind, "\377oThe inscribed Force crystal isn't an eligible identify power.");
 				continue;
 			}
 		} else {
@@ -7781,7 +7781,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 				if (!ID_spell1_found && !ID_spell2_found && //ID_spell1a, ID_spell1b are not supported
 				    !ID_spell3_found && !ID_spell4_found) {
 					/* Be severe and point out the wrong inscription: */
-					msg_print(Ind, "\377oThe inscribed book doesn't contain an eligible identify spell.");
+					msg_print(Ind, "\377oThe inscribed book doesn't contain an eligible identify power.");
 					continue;
 				}
 			} else {
@@ -7796,7 +7796,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 				if (!ID_spell1_found && !ID_spell1a_found && !ID_spell1b_found && !ID_spell2_found &&
 				    !ID_spell3_found && !ID_spell4_found) {
 					/* Be severe and point out the wrong inscription: */
-					msg_print(Ind, "\377oThe inscribed book doesn't contain an eligible identify spell.");
+					msg_print(Ind, "\377oThe inscribed book doesn't contain an eligible identify power.");
 					continue;
 				}
 			}
@@ -7827,7 +7827,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 		/* Just continue&ignore instead of return, since we
 		   might just have picked up someone else's book! */
 		if (spell == -1) {
-			msg_print(Ind, "\377oYou cannot cast an identify spell in your inscribed book.");
+			msg_print(Ind, "\377oYou cannot cast an identify power in your inscribed book.");
 			continue;
 		}
 
@@ -7851,16 +7851,16 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 	/* Display single failure */
 	switch (failure) {
 	case 0x1:
-		msg_print(Ind, "You cannot read identify scrolls while blinded, confused or without light.");
+		msg_print(Ind, "You cannot read identify datachips while blinded, confused or without light.");
 		return;
 	case 0x2:
-		msg_print(Ind, "Your anti-magic prevents using your magic device to identify the item.");
+		msg_print(Ind, "Your Force resistance prevents using your gadget to identify the item.");
 		return;
 	case 0x4:
-		msg_print(Ind, "You cannot cast identify spells while blinded, confused or without light.");
+		msg_print(Ind, "You cannot cast identify powers while blinded, confused or without light.");
 		return;
 	case 0x8:
-		msg_print(Ind, "Your anti-magic prevents you from casting your identify spell.");
+		msg_print(Ind, "Your Force resistance prevents you from casting your identify power.");
 		return;
 	}
 	/* Multiple failures occurred */

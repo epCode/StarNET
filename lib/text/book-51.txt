@@ -1,48 +1,23 @@
                    /------------------------------------\
-                   |        The Book of the Dead        |
+                   |       So You Have Been Killed      |
                    \------------------------------------/
 
-Alas, I regret you should read this parchment, which basically means that you
-are dead; (Also read (3.11) in the TomeNET Guide for more information.)
+ Do not worry. A med drone has picked up what is left of you. You are looking
+ through its camera now.
 
-But don't be too pessimistic.  As you have already noticed, the game doesn't
-come to end by simply dying - you now are a ghost.
-If your ghost is destroyed, the game will come to the real end.
+ As a med drone you cannot carry anything except this note. What you had is
+ lying where you fell. You can fly through walls, floors and ceilings.
 
-As a ghost, you cannot carry or use substantial objects (except this
-parchment).. the belongings you had with you while alive is left on the site
-of your death.
+ There are three things that you can do:
 
-You can freely pass through walls, floors and ceilings; so hide inside a wall.
+ 1. Leave your things behind, fly back to town and go to the med clinic (shop
+    '4'). The medics will put you back together. If you are below level 10 this
+    is the best way.
 
+ 2. Ask a living player for help. They can revive you right where you are with
+    a datachip of life or with the Force. Hurry, your memory fades slowly.
 
-Well, there's roughly 3 ways a ghost might wish to take:
+ 3. Press 'Q' and start over with a new character.
 
-1. Leave your treasures, just go back to the town and visit the temple (store
-   '4').  The temple priest will resurrect you to the body and give you some
-   money. If you are less than level 10, it is the best way perhaps.
-
-2. If you cannot give up your items, try calling for help.  Living players can
-   resurrect you by reading 'Scroll of Life' adjacant to you or cast the
-   priest spell 'Resurrection'.
-   Behold, you're "fading", meaning slowly losing experience points, while
-   waiting for a help to come!
-
-3. Simply type 'Qy@' and start over with a brand-new character.
-   If you are less than level 3, it is the best way parhaps.
-   Kyrie Eleison.
-
-
-When you're resurrected, you'll lose 40% of your experience points (or slightly
-less if a fellow player resurrected you by the priest spell 'Resurrection').
-
-If you are an 'everlasting' character you can actually avoid turning into a
-ghost on death and instead respawn back in town right away. To do this, visit
-your local temple and enable its 'instant resurrection' feature.
-That way, when you die you will not come into a situation where you might have
-to leave all your items behind and you won't risk destruction of your ghost.
-The drawback is that this service costs a fee and the experience loss is a
-hefty 50%. See (4.5a) in the guide for details.
-
-
-Better luck next time...
+ When you are revived you lose some of your experience. You only have a certain
+ number of lives. When they are gone, nobody can help you any more.

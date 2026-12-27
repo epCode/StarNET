@@ -1162,7 +1162,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
   #if 0
 			token[1] = strtok(message, " ");
 			if (token[1] == NULL) {
-				msg_print(Ind, "\377oUsage: /cast (Book) (Spell) [Playername]");
+				msg_print(Ind, "\377oUsage: /cast (Book) (Power) [Playername]");
 				return;
 			}
 
@@ -1175,7 +1175,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 
 			/* at least 2 arguments required */
 			if (tk < 2) {
-				msg_print(Ind, "\377oUsage: /cast (Book) (Spell) [Player name]");
+				msg_print(Ind, "\377oUsage: /cast (Book) (Power) [Player name]");
 				return;
 			}
 
@@ -1228,7 +1228,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				//whichspell = *token[2]-1;
 				ami = TRUE;
 			} else {
-				msg_print(Ind, "\377oSpell out of range [A-I].");
+				msg_print(Ind, "\377oPower out of range [A-I].");
 				return;
 			}
 
@@ -1579,7 +1579,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 								/* "No recall spell found in this book!" */
 								//continue;
 								/* Be severe and point out the wrong inscription: */
-								msg_print(Ind, "\377oThe inscribed spell scroll isn't a recall spell.");
+								msg_print(Ind, "\377oThe inscribed Force crystal isn't a recall power.");
 								return;
 							}
 						} else {
@@ -1591,7 +1591,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 #endif
 								if (!spell_rec_found && !spell_rel_found) {
 									/* Be severe and point out the wrong inscription: */
-									msg_print(Ind, "\377oThe inscribed book doesn't contain a recall spell.");
+									msg_print(Ind, "\377oThe inscribed book doesn't contain a recall power.");
 									return;
 								}
 							} else {
@@ -1601,7 +1601,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 #endif
 								if (!spell_rec_found && !spell_rel_found) {
 									/* Be severe and point out the wrong inscription: */
-									msg_print(Ind, "\377oThe inscribed book doesn't contain a recall spell.");
+									msg_print(Ind, "\377oThe inscribed book doesn't contain a recall power.");
 									return;
 								}
 							}
@@ -1632,7 +1632,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				case TV_SCROLL:
 #ifdef R_REQUIRES_AWARE
 					if (o_ptr->sval != SV_SCROLL_WORD_OF_RECALL) {
-						msg_print(Ind, "\377oThat is not a scroll of word of recall.");
+						msg_print(Ind, "\377oThat is not a datachip of word of recall.");
 						return;
 					}
 #endif
@@ -1641,7 +1641,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				case TV_ROD:
 #ifdef R_REQUIRES_AWARE
 					if (o_ptr->sval != SV_ROD_RECALL) {
-						msg_print(Ind, "\377oThat is not a rod of recall.");
+						msg_print(Ind, "\377oThat is not a module of recall.");
 						return;
 					}
 #endif
@@ -1902,13 +1902,13 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 		}
 		else if (prefix(messagelc, "/guide")) {
 			msg_print(Ind, "\374--------------------------------------------------------------------------------");
-			msg_print(Ind, "\374\377s The TomeNET guide is available in three places:");
-			msg_print(Ind, "\374 1) On the TomeNET website where you can search it online or download it.");
-			msg_print(Ind, "\374 2) In your installed TomeNET folder, it's the file 'TomeNET-Guide.txt'.");
+			msg_print(Ind, "\374\377s The StarNET guide is available in three places:");
+			msg_print(Ind, "\374 1) On the StarNET website where you can search it online or download it.");
+			msg_print(Ind, "\374 2) In your installed TomeNET folder, it's the file 'StarNET-Guide.txt'.");
 			msg_print(Ind, "\374    If you used the installer it has placed a Guide shortcut on your desktop!");
 			msg_print(Ind, "\374 3) In-game: Press \377y~ g\377w or \377y? ?\377w in the game to invoke the guide, then \377y?\377w for help.");
 			msg_print(Ind, "\374\377s To update the guide, either download it manually and place it into your");
-			msg_print(Ind, "\374\377s TomeNET folder, or run the TomeNET-updater to do this for you automatically.");
+			msg_print(Ind, "\374\377s StarNET folder, or run the StarNET-updater to do this for you automatically.");
 			msg_print(Ind, "\374--------------------------------------------------------------------------------");
 			return;
 		} else if (prefix(messagelc, "/pkill") || prefix(messagelc, "/pk")) {
@@ -2748,7 +2748,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			    && p_ptr->pclass != CLASS_CPRIEST
  #endif
 			    ) || exec_lua(0, format("return get_level(%d, BLOODSACRIFICE, 50, 0)", Ind)) < 1) {
-				msg_print(Ind, "You know not how to open the maelstrom of chaos.");
+				msg_print(Ind, "You know not how to open the maelstrom of plasma.");
 				return;
 			}
 
@@ -2758,14 +2758,14 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				if (l_ptr) lflags2 = l_ptr->flags2;
 			}
 			if (lflags2 & LF2_NO_MARTYR) {
-				msg_print(Ind, "\377yThe maelstrom of chaos will not devour your blood sacrifice here.");
+				msg_print(Ind, "\377yThe maelstrom of plasma will not devour your blood sacrifice here.");
 				return;
 			}
 
 			if (Players[Ind]->martyr_timeout)
-				msg_print(Ind, "\377yThe maelstrom of chaos doesn't favour your blood sacrifice yet.");
+				msg_print(Ind, "\377yThe maelstrom of plasma doesn't favour your blood sacrifice yet.");
 			else
-				msg_print(Ind, "The maelstrom of chaos is tempting you to sacrifice your blood!");
+				msg_print(Ind, "The maelstrom of plasma is tempting you to sacrifice your blood!");
 			return;
 		}
 #endif
@@ -2784,7 +2784,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				if (l_ptr) lflags2 = l_ptr->flags2;
 			}
 			if (lflags2 & LF2_NO_MARTYR) {
-				msg_print(Ind, "\377yThe underworld will not bestow its curse here.");
+				msg_print(Ind, "\377yThe underworld will not bestow its sabotage here.");
 				return;
 			}
 
@@ -3675,7 +3675,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			}
 
 			if ((tk < 1) || ((tk < 2) && (!strcmp("help", token[1])))) {
-				msg_print(Ind, "\377B[@] \377wTomeNET Auction system");
+				msg_print(Ind, "\377B[@] \377wStarNET Auction system");
 				msg_print(Ind, "\377B[@] \377oUsage: /auction <subcommand> ...");
 				msg_print(Ind, "\377B[@] \377GAvailable subcommands:");
 				msg_print(Ind, "\377B[@] \377w  bid  buyout  cancel  examine  list");
@@ -3881,7 +3881,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				if (p_ptr->spell_project &&
 				    get_skill(p_ptr, SKILL_META) < 10) { // WARNING, HARDCODED spell level from s_meta.lua
 					p_ptr->spell_project = 0;
-					msg_print(Ind, "Your utility spells will now only affect yourself.");
+					msg_print(Ind, "Your utility powers will now only affect yourself.");
 				}
 
 				/* auras.. */
@@ -4039,7 +4039,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			if (tk != 1) {
 				msg_print(Ind, "\377oUsage:     /paint <inventory slot>");
 				msg_print(Ind, "\377oExample:   /paint f");
-				msg_print(Ind, "\377oWhere the slot must be a potion which determines the colour.");
+				msg_print(Ind, "\377oWhere the slot must be a stim which determines the colour.");
 				return;
 			}
 			if ((k = a2slot(Ind, token[1][0], token[1][1], TRUE, FALSE)) == -1) return;
@@ -4345,7 +4345,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 
 			/* Handle the newbies_cannot_drop option */
 			if ((p_ptr->max_plv < cfg.newbies_cannot_drop) && !is_admin(p_ptr)) {
-				msg_print(Ind, "You are not experienced enough to drop gold.");
+				msg_print(Ind, "You are not experienced enough to drop credits.");
 				return;
 			}
 
@@ -4401,13 +4401,13 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 #endif
 #ifdef IDDC_RESTRICTED_TRADING
 			if (in_irondeepdive(&q_ptr->wpos)) {
-				msg_print(Ind, "\377yYou cannot give money in the Ironman Deep Dive Challenge.");
+				msg_print(Ind, "\377yYou cannot give money in the Endless Descent.");
 				if (!is_admin(p_ptr)) return;
 			}
 #endif
 
 			if (q_ptr->ghost) {
-				msg_print(Ind, "Ghosts cannot be tipped.");
+				msg_print(Ind, "Med drones cannot be tipped.");
 				return;
 			}
 			/* To avoid someone ruining IDDC or event participation */
@@ -4416,7 +4416,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				return;
 			}
 			if ((p_ptr->mode & MODE_DED_IDDC) || (q_ptr->mode & MODE_DED_IDDC)) {
-				msg_print(Ind, "You may not tip players in IDDC mode.");
+				msg_print(Ind, "You may not tip players in Descent mode.");
 				return;
 			}
 
@@ -4444,8 +4444,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			p_ptr->redraw |= PR_GOLD;
 			q_ptr->redraw |= PR_GOLD;
 
-			msg_format(Ind, "\377yYou tip %s for %d Au!", q_ptr->name, tip);
-			msg_format(j, "\377y%s tips you for %d Au!", Players[j]->play_vis[Ind] ? p_ptr->name : "It", tip);
+			msg_format(Ind, "\377yYou tip %s for %d cr!", q_ptr->name, tip);
+			msg_format(j, "\377y%s tips you for %d cr!", Players[j]->play_vis[Ind] ? p_ptr->name : "It", tip);
 			//msg_format_near(j, "\377y%s tips %s!", p_ptr->name, Players[j]->name);
 
 			/* consume a partial turn */
@@ -4568,7 +4568,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				msg_format(Ind, "\377w    adders     : %s", (*flags & GFLG_ALLOW_ADDERS) ? "\377GYES" : "\377rno");
 				msg_print(Ind,  "\377W        Allows players designated via /guild_adder command to add others.");
 				msg_format(Ind, "\377w    autoreadd  : %s", (*flags & GFLG_AUTO_READD) ? "\377GYES" : "\377rno");
-				msg_print(Ind,  "\377W        If a guild mate ghost-dies then the next character he logs on with");
+				msg_print(Ind,  "\377W        If a guild mate med drone-dies then the next character he logs on with");
 				msg_print(Ind,  "\377W        - if it is newly created - is automatically added to the guild again.");
 				msg_format(Ind, "\377w    minlev     : \377%c%d", guild->minlev <= 1 ? 'w' : (guild->minlev <= 10 ? 'G' : (guild->minlev < 20 ? 'g' :
 				    (guild->minlev < 30 ? 'y' : (guild->minlev < 40 ? 'o' : (guild->minlev <= 50 ? 'r' : 'v'))))), guild->minlev);
@@ -4722,7 +4722,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				msg_print(Ind, "\377oSelecting your original class will reset any changes to your skill ratios.");
 				msg_print(Ind,  "\377oUsage:    /subclass <class-name>");
 				msg_format(Ind, "\377oExample:  /subclass warrior");
-				msg_format(Ind, "\377oExample:  /subclass istar");
+				msg_format(Ind, "\377oExample:  /subclass Jedi");
 				msg_print(Ind, "\377RWARNING: The experience penalty for subclassing is +200%!");
 				msg_print(Ind, "\377RWARNING: Each class contributes 2/3 of their skill ratios.");
 				msg_print(Ind, "\377RWARNING: Race mods are doubled! Maia cannot subclass.");
@@ -4840,7 +4840,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			else {
 #if 0 /* old, simple way (only allow within IDDC) */
 				if (!in_irondeepdive(&p_ptr->wpos)) {
-					msg_print(Ind, "\377yYou must be inside the Ironman Deep Dive Challenge when converting!");
+					msg_print(Ind, "\377yYou must be inside the Endless Descent when converting!");
 					s_printf("FAILED.\n");
 					return;
 				}
@@ -4850,19 +4850,19 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					p_ptr->mode |= MODE_DED_IDDC;
 					p_ptr->mode &= ~MODE_EVERLASTING;
 					p_ptr->mode |= MODE_NO_GHOST;
-					msg_print(Ind, "\377BYour character has been converted to a slot-exclusive IDDC-character!");
+					msg_print(Ind, "\377BYour character has been converted to a slot-exclusive Descent-character!");
 					w = (p_ptr->total_winner ? 1 : 0) + (p_ptr->once_winner ? 2 : 0) + (p_ptr->iron_winner ? 4 : 0) + (p_ptr->iron_winner_ded ? 8 : 0);
 					verify_player(p_ptr->name, p_ptr->id, p_ptr->account, p_ptr->prace, p_ptr->pclass, p_ptr->mode, p_ptr->lev, 0, 0, 0, 0, 0, 0, p_ptr->wpos, p_ptr->houses_owned, w, 100);//assume NO ADMIN!
 //					Destroy_connection(Players[Ind]->conn, "Success -- You need to login again to complete the process!");
 					return;
 				}
-				msg_print(Ind, "\377yYou already have a slot-exclusive IDDC-mode character.");
+				msg_print(Ind, "\377yYou already have a slot-exclusive Descent-mode character.");
 #else /* new way: ANY character may be convert, already in town even */
 				byte w;
 
 				if ((p_ptr->max_exp || p_ptr->max_plv > 1) &&
 				    !in_irondeepdive(&p_ptr->wpos)) {
-					msg_print(Ind, "\377yYou must have zero experience points to be eligible to convert to IDDC!");
+					msg_print(Ind, "\377yYou must have zero experience points to be eligible to convert to Descent!");
 					s_printf("FAILED.\n");
 					return;
 				}
@@ -4872,7 +4872,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				p_ptr->mode |= MODE_NO_GHOST;
 				/* (get rid of his houses -- not needed though since you can't currently buy houses at level 1) */
 
-				msg_print(Ind, "\377BYour character has been converted to a slot-exclusive IDDC-character!");
+				msg_print(Ind, "\377BYour character has been converted to a slot-exclusive Descent-character!");
 				w = (p_ptr->total_winner ? 1 : 0) + (p_ptr->once_winner ? 2 : 0) + (p_ptr->iron_winner ? 4 : 0) + (p_ptr->iron_winner_ded ? 8 : 0);
 				verify_player(p_ptr->name, p_ptr->id, p_ptr->account, p_ptr->prace, p_ptr->pclass, p_ptr->mode, p_ptr->lev, 0, 0, 0, 0, 0, 0, p_ptr->wpos, p_ptr->houses_owned, w, 100);//assume NO ADMIN!
 
@@ -4956,7 +4956,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					msg_print(Ind, "\377o  /trait <colour>");
 					msg_print(Ind, "\377UWhere <colour> is one of these:");
 					msg_print(Ind, "\377o  blue, white, red, black, green, multi,");
-					msg_print(Ind, "\377o  bronze, silver, gold, law, chaos, balance.");
+					msg_print(Ind, "\377o  bronze, silver, gold, law, plasma, balance.");
 					msg_print(Ind, "\377UWARNING: Once you set a trait, it will be FINAL.");
 					msg_print(Ind, "\377UPlease check the guide (6.4) for trait details.");
 					msg_print(Ind, "\377U------------------------------------------------");
@@ -4994,7 +4994,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					msg_print(Ind, "\377o  /trait <initiation>");
 					msg_print(Ind, "\377UWhere <initiation> is one of these two:");
 					msg_print(Ind, "\377o  enlightened   - to become an angelic maia or");
-					msg_print(Ind, "\377o  corrupted     - to become a demonic maia.");
+					msg_print(Ind, "\377o  corrupted     - to become an Imperial maia.");
 					msg_print(Ind, "\377UWARNING: Once you set a trait, it will be FINAL.");
 					msg_print(Ind, "\377UPlease check the guide (6.2a) for trait details.");
 					msg_print(Ind, "\377U------------------------------------------------");
@@ -5037,7 +5037,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			bool town = FALSE, fallback = FALSE;
 
 			if (p_ptr->prace == RACE_VAMPIRE || !p_ptr->s_info[SKILL_MIMIC].value) {
-				msg_print(Ind, "You cannot use mimic powers.");
+				msg_print(Ind, "You cannot use infiltrator powers.");
 				return;
 			}
 
@@ -5047,18 +5047,18 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				return;
 			}
 			if (streq(token[1], "help")) {
-				msg_print(Ind, "Usage:     /arm [q][t]<mimic power slot (e..z)>");
+				msg_print(Ind, "Usage:     /arm [q][t]<infiltrator power slot (e..z)>");
 				msg_print(Ind, "           where 'q' = fallback to melee, 't' = 'in town only'.");
-				msg_print(Ind, "Set up a monster spell for auto-retaliation by specifying the spell slot letter.");
+				msg_print(Ind, "Set up a monster power for auto-retaliation by specifying the power slot letter.");
 				msg_print(Ind, "starting with e) up to 'z)', or '-' to disable. Optional prefix: 't'.");
-				msg_print(Ind, "Example:   /arm e        sets the first mimic power to auto-retaliate.");
-				msg_print(Ind, "Example:   /arm th       sets the fourth mimic power, but only when in town.");
-				msg_print(Ind, "Example:   /arm -        disables auto-retaliation with mimic powers.");
+				msg_print(Ind, "Example:   /arm e        sets the first infiltrator power to auto-retaliate.");
+				msg_print(Ind, "Example:   /arm th       sets the fourth infiltrator power, but only when in town.");
+				msg_print(Ind, "Example:   /arm -        disables auto-retaliation with infiltrator powers.");
 				return;
 			}
 
 			if (*p == '-') {
-				msg_print(Ind, "Mimic power auto-retaliation is now disabled.");
+				msg_print(Ind, "Infiltrator power auto-retaliation is now disabled.");
 				p_ptr->autoret_mu = 0x0;
 				return;
 			}
@@ -5082,7 +5082,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			}
 
 			if (*p < 'e' || *p > 'z') {
-				msg_print(Ind, "\377yMimic power must be within range 'e' to 'z'!");
+				msg_print(Ind, "\377yInfiltrator power must be within range 'e' to 'z'!");
 				return;
 			}
 
@@ -5112,7 +5112,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					p_ptr->s_info[SKILL_R_NETH].value < 1000 &&
 			    p_ptr->s_info[SKILL_R_CHAO].value < 1000 &&
 					p_ptr->s_info[SKILL_R_MANA].value < 1000) {
-				msg_print(Ind, "You cannot use runecraft.");
+				msg_print(Ind, "You cannot use explosives.");
 				return;
 			}
 
@@ -5125,16 +5125,16 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			if (streq(token[1], "help")) {
 				msg_print(Ind, "Usage:     /arr [q][t]<a-f><a-f><a-h><a-f>");
 				msg_print(Ind, "           where 'q' = fallback to melee, 't' = 'in town only'.");
-				msg_print(Ind, "Specify both runes, then mode and type, or just '-' to disable.");
-				msg_print(Ind, "Optional prefixe before the rune spell sequence: 't'.");
+				msg_print(Ind, "Specify both components, then mode and type, or just '-' to disable.");
+				msg_print(Ind, "Optional prefixe before the component power sequence: 't'.");
 				msg_print(Ind, "Example:   /arr aeda     auto-retaliate with a moderate fire bolt.");
 				msg_print(Ind, "Example:   /arr taeaa    moderate fire bolt, but 'in town only'.");
-				msg_print(Ind, "Example:   /arr -        disable any auto-retaliation with runes.");
+				msg_print(Ind, "Example:   /arr -        disable any auto-retaliation with components.");
 				return;
 			}
 
 			if (*p == '-') {
-				msg_print(Ind, "Runespell auto-retaliation is now disabled.");
+				msg_print(Ind, "Charge auto-retaliation is now disabled.");
 				p_ptr->autoret_mu = 0x0;
 				return;
 			}
@@ -5156,7 +5156,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 
 			// Compress runespell... - Kurzel
 			if (*p < 'a' || *p > 'f') {
-				msg_print(Ind, "\377yFirst rune must be within range 'a' to 'f'!");
+				msg_print(Ind, "\377yFirst component must be within range 'a' to 'f'!");
 				return;
 			} else {
 				r1 = (*p - 'a');
@@ -5164,7 +5164,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			}
 
 			if (*p < 'a' || *p > 'f') {
-				msg_print(Ind, "\377ySecond rune must be within range 'a' to 'f'!");
+				msg_print(Ind, "\377ySecond component must be within range 'a' to 'f'!");
 				return;
 			} else {
 				r2 = (*p - 'a');
@@ -5251,10 +5251,10 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 		} else if (prefix(messagelc, "/flash")) { //for before next client release, to make this already accessible
 			if (p_ptr->flash_self2 == FALSE) {
 				p_ptr->flash_self2 = TRUE;
-				msg_print(Ind, "Self-flashing on short-range teleportation is now ENABLED.");
+				msg_print(Ind, "Self-flashing on short-range transit is now ENABLED.");
 			} else {
 				p_ptr->flash_self2 = FALSE;
-				msg_print(Ind, "Self-flashing on short-range teleportation is now DISABLED.");
+				msg_print(Ind, "Self-flashing on short-range transit is now DISABLED.");
 			}
 			return;
 #endif
@@ -5345,8 +5345,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 		else if (prefix(messagelc, "/mpbar")) {
 			if (p_ptr->mana_bar) p_ptr->mana_bar = FALSE;
 			else p_ptr->mana_bar = TRUE;
-			if (p_ptr->mana_bar) msg_print(Ind, "Mana is now displayed as bar.");
-			else msg_print(Ind, "Mana is now displayed as label.");
+			if (p_ptr->mana_bar) msg_print(Ind, "Energy is now displayed as bar.");
+			else msg_print(Ind, "Energy is now displayed as label.");
 			p_ptr->redraw |= PR_MANA;
 			return;
 		}
@@ -5688,9 +5688,9 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			msg_print(Ind, " (a) \377aacid\377w   (c) \377ccold\377w   (e) \377eelectricity\377w  (f) \377ffire\377w   (p) \377ppoison\377w     (h) \377hhalf-multi");
 			msg_print(Ind, " (m) \377mmulti\377w  (L) \377Llight\377w  (A) \377Adarkness\377w     (S) \377Ssound\377w  (C) \377Cconfusion\377w  (H) \377Hshards");
 			msg_print(Ind, " (M) \377Mdisruption shield\377w (I) \377Iinvulnerability");
-			msg_print(Ind, " (N) \377Nmana\377w  (x) \377xnexus\377w   (n) \377nnether\377w (q) \377qinertia\377w  (T) \377Tdisenchantment\377w (F) \377Fforce");
+			msg_print(Ind, " (N) \377Nenergy\377w  (x) \377xpulse\377w   (n) \377nradiation\377w (q) \377qinertia\377w  (T) \377Tdisruptor fire\377w (F) \377Fforce");
 			msg_print(Ind, " (t) \377ttime\377w  (V) \377Vgravity\377w (i) \377iice\377w    (K) \377Kunbreath\377w (Q) \377Qdisintegration\377w (Y) \377Ywater");
-			msg_print(Ind, " (k) \377knuke\377w  (l) \377lplasma\377w  (P) \377Ppsi\377w    (j) \377jholy orb\377w (J) \377Jholy fire\377w      (X) \377Xhellfire");
+			msg_print(Ind, " (k) \377knuke\377w  (l) \377lplasma\377w  (P) \377Ppsi\377w    (j) \377jrighteous orb\377w (J) \377Jrighteous fire\377w      (X) \377Xbaradium fire");
 			msg_print(Ind, " (1) \3771havoc\377w (E) \377Emeteor\377w  (Z) \377Zember\377w  (z) \377zthunder\377w  (O) \377Odetonation\377w     (0) \3770starlight");
 			msg_print(Ind, " (2) \3772lamp light\377w (3) \3773shaded lamp\377w (4) \3774menu selector\377w (5) \3775palette test\377w (6) \3776marker");
 			msg_print(Ind, " (7) \3777blue selector (test-only)\377w  (8) \3778test light (same as fire)");
@@ -5837,7 +5837,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			if (!Admin_GetAccount(&acc, p_ptr->accountname)) return; //paranoia
 
 			n = player_id_list(&id_list, acc.id);
-			msg_format(Ind, "You have %d of a maximum of %d (%d + %d IDDC-only + %d PVP-only) character%s:", n, MAX_CHARS_PER_ACCOUNT + MAX_DED_IDDC_CHARS + MAX_DED_PVP_CHARS,
+			msg_format(Ind, "You have %d of a maximum of %d (%d + %d Descent-only + %d PVP-only) character%s:", n, MAX_CHARS_PER_ACCOUNT + MAX_DED_IDDC_CHARS + MAX_DED_PVP_CHARS,
 			    MAX_CHARS_PER_ACCOUNT, MAX_DED_IDDC_CHARS, MAX_DED_PVP_CHARS, n == 1 ? "" : "s");
 			/* Display all account characters here */
 			for (i = 0; i < n; i++) {
@@ -5856,7 +5856,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				    lookup_player_level(id_list[i]),
 				    special_prace_lookup[ptype & 0xff], class_info[ptype >> 8].title);
 
-				msg_format(Ind, "%-62s %-4s (%d,%d) %5dft", tmps, (tmpm & MODE_DED_IDDC) ? "IDDC" : ((tmpm & MODE_DED_PVP) ? "PVP" : ""),
+				msg_format(Ind, "%-62s %-4s (%d,%d) %5dft", tmps, (tmpm & MODE_DED_IDDC) ? "Descent" : ((tmpm & MODE_DED_PVP) ? "PVP" : ""),
 				    wpos.wx, wpos.wy, wpos.wz * 50);
 			}
 			msg_print(Ind, NULL); //clear topline
@@ -5905,7 +5905,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			char learnt = '@';
 
 			if (!get_skill(p_ptr, SKILL_MIMIC)) {
-				msg_print(Ind, "\377yYou cannot use mimicry.");
+				msg_print(Ind, "\377yYou cannot use holo-disguise.");
 				return;
 			}
 			if (tk && (k < 0 || k > 100)) {
@@ -5922,7 +5922,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				return;
 			} else if (p_ptr->admin_wiz) {
 				p_ptr->privileged = 3;
-				msg_print(Ind, "Relinquished admin (Wizard) status till next login or /ta usage.");
+				msg_print(Ind, "Relinquished admin (Force user) status till next login or /ta usage.");
 				p_ptr->admin_wiz = 0;
 				return;
 			}
@@ -5937,7 +5937,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					p_ptr->admin_dm = 1;
 					p_ptr->privileged = 0;
 				} else if (p_ptr->privileged == 3) {
-					msg_print(Ind, "Regained relinquished admin (Wizard) state.");
+					msg_print(Ind, "Regained relinquished admin (Force user) state.");
 					p_ptr->admin_wiz = 1;
 					p_ptr->privileged = 0;
 				} else msg_print(Ind, "No valid admin state remembered.");
@@ -6279,10 +6279,10 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 		} else if (prefix(messagelc, "/hlore")) { //for before next client release, to make this already accessible
 			if (p_ptr->hide_lore_paste == FALSE) {
 				p_ptr->hide_lore_paste = TRUE;
-				msg_print(Ind, "You will no longer see true artifact/monster lore pasted to public chat.");
+				msg_print(Ind, "You will no longer see true legendary item/monster lore pasted to public chat.");
 			} else {
 				p_ptr->hide_lore_paste = FALSE;
-				msg_print(Ind, "You will see true artifact/monster lore pasted to public chat.");
+				msg_print(Ind, "You will see true legendary item/monster lore pasted to public chat.");
 			}
 			return;
 		} else if (prefix(messagelc, "/instar")) { //for before next client release, to make this already accessible
@@ -7187,7 +7187,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			else if (prefix(messagelc, "/clear-narts") || prefix(messagelc, "/nacli")) {
 				wipe_o_list_nonarts(&wp);
 
-				msg_format(Ind, "\377rNon-artifact items on %s are cleared.", wpos_format(Ind, &wp));
+				msg_format(Ind, "\377rNon-legendary item items on %s are cleared.", wpos_format(Ind, &wp));
 				return;
 			}
 			else if (prefix(messagelc, "/cp")) {
@@ -7394,11 +7394,11 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					if (a_info[k].cur_num) {
 						a_info[k].cur_num = 0;
 						a_info[k].known = FALSE;
-						msg_format(Ind, "Artifact %d is now \377Gfindable\377w.", k);
+						msg_format(Ind, "Legendary item %d is now \377Gfindable\377w.", k);
 					} else {
 						a_info[k].cur_num = 1;
 						a_info[k].known = TRUE;
-						msg_format(Ind, "Artifact %d is now \377runfindable\377w.", k);
+						msg_format(Ind, "Legendary item %d is now \377runfindable\377w.", k);
 						a_info[k].carrier = 0; /* don't accidentally claim it's carried by a 'dead player' */
 					}
 				}
@@ -7411,7 +7411,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						a_info[i].known = TRUE;
 						count++;
 					}
-					msg_format(Ind, "%d 'found but unknown' artifacts are set as '\377Gknown\377w'.", count);
+					msg_format(Ind, "%d 'found but unknown' legendary items are set as '\377Gknown\377w'.", count);
 				} else if (tk > 0 && prefix(token[1], "fix")) {
 					int count = 0;
 
@@ -7421,7 +7421,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						a_info[i].cur_num = 0;
 						count++;
 					}
-					msg_format(Ind, "%d 'found but unknown' artifacts are set as '\377rfindable\377w'.", count);
+					msg_format(Ind, "%d 'found but unknown' legendary items are set as '\377rfindable\377w'.", count);
 				} else if (tk > 0 && prefix(token[1], "hack")) {
 					int count = 0;
 
@@ -7431,7 +7431,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						a_info[i].known = TRUE;
 						count++;
 					}
-					msg_format(Ind, "%d 'found but unknown' artifacts are set as '\377yknown\377w'.", count);
+					msg_format(Ind, "%d 'found but unknown' legendary items are set as '\377yknown\377w'.", count);
 				}
 //				else if (tk > 0 && strchr(token[1],'*'))
 				else if (tk > 0 && prefix(token[1], "reset!")) {
@@ -7439,13 +7439,13 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						a_info[i].cur_num = 0;
 						a_info[i].known = FALSE;
 					}
-					msg_print(Ind, "All the artifacts are \377Gfindable\377w!");
+					msg_print(Ind, "All the legendary items are \377Gfindable\377w!");
 				} else if (tk > 0 && prefix(token[1], "ban!")) {
 					for (i = 0; i < MAX_A_IDX ; i++) {
 						a_info[i].cur_num = 1;
 						a_info[i].known = TRUE;
 					}
-					msg_print(Ind, "All the artifacts are \377runfindable\377w!");
+					msg_print(Ind, "All the legendary items are \377runfindable\377w!");
 				} else msg_print(Ind, "Usage: /sartifact (No. | (show | fix | reset! | ban!)");
 				return;
 			}
@@ -7704,7 +7704,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					msg_print(Ind, "\377oUsage:    /nwish [[<#skip>]:][#amount ][\\<prefix-ego>\\]<item name>[\\<postfix-ego>] [+<bpval>][^<pval>]");
 					msg_print(Ind, "\377oExample:  /nwish 1:3 probing");
 					msg_print(Ind, "\377oExample:  /nwish :4 fire");
-					msg_print(Ind, "\377oExample:  /nwish 2 elven\\hard lea\\resis");
+					msg_print(Ind, "\377oExample:  /nwish 2 Togruta\\hard lea\\resis");
 					return;
 				}
 
@@ -7891,7 +7891,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				WIPE(o_ptr, object_type);
 
 				if (!tk) {
-					msg_print(Ind, "\377oUsage:    /awish [<#skip>:]<artifact name>");
+					msg_print(Ind, "\377oUsage:    /awish [<#skip>:]<legendary item name>");
 					msg_print(Ind, "\377oExample:  /awish 1:Dungeon Master");
 					return;
 				}
@@ -7922,7 +7922,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					break;
 				}
 				if (i == max_a_idx) {
-					msg_print(Ind, "\377yArtifact not found.");
+					msg_print(Ind, "\377yLegendary item not found.");
 					return;
 				}
 
@@ -7982,7 +7982,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				WIPE(o_ptr, object_type);
 
 				if (!tk) {
-					msg_print(Ind, "\377oUsage:    /swish [<#skip>:][#amount ]<spell name>");
+					msg_print(Ind, "\377oUsage:    /swish [<#skip>:][#amount ]<power name>");
 					msg_print(Ind, "\377oExample:  /swish 1:3 manathrust");
 					return;
 				}
@@ -8085,7 +8085,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					}
 				}
 				if (i == max_spells && extra == -1) {
-					msg_print(Ind, "Spell or prayer not found.");
+					msg_print(Ind, "Power not found.");
 					return;
 				}
 				/* success */
@@ -8209,7 +8209,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				return;
 			}
 			else if (prefix(messagelc, "/lr")) { /* lite room, no damage, but can wake up. */
-				msg_print(Ind, "You are surrounded by a globe of light.");
+				msg_print(Ind, "You are covered by a globe of light.");
 				lite_room(Ind, &p_ptr->wpos, p_ptr->py, p_ptr->px);
 				return;
 			}
@@ -8222,7 +8222,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				if (tk) admin_outfit(Ind, k);
 				//else admin_outfit(Ind, -1);
 				else {
-					msg_print(Ind, "usage: /eq (realm no.)");
+					msg_print(Ind, "usage: /eq (territory no.)");
 					msg_print(Ind, "    Mage(0) Pray(1) sorc(2) fight(3) shad(4) hunt(5) psi(6) None(else)");
 				}
 				p_ptr->au = 50000000;
@@ -8446,11 +8446,11 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			else if (prefix(messagelc, "/noarts")) {
 				if (tk) {
 					if (!strcmp(token[1], "on")) {
-						msg_print(Ind, "artifact generation is now supressed");
+						msg_print(Ind, "legendary item generation is now supressed");
 						cfg.arts_disabled = TRUE;
 						return;
 					} else if (!strcmp(token[1], "off")) {
-						msg_print(Ind, "artifact generation is now back to normal");
+						msg_print(Ind, "legendary item generation is now back to normal");
 						cfg.arts_disabled = FALSE;
 						return;
 					} else {
@@ -8458,8 +8458,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						return;
 					}
 				}
-				if (cfg.arts_disabled) msg_print(Ind, "artifact generation is currently supressed");
-				else msg_print(Ind, "artifact generation is currently allowed");
+				if (cfg.arts_disabled) msg_print(Ind, "legendary item generation is currently supressed");
+				else msg_print(Ind, "legendary item generation is currently allowed");
 				return;
 			}
 #if 0 //not implemented
@@ -9238,8 +9238,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				int th ,td ,ta; //for retaining jewelry properties in case they get inverted by cursing
 
 				if (tk < 1 || tk > 6) {
-					msg_print(Ind, "\377oUsage: /reart <slot> [+<min pval>] [<min artifact power>] [D<dam>] [A] [R|G] [C|H]");
-					msg_print(Ind, "A: No-AM, R: No Aggr, G: Must aggravate, C: No curse, H: must be heavily curse.");
+					msg_print(Ind, "\377oUsage: /reart <slot> [+<min pval>] [<min legendary item power>] [D<dam>] [A] [R|G] [C|H]");
+					msg_print(Ind, "A: No-AM, R: No Aggr, G: Must aggravate, C: No sabotage, H: must be heavily sabotage.");
 					return;
 				}
 
@@ -9251,7 +9251,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						msg_print(Ind, "\377oIt's a static art. Aborting.");
 						return;
 					} else {
-						msg_print(Ind, "\377oNot a randart - turning it into one.");
+						msg_print(Ind, "\377oNot a custom legendary item - turning it into one.");
 						o_ptr->name1 = ART_RANDART;
 					}
 				}
@@ -9285,15 +9285,15 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				if (min_todam > -999)
 					msg_format(Ind, "\377w +%d todam.", min_todam);
 				if (no_am)
-					msg_print(Ind, "\377w no Anti-Magic Shell.");
+					msg_print(Ind, "\377w no Force resistance shell.");
 				if (no_aggr)
 					msg_print(Ind, "\377w no AGGRAVATE.");
 				if (aggr)
 					msg_print(Ind, "\377w must AGGRAVATE.");
 				if (no_curse)
-					msg_print(Ind, "\377w no curse.");
+					msg_print(Ind, "\377w no sabotage.");
 				if (heavy_curse)
-					msg_print(Ind, "\377D Must be heavily curse.");
+					msg_print(Ind, "\377D Must be heavily sabotage.");
 
 				th = o_ptr->to_h; td = o_ptr->to_d; ta = o_ptr->to_a; //for jewelry
 #if 0/*no good because on cursing, the stats aren't just inverted but also modified!*/
@@ -9315,7 +9315,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						/* If not, wipe seed. No randart today */
 						o_ptr->name1 = 0;
 						o_ptr->name3 = 0L;
-						msg_print(Ind, "Randart creation failed..");
+						msg_print(Ind, "Custom legendary item creation failed..");
 						return;
 					}
 					o_ptr->timeout = 0;
@@ -9342,7 +9342,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					break;
 				}
 				if (!tries) msg_format(Ind, "Re-rolling failed (out of tries (10000))!");
-				else msg_format(Ind, "Re-rolled randart in inventory slot %d (Tries: %d).", k, 10000 + 1 - tries);
+				else msg_format(Ind, "Re-rolled custom legendary item in inventory slot %d (Tries: %d).", k, 10000 + 1 - tries);
 				if (o_ptr->tval == TV_RING || o_ptr->tval == TV_AMULET) {
 					o_ptr->to_a = ta;
 					o_ptr->to_d = td;
@@ -9365,7 +9365,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						msg_print(Ind, "\377oIt's a static art. Aborting.");
 						return;
 					} else {
-						msg_print(Ind, "\377oNot a randart - turning it into one.");
+						msg_print(Ind, "\377oNot a custom legendary item - turning it into one.");
 						o_ptr->name1 = ART_RANDART;
 					}
 				}
@@ -9380,7 +9380,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						/* If not, wipe seed. No randart today */
 						o_ptr->name1 = 0;
 						o_ptr->name3 = 0L;
-						msg_print(Ind, "Randart creation failed..");
+						msg_print(Ind, "Custom legendary item creation failed..");
 						return;
 					}
 					o_ptr->timeout = 0;
@@ -9396,7 +9396,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					tries++;
 				}
 				if (!tries) msg_format(Ind, "Re-rolling failed, %d tries.", tries);
-				else msg_format(Ind, "Re-rolled randart in inventory slot %d (Tries: %d).", k, tries);
+				else msg_format(Ind, "Re-rolled custom legendary item in inventory slot %d (Tries: %d).", k, tries);
 
 				o_ptr->ident |= ID_MENTAL; /* *id*ed */
 				p_ptr->window |= (PW_INVEN | PW_EQUIP | PW_PLAYER);
@@ -9591,9 +9591,9 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				}
 				j = name_lookup_loose(Ind, message3, FALSE, TRUE, FALSE);
 				if (!j) return;
-				msg_format(Ind, "Current houses/castles for %s: %d/%d", Players[j]->name, Players[j]->houses_owned, Players[j]->castles_owned);
+				msg_format(Ind, "Current houses/mansions for %s: %d/%d", Players[j]->name, Players[j]->houses_owned, Players[j]->castles_owned);
 				lua_count_houses(j);
-				msg_format(Ind, "Counted houses/castles for %s: %d/%d", Players[j]->name, Players[j]->houses_owned, Players[j]->castles_owned);
+				msg_format(Ind, "Counted houses/mansions for %s: %d/%d", Players[j]->name, Players[j]->houses_owned, Players[j]->castles_owned);
 				return;
 			}
 			/* fix insane hit dice of a golem manually - gotta solve the bug really */
@@ -9869,7 +9869,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				if (!p) return;
 
 				teleport_player_force(p, 100);
-				msg_print(Ind, "Teleported that player.");
+				msg_print(Ind, "Moved that player.");
 				return;
 			}
 			/* Teleport a player to a target */
@@ -9934,7 +9934,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 
 				handle_stuff(p);
 
-				msg_print(Ind, "Teleported that player.");
+				msg_print(Ind, "Moved that player.");
 				return;
 			}
 			/* Teleport a player to us - even if in different world sector */
@@ -9970,13 +9970,13 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						q_ptr->recall_pos.wz = p_ptr->wpos.wz;
 						if (!q_ptr->recall_pos.wz) q_ptr->new_level_method = LEVEL_OUTSIDE_RAND;
 						else q_ptr->new_level_method = LEVEL_RAND;
-						recall_player(p, "\377yA magical gust of wind lifts you up and carries you away!");
+						recall_player(p, "\377yA strange gust of wind lifts you up and carries you away!");
 						process_player_change_wpos(p);
 					}
 
 					teleport_player_to(p, p_ptr->py, p_ptr->px, TRUE);
 
-					msg_print(Ind, "Teleported that player.");
+					msg_print(Ind, "Moved that player.");
 				} else {
 					if (!inarea(&q_ptr->wpos, &p_ptr->wpos)) {
 						p_ptr->recall_pos.wx = q_ptr->wpos.wx;
@@ -9984,13 +9984,13 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						p_ptr->recall_pos.wz = q_ptr->wpos.wz;
 						if (!p_ptr->recall_pos.wz) p_ptr->new_level_method = LEVEL_OUTSIDE_RAND;
 						else p_ptr->new_level_method = LEVEL_RAND;
-						recall_player(Ind, "\377yA magical gust of wind lifts you up and carries you away!");
+						recall_player(Ind, "\377yA strange gust of wind lifts you up and carries you away!");
 						process_player_change_wpos(Ind);
 					}
 
 					teleport_player_to(Ind, q_ptr->py, q_ptr->px, TRUE);
 
-					msg_print(Ind, "Teleported to that player.");
+					msg_print(Ind, "Moved to that player.");
 				}
 				return;
 			}
@@ -10118,8 +10118,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				}
 
 				i = atoi(token[1]);
-				if (erase_or_locate_artifact(i, erase)) msg_format(Ind, "Artifact has been successfully %s.", erase ? "erased" : "located");
-				else msg_print(Ind, "That artifact is nowhere to be found!");
+				if (erase_or_locate_artifact(i, erase)) msg_format(Ind, "Legendary item has been successfully %s.", erase ? "erased" : "located");
+				else msg_print(Ind, "That legendary item is nowhere to be found!");
 				return;
 			}
 			else if (prefix(messagelc, "/debug-store")) {
@@ -11058,7 +11058,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				}
 				j = name_lookup_loose(Ind, message3, FALSE, FALSE, FALSE);
 				if (!j) return;
-				msg_print(j, "\377GYou have been rewarded by the gods!");
+				msg_print(j, "\377GYou have been rewarded by the Hutts!");
 
 //				create_reward(j, o_ptr, 1, 100, TRUE, TRUE, make_resf(Players[j]) | RESF_NOHIDSM, 5000);
 				give_reward(j, RESF_LOW2, NULL, 0, 100);
@@ -11335,12 +11335,12 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				object_desc(Ind, o_name, o_ptr, TRUE, 0);
 				msg_format(Ind, "Overview for item %s in slot %d:",
 				    o_name, k);
-				msg_format(Ind, "Flag cost: %d; for artifact: %d.",
+				msg_format(Ind, "Flag cost: %d; for legendary item: %d.",
 				    flag_cost(o_ptr, o_ptr->pval), artifact_flag_cost(o_ptr, o_ptr->pval));
 				msg_format(Ind, "Your value: %" PRId64 ".", object_value(Ind, o_ptr));
-				msg_format(Ind, "Your real value: %" PRId64 "; for artifact: " PRId64 ".",
+				msg_format(Ind, "Your real value: %" PRId64 "; for legendary item: " PRId64 ".",
 				    object_value_real(Ind, o_ptr), artifact_value_real(Ind, o_ptr));
-				msg_format(Ind, "Full real value: %" PRId64 "; for artifact: " PRId64 ".",
+				msg_format(Ind, "Full real value: %" PRId64 "; for legendary item: " PRId64 ".",
 				    object_value_real(0, o_ptr), artifact_value_real(0, o_ptr));
 				msg_format(Ind, "Discount %d; aware? %d; known? %d; broken? %d.",
 				    o_ptr->discount, object_aware_p(Ind, o_ptr), object_known_p(Ind, o_ptr), broken_p(o_ptr));
@@ -11393,7 +11393,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				/* skip true arts to prevent duplicates */
 				if (true_artifact_p(o_ptr)) {
 					if (!multiple_artifact_p(o_ptr)) {
-						msg_print(Ind, "Skipping true artifact.");
+						msg_print(Ind, "Skipping true legendary item.");
 						return;
 					}
 					handle_art_inum(o_ptr->name1);
@@ -11973,7 +11973,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					return;
 				}
 				if (o_ptr->name1 != ART_RANDART) {
-					msg_print(Ind, "\377oNot a randart. Aborting.");
+					msg_print(Ind, "\377oNot a custom legendary item. Aborting.");
 					return;
 				}
 
@@ -11989,7 +11989,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						/* If not, wipe seed. No randart today */
 						o_ptr->name1 = 0;
 						o_ptr->name3 = 0L;
-						msg_print(Ind, "Randart creation failed.");
+						msg_print(Ind, "Custom legendary item creation failed.");
 						return;
 					}
 					o_ptr->timeout = 0;
@@ -12047,7 +12047,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				    (a_ptr->flags3 & TR3_NO_MAGIC) ||
 				    (a_ptr->flags3 & TR3_AGGRAVATE)
 				    );
-				msg_format(Ind, "Re-rolled randart %d times.", tries);
+				msg_format(Ind, "Re-rolled custom legendary item %d times.", tries);
 				s_printf("MADART: Re-rolled randart %d times.\n", tries);
 
 				o_ptr->ident |= ID_MENTAL; /* *id*ed */
@@ -12071,7 +12071,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					return;
 				}
 				if (o_ptr->name1 != ART_RANDART) {
-					msg_print(Ind, "\377oNot a randart. Aborting.");
+					msg_print(Ind, "\377oNot a custom legendary item. Aborting.");
 					return;
 				}
 				msg_print(Ind, "Measuring...");
@@ -12086,7 +12086,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						/* If not, wipe seed. No randart today */
 						o_ptr->name1 = 0;
 						o_ptr->name3 = 0L;
-						msg_print(Ind, "Randart creation failed.");
+						msg_print(Ind, "Custom legendary item creation failed.");
 						return;
 					}
 					o_ptr->timeout = 0;
@@ -12404,7 +12404,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				}
 				/* Rebuild legends log file */
 				reverse_lines(path, path_rev);
-				msg_print(Ind, "Ironman Deep Dive Challenge records have been reset!");
+				msg_print(Ind, "Endless Descent records have been reset!");
 				return;
 			}
 			/* list statics; unstatic all empty, static (not stale) floors if parm is given */
@@ -12896,7 +12896,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 #endif
 			/* transport admin to Valinor */
 			else if (prefix(messagelc, "/tovalinor")) {
-				msg_print(Ind, "Initiating passage to Valinor.");
+				msg_print(Ind, "Initiating passage to Coruscant.");
 				p_ptr->auto_transport = AT_VALINOR;
 				return;
 			}
@@ -13104,7 +13104,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						msg_print(Ind, "\377oIt's a static art. Aborting.");
 						return;
 					} else {
-						msg_print(Ind, "\377oNot a randart - turning it into one.");
+						msg_print(Ind, "\377oNot a custom legendary item - turning it into one.");
 						o_ptr->name1 = ART_RANDART;
 					}
 				}
@@ -13118,7 +13118,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						/* If not, wipe seed. No randart today */
 						o_ptr->name1 = 0;
 						o_ptr->name3 = 0L;
-						msg_print(Ind, "Randart creation failed.");
+						msg_print(Ind, "Custom legendary item creation failed.");
 						return;
 					}
 					apply_magic(&p_ptr->wpos, o_ptr, p_ptr->lev, FALSE, FALSE, FALSE, FALSE, RESF_FORCERANDART | RESF_NOTRUEART);
@@ -14505,7 +14505,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					p_ptr->recall_pos.wz = h_ptr->wpos.wz;
 					if (!p_ptr->recall_pos.wz) p_ptr->new_level_method = LEVEL_OUTSIDE_RAND;
 					else p_ptr->new_level_method = LEVEL_RAND;
-					recall_player(Ind, "\377yA magical gust of wind lifts you up and carries you away!");
+					recall_player(Ind, "\377yA strange gust of wind lifts you up and carries you away!");
 					process_player_change_wpos(Ind);
 				}
 
@@ -14817,7 +14817,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					q_ptr->recall_pos = tpos;
 					if (!q_ptr->recall_pos.wz) q_ptr->new_level_method = LEVEL_OUTSIDE_RAND;
 					else q_ptr->new_level_method = LEVEL_RAND;
-					recall_player(p, "\377yA magical gust of wind lifts you up and carries you away!");
+					recall_player(p, "\377yA strange gust of wind lifts you up and carries you away!");
 					process_player_change_wpos(p);
 					return;
 				}
@@ -14922,7 +14922,7 @@ static void do_slash_brief_help(int Ind) {
 #else
 #endif
 	msg_print(Ind, "Common commands: \377yex fe rec fill cough afk page note undoskills t ut dis bug rfe\377w."); //xo,que,ic,ig,shout,seen,time,tym,tip,s,me
-	msg_print(Ind, " Press '\377y?\377w' key to see a list of command keys. Press \377y~g\377w for the TomeNET Guide.");
+	msg_print(Ind, " Press '\377y?\377w' key to see a list of command keys. Press \377y~g\377w for the StarNET Guide.");
 }
 
 

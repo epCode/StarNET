@@ -903,7 +903,7 @@ static bool questor_monster(int q_idx, qi_questor *q_questor, int questor_idx) {
 		if (c_ptr->m_idx < 0) {
 			p_ptr->new_level_method = LEVEL_RAND;
 			p_ptr->recall_pos = BREE_WPOS;
-			recall_player(Ind, "A strange force teleports you far away.");
+			recall_player(Ind, "A strange force moves you far away.");
 		}
 	} else if (c_ptr->m_idx > 0) {
 		/* is it ANOTHER questor? uhoh */
@@ -5222,7 +5222,7 @@ static void quest_goal_check_reward(int pInd, int q_idx) {
 	if (pInd && q_ptr->individual) {
 		if (r_obj == 1) msg_print(pInd, "You have received an item.");
 		else if (r_obj) msg_format(pInd, "You have received %d items.", r_obj);
-		if (r_gold) msg_format(pInd, "You have received %d gold piece%s.", r_gold, r_gold == 1 ? "" : "s");
+		if (r_gold) msg_format(pInd, "You have received %d credits%s.", r_gold, r_gold == 1 ? "" : "s");
 		if (r_exp) msg_format(pInd, "You have received %d experience point%s.", r_exp, r_exp == 1 ? "" : "s");
 #ifdef USE_SOUND_2010
 		if (r_obj || r_gold || r_exp) sound(pInd, "success", NULL, SFX_TYPE_MISC, FALSE);
@@ -5241,7 +5241,7 @@ static void quest_goal_check_reward(int pInd, int q_idx) {
 
 		if (r_obj == 1) msg_print(i, "You have received an item.");
 		else if (r_obj) msg_format(i, "You have received %d items.", r_obj);
-		if (r_gold) msg_format(i, "You have received %d gold piece%s.", r_gold, r_gold == 1 ? "" : "s");
+		if (r_gold) msg_format(i, "You have received %d credits%s.", r_gold, r_gold == 1 ? "" : "s");
 		if (r_exp) msg_format(i, "You have received %d experience point%s.", r_exp, r_exp == 1 ? "" : "s");
 
 #ifdef USE_SOUND_2010

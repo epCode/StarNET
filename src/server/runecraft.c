@@ -29,7 +29,7 @@ bool rune_enchant(int Ind, int item) {
 
 	/* Not worn? */
 	if (item < INVEN_WIELD || item >= SUBINVEN_INVEN_MUL) {
-		msg_print(Ind, "You must be wearing that to attune the rune."); //yo
+		msg_print(Ind, "You must be wearing that to attune the component."); //yo
 		return(FALSE);
 	}
 
@@ -37,7 +37,7 @@ bool rune_enchant(int Ind, int item) {
 
 	/* Artifact? */
 	if (o_ptr->name1) {
-		msg_print(Ind, "The artifact is unaffected by your attempts!");
+		msg_print(Ind, "The legendary item is unaffected by your attempts!");
 		return(FALSE);
 	}
 

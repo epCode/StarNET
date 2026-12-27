@@ -1448,7 +1448,7 @@ void cmd_drop_gold(void) {
 
 	/* Get how much */
 	inkey_letter_all = TRUE;
-	amt = c_get_quantity("How much gold ('a' or spacebar for all)? ", 1, -1);
+	amt = c_get_quantity("How many credits ('a' or spacebar for all)? ", 1, -1);
 
 	/* Send it */
 	if (amt) Send_drop_gold(amt);
@@ -1758,15 +1758,15 @@ void cmd_quaff(void) {
 	int item;
 
 	item_tester_hook = item_tester_quaffable;
-	get_item_hook_find_obj_what = "Potion name? ";
+	get_item_hook_find_obj_what = "Stim name? ";
 	get_item_extra_hook = get_item_hook_find_obj;
 
 #ifdef ENABLE_SUBINVEN
-	if (!c_get_item(&item, "Quaff which potion? ", (USE_INVEN | USE_EXTRA | NO_FAIL_MSG | USE_SUBINVEN))) {
+	if (!c_get_item(&item, "Inject which stim? ", (USE_INVEN | USE_EXTRA | NO_FAIL_MSG | USE_SUBINVEN))) {
 #else
-	if (!c_get_item(&item, "Quaff which potion? ", (USE_INVEN | USE_EXTRA | NO_FAIL_MSG))) {
+	if (!c_get_item(&item, "Inject which stim? ", (USE_INVEN | USE_EXTRA | NO_FAIL_MSG))) {
 #endif
-		if (item == -2) c_msg_print("You don't have any potions.");
+		if (item == -2) c_msg_print("You don't have any stims.");
 		return;
 	}
 
@@ -1786,11 +1786,11 @@ void cmd_read_scroll(void) {
 	int item;
 
 	item_tester_hook = item_tester_readable;
-	get_item_hook_find_obj_what = "Scroll name? ";
+	get_item_hook_find_obj_what = "Datachip name? ";
 	get_item_extra_hook = get_item_hook_find_obj;
 
-	if (!c_get_item(&item, "Read which scroll? ", (USE_INVEN | USE_EXTRA | NO_FAIL_MSG))) {
-		if (item == -2) c_msg_print("You don't have any scrolls.");
+	if (!c_get_item(&item, "Read which datachip? ", (USE_INVEN | USE_EXTRA | NO_FAIL_MSG))) {
+		if (item == -2) c_msg_print("You don't have any datachips.");
 		return;
 	}
 
@@ -1802,12 +1802,12 @@ void cmd_aim_wand(void) {
 	int item, dir;
 
 	item_tester_tval = TV_WAND;
-	get_item_hook_find_obj_what = "Wand name? ";
+	get_item_hook_find_obj_what = "Emitter name? ";
 	get_item_extra_hook = get_item_hook_find_obj;
 
-	if (!c_get_item(&item, "Aim which wand? ", (USE_INVEN | USE_EXTRA | CHECK_CHARGED | NO_FAIL_MSG
+	if (!c_get_item(&item, "Aim which emitter? ", (USE_INVEN | USE_EXTRA | CHECK_CHARGED | NO_FAIL_MSG
 	    | USE_EQUIP))) { //WIELD_DEVICES
-		if (item == -2) c_msg_print("You don't have any wands.");
+		if (item == -2) c_msg_print("You don't have any emitters.");
 		return;
 	}
 
@@ -1821,17 +1821,17 @@ void cmd_use_staff(void) {
 	int item;
 
 	item_tester_tval = TV_STAFF;
-	get_item_hook_find_obj_what = "Staff name? ";
+	get_item_hook_find_obj_what = "Field generator name? ";
 	get_item_extra_hook = get_item_hook_find_obj;
 
 #ifdef ENABLE_SUBINVEN
-	if (!c_get_item(&item, "Use which staff? ", (USE_INVEN | USE_EXTRA | CHECK_CHARGED | NO_FAIL_MSG | USE_SUBINVEN
+	if (!c_get_item(&item, "Use which field generator? ", (USE_INVEN | USE_EXTRA | CHECK_CHARGED | NO_FAIL_MSG | USE_SUBINVEN
 	    | USE_EQUIP))) { //WIELD_DEVICES
 #else
-	if (!c_get_item(&item, "Use which staff? ", (USE_INVEN | USE_EXTRA | CHECK_CHARGED | NO_FAIL_MSG
+	if (!c_get_item(&item, "Use which field generator? ", (USE_INVEN | USE_EXTRA | CHECK_CHARGED | NO_FAIL_MSG
 	    | USE_EQUIP))) { //WIELD_DEVICES
 #endif
-		if (item == -2) c_msg_print("You don't have any staves.");
+		if (item == -2) c_msg_print("You don't have any field generators.");
 		return;
 	}
 
@@ -1843,17 +1843,17 @@ void cmd_zap_rod(void) {
 	int item, dir;
 
 	item_tester_tval = TV_ROD;
-	get_item_hook_find_obj_what = "Rod name? ";
+	get_item_hook_find_obj_what = "Module name? ";
 	get_item_extra_hook = get_item_hook_find_obj;
 
 #ifdef ENABLE_SUBINVEN
-	if (!c_get_item(&item, "Zap which rod? ", (USE_INVEN | USE_EXTRA | CHECK_CHARGED | NO_FAIL_MSG | USE_SUBINVEN
+	if (!c_get_item(&item, "Zap which module? ", (USE_INVEN | USE_EXTRA | CHECK_CHARGED | NO_FAIL_MSG | USE_SUBINVEN
 	    | USE_EQUIP))) { //WIELD_DEVICES
 #else
-	if (!c_get_item(&item, "Zap which rod? ", (USE_INVEN | USE_EXTRA | CHECK_CHARGED | NO_FAIL_MSG
+	if (!c_get_item(&item, "Zap which module? ", (USE_INVEN | USE_EXTRA | CHECK_CHARGED | NO_FAIL_MSG
 	    | USE_EQUIP))) { //WIELD_DEVICES
 #endif
-		if (item == -2) c_msg_print("You don't have any rods.");
+		if (item == -2) c_msg_print("You don't have any modules.");
 		return;
 	}
 #ifdef ENABLE_SUBINVEN
@@ -1893,8 +1893,8 @@ void cmd_refill(void) {
 	get_item_extra_hook = get_item_hook_find_obj;
 	if (inventory[INVEN_LITE].sval == SV_LITE_TORCH || inventory[INVEN_LITE].sval == SV_LITE_TORCH_EVER) { /* @Everburning: Might be ego 'of Fading' */
 		item_tester_hook = item_tester_torch_fuel;
-		get_item_hook_find_obj_what = "Torch? ";
-		if (!c_get_item(&item, "Refill with which torch? ", (USE_INVEN | USE_EXTRA))) return;
+		get_item_hook_find_obj_what = "Glow module? ";
+		if (!c_get_item(&item, "Refill with which glow rod? ", (USE_INVEN | USE_EXTRA))) return;
 	} else { /* Assume lantern */
 		item_tester_hook = item_tester_lantern_fuel;
 		get_item_hook_find_obj_what = "Light source/oil? ";
@@ -2252,7 +2252,7 @@ void cmd_character(void) {
 			case 0: cmd_the_guide(3, 0, "body mod"); break;
 			case 1: cmd_the_guide(3, 0, (char*)race_info[race].title); break;
 			case 2: cmd_the_guide(3, 0, (char*)class_info[class].title); break;
-			case 3: cmd_the_guide(3, 0, "mimicry details"); break;
+			case 3: cmd_the_guide(3, 0, "holo-disguise details"); break;
 			case 4: cmd_the_guide(3, 0, (char*)trait_info[trait].title); break;
 			case 5: cmd_the_guide(3, 0, "character modes"); break;
 
@@ -2271,7 +2271,7 @@ void cmd_character(void) {
 			case 16: cmd_the_guide(3, 0, "PERCEPTION$$"); break;
 			case 17: cmd_the_guide(3, 0, "SEARCHING$$"); break;
 			case 18: cmd_the_guide(3, 0, "DISARMING$$"); break;
-			case 19: cmd_the_guide(3, 0, "MAGIC DEVICE$$"); break;
+			case 19: cmd_the_guide(3, 0, "GADGET$$"); break;
 
 			case 20: cmd_the_guide(3, 0, "BLOWS/ROUND$$"); break;
 			case 21: cmd_the_guide(3, 0, "SHOTS/ROUND$$"); break;
@@ -2438,25 +2438,25 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 	/* empty file? */
 	if (guide_lastline == -1) {
 		if (guide_errno <= 0) {
-			c_message_add("\377yThe file TomeNET-Guide.txt seems to be empty.");
-			c_message_add("\377y Try updating it via =U or the TomeNET-Updater or download it manually.");
+			c_message_add("\377yThe file StarNET-Guide.txt seems to be empty.");
+			c_message_add("\377y Try updating it via =U or the StarNET-Updater or download it manually.");
 		} else {
 			if (guide_errno == ENOENT) {
-				c_msg_format("\377yThe file TomeNET-Guide.txt wasn't found in your TomeNET folder.");
-				c_message_add("\377y Try updating it via =U or the TomeNET-Updater or download it manually.");
-			} else c_msg_format("\377yThe file TomeNET-Guide.txt couldn't be opened from your TomeNET folder (%d).", guide_errno);
+				c_msg_format("\377yThe file StarNET-Guide.txt wasn't found in your TomeNET folder.");
+				c_message_add("\377y Try updating it via =U or the StarNET-Updater or download it manually.");
+			} else c_msg_format("\377yThe file StarNET-Guide.txt couldn't be opened from your TomeNET folder (%d).", guide_errno);
 		}
 		return;
 	}
 
 #ifndef BUFFER_GUIDE
-	path_build(path, 1024, "", "TomeNET-Guide.txt");
+	path_build(path, 1024, "", "StarNET-Guide.txt");
 	errno = 0;
 	fff = my_fopen(path, "r");
 	/* mysteriously can't open file anymore? */
 	if (!fff) {
-		c_msg_format("\377yThe file TomeNET-Guide.txt was not found in your TomeNET folder anymore (%d).", errno);
-		if (errno == ENOENT) c_message_add("\377y Try updating it via =U or the TomeNET-Updater or download it manually.");
+		c_msg_format("\377yThe file StarNET-Guide.txt was not found in your TomeNET folder anymore (%d).", errno);
+		if (errno == ENOENT) c_message_add("\377y Try updating it via =U or the StarNET-Updater or download it manually.");
 		return;
 	}
 #endif
@@ -2540,7 +2540,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 		else if (((!strcasecmp(buf, "form") || !strcasecmp(buf, "forms")) && p_ptr->pclass == CLASS_DRUID)||
 		    (my_strcasestr(buf, "form") && my_strcasestr(buf, "druid"))) {
 			init_search_type = 3;
-			strcpy(init_search_string, "Druid forms");
+			strcpy(init_search_string, "Beast trainer forms");
 		}
 		/* race / class stats tables */
 		else if (my_strcasestr(buf, "race") && my_strcasestr(buf, "tab")) {
@@ -2595,9 +2595,9 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 		else if (!strcasecmp(buf, "team") || !strcasecmp(buf, "iron team") || !strcasecmp(buf, "ironteam")) strcpy(init_search_string, "teams");
 		else if (!strcasecmp(buf, "guild")) strcpy(init_search_string, "guilds");
 		else if (!strcasecmp(buf, "party")) strcpy(init_search_string, "parties");
-		else if (my_strcasestr(buf, "magical") && my_strcasestr(buf, "dev")) strcpy(init_search_string, "magic devices"); //NOT -> magic device (skill name)
+		else if (my_strcasestr(buf, "magical") && my_strcasestr(buf, "dev")) strcpy(init_search_string, "gadgets"); //NOT -> magic device (skill name)
 		else if ((my_strcasestr(buf, "die") || my_strcasestr(buf, "dice")) && my_strcasestr(buf, "hp")) strcpy(init_search_string, "hp die");
-		else if (!strcasecmp(buf, "death") || !strcasecmp(buf, "dead")) strcpy(init_search_string, "Death, Ghosts"); //chapter (3.11) about when you died
+		else if (!strcasecmp(buf, "death") || !strcasecmp(buf, "dead")) strcpy(init_search_string, "Death, Med drones"); //chapter (3.11) about when you died
 		else if (!strcasecmp("rescue", buf)) strcpy(init_search_string, "Getting Help");
 		else if (!strcasecmp("mirror", buf)) strcpy(init_search_string, "The Mirror");
 		else if (!strcasecmp("change fate", buf)) strcpy(init_search_string, "The Mirror");
@@ -2612,7 +2612,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 			strcpy(init_search_string, "goal");
 		else if (!strcasecmp("OoD", buf)) strcpy(init_search_string, "OOD  "); //uh hacky: avoid overlap with OOD_xx flag
 		else if ((cp = my_strcasestr(buf, "town")) && (cp2 = my_strcasestr(buf, "dun")) && cp < cp2) strcpy(init_search_string, "town dungeons");
-		else if ((cp = my_strcasestr(buf, "town")) && (cp2 = my_strcasestr(buf, "dun")) && cp > cp2) strcpy(init_search_string, "IDDC");// dungeon towns
+		else if ((cp = my_strcasestr(buf, "town")) && (cp2 = my_strcasestr(buf, "dun")) && cp > cp2) strcpy(init_search_string, "Descent");// dungeon towns
 		else if (my_strcasestr(buf, "dun") && my_strcasestr(buf, "list")) strcpy(init_search_string, "Dungeon"); //which in turn gets expanded to "Dungeon         " sth. instead of chapter "Dungeons"
 		else if (my_strcasestr(buf, "death") && my_strcasestr(buf, "msg")) strcpy(init_search_string, "death messages");
 		else if (!strcasecmp("speed", buf)) strcpy(init_search_string, "time"); //for now redirect 'speed' to chapter about in-game time systems
@@ -2632,7 +2632,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 			 if (my_strcasestr(buf, "lev")) strcpy(init_search_string, "Technique levels");
 			 else if (my_strcasestr(buf, "fight") || my_strcasestr(buf, "melee")) strcpy(init_search_string, "Fighting techniques");
 			 else if (my_strcasestr(buf, "shoot") || my_strcasestr(buf, "range") || my_strcasestr(buf, "firing")) strcpy(init_search_string, "Shooting techniques");
-			 else if (my_strcasestr(buf, "rogue")) strcpy(init_search_string, "Rogue-specific fighting techniques");
+			 else if (my_strcasestr(buf, "rogue")) strcpy(init_search_string, "Smuggler-specific fighting techniques");
 			 else if (my_strcasestr(buf, "other")) strcpy(init_search_string, "Other fighting techniques");
 			 else init_search_type = old;
 		}
@@ -2655,9 +2655,9 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 		else if (!strcasecmp(buf, "slays") || !strcasecmp(buf, "brands") || !strcasecmp(buf, "brand")) strcpy(init_search_string, "slay"); //will actually invoke "Slaying vs brands"
 		else if ((my_strcasestr(buf, "wield") && my_strcasestr(buf, "book")) || (my_strcasestr(buf, "quirk") && my_strcasestr(buf, "book"))
 		    || (my_strcasestr(buf, "wield") && my_strcasestr(buf, "spell")) || (my_strcasestr(buf, "quirk") && my_strcasestr(buf, "spell")))
-			strcpy(init_search_string, "Wielding a spell book");
+			strcpy(init_search_string, "Wielding a holocron");
 		else if ((my_strcasestr(buf, "wield") && my_strcasestr(buf, "dev")) || (my_strcasestr(buf, "quirk") && my_strcasestr(buf, "dev")))
-			strcpy(init_search_string, "Wielding a magic device");
+			strcpy(init_search_string, "Wielding a gadget");
 		else if (my_strcasestr(buf, "wield") && my_strcasestr(buf, "quirk")) strcpy(init_search_string, "Quirk: Wield");
 		else if (!strcasecmp("autostow", buf)) strcpy(init_search_string, "auto-stow");
 		else if (!strcasecmp("stow", buf)) strcpy(init_search_string, " stow");//'hack': prevent matching 'auto-stow', which comes first in text -_-
@@ -3693,17 +3693,17 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 				/* Ethereal/magic/silver ammo */
 				if (my_strcasestr("amm", buf)) {
 					if (my_strcasestr(buf, "mag")) {
-						strcpy(buf, "MAGIC AMMUNITION");
+						strcpy(buf, "SPECIAL POWER PACKS");
 						fallback = TRUE;
 						fallback_uppercase = 4;
 						continue;
 					} else if (my_strcasestr(buf, "sil")) {
-						strcpy(buf, "SILVER AMMUNITION");
+						strcpy(buf, "SILVER POWER PACKS");
 						fallback = TRUE;
 						fallback_uppercase = 4;
 						continue;
 					} else if (my_strcasestr(buf, "eth")) {
-						strcpy(buf, "ETHEREAL AMMUNITION");
+						strcpy(buf, "ETHEREAL POWER PACKS");
 						fallback = TRUE;
 						fallback_uppercase = 4;
 						continue;
@@ -3746,7 +3746,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 				/* There is no Black Breath chapter but it is explained fully in the chapter containing Nazgul info */
 				if ((my_strcasestr(buf, "black") == buf && my_strcasestr(buf, "brea")) || !strcasecmp(buf, "bb")) strcpy(buf, "nazgul");
 
-				if (my_strcasestr(buf, "art") && my_strcasestr(buf, "cre")) strcpy(buf, "Artifact creation");
+				if (my_strcasestr(buf, "art") && my_strcasestr(buf, "cre")) strcpy(buf, "Legendary item creation");
 
 				/* The chapter explaining 'stats' is actually titled 'Attributes' */
 				if (!strcasecmp(buf, "stats") || !strcasecmp(buf, "stat")) strcpy(buf, "Attributes");
@@ -3820,7 +3820,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 				    || my_strcasestr(buf, "Paths")
 				    || my_strcasestr(buf, "Path of ")
 				    || !strcasecmp(buf, "potd")) {
-					strcpy(chapter, "Minas Anor  ");
+					strcpy(chapter, "Mos Eisley  ");
 					continue;
 				}
 				if (my_strcasestr(buf, "Loth")
@@ -3839,11 +3839,11 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 					continue;
 				}
 				if (my_strcasestr(buf, "Mandos") || my_strcasestr(buf, "Halls") || !strcasecmp(buf, "hom")) {
-					strcpy(chapter, "The Halls of Mandos   ");
+					strcpy(chapter, "The Old Arena   ");
 					continue;
 				}
 				if ((my_strcasestr(buf, "Orc") && my_strcasestr(buf, "Cav")) || !strcasecmp(buf, "oc")) {
-					strcpy(chapter, "The Orc Cave   ");
+					strcpy(chapter, "The Tusken Cave   ");
 					continue;
 				}
 				if (my_strcasestr(buf, "Mirk") || !strcasecmp(buf, "mw")) {
@@ -3895,7 +3895,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 					continue;
 				}
 				if (my_strcasestr(buf, "Illu") || my_strcasestr(buf, "Cast") || !strcasecmp(buf, "ic")) {
-					strcpy(chapter, "The Illusory Castle   ");
+					strcpy(chapter, "The Illusory Mansion   ");
 					continue;
 				}
 				find = 0;
@@ -3919,7 +3919,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 				    || (my_strcasestr(buf, "Doom")
 				    && !my_strcasestr(buf, "Doome")) //don't confuse with Doomed Grounds spell
 				    || !strcasecmp(buf, "mtd")) { //note: TSLoM has been filtered out before us already
-					strcpy(chapter, "Mount Doom   ");
+					strcpy(chapter, "Jabba's Palace   ");
 					continue;
 				}
 				if ((my_strcasestr(buf, "Clou") && my_strcasestr(buf, "Pla")) || !strcasecmp(buf, "cp")) {
@@ -3927,7 +3927,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 					continue;
 				}
 				if ((my_strcasestr(buf, "Neth") && my_strcasestr(buf, "Rea")) || !strcasecmp(buf, "nr")) {
-					strcpy(chapter, "Nether Realm   ");
+					strcpy(chapter, "Death Star   ");
 					continue;
 				}
 
@@ -3936,8 +3936,8 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 				if (my_strcasestr(buf, "Deep")) find++;
 				if (my_strcasestr(buf, "Dive")) find++;
 				if (my_strcasestr(buf, "Chal")) find++;
-				if (!strcasecmp(buf, "IDDC") || !strcasecmp(buf, "Ironman Deep Dive Challenge") || find >= 2) {
-					strcpy(chapter, "Ironman Deep Dive Challenge (IDDC)");
+				if (!strcasecmp(buf, "Descent") || !strcasecmp(buf, "Endless Descent") || find >= 2) {
+					strcpy(chapter, "Endless Descent (Descent)");
 					continue;
 				}
 				if ((!strcasecmp(buf, "HT") || !strcasecmp(buf, "HL") || my_strcasestr(buf, "Highla") || my_strcasestr(buf, "Tourn"))
@@ -3963,7 +3963,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 					continue;
 				}
 				if ((my_strcasestr(buf, "Co") && my_strcasestr(buf, "Pr"))) { //^
-					strcpy(chapter, "- Corrupted Priest");
+					strcpy(chapter, "- Corrupted Medic");
 					continue;
 				}
 				if (!strcasecmp(buf, "XO") || !strcasecmp(buf, "Extermination Orders")
@@ -4663,7 +4663,7 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 			Term_putstr( 0, i++, -1, TERM_WHITE, " 'c' / 'C'      : Chapter Search. A special search that skips most basic text");
 			Term_putstr( 0, i++, -1, TERM_WHITE, "                  to only match specific topics and keywords. 'C' is like '/?'");
 			Term_putstr( 0, i++, -1, TERM_WHITE, "                  command, encompassing more. Use 'c' for race, classe, skill,");
-			Term_putstr( 0, i++, -1, TERM_WHITE, "                  spell, school, technique, dungeon, bosses, events, lineage,");
+			Term_putstr( 0, i++, -1, TERM_WHITE, "                  power, school, technique, dungeon, bosses, events, lineage,");
 			Term_putstr( 0, i++, -1, TERM_WHITE, "                  depths, stair types, or actual chapter titles or indices.");
 			Term_putstr( 0, i++, -1, TERM_WHITE, " '#'            : Jump to a specific line number.");
 #ifdef GUIDE_BOOKMARKS
@@ -4800,7 +4800,7 @@ void browse_local_file(const char* angband_path, char* fname, int remembrance_in
 	if (!fff) {
 		if (errno == ENOENT) {
 			c_msg_format("\377yThe file %s wasn't found in your lib/game folder.", fname);
-			c_message_add("\377y Try updating with the TomeNET-Updater or download it manually.");
+			c_message_add("\377y Try updating with the StarNET-Updater or download it manually.");
 		} else c_msg_format("\377yThe file %s couldn't be opened from your lib/game folder (%d).", fname, errno);
 		return;
 	}
@@ -4817,7 +4817,7 @@ void browse_local_file(const char* angband_path, char* fname, int remembrance_in
 	if (file_lastline[remembrance_index] == -1) {
 		if (errno <= 0) {
 			c_msg_format("\377yThe file %s seems to be empty.", fname);
-			c_message_add("\377y Try updating with the TomeNET-Updater or download it manually.");
+			c_message_add("\377y Try updating with the StarNET-Updater or download it manually.");
 		} else c_msg_format("\377yThe file %s couldn't be opened from your lib/game folder (%d).", fname, errno);
 		return;
 	}
@@ -5816,12 +5816,12 @@ static void artifact_lore(void) {
     s[0] = '\0';
     while (TRUE) {
 	Term_clear();
-	Term_putstr(2,  2, -1, TERM_WHITE, "Enter (partial) artifact name to refine the search:");
+	Term_putstr(2,  2, -1, TERM_WHITE, "Enter (partial) legendary item name to refine the search:");
 	//Term_putstr(2,  3, -1, TERM_WHITE, "Press ENTER to display lore about the selected artifact.");
-	Term_putstr(2,  3, -1, TERM_WHITE, "Note that some rings and amulets have a random colour and are just \377sgrey\377w here.");
+	Term_putstr(2,  3, -1, TERM_WHITE, "Note that some cuffs and pendants have a random colour and are just \377sgrey\377w here.");
 
 	while (TRUE) {
-		Term_putstr(5,  0, -1, TERM_L_UMBER, "*** Artifact Lore ***");
+		Term_putstr(5,  0, -1, TERM_L_UMBER, "*** Legendary item Lore ***");
 		Term_putstr(54,  2, -1, TERM_WHITE, "                                ");
 		Term_putstr(54,  2, -1, TERM_L_GREEN, s);
 
@@ -6089,7 +6089,7 @@ static void artifact_lore(void) {
 			/* specialty: allow chatting from within here */
 			if (c == ':') {
 				cmd_message();
-				Term_putstr(5,  0, -1, TERM_L_UMBER, "*** Artifact Lore ***");
+				Term_putstr(5,  0, -1, TERM_L_UMBER, "*** Legendary item Lore ***");
 			}
 			if (c == KTRL('T')) {
 				/* Take a screenshot */
@@ -6101,7 +6101,7 @@ static void artifact_lore(void) {
 				usleep(2000000);
 #endif
 				Term_putstr(0,  0, -1, TERM_L_UMBER, "                                                  ");
-				Term_putstr(5,  0, -1, TERM_L_UMBER, "*** Artifact Lore ***");
+				Term_putstr(5,  0, -1, TERM_L_UMBER, "*** Legendary item Lore ***");
 				/* hack: hide cursor */
 				Term->scr->cx = Term->wid;
 				Term->scr->cu = 1;
@@ -6110,11 +6110,11 @@ static void artifact_lore(void) {
 			/* allow copying the artifact details into an item inscription ;) */
 			if (c == '{') {
 				cmd_inscribe(USE_INVEN | USE_EQUIP);
-				Term_putstr(5,  0, -1, TERM_L_UMBER, "*** Artifact Lore ***");
+				Term_putstr(5,  0, -1, TERM_L_UMBER, "*** Legendary item Lore ***");
 			}
 			if (c == '}') {
 				cmd_uninscribe(USE_INVEN | USE_EQUIP);
-				Term_putstr(5,  0, -1, TERM_L_UMBER, "*** Artifact Lore ***");
+				Term_putstr(5,  0, -1, TERM_L_UMBER, "*** Legendary item Lore ***");
 			}
 
 			if (c == '\e' || c == '\b') break;
@@ -7404,12 +7404,12 @@ void cmd_check_misc(void) {
 			row = 1;
 			redraw = FALSE;
 
-			Term_putstr( 5, row + 0, -1, TERM_WHITE, "(\377y1\377w) Artifacts found");
+			Term_putstr( 5, row + 0, -1, TERM_WHITE, "(\377y1\377w) Legendary items found");
 			Term_putstr( 5, row + 1, -1, TERM_WHITE, "(\377y2\377w) Monsters killed/learnt");
 			Term_putstr( 5, row + 2, -1, TERM_WHITE, "(\377y3\377w) Unique monsters");
 			Term_putstr( 5, row + 3, -1, TERM_WHITE, "(\377y4\377w) Objects");
 			Term_putstr( 5, row + 4, -1, TERM_WHITE, "(\377y5\377w) Traps");
-			Term_putstr(40, row + 0, -1, TERM_WHITE, "(\377y6\377w) Artifact lore");
+			Term_putstr(40, row + 0, -1, TERM_WHITE, "(\377y6\377w) Legendary item lore");
 			Term_putstr(40, row + 1, -1, TERM_WHITE, "(\377y7\377w) Monster lore");
 			Term_putstr(40, row + 2, -1, TERM_WHITE, "(\377y8\377w) Recall depths and towns");
 			Term_putstr(40, row + 3, -1, TERM_WHITE, "(\377y9\377w) Houses");
@@ -7444,7 +7444,7 @@ void cmd_check_misc(void) {
 			Term_putstr(40, row + 2, -1, TERM_WHITE, "(\377UP\377w) Open Player Stores page");
 			/* URLs */
 			row += 3;
-			Term_putstr( 5, row + 0, -1, TERM_WHITE, "(\377UW\377w) Open TomeNET website");
+			Term_putstr( 5, row + 0, -1, TERM_WHITE, "(\377UW\377w) Open StarNET website");
 			Term_putstr(40, row + 0, -1, TERM_WHITE, "(\377UR\377w) Open Mikael's monster search");
 			Term_putstr( 5, row + 1, -1, TERM_WHITE, "(\377UG\377w) Open git repository site");
 			Term_putstr(40, row + 1, -1, TERM_WHITE, "(\377UL\377w) Open oook.cz ladder site");
@@ -8227,7 +8227,7 @@ static void cmd_guild_options() {
 			Term_putstr(5, 4, -1, TERM_WHITE,  format("adders     : %s", guild.flags & GFLG_ALLOW_ADDERS ? "\377GYES" : "\377rno "));
 			Term_putstr(5, 5, -1, TERM_L_WHITE,       "    Allows players designated via /guild_adder command to add others.");
 			Term_putstr(5, 6, -1, TERM_WHITE,  format("autoreadd  : %s", guild.flags & GFLG_AUTO_READD ? "\377GYES" : "\377rno "));
-			Term_putstr(5, 7, -1, TERM_L_WHITE,      "    If a guild mate ghost-dies then the next character he logs on with");
+			Term_putstr(5, 7, -1, TERM_L_WHITE,      "    If a guild mate med drone-dies then the next character he logs on with");
 			Term_putstr(5, 8, -1, TERM_L_WHITE,      "    - if it is newly created - is automatically added to the guild again.");
 			Term_putstr(5, 9, -1, TERM_WHITE, format("minlev     : \377%c%d   ", guild.minlev <= 1 ? 'w' : (guild.minlev <= 10 ? 'G' : (guild.minlev < 20 ? 'g' :
 			    (guild.minlev < 30 ? 'y' : (guild.minlev < 40 ? 'o' : (guild.minlev <= 50 ? 'r' : 'v'))))), guild.minlev));
@@ -8657,7 +8657,7 @@ void cmd_browse(int item) {
 
 void cmd_ghost(void) {
 	if (p_ptr->ghost) do_ghost();
-	else c_msg_print("You are not undead.");
+	else c_msg_print("You are not droids.");
 }
 
 #if 0 /* done by cmd_telekinesis */
@@ -8753,7 +8753,7 @@ static void cmd_house_chmod(int dir) {
 	if (get_check2("Restrict access to race?", FALSE)) mod |= ACF_RACE;
 	if (get_check2("Restrict access to winners?", FALSE)) mod |= ACF_WINNER;
 	if (get_check2("Restrict access to fallen winners?", FALSE)) mod |= ACF_FALLENWINNER;
-	if (get_check2("Restrict access to no-ghost players?", FALSE)) mod |= ACF_NOGHOST;
+	if (get_check2("Restrict access to no-med drone players?", FALSE)) mod |= ACF_NOGHOST;
 	minlev = c_get_quantity("Minimum level: ", 127, -1);
 	if (minlev > 1) mod |= ACF_LEVEL;
 	buf[0] = 'M';
@@ -8775,10 +8775,10 @@ static void cmd_house_paint(int dir) {
 	int item;
 
 	item_tester_hook = item_tester_quaffable;
-	get_item_hook_find_obj_what = "Potion name? ";
+	get_item_hook_find_obj_what = "Stim name? ";
 	get_item_extra_hook = get_item_hook_find_obj;
-	if (!c_get_item(&item, "Use which potion for colouring? ", (USE_INVEN | USE_EXTRA | NO_FAIL_MSG))) {
-		if (item == -2) c_msg_print("You need a potion to extract the colour from!");
+	if (!c_get_item(&item, "Use which stim for colouring? ", (USE_INVEN | USE_EXTRA | NO_FAIL_MSG))) {
+		if (item == -2) c_msg_print("You need a stim to extract the colour from!");
 		return;
 	}
 
@@ -9427,14 +9427,14 @@ static char *cmd_master_aux_summon_orcs(void) {
 		buf[0] = '\0';
 
 		/* Describe */
-		Term_putstr(0, 2, -1, TERM_WHITE, "Summon which orcs?");
+		Term_putstr(0, 2, -1, TERM_WHITE, "Summon which Tuskens?");
 
 		/* Selections */
 		Term_putstr(5, 4, -1, TERM_WHITE, "(1) Snagas");
-		Term_putstr(5, 5, -1, TERM_WHITE, "(2) Cave Orcs");
-		Term_putstr(5, 6, -1, TERM_WHITE, "(3) Hill Orcs");
-		Term_putstr(5, 7, -1, TERM_WHITE, "(4) Black Orcs");
-		Term_putstr(5, 8, -1, TERM_WHITE, "(5) Half-Orcs");
+		Term_putstr(5, 5, -1, TERM_WHITE, "(2) Cave Tuskens");
+		Term_putstr(5, 6, -1, TERM_WHITE, "(3) Hill Tuskens");
+		Term_putstr(5, 7, -1, TERM_WHITE, "(4) Black Tuskens");
+		Term_putstr(5, 8, -1, TERM_WHITE, "(5) Half-Tuskens");
 		Term_putstr(5, 9, -1, TERM_WHITE, "(6) Uruks");
 		Term_putstr(5, 10, -1, TERM_WHITE, "(7) Random");
 
@@ -9459,9 +9459,9 @@ static char *cmd_master_aux_summon_orcs(void) {
 			xhtml_screenshot("screenshot????", 2);
 			break;
 		case '1': strcpy(buf, "Snaga"); break;
-		case '2': strcpy(buf, "Cave orc"); break;
-		case '3': strcpy(buf, "Hill orc"); break;
-		case '4': strcpy(buf, "Black orc"); break;
+		case '2': strcpy(buf, "Cave Tusken"); break;
+		case '3': strcpy(buf, "Hill Tusken"); break;
+		case '4': strcpy(buf, "Black Tusken"); break;
 		case '5': strcpy(buf, "Half-orc"); break;
 		case '6': strcpy(buf, "Uruk"); break;
 		case '7': strcpy(buf, "random"); break;
@@ -9502,20 +9502,20 @@ static char *cmd_master_aux_summon_undead_low(void) {
 		buf[0] = '\0';
 
 		/* Describe */
-		Term_putstr(0, 2, -1, TERM_WHITE, "Summon which low undead?");
+		Term_putstr(0, 2, -1, TERM_WHITE, "Summon which low droids?");
 
 		/* Selections */
 		Term_putstr(5, 4, -1, TERM_WHITE, "(1) Poltergeist");
-		Term_putstr(5, 5, -1, TERM_WHITE, "(2) Green glutton ghost");
-		Term_putstr(5, 6, -1, TERM_WHITE, "(3) Lost soul");
-		Term_putstr(5, 7, -1, TERM_WHITE, "(4) Skeleton kobold");
-		Term_putstr(5, 8, -1, TERM_WHITE, "(5) Skeleton orc");
+		Term_putstr(5, 5, -1, TERM_WHITE, "(2) Green glutton med drone");
+		Term_putstr(5, 6, -1, TERM_WHITE, "(3) Lost mind");
+		Term_putstr(5, 7, -1, TERM_WHITE, "(4) Skeleton Jawa");
+		Term_putstr(5, 8, -1, TERM_WHITE, "(5) Skeleton Tusken");
 		Term_putstr(5, 9, -1, TERM_WHITE, "(6) Skeleton human");
-		Term_putstr(5, 10, -1, TERM_WHITE, "(7) Zombified orc");
+		Term_putstr(5, 10, -1, TERM_WHITE, "(7) Zombified Tusken");
 		Term_putstr(5, 11, -1, TERM_WHITE, "(8) Zombified human");
-		Term_putstr(5, 12, -1, TERM_WHITE, "(9) Mummified orc");
-		Term_putstr(5, 13, -1, TERM_WHITE, "(a) Moaning spirit");
-		Term_putstr(5, 14, -1, TERM_WHITE, "(b) Vampire bat");
+		Term_putstr(5, 12, -1, TERM_WHITE, "(9) Mummified Tusken");
+		Term_putstr(5, 13, -1, TERM_WHITE, "(a) Moaning drone");
+		Term_putstr(5, 14, -1, TERM_WHITE, "(b) Hunter droid bat");
 		Term_putstr(5, 15, -1, TERM_WHITE, "(c) Random");
 
 		/* Prompt */
@@ -9539,16 +9539,16 @@ static char *cmd_master_aux_summon_undead_low(void) {
 			xhtml_screenshot("screenshot????", 2);
 			break;
 		case '1': strcpy(buf, "Poltergeist"); break;
-		case '2': strcpy(buf, "Green glutton ghost"); break;
-		case '3': strcpy(buf, "Loust soul"); break;
-		case '4': strcpy(buf, "Skeleton kobold"); break;
-		case '5': strcpy(buf, "Skeleton orc"); break;
+		case '2': strcpy(buf, "Green glutton med drone"); break;
+		case '3': strcpy(buf, "Loust mind"); break;
+		case '4': strcpy(buf, "Skeleton Jawa"); break;
+		case '5': strcpy(buf, "Skeleton Tusken"); break;
 		case '6': strcpy(buf, "Skeleton human"); break;
-		case '7': strcpy(buf, "Zombified orc"); break;
+		case '7': strcpy(buf, "Zombified Tusken"); break;
 		case '8': strcpy(buf, "Zombified human"); break;
-		case '9': strcpy(buf, "Mummified orc"); break;
-		case 'a': strcpy(buf, "Moaning spirit"); break;
-		case 'b': strcpy(buf, "Vampire bat"); break;
+		case '9': strcpy(buf, "Mummified Tusken"); break;
+		case 'a': strcpy(buf, "Moaning drone"); break;
+		case 'b': strcpy(buf, "Hunter droid bat"); break;
 		case 'c': strcpy(buf, "random"); break;
 
 		default : bell(); break;
@@ -9589,19 +9589,19 @@ static char *cmd_master_aux_summon_undead_high(void) {
 		buf[0] = '\0';
 
 		/* Describe */
-		Term_putstr(0, 2, -1, TERM_WHITE, "Summon which high undead?");
+		Term_putstr(0, 2, -1, TERM_WHITE, "Summon which high droids?");
 
 		/* Selections */
-		Term_putstr(5, 4, -1, TERM_WHITE, "(1) Vampire");
-		Term_putstr(5, 5, -1, TERM_WHITE, "(2) Giant Skeleton troll");
+		Term_putstr(5, 4, -1, TERM_WHITE, "(1) Hunter droid");
+		Term_putstr(5, 5, -1, TERM_WHITE, "(2) Giant Skeleton Gamorrean");
 		Term_putstr(5, 6, -1, TERM_WHITE, "(3) Lich");
-		Term_putstr(5, 7, -1, TERM_WHITE, "(4) Master vampire");
+		Term_putstr(5, 7, -1, TERM_WHITE, "(4) Master hunter droid");
 		Term_putstr(5, 8, -1, TERM_WHITE, "(5) Dread");
-		Term_putstr(5, 9, -1, TERM_WHITE, "(6) Nether wraith");
+		Term_putstr(5, 9, -1, TERM_WHITE, "(6) Radiation wraith");
 		Term_putstr(5, 10, -1, TERM_WHITE, "(7) Night mare");
-		Term_putstr(5, 11, -1, TERM_WHITE, "(8) Vampire lord");
+		Term_putstr(5, 11, -1, TERM_WHITE, "(8) Hunter droid lord");
 		Term_putstr(5, 12, -1, TERM_WHITE, "(9) Archpriest");
-		Term_putstr(5, 13, -1, TERM_WHITE, "(a) Undead beholder");
+		Term_putstr(5, 13, -1, TERM_WHITE, "(a) Droids beholder");
 		Term_putstr(5, 14, -1, TERM_WHITE, "(b) Dreadmaster");
 		Term_putstr(5, 15, -1, TERM_WHITE, "(c) Nightwing");
 		Term_putstr(5, 16, -1, TERM_WHITE, "(d) Nightcrawler");
@@ -9628,15 +9628,15 @@ static char *cmd_master_aux_summon_undead_high(void) {
 			xhtml_screenshot("screenshot????", 2);
 			break;
 		case '1': strcpy(buf, "Vampire"); break;
-		case '2': strcpy(buf, "Giant skeleton troll"); break;
+		case '2': strcpy(buf, "Giant skeleton Gamorrean"); break;
 		case '3': strcpy(buf, "Lich"); break;
-		case '4': strcpy(buf, "Master vampire"); break;
+		case '4': strcpy(buf, "Master hunter droid"); break;
 		case '5': strcpy(buf, "Dread"); break;
-		case '6': strcpy(buf, "Nether wraith"); break;
+		case '6': strcpy(buf, "Radiation wraith"); break;
 		case '7': strcpy(buf, "Night mare"); break;
-		case '8': strcpy(buf, "Vampire lord"); break;
+		case '8': strcpy(buf, "Hunter droid lord"); break;
 		case '9': strcpy(buf, "Archpriest"); break;
-		case 'a': strcpy(buf, "Undead beholder"); break;
+		case 'a': strcpy(buf, "Droids beholder"); break;
 		case 'b': strcpy(buf, "Dreadmaster"); break;
 		case 'c': strcpy(buf, "Nightwing"); break;
 		case 'd': strcpy(buf, "Nightcrawler"); break;
@@ -9682,9 +9682,9 @@ static void cmd_master_aux_summon(void) {
 		Term_putstr(0, 2, -1, TERM_WHITE, "Summon...");
 
 		/* Selections */
-		Term_putstr(5, 4, -1, TERM_WHITE, "(1) Orcs");
-		Term_putstr(5, 5, -1, TERM_WHITE, "(2) Low Undead");
-		Term_putstr(5, 6, -1, TERM_WHITE, "(3) High Undead");
+		Term_putstr(5, 4, -1, TERM_WHITE, "(1) Tuskens");
+		Term_putstr(5, 5, -1, TERM_WHITE, "(2) Low Droids");
+		Term_putstr(5, 6, -1, TERM_WHITE, "(3) High Droids");
 		Term_putstr(5, 7, -1, TERM_WHITE, "(4) Depth");
 		Term_putstr(5, 8, -1, TERM_WHITE, "(5) Specific");
 		Term_putstr(5, 9, -1, TERM_WHITE, "(6) Obliteration");
@@ -9916,7 +9916,7 @@ static bool cmd_master_aux_player() {
 			break;
 		case '3':
 			buf[0] = 'k';
-			get_string("Enter player name (prefix with '!' for no-ghost kill): ", &buf[1], 15);
+			get_string("Enter player name (prefix with '!' for no-med drone kill): ", &buf[1], 15);
 			break;
 		case '4':
 			buf[0] = 'S';
@@ -10022,7 +10022,7 @@ static void cmd_master_aux_system() {
 	while (i != ESCAPE) {
 		Term_clear();
 		Term_putstr(0, 2, -1, TERM_BLUE, "System commands");
-		Term_putstr(5, 4, -1, TERM_WHITE, "(1) View tomenet.log");
+		Term_putstr(5, 4, -1, TERM_WHITE, "(1) View StarNET.log");
 		Term_putstr(5, 7, -1, TERM_WHITE, "(e) Execute script command");
 		Term_putstr(5, 8, -1, TERM_WHITE, "(u) Upload script file");
 		Term_putstr(5, 9, -1, TERM_WHITE, "(c) Execute local script command");

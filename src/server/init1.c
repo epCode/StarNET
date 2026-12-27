@@ -4743,7 +4743,7 @@ errr init_r_info_txt(FILE *fp, char *buf) {
 	r_head->text_size += 64;
 
 	/* Hack -- Default name/text for the ghost */
-	strcpy(r_name + r_ptr->name, "Nobody, the Undefined Ghost");
+	strcpy(r_name + r_ptr->name, "Nobody, the Undefined Med drone");
 	strcpy(r_text + r_ptr->text, "It seems strangely familiar...");
 
 	/* Hack -- set the char/attr info */

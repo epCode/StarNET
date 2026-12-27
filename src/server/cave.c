@@ -697,7 +697,7 @@ void check_Pumpkin(void) {
 				if (is_admin(p_ptr)) continue;
 				if (inarea(&p_ptr->wpos, wpos) &&
 				    (p_ptr->max_lev > HALLOWEEN_MAX_PLEV)) {
-					sprintf(msg, "\377oA ghostly force drives you out of this dungeon!");
+					sprintf(msg, "\377oA cloaked force drives you out of this dungeon!");
 					/* log */
 					s_printf("HALLOWEEN: Recalled>%d: %s\n", HALLOWEEN_MAX_PLEV, p_ptr->name);
 					/* get him out of here */
@@ -808,7 +808,7 @@ void check_Morgoth(int Ind) {
 						l_ptr->flags1 &= ~LF1_NO_GHOST;
 
 						/* notifications */
-						sprintf(msg, "\377sMorgoth, Lord of Darkness summons Sauron, the Sorcerer, and teleports out!");
+						sprintf(msg, "\377sJabba the Hutt calls Boba Fett, and moves out!");
 						for (i = 1; i <= NumPlayers; i++) {
 							if (Players[i]->conn == NOT_CONNECTED) continue;
 							/* Player on Morgy depth? */
@@ -848,7 +848,7 @@ void check_Morgoth(int Ind) {
 						/* log */
 						s_printf("Morgoth recalled MODE_PVP %s\n", p_ptr->name);
 					} else {
-						sprintf(msg, "\377sYou hear Sauron's laughter as his spell drives you out of the dungeon!");
+						sprintf(msg, "\377sYou hear Boba Fett's laughter as his power drives you out of the dungeon!");
 						/* log */
 						s_printf("Morgoth recalled Sauron-misser %s\n", p_ptr->name);
 					}
@@ -862,7 +862,7 @@ void check_Morgoth(int Ind) {
 
 				/* Teleport Morgoth out, since no other players are affected */
 				} else {
-					sprintf(msg, "\377sMorgoth, Lord of Darkness teleports to a different dungeon floor!");
+					sprintf(msg, "\377sJabba the Hutt moves to a different dungeon floor!");
 					for (i = 1; i <= NumPlayers; i++) {
 						if (Players[i]->conn == NOT_CONNECTED) continue;
 						/* Player on Morgy depth? */

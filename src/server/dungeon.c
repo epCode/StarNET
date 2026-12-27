@@ -664,7 +664,7 @@ static void sense_inventory(int Ind) {
 
 		if (!p_ptr->warning_id && (streq(feel, "good") || streq(feel, "excellent") || streq(feel, "special"))) {
 			msg_print(Ind, "\374\377yHINT: If you sense that an unknown item you found is 'good' or even better, make");
-			msg_print(Ind, "\374\377y      sure to identify it, eg with a \377oScroll of Identify\377y from the alchemist shop!");
+			msg_print(Ind, "\374\377y      sure to identify it, eg with a \377oDatachip of Identify\377y from the chemist shop!");
 			s_printf("warning_id: %s\n", p_ptr->name);
 			p_ptr->warning_id = 1;
 		}
@@ -2884,7 +2884,7 @@ static void process_world_player(int Ind) {
 	 */
 	/* Probably better done in process_player_end?	- Jir - */
 	if (!(turn % (cfg.fps * 50)) && p_ptr->black_breath) {
-		msg_print(Ind, "\377WThe Black Breath saps your soul!");
+		msg_print(Ind, "\377WThe Wasting sickness saps your mind!");
 
 		/* alert to the neighbors also */
 		msg_format_near(Ind, "\377WA dark aura seems to surround %s!", p_ptr->name);
@@ -3960,7 +3960,7 @@ static void process_player_begin(int Ind) {
 		zcave[20][0].feat = FEAT_GLIT_WATER;
 		zcave[20][65].feat = FEAT_GLIT_WATER;
 		/* Some lil hacks */
-		msg_format(Ind, "\377%cYou enter the shores of Valinor..", COLOUR_DUNGEON);
+		msg_format(Ind, "\377%cYou enter the Quiet Oasis..", COLOUR_DUNGEON);
 		wiz_lite_extra(Ind);
 		/* Move @ to designated starting position (level_rand_x/y()) and redraw */
 		oy = p_ptr->py;
@@ -4410,7 +4410,7 @@ void recall_player(int Ind, char *message) {
 		} else {
 			/* enforce dedicated Ironman Deep Dive Challenge character slot usage */
 			if (p_ptr->mode & MODE_DED_IDDC) {
-				msg_print(Ind, "\377RYou failed to complete the Ironman Deep Dive Challenge!");
+				msg_print(Ind, "\377RYou failed to complete the Endless Descent!");
 				strcpy(p_ptr->died_from, "indetermination");
 				p_ptr->died_from_ridx = 0;
 				p_ptr->deathblow = 0;
@@ -4457,10 +4457,10 @@ void recall_player(int Ind, char *message) {
 	   Those are now ironman, so they're a 'pure', traditional ironman challenge.
 	   However, this dungeon can be entered at any level, so it might be less of a challenge. */
 	if (in_hallsofmandos(&old_wpos) && !is_admin(p_ptr)) {
-		msg_print(Ind, "\374\377a***\377sYou made it through the Halls of Mandos!\377a***");
-		sprintf(buf, "\374\377a***\377s%s made it through the Halls of Mandos!\377a***", p_ptr->name);
+		msg_print(Ind, "\374\377a***\377sYou made it through the Old Arena!\377a***");
+		sprintf(buf, "\374\377a***\377s%s made it through the Old Arena!\377a***", p_ptr->name);
 		msg_broadcast(Ind, buf);
-		l_printf("%s \\{U%s (%d) made it through the Halls of Mandos\n", showdate(), p_ptr->name, p_ptr->lev);
+		l_printf("%s \\{U%s (%d) made it through the Old Arena\n", showdate(), p_ptr->name, p_ptr->lev);
 
 #ifdef DED_IDDC_MANDOS
 		/* enforce dedicated Ironman Deep Dive Challenge character slot usage */
@@ -4632,7 +4632,7 @@ static void do_recall(int Ind, bool bypass) {
 					p_ptr->recall_x = p_ptr->recall_y = 0;
 				}
 			} else if ((p_ptr->mode & MODE_DED_IDDC) && in_irondeepdive(&p_ptr->wpos)) {
-				msg_print(Ind, "You have dedicated yourself to the Ironman Deep Dive Challenge!");
+				msg_print(Ind, "You have dedicated yourself to the Endless Descent!");
 				if (!is_admin(p_ptr)) {
 					recall_ok = FALSE;
 					/* Redraw the depth(colour) */
@@ -6244,18 +6244,18 @@ static bool process_player_end_aux(int Ind) {
 				/* Hack -- notice interesting fuel steps */
 				if ((o_ptr->timeout_magic > 0) && (o_ptr->timeout_magic < 100) && !(o_ptr->timeout_magic % 10)) {
 					if (p_ptr->disturb_minor) disturb(Ind, 0, 0);
-					msg_print(Ind, "\376\377LYour ring flickers and fades, flashes of light run over its surface.");
+					msg_print(Ind, "\376\377LYour cuff flickers and fades, flashes of light run over its surface.");
 					/* Window stuff */
 					p_ptr->window |= PW_EQUIP;
 				} else if (o_ptr->timeout_magic == 0) {
 					disturb(Ind, 0, 0);
-					msg_print(Ind, "\376\377LYour ring disintegrates!");
+					msg_print(Ind, "\376\377LYour cuff disintegrates!");
 
 					if ((p_ptr->body_monster == o_ptr->pval) &&
 					    ((p_ptr->r_mimicry[p_ptr->body_monster] < r_info[p_ptr->body_monster].level) ||
 					    (get_skill_scale(p_ptr, SKILL_MIMIC, 100) < r_info[p_ptr->body_monster].level))) {
 						/* If player hasn't got high enough kill count anymore now, poly back to player form! */
-						msg_print(Ind, "You polymorph back to your normal form.");
+						msg_print(Ind, "You change back to your normal form.");
 						do_mimic_change(Ind, 0, TRUE);
 					}
 
@@ -6407,7 +6407,7 @@ static bool process_player_end_aux(int Ind) {
 					if (!p_ptr->warning_lite_refill) {
 						p_ptr->warning_lite_refill = 1;
 						msg_print(Ind, "\374\377yHINT: Press \377oSHIFT+f\377y to refill your light source. You will need a flask of");
-						msg_print(Ind, "\374\377y      oil for lanterns, or another torch to combine with an extinct torch.");
+						msg_print(Ind, "\374\377y      oil for lanterns, or another glow rod to combine with an extinct glow rod.");
 						s_printf("warning_lite_refill: %s\n", p_ptr->name);
 					}
 				}
@@ -6514,9 +6514,9 @@ static bool process_player_end_aux(int Ind) {
 	    (rand_int(p_ptr->wpos.wz != 0 ? 200 : (town || dungeontown ? 0 : 500)) == 1) &&
 	    (get_skill(p_ptr, SKILL_HSUPPORT) < 40)) {
 		if (magik(105 - p_ptr->skill_sav)) {
-			msg_print(Ind, "An ancient foul curse touches you but you resist!");
+			msg_print(Ind, "An ancient shock from your sabotaged gear touches you but you resist!");
 		} else {
-			msg_print(Ind, "An ancient foul curse shakes your body!");
+			msg_print(Ind, "An ancient shock from your sabotaged gear shakes your body!");
 #if 0
 			if (rand_int(2))
 			(void)do_dec_stat(Ind, rand_int(6), STAT_DEC_NORMAL);
@@ -6536,17 +6536,17 @@ static bool process_player_end_aux(int Ind) {
 #ifdef USE_SOUND_2010
 			sound(Ind, "am_field", NULL, SFX_TYPE_MISC, FALSE);
 #endif
-			msg_format(anti_Ind, "\377%cA curse builds up but dissipates in your anti-magic field.", COLOUR_AM_GOOD);
+			msg_format(anti_Ind, "\377%cA sabotage builds up but dissipates in your Force resistance field.", COLOUR_AM_GOOD);
 
 			switch (Players[anti_Ind]->name[strlen(Players[anti_Ind]->name) - 1]) {
 			case 's': case 'x': case 'z':
-				msg_format_near(anti_Ind, "\377%cA curse builds up but dissipates in %s' anti-magic field.", COLOUR_AM_NEAR, Players[anti_Ind]->name);
+				msg_format_near(anti_Ind, "\377%cA sabotage builds up but dissipates in %s' Force resistance field.", COLOUR_AM_NEAR, Players[anti_Ind]->name);
 				break;
 			default:
-				msg_format_near(anti_Ind, "\377%cA curse builds up but dissipates in %s's anti-magic field.", COLOUR_AM_NEAR, Players[anti_Ind]->name);
+				msg_format_near(anti_Ind, "\377%cA sabotage builds up but dissipates in %s's Force resistance field.", COLOUR_AM_NEAR, Players[anti_Ind]->name);
 			}
 		} else {
-			msg_print(Ind, "An ancient morgothian curse calls out!");
+			msg_print(Ind, "An ancient terrible sabotage calls out!");
 #ifdef USE_SOUND_2010
 			if (summon_specific(&p_ptr->wpos, p_ptr->py, p_ptr->px, -((p_ptr->lev + getlevel(&p_ptr->wpos) + 1) / 2 + 1), 100, SUMMON_MONSTER, 0, 0))
 				sound_near_site(p_ptr->py, p_ptr->px, &p_ptr->wpos, 0, "summon", NULL, SFX_TYPE_MISC, FALSE);
@@ -6565,7 +6565,7 @@ static bool process_player_end_aux(int Ind) {
 	    (p_ptr->prace == RACE_HOBBIT || p_ptr->body_monster == RI_HALFLING_SLINGER || p_ptr->body_monster == RI_SLHOBBIT || p_ptr->suscep_life ? 2 : 5)) {
 		(void)do_dec_stat_time(Ind, rand_int(6), STAT_DEC_NORMAL, 25, 0, TRUE);
 		take_xp_hit(Ind, 1 + p_ptr->lev * 3 + p_ptr->max_exp / 5000L,
-		    "Black Breath", TRUE, TRUE, TRUE, 0);
+		    "Wasting sickness", TRUE, TRUE, TRUE, 0);
 	}
 
 	/* Drain Mana */
@@ -7100,7 +7100,7 @@ static void process_player_end(int Ind) {
 						}
 					}
 					if (found) {
-						msg_format(Ind, "The jailer discharges your rod%s of recall.", one ? "" : "s");
+						msg_format(Ind, "The jailer discharges your module%s of recall.", one ? "" : "s");
 						p_ptr->window |= PW_INVEN;
 					}
 #endif
@@ -7352,7 +7352,7 @@ static void process_player_end(int Ind) {
 				    || p_ptr->pclass == CLASS_CPRIEST
  #endif
 				    ))
-					msg_print(Ind, "\376The maelstrom of chaos is ready to accept your sacrifice.");
+					msg_print(Ind, "\376The maelstrom of plasma is ready to accept your sacrifice.");
 				else
 #endif
 				msg_print(Ind, "\376The heavens are ready to accept your martyrium.");
@@ -8134,9 +8134,9 @@ static void process_various(void) {
 			nether_realm_collapsing--;
 
 			/* Give warning in the meantime */
-			if (nether_realm_collapsing == 10) floor_msg_format(0, &wpos, "\377RThis plane of the nether realm seems to be in the process of collapsing..");
-			else if (nether_realm_collapsing == 5) floor_msg_format(0, &wpos, "\377RThis plane of the nether realm seems to be on the verge of collapsing, beware!");
-			else if (nether_realm_collapsing == 1) floor_msg_format(0, &wpos, "\377lThis plane of the nether realm will collapse any moment, get out while you can!");
+			if (nether_realm_collapsing == 10) floor_msg_format(0, &wpos, "\377RThis part of the Death Star seems to be in the process of collapsing..");
+			else if (nether_realm_collapsing == 5) floor_msg_format(0, &wpos, "\377RThis part of the Death Star seems to be on the verge of collapsing, beware!");
+			else if (nether_realm_collapsing == 1) floor_msg_format(0, &wpos, "\377lThis part of the Death Star will collapse any moment, get out while you can!");
 
 			/* Eventually collapse! */
 			if (!nether_realm_collapsing) {
@@ -8161,7 +8161,7 @@ static void process_various(void) {
 					//handle_music(i); //superfluous? */
   #endif
  #else /* Kill players who didn't leave on their own? */
-					strcpy(p_ptr->died_from, "collapsing nether plane");
+					strcpy(p_ptr->died_from, "an exploding reactor");
 					p_ptr->died_from_ridx = 0;
 					p_ptr->deathblow = 0;
 					player_death(i);
@@ -9913,30 +9913,30 @@ void process_player_change_wpos(int Ind) {
 			}
 			switch (p_ptr->pclass) {
 			case CLASS_WARRIOR:
-				msg_print(Ind, "\374\377y    Warriors should try either a dagger, whip, spear or cleaver.");
+				msg_print(Ind, "\374\377y    Warriors should try either a knife, electro-whip, spear or light mace.");
 				break;
 			case CLASS_PALADIN:
-				msg_print(Ind, "\374\377y    Paladins should try either a dagger, whip, spear or cleaver.");
+				msg_print(Ind, "\374\377y    Temple Guards should try either a knife, electro-whip, spear or light mace.");
 				break;
 #ifdef ENABLE_DEATHKNIGHT
 			case CLASS_DEATHKNIGHT:
-				msg_print(Ind, "\374\377y    Death Knights should try either a dagger, spear or cleaver.");
+				msg_print(Ind, "\374\377y    Death Knights should try either a knife, spear or light mace.");
 				break;
 #endif
 #ifdef ENABLE_HELLKNIGHT
 			case CLASS_HELLKNIGHT:
 				//msg_print(Ind, "\374\377y    Hell Knights should try either a dagger, spear or cleaver.");
-				msg_print(Ind, "\374\377y    Hell Knights should try either a dagger, whip, spear or cleaver.");
+				msg_print(Ind, "\374\377y    Hell Knights should try either a knife, electro-whip, spear or light mace.");
 				break;
 #endif
 			case CLASS_MIMIC:
-				msg_print(Ind, "\374\377y    Mimics should try either a dagger, whip, spear or cleaver.");
+				msg_print(Ind, "\374\377y    Infiltrators should try either a knife, electro-whip, spear or light mace.");
 				break;
 			case CLASS_ROGUE:
-				msg_print(Ind, "\374\377y    Rogues should try dual-wielding two daggers or main gauches.");
+				msg_print(Ind, "\374\377y    Smugglers should try dual-wielding two knife or parrying knives.");
 				break;
 			case CLASS_RANGER:
-				msg_print(Ind, "\374\377y    Rangers should try dual-wielding two daggers or sword & dagger.");
+				msg_print(Ind, "\374\377y    Bounty Hunters should try dual-wielding two knife or sword & knife.");
 				break;
 			}
 			s_printf("warning_bpr23: %s\n", p_ptr->name);
@@ -9953,7 +9953,7 @@ void process_player_change_wpos(int Ind) {
 		    (p_ptr->wpos.wz < 0 || (p_ptr->wpos.wz == 0 && night_surface))) { //Training Tower currently exempt
 			if (p_ptr->wpos.wz < 0) p_ptr->warning_lite = 1;
 			msg_print(Ind, "\374\377yHINT: You don't wield any light source at the moment!");
-			msg_print(Ind, "\374\377y      Press '\377ow\377y' to wield a torch or lantern (or other items).");
+			msg_print(Ind, "\374\377y      Press '\377ow\377y' to wield a glow rod or lantern (or other items).");
 			s_printf("warning_lite: %s\n", p_ptr->name);
 		}
 	}
@@ -9969,7 +9969,7 @@ void process_player_change_wpos(int Ind) {
 	    !in_sector000(&p_ptr->wpos) &&
 	    (ABS(p_ptr->wpos.wx - 32) >= 2 || ABS(p_ptr->wpos.wy - 32) >= 2)) {
 		msg_print(Ind, "\374\377yHINT: You can press '\377oM\377y' or '\377o~0\377y'to browse a worldmap.");
-		msg_print(Ind, "\374\377y      Towns, for example Bree, are denoted as yellow 'T'.");
+		msg_print(Ind, "\374\377y      Towns, for example Anchorhead, are denoted as yellow 'T'.");
 		s_printf("warning_worldmap: %s\n", p_ptr->name);
 		p_ptr->warning_worldmap = 1;
 	}
@@ -9977,8 +9977,8 @@ void process_player_change_wpos(int Ind) {
 	if (!p_ptr->warning_dungeon && p_ptr->wpos.wz == 0 &&
 	    !in_sector000(&p_ptr->wpos) &&
 	    (ABS(p_ptr->wpos.wx - 32) >= 3 || ABS(p_ptr->wpos.wy - 32) >= 3)) {
-		msg_print(Ind, "\374\377yHINT: Consider going to the Training Tower first, to gain some levels.");
-		msg_print(Ind, "\374\377y      After that, seek out a dungeon. The tower is located in Bree.");
+		msg_print(Ind, "\374\377yHINT: Consider going to the Training Yard first, to gain some levels.");
+		msg_print(Ind, "\374\377y      After that, seek out a dungeon. The tower is located in Anchorhead.");
 		s_printf("warning_dungeon: %s\n", p_ptr->name);
 		p_ptr->warning_dungeon = 1;
 	}
@@ -9988,7 +9988,7 @@ void process_player_change_wpos(int Ind) {
 			if (!p_ptr->inventory[j].tval) break;
 			if (p_ptr->inventory[j].tval != TV_BOOK || !is_custom_tome(p_ptr->inventory[j].sval)) continue;
 
-			msg_print(Ind, "\374\377yHINT: Press \377o{\377- to power-inscribe your custom books, eg a codex.");
+			msg_print(Ind, "\374\377yHINT: Press \377o{\377- to power-inscribe your custom books, eg a blank holocron.");
 			msg_print(Ind, "\374\377y      When prompted for inscription, just enter: \377y@@@");
 			s_printf("warning_powins: %s\n", p_ptr->name);
 			p_ptr->warning_powins = 1;
@@ -10081,8 +10081,8 @@ void process_player_change_wpos(int Ind) {
 			    p_ptr->stat_cur[A_CON] != p_ptr->stat_max[A_CON] ||
 			    p_ptr->stat_cur[A_CHR] != p_ptr->stat_max[A_CHR]) {
 				msg_print(Ind, "\374\377yHINT: When your attributes (STR/INT/WIS/DEX/CON/CHR) or experience (XP) are");
-				msg_print(Ind, "\374\377y      drained they are displayed in yellow colour. Buy a potion in town to");
-				msg_print(Ind, "\374\377y      restore them! The alchemist sells potions for stats, the temple for xp.");
+				msg_print(Ind, "\374\377y      drained they are displayed in yellow colour. Buy a stim in town to");
+				msg_print(Ind, "\374\377y      restore them! The chemist sells stims for stats, the med clinic for xp.");
 				s_printf("warning_drained: %s\n", p_ptr->name);
 				p_ptr->warning_drained = 1;
 			}
@@ -10103,7 +10103,7 @@ void process_player_change_wpos(int Ind) {
 				found_items = TRUE;
 		}
 		if (!found_items) {
-			msg_print(Ind, "\374\377yHINT: You can use scrolls of \377Rword-of-recall\377y to teleport out of a dungeon");
+			msg_print(Ind, "\374\377yHINT: You can use datachips of \377Rword-of-recall\377y to move out of a dungeon");
 			msg_print(Ind, "\374\377y      or back into it, making the tedious search for stairs obsolete!");
 			s_printf("warning_wor2: %s\n", p_ptr->name);
 		}
@@ -10111,7 +10111,7 @@ void process_player_change_wpos(int Ind) {
 	}
 
 	if (!p_ptr->warning_elder && p_ptr->wpos.wx == cfg.town_x && p_ptr->wpos.wy == cfg.town_y && p_ptr->wpos.wz == 0 && p_ptr->max_plv >= 5) {
-		msg_print(Ind, "\374\377yHINT: You can ask the town elder in Bree from time to time about \"\377Uadvice\377y\"!");
+		msg_print(Ind, "\374\377yHINT: You can ask the town elder in Anchorhead from time to time about \"\377Uadvice\377y\"!");
 		msg_print(Ind, "\374\377y      Based on your level, skills, items she might have life-saving suggestions.");
 		s_printf("warning_elder: %s\n", p_ptr->name);
 		p_ptr->warning_elder = 1;
@@ -11575,7 +11575,7 @@ void process_timers() {
 			if (!p_ptr->warning_rest_cooldown &&
 			    ((p_ptr->chp * 10) / p_ptr->mhp <= 5 || (p_ptr->mmp && ((p_ptr->cmp * 10) / p_ptr->mmp <= 2)))) {
 				msg_print(i, "\374\377RHINT: Press \377oSHIFT+r\377R to rest, so your hit points will");
-				msg_print(i, "\374\377R      regenerate faster! Also true for mana and stamina!");
+				msg_print(i, "\374\377R      regenerate faster! Also true for energy and stamina!");
 				p_ptr->warning_rest_cooldown = 60;
  #if WARNING_REST_TIMES > 0
 				p_ptr->warning_rest++;

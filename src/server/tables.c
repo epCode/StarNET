@@ -3672,7 +3672,7 @@ martial_arts ma_blows[MAX_MA] = {
 	{ "You hit %s with a circle kick",	33, 30, 4, 9, 0 },
 	{ "You punch %s with an Iron Fist",	37, 35, 6, 6, 8 },
 	{ "You hit %s with a flying kick",	41, 35, 5, 8, 0 },
-	{ "You punch %s with a Dragon Fist",	45, 35, 6, 8, 10 },
+	{ "You punch %s with a Krayt fist",	45, 35, 6, 8, 10 },
 	{ "You hit %s with a Crushing Blow",	48, 35, 8, 7, 12 },
 	/* Kings only (for NR:) */
 	{ "You bash %s with a Titan's Fist",	48, 45, 8, 5, 20 },
@@ -3693,7 +3693,7 @@ martial_arts ma_blows[MAX_MA] = {
 	{ "You damage %s with a circle kick",	33, 30, 4, 9, 0 },
 	{ "You pummel %s with an Iron Fist",	37, 35, 6, 6, 8 },
 	{ "You damage %s with a flying kick",	41, 35, 5, 8, 0 },
-	{ "You pummel %s with a Dragon Fist",	45, 35, 6, 8, 10 },
+	{ "You pummel %s with a Krayt fist",	45, 35, 6, 8, 10 },
 	{ "You damage %s with a Crushing Blow",	48, 35, 8, 7, 12 },
 	/* Kings only (for NR:) */
 	{ "You pummel %s with a Titan's Fist",	48, 45, 8, 5, 20 },

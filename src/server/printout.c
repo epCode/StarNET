@@ -226,7 +226,7 @@ int reverse_lines(cptr input_file, cptr output_file) {
 	    && deep_dive_level[0]) {
 		int i;
 
-		fprintf(fp2, "\\{UIronman Deep Dive Challenge Records:\n");
+		fprintf(fp2, "\\{UEndless Descent Records:\n");
 		/* Display only the first n records */
 		for (i = 0; i < IDDC_HIGHSCORE_DISPLAYED && deep_dive_level[i] != 0; i++) {
 			if (deep_dive_level[i] == -1)
@@ -246,7 +246,7 @@ int reverse_lines(cptr input_file, cptr output_file) {
 			path_build(path_iddc, MAX_PATH_LENGTH, ANGBAND_DIR_DATA, "legends-iddc.log");
 			fp3 = fopen(path_iddc, "wb");
 			if (fp3) {
-				fprintf(fp3, "\\{UIronman Deep Dive Challenge Records:\n");
+				fprintf(fp3, "\\{UEndless Descent Records:\n");
 				/* Display only the first n records */
 				for (i = 0; i < IDDC_HIGHSCORE_SIZE && deep_dive_level[i] != 0; i++) {
 					if (deep_dive_level[i] == -1)

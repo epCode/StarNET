@@ -533,7 +533,7 @@ static void console_artifacts()
 		if (!okay[i]) continue;
 
 		/* Paranoia */
-		strcpy(base_name, "Unknown Artifact");
+		strcpy(base_name, "Unknown Legendary item");
 
 		/* Obtain the base object type */
 		z = lookup_kind(a_ptr->tval, a_ptr->sval);

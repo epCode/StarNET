@@ -97,7 +97,7 @@ static hist_type bg[] = {
 	{"of a Guildsman. ",					 90,  2,  3, 105},
 	{"of a Landed Knight. ",				 96,  2,  3, 120},
 	{"of a Titled Noble. ",					 99,  2,  3, 130},
-	{"of a Royal Blood Line. ",				100,  2,  3, 140},
+	{"of a Daimyo's Blood Line. ",				100,  2,  3, 140},
 
 	/* Human/Gnome/Halfling */
 	{"You are the black sheep of the family. ",		 20,  3, 50, 20},
@@ -125,8 +125,8 @@ static hist_type bg[] = {
 	{"Prince. ",						 99,  9, 54, 140},
 	{"King. ",						100,  9, 54, 145},
 
-	{"You are one of several children of a Hobbit ",	 85, 10, 11, 45},
-	{"You are the only child of a Hobbit ",			100, 10, 11, 55},
+	{"You are one of several children of an Ewok ",	 85, 10, 11, 45},
+	{"You are the only child of an Ewok ",			100, 10, 11, 55},
 
 	{"Bum. ",						 20, 11,  3,  55},
 	{"Tavern Owner. ",					 30, 11,  3,  80},
@@ -148,8 +148,8 @@ static hist_type bg[] = {
 	{"Mage. ",						100, 14,  3, 125},
 
 	/* Dwarf */
-	{"You are one of two children of a Dwarven ",		 25, 16, 17, 40},
-	{"You are the only child of a Dwarven ",		100, 16, 17, 50},
+	{"You are one of two children of an Ugnaught ",		 25, 16, 17, 40},
+	{"You are the only child of an Ugnaught ",		100, 16, 17, 50},
 
 	{"Thief. ",						 10, 17, 18,  60},
 	{"Prison Guard. ",					 25, 17, 18,  75},
@@ -163,18 +163,18 @@ static hist_type bg[] = {
 	{"You are a well liked child. ",			100, 18, 57, 55},
 
 	/* Orc/Goblin --todo: more Goblin stuff */
-	{"Your mother was an Orc, but it is unacknowledged. ",	 25, 19, 20, 25},
-	{"Your father was an Orc, but it is unacknowledged. ",	100, 19, 20, 25},
+	{"Your mother was a Tusken, but it is unacknowledged. ",	 25, 19, 20, 25},
+	{"Your father was a Tusken, but it is unacknowledged. ",	100, 19, 20, 25},
 
 	{"You are the adopted child ",				100, 20, 2, 50},
 
 	/* Troll */
-	{"Your mother was a Cave-Troll ",			 30, 22, 23, 20},
-	{"Your father was a Cave-Troll ",			 60, 22, 23, 25},
-	{"Your mother was a Hill-Troll ",			 75, 22, 23, 30},
-	{"Your father was a Hill-Troll ",			 90, 22, 23, 35},
-	{"Your mother was a Water-Troll ",			 95, 22, 23, 40},
-	{"Your father was a Water-Troll ",			100, 22, 23, 45},
+	{"Your mother was a Cave-Gamorrean ",			 30, 22, 23, 20},
+	{"Your father was a Cave-Gamorrean ",			 60, 22, 23, 25},
+	{"Your mother was a Hill-Gamorrean ",			 75, 22, 23, 30},
+	{"Your father was a Hill-Gamorrean ",			 90, 22, 23, 35},
+	{"Your mother was a Water-Gamorrean ",			 95, 22, 23, 40},
+	{"Your father was a Water-Gamorrean ",			100, 22, 23, 45},
 
 	{"Cook. ",						  5, 23, 62, 60},
 	{"Warrior. ",						 95, 23, 62, 55},
@@ -331,7 +331,7 @@ static hist_type bg[] = {
 	{"You are of an unknown generation of the Ents. ",	 30, 95, 96, 30},
 	{"You are of the third generation of the Ents. ",	 40, 95, 96, 50},
 	{"You are of the second generation of the Ents. ",	 60, 95, 96, 60},
-	{"You are of the first beings who awoke on Arda. ",	100, 95, 96, 80},
+	{"You are of the first beings who awoke on Tatooine. ",	100, 95, 96, 80},
 
 	{"You have ",						100, 96, 98, 50},
 
@@ -356,15 +356,15 @@ static hist_type bg[] = {
 
 
 	/* Maiar background */
-	{"You are a Maiar spirit, bound to ",				100,100,101, 70},
+	{"You are a Maiar drone, bound to ",				100,100,101, 70},
 #if 1
 	{"Manwe Sulimo, King of the Valar. ",				 10,101,102,150},
 	{"Ulmo, King of the Sea. ",					 20,101,102,100},
 	{"Aule, the Smith. ",						 30,101,102,100},
-	{"Orome Aldaron, the Great Rider and Hunter of Valinor. ",	 40,101,102,120},
+	{"Orome Aldaron, the Great Rider and Hunter of Coruscant. ",	 40,101,102,120},
 	{"Mandos, Judge of the Dead. ",					 50,101,102,100},
 	{"Irmo, Master of Dreams and Desires. ",			 60,101,102,100},
-	{"Tulkas Astaldo, Champion of Valinor. ",			 65,101,102,130},
+	{"Tulkas Astaldo, Champion of Coruscant. ",			 65,101,102,130},
 	{"Varda Elentari, Queen of the Stars, wife of Manwe. ",		 70,101,102,120},
 	{"Yavanna Kementari, Giver of Fruits, wife of Aule. ",		 75,101,102, 90},
 	{"Nienna, Lady of Mercy. ",					 80,101,102, 90},
@@ -373,11 +373,11 @@ static hist_type bg[] = {
 	{"Vana the Ever-young. ",					 95,101,102, 90},
 	{"Nessa the Dancer. ",						100,101,102, 90},
 
-	{"You were sent to assist the Elves ",				 25,102,103,  0},
+	{"You were sent to assist the Togruta ",				 25,102,103,  0},
 	{"You suspend your pilgrimage in Aman ",			 50,102,104,  0},
-	{"Your ambition compels your physical manifestation in Arda. ",	 63,102, 50,  0},
-	{"Your ambition compels your physical manifestation in Arda. ",	 75,102, 54,  0},
-	{"You were ordered to assist the humans and elves ",		100,102,105,  0},
+	{"Your ambition compels your physical manifestation in Tatooine. ",	 63,102, 50,  0},
+	{"Your ambition compels your physical manifestation in Tatooine. ",	 75,102, 54,  0},
+	{"You were ordered to assist the humans and Togruta ",		100,102,105,  0},
 	{"that stayed in the East. ",					100,103, 54,  0},
 	{"to spend time in the mortal land. ",				100,104, 50,  0},
 	{"in the West. ",						 50,105, 50,  0},
@@ -385,7 +385,7 @@ static hist_type bg[] = {
 	//{"Your physical form is Elven in feature. ",			 50,102, 54, 70},
 	//{"You manifest as a Human to casual observers. ",		100,102, 50, 70},
 #else /* for testing max len */
-	{"Orome Aldaron, the Great Rider and Hunter of Valinor. ",	100,101,102,120},
+	{"Orome Aldaron, the Great Rider and Hunter of Coruscant. ",	100,101,102,120},
 	{"You suspend your pilgrimage in Aman ",			100,102,104,  0},
 	{"to spend time in the mortal land. ",				100,104, 50,  0},
 #endif
@@ -405,7 +405,7 @@ static hist_type bg[] = {
 	{"Your father was a fungus farmer, ",			 25, 112, 113, 40},
 	{"Your father was a hunter, ",				 50, 112, 113, 45},
 	{"Your father was a warrior, ",				 75, 112, 113, 50},
-	{"Your father was a shaman, ",				 95, 112, 113, 55},
+	{"Your father was a tribal healer, ",				 95, 112, 113, 55},
 	{"Your father was the tribal chief, ",			100, 112, 113, 60},
 
 	{"and your mother was a prisoner of war. ",		 20, 113, 114, 45},
@@ -429,8 +429,8 @@ static hist_type bg[] = {
 
 
 	/* Dark-Elf (text inspired by Hengband) */
-	{"You are one of several children of a Dark Elven ",	 85, 120, 121, 45},
-	{"You are the only child of a Dark Elven ",		100, 120, 121, 55},
+	{"You are one of several children of a Dark Togruta ",	 85, 120, 121, 45},
+	{"You are the only child of a Dark Togruta ",		100, 120, 121, 55},
 
 	{"Warrior. ",						 50, 121, 122, 60},
 	{"Warlock. ",						 80, 121, 122, 75},
@@ -455,18 +455,18 @@ static hist_type bg[] = {
 	{"In life you were a simple peasant. ",			 50, 130, 132, 40},
 	{"In life you were a decent citizen. ",			 70, 130, 132, 50},
 	//{"the victim of a powerful Vampire Lord. ",		100, 131, 132,  0},
-	{"In life you were a Vampire Hunter, but they got you. ",75, 130, 132, 55},
+	{"In life you were a Hunter droid Hunter, but they got you. ",75, 130, 132, 55},
 	{"In life you were a Necromancer. ",			 80, 130, 132, 60},
 	{"In life you were a powerful noble. ",			 95, 130, 132, 70},
 	{"In life you were a powerful and cruel tyrant. ",	100, 130, 132, 75},
 
 	{"You were bitten by ",					100, 132, 133, 50},
 
-	{"a renegade vampire. ",				 20, 133, 134, 40},
-	{"a vampire serving an unknown house. ",		 50, 133, 134, 45},
-	{"a vampire serving a major house. ",			 85, 133, 134, 50},
-	{"an actual vampire noble. ",				 95, 133, 134, 55},
-	{"a powerful vampire lord himself. ",			100, 133, 134, 60},
+	{"a renegade hunter droid. ",				 20, 133, 134, 40},
+	{"a hunter droid serving an unknown house. ",		 50, 133, 134, 45},
+	{"a hunter droid serving a major house. ",			 85, 133, 134, 50},
+	{"an actual hunter droid noble. ",				 95, 133, 134, 55},
+	{"a powerful hunter droid lord himself. ",			100, 133, 134, 60},
 
 	{"You have ",						100, 134, 135, 50},
 
@@ -2580,7 +2580,7 @@ static void player_setup(int Ind, bool new) {
 	} else if (in_hallsofmandos(wpos) && cave_perma_wall(zcave, p_ptr->py, p_ptr->px) && !p_ptr->admin_dm) {
 		/* Extra for Halls of Mandos: Ensure we always login on floor (instead of inside perma walls) */
 		teleport_player_force(Ind, 1);
-		s_printf("Login-blink (Halls of Mandos): %s at wx %d wy %d wz %d\n", p_ptr->name, wpos->wx, wpos->wy, wpos->wz);
+		s_printf("Login-blink (Old Arena): %s at wx %d wy %d wz %d\n", p_ptr->name, wpos->wx, wpos->wy, wpos->wz);
 	}
 	/* Note: Could also use player_can_enter(Ind, zcave[p_ptr->py][p_ptr->px].feat) instead of cave_floor_bold/cave_perma_wall checks. */
 

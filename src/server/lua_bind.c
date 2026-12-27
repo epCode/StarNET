@@ -744,9 +744,9 @@ void lua_strip_true_arts_from_present_player(int Ind, int mode) {
 	}
 
 	/* Tell the player what's going on.. */
-	if (total_number == 1) msg_print(Ind, "\377yYour true artifact vanishes into the air!");
-	else if (total_number == 2) msg_print(Ind, "\377yBoth of your true artifacts vanish into the air!");
-	else if (total_number) msg_print(Ind, "\377yYour true artifacts all vanish into the air!");
+	if (total_number == 1) msg_print(Ind, "\377yYour true legendary item vanishes into the air!");
+	else if (total_number == 2) msg_print(Ind, "\377yBoth of your true legendary items vanish into the air!");
+	else if (total_number) msg_print(Ind, "\377yYour true legendary items all vanish into the air!");
 
 	for (i = 0; i < INVEN_TOTAL; i++) {
 		o_ptr = &p_ptr->inventory[i];
@@ -773,7 +773,7 @@ void lua_strip_true_arts_from_present_player(int Ind, int mode) {
 		}
 	}
 	if (total_number) s_printf("True-art strip: %s loses %d artifact(s).\n", p_ptr->name, total_number);
-	if (reimbursed) msg_print(Ind, "\377yYour purse magically seems heavier.");
+	if (reimbursed) msg_print(Ind, "\377yYour purse mysteriously seems heavier.");
 }
 
 void lua_check_player_for_true_arts(int Ind) {

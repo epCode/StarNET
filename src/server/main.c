@@ -80,7 +80,7 @@ static void init_paths(void) {
 #if defined(AMIGA) || defined(VM)
 
 	/* Hack -- prepare "path" */
-	strcpy(path, "Tomenet:");
+	strcpy(path, "StarNET:");
 
 #else /* AMIGA / VM */
 
@@ -173,7 +173,7 @@ static void migrate_files(void) {
 			/* Move from old to new location */
 			if (rename("tomenet.acc", buf) != 0) {
 				printf("failed.\n");
-				fprintf(stderr, "Could not move tomenet.acc to new location in %s!\n", buf);
+				fprintf(stderr, "Could not move StarNET.acc to new location in %s!\n", buf);
 			} else printf("ok.\n");
 		}
 	} else {
@@ -368,13 +368,13 @@ int main(int argc, char *argv[]) {
 
 			/* Note -- the Term is NOT initialized */
 			puts(longVersion);
-			puts("Usage: tomenet.server [options]");
+			puts("Usage: StarNET.server [options]");
 			puts("  -r        Reset the server (implies -w and -f)");
 			puts("  -w        Reset the server partially: New wilderness");
 			puts("  -f        Reset the server partially: New flavours");
 			puts("  -a        (On server creation!) Ensure that all terrain types are created");
-			puts("  -b        (On server creation!) Don't allow watery wilderness around Bree");
-			puts("  -l        (On server creation!) Place low-level dungeons not too far from Bree");
+			puts("  -b        (On server creation!) Don't allow watery wilderness around Anchorhead");
+			puts("  -l        (On server creation!) Place low-level dungeons not too far from Anchorhead");
 			puts("  -h        Reinitialize houses");
 			puts("  -z        Don't catch signals");
 			//puts("  -u<path>  Look for user files in the directory <path>"); -- this folder isn't really used on server-side

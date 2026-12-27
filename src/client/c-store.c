@@ -340,7 +340,7 @@ static void store_purchase(bool one) {
 
 	/* Client-side check already, for item stacks: Too expensive? */
 	if (store_prices[item] > p_ptr->au) {
-		c_msg_print("You do not have enough gold.");
+		c_msg_print("You do not have enough credits.");
 		return;
 	}
 
@@ -351,7 +351,7 @@ static void store_purchase(bool one) {
 	if (o_ptr->number > 1 && !one) {
 		/* Hack -- note cost of "fixed" items */
 		if (store_num != STORE_HOME && store_num != STORE_HOME_DUN) {
-			c_msg_print(format("That costs %d gold per item.", store_prices[item]));
+			c_msg_print(format("That costs %d credits per item.", store_prices[item]));
 
 			if (store_prices[item] > 0) amt_afford = p_ptr->au / store_prices[item];
 			else amt_afford = o_ptr->number;
@@ -729,9 +729,9 @@ void store_do_command(int num, bool one) {
 			get_item_extra_hook = get_item_hook_find_obj;
 			if (c_store.flags[num] & BACT_F_NO_ART) item_tester_hook = item_tester_hook_nonart_ammo;
 			else item_tester_hook = item_tester_hook_ammo;
-			get_item_hook_find_obj_what = "What ammunition? "; /* Seems it's not needed, but just in case */
+			get_item_hook_find_obj_what = "What power packs? "; /* Seems it's not needed, but just in case */
 			get_item_mode |= USE_EXTRA;
-			if (!c_get_item(&item, "What ammunition? ", get_item_mode)) return;
+			if (!c_get_item(&item, "What power packs? ", get_item_mode)) return;
 		} else if (c_store.flags[num] & BACT_F_RANGED) {
 			get_item_extra_hook = get_item_hook_find_obj;
 			if (c_store.flags[num] & BACT_F_NO_ART) item_tester_hook = item_tester_hook_nonart_ranged;
@@ -759,7 +759,7 @@ void store_do_command(int num, bool one) {
 	if (c_store.flags[num] & BACT_F_GOLD) {
 		/* Get how much */
 		inkey_letter_all = TRUE;
-		gold = c_get_quantity("How much gold ('a' or spacebar for all)? ", 1, -1);
+		gold = c_get_quantity("How many credits ('a' or spacebar for all)? ", 1, -1);
 
 		/* Send it */
 		if (!gold) return;
@@ -1043,7 +1043,7 @@ void c_store_prt_gold(void) {
 	/* 2024-07-09: Support up to 9 store actions in ba_info.txt maybe -> no empty spacer line between stock and gold? */
 	//spacer--;
 
-	prt("Gold Remaining: ", y + 16 + spacer, x);
+	prt("Credits Remaining: ", y + 16 + spacer, x);
 
 	if (c_cfg.colourize_bignum) colour_bignum(p_ptr->au, -1, out_val, 0, TRUE);
 	else sprintf(out_val, "%10d", p_ptr->au);

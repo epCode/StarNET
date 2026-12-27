@@ -1723,19 +1723,19 @@ static bool monst_check_antimagic(int Ind, int m_idx) {
 
 			//msg_format(Ind, "\377o%^s fails to cast a spell.", m_name);
 #if 0
-			if (i == anti_Ind) msg_format(anti_Ind, "\377%cYour anti-magic field disrupts %s'%s attempts.", COLOUR_AM_GOOD, m_name, bgen);
-			else msg_format(anti_Ind, "\377%c%s's anti-magic field disrupts %s'%s attempts.", COLOUR_AM_NEAR, Players[anti_Ind]->name, m_name, bgen);
+			if (i == anti_Ind) msg_format(anti_Ind, "\377%cYour Force resistance field disrupts %s'%s attempts.", COLOUR_AM_GOOD, m_name, bgen);
+			else msg_format(anti_Ind, "\377%c%s's Force resistance field disrupts %s'%s attempts.", COLOUR_AM_NEAR, Players[anti_Ind]->name, m_name, bgen);
 #else
 			if (Players[anti_Ind]->mon_vis[m_idx]) {
 #ifdef USE_SOUND_2010
 				sound(anti_Ind, "am_field", NULL, SFX_TYPE_MISC, FALSE);
 #endif
-				msg_format(anti_Ind, "\377%cYour anti-magic field disrupts %s'%s attempts.", COLOUR_AM_GOOD, m_name, bgen);
+				msg_format(anti_Ind, "\377%cYour Force resistance field disrupts %s'%s attempts.", COLOUR_AM_GOOD, m_name, bgen);
 			}
 			msg_print_near_monvar(anti_Ind, m_idx,
-			    format("\377%c%s's anti-magic field disrupts %s'%s attempts.", COLOUR_AM_NEAR, Players[anti_Ind]->name, m_name_real, bgen_real),
-			    format("\377%c%s's anti-magic field disrupts %s'%s attempts.", COLOUR_AM_NEAR, Players[anti_Ind]->name, m_name, bgen),
-			    format("\377%c%s's anti-magic field disrupts its attempts.", COLOUR_AM_NEAR, Players[anti_Ind]->name));
+			    format("\377%c%s's Force resistance field disrupts %s'%s attempts.", COLOUR_AM_NEAR, Players[anti_Ind]->name, m_name_real, bgen_real),
+			    format("\377%c%s's Force resistance field disrupts %s'%s attempts.", COLOUR_AM_NEAR, Players[anti_Ind]->name, m_name, bgen),
+			    format("\377%c%s's Force resistance field disrupts its attempts.", COLOUR_AM_NEAR, Players[anti_Ind]->name));
 #endif
 		}
 		return(TRUE);
@@ -1785,9 +1785,9 @@ static bool monst_check_antimagic(int Ind, int m_idx) {
 					bgen[0] = 's';
 					bgen[1] = 0;
 				}
-				msg_format(Ind, "\377%c%^s'%s anti-magic field disrupts your attempts.", COLOUR_AM_MON, m_name, bgen);
+				msg_format(Ind, "\377%c%^s'%s Force resistance field disrupts your attempts.", COLOUR_AM_MON, m_name, bgen);
 			} else
-				msg_format(Ind, "\377%cAn anti-magic field disrupts your attempts.", COLOUR_AM_MON);
+				msg_format(Ind, "\377%cA Force resistance field disrupts your attempts.", COLOUR_AM_MON);
 #ifdef USE_SOUND_2010
 			sound_near_monster(m_idx, "am_field", NULL, SFX_TYPE_MISC, FALSE);
 #endif
@@ -2002,34 +2002,34 @@ static int near_hit(int m_idx, int *yp, int *xp, int rad) {
 	if (count) { \
 		m_ptr->clone_summoning = clone_summoning; \
 		if (blind) msg_format(Ind, "You hear %s appear nearby.", HEAR); \
-		else msg_format(Ind, "%^s magically summons %s!", m_name, SEE); \
+		else msg_format(Ind, "%^s mysteriously summons %s!", m_name, SEE); \
 		sound_near_site(ys, xs, wpos, 0, "summon", NULL, SFX_TYPE_MON_SPELL, FALSE); \
-	} else msg_format(Ind, "%^s tries to cast a spell, but fails.", m_name);
+	} else msg_format(Ind, "%^s tries to use a power, but fails.", m_name);
 
  #define HANDLE_SUMMON2(HEAR, SEE) \
 	if (blind) msg_format(Ind, "%^s mumbles.", m_name); \
 	if (count) { \
 		m_ptr->clone_summoning = clone_summoning; \
 		if (blind) msg_format(Ind, "%s", HEAR); \
-		else msg_format(Ind, "%^s magically summons %s!", m_name, SEE); \
+		else msg_format(Ind, "%^s mysteriously summons %s!", m_name, SEE); \
 		sound_near_site(ys, xs, wpos, 0, "summon", NULL, SFX_TYPE_MON_SPELL, FALSE); \
-	} else msg_format(Ind, "%^s tries to cast a spell, but fails.", m_name);
+	} else msg_format(Ind, "%^s tries to use a power, but fails.", m_name);
 #else
  #define HANDLE_SUMMON(HEAR, SEE) \
 	if (blind) msg_format(Ind, "%^s mumbles.", m_name); \
 	if (count) { \
 		m_ptr->clone_summoning = clone_summoning; \
 		if (blind) msg_format(Ind, "You hear %s appear nearby.", HEAR); \
-		else msg_format(Ind, "%^s magically summons %s!", m_name, SEE); \
-	} else msg_format(Ind, "%^s tries to cast a spell, but fails.", m_name);
+		else msg_format(Ind, "%^s mysteriously summons %s!", m_name, SEE); \
+	} else msg_format(Ind, "%^s tries to use a power, but fails.", m_name);
 
  #define HANDLE_SUMMON2(HEAR, SEE) \
 	if (blind) msg_format(Ind, "%^s mumbles.", m_name); \
 	if (count) { \
 		m_ptr->clone_summoning = clone_summoning; \
 		if (blind) msg_format(Ind, "%s", HEAR); \
-		else msg_format(Ind, "%^s magically summons %s!", m_name, SEE); \
-	} else msg_format(Ind, "%^s tries to cast a spell, but fails.", m_name);
+		else msg_format(Ind, "%^s mysteriously summons %s!", m_name, SEE); \
+	} else msg_format(Ind, "%^s tries to use a power, but fails.", m_name);
 #endif
 
 bool make_attack_spell(int Ind, int m_idx) {
@@ -2401,7 +2401,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		/* Fail chance */
 		if (!admin && (magik(25 - (rlev + 3) / 4) || magik(factor))) {
-			if (direct) msg_format(Ind, "%^s tries to cast a spell, but fails.", m_name);
+			if (direct) msg_format(Ind, "%^s tries to use a power, but fails.", m_name);
 			return(TRUE);
 		}
 
@@ -2505,7 +2505,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles and cackles evilly.", m_name);
-		else msg_format(Ind, "%^s casts a spell and cackles evilly.", m_name);
+		else msg_format(Ind, "%^s uses a power and cackles evilly.", m_name);
 #else /* but it should be a physical ability, same as for the player, especially for the mirror image */
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s cackles evilly.", m_name);
@@ -2548,7 +2548,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_grab(m_idx, 100, "fire")) break;
 		for (k = 0; k < fois; k++) {
 			if (blind) msg_print(Ind, "You hear a whizzing noise.");
-			snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires an arrow for", m_name);
+			snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a blaster bolt for", m_name);
 			bolt(Ind, m_idx, GF_ARROW, damroll(dice, 6), SFX_BOLT_ARROW);
 			if (p_ptr->death) break;
 		}
@@ -2661,7 +2661,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 	case RF4_OFFSET + 13:
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes nether for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes radiation for", m_name);
 		breath(Ind, m_idx, GF_NETHER, ((eff_m_hp / 6) > 550 ? 550 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -2706,7 +2706,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 	case RF4_OFFSET + 18:
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes chaos for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes plasma for", m_name);
 		breath(Ind, m_idx, GF_CHAOS, ((eff_m_hp / 6) > 600 ? 600 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 		break;
@@ -2715,7 +2715,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 	case RF4_OFFSET + 19:
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes disenchantment for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes disruptor fire for", m_name);
 		breath(Ind, m_idx, GF_DISENCHANT, ((eff_m_hp / 6) > 500 ? 500 : (eff_m_hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -2724,7 +2724,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 	case RF4_OFFSET + 20:
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes nexus for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes pulse for", m_name);
 		breath(Ind, m_idx, GF_NEXUS, ((eff_m_hp / 3) > 250 ? 250 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NEXUS);
 		break;
@@ -2785,7 +2785,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 	case RF4_OFFSET + 27:
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes magical energy for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes energy for", m_name);
 		breath(Ind, m_idx, GF_MANA, ((eff_m_hp / 3) > 350 ? 350 : (eff_m_hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -2891,7 +2891,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an nether ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a radiation ball of", m_name);
 		ball(Ind, m_idx, GF_NETHER, (50 + damroll(10, 10) + rlev * 4), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -2912,7 +2912,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles powerfully.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes a mana storm for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes an energy storm for", m_name);
 		ball(Ind, m_idx, GF_MANA, (rlev * 5) + damroll(10, 10), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -3042,9 +3042,9 @@ bool make_attack_spell(int Ind, int m_idx) {
 			dam = damroll(3, 8);
 			if (blind) msg_format(Ind, "%^s mumbles.", m_name);
 #ifdef SHOW_CURSE_DAMAGE
-			else if (!res) msg_format(Ind, "%^s points at you and curses for \377%c%d \377wdamage.", m_name, damcol, dam);
+			else if (!res) msg_format(Ind, "%^s shoots a needle at you for \377%c%d \377wdamage.", m_name, damcol, dam);
 #endif
-			else msg_format(Ind, "%^s points at you and curses.", m_name);
+			else msg_format(Ind, "%^s shoots a needle at you.", m_name);
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
 			if (p_ptr->sfx_monsterattack) sound(Ind, "curse", NULL, SFX_TYPE_MON_SPELL, FALSE);
@@ -3062,9 +3062,9 @@ bool make_attack_spell(int Ind, int m_idx) {
 			dam = damroll(8, 8);
 			if (blind) msg_format(Ind, "%^s mumbles.", m_name);
 #ifdef SHOW_CURSE_DAMAGE
-			else if (!res) msg_format(Ind, "%^s points at you and curses horribly for \377%c%d \377wdamage.", m_name, damcol, dam);
+			else if (!res) msg_format(Ind, "%^s fires a poisoned needle at you for \377%c%d \377wdamage.", m_name, damcol, dam);
 #endif
-			else msg_format(Ind, "%^s points at you and curses horribly.", m_name);
+			else msg_format(Ind, "%^s fires a poisoned needle at you.", m_name);
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
 			if (p_ptr->sfx_monsterattack) sound(Ind, "curse", NULL, SFX_TYPE_MON_SPELL, FALSE);
@@ -3133,7 +3133,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a bolt of rune code of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a bolt of component code of", m_name);
 		bolt(Ind, m_idx, GF_CODE, damroll(8, 8) + rlev, SFX_BOLT_MAGIC);
 		break;
 
@@ -3152,7 +3152,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles frighteningly.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes raw chaos for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes raw plasma for", m_name);
 		ball(Ind, m_idx, GF_CHAOS, (rlev * 4) + damroll(10, 10), y, x, 4);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 		break;
@@ -3212,7 +3212,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a nether bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a radiation bolt of", m_name);
 		bolt(Ind, m_idx, GF_NETHER, 30 + damroll(5, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -3232,7 +3232,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a mana bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an energy bolt of", m_name);
 		bolt(Ind, m_idx, GF_MANA, randint(rlev * 7 / 2) + 50, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -3264,7 +3264,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a magic missile of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an energy dart of", m_name);
 		/* Hack: Tone down low-level sparkling vermin clones early on (note: Sparkling adds +10 to rlev) */
 		if (m_ptr->ego == 19 && rlev < 9 + 10) bolt(Ind, m_idx, GF_MISSILE, damroll(2, 2) + ((rlev - 10) / 2), SFX_BOLT_MAGIC);
 		else /* normal default: */
@@ -3291,7 +3291,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		else msg_format(Ind, "%^s casts a spell, burning your eyes!", m_name);
+		else msg_format(Ind, "%^s uses a power, burning your eyes!", m_name);
 		if (p_ptr->resist_blind)
 			msg_print(Ind, "You are unaffected!");
 		else if (rand_int(100) < p_ptr->skill_sav)
@@ -3308,10 +3308,10 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (blind) msg_format(Ind, "%^s mumbles, and you hear puzzling noises.", m_name);
 		else msg_format(Ind, "%^s creates a mesmerising illusion.", m_name);
 		if (p_ptr->resist_conf)
-			msg_print(Ind, "You disbelieve the feeble spell.");
+			msg_print(Ind, "You disbelieve the feeble power.");
 		else if ((rand_int(100) < p_ptr->skill_sav && !(p_ptr->esp_link_flags & LINKF_OPEN)) || /* An open mind invites psi attacks */
 		    (p_ptr->mindboost && magik(p_ptr->mindboost_power)))
-			msg_print(Ind, "You disbelieve the feeble spell.");
+			msg_print(Ind, "You disbelieve the feeble power.");
 		else
 			(void)set_confused(Ind, p_ptr->confused + rand_int(4) + 4);
 		update_smart_learn(Ind, m_idx, DRS_CONF);
@@ -3546,8 +3546,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		if (teleport_away(m_idx, MAX_SIGHT * 2 + 5) && visible) {
 			//disturb(Ind, 1, 0);
-			if (blind) msg_print(Ind, "You hear something teleport away.");
-			else msg_format(Ind, "%^s teleports away.", m_name);
+			if (blind) msg_print(Ind, "You hear something move away.");
+			else msg_format(Ind, "%^s moves away.", m_name);
 #ifdef USE_SOUND_2010
 			sound_near_monster(m_idx, "teleport", NULL, SFX_TYPE_MON_SPELL);
 #endif
@@ -3615,7 +3615,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		/* No teleporting within no-tele vaults and such */
 		if ((zcave[oy][ox].info & CAVE_STCK) || (zcave[y][x].info & CAVE_STCK)) {
-			msg_format(Ind, "%^s fails to teleport you away.", m_name);
+			msg_format(Ind, "%^s fails to move you away.", m_name);
 			break;
 		}
 
@@ -3627,14 +3627,14 @@ bool make_attack_spell(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 		/* Hack -- duplicated check to avoid silly message */
 		if (p_ptr->anti_tele || check_st_anchor2(wpos, p_ptr->py, p_ptr->px, m_ptr->fy, m_ptr->fx) || magik(chance)) {
-			msg_format(Ind, "%^s tries to teleport you away in vain.", m_name);
+			msg_format(Ind, "%^s tries to move you away in vain.", m_name);
 			break;
 		}
-		msg_format(Ind, "%^s teleports you away.", m_name);
+		msg_format(Ind, "%^s moves you away.", m_name);
 		msg_print_near_monvar(Ind, m_idx,
-		    format("%^s teleports %s away.", m_name_real, p_ptr->name),
-		    format("%^s teleports %s away.", m_name, p_ptr->name),
-		    format("It teleports %s away.", p_ptr->name));
+		    format("%^s moves %s away.", m_name_real, p_ptr->name),
+		    format("%^s moves %s away.", m_name, p_ptr->name),
+		    format("It moves %s away.", p_ptr->name));
 		teleport_player(Ind, 100, TRUE);
 		break;
 		}
@@ -3646,7 +3646,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		/* No teleporting within no-tele vaults and such */
 		if ((zcave[oy][ox].info & CAVE_STCK) || (zcave[y][x].info & CAVE_STCK)) {
-			msg_format(Ind, "%^s fails to teleport you away.", m_name);
+			msg_format(Ind, "%^s fails to move you away.", m_name);
 			break;
 		}
 
@@ -3664,9 +3664,9 @@ bool make_attack_spell(int Ind, int m_idx) {
 			msg_print(Ind, "You resist the effects!");
 		else {
 			msg_print_near_monvar(Ind, m_idx,
-			    format("%^s teleports %s away.", m_name_real, p_ptr->name),
-			    format("%^s teleports %s away.", m_name, p_ptr->name),
-			    format("It teleports %s away.", p_ptr->name));
+			    format("%^s moves %s away.", m_name_real, p_ptr->name),
+			    format("%^s moves %s away.", m_name, p_ptr->name),
+			    format("It moves %s away.", p_ptr->name));
 			teleport_player_level(Ind, FALSE);
 		}
 		update_smart_learn(Ind, m_idx, DRS_NEXUS);
@@ -3750,7 +3750,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (m_ptr->r_idx == RI_OREMORJ) {
 			if (summon_cyber(Ind, s_clone, clone_summoning)) {
 				if (blind) msg_print(Ind, "You hear heavy steps nearby.");
-				else msg_format(Ind, "%^s magically summons greater demons!", m_name);
+				else msg_format(Ind, "%^s mysteriously summons greater Imperials!", m_name);
 				m_ptr->clone_summoning = clone_summoning;
 			} else if (blind) msg_format(Ind, "%^s mumbles.", m_name);
 			break;
@@ -3759,7 +3759,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		for (k = 0; k < 8; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON2("You feel hellish auras appear nearby.", "greater demons")
+		HANDLE_SUMMON2("You feel hellish auras appear nearby.", "greater Imperials")
 		break;
 
 	/* RF6_S_MONSTER */
@@ -3820,7 +3820,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_ANGEL, 1, clone_summoning);
-		HANDLE_SUMMON("something", "an angel")
+		HANDLE_SUMMON("something", "a Jedi")
 		break;
 
 	/* RF6_S_DEMON */
@@ -3836,7 +3836,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_UNDEAD, 1, clone_summoning);
-		HANDLE_SUMMON("something", "an undead adversary")
+		HANDLE_SUMMON("something", "a droid adversary")
 		break;
 
 	/* RF6_S_DRAGON */
@@ -3844,7 +3844,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_DRAGON, 1, clone_summoning);
-		HANDLE_SUMMON("something", "a dragon")
+		HANDLE_SUMMON("something", "a krayt dragon")
 		break;
 
 	/* RF6_S_HI_UNDEAD */
@@ -3853,7 +3853,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 		for (k = 0; k < 8; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_UNDEAD, 1, clone_summoning);
-		HANDLE_SUMMON("many creepy things", "greater undead")
+		HANDLE_SUMMON("many creepy things", "greater droids")
 		break;
 
 	/* RF6_S_HI_DRAGONS */
@@ -3862,7 +3862,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 		for (k = 0; k < 8; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DRAGON, 1, clone_summoning);
-		HANDLE_SUMMON("many powerful things", "ancient dragons")
+		HANDLE_SUMMON("many powerful things", "ancient krayt dragons")
 		break;
 
 	/* RF6_S_NAZGUL */
@@ -3873,7 +3873,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_NAZGUL, 1, clone_summoning);
 		for (k = 0; k < 8; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_UNDEAD, 1, clone_summoning);
-		HANDLE_SUMMON("many creepy things", "mighty undead opponents")
+		HANDLE_SUMMON("many creepy things", "mighty droids opponents")
 		break;
 
 	/* RF6_S_UNIQUE */
@@ -3923,7 +3923,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disenchantment bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disruptor fire bolt of", m_name);
 		bolt(Ind, m_idx, GF_DISENCHANT, 25 + damroll(4, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -3933,7 +3933,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disenchantment ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disruptor fire ball of", m_name);
 		ball(Ind, m_idx, GF_DISENCHANT, (40 + damroll(6, 10) + rlev * 4), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -3953,7 +3953,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 		for (k = 0; k < 6; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_DRAGON, 1, clone_summoning);
-		HANDLE_SUMMON("something", "a dragon")
+		HANDLE_SUMMON("something", "a krayt dragon")
 		break;
 
 	/* RF0_S_HI_DEMON */
@@ -3961,7 +3961,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON2("You feel a hellish aura appear nearby.", "greater demon")
+		HANDLE_SUMMON2("You feel a hellish aura appear nearby.", "greater Imperial")
 		break;
 
 	/* RF0_S_HI_DRAGON */
@@ -3969,7 +3969,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DRAGON, 1, clone_summoning);
-		HANDLE_SUMMON2("You feel a powerful entity appear nearby.", "ancient dragon")
+		HANDLE_SUMMON2("You feel a powerful entity appear nearby.", "ancient krayt dragon")
 		break;
 
 	/* RF0_BA_LITE */
@@ -3997,7 +3997,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts hellfire of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts baradium fire of", m_name);
 		ball(Ind, m_idx, GF_HELLFIRE, (70 + damroll(10, 10) + rlev * 2), y, x, srad);
 		//update_smart_learn(Ind, m_idx, DRS_HELLFIRE); -- doesn't exist
 		break;
@@ -4071,7 +4071,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a chaos bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a plasma bolt of", m_name);
 		bolt(Ind, m_idx, GF_CHAOS, 30 + damroll(5, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 
@@ -4138,7 +4138,7 @@ bool make_attack_spell(int Ind, int m_idx) {
 		if (visible) {
 			//disturb(Ind, 1, 0);
 			if (blind) msg_format(Ind, "%^s makes a gulping noise.", m_name);
-			else msg_format(Ind, "%^s quaffs a potion.", m_name);
+			else msg_format(Ind, "%^s injects a stim.", m_name);
 		}
 
 		/* Some heal data for 'rlev * 6' ('1' means 100%, assuming max hp dice):
@@ -4261,8 +4261,8 @@ bool make_attack_spell(int Ind, int m_idx) {
 
 		if (teleport_away(m_idx, MAX_SIGHT * 2 + 5) && visible) {
 			//disturb(Ind, 1, 0);
-			if (blind) msg_print(Ind, "You hear something teleport away.");
-			else msg_format(Ind, "%^s teleports away.", m_name);
+			if (blind) msg_print(Ind, "You hear something move away.");
+			else msg_format(Ind, "%^s moves away.", m_name);
 #ifdef USE_SOUND_2010
 			sound_near_monster(m_idx, "teleport", NULL, SFX_TYPE_MON_SPELL);
 #endif
@@ -4695,7 +4695,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (m_ptr->stunned) factor += 15;
 
 		if (magik(25 - (rlev + 3) / 4) || magik(factor)) {
-			if (direct) msg_format(Ind, "%^s tries to cast a spell, but fails.", m_name);
+			if (direct) msg_format(Ind, "%^s tries to use a power, but fails.", m_name);
 			return(TRUE);
 		}
  #ifdef GENERIC_INTERCEPTION
@@ -4759,7 +4759,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles and cackles evilly.", m_name);
-		else msg_format(Ind, "%^s casts a spell and cackles evilly.", m_name);
+		else msg_format(Ind, "%^s uses a power and cackles evilly.", m_name);
 #else /* but it should be a physical ability, same as for the player, especially for the mirror image */
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s cackles evilly.", m_name);
@@ -4798,7 +4798,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_grab(m_idx, 100, "fire")) break;
 		for (k = 0; k < fois; k++) {
 			if (blind) msg_print(Ind, "You hear a whizzing noise.");
-			snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires an arrow for", m_name);
+			snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s fires a blaster bolt for", m_name);
 			bolt(Ind, m_idx, GF_ARROW, damroll(dice, 6), SFX_BOLT_ARROW);
 			if (p_ptr->death) break;
 		}
@@ -4905,7 +4905,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	case RF4_OFFSET + 13:
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes nether for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes radiation for", m_name);
 		breath(Ind, m_idx, GF_NETHER, ((m_ptr->hp / 6) > 550 ? 550 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -4950,7 +4950,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	case RF4_OFFSET + 18:
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes chaos for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes plasma for", m_name);
 		breath(Ind, m_idx, GF_CHAOS, ((m_ptr->hp / 6) > 600 ? 600 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 		break;
@@ -4959,7 +4959,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	case RF4_OFFSET + 19:
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes disenchantment for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes disruptor fire for", m_name);
 		breath(Ind, m_idx, GF_DISENCHANT, ((m_ptr->hp / 6) > 500 ? 500 : (m_ptr->hp / 6)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -4968,7 +4968,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	case RF4_OFFSET + 20:
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes nexus for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes pulse for", m_name);
 		breath(Ind, m_idx, GF_NEXUS, ((m_ptr->hp / 3) > 250 ? 250 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NEXUS);
 		break;
@@ -5029,7 +5029,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 	case RF4_OFFSET + 27:
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s breathes.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes magical energy for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s breathes energy for", m_name);
 		breath(Ind, m_idx, GF_MANA, ((m_ptr->hp / 3) > 350 ? 350 : (m_ptr->hp / 3)), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -5134,7 +5134,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an nether ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a radiation ball of", m_name);
 		ball(Ind, m_idx, GF_NETHER, (50 + damroll(10, 10) + rlev * 4), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -5155,7 +5155,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles powerfully.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes a mana storm for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes an energy storm for", m_name);
 		ball(Ind, m_idx, GF_MANA, (rlev * 5) + damroll(10, 10), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -5284,9 +5284,9 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 			dam = damroll(3, 8);
 			if (blind) msg_format(Ind, "%^s mumbles.", m_name);
 #ifdef SHOW_CURSE_DAMAGE
-			else if (!res) msg_format(Ind, "%^s points at you and curses for \377%c%d \377wdamage.", m_name, damcol, dam);
+			else if (!res) msg_format(Ind, "%^s shoots a needle at you for \377%c%d \377wdamage.", m_name, damcol, dam);
 #endif
-			else msg_format(Ind, "%^s points at you and curses.", m_name);
+			else msg_format(Ind, "%^s shoots a needle at you.", m_name);
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
 			if (p_ptr->sfx_monsterattack) sound(Ind, "curse", NULL, SFX_TYPE_MON_SPELL, FALSE);
@@ -5304,9 +5304,9 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 			dam = damroll(8, 8);
 			if (blind) msg_format(Ind, "%^s mumbles.", m_name);
 #ifdef SHOW_CURSE_DAMAGE
-			else if (!res) msg_format(Ind, "%^s points at you and curses horribly for \377%c%d \377wdamage.", m_name, damcol, dam);
+			else if (!res) msg_format(Ind, "%^s fires a poisoned needle at you for \377%c%d \377wdamage.", m_name, damcol, dam);
 #endif
-			else msg_format(Ind, "%^s points at you and curses horribly.", m_name);
+			else msg_format(Ind, "%^s fires a poisoned needle at you.", m_name);
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
 			if (p_ptr->sfx_monsterattack) sound(Ind, "curse", NULL, SFX_TYPE_MON_SPELL, FALSE);
@@ -5389,7 +5389,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles frighteningly.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes raw chaos for", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s invokes raw plasma for", m_name);
 		ball(Ind, m_idx, GF_CHAOS, (rlev * 4) + damroll(10, 10), y, x, 4);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 		break;
@@ -5449,7 +5449,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a nether bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a radiation bolt of", m_name);
 		bolt(Ind, m_idx, GF_NETHER, 30 + damroll(5, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_NETH);
 		break;
@@ -5469,7 +5469,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a mana bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an energy bolt of", m_name);
 		bolt(Ind, m_idx, GF_MANA, randint(rlev * 7 / 2) + 50, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_MANA);
 		break;
@@ -5501,7 +5501,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a magic missile of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts an energy dart of", m_name);
 		/* Hack: Tone down low-level sparkling vermin clones early on (note: Sparkling adds +10 to rlev) */
 		if (m_ptr->ego == 19 && rlev < 9 + 10) bolt(Ind, m_idx, GF_MISSILE, damroll(2, 2) + ((rlev - 10) / 2), SFX_BOLT_MAGIC);
 		else /* normal default: */
@@ -5528,7 +5528,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		else msg_format(Ind, "%^s casts a spell, burning your eyes!", m_name);
+		else msg_format(Ind, "%^s uses a power, burning your eyes!", m_name);
 		if (p_ptr->resist_blind)
 			msg_print(Ind, "You are unaffected!");
 		else if (rand_int(100) < p_ptr->skill_sav)
@@ -5545,10 +5545,10 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (blind) msg_format(Ind, "%^s mumbles, and you hear puzzling noises.", m_name);
 		else msg_format(Ind, "%^s creates a mesmerising illusion.", m_name);
 		if (p_ptr->resist_conf)
-			msg_print(Ind, "You disbelieve the feeble spell.");
+			msg_print(Ind, "You disbelieve the feeble power.");
 		else if ((rand_int(100) < p_ptr->skill_sav && !(p_ptr->esp_link_flags & LINKF_OPEN)) || /* An open mind invites psi attacks */
 		    (p_ptr->mindboost && magik(p_ptr->mindboost_power)))
-			msg_print(Ind, "You disbelieve the feeble spell.");
+			msg_print(Ind, "You disbelieve the feeble power.");
 		else
 			(void)set_confused(Ind, p_ptr->confused + rand_int(4) + 4);
 		update_smart_learn(Ind, m_idx, DRS_CONF);
@@ -5781,8 +5781,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 
 		if (teleport_away(m_idx, MAX_SIGHT * 2 + 5) && visible) {
 			//disturb(Ind, 1, 0);
-			if (blind) msg_print(Ind, "You hear something teleport away.");
-			else msg_format(Ind, "%^s teleports away.", m_name);
+			if (blind) msg_print(Ind, "You hear something move away.");
+			else msg_format(Ind, "%^s moves away.", m_name);
 #ifdef USE_SOUND_2010
 			sound_near_monster(m_idx, "teleport", NULL, SFX_TYPE_MON_SPELL);
 #endif
@@ -5850,7 +5850,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 
 		/* No teleporting within no-tele vaults and such */
 		if ((zcave[oy][ox].info & CAVE_STCK) || (zcave[y][x].info & CAVE_STCK)) {
-			msg_format(Ind, "%^s fails to teleport you away.", m_name);
+			msg_format(Ind, "%^s fails to move you away.", m_name);
 			break;
 		}
 
@@ -5862,14 +5862,14 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 		/* Hack -- duplicated check to avoid silly message */
 		if (p_ptr->anti_tele || check_st_anchor2(wpos, p_ptr->py, p_ptr->px, m_ptr->fy, m_ptr->fx) || magik(chance)) {
-			msg_format(Ind, "%^s tries to teleport you away in vain.", m_name);
+			msg_format(Ind, "%^s tries to move you away in vain.", m_name);
 			break;
 		}
-		msg_format(Ind, "%^s teleports you away.", m_name);
+		msg_format(Ind, "%^s moves you away.", m_name);
 		msg_print_near_monvar(Ind, m_idx,
-		    format("%^s teleports %s away.", m_name_real, p_ptr->name),
-		    format("%^s teleports %s away.", m_name, p_ptr->name),
-		    format("It teleports %s away.", p_ptr->name));
+		    format("%^s moves %s away.", m_name_real, p_ptr->name),
+		    format("%^s moves %s away.", m_name, p_ptr->name),
+		    format("It moves %s away.", p_ptr->name));
 		teleport_player(Ind, 100, TRUE);
 		break;
 		}
@@ -5881,7 +5881,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 
 		/* No teleporting within no-tele vaults and such */
 		if ((zcave[oy][ox].info & CAVE_STCK) || (zcave[y][x].info & CAVE_STCK)) {
-			msg_format(Ind, "%^s fails to teleport you away.", m_name);
+			msg_format(Ind, "%^s fails to move you away.", m_name);
 			break;
 		}
 
@@ -5899,9 +5899,9 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 			msg_print(Ind, "You resist the effects!");
 		else {
 			msg_print_near_monvar(Ind, m_idx,
-			    format("%^s teleports %s away.", m_name_real, p_ptr->name),
-			    format("%^s teleports %s away.", m_name, p_ptr->name),
-			    format("It teleports %s away.", p_ptr->name));
+			    format("%^s moves %s away.", m_name_real, p_ptr->name),
+			    format("%^s moves %s away.", m_name, p_ptr->name),
+			    format("It moves %s away.", p_ptr->name));
 			teleport_player_level(Ind, FALSE);
 		}
 		update_smart_learn(Ind, m_idx, DRS_NEXUS);
@@ -5986,7 +5986,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (m_ptr->r_idx == RI_OREMORJ) {
 			if (summon_cyber(Ind, s_clone, clone_summoning)) {
 				if (blind) msg_print(Ind, "You hear heavy steps nearby.");
-				else msg_format(Ind, "%^s magically summons greater demons!", m_name);
+				else msg_format(Ind, "%^s mysteriously summons greater Imperials!", m_name);
 				m_ptr->clone_summoning = clone_summoning;
 			} else if (blind) msg_format(Ind, "%^s mumbles.", m_name);
 			break;
@@ -5995,7 +5995,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 
 		for (k = 0; k < 8; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON2("You feel hellish auras appear nearby.", "greater demons")
+		HANDLE_SUMMON2("You feel hellish auras appear nearby.", "greater Imperials")
 		break;
 
 	/* RF6_S_MONSTER */
@@ -6056,7 +6056,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_ANGEL, 1, clone_summoning);
-		HANDLE_SUMMON("something", "an angel")
+		HANDLE_SUMMON("something", "a Jedi")
 		break;
 
 	/* RF6_S_DEMON */
@@ -6072,7 +6072,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_UNDEAD, 1, clone_summoning);
-		HANDLE_SUMMON("something", "an undead adversary")
+		HANDLE_SUMMON("something", "a droid adversary")
 		break;
 
 	/* RF6_S_DRAGON */
@@ -6080,7 +6080,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_DRAGON, 1, clone_summoning);
-		HANDLE_SUMMON("something", "a dragon")
+		HANDLE_SUMMON("something", "a krayt dragon")
 		break;
 
 	/* RF6_S_HI_UNDEAD */
@@ -6089,7 +6089,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 		for (k = 0; k < 8; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_UNDEAD, 1, clone_summoning);
-		HANDLE_SUMMON("many creepy things", "greater undead")
+		HANDLE_SUMMON("many creepy things", "greater droids")
 		break;
 
 	/* RF6_S_HI_DRAGONS */
@@ -6098,7 +6098,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 		for (k = 0; k < 8; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DRAGON, 1, clone_summoning);
-		HANDLE_SUMMON("many powerful things", "ancient dragons")
+		HANDLE_SUMMON("many powerful things", "ancient krayt dragons")
 		break;
 
 	/* RF6_S_NAZGUL */
@@ -6109,7 +6109,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_NAZGUL, 1, clone_summoning);
 		for (k = 0; k < 8; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_UNDEAD, 1, clone_summoning);
-		HANDLE_SUMMON("many creepy things", "mighty undead opponents")
+		HANDLE_SUMMON("many creepy things", "mighty droids opponents")
 		break;
 
 	/* RF6_S_UNIQUE */
@@ -6159,7 +6159,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disenchantment bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disruptor fire bolt of", m_name);
 		bolt(Ind, m_idx, GF_DISENCHANT, 25 + damroll(4, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -6169,7 +6169,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disenchantment ball of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a disruptor fire ball of", m_name);
 		ball(Ind, m_idx, GF_DISENCHANT, (40 + damroll(6, 10) + rlev * 4), y, x, srad);
 		update_smart_learn(Ind, m_idx, DRS_DISEN);
 		break;
@@ -6189,7 +6189,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		disturb(Ind, 1, 0);
 		for (k = 0; k < 6; k++)
 			count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_DRAGON, 1, clone_summoning);
-		HANDLE_SUMMON("something", "a dragon")
+		HANDLE_SUMMON("something", "a krayt dragon")
 		break;
 
 	/* RF0_S_HI_DEMON */
@@ -6197,7 +6197,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DEMON, 1, clone_summoning);
-		HANDLE_SUMMON2("You feel a hellish aura appear nearby.", "greater demon")
+		HANDLE_SUMMON2("You feel a hellish aura appear nearby.", "greater Imperial")
 		break;
 
 	/* RF0_S_HI_DRAGON */
@@ -6205,7 +6205,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		count += summon_specific(wpos, ys, xs, rlev, s_clone, SUMMON_HI_DRAGON, 1, clone_summoning);
-		HANDLE_SUMMON2("You feel a powerful entity appear nearby.", "ancient dragon")
+		HANDLE_SUMMON2("You feel a powerful entity appear nearby.", "ancient krayt dragon")
 		break;
 
 	/* RF0_BA_LITE */
@@ -6233,7 +6233,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts hellfire of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts baradium fire of", m_name);
 		ball(Ind, m_idx, GF_HELLFIRE, (70 + damroll(10, 10) + rlev * 2), y, x, srad);
 		//update_smart_learn(Ind, m_idx, DRS_HELLFIRE); -- doesn't exist
 		break;
@@ -6307,7 +6307,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (monst_check_antimagic(Ind, m_idx)) break;
 		disturb(Ind, 1, 0);
 		if (blind) msg_format(Ind, "%^s mumbles.", m_name);
-		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a chaos bolt of", m_name);
+		snprintf(p_ptr->attacker, sizeof(p_ptr->attacker), "%s casts a plasma bolt of", m_name);
 		bolt(Ind, m_idx, GF_CHAOS, 30 + damroll(5, 5) + (rlev * 3) / 2, SFX_BOLT_MAGIC);
 		update_smart_learn(Ind, m_idx, DRS_CHAOS);
 
@@ -6374,7 +6374,7 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 		if (visible) {
 			//disturb(Ind, 1, 0);
 			if (blind) msg_format(Ind, "%^s makes a gulping noise.", m_name);
-			else msg_format(Ind, "%^s quaffs a potion.", m_name);
+			else msg_format(Ind, "%^s injects a stim.", m_name);
 		}
 
 		/* Some heal data for 'rlev * 6' ('1' means 100%, assuming max hp dice):
@@ -6497,8 +6497,8 @@ bool make_attack_spell_mirror(int Ind, int m_idx) {
 
 		if (teleport_away(m_idx, MAX_SIGHT * 2 + 5) && visible) {
 			//disturb(Ind, 1, 0);
-			if (blind) msg_print(Ind, "You hear something teleport away.");
-			else msg_format(Ind, "%^s teleports away.", m_name);
+			if (blind) msg_print(Ind, "You hear something move away.");
+			else msg_format(Ind, "%^s moves away.", m_name);
 #ifdef USE_SOUND_2010
 			sound_near_monster(m_idx, "teleport", NULL, SFX_TYPE_MON_SPELL);
 #endif
@@ -7870,8 +7870,8 @@ static bool get_moves(int Ind, int m_idx, int *mm) {
 					return(TRUE);
 				case 2:
 					if (teleport_away(m_idx, MAX_SIGHT * 2 + 5) && p_ptr->mon_vis[m_idx]) {
-						if (p_ptr->blind) msg_print(Ind, "You hear something teleport away.");
-						else msg_format(Ind, "%^s teleports away.", m_name);
+						if (p_ptr->blind) msg_print(Ind, "You hear something move away.");
+						else msg_format(Ind, "%^s moves away.", m_name);
  #ifdef USE_SOUND_2010
 						sound_near_monster(m_idx, "teleport", NULL, SFX_TYPE_MON_SPELL);
  #endif
@@ -8091,7 +8091,7 @@ s_printf("ASTAR_INCOMPLETE\n");
 				} else {
 					p_ptr->warning_ai_annoy = 1;
 					msg_print(Ind, "\374\377yHINT: Use ranged attacks to kill monsters that try to keep their distance.");
-					msg_print(Ind, "\374\377y      If it's weak, throwing an item ('\377ov\377y') might work too, eg flasks of oil.");
+					msg_print(Ind, "\374\377y      If it's weak, throwing an item ('\377ov\377y') might work too, eg fuel canister.");
 					s_printf("warning_ai_annoy (ranged): %s\n", p_ptr->name);
 #endif
 				}
@@ -10797,7 +10797,7 @@ static void process_monster(int Ind, int m_idx, bool force_random_movement) {
 				if (c_ptr->feat == FEAT_GLYPH) {
 					/* Describe observable breakage */
 					/* Prolly FIXME */
-					msg_print_near_site(ny, nx, wpos, 0, TRUE, "The rune of protection is broken!");
+					msg_print_near_site(ny, nx, wpos, 0, TRUE, "The force field marker is broken!");
 
 					/* Break the rune */
 					cave_set_feat_live(wpos, ny, nx, FEAT_FLOOR);
@@ -11274,7 +11274,7 @@ static void process_monster(int Ind, int m_idx, bool force_random_movement) {
 
 			/* Explosive glyph? */
 			if (c_ptr->feat == FEAT_RUNE) {
-				msg_print_near_site(ny, nx, wpos, 0, TRUE, "The glyph of warding is broken!");
+				msg_print_near_site(ny, nx, wpos, 0, TRUE, "The force field marker is broken!");
 				if (warding_rune_break(m_idx)) return;
 			}
 
@@ -12613,7 +12613,7 @@ void process_monsters(void) {
 					p_ptr->mcharming--;
 					if (!p_ptr->mcharming) {
 						p_ptr->redraw2 |= (PR2_INDICATORS); /* Redraw indicator */
-						msg_print(Ind, "Your charm spell breaks!");
+						msg_print(Ind, "Your charm power breaks!");
 					}
 					m_ptr->charmedignore = 0;
 				}

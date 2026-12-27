@@ -5777,10 +5777,10 @@ void interact_macros(void) {
 
 		/* Selections */
 		l = 2;
-		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377yz\377B) Invoke macro wizard         *** Recommended ***");
+		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377yz\377B) Invoke macro Force user         *** Recommended ***");
 		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377ys\377B/\377yS\377B/\377yF\377B/\377yA\377B) Save macros to named / global.prf / form-named / class pref file");
 		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yl\377w/\377yL\377w) Load macros from a pref file / load current class-specific pref file");
-		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377yZ\377w) Invoke macro wizard and implicitely choose macro-set creation.");
+		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377yZ\377w) Invoke macro Force user and implicitely choose macro-set creation.");
 		l++;
 		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yd\377w) Delete a macro from a key   (restores a key's normal behaviour)");
 		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yI\377w) Reinitialize all macros     (discards all unsaved macros)");
@@ -7181,7 +7181,7 @@ void interact_macros(void) {
 #define mw_fileset 'S'
 
 			/* Invoke wizard to create a macro step-by-step as easy as possible  */
-			Term_putstr(0, l, -1, TERM_L_GREEN, "Command: Invoke macro wizard");
+			Term_putstr(0, l, -1, TERM_L_GREEN, "Command: Invoke macro Force user");
 
 			/* initialise macro-chaining */
 			chain_macro_buf[0] = 0;
@@ -7193,7 +7193,7 @@ Chain_Macro:
 			Term_clear();
 
 			/* Describe */
-			Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+			Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 			//Term_putstr(25, 22, -1, TERM_L_UMBER, "[Press ESC to exit anytime]");
 			Term_putstr(1, 4, -1, TERM_L_DARK, "Don't forget to save your macros with 's' when you are back in the macro menu!");
 			Term_putstr(19, 5, -1, TERM_L_UMBER, "----------------------------------------");
@@ -7228,7 +7228,7 @@ Chain_Macro:
 
 				/* Colour currently active step */
 				Term_putstr(12, 1, -1, i == 0 ? TERM_L_GREEN : TERM_SLATE, "Step 1:  Choose an action for the macro to perform.");
-				Term_putstr(12, 2, -1, i == 1 ? TERM_L_GREEN : TERM_SLATE, "Step 2:  If required, choose item, spell, and targetting method.");
+				Term_putstr(12, 2, -1, i == 1 ? TERM_L_GREEN : TERM_SLATE, "Step 2:  If required, choose item, power, and targetting method.");
 				Term_putstr(12, 3, -1, i == 2 ? TERM_L_GREEN : TERM_SLATE, "Step 3:  Choose the key you want to bind the macro to.");
 
 				clear_from(ystart);
@@ -7238,15 +7238,15 @@ Chain_Macro:
 					force_normal = FALSE;
 					l = ystart;
 					Term_putstr(1, l++, -1, TERM_GREEN, "Which of the following actions should the macro perform?");
-					Term_putstr(8, l++, -1, TERM_L_GREEN, "a\377w/\377Gb) Drink a potion. \377w/\377G Read a scroll.");
-					Term_putstr(8, l++, -1, TERM_L_GREEN, "c\377w/\377GC) Fire ranged weapon (including boomerangs). \377w/\377G Throw an item.");
-					Term_putstr(8, l++, -1, TERM_L_GREEN, "d\377w/\377GD) Cast school \377w/\377G mimic spell without a target (or target manually).");
-					Term_putstr(8, l++, -1, TERM_L_GREEN, "e\377w/\377GE) Cast school \377w/\377G mimic spell with target.");
-					Term_putstr(8, l++, -1, TERM_L_GREEN, "f)   Cast a mimic spell by number (with and without target).");
-					Term_putstr(8, l++, -1, TERM_L_GREEN, "g\377w/\377GG) Polymorph into monster. \377w/\377G Set preferred immunity (mimicry users).");
-					Term_putstr(8, l++, -1, TERM_L_GREEN, "h\377w/\377GH) Draw runes to cast a runespell. \377w/\377G Set up a monster trap.");
+					Term_putstr(8, l++, -1, TERM_L_GREEN, "a\377w/\377Gb) Drink a stim. \377w/\377G Read a datachip.");
+					Term_putstr(8, l++, -1, TERM_L_GREEN, "c\377w/\377GC) Fire ranged weapon (including returning discs). \377w/\377G Throw an item.");
+					Term_putstr(8, l++, -1, TERM_L_GREEN, "d\377w/\377GD) Cast school \377w/\377G infiltrator power without a target (or target manually).");
+					Term_putstr(8, l++, -1, TERM_L_GREEN, "e\377w/\377GE) Cast school \377w/\377G infiltrator power with target.");
+					Term_putstr(8, l++, -1, TERM_L_GREEN, "f)   Cast an infiltrator power by number (with and without target).");
+					Term_putstr(8, l++, -1, TERM_L_GREEN, "g\377w/\377GG) Change into monster. \377w/\377G Set preferred immunity (holo-disguise users).");
+					Term_putstr(8, l++, -1, TERM_L_GREEN, "h\377w/\377GH) Throw a charge. \377w/\377G Set up a monster trap.");
 					Term_putstr(8, l++, -1, TERM_L_GREEN, "i\377w/\377GI) Fighting technique. \377w/\377G Switch combat stance (most melee classes).");
-					Term_putstr(8, l++, -1, TERM_L_GREEN, "j\377w/\377GJ) Shooting technique (archers, rangers). \377w/\377G Activate magic device.");
+					Term_putstr(8, l++, -1, TERM_L_GREEN, "j\377w/\377GJ) Shooting technique (shooters, Bounty Hunters). \377w/\377G Activate gadget.");
 					Term_putstr(8, l++, -1, TERM_L_GREEN, "k\377w/\377GK) Use any item without \377w/\377G with a target).");
 					Term_putstr(8, l++, -1, TERM_L_GREEN, "l\377w/\377GL) Use a basic ability ('m') without \377w/\377G with target (Draconian breath).");
 					Term_putstr(8, l++, -1, TERM_L_GREEN, "m\377w/\377GM) Common commands and functions. \377w/\377G Pick breath element (Draconians).");
@@ -7272,7 +7272,7 @@ Chain_Macro:
 							/* specialty: allow chatting from within here (only in macro wizard step 1) */
 							cmd_message();
 							/* Restore top line */
-							Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+							Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 							continue;
 						case KTRL('T'):
 							/* Take a screenshot */
@@ -7305,21 +7305,21 @@ Chain_Macro:
 					l = ystart + 2;
 					switch (choice) {
 					case mw_quaff:
-						Term_putstr(5, l++, -1, TERM_GREEN, "Please enter a distinctive part of the potion's name or inscription.");
+						Term_putstr(5, l++, -1, TERM_GREEN, "Please enter a distinctive part of the stim's name or inscription.");
 						//Term_putstr(5, l++, -1, TERM_GREEN, "and pay attention to upper-case and lower-case letters!");
 						Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GCritical Wounds");
-						Term_putstr(5, l++, -1, TERM_GREEN, "if you want to quaff a 'Potion of Cure Critical Wounds'.");
+						Term_putstr(5, l++, -1, TERM_GREEN, "if you want to inject a 'Stim of Cure Critical Wounds'.");
 						l += 3;
-						Term_putstr(5, l++, -1, TERM_L_GREEN, "Enter partial potion name or inscription:");
+						Term_putstr(5, l++, -1, TERM_L_GREEN, "Enter partial stim name or inscription:");
 						break;
 
 					case mw_read:
-						Term_putstr(5, l++, -1, TERM_GREEN, "Please enter a distinctive part of the scroll's name or inscription.");
+						Term_putstr(5, l++, -1, TERM_GREEN, "Please enter a distinctive part of the datachip's name or inscription.");
 						//Term_putstr(5, l++, -1, TERM_GREEN, "and pay attention to upper-case and lower-case letters!");
 						Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GPhase Door");
-						Term_putstr(5, l++, -1, TERM_GREEN, "if you want to read a 'Scroll of Phase Door'.");
+						Term_putstr(5, l++, -1, TERM_GREEN, "if you want to read a 'Datachip of Phase Door'.");
 						l += 3;
-						Term_putstr(5, l++, -1, TERM_L_GREEN, "Enter partial scroll name or inscription:");
+						Term_putstr(5, l++, -1, TERM_L_GREEN, "Enter partial datachip name or inscription:");
 						should_wait = TRUE; /* recharge scrolls mostly; id/enchant scrolls.. */
 						break;
 
@@ -7335,65 +7335,65 @@ Chain_Macro:
 						} else {
 							/* actually a bit silyl here, we're not really using inscriptions but instead treat them as text -_-.. */
 							Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377G@/0"); /* ..so 'correctly' this should just be '/0' :-p */
-							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use (fire) a wand or rod inscribed '@/0'.");
+							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use (fire) an emitter or module inscribed '@/0'.");
 						}
 						l += 3;
-						Term_putstr(5, l++, -1, TERM_L_GREEN, "Enter partial potion name or inscription:");
+						Term_putstr(5, l++, -1, TERM_L_GREEN, "Enter partial stim name or inscription:");
 						break;
 
 					case mw_schoolnt:
 						sprintf(tmp, "return get_class_spellnt(%d)", p_ptr->pclass);
 						strcpy(buf, string_exec_lua(0, tmp));
-						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter the exact spell name.");// and pay attention");
+						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter the exact power name.");// and pay attention");
 						//Term_putstr(10, l++, -1, TERM_GREEN, "to upper-case and lower-case letters and spaces!");
 						Term_putstr(10, l++, -1, TERM_GREEN, format("For example, enter:     \377G%s", buf));
-						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a spell before you can use it!");
+						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a power before you can use it!");
 						l += 3;
-						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter exact spell name:");
+						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter exact power name:");
 						should_wait = TRUE; /* identify/recharge spells */
 						break;
 
 					case mw_mimicnt:
 						sprintf(tmp, "return get_class_mimicnt(%d)", p_ptr->pclass);
 						strcpy(buf, string_exec_lua(0, tmp));
-						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter the exact spell name.");//and pay attention");
+						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter the exact power name.");//and pay attention");
 						//Term_putstr(10, l++, -1, TERM_GREEN, "to upper-case and lower-case letters and spaces!");
 						Term_putstr(10, l++, -1, TERM_GREEN, format("For example, enter:     \377G%s", buf));
-						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a spell before you can use it!");
+						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a power before you can use it!");
 						l += 3;
-						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter exact spell name:");
+						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter exact power name:");
 						break;
 
 					case mw_schoolt:
 						sprintf(tmp, "return get_class_spellt(%d)", p_ptr->pclass);
 						strcpy(buf, string_exec_lua(0, tmp));
-						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter the exact spell name.");// and pay attention");
+						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter the exact power name.");// and pay attention");
 						//Term_putstr(10, l++, -1, TERM_GREEN, "to upper-case and lower-case letters and spaces!");
 						Term_putstr(10, l++, -1, TERM_GREEN, format("For example, enter:     \377G%s", buf));
-						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a spell before you can use it!");
+						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a power before you can use it!");
 						l += 3;
-						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter exact spell name:");
+						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter exact power name:");
 						break;
 
 					case mw_mimict:
 						sprintf(tmp, "return get_class_mimict(%d)", p_ptr->pclass);
 						strcpy(buf, string_exec_lua(0, tmp));
-						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter the exact spell name.");// and pay attention");
+						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter the exact power name.");// and pay attention");
 						//Term_putstr(10, l++, -1, TERM_GREEN, "to upper-case and lower-case letters and spaces!");
 						Term_putstr(10, l++, -1, TERM_GREEN, format("For example, enter:     \377G%s", buf));
-						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a spell before you can use it!");
+						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a power before you can use it!");
 						l += 3;
-						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter exact spell name:");
+						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter exact power name:");
 						break;
 
 					case mw_mimicidx:
-						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter a spell number, starting from 1, which is");
-						Term_putstr(10, l++, -1, TERM_GREEN, "the first spell after the 3 basic powers and immunity");
-						Term_putstr(10, l++, -1, TERM_GREEN, "preference setting, which always occupy spell slots a)-d).");
-						Term_putstr(10, l++, -1, TERM_GREEN, "So \377G1\377g = spell e), \377G2\377g = f), \377G3\377g = g), \377G4\377g = h) etc.");
-						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a spell before you can use it!");
+						Term_putstr(10, l++, -1, TERM_GREEN, "Please enter a power number, starting from 1, which is");
+						Term_putstr(10, l++, -1, TERM_GREEN, "the first power after the 3 basic powers and immunity");
+						Term_putstr(10, l++, -1, TERM_GREEN, "preference setting, which always occupy power slots a)-d).");
+						Term_putstr(10, l++, -1, TERM_GREEN, "So \377G1\377g = power e), \377G2\377g = f), \377G3\377g = g), \377G4\377g = h) etc.");
+						Term_putstr(10, l++, -1, TERM_GREEN, "You must have learned a power before you can use it!");
 						l++;
-						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter spell index number:");
+						Term_putstr(15, l++, -1, TERM_L_GREEN, "Enter power index number:");
 						break;
 
 					case mw_fight:
@@ -7424,7 +7424,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7488,7 +7488,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7553,7 +7553,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 								break;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7604,10 +7604,10 @@ Chain_Macro:
 						Term_putstr(5, l++, -1, TERM_GREEN, "want to load the trap kit with.");//, and pay attention to upper-case");
 						//Term_putstr(5, l++, -1, TERM_GREEN, "and lower-case letters!");
 						Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GPebbl     \377gif you want");
-						Term_putstr(5, l++, -1, TERM_GREEN, "to load a catapult trap kit with 'Rounded Pebbles'.");
-						Term_putstr(5, l++, -1, TERM_GREEN, "If you want to choose ammo manually, just press the \377GRETURN\377g key.");
+						Term_putstr(5, l++, -1, TERM_GREEN, "to load a catapult trap kit with 'Rounded Scrap'.");
+						Term_putstr(5, l++, -1, TERM_GREEN, "If you want to choose power pack manually, just press the \377GRETURN\377g key.");
 						l += 2;
-						Term_putstr(5, l, -1, TERM_L_GREEN, "Enter partial ammo/load name or inscription:");
+						Term_putstr(5, l, -1, TERM_L_GREEN, "Enter partial power pack/load name or inscription:");
 
 						/* Get an item name */
 						Term_gotoxy(50, l);
@@ -7625,12 +7625,12 @@ Chain_Macro:
 						break;
 
 					case mw_device:
-						Term_putstr(10, l++, -1, TERM_GREEN, "Please choose the type of magic device you want to use:");
+						Term_putstr(10, l++, -1, TERM_GREEN, "Please choose the type of gadget you want to use:");
 						l++;
-						Term_putstr(15, l++, -1, TERM_L_GREEN, "a) a wand");
-						Term_putstr(15, l++, -1, TERM_L_GREEN, "b) a staff");
-						Term_putstr(15, l++, -1, TERM_L_GREEN, "c) a rod that doesn't require a target");
-						Term_putstr(15, l++, -1, TERM_L_GREEN, "d) a rod that requires a target");
+						Term_putstr(15, l++, -1, TERM_L_GREEN, "a) an emitter");
+						Term_putstr(15, l++, -1, TERM_L_GREEN, "b) a field generator");
+						Term_putstr(15, l++, -1, TERM_L_GREEN, "c) a module that doesn't require a target");
+						Term_putstr(15, l++, -1, TERM_L_GREEN, "d) a module that requires a target");
 						Term_putstr(15, l++, -1, TERM_L_GREEN, "e) an activatable item that doesn't require a target");
 						Term_putstr(15, l++, -1, TERM_L_GREEN, "f) an activatable item that requires a target");
 
@@ -7648,7 +7648,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7692,26 +7692,26 @@ Chain_Macro:
 
 						l = ystart + 2;
 						clear_from(ystart);
-						Term_putstr(5, l++, -1, TERM_GREEN, "Please enter a distinctive part of the magic device's name or");
+						Term_putstr(5, l++, -1, TERM_GREEN, "Please enter a distinctive part of the gadget's name or");
 						Term_putstr(5, l++, -1, TERM_GREEN, "inscription.");// and pay attention to upper-case and lower-case letters!");
 						switch (choice) {
-						case 'a': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GMagic Mis");
-							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Wand of Magic Missiles'.");
+						case 'a': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GEnergy Da");
+							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Emitter of Energy dart'.");
 							break;
 						case 'b': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GTelep");
-							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Staff of Teleportation'.");
+							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Field generator of Transit'.");
 							break;
 						case 'c': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GTrap Loc");
-							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Rod of Trap Location'.");
+							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Module of Trap Location'.");
 							break;
 						case 'd': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GLightn");
-							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Rod of Lightning Bolts'.");
+							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Module of Lightning Bolts'.");
 							break;
 						case 'e': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GFrostw");
 							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Frostwoven Cloak'.");
 							break;
 						case 'f': Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377GSerpen");
-							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use an 'Amulet of the Serpents'.");
+							Term_putstr(5, l++, -1, TERM_GREEN, "if you want to use a 'Pendant of the Serpents'.");
 							break;
 						}
 						l += 2;
@@ -7741,7 +7741,7 @@ Chain_Macro:
 						//Term_putstr(5, l++, -1, TERM_GREEN, "and pay attention to upper-case and lower-case letters!");
 						Term_putstr(5, l++, -1, TERM_GREEN, "For example, enter:     \377G{bad}");
 						Term_putstr(5, l++, -1, TERM_GREEN, "if you want to throw any item that is inscribed '{bad}'.");
-						Term_putstr(5, l++, -1, TERM_GREEN, "(That can for example give otherwise useless potions some use..)");
+						Term_putstr(5, l++, -1, TERM_GREEN, "(That can for example give otherwise useless stims some use..)");
 						l += 2;
 						Term_putstr(5, l++, -1, TERM_L_GREEN, "Enter partial item name or inscription:");
 						break;
@@ -7791,7 +7791,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7849,7 +7849,7 @@ Chain_Macro:
 								case ':': /* Allow chatting */
 									cmd_message();
 									/* Restore top line */
-									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 									continue;
 								case KTRL('T'):
 									/* Take a screenshot */
@@ -7879,7 +7879,7 @@ Chain_Macro:
 								case ':': /* Allow chatting */
 									cmd_message();
 									/* Restore top line */
-									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 									continue;
 								case KTRL('T'):
 									/* Take a screenshot */
@@ -7920,10 +7920,10 @@ Chain_Macro:
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "a) reply to last incoming whisper                            :+:");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "b) repeat previous chat command or message                   :^P\\r");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "c) toggle AFK state                                          :/afk\\r");
-						Term_putstr(2, l++, -1, TERM_L_GREEN, "d) word-of-recall (scroll/rod/spellbook must be inscribed '@R')");
+						Term_putstr(2, l++, -1, TERM_L_GREEN, "d) word-of-recall (datachip/module/holocron must be inscribed '@R')");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "e) cough (reduces sleep of monsters nearby)                  :/cough\\r");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "f) shout (breaks sleep of monsters nearby)                   :/shout\\r");
-						Term_putstr(2, l++, -1, TERM_L_GREEN, "g) shooting, ammunition, trapping, throwing");
+						Term_putstr(2, l++, -1, TERM_L_GREEN, "g) shooting, power packs, trapping, throwing");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "h) prompt for a guide quick search                           :/? ");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "i) swap two items (eg inventory and equipment) or equip/unequip one item");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "j) enter/leave the PvP arena (PvP mode only)                 :/pvp\\r");
@@ -7931,8 +7931,8 @@ Chain_Macro:
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "l) steal from shop more of the last interacted-with item     Z+\\wNN");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "m) display some extra information                            :/ex\\r");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "n) display in-game time (daylight is 6am-10pm)               :/time\\r");
-						Term_putstr(2, l++, -1, TERM_L_GREEN, "o) cast spell 'a)' from a book '@m1' (w/ or w/o target)      \\e)*tm@11\\r1a-");
-						Term_putstr(2, l++, -1, TERM_L_GREEN, "p) cast spell 'a)' from a book '@m2' (w/ or w/o target)      \\e)*tm@11\\r2a-");
+						Term_putstr(2, l++, -1, TERM_L_GREEN, "o) use power 'a)' from a holocron '@m1' (w/ or w/o target)      \\e)*tm@11\\r1a-");
+						Term_putstr(2, l++, -1, TERM_L_GREEN, "p) use power 'a)' from a holocron '@m2' (w/ or w/o target)      \\e)*tm@11\\r2a-");
 						/* Hack: Hide the cursor */
 						Term->scr->cx = Term->wid;
 						Term->scr->cu = 1;
@@ -7947,7 +7947,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -7979,7 +7979,7 @@ Chain_Macro:
 								Term_putstr(1, l++, -1, TERM_L_GREEN, "a) just basic word-of-recall (in to max depth / back out again)  :/rec\\r");
 								Term_putstr(1, l++, -1, TERM_L_GREEN, "b) recall to a specific, fixed depth (or back out again)         :/rec d\\r");
 								Term_putstr(1, l++, -1, TERM_L_GREEN, "c) world-travel recall, ie recall across the world surface       :/rec x y\\r");
-								Term_putstr(1, l++, -1, TERM_L_GREEN, "d) world-travel recall, specifically to Bree, aka (32,32)        :/rec 32 32\\r");
+								Term_putstr(1, l++, -1, TERM_L_GREEN, "d) world-travel recall, specifically to Anchorhead, aka (32,32)        :/rec 32 32\\r");
 								Term_putstr(1, l++, -1, TERM_L_GREEN, "e) Manual recall, will prompt you for destination each time      :/rec ");
 								while (TRUE) {
 									switch (choice = inkey()) {
@@ -7991,7 +7991,7 @@ Chain_Macro:
 									case ':': /* Allow chatting */
 										cmd_message();
 										/* Restore top line */
-										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 										continue;
 									case KTRL('T'):
 										/* Take a screenshot */
@@ -8046,7 +8046,7 @@ Chain_Macro:
 								l = ystart + 2;
 								Term_putstr(2, l++, -1, TERM_GREEN, "Select one of the following:");
 								Term_putstr(2, l++, -1, TERM_L_GREEN, "a) fire equipped shooter at closest enemy                    \\e)*tf-");
-								Term_putstr(2, l++, -1, TERM_L_GREEN, "b) inscribe ammo/trap payload to auto pickup+merge+load+@m0  {-!=LM@m0\\r");
+								Term_putstr(2, l++, -1, TERM_L_GREEN, "b) inscribe power pack/trap payload to auto pickup+merge+load+@m0  {-!=LM@m0\\r");
 								Term_putstr(2, l++, -1, TERM_L_GREEN, "c) throw an item inscribed '@v1' at closest enemy            \\e)*tv1-");
 								Term_putstr(2, l++, -1, TERM_L_GREEN, "d) inscribe throwing weapon to auto pickup+equip+@v1         {-!=L@v1\\r");
 								Term_putstr(2, l++, -1, TERM_L_GREEN, "e) throw an item tagged {bad} at closest monster             \\e)*tv@{bad}\\r-");
@@ -8062,7 +8062,7 @@ Chain_Macro:
 									case ':': /* Allow chatting */
 										cmd_message();
 										/* Restore top line */
-										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 										continue;
 									case KTRL('T'):
 										/* Take a screenshot */
@@ -8129,7 +8129,7 @@ Chain_Macro:
 									case ':': /* Allow chatting */
 										cmd_message();
 										/* Restore top line */
-										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 										continue;
 									case KTRL('T'):
 										/* Take a screenshot */
@@ -8248,7 +8248,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -8311,7 +8311,7 @@ Chain_Macro:
 							case ':': /* Allow chatting */
 								cmd_message();
 								/* Restore top line */
-								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+								Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 								continue;
 							case KTRL('T'):
 								/* Take a screenshot */
@@ -9385,7 +9385,7 @@ Chain_Macro:
 									cmd_message();
 									inkey_msg = TRUE; /* And suppress macros again.. */
 									/* Restore top line */
-									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+									Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 									continue;
 								case KTRL('T'):
 									/* Take a screenshot */
@@ -9438,7 +9438,7 @@ Chain_Macro:
 									case ':': /* Allow chatting */
 										cmd_message();
 										/* Restore top line */
-										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Wizard ***");
+										Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro Force user ***");
 										continue;
 									case KTRL('T'):
 										/* Take a screenshot */
@@ -9833,7 +9833,7 @@ void auto_inscriptions(void) {
 
 			Term_putstr( 0, i++, -1, TERM_YELLOW, "Editing item name matches:");
 			Term_putstr( 0, i++, -1, TERM_WHITE, "The item name you enter is used as a partial match.");
-			Term_putstr( 0, i++, -1, TERM_WHITE, "You can use '#' as wildcards, eg \"Rod#Healing\".");
+			Term_putstr( 0, i++, -1, TERM_WHITE, "You can use '#' as wildcards, eg \"Module#Healing\".");
 #ifdef REGEX_SEARCH
 			Term_putstr( 0, i++, -1, TERM_WHITE, "If you prefix a line with '$' the string will be interpreted as regexp.");
 			Term_putstr( 0, i++, -1, TERM_WHITE, "In a regexp string, the '#' will no longer have a wildcard function.");
@@ -9854,7 +9854,7 @@ void auto_inscriptions(void) {
 			Term_putstr( 0, i++, -1, TERM_YELLOW, "Troubleshooting:");
 			Term_putstr( 0, i++, -1, TERM_WHITE, "The auto-inscription menu tries to merge all applicable .ins files:");
 			Term_putstr( 0, i++, -1, TERM_WHITE, "global.ins, <race>.ins, <trait>.ins, <class>.ins, <charname>.ins.");
-			Term_putstr( 0, i++, -1, TERM_WHITE, "So if you have 'ghost' inscriptions popping up, look for these files");
+			Term_putstr( 0, i++, -1, TERM_WHITE, "So if you have 'med drone' inscriptions popping up, look for these files");
 			Term_putstr( 0, i++, -1, TERM_WHITE, "and modify/delete them as you see fit. The 'cleanest' result will");
 			Term_putstr( 0, i++, -1, TERM_WHITE, "occur if you delete all .ins files except for <charname>.ins.");
 
@@ -10573,7 +10573,7 @@ void display_account_information(void) {
 	c_prt(TERM_WHITE, "Account-based character information:", l, 0);
 	l += 2;
 	if (p_ptr->admin_dm) c_prt(TERM_BLUE, 			"Dungeon Master                 ", l, 2);
-	else if (p_ptr->admin_wiz) c_prt(TERM_BLUE, 		"Dungeon Wizard                 ", l, 2);
+	else if (p_ptr->admin_wiz) c_prt(TERM_BLUE, 		"Dungeon Force user                 ", l, 2);
 #if 0 /* display account flags as character info */
 	else if (p_ptr->restricted == 2) c_prt(TERM_ORANGE, 	"Extra-restricted player account", l, 2);
 	else if (p_ptr->restricted == 1) c_prt(TERM_YELLOW, 	"Restricted player account      ", l, 2);
@@ -12155,7 +12155,7 @@ static void do_cmd_options_install_audio_packs(void) {
 #if 0 /* hmm why not? */
 	if (quiet_mode) {
 		Term_putstr(0, 1, -1, TERM_RED, "Client is running in 'quiet mode'. Cannot install audio packs!");
-		Term_putstr(0, 2, -1, TERM_RED, "(Restart TomeNET client with 'Sound=1' and without '-q'.)");
+		Term_putstr(0, 2, -1, TERM_RED, "(Restart StarNET client with 'Sound=1' and without '-q'.)");
 		Term_putstr(0, 9, -1, TERM_WHITE, "Press any key to return to options menu...");
 		inkey();
 		return;
@@ -12269,13 +12269,13 @@ static void do_cmd_options_install_audio_packs(void) {
 	DIR *dr;
 
 	if (!(dr = opendir("."))) {
-		c_message_add("\377oError: Couldn't scan TomeNET folder.");
+		c_message_add("\377oError: Couldn't scan StarNET folder.");
 		return;
 	}
 	while ((de = readdir(dr))) {
 		/* Clear screen */
 		Term_clear();
-		Term_putstr(0, 0, -1, TERM_WHITE, "Install a sound or music pack from \377y7z\377w files within your \377yTomeNET\377w folder...");
+		Term_putstr(0, 0, -1, TERM_WHITE, "Install a sound or music pack from \377y7z\377w files within your \377yStarNET\377w folder...");
 		Term_putstr(0, 1, -1, TERM_WHITE, "Unarchiver 7-Zip (7z.exe) found.");
 
 		strcpy(pack_name, de->d_name);
@@ -12419,13 +12419,13 @@ static void do_cmd_options_install_audio_packs(void) {
 	r = system("ls . > __tomenet.tmp");
 	fff_ls = fopen("__tomenet.tmp", "r");
 	if (!fff_ls) {
-		c_message_add("\377oError: Couldn't scan TomeNET folder.");
+		c_message_add("\377oError: Couldn't scan StarNET folder.");
 		return;
 	}
 	while (!feof(fff_ls)) {
 		/* Clear screen */
 		Term_clear();
-		Term_putstr(0, 0, -1, TERM_WHITE, "Install a sound or music pack from \377y7z\377w files within your \377yTomeNET\377w folder...");
+		Term_putstr(0, 0, -1, TERM_WHITE, "Install a sound or music pack from \377y7z\377w files within your \377yStarNET\377w folder...");
 		Term_putstr(0, 1, -1, TERM_WHITE, "Unarchiver (7z) found.");
 
 		if (!fgets(pack_name, 1024, fff_ls)) break;
@@ -12550,9 +12550,9 @@ static void do_cmd_options_install_audio_packs(void) {
 #endif
 
 	if (!sound_pack && !music_pack) {
-		Term_putstr(0, 3, -1, TERM_ORANGE, "  No eligible files '\377yTomeNET-soundpack*.7z\377o' nor '\377yTomeNET-musicpack*.7z\377o'   ");
+		Term_putstr(0, 3, -1, TERM_ORANGE, "  No eligible files '\377yStarNET-soundpack*.7z\377o' nor '\377yStarNET-musicpack*.7z\377o'   ");
 		Term_putstr(0, 4, -1, TERM_ORANGE, "  nor alternative 3rd party archive files '\377ysound*\377o' or '\377ymusic*\377o' were   ");
-		Term_putstr(0, 5, -1, TERM_ORANGE, "  found in your TomeNET folder. Aborting audio pack installation.     ");
+		Term_putstr(0, 5, -1, TERM_ORANGE, "  found in your StarNET folder. Aborting audio pack installation.     ");
 		Term_putstr(0, 9, -1, TERM_WHITE,  "  Press any key to return to options menu...                          ");
 		inkey();
 		return;
@@ -12615,7 +12615,7 @@ static void do_cmd_options_install_audio_packs(void) {
 		} else fclose(fff);
 		if (password_ok) {
 			Term_putstr(0, 12, -1, TERM_L_GREEN, "Sound pack has been installed. You can select it via '\377gX\377G' in the '=' menu.   ");
-			Term_putstr(0, 13, -1, TERM_L_GREEN, "YOU NEED TO RESTART TomeNET FOR THIS TO TAKE EFFECT.                        ");
+			Term_putstr(0, 13, -1, TERM_L_GREEN, "YOU NEED TO RESTART StarNET FOR THIS TO TAKE EFFECT.                        ");
 		} else Term_putstr(0, 12, -1, TERM_L_RED, "Error: sound.cfg not found! Sound pack not correctly installed!");
 	}
 
@@ -12647,7 +12647,7 @@ static void do_cmd_options_install_audio_packs(void) {
 		} else fclose(fff);
 		if (password_ok) {
 			Term_putstr(0, 12, -1, TERM_L_GREEN, "musc pack has been installed. You can select it via '\377gX\377G' in the '=' menu.   ");
-			Term_putstr(0, 13, -1, TERM_L_GREEN, "YOU NEED TO RESTART TomeNET FOR THIS TO TAKE EFFECT.                        ");
+			Term_putstr(0, 13, -1, TERM_L_GREEN, "YOU NEED TO RESTART StarNET FOR THIS TO TAKE EFFECT.                        ");
 		} else Term_putstr(0, 12, -1, TERM_L_RED, "Error: music.cfg not found! Music pack not correctly installed!");
 	}
 
@@ -12997,7 +12997,7 @@ void do_cmd_options(void) {
 		Term_clear();
 
 		/* Why are we here */
-		Term_putstr(0, 0, -1, TERM_L_GREEN, "TomeNET options - press '\377y/\377G' to search for an option");
+		Term_putstr(0, 0, -1, TERM_L_GREEN, "StarNET options - press '\377y/\377G' to search for an option");
 
 		/* Give some choices */
 		l = 2;
@@ -13066,11 +13066,11 @@ void do_cmd_options(void) {
 #else
 		Term_putstr(1, l++, -1, TERM_WHITE, "(\377UA\377w)   Account Options");
 #endif
-		Term_putstr(1, l++, -1, TERM_WHITE, "(\377UI\377w)   Install sound/music pack from 7z-file you placed in your TomeNET folder");
+		Term_putstr(1, l++, -1, TERM_WHITE, "(\377UI\377w)   Install sound/music pack from 7z-file you placed in your StarNET folder");
 #ifdef WINDOWS
-		Term_putstr(1, l++, -1, TERM_WHITE, "(\377UC\377w/\377UU\377w) Check / Update the TomeNET Guide (downloads and reinits the Guide)");
+		Term_putstr(1, l++, -1, TERM_WHITE, "(\377UC\377w/\377UU\377w) Check / Update the StarNET Guide (downloads and reinits the Guide)");
 #else
-		Term_putstr(1, l++, -1, TERM_WHITE, "(\377UC\377w/\377UU\377w) Check / Update the TomeNET Guide (requires 'wget' package installed)");
+		Term_putstr(1, l++, -1, TERM_WHITE, "(\377UC\377w/\377UU\377w) Check / Update the StarNET Guide (requires 'wget' package installed)");
 #endif
 
 		/* hide cursor */
@@ -13236,22 +13236,22 @@ void do_cmd_options(void) {
 #ifdef WINDOWS
 			char _latest_install[1024];
 
-			remove("TomeNET-Guide.txt.old");
-			rename("TomeNET-Guide.txt", "TomeNET-Guide.txt.old");
+			remove("StarNET-Guide.txt.old");
+			rename("StarNET-Guide.txt", "StarNET-Guide.txt.old");
 			/* Check if renaming failed -> we don't have write access! */
-			if (my_fexists("TomeNET-Guide.txt")) {
+			if (my_fexists("StarNET-Guide.txt")) {
 				c_msg_print("\377oFailed to backup current Guide. Maybe file is write-protected.");
-				c_msg_print("\377o Although bad practice, you could try running TomeNET as administrator.");
+				c_msg_print("\377o Although bad practice, you could try running StarNET as administrator.");
 				continue;
 			}
 
-			strcpy(_latest_install, "https://www.tomenet.eu/TomeNET-Guide.txt"); //argh, note that wget.exe doesn't support https protocol! need to use http
+			strcpy(_latest_install, "https://www.tomenet.eu/StarNET-Guide.txt"); //argh, note that wget.exe doesn't support https protocol! need to use http
 			res = _spawnl(_P_WAIT, "updater\\wget.exe", "wget.exe", "--dot-style=mega", _latest_install, NULL);
 			if (res != 0) {
 				c_msg_print("\377oFailed to download the Guide.");
-				c_msg_print("\377o Although bad practice, you could try running TomeNET as administrator.");
+				c_msg_print("\377o Although bad practice, you could try running StarNET as administrator.");
 				/* Reinstantiate our version */
-				rename("TomeNET-Guide.txt.old", "TomeNET-Guide.txt");
+				rename("StarNET-Guide.txt.old", "StarNET-Guide.txt");
 			} else {
 				c_msg_print("\377gSuccessfully downloaded the Guide.");
 				init_guide();
@@ -13266,17 +13266,17 @@ void do_cmd_options(void) {
 			FILE *fp;
 			char out_val[3];
 
-			remove("TomeNET-Guide.txt.old");
-			rename("TomeNET-Guide.txt", "TomeNET-Guide.txt.old");
+			remove("StarNET-Guide.txt.old");
+			rename("StarNET-Guide.txt", "StarNET-Guide.txt.old");
 			/* Check if renaming failed -> we don't have write access! */
-			if (my_fexists("TomeNET-Guide.txt")) {
+			if (my_fexists("StarNET-Guide.txt")) {
 				c_msg_print("\377oFailed to backup current Guide. Maybe file is write-protected.");
 				continue;
 			}
 
-			(void)system("wget --timeout=3 https://www.tomenet.eu/TomeNET-Guide.txt"); //something changed in the web server's cfg; curl still works fine, but now wget needs the timeout setting; wget.exe for Windows still works!
+			(void)system("wget --timeout=3 https://www.tomenet.eu/StarNET-Guide.txt"); //something changed in the web server's cfg; curl still works fine, but now wget needs the timeout setting; wget.exe for Windows still works!
 
-			fp = fopen("TomeNET-Guide.txt", "r");
+			fp = fopen("StarNET-Guide.txt", "r");
 			if (fp) {//~paranoia?
 				out_val[0] = 0;
 				if (!fgets(out_val, 2, fp)) { //paranoia: guide is write-protected?
@@ -13289,7 +13289,7 @@ void do_cmd_options(void) {
 				if (res != 0) {
 					c_msg_print("\377oFailed to update the Guide.");
 					/* Reinstantiate our version */
-					rename("TomeNET-Guide.txt.old", "TomeNET-Guide.txt");
+					rename("StarNET-Guide.txt.old", "StarNET-Guide.txt");
 				} else {
 					c_msg_print("\377gSuccessfully downloaded the Guide.");
 					init_guide();
@@ -13303,7 +13303,7 @@ void do_cmd_options(void) {
 			} else {
 				c_msg_print("\377oFailed to download the Guide.");
 				/* Reinstantiate our version */
-				rename("TomeNET-Guide.txt.old", "TomeNET-Guide.txt");
+				rename("StarNET-Guide.txt.old", "StarNET-Guide.txt");
 			}
 #endif
 		}

@@ -477,7 +477,7 @@ static bool player_handle_missile_trap(int Ind, s16b num, s16b tval, s16b sval, 
 				}
 			} else if (p_ptr->spirit_shield) {
 				if (magik(p_ptr->spirit_shield_pow)) {
-					msg_print(Ind, "Your spirit shield deflects the attack!");
+					msg_print(Ind, "Your drone shield deflects the attack!");
 					continue;
 				}
 			}
@@ -803,7 +803,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 
 		/* Summon Monster Trap */
 		case TRAP_OF_SUMMON_MONSTER:
-			msg_print(Ind, "A spell hangs in the air.");
+			msg_print(Ind, "A power hangs in the air.");
 			if (no_summon) break;
 			summon_override_checks = SO_IDDC;
 			//for (k = 0; k < randint(3); k++) ident |= summon_specific(y, x, max_dlv[dungeon_type], 0, SUMMON_UNDEAD, 1);	// max?
@@ -816,7 +816,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 
 		/* Summon Undead Trap */
 		case TRAP_OF_SUMMON_UNDEAD:
-			msg_print(Ind, "A mighty spell hangs in the air.");
+			msg_print(Ind, "A mighty power hangs in the air.");
 			if (no_summon) break;
 			summon_override_checks = SO_IDDC;
 			for (k = 0; k < randint(3); k++) ident |= summon_specific(wpos, y, x, dlev, 0, SUMMON_UNDEAD, 1, 0);
@@ -828,7 +828,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 
 		/* Summon Greater Undead Trap */
 		case TRAP_OF_SUMMON_GREATER_UNDEAD:
-			msg_print(Ind, "An old and evil spell hangs in the air.");
+			msg_print(Ind, "An old and evil power hangs in the air.");
 			if (no_summon) break;
 			summon_override_checks = SO_IDDC;
 			for (k = 0; k < randint(3); k++) ident |= summon_specific(wpos, y, x, dlev, 0, SUMMON_HI_UNDEAD, 1, 0);
@@ -918,7 +918,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 
 		 /* Bitter Regret Trap */
 		case TRAP_OF_BITTER_REGRET:
-			msg_print(Ind, "An age-old and hideous sounding spell reverbs off the walls.");
+			msg_print(Ind, "An age-old and hideous sounding power reverbs off the walls.");
 			//ident |= dec_stat(Ind, A_DEX, 25, TRUE);	// TRUE..!?
 			ident |= dec_stat(Ind, A_DEX, 25, STAT_DEC_NORMAL);
 			ident |= dec_stat(Ind, A_WIS, 25, STAT_DEC_NORMAL);
@@ -947,7 +947,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 
 		/* Blindness/Confusion Trap */
 		case TRAP_OF_BLINDNESS_CONFUSION:
-			msg_print(Ind, "A powerful magic protected this.");
+			msg_print(Ind, "A powerful field protected this.");
 			if (!p_ptr->resist_blind) {
 				(void)set_blind(Ind, p_ptr->blind + rand_int(100) + 100);
 				ident = TRUE;
@@ -1189,7 +1189,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 					combine_pack(Ind);
 					reorder_pack(Ind);
 					if (!ident)
-						msg_print(Ind, "A small fire works its way through your backpack. Some scrolls are burnt.");
+						msg_print(Ind, "A small fire works its way through your backpack. Some datachips are burnt.");
 					else
 						msg_print(Ind, "The fire hasn't finished.");
 					ident = TRUE;
@@ -1569,29 +1569,29 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 		*/
 
 		case TRAP_OF_ARROW_I:
-			ident = player_handle_missile_trap(Ind, 1, TV_ARROW, SV_AMMO_NORMAL, 4, 8, 0, "Arrow Trap"); break;
+			ident = player_handle_missile_trap(Ind, 1, TV_ARROW, SV_AMMO_NORMAL, 4, 8, 0, "Blaster bolt Trap"); break;
 		case TRAP_OF_ARROW_II:
 			ident = player_handle_missile_trap(Ind, 1, TV_BOLT, SV_AMMO_NORMAL, 10, 8, 0, "Bolt Trap"); break;
 		case TRAP_OF_ARROW_III:
-			ident = player_handle_missile_trap(Ind, 1, TV_ARROW, SV_AMMO_HEAVY, 12, 12, 0, "Seeker Arrow Trap"); break;
+			ident = player_handle_missile_trap(Ind, 1, TV_ARROW, SV_AMMO_HEAVY, 12, 12, 0, "Seeker Blaster bolt Trap"); break;
 		case TRAP_OF_ARROW_IV:
 			ident = player_handle_missile_trap(Ind, 1, TV_BOLT, SV_AMMO_HEAVY, 12, 16, 0, "Seeker Bolt Trap"); break;
 		case TRAP_OF_POISON_ARROW_I:
-			ident = player_handle_missile_trap(Ind, 1, TV_ARROW, SV_AMMO_NORMAL, 4, 8, 10 + randint(20), "Poison Arrow Trap"); break;
+			ident = player_handle_missile_trap(Ind, 1, TV_ARROW, SV_AMMO_NORMAL, 4, 8, 10 + randint(20), "Poison Blaster bolt Trap"); break;
 		case TRAP_OF_POISON_ARROW_II:
 			ident = player_handle_missile_trap(Ind, 1, TV_BOLT, SV_AMMO_NORMAL, 10, 8, 15 + randint(30), "Poison Bolt Trap"); break;
 		case TRAP_OF_POISON_ARROW_III:
-			ident = player_handle_missile_trap(Ind, 1, TV_ARROW, SV_AMMO_HEAVY, 12, 12, 30 + randint(50), "Poison Seeker Arrow Trap"); break;
+			ident = player_handle_missile_trap(Ind, 1, TV_ARROW, SV_AMMO_HEAVY, 12, 12, 30 + randint(50), "Poison Seeker Blaster bolt Trap"); break;
 		case TRAP_OF_POISON_ARROW_IV:
 			ident = player_handle_missile_trap(Ind, 1, TV_BOLT, SV_AMMO_HEAVY, 12, 16, 40 + randint(70), "Poison Seeker Bolt Trap"); break;
 		case TRAP_OF_DAGGER_I:
-			ident = player_handle_missile_trap(Ind, 1, TV_SWORD, SV_BROKEN_DAGGER, 4, 8, 0, "Dagger Trap"); break;
+			ident = player_handle_missile_trap(Ind, 1, TV_SWORD, SV_BROKEN_DAGGER, 4, 8, 0, "Knife Trap"); break;
 		case TRAP_OF_DAGGER_II:
-			ident = player_handle_missile_trap(Ind, 1, TV_SWORD, SV_DAGGER, 10, 8, 0, "Dagger Trap"); break;
+			ident = player_handle_missile_trap(Ind, 1, TV_SWORD, SV_DAGGER, 10, 8, 0, "Knife Trap"); break;
 		case TRAP_OF_POISON_DAGGER_I:
-			ident = player_handle_missile_trap(Ind, 1, TV_SWORD, SV_BROKEN_DAGGER, 4, 8, 15 + randint(20), "Poison Dagger Trap"); break;
+			ident = player_handle_missile_trap(Ind, 1, TV_SWORD, SV_BROKEN_DAGGER, 4, 8, 15 + randint(20), "Poison Knife Trap"); break;
 		case TRAP_OF_POISON_DAGGER_II:
-			ident = player_handle_missile_trap(Ind, 1, TV_SWORD, SV_DAGGER, 10, 8, 20 + randint(30), "Poison Dagger Trap"); break;
+			ident = player_handle_missile_trap(Ind, 1, TV_SWORD, SV_DAGGER, 10, 8, 20 + randint(30), "Poison Knife Trap"); break;
 
 		/*
 		 * multiple missile traps
@@ -1599,29 +1599,29 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 		 */
 
 		case TRAP_OF_ARROWS_I:
-			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_ARROW, SV_AMMO_NORMAL, 4, 8, 0, "Arrow Trap"); break;
+			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_ARROW, SV_AMMO_NORMAL, 4, 8, 0, "Blaster bolt Trap"); break;
 		case TRAP_OF_ARROWS_II:
 			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_BOLT, SV_AMMO_NORMAL, 5, 8, 0, "Bolt Trap"); break;
 		case TRAP_OF_ARROWS_III:
-			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_ARROW, SV_AMMO_HEAVY, 6, 9, 0, "Seeker Arrow Trap"); break;
+			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_ARROW, SV_AMMO_HEAVY, 6, 9, 0, "Seeker Blaster bolt Trap"); break;
 		case TRAP_OF_ARROWS_IV:
 			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_BOLT, SV_AMMO_HEAVY, 8, 10, 0, "Seeker Bolt Trap"); break;
 		case TRAP_OF_POISON_ARROWS_I:
-			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_ARROW, SV_AMMO_NORMAL, 4, 8, 10 + randint(20), "Poison Arrow Trap"); break;
+			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_ARROW, SV_AMMO_NORMAL, 4, 8, 10 + randint(20), "Poison Blaster bolt Trap"); break;
 		case TRAP_OF_POISON_ARROWS_II:
 			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_BOLT, SV_AMMO_NORMAL, 5, 8, 15 + randint(30), "Poison Bolt Trap"); break;
 		case TRAP_OF_POISON_ARROWS_III:
-			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_ARROW, SV_AMMO_HEAVY, 6, 8, 30 + randint(50), "Poison Seeker Arrow Trap"); break;
+			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_ARROW, SV_AMMO_HEAVY, 6, 8, 30 + randint(50), "Poison Seeker Blaster bolt Trap"); break;
 		case TRAP_OF_POISON_ARROWS_IV:
 			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_BOLT, SV_AMMO_HEAVY, 8, 10, 40 + randint(70), "Poison Seeker Bolt Trap"); break;
 		case TRAP_OF_DAGGERS_I:
-			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_SWORD, SV_BROKEN_DAGGER, 2, 8, 0, "Dagger Trap"); break;
+			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_SWORD, SV_BROKEN_DAGGER, 2, 8, 0, "Knife Trap"); break;
 		case TRAP_OF_DAGGERS_II:
-			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_SWORD, SV_DAGGER, 3, 8, 0, "Dagger Trap"); break;
+			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_SWORD, SV_DAGGER, 3, 8, 0, "Knife Trap"); break;
 		case TRAP_OF_POISON_DAGGERS_I:
-			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_SWORD, SV_BROKEN_DAGGER, 2, 8, 15 + randint(20), "Poison Dagger Trap"); break;
+			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_SWORD, SV_BROKEN_DAGGER, 2, 8, 15 + randint(20), "Poison Knife Trap"); break;
 		case TRAP_OF_POISON_DAGGERS_II:
-			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_SWORD, SV_DAGGER, 3, 8, 20 + randint(30), "Poison Dagger Trap"); break;
+			ident = player_handle_missile_trap(Ind, 2 + (dlev / 30), TV_SWORD, SV_DAGGER, 3, 8, 20 + randint(30), "Poison Knife Trap"); break;
 
 		/* it was '20,90,70'... */
 		case TRAP_OF_DROP_ITEMS:
@@ -1885,7 +1885,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 
 		/* Voluminous cuisine Trap */
 		case TRAP_OF_CUISINE:
-			msg_print(Ind, "You are treated to a marvellous elven cuisine!");
+			msg_print(Ind, "You are treated to a marvellous Togruta cuisine!");
 			if (!p_ptr->suscep_life && p_ptr->prace != RACE_ENT) {
 				/* 1turn = 100 food value when satiated */
 				(void)set_food(Ind, PY_FOOD_MAX + dlev * 50 + 1000 + rand_int(1000));
@@ -2213,7 +2213,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 				}
 
 			if (ident && !p_ptr->blind)
-				msg_print(Ind, "A magic marker dances around you!");
+				msg_print(Ind, "A strange energy marker dances around you!");
 
 			p_ptr->window |= (PW_INVEN | PW_EQUIP | PW_PLAYER);
 
@@ -2260,7 +2260,7 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 				msg_print(k, "A fragrant mist fills the air...");
 				hp_player(k, 9999, FALSE, FALSE);
 				if (q_ptr->black_breath == 1 && magik(50)) {
-					msg_print(k, "The hold of the Black Breath on you is broken!");
+					msg_print(k, "The hold of the Wasting sickness on you is broken!");
 					q_ptr->black_breath = FALSE;
 				}
 			}
@@ -3083,55 +3083,55 @@ void generic_activate_trap_type(struct worldpos *wpos, s16b y, s16b x, object_ty
 #if 0 /* todo: implement */
 		/* single missile traps */
 		case TRAP_OF_ARROW_I:
-			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_ARROW, SV_AMMO_NORMAL, 4, 8, 0, "Arrow Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_ARROW, SV_AMMO_NORMAL, 4, 8, 0, "Blaster bolt Trap"); break;
 		case TRAP_OF_ARROW_II:
 			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_BOLT, SV_AMMO_NORMAL, 10, 8, 0, "Bolt Trap"); break;
 		case TRAP_OF_ARROW_III:
-			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_ARROW, SV_AMMO_HEAVY, 12, 12, 0, "Seeker Arrow Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_ARROW, SV_AMMO_HEAVY, 12, 12, 0, "Seeker Blaster bolt Trap"); break;
 		case TRAP_OF_ARROW_IV:
 			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_BOLT, SV_AMMO_HEAVY, 12, 16, 0, "Seeker Bolt Trap"); break;
 		case TRAP_OF_POISON_ARROW_I:
-			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_ARROW, SV_AMMO_NORMAL, 4, 8, 10 + randint(20), "Poison Arrow Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_ARROW, SV_AMMO_NORMAL, 4, 8, 10 + randint(20), "Poison Blaster bolt Trap"); break;
 		case TRAP_OF_POISON_ARROW_II:
 			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_BOLT, SV_AMMO_NORMAL, 10, 8, 15 + randint(30), "Poison Bolt Trap"); break;
 		case TRAP_OF_POISON_ARROW_III:
-			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_ARROW, SV_AMMO_HEAVY, 12, 12, 30 + randint(50), "Poison Seeker Arrow Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_ARROW, SV_AMMO_HEAVY, 12, 12, 30 + randint(50), "Poison Seeker Blaster bolt Trap"); break;
 		case TRAP_OF_POISON_ARROW_IV:
 			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_BOLT, SV_AMMO_HEAVY, 12, 16, 40 + randint(70), "Poison Seeker Bolt Trap"); break;
 		case TRAP_OF_DAGGER_I:
-			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_SWORD, SV_BROKEN_DAGGER, 4, 8, 0, "Dagger Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_SWORD, SV_BROKEN_DAGGER, 4, 8, 0, "Knife Trap"); break;
 		case TRAP_OF_DAGGER_II:
-			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_SWORD, SV_DAGGER, 10, 8, 0, "Dagger Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_SWORD, SV_DAGGER, 10, 8, 0, "Knife Trap"); break;
 		case TRAP_OF_POISON_DAGGER_I:
-			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_SWORD, SV_BROKEN_DAGGER, 4, 8, 15 + randint(20), "Poison Dagger Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_SWORD, SV_BROKEN_DAGGER, 4, 8, 15 + randint(20), "Poison Knife Trap"); break;
 		case TRAP_OF_POISON_DAGGER_II:
-			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_SWORD, SV_DAGGER, 10, 8, 20 + randint(30), "Poison Dagger Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 1, TV_SWORD, SV_DAGGER, 10, 8, 20 + randint(30), "Poison Knife Trap"); break;
 		/* * multiple missile traps
 		 * numbers range from 2 (level 0 to 14) to 10 (level 120 and up) */
 		case TRAP_OF_ARROWS_I:
-			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_ARROW, SV_AMMO_NORMAL, 4, 8, 0, "Arrow Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_ARROW, SV_AMMO_NORMAL, 4, 8, 0, "Blaster bolt Trap"); break;
 		case TRAP_OF_ARROWS_II:
 			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_BOLT, SV_AMMO_NORMAL, 5, 8, 0, "Bolt Trap"); break;
 		case TRAP_OF_ARROWS_III:
-			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_ARROW, SV_AMMO_HEAVY, 6, 9, 0, "Seeker Arrow Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_ARROW, SV_AMMO_HEAVY, 6, 9, 0, "Seeker Blaster bolt Trap"); break;
 		case TRAP_OF_ARROWS_IV:
 			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_BOLT, SV_AMMO_HEAVY, 8, 10, 0, "Seeker Bolt Trap"); break;
 		case TRAP_OF_POISON_ARROWS_I:
-			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_ARROW, SV_AMMO_NORMAL, 4, 8, 10 + randint(20), "Poison Arrow Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_ARROW, SV_AMMO_NORMAL, 4, 8, 10 + randint(20), "Poison Blaster bolt Trap"); break;
 		case TRAP_OF_POISON_ARROWS_II:
 			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_BOLT, SV_AMMO_NORMAL, 5, 8, 15 + randint(30), "Poison Bolt Trap"); break;
 		case TRAP_OF_POISON_ARROWS_III:
-			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_ARROW, SV_AMMO_HEAVY, 6, 8, 30 + randint(50), "Poison Seeker Arrow Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_ARROW, SV_AMMO_HEAVY, 6, 8, 30 + randint(50), "Poison Seeker Blaster bolt Trap"); break;
 		case TRAP_OF_POISON_ARROWS_IV:
 			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_BOLT, SV_AMMO_HEAVY, 8, 10, 40 + randint(70), "Poison Seeker Bolt Trap"); break;
 		case TRAP_OF_DAGGERS_I:
-			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_SWORD, SV_BROKEN_DAGGER, 2, 8, 0, "Dagger Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_SWORD, SV_BROKEN_DAGGER, 2, 8, 0, "Knife Trap"); break;
 		case TRAP_OF_DAGGERS_II:
-			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_SWORD, SV_DAGGER, 3, 8, 0, "Dagger Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_SWORD, SV_DAGGER, 3, 8, 0, "Knife Trap"); break;
 		case TRAP_OF_POISON_DAGGERS_I:
-			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_SWORD, SV_BROKEN_DAGGER, 2, 8, 15 + randint(20), "Poison Dagger Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_SWORD, SV_BROKEN_DAGGER, 2, 8, 15 + randint(20), "Poison Knife Trap"); break;
 		case TRAP_OF_POISON_DAGGERS_II:
-			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_SWORD, SV_DAGGER, 3, 8, 20 + randint(30), "Poison Dagger Trap"); break;
+			ident = generic_handle_missile_trap(wpos, x, y, 2 + (dlev / 30), TV_SWORD, SV_DAGGER, 3, 8, 20 + randint(30), "Poison Knife Trap"); break;
 #endif
 
 		/* it was '20,90,70'... */
@@ -4255,7 +4255,7 @@ void do_cmd_disarm_mon_trap_aux(int Ind, worldpos *wpos, int y, int x) {
 				//note: 'pick_one' is not implemented here!
 				slot = INVEN_AMMO, num = q_ptr->number;
 
-				msg_print(Ind, "You add the ammo to your quiver.");
+				msg_print(Ind, "You add the power pack to your power pack slot.");
 
 				/* Check whether this item was requested by an item-retrieval quest */
 				if (p_ptr->quest_any_r_within_target) quest_check_goal_r(Ind, q_ptr);
@@ -5960,7 +5960,7 @@ bool mon_hit_trap(int m_idx) {
 			while (shots-- && !dead) {
 
 				/* Message if visible */
-				msg_print_near_monster(m_idx, "activates a spell!");
+				msg_print_near_monster(m_idx, "activates a power!");
 
 				/* Get the scroll or rune effect */
 				if (load_o_ptr->tval == TV_SCROLL)

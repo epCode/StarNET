@@ -900,7 +900,7 @@ errr init_gcu(void) {
 
 	/* Require large enough screen (80x24 as minimum), or fail with a message. */
 	if (COLS < WINDOW_WID || LINES < WINDOW_HGT) {
-		fprintf(stderr, "ERROR: TomeNET needs at least an %dx%d 'curses' screen (current dimensions are %dx%d).\n", WINDOW_WID, WINDOW_HGT, COLS, LINES); //assume WINDOW_WID is 80
+		fprintf(stderr, "ERROR: StarNET needs at least an %dx%d 'curses' screen (current dimensions are %dx%d).\n", WINDOW_WID, WINDOW_HGT, COLS, LINES); //assume WINDOW_WID is 80
 		/* Restore terminal first, then fail. */
 		endwin();
 		return(-2);

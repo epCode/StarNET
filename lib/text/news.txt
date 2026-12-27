@@ -1,13 +1,13 @@
 
 
 
-{R			TomeNET server - v4.9.3
+{y			StarNET
   
-{r			"Tales of Middle Earth"
+{o		"Tales of Tatooine"
 
 
-{w                      http://www.tomenet.eu/
-{w		 http://koti.mbnet.fi/mikaelh/tomenet/
+{w		A game about a desert, a Hutt, and you.
+{w		Built on TomeNET 4.9.3 (www.tomenet.eu)
 
 
-{y	Documentation at http://www.tomenet.eu/ -> 'The Guide'
+{y	Press ? in the game to read the guide.

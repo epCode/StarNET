@@ -1545,12 +1545,12 @@ static void Delete_player(int Ind) {
 			cptr title = "";
 
 			if (p_ptr->admin_dm) title = p_ptr->male ? "Dungeon Master " : "Dungeon Mistress ";
-			else if (p_ptr->admin_wiz) title = "Dungeon Wizard ";
+			else if (p_ptr->admin_wiz) title = "Dungeon Force user ";
 			else if (p_ptr->mode & MODE_PVP) title = "Gladiator ";
 			else if (p_ptr->total_winner) {
 				if (p_ptr->mode & (MODE_HARD | MODE_NO_GHOST))
-					title = (p_ptr->male) ? "Emperor ": ((!strcmp(p_ptr->name, "Tina")) ? "Tiny " : "Empress ");
-				else title = (p_ptr->male) ? "King ":"Queen ";
+					title = (p_ptr->male) ? "Daimyo ": ((!strcmp(p_ptr->name, "Tina")) ? "Tiny " : "Daimyo ");
+				else title = (p_ptr->male) ? "Daimyo ":"Daimyo ";
 			}
 			else if (p_ptr->iron_winner) title = "Iron Champion ";
 
@@ -1572,7 +1572,7 @@ static void Delete_player(int Ind) {
 			cptr title = "";
 
 			if (p_ptr->admin_dm) title = (p_ptr->male) ? "Dungeon Master " : "Dungeon Mistress ";
-			if (p_ptr->admin_wiz) title = "Dungeon Wizard ";
+			if (p_ptr->admin_wiz) title = "Dungeon Force user ";
 #if 0 /* Don't show admins in the list!! Reenable this when 'quiet' flag got reworked into 'dm' flag or sth. */
 #ifdef TOMENET_WORLDS
 			world_player(p_ptr->id, p_ptr->name, FALSE, TRUE); /* last flag is 'quiet' mode -> no public msg */
@@ -3570,7 +3570,7 @@ static int Handle_login(int ind) {
 
 		/* no bloody noob ever seems to read this how2run thingy.. (p_ptr->warning_welcome) */
 		msg_print(NumPlayers, "\374\377y ");
-		msg_print(NumPlayers, "\374\377y   ***  Welcome to Tomenet! You can chat with \377o:\377y key. Say hello :)  ***");
+		msg_print(NumPlayers, "\374\377y   ***  Welcome to StarNET! You can chat with \377o:\377y key. Say hello :)  ***");
 		msg_print(NumPlayers, "\374\377y      To run fast, use \377oSHIFT+direction\377y keys (\377oNUMLOCK\377y must be OFF).");
  #if 0 /* nowadays characters already have their starter items equipped */
 		if (p_ptr->warning_wield == 0)
@@ -3625,7 +3625,7 @@ static int Handle_login(int ind) {
 #if 1
 	/* Give a more visible message about outdated client usage - C. Blue */
 	if (!is_newer_than(&p_ptr->version, VERSION_MAJOR_OUTDATED, VERSION_MINOR_OUTDATED, VERSION_PATCH_OUTDATED, VERSION_EXTRA_OUTDATED, VERSION_BRANCH_OUTDATED, VERSION_BUILD_OUTDATED)) {
-		msg_print(NumPlayers, "\374\377y --- Your client is outdated! Get the latest one from www.tomenet.eu ---");
+		msg_print(NumPlayers, "\374\377y --- Your client is outdated! Get the latest one from github.com/epCode/StarNET ---");
 		msg_print(NumPlayers, "\374\377y     WARNING: We can ONLY provide support if you use latest clients!");
 	} else if (is_older_than(&p_ptr->version, VERSION_MAJOR_LATEST, VERSION_MINOR_LATEST, VERSION_PATCH_LATEST, VERSION_EXTRA_LATEST, VERSION_BRANCH_LATEST, VERSION_BUILD_LATEST)) {
 		msg_print(NumPlayers, "\374\377D --- Your client is NOT the latest version, it's not outdated though. ---");
@@ -3709,15 +3709,15 @@ static int Handle_login(int ind) {
 		if (p_ptr->lives - 1 == 1)
 			msg_print(NumPlayers, "\377GYou have no more resurrections left!");
 		else {
-			if (p_ptr->lives - 1 - 1 == 1) msg_print(NumPlayers, "\377GYou have 1 resurrection left.");
+			if (p_ptr->lives - 1 - 1 == 1) msg_print(NumPlayers, "\377GYou have 1 revival left.");
 			else msg_format(NumPlayers, "\377GYou have %d resurrections left.", p_ptr->lives - 1 - 1);
 		}
 	}
 
 	/* for PvP mode chars */
 	if (p_ptr->free_mimic) {
-		if (p_ptr->free_mimic == 1) msg_print(NumPlayers, "\377GYou have 1 free mimicry transformation left.");
-		else msg_format(NumPlayers, "\377GYou have %d free mimicry transformations left.", p_ptr->free_mimic);
+		if (p_ptr->free_mimic == 1) msg_print(NumPlayers, "\377GYou have 1 free holo-disguise transformation left.");
+		else msg_format(NumPlayers, "\377GYou have %d free holo-disguise transformations left.", p_ptr->free_mimic);
 	}
 
 	/* receive previously buffered global-event-contender-deed from other character of her/his account */
@@ -3813,7 +3813,7 @@ static int Handle_login(int ind) {
 #ifndef ENABLE_MA_BOOMERANG
 			msg_print(NumPlayers, "\374\377RWarning: Using any sort of weapon renders Martial Arts skill effectless.");
 #else
-			msg_print(NumPlayers, "\374\377RWarning: Using any melee weapon or bow renders Martial Arts skill effectless.");
+			msg_print(NumPlayers, "\374\377RWarning: Using any melee weapon or blaster renders Martial Arts skill effectless.");
 #endif
 			warn_takeoff = TRUE;
 
@@ -3948,7 +3948,7 @@ static int Handle_login(int ind) {
 		msg_format(NumPlayers, "\374\377RYour %s will vanish soon!", o_name);
 	}
 	if (p_ptr->fluent_artifact_reset == TRUE) {
-		msg_print(NumPlayers, "\374\377ROne or more true artifacts have bidden you farewell!");
+		msg_print(NumPlayers, "\374\377ROne or more true legendary items have bidden you farewell!");
 		p_ptr->fluent_artifact_reset = FALSE;
 	}
 #endif
@@ -4022,13 +4022,13 @@ static int Handle_login(int ind) {
 	/* Prepare title for possibly telling others about our new player (or admin) */
 	title = "";
 	if (p_ptr->admin_dm) title = (p_ptr->male) ? "Dungeon Master " : "Dungeon Mistress ";
-	else if (p_ptr->admin_wiz) title = "Dungeon Wizard ";
+	else if (p_ptr->admin_wiz) title = "Dungeon Force user ";
 	else if (p_ptr->mode & MODE_PVP) title = "Gladiator ";
 	else if (p_ptr->total_winner) {
-		if (p_ptr->iron_winner) title = p_ptr->male ? "Iron Emperor" : "Iron Empress";
+		if (p_ptr->iron_winner) title = p_ptr->male ? "Iron Daimyo" : "Iron Daimyo";
 		else if (p_ptr->mode & (MODE_HARD | MODE_NO_GHOST))
-			title = (p_ptr->male)? "Emperor ": ((!strcmp(p_ptr->name, "Tina")) ? "Tiny ": "Empress ");
-		else	title = (p_ptr->male) ? "King " : "Queen ";
+			title = (p_ptr->male)? "Daimyo ": ((!strcmp(p_ptr->name, "Tina")) ? "Tiny ": "Daimyo ");
+		else	title = (p_ptr->male) ? "Daimyo " : "Daimyo ";
 	}
 	else if (p_ptr->iron_winner) title = "Iron Champion ";
 
@@ -5858,7 +5858,7 @@ static int Receive_file(int ind) {
 				    /* don't give him messages if he can't help it */
 				    && !p_ptr->v_latest) {
 					msg_print(Ind, "\377RWarning: Due to a bug in client 4.4.8 it cannot update LUA files.");
-					msg_print(Ind, "\377R         If you play spell-casting characters please update your client!");
+					msg_print(Ind, "\377R         If you play using powers characters please update your client!");
 				}
 
 				return(1);
@@ -6283,7 +6283,7 @@ int Send_gold(int Ind, s32b au, s32b balance) {
 	if (Players[Ind]->esp_link_flags & LINKF_VIEW_DEDICATED) return(0);
 	if (!BIT(connp->state, CONN_PLAYING | CONN_READY)) {
 		errno = 0;
-		plog(format("Connection not ready for gold (%d.%d.%d)",
+		plog(format("Connection not ready for credits (%d.%d.%d)",
 			Ind, connp->state, connp->id));
 		return(0);
 	}
@@ -7199,7 +7199,7 @@ int Send_depth(int Ind, struct worldpos *wpos) {
 	/* Hack for Valinor */
 	if (in_valinor(wpos)) {
 		ville = TRUE;
-		desc = "Valinor";
+		desc = "Quiet Oasis";
 		loc_pre = "in";
 	}
 	/* Hack for PvP Arena */
@@ -7923,7 +7923,7 @@ int Send_spell_info(int Ind, int realm, int book, int i, cptr out_val) {
 
 	if (!BIT(connp->state, CONN_PLAYING | CONN_READY)) {
 		errno = 0;
-		plog(format("Connection not ready for spell info (%d.%d.%d)",
+		plog(format("Connection not ready for power info (%d.%d.%d)",
 			Ind, connp->state, connp->id));
 		return(0);
 	}
@@ -7936,7 +7936,7 @@ int Send_powers_info(int Ind) {
 
 	if (!BIT(connp->state, CONN_PLAYING | CONN_READY)) {
 		errno = 0;
-		plog(format("Connection not ready for spell info (%d.%d.%d)",
+		plog(format("Connection not ready for power info (%d.%d.%d)",
 			Ind, connp->state, connp->id));
 		return(0);
 	}
@@ -8007,7 +8007,7 @@ int Send_spell_request(int Ind, int item) {
 
 	if (!BIT(connp->state, CONN_PLAYING | CONN_READY)) {
 		errno = 0;
-		plog(format("Connection not ready for spell request (%d.%d.%d)",
+		plog(format("Connection not ready for power request (%d.%d.%d)",
 		    Ind, connp->state, connp->id));
 		return(0);
 	}
@@ -11432,7 +11432,7 @@ static int Receive_walk(int ind) {
 			if (p_ptr->warning_run_steps == 10) {
 				msg_print(player, "\374\377oHINT: You can run swiftly by holding the \377RSHIFT\377o key when pressing a direction!");
 				msg_print(player, "\374\377o      To use this, the \377RNUMLOCK\377o key (labelled 'Num') must be turned off,");
-				msg_print(player, "\374\377o      and no awake monster must be in your line-of-sight (except in Bree).");
+				msg_print(player, "\374\377o      and no awake monster must be in your line-of-sight (except in Anchorhead).");
 				s_printf("warning_run_steps: %s\n", p_ptr->name);
 			}
 		}
@@ -11509,7 +11509,7 @@ static int Receive_run(int ind) {
 				if (p_ptr->warning_run_monlos == 0) {
 					p_ptr->warning_run_monlos = 1;
 					msg_print(player, "\374\377yNote: You cannot initiate running while you are within line-of-sight");
-					msg_print(player, "\374\377y      of an awake monster. The town of Bree is excepted from this.");
+					msg_print(player, "\374\377y      of an awake monster. The town of Anchorhead is excepted from this.");
 					s_printf("warning_run_monlos: %s\n", p_ptr->name);
 				}
 				return Receive_walk(ind);
@@ -12202,7 +12202,7 @@ static int Receive_activate_skill(int ind) {
 #ifdef ENABLE_SUBINVEN
 			/* Reject, as we cannot cast/etc. from within subinv, except for mix_chemicals */
 			if (book >= SUBINVEN_INVEN_MUL) {
-				msg_print(player, "You cannot cast from spell books stowed in bags.");
+				msg_print(player, "You cannot cast from a holocron stowed in a bag.");
 				return(1);
 			}
 			/* Note: item >= SUBINVEN_INVEN_MUL is allowed, this is the telekinesis target item for example */
@@ -14058,7 +14058,7 @@ int toggle_rest(int Ind, int turns) {
 		return(2);
 
 	if (p_ptr->mcharming) {
-		msg_print(Ind, "You cannot rest while focussing intently on a charm spell!");
+		msg_print(Ind, "You cannot rest while focussing intently on a charm power!");
 		return(2);
 	}
 
@@ -14444,8 +14444,8 @@ static int Receive_options(int ind) {
 			p_ptr->initial_options_sync = TRUE;
 			if (p_ptr->newbie_hints && !is_admin(p_ptr)) {
 				if (p_ptr->max_plv <= 10 && p_ptr->ghost) {
-					msg_format(NumPlayers, "\377yYou died some time ago, so you are a ghost right now!");
-					msg_format(NumPlayers, "\377yYou may go to the temple (4) to revive, or press 'Q' to erase your character.");
+					msg_format(NumPlayers, "\377yYou died some time ago, so you are a med drone right now!");
+					msg_format(NumPlayers, "\377yYou may go to the med clinic (4) to revive, or press 'Q' to erase your character.");
 				} else if (p_ptr->pclass == CLASS_ARCHER && p_ptr->max_plv == 1)
 					msg_format(NumPlayers, "\377yYou have a predefined 'shoot' macro on your \377oF1\377y key!");
 			}
@@ -14662,7 +14662,7 @@ static int Receive_guild(int ind) {
 	switch (command) {
 	case GUILD_CREATE:
 		strcpy(p_ptr->cur_file_title, buf);//hack: abuse cur_file_title
-		Send_request_cfr(player, RID_GUILD_CREATE, format("Creating a guild costs %d Au. Are you sure?", GUILD_PRICE), 2);
+		Send_request_cfr(player, RID_GUILD_CREATE, format("Creating a guild costs %d cr. Are you sure?", GUILD_PRICE), 2);
 		break;
 	case GUILD_ADD:
 		if (!p_ptr->guild) guild_add_self(player, buf);

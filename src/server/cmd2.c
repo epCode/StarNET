@@ -165,9 +165,9 @@ void do_cmd_go_up(int Ind) {
 #endif
 		    ) {
 #ifdef DED_IDDC_MANDOS
-			msg_print(Ind, "\377yYou may only enter the Ironman Deep Dive Challenge or the Halls of Mandos!");
+			msg_print(Ind, "\377yYou may only enter the Endless Descent or the Old Arena!");
 #else
-			msg_print(Ind, "\377yYou may not enter any other dungeon besides the Ironman Deep Dive Challenge!");
+			msg_print(Ind, "\377yYou may not enter any other dungeon besides the Endless Descent!");
 #endif
 			return;
 		}
@@ -343,7 +343,7 @@ void do_cmd_go_up(int Ind) {
 	if (dungeon && ((wild_info[wpos->wy][wpos->wx].dungeon->flags2 & DF2_IRON) ||
 	     (wild_info[wpos->wy][wpos->wx].dungeon->flags1 & (DF1_FORCE_DOWN | DF1_NO_UP))) &&
 	     (c_ptr->feat == FEAT_LESS || c_ptr->feat == FEAT_WAY_LESS)) {
-		msg_print(Ind, "\377rThe stairways leading upwards are magically sealed in this dungeon.");
+		msg_print(Ind, "\377rThe stairways leading upwards are mysteriously sealed in this dungeon.");
 		if (!is_admin(p_ptr)) return;
 	}
 #endif
@@ -360,21 +360,21 @@ void do_cmd_go_up(int Ind) {
 #if 0 /* done via NO_MAGIC */
 #ifdef NETHERREALM_BOTTOM_RESTRICT
 			if (!p_ptr->ghost && netherrealm_bottom(wpos)) {
-				msg_print(Ind, "\377rA magical force prevents you from travelling upwards.");
+				msg_print(Ind, "\377rA strange force prevents you from travelling upwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 #endif
 #endif
 			if (!p_ptr->ghost && (wild_info[wpos->wy][wpos->wx].dungeon->flags1 & (DF1_NO_RECALL | DF1_NO_UP | DF1_FORCE_DOWN))) {
-				msg_print(Ind, "\377rA magical force prevents you from travelling upwards.");
+				msg_print(Ind, "\377rA strange force prevents you from travelling upwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 			if (wpos->wz == -1 && p_ptr->ghost && wild_info[wpos->wy][wpos->wx].dungeon->flags2 & DF2_NO_EXIT_FLOAT) {
-				msg_print(Ind, "\377rA magical force prevents you from floating upwards.");
+				msg_print(Ind, "\377rA strange force prevents you from floating upwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 			if (wpos->wz == -1 && p_ptr->prob_travel && wild_info[wpos->wy][wpos->wx].dungeon->flags2 & DF2_NO_EXIT_PROB) {
-				msg_print(Ind, "\377rA magical force prevents you from travelling upwards.");
+				msg_print(Ind, "\377rA strange force prevents you from travelling upwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 		}
@@ -387,14 +387,14 @@ void do_cmd_go_up(int Ind) {
 #endif
 			/* for Nether Realm: No ghost diving! */
 			if ((wild_info[wpos->wy][wpos->wx].tower->flags2 & DF2_NO_RECALL_INTO)) {
-				msg_print(Ind, "\377rA magical force prevents you from floating upwards.");
+				msg_print(Ind, "\377rA strange force prevents you from floating upwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 			if (!p_ptr->ghost &&
 			    ((wild_info[wpos->wy][wpos->wx].tower->flags1 & DF1_NO_RECALL) ||
 			    //(wild_info[wpos->wy][wpos->wx].tower->flags2 & DF2_NO_RECALL_INTO) ||  //redundant, see above
 			    (wild_info[wpos->wy][wpos->wx].tower->flags2 & DF2_IRON))) {
-				msg_print(Ind, "\377rA magical force prevents you from floating upwards.");
+				msg_print(Ind, "\377rA strange force prevents you from floating upwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 		}
@@ -434,7 +434,7 @@ void do_cmd_go_up(int Ind) {
 
 	if (surface && iddc) {
 		if (p_ptr->mode & MODE_PVP) {
-			msg_format(Ind, "\377DPvP-mode characters are not eligible to enter the Ironman Deep Dive Challenge!");
+			msg_format(Ind, "\377DPvP-mode characters are not eligible to enter the Endless Descent!");
 			if (!is_admin(p_ptr)) return;
 		}
 		if (p_ptr->max_plv > IRONDEEPDIVE_MAXLEV &&
@@ -445,7 +445,7 @@ void do_cmd_go_up(int Ind) {
 		}
 #ifdef IDDC_IRON_TEAM_ONLY
 		if (p_ptr->party && !(parties[p_ptr->party].mode & PA_IRONTEAM)) {
-			msg_print(Ind, "\377yYour party must be an 'Iron Team' to enter the Ironman Deep Dive Challenge.");
+			msg_print(Ind, "\377yYour party must be an 'Iron Team' to enter the Endless Descent.");
 			if (!is_admin(p_ptr)) return;
 		}
 #endif
@@ -453,7 +453,7 @@ void do_cmd_go_up(int Ind) {
 		/* Force him to re-party once he entered the IDDC.
 		   This is required for enforcing the single-char-per-party IDDC rule. */
 		if (p_ptr->party) {
-			msg_print(Ind, "\377yYou cannot enter the IDDC while already in a party.");
+			msg_print(Ind, "\377yYou cannot enter the Descent while already in a party.");
 			if (!is_admin(p_ptr)) return;
 		}
 #endif
@@ -513,7 +513,7 @@ void do_cmd_go_up(int Ind) {
 #ifdef ENABLE_INSTANT_RES
  #ifdef INSTANT_RES_EXCEPTION
 			if (d_ptr->type == DI_NETHER_REALM && p_ptr->insta_res)
-				msg_print(Ind, "\374\377R*** Warning: Instant Resurrection is not possible in the Nether Realm! ***");
+				msg_print(Ind, "\374\377R*** Warning: Instant Revival is not possible in the Death Star! ***");
  #endif
 #endif
 #ifdef GLOBAL_DUNGEON_KNOWLEDGE
@@ -657,12 +657,12 @@ void do_cmd_go_up(int Ind) {
 		if (surface || tower) {
 			if (wild_info[wpos->wy][wpos->wx].tower->flags2 & (DF2_IRON
 			    | (p_ptr->ghost ? DF2_NO_DEATH : 0))) { //hack: don't ghost into the training tower (might confuse newbies who return from barrow-downs)
-				msg_print(Ind, "There is a magic barrier blocking your attempt.");
+				msg_print(Ind, "There is a energy barrier blocking your attempt.");
 				if (!is_admin(p_ptr)) return;
 			}
 		} else {
 			if (wild_info[wpos->wy][wpos->wx].dungeon->flags2 & DF2_IRON) {
-				msg_print(Ind, "There is a magic barrier blocking your attempt.");
+				msg_print(Ind, "There is a energy barrier blocking your attempt.");
 				if (!is_admin(p_ptr)) return;
 			}
 		}
@@ -732,7 +732,7 @@ void do_cmd_go_up(int Ind) {
 
 			/* Unsuccessful probtravel */
 			if (!arrived) {
-				msg_print(Ind, "There is a magical discharge in the air as probability travel fails!");
+				msg_print(Ind, "There is a strange discharge in the air as probability travel fails!");
 				return;
 			}
 
@@ -1079,9 +1079,9 @@ void do_cmd_go_down(int Ind) {
 #endif
 		    ) {
 #ifdef DED_IDDC_MANDOS
-			msg_print(Ind, "\377yYou may only enter the Ironman Deep Dive Challenge or the Halls of Mandos!");
+			msg_print(Ind, "\377yYou may only enter the Endless Descent or the Old Arena!");
 #else
-			msg_print(Ind, "\377yYou may not enter any other dungeon besides the Ironman Deep Dive Challenge!");
+			msg_print(Ind, "\377yYou may not enter any other dungeon besides the Endless Descent!");
 #endif
 			return;
 		}
@@ -1118,7 +1118,7 @@ void do_cmd_go_down(int Ind) {
 			new_players_on_depth(wpos, 1, TRUE);
 			//forget_view(Ind); //the_sandman
 
-			msg_print(Ind, "You leave the party, passing through a gate obscured by magical fog...");
+			msg_print(Ind, "You leave the party, passing through a gate obscured by strange fog...");
 			set_invuln_short(Ind, STAIR_GOI_LENGTH);
 			if (!players_on_depth(&old_wpos)) {
 				if (old_wpos.wz > 0) {
@@ -1314,7 +1314,7 @@ void do_cmd_go_down(int Ind) {
 	if (tower && ((wild_info[wpos->wy][wpos->wx].tower->flags2 & DF2_IRON) ||
 	     (wild_info[wpos->wy][wpos->wx].tower->flags1 & (DF1_FORCE_DOWN | DF1_NO_UP))) &&
 	    (c_ptr->feat == FEAT_MORE || c_ptr->feat == FEAT_WAY_MORE)) {
-		msg_print(Ind, "\377rThe stairways leading downwards are magically sealed in this tower.");
+		msg_print(Ind, "\377rThe stairways leading downwards are mysteriously sealed in this tower.");
 		if (!is_admin(p_ptr)) return;
 	}
 #endif
@@ -1331,21 +1331,21 @@ void do_cmd_go_down(int Ind) {
 #if 0 /* done via NO_MAGIC */
 #ifdef NETHERREALM_BOTTOM_RESTRICT
 			if (!p_ptr->ghost && netherrealm_bottom(wpos)) {
-				msg_print(Ind, "\377rA magical force prevents you from travelling downwards.");
+				msg_print(Ind, "\377rA strange force prevents you from travelling downwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 #endif
 #endif
 			if ((!p_ptr->ghost) && (wild_info[wpos->wy][wpos->wx].tower->flags1 & (DF1_NO_RECALL | DF1_NO_UP | DF1_FORCE_DOWN))) {
-				msg_print(Ind, "\377rA magical force prevents you from travelling downwards.");
+				msg_print(Ind, "\377rA strange force prevents you from travelling downwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 			if (wpos->wz == 1 && p_ptr->ghost && wild_info[wpos->wy][wpos->wx].tower->flags2 & DF2_NO_EXIT_FLOAT) {
-				msg_print(Ind, "\377rA magical force prevents you from floating downwards.");
+				msg_print(Ind, "\377rA strange force prevents you from floating downwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 			if (wpos->wz == 1 && p_ptr->prob_travel && wild_info[wpos->wy][wpos->wx].tower->flags2 & DF2_NO_EXIT_PROB) {
-				msg_print(Ind, "\377rA magical force prevents you from travelling downwards.");
+				msg_print(Ind, "\377rA strange force prevents you from travelling downwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 		}
@@ -1358,14 +1358,14 @@ void do_cmd_go_down(int Ind) {
 #endif
 			/* for Nether Realm: No ghost diving! */
 			if ((wild_info[wpos->wy][wpos->wx].dungeon->flags2 & DF2_NO_RECALL_INTO)) {
-				msg_print(Ind, "\377rA magical force prevents you from floating downwards.");
+				msg_print(Ind, "\377rA strange force prevents you from floating downwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 			if (!p_ptr->ghost &&
 			    ((wild_info[wpos->wy][wpos->wx].dungeon->flags1 & DF1_NO_RECALL) ||
 			    //(wild_info[wpos->wy][wpos->wx].dungeon->flags2 & DF2_NO_RECALL_INTO) ||  //redundant, see above
 			    (wild_info[wpos->wy][wpos->wx].dungeon->flags2 & DF2_IRON))) {
-				msg_print(Ind, "\377rA magical force prevents you from floating downwards.");
+				msg_print(Ind, "\377rA strange force prevents you from floating downwards.");
 				if (!is_admin(p_ptr)) return;
 			}
 		}
@@ -1408,7 +1408,7 @@ void do_cmd_go_down(int Ind) {
 
 	if (surface && iddc) {
 		if (p_ptr->mode & MODE_PVP) {
-			msg_format(Ind, "\377DPvP-mode characters are not eligible to enter the Ironman Deep Dive Challenge!");
+			msg_format(Ind, "\377DPvP-mode characters are not eligible to enter the Endless Descent!");
 			if (!is_admin(p_ptr)) return;
 		}
 		if (p_ptr->max_plv > IRONDEEPDIVE_MAXLEV &&
@@ -1419,7 +1419,7 @@ void do_cmd_go_down(int Ind) {
 		}
 #ifdef IDDC_IRON_TEAM_ONLY
 		if (p_ptr->party && !(parties[p_ptr->party].mode & PA_IRONTEAM)) {
-			msg_print(Ind, "\377yYour party must be an 'Iron Team' to enter the Ironman Deep Dive Challenge.");
+			msg_print(Ind, "\377yYour party must be an 'Iron Team' to enter the Endless Descent.");
 			if (!is_admin(p_ptr)) return;
 		}
 #endif
@@ -1427,7 +1427,7 @@ void do_cmd_go_down(int Ind) {
 		/* Force him to re-party once he entered the IDDC.
 		   This is required for enforcing the single-char-per-party IDDC rule. */
 		if (p_ptr->party) {
-			msg_print(Ind, "\377yYou cannot enter the IDDC while already in a party.");
+			msg_print(Ind, "\377yYou cannot enter the Descent while already in a party.");
 			if (!is_admin(p_ptr)) return;
 		}
 #endif
@@ -1487,7 +1487,7 @@ void do_cmd_go_down(int Ind) {
 #ifdef ENABLE_INSTANT_RES
  #ifdef INSTANT_RES_EXCEPTION
 			if (d_ptr->type == DI_NETHER_REALM && p_ptr->insta_res)
-				msg_print(Ind, "\374\377R*** Warning: Instant Resurrection is not possible in the Nether Realm! ***");
+				msg_print(Ind, "\374\377R*** Warning: Instant Revival is not possible in the Death Star! ***");
  #endif
 #endif
 #ifdef GLOBAL_DUNGEON_KNOWLEDGE
@@ -1630,12 +1630,12 @@ void do_cmd_go_down(int Ind) {
 		if (surface || dungeon) {
 			if (wild_info[wpos->wy][wpos->wx].dungeon->flags2 & (DF2_IRON
 			    | (p_ptr->ghost ? DF2_NO_DEATH : 0))) { //hack: don't ghost into the training tower (might confuse newbies who return from barrow-downs)
-				msg_print(Ind, "There is a magic barrier blocking your attempt.");
+				msg_print(Ind, "There is a energy barrier blocking your attempt.");
 				if (!is_admin(p_ptr)) return;
 			}
 		} else {
 			if (wild_info[wpos->wy][wpos->wx].tower->flags2 & DF2_IRON) {
-				msg_print(Ind, "There is a magic barrier blocking your attempt.");
+				msg_print(Ind, "There is a energy barrier blocking your attempt.");
 				if (!is_admin(p_ptr)) return;
 			}
 		}
@@ -1704,7 +1704,7 @@ void do_cmd_go_down(int Ind) {
 
 			/* Unsuccessful probtravel */
 			if (!arrived) {
-				msg_print(Ind, "There is a magical discharge in the air as probability travel fails!");
+				msg_print(Ind, "There is a strange discharge in the air as probability travel fails!");
 				return;
 			}
 
@@ -2263,7 +2263,7 @@ static bool chown_door(int Ind, struct dna_type *dna, char *args, int x, int y) 
 			return(FALSE);
 		}
 		if (Players[i]->mode & MODE_DED_IDDC) {
-			msg_print(Ind, "IDDC-exclusive characters may not own houses!");
+			msg_print(Ind, "Descent-exclusive characters may not own houses!");
 			/* unhack */
 			if (loaded) {
 				C_FREE(q_ptr->inventory, INVEN_TOTAL, object_type);
@@ -2295,7 +2295,7 @@ static bool chown_door(int Ind, struct dna_type *dna, char *args, int x, int y) 
 
 		if (houses[h_idx].flags & HF_MOAT) {
 			if (cfg.castles_for_kings && !Players[i]->total_winner) {
-				msg_print(Ind, "That player is neither king nor queen, neither emperor nor empress!");
+				msg_print(Ind, "That player is no Daimyo!");
 				/* unhack */
 				if (loaded) {
 					C_FREE(q_ptr->inventory, INVEN_TOTAL, object_type);
@@ -2306,9 +2306,9 @@ static bool chown_door(int Ind, struct dna_type *dna, char *args, int x, int y) 
 			}
 			if (cfg.castles_per_player && (Players[i]->castles_owned >= cfg.castles_per_player))  {
 				if (cfg.castles_per_player == 1)
-					msg_format(Ind, "That player already owns a castle!");
+					msg_format(Ind, "That player already owns a mansion!");
 				else
-					msg_format(Ind, "That player already owns %d castles!", cfg.castles_per_player);
+					msg_format(Ind, "That player already owns %d mansions!", cfg.castles_per_player);
 				/* unhack */
 				if (loaded) {
 					C_FREE(q_ptr->inventory, INVEN_TOTAL, object_type);
@@ -2560,22 +2560,22 @@ bool access_door(int Ind, struct dna_type *dna, bool note) {
 
 		/* Allow ACF_WINNER and ACF_FALLEN_WINNER to actually stack positively */
 		if ((dna->a_flags & ACF_WINNER) && (dna->a_flags & ACF_FALLENWINNER) && !p_ptr->once_winner) {
-			if (note) msg_print(Ind, "You must be (fallen) royalty to match the house restriction.");
+			if (note) msg_print(Ind, "You must be (fallen) Daimyos to match the house restriction.");
 			return(FALSE);
 		}
 		else if ((dna->a_flags & ACF_WINNER) && !p_ptr->total_winner) {
-			if (note) msg_print(Ind, "You must be royalty to match the house restriction.");
+			if (note) msg_print(Ind, "You must be Daimyos to match the house restriction.");
 			return(FALSE);
 		}
 		else if ((dna->a_flags & ACF_FALLENWINNER) && (p_ptr->total_winner || !p_ptr->once_winner)) {
-			if (note) msg_print(Ind, "You must be fallen royalty to match the house restriction.");
+			if (note) msg_print(Ind, "You must be fallen Daimyos to match the house restriction.");
 			return(FALSE);
 		}
 
 		if ((dna->a_flags & ACF_NOGHOST) && !(p_ptr->mode & MODE_NO_GHOST)) {
 			/* extra message in case ACF_WINNER is also specified, just for fanciness */
 			if (dna->a_flags & ACF_WINNER) {
-				if (note) msg_print(Ind, "You must be emperor or empress to match the house restriction.");
+				if (note) msg_print(Ind, "You must be a Daimyo to match the house restriction.");
 			} else {
 				if (note) msg_print(Ind, "You must be unworldly to match the house restriction.");
 			}
@@ -3190,7 +3190,7 @@ void do_cmd_open(int Ind, int dir) {
 					struct dna_type *dna = cs_ptr->sc.ptr;
 
 					if (!strcmp(get_house_owner(cs_ptr), "nobody.")) {
-						msg_format(Ind, "\377oThat house costs %d gold.", house_price_player(dna->price, p_ptr->stat_ind[A_CHR]));
+						msg_format(Ind, "\377oThat house costs %d credits.", house_price_player(dna->price, p_ptr->stat_ind[A_CHR]));
 #ifdef USE_SOUND_2010
 						//sound(Ind, "open_door_stuck", NULL, SFX_TYPE_COMMAND, TRUE);
 #endif
@@ -3943,7 +3943,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				if (!p_ptr->warning_ingredients) {
 					msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
 					msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
-					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
+					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the chemist in town.");
 					s_printf("warning_ingredients: %s\n", p_ptr->name);
 					p_ptr->warning_ingredients = 1;
 				}
@@ -4002,7 +4002,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				if (!p_ptr->warning_ingredients) {
 					msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
 					msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
-					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
+					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the chemist in town.");
 					s_printf("warning_ingredients: %s\n", p_ptr->name);
 					p_ptr->warning_ingredients = 1;
 				}
@@ -4089,7 +4089,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				if (!p_ptr->warning_ingredients) {
 					msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
 					msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
-					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
+					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the chemist in town.");
 					s_printf("warning_ingredients: %s\n", p_ptr->name);
 					p_ptr->warning_ingredients = 1;
 				}
@@ -4311,7 +4311,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				if (!p_ptr->warning_ingredients) {
 					msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
 					msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
-					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
+					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the chemist in town.");
 					s_printf("warning_ingredients: %s\n", p_ptr->name);
 					p_ptr->warning_ingredients = 1;
 				}
@@ -4340,7 +4340,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				if (!p_ptr->warning_ingredients) {
 					msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
 					msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
-					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
+					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the chemist in town.");
 					s_printf("warning_ingredients: %s\n", p_ptr->name);
 					p_ptr->warning_ingredients = 1;
 				}
@@ -4368,7 +4368,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				if (!p_ptr->warning_ingredients) {
 					msg_print(Ind, "\374\377yHINT: You sometimes find ingredients in addition to normal loot because of your");
 					msg_print(Ind, "\374\377y      Demolitionist perk. You can toggle these drops via the '\377o/ing\377y' command.");
-					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the alchemist in town.");
+					msg_print(Ind, "\374\377y      To save bag space you can buy an alchemy satchel at the chemist in town.");
 					s_printf("warning_ingredients: %s\n", p_ptr->name);
 					p_ptr->warning_ingredients = 1;
 				}
@@ -6241,11 +6241,11 @@ void do_cmd_walk(int Ind, int dir, int pickup) {
 		if (p_ptr->stopped && dir != 5) {
 			/* Try to break the rune */
 			if (rand_int(200) < p_ptr->lev) {
-				msg_print(Ind, "You break the rune!");
+				msg_print(Ind, "You break the component!");
 				set_stopped(Ind, 0);
 			} else {
 				p_ptr->energy -= level_speed(&p_ptr->wpos);
-				msg_print(Ind, "You fail to break the confinement rune!");
+				msg_print(Ind, "You fail to break the confinement component!");
 				return;
 			}
 		}
@@ -6380,11 +6380,11 @@ int do_cmd_run(int Ind, int dir) {
 		if (p_ptr->stopped && dir != 5) {
 			/* Try to break the rune */
 			if (rand_int(200) < p_ptr->lev) {
-				msg_print(Ind, "You break the rune!");
+				msg_print(Ind, "You break the component!");
 				set_stopped(Ind, 0);
 			} else {
 				p_ptr->energy -= level_speed(&p_ptr->wpos);
-				msg_print(Ind, "You fail to break the confinement rune!");
+				msg_print(Ind, "You fail to break the confinement component!");
 				disturb(Ind, 0, 0);
 				return(2);
 			}
@@ -7399,7 +7399,7 @@ void do_cmd_fire(int Ind, int dir) {
 		if (strchr(o_name, '!') && o_ptr->sval != SV_AMMO_MAGIC) p_ptr->warning_autopickup = PY_MAX_LEVEL;
 		else {
 			p_ptr->warning_autopickup = p_ptr->lev;
-			msg_print(Ind, "\374\377yHINT: Press '\377o{\377y' key and inscribe your ammunition '\377o!=\377y' to pick it up automatically!");
+			msg_print(Ind, "\374\377yHINT: Press '\377o{\377y' key and inscribe your power packs '\377o!=\377y' to pick it up automatically!");
 			s_printf("warning_autopickup: %s\n", p_ptr->name);
 		}
 	}
@@ -7965,7 +7965,7 @@ void do_cmd_fire(int Ind, int dir) {
 					/* Vorpal bonus - multi-dice!
 					   (currently +31.25% more branded dice damage on total average, just for the records) */
 					if (vorpal_cut) {
-						msg_format(Ind, "Your boomerang cuts deep into %s!", m_name);
+						msg_format(Ind, "Your returning disc cuts deep into %s!", m_name);
 #ifdef R_CRIT_VS_VORPAL
     xxx disabled xxx
 						k2 += (magik(25) ? 2 : 1) * (vorpal_cut + 5); /* exempts critical strike */
@@ -8248,7 +8248,7 @@ void do_cmd_fire(int Ind, int dir) {
 					msg_format(Ind, "\377oYour %s drops to the ground.",o_name);
 
 					if (!p_ptr->warning_boomerang) {
-						msg_print(Ind, "\374\377yHINT: Press '\377o{\377y' key and inscribe your boomerang '\377o!=L\377y'");
+						msg_print(Ind, "\374\377yHINT: Press '\377o{\377y' key and inscribe your returning disc '\377o!=L\377y'");
 						msg_print(Ind, "\374\377y      to automatically pick it up and equip it just by moving over it.");
 						s_printf("warning_boomerang: %s\n", p_ptr->name);
 						p_ptr->warning_boomerang = 1;
@@ -8501,7 +8501,7 @@ void do_cmd_fire(int Ind, int dir) {
 
 	if (warn) {
 		msg_print(Ind, "\374\377oHINT: Create a '\377Rmacro\377o' aka hotkey to fire your ranged weapon with a single");
-		msg_print(Ind, "\374\377o      keypress: Press '\377R%\377o' and then '\377Rz\377o' to invoke the macro wizard!");
+		msg_print(Ind, "\374\377o      keypress: Press '\377R%\377o' and then '\377Rz\377o' to invoke the macro Force user!");
 		p_ptr->warning_macros = 1;
 		s_printf("warning_macros (fire): %s\n", p_ptr->name);
 	}
@@ -10016,7 +10016,7 @@ void do_cmd_purchase_house(int Ind, int dir) {
 #endif
 
 					/* sell house */
-					msg_format(Ind, "You sell your house for %d gold.", price / 2);
+					msg_format(Ind, "You sell your house for %d credits.", price / 2);
 					s_printf("SELL_HOUSE: %s sells %d (%d,%d) [%d,%d] for %d\n", p_ptr->name, h_idx, wpos->wx, wpos->wy, houses[h_idx].dx, houses[h_idx].dy, price / 2);
 					if (dna->owner_type != OT_GUILD) {
 						p_ptr->houses_owned--;
@@ -10065,7 +10065,7 @@ void do_cmd_purchase_house(int Ind, int dir) {
 		/* we are buying */
 		price = house_price_player(dna->price, p_ptr->stat_ind[A_CHR]);
 		if (price > p_ptr->au) {
-			msg_print(Ind, "You do not have enough gold!");
+			msg_print(Ind, "You do not have enough credits!");
 			return;
 		}
 
@@ -10083,7 +10083,7 @@ void do_cmd_purchase_house(int Ind, int dir) {
 			return;
 		}
 		if (p_ptr->mode & MODE_DED_IDDC) {
-			msg_print(Ind, "IDDC-exclusive characters may not own houses!");
+			msg_print(Ind, "Descent-exclusive characters may not own houses!");
 			return;
 		}
 
@@ -10098,18 +10098,18 @@ void do_cmd_purchase_house(int Ind, int dir) {
 		}
 		if (houses[h_idx].flags & HF_MOAT) {
 			if (cfg.castles_for_kings && !p_ptr->total_winner) {
-				msg_print(Ind, "You must be king or queen, emperor or empress, to buy a castle!");
+				msg_print(Ind, "You must be the Daimyo of Tatooine to buy a mansion!");
 				return;
 			}
 			if (cfg.castles_per_player && (p_ptr->castles_owned >= cfg.castles_per_player))  {
 				if (cfg.castles_per_player == 1)
-					msg_format(Ind, "You cannot own more than 1 castle!");
+					msg_format(Ind, "You cannot own more than 1 mansion!");
 				else
-					msg_format(Ind, "You cannot own more than %d castles!", cfg.castles_per_player);
+					msg_format(Ind, "You cannot own more than %d mansions!", cfg.castles_per_player);
 				return;
 			}
 		}
-		msg_format(Ind, "You buy the house for %d gold.", price);
+		msg_format(Ind, "You buy the house for %d credits.", price);
 		p_ptr->au -= price;
 #ifdef USE_SOUND_2010
 		sound(Ind, "drop_gold", NULL, SFX_TYPE_COMMAND, FALSE);
@@ -10147,7 +10147,7 @@ void do_cmd_own(int Ind) {
 	char buf[100];
 
 	if (!p_ptr->total_winner) {
-		msg_format(Ind, "You must be a %s to own a land!", (p_ptr->male)?"king":"queen");
+		msg_format(Ind, "You must be a %s to own a land!", (p_ptr->male)?"daimyo":"daimyo");
 		return;
 	}
 
@@ -10178,9 +10178,9 @@ void do_cmd_own(int Ind) {
 	wild_info[p_ptr->wpos.wy][p_ptr->wpos.wx].own = p_ptr->id;
 
 	if (p_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) {
-		snprintf(buf, sizeof(buf), "%s %s now owns (%d,%d).", (p_ptr->male) ? "Emperor" : "Empress", p_ptr->name, p_ptr->wpos.wx, p_ptr->wpos.wy);
+		snprintf(buf, sizeof(buf), "%s %s now owns (%d,%d).", (p_ptr->male) ? "Daimyo" : "Daimyo", p_ptr->name, p_ptr->wpos.wx, p_ptr->wpos.wy);
 	} else {
-		snprintf(buf, sizeof(buf), "%s %s now owns (%d,%d).", (p_ptr->male) ? "King" : "Queen", p_ptr->name, p_ptr->wpos.wx, p_ptr->wpos.wy);
+		snprintf(buf, sizeof(buf), "%s %s now owns (%d,%d).", (p_ptr->male) ? "Daimyo" : "Daimyo", p_ptr->name, p_ptr->wpos.wx, p_ptr->wpos.wy);
 	}
 	msg_broadcast(Ind, buf);
 	msg_print(Ind, buf);
@@ -10277,7 +10277,7 @@ return;
 	if (p_ptr->store_num != -1) return;
 
 	if (p_ptr->pclass != CLASS_ROGUE) {
-		msg_format(Ind, "\377yOnly rogues can use cloaking.");
+		msg_format(Ind, "\377yOnly Smugglers can use cloaking.");
 		return;
 	}
 

@@ -149,7 +149,7 @@ void process_auctions()
 
 									msg_format(j, "\377B[@] \377GYou have won item #%d and can now \377gretrieve \377Git!", i);
 									msg_format(j, "\377B[@]   \377w%s", auc_ptr->desc);
-									msg_format(j, "\377B[@] \377G%d gold has been automatically withdrawn.", bid_ptr->bid);
+									msg_format(j, "\377B[@] \377G%d credits has been automatically withdrawn.", bid_ptr->bid);
 									break;
 								}
 							}
@@ -662,7 +662,7 @@ void auction_player_joined(int Ind)
 
 						msg_format(Ind, "\377B[@] \377GYou have won item #%d and can now \377gretrieve \377Git!", i);
 						msg_format(Ind, "\377B[@]   \377w%s", auc_ptr->desc);
-						msg_format(Ind, "\377B[@] \377G%d gold has been automatically withdrawn.", bid_ptr->bid);
+						msg_format(Ind, "\377B[@] \377G%d credits has been automatically withdrawn.", bid_ptr->bid);
 					}
 				}
 				else if (auc_ptr->owner == p_ptr->id)
