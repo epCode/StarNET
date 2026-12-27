@@ -1543,6 +1543,11 @@
 #define DI_HELCARAXE		29
 #define DI_VALINOR		31
 #define DI_CLOUD_PLANES		32
+
+/* StarNET: how easy it is, compared to TomeNET, in percent */
+#define STARNET_EXP_RATE	130	/* experience gained */
+#define STARNET_MELEE_RATE	85	/* damage of monsters' close combat attacks, from level 10 on */
+
 /* StarNET dungeons */
 #define DI_PALACE		3	/* Jabba's Palace */
 #define DI_HOTH			33

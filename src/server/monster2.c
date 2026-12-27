@@ -7305,7 +7305,9 @@ else s_printf("\n");
 	case CLASS_DRUID:
 		r_ptr->freq_innate = r_ptr->freq_spell = magicness ? (35 + magicness > 80 ? 80 : 35 + magicness) : 0;
 		break;
-	case CLASS_MAGE:
+	case CLASS_JEDI:
+	case CLASS_SITH:
+	case CLASS_SPECIALIST:
 	case CLASS_ARCHER:
 		r_ptr->freq_innate = r_ptr->freq_spell = 90;
 		break;

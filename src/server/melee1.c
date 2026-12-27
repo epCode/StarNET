@@ -977,6 +977,8 @@ bool make_attack_melee(int Ind, int m_idx) {
 
 			/* Roll out the damage in advance, since it might be required in the avoidance-calcs below (Kinetic Shield) */
 			damage = damroll(d_dice, d_side);
+			/* StarNET: strong monsters hit a bit less hard than in TomeNET */
+			if (r_ptr->level >= 10) damage = (damage * STARNET_MELEE_RATE + 50) / 100;
 			if (r_idx == RI_MIRROR) damage = (damage * MIRROR_REDUCE_DAM_DEALT_MELEE + 99) / 100;
 			if (invuln_applied) damage = (damage + 1) / 2;
 #ifdef EXPERIMENTAL_MITIGATION

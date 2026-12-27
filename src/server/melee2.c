@@ -9468,6 +9468,11 @@ static player_type *get_melee_target(monster_race *r_ptr, monster_type *m_ptr, c
 					target_toughness = 0;
 					break;
 
+				case CLASS_SITH:
+					target_toughness = 1;
+					break;
+
+				case CLASS_SPECIALIST:
 				case CLASS_RUNEMASTER: /* medium or light? */
 					target_toughness = 0;
 					break;
@@ -9475,10 +9480,10 @@ static player_type *get_melee_target(monster_race *r_ptr, monster_type *m_ptr, c
 				case CLASS_MAGE:
 					/* the odds are turning? >_> */
 					if (pd_ptr->tim_manashield) {
-						target_toughness = 1;//might even be 2?
+						target_toughness = 2;
 						break;
 					}
-					target_toughness = 0;
+					target_toughness = 1;
 					break;
 
 				case CLASS_PRIEST:

@@ -7,22 +7,22 @@ function classname2index(cn)
 	local c
 
 	c = 0
-	if cn == "Warrior" then c = 0 end
-	if cn == "Istar" then c = 1 end
-	if cn == "Priest" then c = 2 end
-	if cn == "Rogue" then c = 3 end
-	if cn == "Mimic" then c = 4 end
-	if cn == "Archer" then c = 5 end
-	if cn == "Paladin" then c = 6 end
-	if cn == "Ranger" then c = 7 end
+	if cn == "Soldier" then c = 0 end
+	if cn == "Jedi" then c = 1 end
+	if cn == "(retired)" then c = 2 end
+	if cn == "Smuggler" then c = 3 end
+	if cn == "Infiltrator" then c = 4 end
+	if cn == "Gunslinger" then c = 5 end
+	if cn == "Jedi Temple Guard" then c = 6 end
+	if cn == "Bounty Hunter" then c = 7 end
 	if cn == "Adventurer" then c = 8 end
-	if cn == "Druid" then c = 9 end
-	if cn == "Shaman" then c = 10 end
-	if cn == "Runemaster" then c = 11 end
-	if cn == "Mindcrafter" then c = 12 end
-	if cn == "Death Knight" then c = 13 end
-	if cn == "Hell Knight" then c = 14 end
-	if cn == "Corrupted Priest" then c = 15 end
+	if cn == "Specialist" then c = 9 end
+	if cn == "Sith" then c = 10 end
+	if cn == "Demolitionist" then c = 11 end
+	if cn == "(retired2)" then c = 12 end
+	if cn == "(retired3)" then c = 13 end
+	if cn == "(retired4)" then c = 14 end
+	if cn == "(retired5)" then c = 15 end
 	return c
 end
 
@@ -48,20 +48,23 @@ function get_class_bpr2(cn, wwgt, st, dx)
 	--some classes don't have significant weapon-BpR usage
 	if wwgt == 0 or st < 3 or dx < 3 then
 		--it's just test call ("classname",0,0,0) to verify presence
-		if c == 1 or c == 5 or c == 9 then
+		if c == 5 or c == 9 then
 			--confirm ok + insignificant bpr
 			bpr = "N"
 		else
 			--confirm ok + signficant bpr
 			bpr = "F"
 		end
-	elseif c == 1 or c == 5 or c == 9 then
+	elseif c == 5 or c == 9 then
 		bpr = "N"
 	else
 		--calculate BpR..
 		if c == 0 then
 			wgt = 30
 			mul = 5
+		elseif c == 1 then
+			wgt = 35
+			mul = 4
 		elseif c == 2 then
 			wgt = 35
 			mul = 4
@@ -121,7 +124,7 @@ function get_class_bpr3(cn, st, dx)
 
 	sword = get_class_bpr2(cn, 30, st, dx) --dagger/main gauche
 	blunt = get_class_bpr2(cn, 30, st, dx) --whip
-	axe = get_class_bpr2(cn, 40, st, dx) --cleaver
+	axe = get_class_bpr2(cn, 10, st, dx) --lightsaber
 	polearm = get_class_bpr2(cn, 50, st, dx) --sickle
 
 	if sword == 1 then ssword = "\255o1"

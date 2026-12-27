@@ -552,6 +552,12 @@ void do_cmd_eat_food(int Ind, int item) {
 		}
 	}
 
+	/* Droids have no use for food */
+	if (p_ptr->prace == RACE_DROID && !p_ptr->body_monster && o_ptr->tval == TV_FOOD) {
+		msg_print(Ind, "Droids don't eat.");
+		return;
+	}
+
 	if (p_ptr->prace == RACE_ENT && !p_ptr->body_monster) {
 		/* Let them drink :) */
 		if (o_ptr->tval != TV_FOOD ||
@@ -714,6 +720,9 @@ void do_cmd_eat_food(int Ind, int item) {
 
 /* Hack: pval < 0 means that we quaffed from a fountain, pval -257 means that it's a quest's status effect.
    Apart from feeding us, the only effect of these hacks are the messages we receive. */
+/* Stims are made for living beings and only work half as well on droids */
+#define STIM_HEAL(n) (p_ptr->prace == RACE_DROID ? (n) / 2 : (n))
+
 bool quaff_potion(int Ind, int tval, int sval, int pval) {
 	player_type *p_ptr = Players[Ind];
 	int i, ident = FALSE, msg, dam;
@@ -927,18 +936,18 @@ bool quaff_potion(int Ind, int tval, int sval, int pval) {
 			if (set_shero(Ind, randint(15) + 20)) ident = TRUE; /* removed stacking */
 			break;
 		case SV_POTION_CURE_LIGHT:
-			if (hp_player(Ind, damroll(3, 8), FALSE, FALSE)) ident = TRUE;
+			if (hp_player(Ind, STIM_HEAL(damroll(3, 8)), FALSE, FALSE)) ident = TRUE;
 			if (set_blind(Ind, 0)) ident = TRUE;
 			if (p_ptr->cut < CUT_MORTAL_WOUND && set_cut(Ind, p_ptr->cut - 20, p_ptr->cut_attacker)) ident = TRUE;
 			break;
 		case SV_POTION_CURE_SERIOUS:
-			if (hp_player(Ind, damroll(6, 8), FALSE, FALSE)) ident = TRUE;
+			if (hp_player(Ind, STIM_HEAL(damroll(6, 8)), FALSE, FALSE)) ident = TRUE;
 			if (set_blind(Ind, 0)) ident = TRUE;
 			if (set_confused(Ind, 0)) ident = TRUE;
 			if (p_ptr->cut < CUT_MORTAL_WOUND && set_cut(Ind, p_ptr->cut - 50, p_ptr->cut_attacker)) ident = TRUE;
 			break;
 		case SV_POTION_CURE_CRITICAL:
-			if (hp_player(Ind, damroll(14, 8), FALSE, FALSE)) ident = TRUE;
+			if (hp_player(Ind, STIM_HEAL(damroll(14, 8)), FALSE, FALSE)) ident = TRUE;
 			if (set_blind(Ind, 0)) ident = TRUE;
 			if (set_confused(Ind, 0)) ident = TRUE;
 			//if (set_poisoned(Ind, 0, 0)) ident = TRUE;	/* use specialized pots */
@@ -946,7 +955,7 @@ bool quaff_potion(int Ind, int tval, int sval, int pval) {
 			if (p_ptr->cut < CUT_MORTAL_WOUND && set_cut(Ind, p_ptr->cut - 250, 0)) ident = TRUE;
 			break;
 		case SV_POTION_HEALING:
-			if (hp_player(Ind, 300, FALSE, FALSE)) ident = TRUE;
+			if (hp_player(Ind, STIM_HEAL(300), FALSE, FALSE)) ident = TRUE;
 			if (set_blind(Ind, 0)) ident = TRUE;
 			if (set_confused(Ind, 0)) ident = TRUE;
 			//if (set_poisoned(Ind, 0, 0)) ident = TRUE;
@@ -954,7 +963,7 @@ bool quaff_potion(int Ind, int tval, int sval, int pval) {
 			if (set_cut(Ind, p_ptr->cut - 250, 0)) ident = TRUE;
 			break;
 		case SV_POTION_STAR_HEALING:
-			if (hp_player(Ind, 700, FALSE, FALSE)) ident = TRUE;
+			if (hp_player(Ind, STIM_HEAL(700), FALSE, FALSE)) ident = TRUE;
 			if (set_blind(Ind, 0)) ident = TRUE;
 			if (set_confused(Ind, 0)) ident = TRUE;
 			if (set_poisoned(Ind, 0, 0)) ident = TRUE;
@@ -972,7 +981,7 @@ bool quaff_potion(int Ind, int tval, int sval, int pval) {
 				else if (msg == 1) take_hit(Ind, dam, "a fountain of life", 0); //disabled
 				else take_hit(Ind, dam, "life", 0);
 			}
-			else hp_player(Ind, 700, FALSE, FALSE);
+			else hp_player(Ind, STIM_HEAL(700), FALSE, FALSE);
 			(void)set_poisoned(Ind, 0, 0);
 			(void)set_diseased(Ind, 0, 0);
 			(void)set_blind(Ind, 0);
@@ -1130,7 +1139,7 @@ bool quaff_potion(int Ind, int tval, int sval, int pval) {
 			break;
 			/* additions from PernA */
 		case SV_POTION_CURING:
-			if (hp_player(Ind, damroll(9, 10), FALSE, FALSE)) ident = TRUE;
+			if (hp_player(Ind, STIM_HEAL(damroll(9, 10)), FALSE, FALSE)) ident = TRUE;
 			if (set_blind(Ind, 0)) ident = TRUE;
 			if (set_poisoned(Ind, 0, 0)) ident = TRUE;
 			if (set_diseased(Ind, 0, 0)) ident = TRUE;

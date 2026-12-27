@@ -8889,11 +8889,15 @@ void create_reward(int Ind, object_type *o_ptr, int min_lv, int max_lv, bool gre
 			if (item_tester_hook_wear(Ind, INVEN_WIELD)) melee_choice = 1;
 			rha = TRUE;
 			break;
+		case CLASS_JEDI:
+		case CLASS_SITH:
+			if (item_tester_hook_wear(Ind, INVEN_WIELD)) melee_choice = 3; /* a lightsaber, of course */
+			break;
+		case CLASS_SPECIALIST:
 		case CLASS_ARCHER:
 		case CLASS_RANGER:
 			if (item_tester_hook_wear(Ind, INVEN_WIELD)) ranged_choice = 1;
 			break;
-		case CLASS_MAGE:
 		case CLASS_RUNEMASTER:
 		case CLASS_SHAMAN:
 			if (item_tester_hook_wear(Ind, INVEN_WIELD)) spell_choice = 1;
@@ -9398,7 +9402,8 @@ void create_reward(int Ind, object_type *o_ptr, int min_lv, int max_lv, bool gre
 	/* are we definitely going to use spells? (used for AM/MPDrain check) */
 	switch (p_ptr->pclass) {
 	case CLASS_SHAMAN:
-	case CLASS_MAGE:
+	case CLASS_JEDI:
+	case CLASS_SITH:
 	case CLASS_RUNEMASTER:
 	case CLASS_MINDCRAFTER:
 #ifdef ENABLE_CPRIEST
@@ -9564,6 +9569,7 @@ void create_reward(int Ind, object_type *o_ptr, int min_lv, int max_lv, bool gre
 		switch (p_ptr->pclass) {
 		/* Non-spell-users - nothing to handle here */
 		case CLASS_WARRIOR:
+		case CLASS_SPECIALIST:
 		case CLASS_ARCHER:
 			break;
 		/* WIS/INT users cascade */
@@ -9577,16 +9583,10 @@ void create_reward(int Ind, object_type *o_ptr, int min_lv, int max_lv, bool gre
 			if (!melee_choice && !ranged_choice && o_ptr->name2 == EGO_MIGHT && !o_ptr->name2b) continue; //ranged_choice for Adventurers falling through
 			break;
 		/* INT users cascade */
-		case CLASS_MAGE:
-			if ((o_ptr->name2 == EGO_MIGHT || o_ptr->name2 == EGO_LORDLINESS) && !o_ptr->name2b) continue;
-			/* Even if double-ego, skip if both ego powers are really no good for us */
-			if ((o_ptr->name2 == EGO_FROCK_PIETY && (!o_ptr->name2b || o_ptr->name2b == EGO_MARTIAL)) ||
-			    (o_ptr->name2b == EGO_FROCK_PIETY && o_ptr->name2 == EGO_MARTIAL))
-				continue;
-			__attribute__ ((fallthrough));
 		case CLASS_RUNEMASTER:
 			if (!melee_choice && o_ptr->name2 == EGO_MIGHT && !o_ptr->name2b) continue;
 			__attribute__ ((fallthrough));
+		case CLASS_SITH:
 		case CLASS_RANGER:
 		case CLASS_ROGUE:
 		case CLASS_MINDCRAFTER:
@@ -9606,6 +9606,7 @@ void create_reward(int Ind, object_type *o_ptr, int min_lv, int max_lv, bool gre
 #ifdef ENABLE_HELLKNIGHT
 		case CLASS_HELLKNIGHT:
 #endif
+		case CLASS_JEDI:
 		case CLASS_DRUID:
 			if (o_ptr->name2 == EGO_INTELLIGENCE && !o_ptr->name2b) continue;
 			break;

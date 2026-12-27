@@ -4255,7 +4255,7 @@ bool set_food(int Ind, int v) {
 
 	/* True Ghosts, Divinely supported and Enlightened Maiar don't starve */
 	if ((p_ptr->ghost) || (get_skill(p_ptr, SKILL_HSUPPORT) == 50) ||
-	    (p_ptr->prace == RACE_MAIA && p_ptr->ptrait)) {
+	    p_ptr->prace == RACE_DROID) {
 		p_ptr->food = PY_FOOD_FULL - 1;
 		return(FALSE);
 	}
@@ -5450,6 +5450,9 @@ return;
 	/* You cant gain xp on your land */
 	if (player_is_king(Ind)) return;
 
+	/* StarNET: everybody learns a bit faster than in TomeNET */
+	amount = (amount * STARNET_EXP_RATE + rand_int(100)) / 100;
+	if (amount < 1) amount = 1;
 
 #ifdef IRON_TEAM_EXPERIENCE
 	/* moved here from party_gain_exp() for implementing the 'sync'-exception */

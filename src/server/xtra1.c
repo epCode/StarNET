@@ -527,7 +527,8 @@ static void prt_bpr_wraith(int Ind) {
 	case CLASS_PALADIN:
 	case CLASS_RANGER:
 	case CLASS_ROGUE:
-	case CLASS_MINDCRAFTER:
+	case CLASS_JEDI:
+	case CLASS_SITH:
 		if (p_ptr->num_blow == 1) attr = TERM_ORANGE;
 		else if (p_ptr->num_blow == 2) attr = TERM_YELLOW;
 		break;
@@ -541,7 +542,7 @@ static void prt_bpr_wraith(int Ind) {
 	case CLASS_DRUID:
 		if (p_ptr->num_blow == 1) attr = TERM_YELLOW;
 		break;
-	case CLASS_MAGE:
+	case CLASS_SPECIALIST:
 	case CLASS_ARCHER:
 		break;
 	}
@@ -1504,7 +1505,9 @@ void calc_mana(int Ind) {
 	/* Determine the weight allowance */
 	//max_wgt = 200 + get_skill_scale(p_ptr, SKILL_COMBAT, 250); break;
 	switch (p_ptr->pclass) {
-	case CLASS_MAGE: max_wgt = 150 + get_skill_scale(p_ptr, SKILL_COMBAT, 150); break;
+	case CLASS_JEDI:
+	case CLASS_SITH: max_wgt = 230 + get_skill_scale(p_ptr, SKILL_COMBAT, 150); break;
+	case CLASS_SPECIALIST: max_wgt = 180 + get_skill_scale(p_ptr, SKILL_COMBAT, 150); break;
 	case CLASS_RANGER: max_wgt = 240 + get_skill_scale(p_ptr, SKILL_COMBAT, 150); break;
 #ifdef ENABLE_CPRIEST
 	case CLASS_CPRIEST:
@@ -2899,7 +2902,9 @@ int calc_blows_obj(int Ind, object_type *o_ptr) {
 	switch (p_ptr->pclass) {
 		case CLASS_ADVENTURER: num = 4; wgt = 35; mul = 4; break;//wgt=35, but MA is too easy in comparison. //was num = 5; ; mul = 6
 		case CLASS_WARRIOR: num = 6; wgt = 30; mul = 5; break;
-		case CLASS_MAGE: num = 1; wgt = 40; mul = 2; break; //was num = 3; ;
+		case CLASS_JEDI: num = 5; wgt = 35; mul = 4; break;
+		case CLASS_SITH: num = 5; wgt = 35; mul = 5; break;
+		case CLASS_SPECIALIST: num = 2; wgt = 35; mul = 3; break;
 #ifdef ENABLE_CPRIEST
 		case CLASS_CPRIEST:
 #endif
@@ -5893,7 +5898,8 @@ void calc_boni(int Ind) {
 		case CLASS_CPRIEST:
 #endif
 		case CLASS_PRIEST: p_ptr->shield_deflect = (p_ptr->shield_deflect * 4 + 2) / 6; break;
-		case CLASS_MAGE: p_ptr->shield_deflect = (p_ptr->shield_deflect * 2 + 4) / 6; break;
+		case CLASS_JEDI: case CLASS_SITH: case CLASS_SPECIALIST:
+			p_ptr->shield_deflect = (p_ptr->shield_deflect * 3 + 3) / 6; break;
 		case CLASS_ARCHER: p_ptr->shield_deflect = (p_ptr->shield_deflect * 4 + 2) / 6; break;
 		case CLASS_ROGUE: p_ptr->shield_deflect = (p_ptr->shield_deflect * 4 + 2) / 6; break;
 		case CLASS_MIMIC: p_ptr->shield_deflect = (p_ptr->shield_deflect * 5 + 1) / 6; break;
@@ -5972,7 +5978,8 @@ void calc_boni(int Ind) {
 		case CLASS_CPRIEST:
  #endif
 		case CLASS_PRIEST: p_ptr->weapon_parry = (p_ptr->weapon_parry * 4 + 2) / 6; break;
-		case CLASS_MAGE: p_ptr->weapon_parry = (p_ptr->weapon_parry * 2 + 4) / 6; break;
+		case CLASS_JEDI: case CLASS_SITH: p_ptr->weapon_parry = p_ptr->weapon_parry; break;
+		case CLASS_SPECIALIST: p_ptr->weapon_parry = (p_ptr->weapon_parry * 3 + 3) / 6; break;
 		case CLASS_ARCHER: p_ptr->weapon_parry = (p_ptr->weapon_parry * 4 + 2) / 6; break;
 		case CLASS_ROGUE: p_ptr->weapon_parry = p_ptr->weapon_parry; break;
 		case CLASS_MIMIC: p_ptr->weapon_parry = (p_ptr->weapon_parry * 5 + 1) / 6; break;

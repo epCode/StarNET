@@ -1147,7 +1147,9 @@ static void get_money(int Ind, s16b free_points) {
     Example events concerned: Highly Kurzel's adventure modules, but to some minor extent also Ironman Deep Dive Challenge.*/
 	switch (p_ptr->pclass) {
 	/* get starter books */
-	case CLASS_MAGE:	p_ptr->au += 0; break;
+	case CLASS_JEDI:	p_ptr->au += 0; break;
+	case CLASS_SITH:	p_ptr->au += 0; break;
+	case CLASS_SPECIALIST:	p_ptr->au += 150; break; /* needs something to stay alive with */
  #ifdef ENABLE_CPRIEST
 	case CLASS_CPRIEST:	//cannot happen here
  #endif
@@ -3042,27 +3044,18 @@ void disable_specific_warnings(player_type *p_ptr) {
 		return;
 	}
 
-	if (p_ptr->pclass == CLASS_ARCHER ||
-	    p_ptr->pclass == CLASS_ADVENTURER ||
-	    p_ptr->pclass == CLASS_SHAMAN ||
-	    p_ptr->pclass == CLASS_MAGE) {
+	if (p_ptr->pclass == CLASS_GUNSLINGER ||
+	    p_ptr->pclass == CLASS_SPECIALIST ||
+	    p_ptr->pclass == CLASS_ADVENTURER) {
 		p_ptr->warning_autoret = 99;
-	}
-
-	if (p_ptr->pclass == CLASS_ARCHER ||
-	    p_ptr->pclass == CLASS_ADVENTURER || p_ptr->pclass == CLASS_DRUID ||
-	    p_ptr->pclass == CLASS_MAGE || p_ptr->pclass == CLASS_SHAMAN) {
 		p_ptr->warning_wield = 1;
 	}
 
 	/* classes that may go without using any [ranged] weapons don't need a wield-warning */
-	if (p_ptr->pclass == CLASS_ADVENTURER ||
-	    p_ptr->pclass == CLASS_DRUID ||
-	    p_ptr->pclass == CLASS_SHAMAN ||
-	    p_ptr->pclass == CLASS_MAGE)
+	if (p_ptr->pclass == CLASS_ADVENTURER)
 		p_ptr->warning_wield_combat = 1;
 
-	if (p_ptr->pclass == CLASS_MAGE ||
+	if (p_ptr->pclass == CLASS_SPECIALIST ||
 	    //p_ptr->pclass == CLASS_RUNEMASTER ||
 	    p_ptr->pclass == CLASS_ARCHER) {
 		p_ptr->warning_bpr = 1;

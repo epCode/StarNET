@@ -4275,7 +4275,8 @@ static void display_weapon_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f
  #endif
 		case CLASS_RANGER:
 		case CLASS_ROGUE:
-		case CLASS_MINDCRAFTER:
+		case CLASS_JEDI:
+		case CLASS_SITH:
 			if (p_ptr->num_blow == 1) attr = TERM_ORANGE;
 			else if (p_ptr->num_blow == 2) attr = TERM_YELLOW;
 			break;
@@ -4289,7 +4290,7 @@ static void display_weapon_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f
 		case CLASS_DRUID:
 			if (p_ptr->num_blow == 1) attr = TERM_YELLOW;
 			break;
-		case CLASS_MAGE:
+		case CLASS_SPECIALIST:
 		case CLASS_ARCHER:
 			break;
 		}
