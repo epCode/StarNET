@@ -8067,6 +8067,16 @@ static void refresh_dungeon_flags(struct dungeon_type *d_ptr) {
 	d_ptr->flags2 |= t_ptr->flags2;
 	d_ptr->flags3 |= t_ptr->flags3;
 }
+void refresh_all_dungeon_flags(void) {
+	int x, y;
+
+	for (y = 0; y < MAX_WILD_Y; y++) {
+		for (x = 0; x < MAX_WILD_X; x++) {
+			if (wild_info[y][x].flags & WILD_F_UP) refresh_dungeon_flags(wild_info[y][x].tower);
+			if (wild_info[y][x].flags & WILD_F_DOWN) refresh_dungeon_flags(wild_info[y][x].dungeon);
+		}
+	}
+}
 
 void reindex_dungeons() {
 # ifdef DUNGEON_VISIT_BONUS_DEPTHRANGE
@@ -8083,7 +8093,6 @@ void reindex_dungeons() {
 			w_ptr = &wild_info[y][x];
 			if (w_ptr->flags & WILD_F_UP) {
 				d_ptr = w_ptr->tower;
-				refresh_dungeon_flags(d_ptr);
 				d_ptr->id = ++dungeon_id_max;
 
 				dungeon_visit_frequency[dungeon_id_max] = 0;
@@ -8099,7 +8108,6 @@ void reindex_dungeons() {
 			}
 			if (w_ptr->flags & WILD_F_DOWN) {
 				d_ptr = w_ptr->dungeon;
-				refresh_dungeon_flags(d_ptr);
 				d_ptr->id = ++dungeon_id_max;
 
 				dungeon_visit_frequency[dungeon_id_max] = 0;

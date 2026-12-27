@@ -4384,6 +4384,7 @@ void new_rd_wild() {
 			}
 		}
 	}
+	refresh_all_dungeon_flags();
 #ifdef DUNGEON_VISIT_BONUS
 	if (dungeons != dungeon_id_max) {
 		s_printf("Mismatch: Found %d dungeons and %d dungeon ids -> reindexing:\n", dungeons, dungeon_id_max);

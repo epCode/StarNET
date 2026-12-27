@@ -2166,6 +2166,7 @@ extern void toggle_afk(int Ind, char *msg);
 extern void player_talk(int Ind, char *msg);
 extern bool is_a_vowel(int ch);
 extern bool takes_an(cptr s);
+extern void refresh_all_dungeon_flags(void);
 extern cptr num_an(int n);
 extern char *wpos_format(int Ind, worldpos *wpos);
 extern char *wpos_format_compact(int Ind, worldpos *wpos);
