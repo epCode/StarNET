@@ -60,3 +60,4 @@ lib/user/*-victory_*
 build.log
 server.log
 client.log
+lib/user/*.tmp

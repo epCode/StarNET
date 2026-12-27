@@ -13,6 +13,7 @@ build() {
 	elif command -v gcc >/dev/null 2>&1; then CC=gcc
 	else echo "There is no C compiler. See README.md for what to install."; exit 1; fi
 	echo "Building StarNET. This takes a minute or two..."
+	find src -name '*.o' -exec rm -f {} +
 	J=$(nproc 2>/dev/null || echo 2)
 	if (cd src && make -j"$J" CC=$CC starnet && make -j"$J" CC=$CC starnet.server) > build.log 2>&1; then
 		cp src/starnet src/starnet.server . && echo "Done."
@@ -50,7 +51,8 @@ case "$1" in
 build) build; exit 0 ;;
 esac
 
-[ -x starnet ] && [ -x starnet.server ] || build
+# Build the first time, and again when the source is newer than the game
+if [ ! -x starnet ] || [ ! -x starnet.server ] || [ -n "$(find src -name '*.[ch]' ! -name 'w_*.c' -newer starnet.server 2>/dev/null | head -n 1)" ]; then build; fi
 
 case "$1" in
 server)

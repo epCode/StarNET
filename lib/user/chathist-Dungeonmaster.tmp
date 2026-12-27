@@ -1,6 +1,0 @@
-/lua pern_dofile(0, "zz.lua")
-/lua go("Tarrin",32,32,-1)
-/lua lite("Tarrin")
-/lua spawn("Tarrin",31)
-/lua go("Nomira",32,32,-2)
-/lua lite("Nomira")

@@ -4412,11 +4412,11 @@ bool ask_for_bigmap_generic(void) {
 	bool ok;
 
 	Term_clear();
-	Term_putstr(8, 3, -1, TERM_ORANGE, "Do you want \377Gdouble window size\377o aka 'big_map' option?");
-	Term_putstr(8, 5, -1, TERM_YELLOW, "It is recommended to do this on desktops and normal laptops");
-	Term_putstr(8, 6, -1, TERM_YELLOW, "but it may not fit on small netbook screens. You can change");
+	Term_putstr(8, 3, -1, TERM_ORANGE, "Do you want a \377Gtaller map\377o window?");
+	Term_putstr(8, 5, -1, TERM_YELLOW, "You see twice as much of the map, but the window becomes about");
+	Term_putstr(8, 6, -1, TERM_YELLOW, "970 pixels high and covers the message window. You can change");
 	Term_putstr(8, 7, -1, TERM_YELLOW, "this later in-game, in the options menu by pressing \377o= b\377y .");
-	Term_putstr(8, 9, -1, TERM_ORANGE, "Press '\377Gy\377o' to double the screen size now, '\377Rn\377o' to not enable.");
+	Term_putstr(8, 9, -1, TERM_ORANGE, "Press '\377Gy\377o' for the taller map, or '\377Rn\377o' for the normal one.");
 
 	while (TRUE) {
 		ch = inkey();
