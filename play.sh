@@ -57,7 +57,7 @@ if [ ! -x starnet ] || [ ! -x starnet.server ] || [ -n "$(find src -name '*.[ch]
 case "$1" in
 server)
 	start_server
-	trap 'stop_server; exit 0' INT TERM
+	trap 'stop_server; exit 0' INT TERM HUP
 	echo "The server is running on port 18348. Press Ctrl+C to stop it."
 	wait "$PID"
 	;;
@@ -65,7 +65,7 @@ server)
 	OPT=
 	[ "$1" = text ] && OPT=-c
 	if pgrep -x starnet.server >/dev/null 2>&1; then PID=
-	else start_server; trap 'stop_server; exit 0' INT TERM; fi
+	else start_server; trap 'stop_server; exit 0' INT TERM HUP; fi
 	./starnet $OPT -p18348 localhost 2> client.log
 	stop_server
 	;;

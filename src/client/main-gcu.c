@@ -369,7 +369,8 @@ static void keymap_game_prepare(void) {
 	/* Force "Ctrl-Z" to suspend */
 	game_termios.c_cc[VSUSP] = (char)26;
 
-	/* Hack -- Leave "VSTART/VSTOP" alone */
+	/* CTRL+Q and CTRL+S are game commands, not flow control */
+	game_termios.c_iflag &= ~IXON;
 
 	/* Disable the standard control characters */
 	game_termios.c_cc[VQUIT] = (char)-1;
