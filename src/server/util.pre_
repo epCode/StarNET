@@ -1,0 +1,831 @@
+/* register server type for #if..#else..#endif structures with 'preproc' */
+#parse "../config.h"
+#parse "../common/defines-local.h"
+#parse "../common/defines-features.h"
+
+/* specific includes for util.pre file */
+
+/* ---------------- #include '../common/defines-util.h' ---------------- */
+/* $Id$ */
+/* File: defines-util.h */
+
+/* Purpose: global constants and macro definitions for util.pre lua file */
+
+
+/*
+* Bit flags for the "c_get_item" function
+*/
+#define USE_EQUIP	0x0001	/* Allow equip items */
+#define USE_INVEN	0x0002	/* Allow inven items */
+#ifdef ENABLE_SUBINVEN
+#define USE_SUBINVEN	0x1000	/* Allow subinventory items */
+#endif
+#ifdef ENABLE_SUBINVEN
+#define EXCLUDE_SUBINVEN	0x4000	/* For selecting a subinventory container - forbid selecting items INSIDE subinventory, as there cannot be subinventory within subinventory. */
+#endif
+#define CAPS_ALT		0x8000	/* Capital letters invoke alternative function instead */
+
+#define BASE_PALETTE_SIZE 16	/* Basic palette size, of non-animated colours (TERM_MULTI being the first animated one) */
+#ifdef EXTENDED_COLOURS_PALANIM
+#define CLIENT_PALETTE_SIZE (BASE_PALETTE_SIZE * 2)
+#else
+#define CLIENT_PALETTE_SIZE BASE_PALETTE_SIZE
+#endif
+
+#define TERM_DARK	0	/* 'd' */	/* 0,0,0 */
+#define TERM_WHITE	1	/* 'w' */	/* 4,4,4 */
+#define TERM_SLATE	2	/* 's' */	/* 2,2,2 */
+#define TERM_ORANGE	3	/* 'o' */	/* 4,2,0 */
+#define TERM_RED	4	/* 'r' */	/* 3,0,0 */
+#define TERM_GREEN	5	/* 'g' */	/* 0,2,1 */
+#define TERM_BLUE	6	/* 'b' */	/* 0,0,4 */
+#define TERM_UMBER	7	/* 'u' */	/* 2,1,0 */
+#define TERM_L_DARK	8	/* 'D' */	/* 1,1,1 */
+#define TERM_L_WHITE	9	/* 'W' */	/* 3,3,3 */
+#define TERM_VIOLET	10	/* 'v' */	/* 4,0,4 */
+#define TERM_YELLOW	11	/* 'y' */	/* 4,4,0 */
+#define TERM_L_RED	12	/* 'R' */	/* 4,0,0 */
+#define TERM_L_GREEN	13	/* 'G' */	/* 0,4,0 */
+#define TERM_L_BLUE	14	/* 'B' */	/* 0,4,4 */
+#define TERM_L_UMBER	15	/* 'U' */	/* 3,2,1 */
+
+/* Non encoded shimmer attributes */
+#define TERM_MULTI	16	/* all the main colours */
+#define TERM_POIS	17	/* I Love this ;) */
+#define TERM_FIRE	18	/* fireball */
+#define TERM_COLD	19	/* cold */
+#define TERM_ACID	20	/* acid, similar to darkness */
+#define TERM_ELEC	21	/* elec */
+#define TERM_CONF	22	/* umber/lumber */
+#define TERM_SOUN	23	/* similar to lite */
+#define TERM_SHAR	24	/* umber/slate */
+#define TERM_LITE	25	/* similar to sound */
+#define TERM_DARKNESS	26	/* similar to acid */
+
+#define TERM_SHIELDM	27	/* mana shield */
+#define TERM_SHIELDI	28	/* invulnerability */
+
+#ifdef EXTENDED_TERM_COLOURS
+#define TERM_CURSE	29
+#define TERM_ANNI	30
+#endif
+
+#define TERM_HALF	31	/* only the brighter colours */
+
+#ifdef EXTENDED_TERM_COLOURS
+#define TERM_OLD_BNW	0x20	/* 32: black & white MASK, for admin wizards */
+#define TERM_OLD_PVP	0x40	/* 64: black & red MASK, for active PvP-hostility (or stormbringer) */
+
+#define TERM_PSI	32
+#define TERM_NEXU	33
+#define TERM_NETH	34
+#define TERM_DISE	35
+#define TERM_INER	36
+#define TERM_FORC	37
+#define TERM_GRAV	38
+#define TERM_TIME	39
+#define TERM_METEOR	40
+#define TERM_MANA	41
+#define TERM_DISI	42
+#define TERM_WATE	43
+#define TERM_ICE	44
+#define TERM_PLAS	45
+#define TERM_DETO	46
+#define TERM_NUKE	47
+#define TERM_UNBREATH	48
+#define TERM_HOLYORB	49
+#define TERM_HOLYFIRE	50
+#define TERM_HELLFIRE	51
+#define TERM_THUNDER	52
+
+#define TERM_LAMP	53
+#define TERM_LAMP_DARK	54
+
+#define TERM_EMBER	55
+
+#ifdef ATMOSPHERIC_INTRO
+#define TERM_FIRETHIN	56
+#endif
+
+#define TERM_STARLITE	57
+#define TERM_HAVOC	58
+
+#define TERM_SELECTOR	59
+#define TERM_SMOOTHPAL	60
+#define TERM_SEL_RED	61
+#define TERM_SEL_BLUE	62
+#define TERM_SRCLITE	63
+
+#ifdef EXTENDED_COLOURS_PALANIM
+#define TERMA_OFFSET	64
+/* Clones of the 16 default colours, aka 'really used' colours (non-compounds), for palette animation. */
+#define TERMA_DARK	64
+#define TERMA_WHITE	65
+#define TERMA_SLATE	66
+#define TERMA_ORANGE	67
+#define TERMA_RED	68
+#define TERMA_GREEN	69
+#define TERMA_BLUE	70
+#define TERMA_UMBER	71
+#define TERMA_L_DARK	72
+#define TERMA_L_WHITE	73
+#define TERMA_VIOLET	74
+#define TERMA_YELLOW	75
+#define TERMA_L_RED	76
+#define TERMA_L_GREEN	77
+#define TERMA_L_BLUE	78
+#define TERMA_L_UMBER	79
+
+// EXTENDED_BG_COLOURS reserves 80..86
+
+/* Space-time-animated colours ^^ */
+#define TERM_ANIM_WATER_EAST 87
+#define TERM_ANIM_WATER_WEST 88
+#define TERM_ANIM_WATER_NORTH 89
+#define TERM_ANIM_WATER_SOUTH 90
+#define TERM_ANIM_LAVA_EAST 91
+#define TERM_ANIM_LAVA_WEST 92
+#define TERM_ANIM_LAVA_NORTH 93
+#define TERM_ANIM_LAVA_SOUTH 94
+
+/* Problem: Not enough colours! So we need to change these masks to actual colours. */
+#define TERM_BNW	120	/* black & white, for admin wizards and pandas */
+#define TERM_BNWM	121	/* black & white + holyfire, for martyr */
+#define TERM_BNWSR	122	/* black & white + blue, for shadow running */
+#define TERM_BNWKS	123	/* black & white + psi, for kinetic shield */
+#define TERM_BNWKS2	124	/* black & white + orange, for kinetic shield running out */
+#define TERM_PVPBB	125	/* black/slate/yellow, for bloodbond */
+#define TERM_PVP	126	/* black/yellow/red, for active PvP-hostility (or stormbringer) */
+#define TERM_RESERVED	127	/* since 0xFF is reserved for RLE and 0x80 is for hilite_player, we need to reserve this colour too, so it won't get combined with 0x80 ever. */
+/* For comeback of hilite_player in 4.7.3: */
+#define TERM_HILITE_PLAYER	0x80	/* 128 */
+/* ..for compatibility with old clients: */
+#define TERM_OLD2_BNW	0x40	/* 64: black & white MASK, for admin wizards */
+#define TERM_OLD2_PVP	0x80	/* 128: black & red MASK, for active PvP-hostility (or stormbringer) */
+/* ..for more backward compatibility: */
+#define TERM_OLD3_BNW		248	/* black & white, for admin wizards and pandas */
+#define TERM_OLD3_BNWM	249	/* black & white + holyfire, for martyr */
+#define TERM_OLD3_BNWSR	250	/* black & white + blue, for shadow running */
+#define TERM_OLD3_BNWKS	251	/* black & white + psi, for kinetic shield */
+#define TERM_OLD3_BNWKS2	252	/* black & white + orange, for kinetic shield running out */
+#define TERM_OLD3_PVPBB	253	/* black/slate/yellow, for bloodbond */
+#define TERM_OLD3_PVP		254	/* black/yellow/red, for active PvP-hostility (or stormbringer) */
+/* Note: 0xFF (255) is reserved for RLE, see Send_line_info(). */
+#define TERM_RESERVED_RLE	255
+#else
+#define TERM_BNW	0x40	/* 64: black & white MASK, for admin wizards */
+#define TERM_PVP	0x80	/* 128: black & red MASK, for active PvP-hostility (or stormbringer) */
+#endif
+#else
+#define TERM_BNW	0x20	/* 32: black & white MASK, for admin wizards */
+#define TERM_PVP	0x40	/* 64: black & red MASK, for active PvP-hostility (or stormbringer) */
+/* Reserved attr values - do not exceed */
+#define TERM_RESERVED	0x80	/* 128 */
+#endif
+#ifdef EXTENDED_BG_COLOURS
+#define TERMX_START	80
+#define TERMX_AMT	7
+#define TERMX_BLUE	80
+#define TERMX_GREEN	81
+#define TERMX_RED	82
+#define TERMX_YELLOW	83
+#define TERMX_GREY	84
+#define TERMX_WHITE	85
+#define TERMX_PURPLE	86
+#endif
+
+
+/* Hooks, scripts  (currently not accessed from LUA actually) */
+#define HOOK_MONSTER_DEATH      0
+#define HOOK_OPEN               1
+#define HOOK_GEN_QUEST          2
+#define HOOK_END_TURN           3
+#define HOOK_FEELING            4
+#define HOOK_NEW_MONSTER        5
+#define HOOK_GEN_LEVEL          6
+#define HOOK_BUILD_ROOM1        7
+#define HOOK_NEW_LEVEL          8
+#define HOOK_QUEST_FINISH       9
+#define HOOK_QUEST_FAIL         10
+#define HOOK_GIVE               11
+#define HOOK_CHAR_DUMP          12
+#define HOOK_INIT_QUEST         13
+#define HOOK_WILD_GEN           14
+#define HOOK_DROP               15
+#define HOOK_IDENTIFY           16
+#define HOOK_MOVE               17
+#define HOOK_STAIR              18
+#define HOOK_MONSTER_AI         19
+#define HOOK_PLAYER_LEVEL       20
+#define HOOK_WIELD              21
+#define HOOK_INIT               22
+#define HOOK_QUAFF              23
+#define HOOK_AIM                24
+#define HOOK_USE                25
+#define HOOK_ACTIVATE           26
+#define HOOK_ZAP                27
+#define HOOK_READ               28
+#define HOOK_CALC_BONUS         29
+#define HOOK_PLAYER_FLAGS       30
+#define HOOK_KEYPRESS           31
+#define HOOK_CHAT               32
+#define HOOK_MON_SPEAK          33
+#define HOOK_MKEY               34
+#define HOOK_BIRTH_OBJECTS      35
+#define HOOK_ACTIVATE_DESC      36
+#define HOOK_INIT_GAME          37
+#define HOOK_ACTIVATE_POWER     38
+#define HOOK_ITEM_NAME          39
+#define HOOK_SAVE_GAME          40
+#define HOOK_LOAD_GAME          41
+#define HOOK_LEVEL_REGEN        42
+#define HOOK_LEVEL_END_GEN      43
+#define HOOK_BUILDING_ACTION    44
+#define HOOK_PROCESS_WORLD      45
+#define HOOK_WIELD_SLOT         46
+#define HOOK_STORE_STOCK        47
+#define HOOK_STORE_BUY          48
+#define HOOK_GEN_LEVEL_BEGIN    49
+#define HOOK_GET                50
+#define HOOK_NPCTEST            51
+#define MAX_HOOKS               52
+
+/*
+* Bit flags for the "project()" function
+* Allowing LUA to call project() - Kurzel
+*/
+#define PROJECT_JUMP	0x00000001U	/* Jump directly to the target location (this is a hack) */
+#define PROJECT_BEAM	0x00000002U	/* Work as a beam weapon (affect every grid passed through) */
+#define PROJECT_THRU	0x00000004U	/* Continue "through" the target (used for "bolts"/"beams") */
+#define PROJECT_STOP	0x00000008U	/* Stop as soon as we hit a monster (used for "bolts") */
+
+#define PROJECT_GRID	0x00000010U	/* Affect each grid in the "blast area" in some way */
+#define PROJECT_ITEM	0x00000020U	/* Affect each object in the "blast area" in some way */
+#define PROJECT_KILL	0x00000040U	/* Affect each monster in the "blast area" in some way */
+#define PROJECT_HIDE	0x00000080U	/* Hack -- disable "visual" feedback from projection */
+
+#define PROJECT_STAY	0x00000100U	/* Create an 'effect' on the grid (cloud/wall/special fx) */
+#define PROJECT_SELF	0x00000200U	/* Affect the projector too */
+#define PROJECT_DUMY	0x00000400U	/* Don't affect anything or anybody (just visual fx, used for EFF_FIREWORKS etc.) */
+#define PROJECT_GRAV	0x00000800U	/* Affected by gravity ie running along the ground. Example: Fire Wall. (Will hence stop at FEAT_DARK_PIT) */
+
+#define PROJECT_PLAY	0x00001000U	/* Affect friendly players too, including the projector. (for GF_HEALINGCLOUD) */
+#define PROJECT_NORF	0x00002000U	/* cannot be deflected by REFLECT monster flag */
+#define PROJECT_FULL	0x00004000U	/* Deal full damage over radius spread (May dehack many things with this! - Kurzel) */
+#define PROJECT_EVSG	0x00008000U	/* 'Entity vs Grid': It's a bolt spell that can hit EITHER mon/py OR floor/item. */
+
+#define PROJECT_NODO	0x00010000U	/* cannot be dodged (basically used in the same places as NORF) */
+#define PROJECT_LODF	0x00020000U	/* can not often be deflected by shield-blocking. */
+#define PROJECT_NODF	0x00040000U	/* cannot be deflected by shield-blocking at all. */
+#define PROJECT_RNAF	0x00080000U	/* has no adverse effects if resisted (added for time runecraft on high-elven characters) */
+
+#define PROJECT_STAR	0x00100000U	/* Cast 8 rays and hit the central grid at target location. - Kurzel */
+#define PROJECT_TRAP	0x00200000U	/* Caused by a set-up incident, added for blast charges (ENABLE_DEMOLITIONIST) to allow larger GF_DETONATION radius */
+
+/* Allowing LUA to call project() - Kurzel */
+/* special 'projector' types, used in project(). */
+#define PROJECTOR_UNUSUAL	-1000
+#define PROJECTOR_TRAP		-1001
+#define PROJECTOR_POTION	-1002
+#define PROJECTOR_TERRAIN	-1003
+#define PROJECTOR_MON_TRAP	-1004
+#define PROJECTOR_EFFECT	-1005
+#define PROJECTOR_PLAYER	-1006
+#define PROJECTOR_RUNE		-1007
+/* ------------ end of #include ' "../common/defines-util.h'. ------------ */
+
+
+
+/* $Id$ */
+
+/* added this for consistency in some (unrelated) header-inclusion, it IS a server file, isn't it? */
+$#define SERVER
+
+$#include "angband.h"
+
+#define TRUE
+#define FALSE
+
+typedef char* cptr;
+typedef int errr;
+typedef unsigned char bool; /* TODO: Comment this out, to enable C99 _Bool */
+typedef unsigned char byte;
+typedef signed short s16b;
+typedef unsigned short u16b;
+typedef signed int s32b;
+typedef unsigned int u32b;
+
+
+struct hash_entry
+{
+int id;				/* The character ID */
+u32b account;			/* account id */
+cptr name;			/* Player name */
+
+/* new in 3.4.2 */
+byte level;			/* Player maximum level */
+/* changed from byte to u16b - mikaelh */
+u16b party;			/* Player party */
+/* 3.5.0 */
+byte guild;			/* Player guild */
+s16b xorder;			/* Extermination order */
+
+time_t laston;			/* Last on time */
+struct hash_entry *next;	/* Next entry in the chain */
+
+/* ..and more that has been added..*/
+};
+
+extern struct hash_entry *lookup_player(int id);
+extern int lookup_player_id(cptr name);
+extern int lookup_player_id_messy(cptr name);
+
+/* probably this shouldn't be here? */
+struct server_opts
+{
+s16b runlevel;		/* Glorified shutdown mode */
+time_t runtime;	 /* Server start time */
+time_t closetime;	/* Server closedown time */
+char * meta_address;
+s16b meta_port;
+
+char * bind_name;
+char * console_password;
+char * admin_wizard;
+char * dungeon_master;
+char * wserver;
+
+char * pass;
+s32b preserve_death_level;
+s32b unique_respawn_time;
+s32b unique_max_respawn_time;
+s32b level_unstatic_chance;
+
+s32b min_unstatic_level;
+s32b retire_timer;
+s32b game_port;
+s32b console_port;
+s32b gw_port;
+
+s32b spell_interfere;
+s32b spell_stack_limit;
+s16b fps;
+bool players_never_expire;
+bool admins_never_expire;
+s16b newbies_cannot_drop;
+s16b running_speed;
+
+s16b anti_scum;
+s16b dun_unusual;
+s16b town_x;
+s16b town_y;
+s16b town_base;
+
+s16b store_turns;
+s16b dun_store_turns;
+s16b book_store_turns_perc;
+char resting_rate;
+char party_xp_boost;
+
+char use_pk_rules;
+char quit_ban_mode;
+char zang_monsters;
+char pern_monsters;
+char cth_monsters;
+
+char joke_monsters;
+char cblue_monsters;
+char vanilla_monsters;
+char pet_monsters;
+bool report_to_meta;
+bool secret_dungeon_master;
+
+bool anti_arts_hoard;
+bool anti_arts_house;
+bool anti_arts_wild;
+bool anti_arts_shop;
+bool anti_arts_pickup;
+bool anti_arts_send;
+bool persistent_artifacts;
+
+bool anti_cheeze_pickup;
+bool anti_cheeze_telekinesis;
+s16b surface_item_removal; /* minutes before items are erased */
+s16b dungeon_item_removal; /* minutes before items are erased */
+s16b death_wild_item_removal; /* minutes before items are erased */
+s16b long_wild_item_removal; /* minutes before items are erased */
+s16b dungeon_shop_chance; /* chance in percent * 10 of generation */
+s16b dungeon_shop_type; /* type of generation (999=random) */
+s16b dungeon_shop_timeout; /* time until it can be generated again */
+
+bool mage_hp_bonus;
+char door_bump_open;
+bool no_ghost;
+int lifes;
+int houses_per_player;
+int castles_per_player;
+bool castles_for_kings;
+int acc_house_limit;
+bool maximize;
+bool kings_etiquette;
+bool fallenkings_etiquette;
+bool strict_etiquette;
+
+bool public_rfe;
+bool auto_purge;
+bool log_u;
+s16b replace_hiscore;	/* new entries replace old entries? rules? */
+s16b unikill_format;	/* format of unique monster kill message */
+char * server_notes;	/* comments to be displayed in meta server */
+bool arts_disabled;	/* May artifacts be created? For maintenance reasons */
+bool winners_find_randarts; /* Total winners cannot find true arts anymore */
+s16b arts_level_req;	/* Do artifacts have normal level reqs, or level 0? */
+bool surface_summoning;	/* May players summon in towns / on the worldmap? Very cheezy! */
+s16b clone_summoning;	/* how many summons are not yet clones, from a summoner? */
+s16b henc_strictness;	/* how easily monster adjust their exp to their highest player encounter */
+s16b bonus_calc_type;	/* how HP are calculated */
+s16b charmode_trading_restrictions; /* how trading between everlasting and non-everlasting players is restricted */
+s16b item_awareness;
+bool worldd_pubchat;
+bool worldd_privchat;
+bool worldd_broadcast;
+bool worldd_lvlup;
+bool worldd_unideath;
+bool worldd_pwin;
+bool worldd_pdeath;
+bool worldd_pjoin;
+bool worldd_pleave;
+bool worldd_plist;
+/*	bool worldd_ircchat; */
+bool worldd_events;
+byte leak_info;
+};
+
+extern s32b turn;
+extern s32b session_turn;
+extern s32b turn_overflow;
+
+#ifdef ARCADE_SERVER
+//extern char tron_speed;
+extern char tron_dark;
+extern char tron_forget;
+extern worldpos arcpos[100];
+#endif
+
+extern server_opts cfg;
+extern s32b player_exp[101];
+
+extern const u32b seed_flavor;		/* Hack -- consistent object colors */
+extern const u32b seed_town;		/* Hack -- consistent town layout */
+extern const u32b seed_wild_extra;	/* Hack -- random additional wilderness features (used in terrain_spot()) */
+
+$extern u32b intMod(u32b a, u32b b);
+$extern u32b intAnd(u32b a, u32b b);
+$extern u32b intOr(u32b a, u32b b);
+$extern u32b intXor(u32b a, u32b b);
+$extern u32b intShiftl(u32b a, u32b b);
+$extern u32b intShiftr(u32b a, u32b b);
+$extern u32b intBitNot(u32b b);
+
+extern u32b intMod @ mod(u32b a, u32b b);
+extern u32b intAnd @ band(u32b a, u32b b);
+extern u32b intOr @ bor(u32b a, u32b b);
+extern u32b intXor @ bxor(u32b a, u32b b);
+extern u32b intShiftl @ bshl(u32b a, u32b b);
+extern u32b intShiftr @ bshr(u32b a, u32b b);
+extern u32b intBitNot @ bnot(u32b b);
+
+extern bool pern_dofile(int Ind, char *file);
+extern int exec_lua(int Ind, char *file);
+extern void cat_script(int Ind, char *name);
+
+extern void msg_print(int Ind, cptr msg);
+extern void msg_broadcast(int Ind, cptr msg);
+extern void msg_print_near(int Ind, cptr msg);
+extern void msg_admins(int Ind, cptr msg);
+
+$static int lua_level_speed(worldpos *wpos) { return level_speed(wpos); }
+static int lua_level_speed@level_speed(worldpos *wpos);
+
+void remote_update_lua(int Ind, cptr file);
+
+/* maintain hooks with LUA, not with server code */
+extern void wipe_hooks(void);
+extern void dump_hooks(void);
+extern hooks_chain* add_hook(int h_idx, cptr script, cptr name);
+
+
+extern s32b dungeon_store_timer;	/* Keeps track of its generation */
+extern s32b dungeon_store2_timer;	/* Keeps track of its generation */
+extern s32b great_pumpkin_timer;	/* Keeps track of its generation (timeout), for HALLOWEEN */
+extern char great_pumpkin_killer1[NAME_LEN];
+extern char great_pumpkin_killer2[NAME_LEN];
+extern s32b great_pumpkin_duration;
+extern s32b santa_claus_timer;
+extern bool night_surface;		/* Is it night outside? */
+extern u16b max_s_idx;
+extern u16b max_r_idx;
+extern u16b max_rur_idx;
+extern u16b max_re_idx;
+extern u16b max_k_idx;
+extern u16b max_v_idx;
+extern u16b max_f_idx;
+extern u16b max_a_idx;
+extern u16b max_e_idx;
+extern u16b max_d_idx;
+extern u16b max_o_idx;
+extern u16b max_m_idx;
+extern u16b max_tr_idx;
+extern u16b max_st_idx;
+extern u16b max_ow_idx;
+extern u16b max_q_idx;
+
+/*
+* The monster race arrays
+*/
+////extern monster_race *r_info;
+//extern monster_race *r_info[0xFFFFF] @ Monsters_real;
+////extern player_type Players[2] @ Players_real;
+
+extern int global_luck;
+extern void lua_intrusion(int Ind, char *problem_diz);
+/* extern char serverStartupTime[40]; */
+extern char *sST;
+/* Watch if someone enters Nether Realm or challenges Morgoth - C. Blue
+Dungeon masters will be paged if they're not AFK or if they have
+'watch' as AFK reason! */
+extern bool watch_morgoth;
+extern bool watch_cp;
+extern bool watch_nr;
+extern bool watch_df;
+extern int regen_boost_stamina;
+
+/* default 'updated_savegame' value for newly created chars [0]
+usually modified by lua (server_startup()) instead of here. */
+extern int updated_savegame_birth;
+/* like 'updated_savegame' is for players, this is for (lua) server state [0]
+usually modified by lua (server_startup()) instead of here. */
+extern int updated_server;
+
+extern unsigned char runtime_server;
+
+/* for lua-controlled/automatically scheduled artifact resets */
+extern int artifact_reset;
+struct artifact_type {
+u16b name;		/* Name (offset) */
+u16b text;		/* Text (offset) */
+byte tval;		/* Artifact type */
+byte sval;		/* Artifact sub type */
+s16b pval;		/* Artifact extra info */
+s16b to_h;		/* Bonus to hit */
+s16b to_d;		/* Bonus to damage */
+s16b to_a;		/* Bonus to armor */
+s16b ac;			/* Base armor */
+byte dd;
+byte ds;	/* Damage when hits */
+s16b weight;	/* Weight */
+s32b cost;		/* Artifact "cost" */
+u32b flags1;	/* Artifact Flags, set 1 */
+u32b flags2;	/* Artifact Flags, set 2 */
+u32b flags3;	/* Artifact Flags, set 3 */
+u32b flags4;	    /* Artifact Flags, set 4 */
+u32b flags5;	    /* Artifact Flags, set 5 */
+u32b flags6;	    /* Artifact Flags, set 6 */
+byte level;		/* Artifact level */
+byte rarity;	/* Artifact rarity */
+byte cur_num;	/* Number created (0 or 1) */
+byte max_num;	/* Unused (should be "1") */
+u32b esp;		       /* ESP flags */
+bool known;		/* Is this artifact already IDed? */
+s32b carrier;
+s32b timeout;
+byte iddc;
+byte winner;
+};
+artifact_type a_info[MAX_A_IDX];
+
+struct monster_race {
+byte cur_num;
+byte max_num;
+
+s32b r_sights;	/* Count sightings of this monster */
+s32b r_deaths;	/* Count deaths from this monster */
+s32b r_tkills;	/* Count monsters killed by all players */
+};
+monster_race r_info[MAX_R_IDX];
+
+/* Stuff for global events */
+/* extern global_event_type global_event[MAX_GLOBAL_EVENTS];   see types.h - C. Blue */
+extern int sector000separation;
+extern int ge_special_sector;
+extern u32b ge_contender_buffer_ID[MAX_CONTENDER_BUFFERS];
+extern int ge_contender_buffer_deed[MAX_ACHIEVEMENT_BUFFERS];
+
+/* The party information */
+struct party_type
+{
+const char *name; /* name[MAX_CHARS]; */
+char owner[NAME_LEN];	/* Owner's name */
+s32b members;		/* Number of people in the party */
+s32b created;		/* Creation (or disband-tion) time */
+u32b cmode;		/* Guild creator's character mode */
+u32b mode;		/* 'Iron Team' or normal party? (C. Blue) */
+s32b experience;	/* For 'Iron Teams': Max experienc of members. */
+u32b flags;		/* Party rules flags */
+s32b iron_trade;	/* For IDDC_IRON_COOP || IRON_IRON_TEAM : */
+};
+party_type parties[MAX_PARTIES];
+struct guild_type
+{
+const char *name; /* [MAX_CHARS]; */
+s32b master;		/* Guildmaster unique player ID */
+s32b members;		/* Number of guild members */
+u32b cmode;		/* Guild creator's character mode */
+u32b flags;		/* Guild rules flags */
+s16b minlev;		/* minimum level to join */
+};
+guild_type guilds[MAX_GUILDS];
+
+/* the four seasons */
+extern void lua_season_change(int s, int force);
+extern void lively_wild(u32b flags);
+extern int season;
+/* for snowfall during WINTER_SEASON mainly */
+extern int weather;
+extern int weather_duration;
+extern byte weather_frequency;
+extern int wind_gust;
+extern int wind_gust_delay;
+/* for CLIENT_SIDE_WEATHER debugging */
+extern int clouds;
+/* (no purpose) */
+extern int max_clouds_seasonal;
+
+/* special seasons */
+extern int season_halloween;
+extern int season_xmas;
+extern int season_newyearseve;
+#ifdef USE_SOUND_2010
+extern void handle_seasonal_music(void);
+#endif
+
+/* for controlling fireworks on NEW_YEARS_EVE */
+extern int fireworks;
+extern int fireworks_delay;
+
+extern int firework_dungeon;
+extern int firework_dungeon_chance;
+
+extern cptr *ANGBAND_DIR;
+
+
+/* timers for special events */
+extern int timer_pvparena1;
+extern int timer_pvparena2;
+extern int timer_falling_star;
+
+/* for fun with client-side weather */
+extern int Send_weather(int ind, int weather_type, int weather_wind, int weather_gen_speed, int weather_intensity, int weather_speed, bool update_clouds, bool revoke_clouds);
+
+/* Allow LUA scripts to restart the server (seasonal events) */
+extern void timed_shutdown(int k, bool terminate);
+extern void geno_towns(void);
+
+#ifdef ENABLE_GO_GAME
+//extern bool go_engine_up;
+extern bool go_game_up;
+extern int go_wait_for_sgf;
+extern u32b go_engine_player_id;
+extern int go_engine_init(void);	/* Starts up the engine */
+extern void go_engine_terminate(void);	/* Terminates the engine */
+extern void go_challenge_cancel(void);	/* Aborts currently running game, if any */
+#endif
+
+extern u16b numtowns;
+extern s32b quark__num;
+
+extern void swear_add(char *word, int level);
+extern char *swear_get_word(int i);
+extern int swear_get_level(int i);
+extern void nonswear_add(char *word, int affix);
+extern char *nonswear_get(int i);
+extern int nonswear_affix_get(int i);
+extern void init_swearing(void);
+extern void lua_swear_list(int Ind, int level);
+extern void lua_nonswear_list(int Ind);
+
+#ifdef IRONDEEPDIVE_MIXED_TYPES
+extern int scan_iddc(void);
+#endif
+
+#ifdef DUNGEON_VISIT_BONUS
+/* 128 = MAX_D_IDX * 2 */
+extern u16b dungeon_visit_frequency[128];
+extern int dungeon_bonus[128];
+extern int dungeon_id_max;
+#endif
+
+bool jails_enabled;
+bool allow_requesting_estate;
+int netherrealm_wpos_x;
+int netherrealm_wpos_y;
+int netherrealm_wpos_z;
+int netherrealm_start;
+int netherrealm_end;
+int valinor_wpos_x;
+int valinor_wpos_y;
+int valinor_wpos_z;
+
+extern void fix_max_depth_towerdungeon(int Ind);
+
+extern int __audio_sfx_max;
+extern int __audio_mus_max;
+
+extern bool allow_similar_names;
+
+extern bool pvp_disabled;
+
+struct monster_type {
+monster_race *r_ptr;		/* Used for special monsters and questors */
+bool special;			/* Does it use a special r_info ? */
+byte pet;			/* Special pet value (not an ID). 0 = not a pet. 1 = is a pet. */
+
+s16b r_idx;			/* Monster race index */
+
+s32b owner;			/* ID of the player owning it (if it is a pet) */
+s32b related;			/* ID of the player who is related to this monster spawn, just for visual/messaging purpose, not gameplay relevant */
+byte related_type;		/* 0 = player/none, 1 = everyone, 2 = party, 3 = guild */
+
+byte fy;			/* Y location on map */
+byte fx;			/* X location on map */
+
+struct worldpos wpos;		/* (6 x s16b) */
+
+s32b exp;			/* Experience of the monster */
+s16b level;			/* Level of the monster */
+
+u16b hold_o_idx;		/* Object being held (if any) */
+
+s16b cdis;			/* Current dis from player */
+s16b closest_player;		/* The player closest to this monster */
+
+u16b clone;			/* clone value */
+u16b clone_summoning;		/* counter to keep track of summoning */
+
+s16b mind;			/* Current action (golems, pets) -- Now also use for new AI_HYBRID (added for Tzeentch) */
+#ifdef RANDUNIS
+u16b ego;			/* Ego monster type */
+s32b name3;			/* Randuni seed, if any */
+#endif
+
+s16b status;			/* Status(friendly, pet, companion, ..) */
+s16b target;			/* Monster target */
+
+byte backstabbed;		/* has this monster been backstabbed from cloaking mode already? prevent exploit */
+
+s16b henc;			/* 'highest_encounter' - my final anti-cheeze strike I hope ;) - C. Blue */
+s16b henc_top;
+
+#ifdef MONSTER_ASTAR
+s32b astar_idx;			/* index in available A* arrays. A* is expensive, so we only provide a couple of instances for a few monsters to use */
+#endif
+
+/* for new quest_info */
+s16b quest;
+s16b questor_idx;
+bool questor;
+byte questor_invincible;	/* further quest_info flags are referred to when required, no need to copy all of them here */
+byte questor_hostile;		/* hostility flags (0x1 = vs py, 0x2 = vs mon) */
+byte questor_target;		/* can get targetted by monsters and stuff..? */
+};
+
+/* For debugging/verifying of available object memory */
+extern s32b o_nxt;
+extern s32b o_max;
+extern s32b o_top;
+extern s32b m_nxt;
+extern s32b m_max;
+extern s32b m_top;
+
+extern object_type o_list[MAX_O_IDX];
+extern monster_type m_list[MAX_M_IDX];
+
+extern void verify_expfact(int Ind, int p);
+extern void loadmap(cptr name, int wx, int wy, int wz, int x, int y);
+extern bool restart_panic;
+extern bool restart_unstatice_bree;
+extern bool restart_unstatice_towns;
+extern bool restart_unstatice_surface;
+extern bool restart_unstatice_dungeons;
+extern u32b sflags0;
+extern u32b sflags1;
+extern u32b sflags2;
+extern u32b sflags3;
+extern u32b sflags_TEMP;
+
+extern int custom_lua_timer_timeout[CUSTOM_LUA_TIMERS];
+extern int custom_lua_timer_parm1[CUSTOM_LUA_TIMERS];
+extern int custom_lua_timer_parm2[CUSTOM_LUA_TIMERS];
+extern int custom_lua_timer_parm3[CUSTOM_LUA_TIMERS];
+extern char *custom_lua_timer_parmstr_get(int i);
+extern void custom_lua_timer_parmstr_set(int i, char *str);
