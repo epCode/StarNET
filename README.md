@@ -57,9 +57,9 @@ they are too big. It uses the same packs as TomeNET:
 
 - If you have TomeNET with sound, copy the contents of its `lib/xtra/sound` and
   `lib/xtra/music` folders into the same folders here.
-- Or get `TomeNET-soundpack.7z` and `TomeNET-musicpack.7z` from
-  <https://www.tomenet.eu>, put them into the StarNET folder, and press `=` and then
-  `I` in the game. This needs the `7z` program.
+- Or download the sound pack and the music pack (.7z files) that TomeNET's makers link
+  in [their forum](https://tomenet.eu/phpBB3/viewtopic.php?p=462), put them into the
+  StarNET folder, and press `=` and then `I` in the game. This needs the `7z` program.
 
 `CTRL+U` opens the volume settings.
 
