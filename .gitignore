@@ -65,3 +65,10 @@ lib/user/*-ghost_*
 
 # Python
 __pycache__/
+
+# Sound and music packs: too big for the repository, and not ours
+lib/xtra/sound/*
+lib/xtra/music/*
+!lib/xtra/sound/sound.cfg.default
+!lib/xtra/sound/credits.txt
+!lib/xtra/music/music.cfg.default

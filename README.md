@@ -50,6 +50,19 @@ install any fonts.
 - Which picture belongs to what is in `lib/user/font-custom-12x24tg.prf` (one file
   for each size).
 
+## Sound and music
+
+StarNET can play sound and music, but the sound files are not part of it, because
+they are too big. It uses the same packs as TomeNET:
+
+- If you have TomeNET with sound, copy the contents of its `lib/xtra/sound` and
+  `lib/xtra/music` folders into the same folders here.
+- Or get `TomeNET-soundpack.7z` and `TomeNET-musicpack.7z` from
+  <https://www.tomenet.eu>, put them into the StarNET folder, and press `=` and then
+  `I` in the game. This needs the `7z` program.
+
+`CTRL+U` opens the volume settings.
+
 ## Play with friends
 
 One person runs `./play.sh server`. The others run `./play.sh ADDRESS`, for

@@ -12283,8 +12283,8 @@ static void do_cmd_options_install_audio_packs(void) {
 		pack_top_folder[0] = 0;
 		passworded = FALSE;
 		/* Scan for official pack file names and for any 'music*.7z' and 'sound*.7z' file names for 3rd party packs */
-		maybe_sound_pack = !strncmp(pack_name, "TomeNET-soundpack", 17) || prefix_case(pack_name, "sound");
-		maybe_music_pack = !strncmp(pack_name, "TomeNET-musicpack", 17) || prefix_case(pack_name, "music");
+		maybe_sound_pack = !strncmp(pack_name, "StarNET-soundpack", 17) || !strncmp(pack_name, "TomeNET-soundpack", 17) || prefix_case(pack_name, "sound");
+		maybe_music_pack = !strncmp(pack_name, "StarNET-musicpack", 17) || !strncmp(pack_name, "TomeNET-musicpack", 17) || prefix_case(pack_name, "music");
 		if (!maybe_sound_pack && !maybe_music_pack) continue;
 
 		/* Test for password protection */
@@ -12434,8 +12434,8 @@ static void do_cmd_options_install_audio_packs(void) {
 		pack_top_folder[0] = 0;
 		passworded = FALSE;
 		/* Scan for official pack file names and for any 'music*.7z' and 'sound*.7z' file names for 3rd party packs */
-		maybe_sound_pack = !strncmp(pack_name, "TomeNET-soundpack", 17) || prefix_case(pack_name, "sound");
-		maybe_music_pack = !strncmp(pack_name, "TomeNET-musicpack", 17) || prefix_case(pack_name, "music");
+		maybe_sound_pack = !strncmp(pack_name, "StarNET-soundpack", 17) || !strncmp(pack_name, "TomeNET-soundpack", 17) || prefix_case(pack_name, "sound");
+		maybe_music_pack = !strncmp(pack_name, "StarNET-musicpack", 17) || !strncmp(pack_name, "TomeNET-musicpack", 17) || prefix_case(pack_name, "music");
 		if (!maybe_sound_pack && !maybe_music_pack) continue;
 
 		/* Test for password protection */
@@ -12550,7 +12550,7 @@ static void do_cmd_options_install_audio_packs(void) {
 #endif
 
 	if (!sound_pack && !music_pack) {
-		Term_putstr(0, 3, -1, TERM_ORANGE, "  No eligible files '\377yStarNET-soundpack*.7z\377o' nor '\377yStarNET-musicpack*.7z\377o'   ");
+		Term_putstr(0, 3, -1, TERM_ORANGE, "  No eligible files '\377yTomeNET-soundpack*.7z\377o' nor '\377yTomeNET-musicpack*.7z\377o'   ");
 		Term_putstr(0, 4, -1, TERM_ORANGE, "  nor alternative 3rd party archive files '\377ysound*\377o' or '\377ymusic*\377o' were   ");
 		Term_putstr(0, 5, -1, TERM_ORANGE, "  found in your StarNET folder. Aborting audio pack installation.     ");
 		Term_putstr(0, 9, -1, TERM_WHITE,  "  Press any key to return to options menu...                          ");
