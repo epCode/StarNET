@@ -3601,7 +3601,7 @@ static void py_attack_player(int Ind, int y, int x, byte old) {
   #ifdef USE_SOUND_2010
 				if (sfx == 0 && p_ptr->sfx_combat) {
 					if (o_ptr->k_idx && is_melee_weapon(o_ptr->tval)
-						sound(Ind, "miss_weapon", "miss", SFX_TYPE_ATTACK, FALSE);
+						sound(Ind, o_ptr->tval == TV_AXE ? "saber_swing" : "miss_weapon", "miss", SFX_TYPE_ATTACK, FALSE);
 					else
 						sound(Ind, "miss", NULL, SFX_TYPE_ATTACK, FALSE);
 				}
@@ -3622,7 +3622,7 @@ static void py_attack_player(int Ind, int y, int x, byte old) {
  #ifdef USE_SOUND_2010
 				if (sfx == 0 && p_ptr->sfx_combat) {
 					if (o_ptr->k_idx && is_melee_weapon(o_ptr->tval))
-						sound(Ind, "miss_weapon", "miss", SFX_TYPE_ATTACK, FALSE);
+						sound(Ind, o_ptr->tval == TV_AXE ? "saber_swing" : "miss_weapon", "miss", SFX_TYPE_ATTACK, FALSE);
 					else
 						sound(Ind, "miss", NULL, SFX_TYPE_ATTACK, FALSE);
 				}
@@ -3672,7 +3672,7 @@ static void py_attack_player(int Ind, int y, int x, byte old) {
 					}
  #ifdef USE_SOUND_2010
 					if (sfx == 0 && p_ptr->sfx_defense)
-						sound(Ind, "parry_weapon", "parry", SFX_TYPE_ATTACK, FALSE);
+						sound(Ind, o_ptr->tval == TV_AXE ? "saber_clash" : "parry_weapon", "parry", SFX_TYPE_ATTACK, FALSE);
  #endif
 					continue;
 				}
@@ -3691,7 +3691,7 @@ static void py_attack_player(int Ind, int y, int x, byte old) {
 					case TV_BLUNT:	if (o_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 							else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 							break;
-					case TV_AXE: sound(Ind, "hit_axe", "hit_weapon", SFX_TYPE_ATTACK, FALSE); break;
+					case TV_AXE: sound(Ind, "saber_hit", "hit_axe", SFX_TYPE_ATTACK, FALSE); break;
 					case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_ATTACK, FALSE); break;
  #ifdef EQUIPPABLE_DIGGERS
 					case TV_DIGGING:
@@ -4126,7 +4126,7 @@ static void py_attack_player(int Ind, int y, int x, byte old) {
 						case TV_BLUNT:	if (o_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 								else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 								break;
-						case TV_AXE: sound(Ind, "hit_axe", "hit_weapon", SFX_TYPE_ATTACK, FALSE); break;
+						case TV_AXE: sound(Ind, "saber_hit", "hit_axe", SFX_TYPE_ATTACK, FALSE); break;
 						case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_ATTACK, FALSE); break;
  #ifdef EQUIPPABLE_DIGGERS
 						case TV_DIGGING:
@@ -4417,7 +4417,7 @@ static void py_attack_player(int Ind, int y, int x, byte old) {
 #ifdef USE_SOUND_2010
 			if (sfx == 0 && p_ptr->sfx_combat) {
 				if (o_ptr->k_idx && is_melee_weapon(o_ptr->tval))
-					sound(Ind, "miss_weapon", "miss", SFX_TYPE_ATTACK, FALSE);
+					sound(Ind, o_ptr->tval == TV_AXE ? "saber_swing" : "miss_weapon", "miss", SFX_TYPE_ATTACK, FALSE);
 				else
 					sound(Ind, "miss", NULL, SFX_TYPE_ATTACK, FALSE);
 			}
@@ -4891,7 +4891,7 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 					case TV_BLUNT:	if (o_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 							else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 							break;
-					case TV_AXE: sound(Ind, "hit_axe", "hit_weapon", SFX_TYPE_ATTACK, FALSE); break;
+					case TV_AXE: sound(Ind, "saber_hit", "hit_axe", SFX_TYPE_ATTACK, FALSE); break;
 					case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_ATTACK, FALSE); break;
  #ifdef EQUIPPABLE_DIGGERS
 					case TV_DIGGING:
@@ -5488,7 +5488,7 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 						case TV_BLUNT:	if (o_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 								else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 								break;
-						case TV_AXE: sound(Ind, "hit_axe", "hit_weapon", SFX_TYPE_ATTACK, FALSE); break;
+						case TV_AXE: sound(Ind, "saber_hit", "hit_axe", SFX_TYPE_ATTACK, FALSE); break;
 						case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_ATTACK, FALSE); break;
  #ifdef EQUIPPABLE_DIGGERS
 						case TV_DIGGING:
@@ -5802,14 +5802,14 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 				hit_desc[2] = toupper(hit_desc[2]);
 				msg_print(Ind, hit_desc);
 #ifdef USE_SOUND_2010
-				if (sfx == 0 && p_ptr->sfx_defense) sound(Ind, "parry_weapon", "parry", SFX_TYPE_ATTACK, FALSE);
+				if (sfx == 0 && p_ptr->sfx_defense) sound(Ind, o_ptr->tval == TV_AXE ? "saber_clash" : "parry_weapon", "parry", SFX_TYPE_ATTACK, FALSE);
 #endif
 			} else {
 				msg_format(Ind, "You miss %s.", m_name);
 #ifdef USE_SOUND_2010
 				if (sfx == 0 && p_ptr->sfx_combat) {
 					if (o_ptr->k_idx && is_melee_weapon(o_ptr->tval))
-						sound(Ind, "miss_weapon", "miss", SFX_TYPE_ATTACK, FALSE);
+						sound(Ind, o_ptr->tval == TV_AXE ? "saber_swing" : "miss_weapon", "miss", SFX_TYPE_ATTACK, FALSE);
 					else
 						sound(Ind, "miss", NULL, SFX_TYPE_ATTACK, FALSE);
 				}

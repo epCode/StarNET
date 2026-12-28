@@ -323,6 +323,46 @@ audio_sfx = {
     "animal_toad",
     "animal_wolf",
     "animal_birdofprey",
+
+    --[StarNET: blasters]
+    "gun_pistol",
+    "gun_rifle",
+    "gun_heavy",
+    "gun_sniper",
+    "gun_cycler", --280
+    "gun_scatter",
+    "gun_shock",
+    "gun_bowcaster",
+    "gun_rocket",
+    "gun_disruptor",
+
+    --[StarNET: lightsabers]
+    "saber_on",
+    "saber_off",
+    "saber_swing",
+    "saber_hit",
+    "saber_clash", --290
+    "saber_deflect",
+    "saber_form",
+    "saber_throw",
+
+    --[StarNET: the Force]
+    "force_push",
+    "force_speed",
+    "force_mind",
+    "force_sense",
+    "force_heal",
+    "force_protect",
+    "force_lightning", --300
+    "force_choke",
+    "force_crush",
+    "force_rage",
+    "force_drain",
+
+    --[StarNET: droids]
+    "droid_beep",
+    "droid_voice",
+    "droid_die",
 }
 function get_sound_name(idx)
     if audio_sfx[idx + 1] == nil then return "" end

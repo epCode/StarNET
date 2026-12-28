@@ -7874,13 +7874,13 @@ bool fire_bolt(int Ind, int typ, int dir, int dam, char *attacker) {
 #ifdef USE_SOUND_2010
 	switch (typ) {
 	case GF_SHOT: //hmm, magic or combat sfx for these mimic powers?..
-		if (Players[Ind]->sfx_combat) sound(Ind, "fire_shot", NULL, SFX_TYPE_COMMAND, FALSE);
+		if (Players[Ind]->sfx_combat) sound(Ind, "gun_pistol", "fire_shot", SFX_TYPE_COMMAND, FALSE);
 		break;
 	case GF_ARROW:
-		if (Players[Ind]->sfx_combat) sound(Ind, "fire_arrow", NULL, SFX_TYPE_COMMAND, FALSE);
+		if (Players[Ind]->sfx_combat) sound(Ind, "gun_rifle", "fire_arrow", SFX_TYPE_COMMAND, FALSE);
 		break;
 	case GF_BOLT:
-		if (Players[Ind]->sfx_combat) sound(Ind, "fire_bolt", NULL, SFX_TYPE_COMMAND, FALSE);
+		if (Players[Ind]->sfx_combat) sound(Ind, "gun_sniper", "fire_bolt", SFX_TYPE_COMMAND, FALSE);
 		break;
 	case GF_BOULDER:
 		if (Players[Ind]->sfx_combat) sound(Ind, "throw_boulder", NULL, SFX_TYPE_COMMAND, FALSE);
@@ -7901,13 +7901,13 @@ bool fire_bolt_x(int Ind, int typ, int dir, int dam, char *attacker) {
 #ifdef USE_SOUND_2010
 	switch (typ) {
 	case GF_SHOT: //hmm, magic or combat sfx for these mimic powers?..
-		if (Players[Ind]->sfx_combat) sound(Ind, "fire_shot", NULL, SFX_TYPE_COMMAND, FALSE);
+		if (Players[Ind]->sfx_combat) sound(Ind, "gun_pistol", "fire_shot", SFX_TYPE_COMMAND, FALSE);
 		break;
 	case GF_ARROW:
-		if (Players[Ind]->sfx_combat) sound(Ind, "fire_arrow", NULL, SFX_TYPE_COMMAND, FALSE);
+		if (Players[Ind]->sfx_combat) sound(Ind, "gun_rifle", "fire_arrow", SFX_TYPE_COMMAND, FALSE);
 		break;
 	case GF_BOLT:
-		if (Players[Ind]->sfx_combat) sound(Ind, "fire_bolt", NULL, SFX_TYPE_COMMAND, FALSE);
+		if (Players[Ind]->sfx_combat) sound(Ind, "gun_sniper", "fire_bolt", SFX_TYPE_COMMAND, FALSE);
 		break;
 	case GF_BOULDER:
 		if (Players[Ind]->sfx_combat) sound(Ind, "throw_boulder", NULL, SFX_TYPE_COMMAND, FALSE);

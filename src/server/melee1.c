@@ -1083,6 +1083,10 @@ bool make_attack_melee(int Ind, int m_idx) {
 				if (p_ptr->inventory[INVEN_ARM].k_idx && p_ptr->inventory[INVEN_ARM].tval != TV_SHIELD && magik(50)) /* dual-wield? */
 					slot = INVEN_ARM;
 				msg_format(Ind, "\377%cYou parry %s attack.", COLOUR_PARRY_GOOD, m_name_gen);
+#ifdef USE_SOUND_2010
+				if (p_ptr->sfx_defense && p_ptr->inventory[slot].tval == TV_AXE)
+					sound(Ind, "saber_clash", "parry_weapon", SFX_TYPE_ATTACK, FALSE);
+#endif
 				if (mon_acid + mon_fire) {
 					if (randint(mon_acid + mon_fire) > mon_acid) {
 						if (magik(3)) weapon_takes_damage(Ind, GF_FIRE, slot);

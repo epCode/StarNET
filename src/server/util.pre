@@ -427,6 +427,9 @@ extern void lua_nonswear_list(int Ind);
 
 #ifdef IRONDEEPDIVE_MIXED_TYPES
 extern int scan_iddc(void);
+
+extern void force_sound_begin(int Ind, char *name);
+extern void force_sound_end(int Ind);
 #endif
 
 #ifdef DUNGEON_VISIT_BONUS

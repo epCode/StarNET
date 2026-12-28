@@ -1,0 +1,32 @@
+Where the sounds in this folder come from
+=========================================
+
+All of them are cut, layered and levelled from sounds that their makers released
+under CC0 1.0 (public domain: free to use, change and pass on, no credit needed).
+Thanks anyway!
+
+  Kenney (kenney.nl)      Sci-Fi Sounds, Interface Sounds, Impact Sounds
+
+  From opengameart.org/content/...
+  aquinn                  light-sabre-sounds
+  Umplix                  hovermobile-sfx
+  EZduzziteh              laser-sound-effects
+  rubberduck              50-cc0-sci-fi-sfx, 60-cc0-sci-fi-sfx, 50-cc0-retro-synth-sfx,
+                          80-cc0-creature-sfx, 80-cc0-creture-sfx-2
+  celestialghost8         laser-weapon-burst-fire
+  Robin Lamb              space-shoot-sounds
+  kurt                    gunshots
+  mikeask                 missile-sound
+  qubodup                 sci-fi-aliens-and-cows-pack, energy-drain
+  themightyglider         electric-buzz, simple-fuse-sound
+  BMacZero                electricity-sound-effects-0
+  faxcorp                 electricity-game-sound-pack
+  blacklodgegames         50-free-scifi-soundfx-192khz-64-bit-24576kbps-wav
+  StarNinjas              10-impactshield-blocks
+  bosslevelaudio          wierd-whooshes
+  Timopy                  misc-sfx-pack
+  Zane Little Music       theremin-laser-sfx
+  Cough-E                 robot-voice-pack
+  OwlishMedia             202-more-sound-effects
+  diligentcircle          teleport
+  Nia Mi                  spaceshipsounds

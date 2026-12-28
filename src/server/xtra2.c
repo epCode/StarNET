@@ -11957,6 +11957,10 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 		bool lore = FALSE;
 #endif
 
+#ifdef USE_SOUND_2010
+		droid_noise(m_idx, TRUE);
+#endif
+
 #ifdef ARCADE_SERVER
 		cave_set_feat(&m_ptr->wpos, m_ptr->fy, m_ptr->fx, 172); /* drop "blood"? */
 		if (m_ptr->hp < -1000) {
@@ -12525,6 +12529,9 @@ bool mon_take_hit_mon(int am_idx, int m_idx, int dam, bool *fear, cptr note) {
 
 	/* It is dead now */
 	if (m_ptr->hp < 0) {
+#ifdef USE_SOUND_2010
+		droid_noise(m_idx, TRUE);
+#endif
 		/* Give some experience */
 		//new_exp = ((long)r_ptr->mexp * r_ptr->level) / am_ptr->level;
 		/* Division by zero occurs here when a pet attacks a townie (level 0) - mikaelh */

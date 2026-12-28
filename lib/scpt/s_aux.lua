@@ -799,6 +799,39 @@ end
 -- XXX server only
 -- one question.. why this should be LUA anyway?
 -- because accessing lua table is so badly easier in lua
+-- The sound of a Force power: Each skill has one, and some powers have their own.
+-- (The events are listed in audio.lua, the sound files in lib/xtra/starnet-sounds/sound.cfg.)
+function get_force_sound(s)
+	local own = {
+		["Ignite"] = "saber_on",
+		["Saber Throw"] = "saber_throw",
+		["Force Crush"] = "force_crush",
+		["Mass Crush"] = "force_crush",
+		["Feed on Pain"] = "force_drain",
+		["Drain Life"] = "force_drain",
+		["Tutaminis"] = "force_protect",
+		["Force Wave"] = "force_push",
+		["Force Storm"] = "force_lightning",
+		["Unlimited Power"] = "force_rage",
+	}
+	local skill = {
+		[SCHOOL_TELEKINESIS] = "force_push",
+		[SCHOOL_FORCE_SPEED] = "force_speed",
+		[SCHOOL_MIND_TRICKS] = "force_mind",
+		[SCHOOL_FORCE_SENSE] = "force_sense",
+		[SCHOOL_SABER] = "saber_form",
+		[SCHOOL_HEALING] = "force_heal",
+		[SCHOOL_PROTECTION] = "force_protect",
+		[SCHOOL_LIGHTNING] = "force_lightning",
+		[SCHOOL_CHOKE] = "force_choke",
+		[SCHOOL_RAGE] = "force_rage",
+		[SCHOOL_JEDI_MASTERY] = "force_heal",
+		[SCHOOL_SITH_MASTERY] = "force_rage",
+	}
+
+	return own[spell(s).name] or skill[__spell_school[s][1]] or "cast_bolt"
+end
+
 function cast_school_spell(i, s, s_ptr, no_cost, other)
 	local ply
 
@@ -884,13 +917,17 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 			use = TRUE
 
 			__cur_inven_slot = other.book
+			force_sound_begin(i, get_force_sound(s))
 			if (__spell_spell[s](other) ~= nil) then
 				--correct the situation - we have to do it this way round,
 				--so we were able to deduct MP before actually casting the spell above
 				use = FALSE
 				--and refund the mana
 				adjust_power(i, s, mp_cost)
+				--it didn't happen, so it isn't heard either
+				force_sound_begin(0, "")
 			end
+			force_sound_end(i)
 			__cur_inven_slot = -1
 		else
 			local index, sch

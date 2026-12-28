@@ -52,8 +52,16 @@ install any fonts.
 
 ## Sound and music
 
-StarNET can play sound and music, but the sound files are not part of it, because
-they are too big. It uses the same packs as TomeNET:
+Blasters, lightsabers, the Force, droids, explosions, doors and gadgets have their
+own sounds. They come with the game, in `lib/xtra/starnet-sounds`:
+
+- Press `=` and then `n` to listen to every sound, turn it off or change its volume.
+- To use another sound, put an OGG or WAV file into that folder and write its name
+  into `sound.cfg` there.
+- `credits.txt` says who made them. All of them are public domain (CC0).
+
+The other sounds and the music are not part of StarNET, because they are too big.
+They come from the same packs as TomeNET's:
 
 - If you have TomeNET with sound, copy the contents of its `lib/xtra/sound` and
   `lib/xtra/music` folders into the same folders here.

@@ -10253,6 +10253,14 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 				else msg_print(Ind, "Its attack bounces!");
 			} else msg_print(Ind, "The attack bounces!");
 		}
+#ifdef USE_SOUND_2010
+		if (p_ptr->sfx_defense) {
+			if (p_ptr->inventory[INVEN_WIELD].tval == TV_AXE || p_ptr->inventory[INVEN_ARM].tval == TV_AXE)
+				sound(Ind, "saber_deflect", "block_shield_projectile", SFX_TYPE_ATTACK, FALSE);
+			else
+				sound(Ind, "block_shield_projectile", NULL, SFX_TYPE_ATTACK, FALSE);
+		}
+#endif
 
 		/*if ((who != PROJECTOR_TRAP) && who)  isn't this wrong? */
 		if (who && (who > PROJECTOR_UNUSUAL)) { /* can only hit a monster or a player when bouncing */

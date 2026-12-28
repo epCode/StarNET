@@ -2126,6 +2126,10 @@ extern void handle_ambient_sfx(int Ind, cave_type *cptr, struct worldpos *wpos, 
 extern void process_ambient_sfx(void);
 #endif
 extern void sound_item(int Ind, int tval, int sval, cptr action);
+extern cptr gun_sound(int sval);
+extern void droid_noise(int m_idx, bool dying);
+extern void force_sound_begin(int Ind, char *name);
+extern void force_sound_end(int Ind);
 #else
 extern void sound(int Ind, int num);
 #endif

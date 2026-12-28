@@ -1017,6 +1017,11 @@ void sound(int Ind, int val) {
 	Send_sound(Ind, val, 0, 0, 100, 0, 0, 0);
 }
 #else
+/* The sound of the Force power that is being used right now, and who uses it.
+   Set by force_sound_begin(), cleared as soon as it has been played. */
+static char force_sfx[30] = { 0 };
+static int force_sfx_ind = 0;
+
 /* Plays sound effect for a player, located directly at his position.
    'type' is used client-side, for efficiency options concerning near-simultaneous sounds
    'nearby' means if other players nearby would be able to also hear the sound. - C. Blue */
@@ -1036,6 +1041,14 @@ void sound(int Ind, cptr name, cptr alternative, int type, bool nearby) {
 #else /* optimized way... */
 	player_type *p_ptr = Players[Ind];
 	int val = -1, val2 = -1, i, d;
+
+	/* A Force power is being used: play its own sound in place of the generic one */
+	if (force_sfx_ind == Ind && name && (!strncmp(name, "cast_", 5) ||
+	    !strcmp(name, "phase_door") || !strcmp(name, "blink") || !strcmp(name, "teleport"))) {
+		alternative = name;
+		name = force_sfx;
+		force_sfx_ind = 0;
+	}
 
 	/* Don't reveal the hidden DM by transportation sounds, especially when recalling */
 	if (name && p_ptr->admin_dm && cfg.secret_dungeon_master && (
@@ -2580,12 +2593,90 @@ void process_ambient_sfx(void) {
 		wild_info[Players[i]->wpos.wy][Players[i]->wpos.wx].ambient_sfx_counteddown = FALSE;
 	}
 }
+/* Every kind of blaster has its own sound */
+cptr gun_sound(int sval) {
+	switch (sval) {
+	case SV_GUN_CYCLER: return("gun_cycler");
+	case SV_GUN_SCATTER: return("gun_scatter");
+	case SV_GUN_SHOCK: return("gun_shock");
+	case SV_GUN_BOWCASTER: return("gun_bowcaster");
+	case SV_GUN_ROCKET: return("gun_rocket");
+	case SV_GUN_DISRUPTOR_PISTOL:
+	case SV_GUN_DISRUPTOR_RIFLE: return("gun_disruptor");
+	}
+	if (sval <= SV_GUN_PISTOL_END) return("gun_pistol");
+	if (sval <= SV_GUN_RIFLE_END) return("gun_rifle");
+	if (sval <= SV_GUN_HEAVY_END) return("gun_heavy");
+	return("gun_sniper");
+}
+
+/* Droids beep, talk (battle droids, commandos, tactical droids, hunter-killers)
+   and power down. Does nothing for anything that is not a droid. */
+void droid_noise(int m_idx, bool dying) {
+	static s32b last = 0;
+	monster_race *r_ptr = race_inf(&m_list[m_idx]);
+	cptr mname = r_name + r_ptr->name;
+
+	switch (r_ptr->d_char) {
+	/* People who work with droids, and leftovers of droids that can't speak */
+	case 'p': case 'h': case 'q': case 'Q': case 'e': case 'b': case 'U': case '#':
+		return;
+	case 'g': case 'Z':
+		if (!(r_ptr->flags3 & RF3_NONLIVING)) return;
+		break;
+	default:
+		if (!my_strcasestr(mname, "droid") && !my_strcasestr(mname, "drone") &&
+		    !strstr(mname, "IG-88") && !strstr(mname, "4-LOM") && !my_strcasestr(mname, "hunter-killer")) return;
+	}
+
+	if (dying) {
+		sound_near_monster(m_idx, "droid_die", NULL, SFX_TYPE_MON_MISC);
+		return;
+	}
+
+	/* A whole squad must not talk at the same time */
+	if (turn >= last && turn - last < cfg.fps * 3) return;
+	last = turn;
+
+	switch (r_ptr->d_char) {
+	case 's': case 'W': case 'L': case 'V':
+		sound_near_monster(m_idx, "droid_voice", NULL, SFX_TYPE_MON_MISC);
+		break;
+	default:
+		sound_near_monster(m_idx, "droid_beep", NULL, SFX_TYPE_MON_MISC);
+	}
+}
+
+/* Called from LUA around each Force power: The first generic spell sound the power causes
+   is replaced by the sound of the power. If it doesn't cause any, it is played at the end. */
+void force_sound_begin(int Ind, char *name) {
+	strncpy(force_sfx, name, sizeof(force_sfx) - 1);
+	force_sfx_ind = Ind;
+}
+void force_sound_end(int Ind) {
+	if (!force_sfx_ind || force_sfx_ind != Ind) return;
+	force_sfx_ind = 0;
+	if (Players[Ind]->sfx_magicattack) sound(Ind, force_sfx, NULL, SFX_TYPE_COMMAND, TRUE);
+}
+
 
 /* generate an item-type specific sound, depending on the action applied to it
    action: 0 = pickup, 1 = drop, 2 = wear/wield, 3 = takeoff, 4 = throw, 5 = destroy */
 void sound_item(int Ind, int tval, int sval, cptr action) {
 	char sound_name[30];
 	cptr item = NULL;
+
+	/* Lightsabers are switched on and off */
+	if (tval == TV_AXE) {
+		if (!strcmp(action, "wearwield_")) {
+			sound(Ind, "saber_on", "item_axe", SFX_TYPE_COMMAND, FALSE);
+			return;
+		}
+		if (!strcmp(action, "takeoff_")) {
+			sound(Ind, "saber_off", "item_axe", SFX_TYPE_COMMAND, FALSE);
+			return;
+		}
+	}
 
 	/* action hack: re-use sounds! */
 	action = "item_";

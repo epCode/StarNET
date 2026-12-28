@@ -598,6 +598,10 @@ static bool sound_sdl_init(bool no_cache) {
 
 	bool events_loaded_semaphore;
 
+	/* StarNET's own sounds, in their own folder */
+	bool starnet_sounds = FALSE;
+	char path_starnet[2048];
+
 	/* Note: referencef-feature is for music only (music.cfg), not available for sounds (in sound.cfg). */
 	int references = 0;
 	int referencer[REFERENCES_MAX];
@@ -727,6 +731,7 @@ static bool sound_sdl_init(bool no_cache) {
 	/* Parse the file */
 	/* Lines are always of the form "name = sample [sample ...]" */
 	cur_line = 0;
+ read_cfg:
 	while (my_fgets(fff, buffer0, sizeof(buffer0)) == 0) {
 		char *cfg_name;
 		cptr lua_name;
@@ -875,6 +880,11 @@ static bool sound_sdl_init(bool no_cache) {
 		 * Now we find all the sample names and add them one by one
 		*/
 		events_loaded_semaphore = FALSE;
+		/* StarNET's own sound for this event replaces the one from the sound pack */
+		if (starnet_sounds) {
+			if (samples[event].num) audio_sfx--;
+			samples[event].num = 0;
+		}
 		while (cur_token) {
 			int num = samples[event].num;
 
@@ -882,7 +892,7 @@ static bool sound_sdl_init(bool no_cache) {
 			if (num >= MAX_SAMPLES) break;
 
 			/* Build the path to the sample */
-			path_build(path, sizeof(path), ANGBAND_DIR_XTRA_SOUND, cur_token);
+			path_build(path, sizeof(path), starnet_sounds ? path_starnet : ANGBAND_DIR_XTRA_SOUND, cur_token);
 			if (!my_fexists(path)) {
 				fprintf(stderr, "Can't find sample '%s' (line %d)\n", cur_token, cur_line);
 				goto next_token_snd;
@@ -947,6 +957,31 @@ static bool sound_sdl_init(bool no_cache) {
 		/* disable this sfx? */
 		if (disabled) samples[event].disabled = TRUE;
 	}
+	my_fclose(fff);
+
+	/* Now read StarNET's own sounds, on top of whichever sound pack is in use */
+	if (!starnet_sounds) {
+		starnet_sounds = TRUE;
+		path_build(path_starnet, sizeof(path_starnet), ANGBAND_DIR_XTRA, "starnet-sounds");
+		path_build(path, sizeof(path), path_starnet, "sound.cfg");
+		cur_line = 0;
+		fff = my_fopen(path, "r");
+		if (fff) goto read_cfg;
+	}
+
+#ifndef WINDOWS
+	/* The player's on/off choices for sounds that aren't in the sound pack's own config file */
+	path_build(path, sizeof(path), ANGBAND_DIR_XTRA_SOUND, "StarNET-nosound.cfg");
+	fff = my_fopen(path, "r");
+	if (fff) {
+		while (my_fgets(fff, buffer0, sizeof(buffer0)) == 0) {
+			i = exec_lua(0, format("return get_sound_index(\"%s\")", buffer0));
+			if (i == -1 || !samples[i].config) continue;
+			samples[i].disabled = TRUE;
+		}
+		my_fclose(fff);
+	}
+#endif
 
 #ifdef WINDOWS
 	/* On Windows we must have a second config file just to store disabled-state, since we cannot write to Program Files folder after Win XP anymore..
@@ -3591,7 +3626,7 @@ void do_cmd_options_sfx_sdl(void) {
 	char ch;
 	byte a, a2;
 	cptr lua_name;
-	bool go = TRUE, dis;
+	bool go = TRUE, dis, listed[SOUND_MAX_2010];
 	char buf[1024], buf2[1024], out_val[4096], out_val2[4096], *p, evname[4096];
 	FILE *fff, *fff2;
 	bool cfg_audio_master_org = cfg_audio_master, cfg_audio_sound_org = cfg_audio_sound;
@@ -3775,6 +3810,8 @@ void do_cmd_options_sfx_sdl(void) {
 
 			/* -- save disabled info -- */
 
+			C_WIPE(listed, SOUND_MAX_2010, bool);
+
 			path_build(buf, 1024, ANGBAND_DIR_XTRA_SOUND, "sound.cfg");
 #ifndef WINDOWS
 			path_build(buf2, 1024, ANGBAND_DIR_XTRA_SOUND, "sound.$$$");
@@ -3831,6 +3868,8 @@ void do_cmd_options_sfx_sdl(void) {
 					continue;
 				}
 
+				listed[j] = TRUE;
+
 				/* apply new state */
 				if (samples[j].disabled) {
 #ifndef WINDOWS
@@ -3846,7 +3885,18 @@ void do_cmd_options_sfx_sdl(void) {
 				fputs(out_val2, fff2);
 			}
 			fclose(fff);
+#ifndef WINDOWS
 			fclose(fff2);
+
+			/* StarNET's own sounds aren't in the sound pack's config file */
+			path_build(out_val, 1024, ANGBAND_DIR_XTRA_SOUND, "StarNET-nosound.cfg");
+			fff2 = my_fopen(out_val, "w");
+			if (fff2)
+#endif
+			for (j = 0; j < SOUND_MAX_2010; j++)
+				if (samples[j].config && samples[j].disabled && !listed[j])
+					fprintf(fff2, "%s\n", string_exec_lua(0, format("return get_sound_name(%d)", j)));
+			if (fff2) fclose(fff2);
 
 #if 0
  #if 0 /* cannot overwrite the cfg files in Programs (x86) folder on Windows 7 (+?) */
@@ -3872,6 +3922,8 @@ void do_cmd_options_sfx_sdl(void) {
 #endif
 
 			/* -- save volume info -- */
+
+			C_WIPE(listed, SOUND_MAX_2010, bool);
 
 			path_build(buf, 1024, ANGBAND_DIR_XTRA_SOUND, "sound.cfg");
 #ifndef WINDOWS
@@ -3920,6 +3972,8 @@ void do_cmd_options_sfx_sdl(void) {
 				j = exec_lua(0, format("return get_sound_index(\"%s\")", evname));
 				if (j == -1 || !samples[j].config) continue;
 
+				listed[j] = TRUE;
+
 				/* apply new state */
 				if (samples[j].volume) {
 					strcpy(out_val2, evname);
@@ -3930,6 +3984,9 @@ void do_cmd_options_sfx_sdl(void) {
 				}
 			}
 			fclose(fff);
+			for (j = 0; j < SOUND_MAX_2010; j++)
+				if (samples[j].config && samples[j].volume && !listed[j])
+					fprintf(fff2, "%s\n%d\n", string_exec_lua(0, format("return get_sound_name(%d)", j)), samples[j].volume);
 			fclose(fff2);
 
 			/* -- all done -- */
