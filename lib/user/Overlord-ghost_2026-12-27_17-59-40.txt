@@ -1,0 +1,157 @@
+  [StarNET 4.9.3 @ localhost Character Dump]
+
+ Name : Overlord                 Age         :     16        STR:     10        
+ Sex  : Male                     Height      :     82        INT:     10        
+ Race : Human                    Weight      :    149        WIS:     11        
+ Class: Gunslinger               Social Class:     49        DEX:     14        
+ Body : Player                                               CON:     11        
+                                                             CHR:     10        
+ Mode : Normal (5 of 5 lives left)                                              
+                                                                                
+ +To Melee Hit       3    Level               99    Hit Points     -586/ 689    
+ +To Melee Damage    0    Experience   999999999    MP (Energy)        -        
+ +To Ranged Hit      3    Max Exp      999999999    Stamina          10/  10    
+ +To Ranged Damage   0    Exp to Adv.        ***    Sanity             Sound    
+ Total AC            0    Credits              0    Status              DEAD    
+                                                                                
+ Fighting    : Fair         Perception  : Excellent    Blows/Round:  1          
+ Blasters    : Excellent    Searching   : Fair         Shots/Round:  1          
+ Saving Throw: Good         Disarming   : Fair                                  
+ Stealth     : Fair         Gadget:       Poor         Infra-Vision: 50 feet    
+                                                                                
+          You are at surface (0 ft) in Anchorhead.                              
+                                                                                
+                                                                                
+          You never knew your parents. A cantina owner in Mos Espa              
+          raised you. You raced a swoop bike, and you came in third             
+          once. Then the well ran dry.                                          
+                                                                                
+Fire:...............Fear:..............+Spd :...............Spid:...............
+Cold:..............+Para:..............+Slth:...............Anim:...............
+Elec:...............HLif:..............*Srch:...............Tusk:...............
+Acid:...............Tele:...............Infr:..............5Gamo:...............
+Pois:..............*FFal:..............+Lite:...............Gian:...............
+Blnd:..............+Lvtn:..............+Tunn:...............Kray:...............
+Lite:...............Clmb:...............Blow:...............Impe:...............
+Dark:..............+SInv:..............+Crit:...............Drds:...............
+Soun:...............Invs:...............Shot:...............Evil:...............
+Shrd:..............sRefl:...............Mght:...............Dgri:...............
+Puls:...............Phas:...............MxHP:...............Good:...............
+Radi:...............RgHP:...............MxMP:...............Nonl:...............
+Conf:..............+RgMP:...............Luck:...............Uniq:...............
+Plas:...............Food:...............STR :...............Fire:...............
+Disr:...............Vamp:...............INT :...............Cold:...............
+Watr:...............AuID:...............WIS :...............Elec:...............
+Time:...............AMSh:...............DEX :...............Acid:...............
+Ener:...............AMFi:...............CON :...............Pois:...............
+Mind:..............*Aggr:...............CHR :...............Vorp:...............
+                   @                   @                   @                   @
+                                                                                
+
+  [Skill Chart]
+
+Skills (points left: 9999)
+ - Combat                                         01.000 [1.500]
+     - Melee Weapons                              00.000 [0.450]
+         o Vibroblades                            00.000 [0.400]
+         . Lightsaber Forms                       00.000 [0.150]
+         . Batons and Clubs                       00.000 [0.400]
+         . Polearms                               00.000 [0.300]
+     . Interception                               01.000 [-----]
+     - Marksmanship                               02.000 [1.050]
+         . Blaster Pistols                        02.000 [1.150]
+         . Blaster Rifles                         00.000 [0.700]
+         . Heavy Blasters                         00.000 [0.600]
+         . Sniper Rifles                          00.000 [0.550]
+     . Throwing Discs                             00.000 [0.600]
+     . Gadgets                                    01.000 [0.700]
+ . Force Resistance                               00.000 [0.500]
+ - Sneakiness                                     01.000 [0.600]
+     . Stealth                                    01.000 [0.600]
+     . Dodging                                    01.000 [0.800]
+     . Calmness                                   00.000 [1.100]
+     . Traps                                      00.000 [0.600]
+ - Health                                         01.000 [1.000]
+     . Swimming                                   00.000 [0.100]
+     . Climbing                                   00.000 [0.115]
+     . Digging                                    00.000 [0.900]
+
+
+  [Character Equipment]
+
+a) (weapon)
+b) (shield)
+c) (shooter)
+d) (cuff)
+e) (cuff)
+f) (pendant)
+g) (light source)
+h) (body armour)
+i) (cloak)
+j) (hat)
+k) (gloves)
+l) (boots)
+m) (quiver)
+n) (tool)
+
+
+  [Character Inventory]
+
+a) a Note - The Book of the Fallen [Press 'r' to read] {+,0}
+
+
+  [Character Subinventory]
+
+
+
+  [Last Messages]
+
+ (x2)
+  
+====================
+  
+ 
+You have 4 resurrections left.
+Boba Fett jumps away.
+Boba Fett moves away. (x2)
+Boba Fett throws a fire grenade of 200 damage!
+Nomira has entered the game.
+Boba Fett throws a fire grenade of 279 damage!
+Boba Fett tries to use a power, but fails.
+Boba Fett fires a rocket for 800 damage!
+You have been stunned.
+**Your med drone was destroyed by Boba Fett.**
+
+
+  [Surroundings]
+
+Human                                           ^^^##                          
+Gunslinger                     #                p ^^##########              ###
+Med drone (dead)               #                   ^^^^^^^^^^#####     ######^^
+LEVEL     99                   #                             ^^^^^######^^^^^  
+XP       ***                   #                   |              ^^^^^^       
+CR         0                   #     |                                  ||     
+             ###### ############                    *                          
+[+---------]                                        |                          
+STR:      10                                                                   
+INT:      10  *                     @                                          
+WIS:      11                                                                   
+DEX:      14                *                                                  
+CON:      11                   |                                               
+CHR:      10          | |   |                                                  
+SN:    Sound                         |                   *                     
+AC:        0    |            *                      |                |         
+HP:-586/ 689                                        |                      *   
+MP:   -/   -                                           *         |             
+ST:  10/  10                                          |    *                   
+                                                                               
+(32,32)                                             |                          
+                                                                               
+                                       Stun                   1 BpR  Anchorhead
+
+
+  [Unique Monsters]
+
+You have slain Boba Fett.
+
+

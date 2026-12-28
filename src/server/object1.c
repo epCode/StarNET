@@ -49,7 +49,7 @@
 
 /* For ammunition explosion types, must be consistent with ammo_explosion[] */
 static void init_GF_names(void) {
-	/* names: length max 17, short names: length max 6 */
+	/* names: length max 29, short names: length max 13 */
 	strcpy(GF_name[GF_ELEC], "lightning"); strcpy(GF_name_short[GF_ELEC], "elec");
 	strcpy(GF_name[GF_POIS], "poison"); strcpy(GF_name_short[GF_POIS], "pois");
 	strcpy(GF_name[GF_ACID], "acid"); strcpy(GF_name_short[GF_ACID], "acid");
@@ -67,7 +67,7 @@ static void init_GF_names(void) {
 	strcpy(GF_name[GF_METEOR], "mini-meteors"); strcpy(GF_name_short[GF_METEOR], "meteor");
 	strcpy(GF_name[GF_ICE], "ice"); strcpy(GF_name_short[GF_ICE], "ice");
 	strcpy(GF_name[GF_CHAOS], "chaos"); strcpy(GF_name_short[GF_CHAOS], "chaos");
-	strcpy(GF_name[GF_NETHER], "radiation"); strcpy(GF_name_short[GF_NETHER], "radiation");
+	strcpy(GF_name[GF_NETHER], "radiation"); strcpy(GF_name_short[GF_NETHER], "rad");
 	strcpy(GF_name[GF_NEXUS], "nexus"); strcpy(GF_name_short[GF_NEXUS], "nexus");
 	//strcpy(GF_name[GF_TIME], "time"); strcpy(GF_name_short[GF_TIME], "time");
 	strcpy(GF_name[GF_GRAVITY], "gravity"); strcpy(GF_name_short[GF_GRAVITY], "grav");

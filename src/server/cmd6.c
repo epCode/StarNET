@@ -6082,7 +6082,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 		}
 		/* Sanity check */
 		if (p_ptr->inventory[item / SUBINVEN_INVEN_MUL - 1].sval != SV_SI_SATCHEL) {
-			msg_print(Ind, "\377yAlchemy Satchels are the only eligible sub-containers for activating chemicals.");
+			msg_print(Ind, "\377yChemistry Satchels are the only eligible sub-containers for activating chemicals.");
 			return;
 		}
 	}
@@ -6557,7 +6557,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 				if (p_ptr->inventory[k].sval != SV_SI_SATCHEL) continue;
 				if (subinven_move_aux(Ind, i, k, ox_ptr->number, FALSE)) return; /* Includes message */
   #ifdef SUBINVEN_LIMIT_GROUP
-				/* Alchemy Satchel was full */
+				/* Chemistry Satchel was full */
 				break;
   #endif
 			}

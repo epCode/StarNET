@@ -885,6 +885,11 @@ errr init_gcu(void) {
 	if (!getenv("TERM") ||
 	    (!strcmp(getenv("TERM"), "xterm") &&
 	    !getenv("XTERM_VERSION")))
+	    /* Some systems do not come with this terminal description, and then the game could not start */
+	    if (!access("/usr/share/terminfo/x/xterm-16color", R_OK) ||
+	        !access("/usr/lib/terminfo/x/xterm-16color", R_OK) ||
+	        !access("/lib/terminfo/x/xterm-16color", R_OK) ||
+	        !access("/etc/terminfo/x/xterm-16color", R_OK))
 		setenv("TERM", "xterm-16color", -1);
 
 	/* Extract the normal keymap */

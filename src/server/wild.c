@@ -395,10 +395,10 @@ bool wild_spawn_towns(bool lowdun_near_Bree) {
 
 		/* Don't build them too near to towns
 		 * (otherwise entrance can be within a house) */
-		for (j = 0; j < TOWNS; j++)
+		for (j = 0; j < numtowns; j++)
 			if (distance(y, x, town[j].y, town[j].x) <= MAX_TOWNAREA)
 				break;
-		if (j != TOWNS) continue;
+		if (j != numtowns) continue;
 
 		/* Don't put the beginners' dungeons too far away from Anchorhead. */
 		if (lowdun_near_Bree) {
@@ -4733,10 +4733,10 @@ void wild_add_new_dungeons(int Ind, bool lowdun_near_Bree) {
 
 		/* Don't build them too near to towns
 		 * (otherwise entrance can be within a house) */
-		for (j = 0; j < TOWNS; j++)
+		for (j = 0; j < numtowns; j++)
 			if (distance(y, x, town[j].y, town[j].x) <= MAX_TOWNAREA)
 				break;
-		if (j != TOWNS) continue;
+		if (j != numtowns) continue;
 
 		/* Don't put the beginners' dungeons too far away from Anchorhead. */
 		if (lowdun_near_Bree) {

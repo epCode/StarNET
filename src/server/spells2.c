@@ -10435,7 +10435,7 @@ s16b mix_chemicals(int Ind, int item) {
 	if (q_ptr->tval == TV_SCROLL) s_printf("FIREWORK: %s (%d, %d) created %s.\n", p_ptr->name, p_ptr->lev, get_skill(p_ptr, SKILL_DIG), o_name);
 	i = inven_carry(Ind, q_ptr);
 #ifdef ENABLE_SUBINVEN
-	/* If the result is a TV_CHEMICAL, try to auto-move it into an Alchemy Satchel,
+	/* If the result is a TV_CHEMICAL, try to auto-move it into a Chemistry Satchel,
            but only if it didn't stack with existing inventory item! */
 	if (p_ptr->inventory[i].number == q_ptr->number
 	    /* Only if both ingredients were from the satche too?
@@ -10448,7 +10448,7 @@ s16b mix_chemicals(int Ind, int item) {
 			if (p_ptr->inventory[j].sval != SV_SI_SATCHEL) continue;
 			if ((si_slot = subinven_move_aux(Ind, i, j, q_ptr->number, FALSE))) return(si_slot); /* Includes message */
  #ifdef SUBINVEN_LIMIT_GROUP
-			/* Alchemy Satchel was full */
+			/* Chemistry Satchel was full */
 			break;
  #endif
 		}
@@ -10618,7 +10618,7 @@ static void grind_chemicals_aux(int Ind, int amt, object_type *q_ptr, object_typ
 #else
 	slot = inven_carry(Ind, q_ptr);
  #ifdef ENABLE_SUBINVEN
-	/* If the result is a TV_CHEMICAL, try to auto-move it into an Alchemy Satchel,
+	/* If the result is a TV_CHEMICAL, try to auto-move it into a Chemistry Satchel,
            but only if it didn't stack with existing inventory item! */
 	if (p_ptr->inventory[slot].number == q_ptr->number) {
 		int i;
@@ -10628,7 +10628,7 @@ static void grind_chemicals_aux(int Ind, int amt, object_type *q_ptr, object_typ
 			if (p_ptr->inventory[i].sval != SV_SI_SATCHEL) continue;
 			if (subinven_move_aux(Ind, slot, i, q_ptr->number, FALSE)) return; /* Includes message */
   #ifdef SUBINVEN_LIMIT_GROUP
-			/* Alchemy Satchel was full */
+			/* Chemistry Satchel was full */
 			break;
   #endif
 		}
