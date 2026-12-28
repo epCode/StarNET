@@ -602,7 +602,7 @@ void do_cmd_eat_food(int Ind, int item) {
 
 		if (p_ptr->body_monster) {
 			monster_race *r_ptr = &r_info[p_ptr->body_monster];
-			if (strchr("dD", r_ptr->d_char)) dragon = TRUE;
+			if (strchr("dD", creature_type(r_ptr))) dragon = TRUE;
 		}
 		if (p_ptr->prace == RACE_DRACONIAN) {
 			switch (o_ptr->sval) {
@@ -9601,7 +9601,7 @@ void do_cmd_breathe_aux(int Ind, int dir) {
 		msg_print(Ind, "You cannot use your elemental breath while confused.");
 		return;
 	}
-	if (p_ptr->body_monster && !strchr("dDJRM", r_info[p_ptr->body_monster].d_char)) {
+	if (p_ptr->body_monster && !strchr("dDJRM", creature_type(&r_info[p_ptr->body_monster]))) {
 		msg_print(Ind, "You cannot use your elemental breath in your current form.");
 		return;
 	}

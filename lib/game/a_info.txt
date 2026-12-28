@@ -305,7 +305,7 @@ F:SUST_STR | SUST_INT | SUST_WIS | SUST_DEX | SUST_CON | SUST_CHR
 D:It has seen ten riots and stopped nine.
 
 N:33:of Hurr the Farmer
-I:24:10:1
+I:22:11:1
 W:20:12:60:40000
 P:0:4d6:12:20:0
 F:STR | CON | HIDE_TYPE | BRAND_ACID | RES_ACID | LITE1 | DRAIN_MANA |
@@ -821,7 +821,7 @@ F:FREE_ACT | SEE_INVIS | SLOW_DIGEST | REGEN | SPEED | STR | DEX
 D:Snicker-snack.
 
 N:93:of the Herd Master
-I:24:10:4
+I:22:11:4
 W:18:15:60:60000
 P:0:4d6:20:20:0
 F:WIS | CON | HIDE_TYPE |
@@ -938,7 +938,7 @@ F:SHOW_MODS
 D:A heavy war lightsaber with a grip made for small, strong hands.
 
 N:106:'Yellow Star'
-I:24:11:3
+I:24:31:3
 W:15:8:60:35000
 P:0:2d6:13:19:0
 F:CON | HIDE_TYPE |
@@ -1287,7 +1287,7 @@ F:DEX | VORPAL | HIDE_TYPE | SHOW_MODS | FEATHER
 D:In a cantina it settles arguments quickly.
 
 N:156:'Tusken's Fear'
-I:24:11:4
+I:24:31:4
 W:15:5:60:18000
 P:0:2d7:20:16:0
 F:ACTIVATE | HIDE_TYPE | SHOW_MODS
@@ -2068,7 +2068,7 @@ F:RES_SHARDS | RES_FEAR
 D:You do not wear it, you drive it.
 
 N:273:'Skull Splitter'
-I:24:6:5
+I:24:30:5
 W:60:40:60:110000
 P:0:6d6:25:26:0
 F:WINNERS_ONLY | SHOW_MODS | SLAY_GIANT | SLAY_TROLL | SLAY_ORC

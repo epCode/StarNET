@@ -9611,7 +9611,7 @@ static bool project_m(int Ind, int who, int y_origin, int x_origin, int r, struc
 }
 
 bool blindable_monster(monster_race *r_ptr) {
-	if (!strchr("AEXN|,.mj$?*vx", r_ptr->d_char) &&
+	if (!strchr("AEXN\\,.mj$?*vx", r_ptr->d_char) &&
 	    !(r_ptr->flags2 & RF2_POWERFUL) &&
 	    !(r_ptr->flags2 & RF2_PASS_WALL) && /* Ethereal monsters */
 	    !(r_ptr->flags4 & RF4_BR_LITE) && !(r_ptr->flags9 & RF9_RES_LITE) && !(r_ptr->flags2 & RF2_REFLECTING) &&
@@ -12421,7 +12421,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
  * It is moving (or has moved) from (x,y) to (nx,ny).
  * If the distance is not "one", we (may) return "*".
  */
-static char bolt_char(int y, int x, int ny, int nx) {
+char bolt_char(int y, int x, int ny, int nx) {
 	if ((ny == y) && (nx == x)) return('*');
 	if (ny == y) return('-');
 	if (nx == x) return('|');
@@ -12431,6 +12431,38 @@ static char bolt_char(int y, int x, int ny, int nx) {
 }
 
 
+
+/* Bright red or bright blue, depending on the gun, like in the movies: clones, Naboo and
+   the Resistance shoot blue, and so do the Jawas' ion blasters. Everything else is red. */
+byte gun_bolt_color(int sval) {
+	switch (sval) {
+	case SV_GUN_SHOCK:			/* CA-87 Shock Blaster */
+	case 5:	case 8: case 12:		/* S-5, DC-17, Glie-44 */
+	case 25: case 27: case 32: case 33:	/* DC-15, EL-16, DC-15A, EL-16HFE */
+	case 44: case 46:			/* M-45, DC-15LE */
+	case 61:				/* Valken-38X */
+		return(TERM_L_BLUE);
+	}
+	return(TERM_L_RED);
+}
+
+/* The color of something flying through the air. Same as spell_color(), except for blasters. */
+static byte shot_color(int who, int typ) {
+	if (typ != GF_ARROW && typ != GF_SHOT && typ != GF_BOLT && typ != GF_MISSILE) return(spell_color(typ));
+
+	/* Traps shoot darts */
+	if (!who || who <= PROJECTOR_UNUSUAL) return(spell_color(typ));
+
+	/* Creatures. Ewoks have slings and bows, beasts throw spikes. */
+	if (who > 0) {
+		monster_race *r_ptr = race_inf(&m_list[who]);
+		cptr mname = r_name + r_ptr->name;
+
+		if (my_strcasestr(mname, "ewok") || r_ptr->d_char == 'H' || (r_ptr->flags3 & RF3_ANIMAL)) return(spell_color(typ));
+		if (my_strcasestr(mname, "jawa")) return(TERM_L_BLUE);
+	}
+	return(TERM_L_RED);
+}
 
 /*
  * Generic "beam"/"bolt"/"ball" projection routine.  -BEN-
@@ -12816,7 +12848,7 @@ msg_format(-who, "_ x=%d,y=%d,x2=%d,y2=%d",x,y,x2,y2);
 				dispx = x - p_ptr->panel_col_prt;
 				dispy = y - p_ptr->panel_row_prt;
 
-				attr = spell_color(typ);
+				attr = shot_color(who, typ);
 
 				p_ptr->scr_info[dispy][dispx].c = '*';
 				p_ptr->scr_info[dispy][dispx].a = attr;
@@ -13033,7 +13065,7 @@ msg_format(-who, "_ x=%d,y=%d,x2=%d,y2=%d",x,y,x2,y2);
 				dispy = y9 - p_ptr->panel_row_prt;
 
 				ch = bolt_char(y, x, y9, x9);
-				attr = spell_color(typ);
+				attr = shot_color(who, typ);
 
 				p_ptr->scr_info[dispy][dispx].c = ch;
 				p_ptr->scr_info[dispy][dispx].a = attr;
@@ -13294,7 +13326,7 @@ msg_format(-who, " TRUE x=%d,y=%d,grids=%d",x,y,grids);
 			dispy = y9 - p_ptr->panel_row_prt;
 
 			ch = bolt_char(y, x, y9, x9);
-			attr = spell_color(typ);
+			attr = shot_color(who, typ);
 
 			p_ptr->scr_info[dispy][dispx].c = ch;
 			p_ptr->scr_info[dispy][dispx].a = attr;
@@ -13468,7 +13500,7 @@ msg_format(-who, " expl x=%d,y=%d,grids=%d",x,y,grids);
 					if (!panel_contains(y, x)) continue;
 					if (!player_has_los_bold(j, y, x)) continue;
 
-					attr = spell_color(typ);
+					attr = shot_color(who, typ);
 
 					dispx = x - p_ptr->panel_col_prt;
 					dispy = y - p_ptr->panel_row_prt;
@@ -13809,7 +13841,7 @@ msg_format(-who, "  pg x=%d,y=%d,r=%d,dam=%d,grids=%d",x,y,rad,dam,grids);
 					if (!player_has_los_bold(j, y, x))
 						continue;
 
-					attr = spell_color(typ);
+					attr = shot_color(who, typ);
 
 					dispx = x - p_ptr->panel_col_prt;
 					dispy = y - p_ptr->panel_row_prt;

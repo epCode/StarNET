@@ -3396,7 +3396,7 @@ static bool vault_aux_treasure(int r_idx) {
 	if (r_ptr->flags9 & (RF9_MIMIC)) return(TRUE);
 
 	/* Require Object form */
-	if (!((r_ptr->d_char == '!') || (r_ptr->d_char == '|') ||
+	if (!((r_ptr->d_char == '!') || (r_ptr->d_char == '\\') ||
 	    (r_ptr->d_char == '$') || (r_ptr->d_char == '?') ||
 	    (r_ptr->d_char == '=')))
 		return(FALSE);
@@ -3544,7 +3544,7 @@ static bool vault_aux_dragon(int r_idx) {
 	if (r_ptr->flags1 & RF1_UNIQUE) return(FALSE);
 
 	/* Hack -- Require "d" or "D" monsters */
-	if (!strchr("Dd", r_ptr->d_char)) return(FALSE);
+	if (!strchr("Dd", creature_type(r_ptr))) return(FALSE);
 
 	/* Hack -- Allow 'all stars' type */
 	if (!vault_aux_dragon_mask4) return(TRUE);

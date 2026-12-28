@@ -3922,6 +3922,9 @@ int object_similar(int Ind, object_type *o_ptr, object_type *j_ptr, s16b toleran
 	bool unknown = !((k_info[o_ptr->k_idx].flags3 & TR3_EASY_KNOW) && (k_info[j_ptr->k_idx].flags3 & TR3_EASY_KNOW))
 	    && (!Ind || !object_known_p(Ind, o_ptr) || !object_known_p(Ind, j_ptr));
 
+	/* Lightsabers with different blades */
+	if (o_ptr->tval == TV_AXE && o_ptr->xtra8 && j_ptr->xtra8 && o_ptr->xtra8 != j_ptr->xtra8) return(FALSE);
+
 	/* In general, incompatible modes never stack.
 	   Also takes care of unowned everlasting items in shops after a now-dead
 	   everlasting player sold an item to the shop before he died :) */
@@ -6463,14 +6466,6 @@ void apply_magic(struct worldpos *wpos, object_type *o_ptr, int lev, bool okay, 
 		default:
 			a_m_aux_4(o_ptr, lev, power, resf);
 			break;
-		}
-
-		/* Bad hack: Un-ego mindcrafter spell scrolls if they got fireproof/waterproof ego,
-		   since they (by another bad hack) already ignore those. */
-		if (o_ptr->tval == TV_BOOK && o_ptr->sval == SV_SPELLBOOK &&
-		    get_spellbook_name_colour(o_ptr->pval) == TERM_YELLOW) {
-			if (o_ptr->name2 == EGO_FIREPROOF_BOOK || o_ptr->name2 == EGO_WATERPROOF_BOOK) o_ptr->name2 = 0;
-		    if (o_ptr->name2b == EGO_FIREPROOF_BOOK || o_ptr->name2b == EGO_WATERPROOF_BOOK) o_ptr->name2b = 0;
 		}
 
 		if (o_ptr->name2 && !o_ptr->name1) {

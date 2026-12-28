@@ -1059,9 +1059,7 @@ static char store_will_buy_aux(int Ind, object_type *o_ptr) {
 		/* Analyze the type */
 		switch (o_ptr->tval) {
 		case TV_BOOK:
-			if (get_book_name_color(o_ptr) != TERM_GREEN &&
-			    get_book_name_color(o_ptr) != TERM_WHITE) /* unused custom books */
-				 return(1);
+			if (holocron_side(o_ptr) != -1) return(1); /* only blank ones */
 		case TV_SCROLL:
 		case TV_POTION:
 		case TV_POTION2:
@@ -1108,9 +1106,7 @@ static char store_will_buy_aux(int Ind, object_type *o_ptr) {
 		/* Analyze the type */
 		switch (o_ptr->tval) {
 		case TV_BOOK:
-			if (get_book_name_color(o_ptr) != TERM_L_BLUE &&
-			    get_book_name_color(o_ptr) != TERM_WHITE) /* unused custom books */
-				return(1);
+			/* all holocrons */
 		case TV_AMULET:
 		case TV_RING:
 		case TV_STAFF:
@@ -1240,9 +1236,7 @@ static char store_will_buy_aux(int Ind, object_type *o_ptr) {
 	case STORE_HERBALIST:
 		switch (o_ptr->tval) {
 		case TV_BOOK:
-			/* The owner is actually a druid? >_> */
-			if (get_book_name_color(o_ptr) != TERM_L_GREEN) return(1);
-			break;
+			return(1);
 		case TV_FOOD:
 			if (o_ptr->sval <= SV_FOOD_MUSHROOMS_MAX || /* all mushrooms are of a herbalist's interest! */
 			    o_ptr->sval == SV_FOOD_WAYBREAD || o_ptr->sval == SV_FOOD_ATHELAS || /* 'normal' food, but counts as herbalist stuff due to their special nature */

@@ -79,6 +79,28 @@ example `./play.sh 192.168.1.20`. The port is 18348 (UDP and TCP).
 The account named `Dungeonmaster` is the administrator, so create that one first
 if other people can reach your server.
 
+## What the letters mean
+
+If you play with letters instead of pictures:
+
+| Letter | Item | Letter | Item |
+|---|---|---|---|
+| `7` | pistols | `L` | rifles and all other big guns |
+| `=` | power packs | `%` | charges and flash bombs |
+| `\|` | lightsabers | `/` | two-handed lightsabers, pikes, spears |
+| `\` | vibroblades, batons, hammers, digging tools | `{` | throwing discs |
+| `[` | hard armour | `(` | soft armour and cloaks |
+| `]` | helmets, visors, gloves, boots | `)` | shields |
+| `"` | cuffs and pendants | `~` | lights, crates, bags |
+| `!` | stims, fuel, acid | `+` | datachips (and closed doors) |
+| `-` | emitters and modules | `_` | field generators |
+| `#` | Jedi holocrons (blue) | `^` | Sith holocrons (red) |
+| `*` | holocrons for both sides (yellow), droid parts, chemicals | `&` | components |
+| `?` | notes and deeds | `,` | food |
+
+The color shows what an item is made of: durasteel is gray, wood is brown, beskar is
+light blue. Lightsabers show their blade.
+
 ## Useful to know
 
 - Run `./play.sh text` to play inside the terminal, without a window.

@@ -391,7 +391,7 @@ void init_lua() {
 	for (i = 0; i < max; i++)
 		exec_lua(0, format("finish_school(%d)", i));
 	/* Copy certain schools which mark the beginning and end of each magic resort
-	   to local C array for get_spellbook_name_colour() */
+	   to local C array for get_book_name_color() */
 	SCHOOL_HOFFENSE = exec_lua(0, "return SCHOOL_HOFFENSE");
 	SCHOOL_HSUPPORT = exec_lua(0, "return SCHOOL_HSUPPORT");
 	SCHOOL_DRUID_ARCANE = exec_lua(0, "return SCHOOL_DRUID_ARCANE");
@@ -416,7 +416,7 @@ void init_lua() {
 	for (i = 0; i < max; i++) {
 		exec_lua(0, format("finish_spell(%d)", i));
 
-		/* Copy spells to local C array for get_spellbook_name_colour() */
+		/* Copy spells to local C array for get_book_name_color() */
 		spell_school[i] = exec_lua(0, format("return __spell_school[%d][1]", i));
 	}
 

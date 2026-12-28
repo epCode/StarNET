@@ -1004,19 +1004,17 @@ function test_school_spell(i, s, inven_slot)
 end
 
 --WARNING: Don't call this via exec_lua(0,..) from within a function that uses 'player' LUA variable!
---There is also a safe C version of this function in object1.c.
+--The C version is get_book_name_color() in object1.c.
 function get_spellbook_name_colour(i)
 	local s
 
 	s = __spell_school[i][1]
-	-- green for the light side
-	if (s == SCHOOL_HEALING or s == SCHOOL_PROTECTION) then return TERM_L_GREEN end
-	-- red for the dark side
-	if (s == SCHOOL_LIGHTNING or s == SCHOOL_CHOKE or s == SCHOOL_RAGE) then return TERM_L_RED end
-	-- yellow for the masters
-	if (s == SCHOOL_JEDI_MASTERY or s == SCHOOL_SITH_MASTERY) then return TERM_YELLOW end
-	-- light blue for what both sides share
-	return TERM_L_BLUE
+	-- blue for the Jedi
+	if (s == SCHOOL_HEALING or s == SCHOOL_PROTECTION or s == SCHOOL_JEDI_MASTERY) then return TERM_L_BLUE end
+	-- red for the Sith
+	if (s == SCHOOL_LIGHTNING or s == SCHOOL_CHOKE or s == SCHOOL_RAGE or s == SCHOOL_SITH_MASTERY) then return TERM_L_RED end
+	-- yellow for what both can learn
+	return TERM_YELLOW
 end
 
 

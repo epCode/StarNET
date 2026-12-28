@@ -2639,7 +2639,7 @@ void droid_noise(int m_idx, bool dying) {
 	last = turn;
 
 	switch (r_ptr->d_char) {
-	case 's': case 'W': case 'L': case 'V':
+	case 's': case 'W': case 'd': case 'V':
 		sound_near_monster(m_idx, "droid_voice", NULL, SFX_TYPE_MON_MISC);
 		break;
 	default:

@@ -1042,7 +1042,7 @@ static bool apply_rule(monster_race *r_ptr, rule_type *rule) {
 		}
 
 		for (a = 0; a < 5; a++)
-			if (rule->r_char[a] && (rule->r_char[a] != r_ptr->d_char)) return(FALSE);
+			if (rule->r_char[a] && (rule->r_char[a] != creature_type(r_ptr))) return(FALSE);
 
 		/* All checks passed ? lets go ! */
 		return(TRUE);
@@ -1063,7 +1063,7 @@ static bool apply_rule(monster_race *r_ptr, rule_type *rule) {
 		if (rule->mflags0 && (r_ptr->flags0 & rule->mflags0)) return(TRUE);
 
 		for (a = 0; a < 5; a++)
-			if (rule->r_char[a] == r_ptr->d_char) return(TRUE);
+			if (rule->r_char[a] == creature_type(r_ptr)) return(TRUE);
 
 		/* All checks failled ? Sorry ... */
 		return(FALSE);
@@ -4605,7 +4605,7 @@ static bool summon_specific_okay(int r_idx) {
 		    !(r_ptr->flags1 & RF1_UNIQUE));
 		break;
 	case SUMMON_HI_UNDEAD:
-		okay = ((r_ptr->d_char == 'L' || r_ptr->d_char == 'V' || r_ptr->d_char == 'W') &&
+		okay = ((tactical_droid(r_ptr) || r_ptr->d_char == 'V' || r_ptr->d_char == 'W') &&
 		    r_ptr->level >= 45
 #ifdef EXPLICITE_UNIQUE_SUMMONING
 		    && (!(r_ptr->flags1 & RF1_UNIQUE)
@@ -4652,7 +4652,7 @@ static bool summon_specific_okay(int r_idx) {
 		break;
 	case SUMMON_BIZARRE6:
 		okay = ((r_ptr->d_char == '!' || r_ptr->d_char == '?' || r_ptr->d_char == '=' ||
-		    r_ptr->d_char == '$' || r_ptr->d_char == '|' || (r_ptr->flags9 & RF9_MIMIC)) &&
+		    r_ptr->d_char == '$' || r_ptr->d_char == '\\' || (r_ptr->flags9 & RF9_MIMIC)) &&
 		    !(r_ptr->flags1 & RF1_UNIQUE));
 		break;
 		case SUMMON_HI_DEMON:
@@ -4687,7 +4687,7 @@ static bool summon_specific_okay(int r_idx) {
 		    !(r_ptr->flags1 & RF1_UNIQUE));
 		break;
 	case SUMMON_HI_UNDEAD_NO_UNIQUES:
-		okay = ((r_ptr->d_char == 'L' || r_ptr->d_char == 'V' || r_ptr->d_char == 'W') &&
+		okay = ((tactical_droid(r_ptr) || r_ptr->d_char == 'V' || r_ptr->d_char == 'W') &&
 		    r_ptr->level >= 45 &&
 		    !(r_ptr->flags1 & RF1_UNIQUE));
 		break;
@@ -5638,13 +5638,13 @@ bool mego_ok(int r_idx, int ego) {
 	/* Need good race -- IF races are specified */
 	if (re_ptr->r_char[0]) {
 		for (i = 0; i < 10; i++) {
-			if (r_ptr->d_char == re_ptr->r_char[i]) ok = TRUE;
+			if (creature_type(r_ptr) == re_ptr->r_char[i]) ok = TRUE;
 		}
 		if (!ok) return(FALSE);
 	}
 	if (re_ptr->nr_char[0]) {
 		for (i = 0; i < 10; i++) {
-			if (r_ptr->d_char == re_ptr->nr_char[i]) return(FALSE);
+			if (creature_type(r_ptr) == re_ptr->nr_char[i]) return(FALSE);
 		}
 	}
 

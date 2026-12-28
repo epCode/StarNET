@@ -4990,7 +4990,7 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 				else if (ma_ptr->effect == MA_SLOW) {
 #if 0 /* less message order problems */
 					if (!((r_ptr->flags2 & RF2_NEVER_MOVE)
-					    || strchr("ANUjmeEv$,DdsbBFIJQSXclnw!=?+", r_ptr->d_char))) {
+					    || strchr("ANUjmeEv$,DdsbBFIJQSXclnw!=?+", creature_type(r_ptr)))) {
 						msg_format(Ind, "You kick %s in the ankle.", m_name);
 						special_effect = MA_SLOW;
 					} else {
@@ -4999,7 +4999,7 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 					}
 #else
 					if (!((r_ptr->flags2 & RF2_NEVER_MOVE)
-					    || strchr("ANUjmeEv$,DdsbBFIJQSXclnw!=?+", r_ptr->d_char)))
+					    || strchr("ANUjmeEv$,DdsbBFIJQSXclnw!=?+", creature_type(r_ptr))))
 						special_effect = MA_SLOW;
 					sprintf(hit_desc, ma_ptr->desc, m_name);
 #endif

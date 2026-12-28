@@ -213,7 +213,7 @@ W:1:0:5:2
 A:1/1
 
 N:25:& Emergency Ration~
-G:,:B
+G:,:s
 I:80:207:0
 W:5:0:3:250
 A:5/3:10/3:20/3
@@ -226,12 +226,12 @@ I:80:208:500
 W:0:0:5:1
 
 N:27:& Glass~ of Spotchka
-G:,:r
+G:,:B
 I:80:209:1000
 W:0:0:10:2
 
 N:28:& Fusion Pick~
-G:\:D
+G:\:W
 I:20:7:3
 W:50:0:250:700
 A:50/2
@@ -245,7 +245,7 @@ W:60:0:3:70000
 F:INSTA_ART
 
 N:30:& Broken Vibroknife~
-G:|:D
+G:\:u
 I:23:1:0
 W:0:0:20:1
 A:0/2:5/2
@@ -253,7 +253,7 @@ P:0:1d1:-2:-4:0
 F:SHOW_MODS
 
 N:31:& Heavy Vibrosword~
-G:|:W
+G:\:s
 I:23:21:0
 W:15:0:160:550
 A:15/1
@@ -261,7 +261,7 @@ P:0:3d5:0:0:0
 F:SHOW_MODS | SHOULD2H
 
 N:32:& Curved Vibroblade~
-G:|:W
+G:\:s
 I:23:18:0
 W:10:0:130:250
 A:10/1
@@ -269,7 +269,7 @@ P:0:2d5:0:0:0
 F:SHOW_MODS | COULD2H
 
 N:33:& Desert Blade~
-G:|:W
+G:\:u
 I:23:15:0
 W:5:0:100:200
 A:5/1
@@ -277,7 +277,7 @@ P:0:2d4:0:0:0
 F:SHOW_MODS | COULD2H
 
 N:34:& Broad Vibrosword~
-G:|:W
+G:\:s
 I:23:16:0
 W:10:0:150:255
 A:10/1:15/1
@@ -285,7 +285,7 @@ P:0:2d6:0:0:0
 F:SHOW_MODS | COULD2H
 
 N:35:& Short Vibroblade~
-G:|:W
+G:\:s
 I:23:10:0
 W:5:0:80:90
 A:5/1
@@ -293,7 +293,7 @@ P:0:1d7:0:0:0
 F:SHOW_MODS
 
 N:36:& Phrik Greatblade~
-G:|:h
+G:\:w
 I:23:30:0
 W:70:0:180:4000
 A:70/8
@@ -302,7 +302,7 @@ F:RES_CHAOS | CHAOTIC | SHOW_MODS | SHOULD2H
 F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | UNBLESSED
 
 N:37:& Long Vibrosword~
-G:|:W
+G:\:s
 I:23:25:0
 W:20:0:200:775
 A:20/1:40/1
@@ -310,7 +310,7 @@ P:0:4d6:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:38:& Parrying Knife~
-G:|:W
+G:\:s
 I:23:5:0
 W:3:0:30:25
 A:3/1
@@ -318,7 +318,7 @@ P:0:1d5:0:0:0
 F:SHOW_MODS
 
 N:39:& Spacer's Cutlass~
-G:|:W
+G:\:s
 I:23:12:0
 W:5:0:110:140
 A:5/1
@@ -326,7 +326,7 @@ P:0:2d4:0:0:0
 F:SHOW_MODS | COULD2H
 
 N:40:& Executioner's Vibrosword~
-G:|:r
+G:\:s
 I:23:28:0
 W:35:0:260:850
 A:35/2
@@ -334,7 +334,7 @@ P:0:5d6:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:41:& Echani Blade~
-G:|:W
+G:\:W
 I:23:20:0
 W:20:0:100:470
 A:20/2
@@ -342,7 +342,7 @@ P:0:3d4:0:0:0
 F:SHOW_MODS | SHOULD2H
 
 N:42:& Vibrosword~
-G:|:W
+G:\:s
 I:23:17:0
 W:10:0:140:300
 A:10/1:20/1
@@ -350,7 +350,7 @@ P:0:2d6:0:0:0
 F:SHOW_MODS | COULD2H
 
 N:43:& Vibroknife~
-G:|:W
+G:\:s
 I:23:4:0
 W:0:0:24:10
 A:0/1:5/1:10/1:20/1
@@ -358,7 +358,7 @@ P:0:1d4:0:0:0
 F:SHOW_MODS
 
 N:44:& Vibro-Rapier~
-G:|:W
+G:\:W
 I:23:7:0
 W:5:0:40:42
 A:5/2
@@ -366,7 +366,7 @@ P:0:1d6:0:0:0
 F:SHOW_MODS
 
 N:45:& Sabre~
-G:|:W
+G:\:W
 I:23:11:0
 W:5:0:50:50
 A:5/1
@@ -374,7 +374,7 @@ P:0:1d7:0:0:0
 F:SHOW_MODS
 
 N:46:& Duelling Blade~
-G:|:W
+G:\:W
 I:23:8:0
 W:5:0:70:48
 A:5/1
@@ -382,7 +382,7 @@ P:0:1d6:0:0:0
 F:SHOW_MODS
 
 N:47:& Broken Vibroblade~
-G:|:D
+G:\:u
 I:23:2:0
 W:0:0:50:2
 A:0/2:5/2
@@ -406,7 +406,7 @@ P:0:1d4:0:0:0
 F:SHOW_MODS | IGNORE_WATER
 
 N:50:& Chain Flail~
-G:\:D
+G:\:s
 I:21:13:0
 W:10:0:140:353
 A:10/1
@@ -414,7 +414,7 @@ P:0:3d5:0:0:0
 F:SHOW_MODS | SHOULD2H
 
 N:51:& Two-Handed Flail~
-G:\:y
+G:\:s
 I:21:18:0
 W:35:0:280:740
 A:35/1:60/2
@@ -422,7 +422,7 @@ P:0:4d6:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:52:& Spiked Mace~
-G:\:D
+G:\:s
 I:21:12:0
 W:10:0:140:225
 A:10/1
@@ -438,7 +438,7 @@ P:0:3d4:0:0:0
 F:SHOW_MODS | SHOULD2H
 
 N:54:& Quarterstaff~
-G:\:U
+G:\:u
 I:21:3:0
 W:10:0:140:200
 A:10/1
@@ -446,7 +446,7 @@ P:0:4d4:0:0:10
 F:SHOW_MODS | MUST2H
 
 N:55:& Bone Club~
-G:\:D
+G:\:w
 I:21:8:0
 W:10:0:150:316
 A:10/1
@@ -462,7 +462,7 @@ P:0:3d7:0:0:0
 F:SHOW_MODS | SHOULD2H
 
 N:57:& Concussion Maul~
-G:\:v
+G:\:s
 I:21:20:0
 W:80:0:400:4300
 A:80/7
@@ -479,8 +479,8 @@ P:0:2d5:0:0:0
 F:SHOW_MODS | COULD2H
 
 N:59:& Hooked Gaffi Stick~
-G:/:s
-I:24:10:0
+G:/:U
+I:22:11:0
 W:15:0:200:808
 A:15/1
 P:0:4d6:0:0:0
@@ -503,7 +503,7 @@ P:0:4d8:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:62:& Force Pike~
-G:/:s
+G:/:D
 I:22:4:0
 W:10:0:140:411
 A:10/1
@@ -527,7 +527,7 @@ P:0:1d5:0:0:0
 F:SHOW_MODS
 
 N:65:& Trident~
-G:/:y
+G:/:s
 I:22:5:0
 W:5:0:100:362
 A:5/1
@@ -543,7 +543,7 @@ P:0:4d9:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:67:& Great Lightsaber~
-G:/:s
+G:/:B
 I:24:25:0
 W:25:0:230:700
 A:25/1
@@ -551,7 +551,7 @@ P:0:5d5:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:68:& Battle Lightsaber~
-G:/:s
+G:/:B
 I:24:22:0
 W:15:0:170:434
 A:15/1
@@ -559,7 +559,7 @@ P:0:3d6:0:0:0
 F:SHOW_MODS | SHOULD2H
 
 N:69:& Heavy War Lightsaber~
-G:/:D
+G:/:B
 I:24:28:0
 W:30:0:250:750
 A:30/2
@@ -567,8 +567,8 @@ P:0:4d7:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:70:& Broad Lightsaber~
-G:/:s
-I:24:11:0
+G:|:B
+I:24:31:0
 W:15:0:150:304
 A:15/1
 P:0:2d6:0:0:0
@@ -583,7 +583,7 @@ P:0:6d4:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:72:& Scythe~ of Slicing
-G:/:B
+G:/:W
 I:22:30:0
 W:60:0:300:3500
 A:60/5
@@ -600,7 +600,7 @@ P:0:1d2:0:0:0
 F:SHOW_MODS | TUNNEL | MUST2H
 
 N:85:& Powered Shovel~
-G:\:G
+G:\:W
 I:20:2:2
 W:20:0:50:120
 A:20/3
@@ -608,7 +608,7 @@ P:0:1d2:0:0:0
 F:SHOW_MODS | TUNNEL | MUST2H
 
 N:86:& Fusion Shovel~
-G:\:B
+G:\:W
 I:20:3:3
 W:40:0:120:200
 A:40/4
@@ -624,7 +624,7 @@ P:0:1d3:0:0:0
 F:SHOW_MODS | TUNNEL | MUST2H
 
 N:88:& Heavy Mining Pick~
-G:\:g
+G:\:D
 I:20:5:2
 W:30:0:180:300
 A:30/3
@@ -632,7 +632,7 @@ P:0:1d3:0:0:0
 F:SHOW_MODS | TUNNEL | MUST2H
 
 N:89:& Vibro-Pick~
-G:\:b
+G:\:s
 I:20:6:3
 W:50:0:200:600
 A:50/4
@@ -640,7 +640,7 @@ P:0:1d4:0:0:0
 F:SHOW_MODS | TUNNEL | MUST2H
 
 N:90:& Camouflage Cloak~
-G:(:G
+G:(:g
 I:35:2:0
 W:30:0:5:1500
 A:30/4
@@ -680,21 +680,21 @@ P:2:0d0:0:0:0
 F:IGNORE_WATER
 
 N:95:& Pilot Helmet~
-G:]:s
+G:]:w
 I:32:3:0
 W:10:0:20:30
 A:10/1
 P:3:1d1:0:0:0
 
 N:96:& Trooper Helmet~
-G:]:s
+G:]:w
 I:32:5:0
 W:20:0:75:75
 A:20/1
 P:5:1d3:0:0:0
 
 N:97:& Durasteel Helmet~
-G:]:W
+G:]:s
 I:32:6:0
 W:40:0:65:200
 A:40/1
@@ -708,7 +708,7 @@ A:40/1
 P:0:1d1:0:0:0
 
 N:99:& Tactical Visor~
-G:]:y
+G:]:D
 I:33:11:0
 W:50:0:30:3000
 A:50/1
@@ -716,7 +716,7 @@ P:0:1d1:0:0:0
 F:IGNORE_ACID | IGNORE_WATER
 
 N:100:& Targeting Visor~
-G:]:v
+G:]:R
 I:33:12:0
 W:55:0:40:4000
 A:55/1
@@ -724,7 +724,7 @@ P:0:1d1:0:0:0
 F:IGNORE_ACID | IGNORE_WATER
 
 N:101:& Robe~
-G:(:b
+G:(:u
 I:36:2:0
 W:1:0:20:11
 A:10/1:50/1
@@ -732,7 +732,7 @@ P:2:0d0:0:0:0
 F:IGNORE_WATER
 
 N:102:Slave Rags
-G:(:D
+G:(:s
 I:36:1:0
 W:0:0:10:1
 A:0/1
@@ -756,7 +756,7 @@ P:5:1d1:0:0:0
 F:IGNORE_WATER
 
 N:105:Leather Armour~
-G:(:U
+G:(:u
 I:36:6:0
 W:5:0:100:150
 A:5/1
@@ -764,7 +764,7 @@ P:6:1d1:-1:0:0
 F:IGNORE_WATER
 
 N:106:Studded Leather Armour~
-G:(:U
+G:(:u
 I:36:7:0
 W:10:0:110:200
 A:10/1
@@ -780,14 +780,14 @@ P:11:1d1:-1:0:0
 F:IGNORE_WATER
 
 N:108:Light Plastoid Armour~
-G:[:s
+G:[:W
 I:37:3:0
 W:14:0:200:550
 A:14/1
 P:13:1d4:-2:0:0
 
 N:109:Scout Armour~
-G:[:s
+G:[:W
 I:37:4:0
 W:15:0:220:750
 A:15/1
@@ -801,7 +801,7 @@ A:14/1
 P:14:1d4:-5:0:-8
 
 N:111:Reinforced Scout Armour~
-G:[:s
+G:[:W
 I:37:6:0
 W:18:0:270:900
 A:18/1
@@ -822,35 +822,35 @@ A:20/1
 P:19:1d4:-3:0:0
 
 N:114:Half-Plate Trooper Armour~
-G:[:W
+G:[:w
 I:37:12:0
 W:23:0:260:1200
 A:23/1
 P:22:1d6:-3:0:0
 
 N:115:Lamellar Durasteel Armour~
-G:[:W
+G:[:s
 I:37:13:0
 W:26:0:290:1250
 A:26/1
 P:23:1d6:-3:0:0
 
 N:116:Trooper Armour~
-G:[:W
+G:[:w
 I:37:15:0
 W:27:0:310:1350
 A:27/1
 P:25:2d4:-4:0:0
 
 N:117:Heavy Trooper Armour~
-G:[:W
+G:[:w
 I:37:18:0
 W:30:0:340:1500
 A:30/1
 P:28:2d4:-4:0:0
 
 N:118:Cortosis Plate Armour~
-G:[:v
+G:[:D
 I:37:30:0
 W:75:0:250:20000
 A:75/4
@@ -874,14 +874,14 @@ P:24:1d4:-1:0:10
 F:IGNORE_ACID | IGNORE_WATER | OFTEN_EGO
 
 N:121:Layered Scout Armour~
-G:[:s
+G:[:W
 I:37:7:0
 W:17:0:250:850
 A:17/1
 P:16:1d4:-2:0:0
 
 N:122:& Deflector Shield~
-G:):G
+G:):B
 I:34:10:0
 W:80:0:120:10000
 A:80/4
@@ -891,7 +891,7 @@ F:IGNORE_ACID | IGNORE_WATER
 $NEW_SHIELDS_NO_AC$F:EASY_KNOW
 
 N:123:& Cloak~
-G:(:g
+G:(:u
 I:35:1:0
 W:1:0:10:3
 A:1/1:20/1
@@ -915,7 +915,7 @@ P:1:0d0:0:0:0
 F:IGNORE_WATER
 
 N:126:& Set~ of Gauntlets
-G:]:U
+G:]:s
 I:31:2:0
 W:10:0:25:35
 A:10/1
@@ -923,7 +923,7 @@ P:2:1d1:0:0:0
 F:IGNORE_FIRE
 
 N:127:& Set~ of Spiked Gauntlets
-G:]:W
+G:]:s
 I:31:5:0
 W:50:0:40:100
 A:50/1
@@ -959,7 +959,7 @@ $USE_NEW_SHIELDS!P:3:1d2:0:0:0
 $NEW_SHIELDS_NO_AC$F:EASY_KNOW
 
 N:131:& Riot Shield~
-G:):s
+G:):W
 I:34:5:0
 W:30:0:120:200
 A:30/1
@@ -968,7 +968,7 @@ $USE_NEW_SHIELDS!P:5:1d3:0:0:0
 $NEW_SHIELDS_NO_AC$F:EASY_KNOW
 
 N:132:Might
-G:=:d
+G:":d
 I:45:24:0
 W:15:0:2:500
 A:15/1
@@ -976,7 +976,7 @@ F:STR | CON | HIDE_TYPE
 F:SUST_STR | SUST_CON
 
 N:133:Cunning
-G:=:d
+G:":d
 I:45:26:0
 W:15:0:2:500
 A:15/1
@@ -984,7 +984,7 @@ F:DEX | INT | HIDE_TYPE
 F:SUST_DEX | SUST_INT
 
 N:134:Toughness
-G:=:d
+G:":d
 I:45:27:0
 W:15:0:2:500
 A:15/1
@@ -992,7 +992,7 @@ F:CON | DEX | HIDE_TYPE
 F:SUST_CON | SUST_DEX
 
 N:135:Prowess
-G:=:d
+G:":d
 I:45:25:0
 W:15:0:2:500
 A:15/1
@@ -1000,21 +1000,21 @@ F:STR | INT | HIDE_TYPE
 F:SUST_STR | SUST_INT
 
 N:136:Speed
-G:=:d
+G:":d
 I:45:31:0
 W:75:0:2:15000
 A:75/3
 F:SPEED | HIDE_TYPE
 
 N:137:Searching
-G:=:d
+G:":d
 I:45:23:0
 W:5:0:2:250
 A:5/1
 F:SEARCH | HIDE_TYPE
 
 N:138:Random Transit
-G:=:d
+G:":d
 I:45:4:0
 W:5:0:2:250
 A:5/1
@@ -1022,56 +1022,56 @@ F:CURSED | TELEPORT | EASY_KNOW | ACTIVATE
 D:Moves you to a random location, at random intervals.
 
 N:139:Slow Metabolism
-G:=:d
+G:":d
 I:45:6:0
 W:5:0:2:250
 A:5/1
 F:SLOW_DIGEST | EASY_KNOW
 
 N:140:Heat Shielding
-G:=:d
+G:":d
 I:45:8:0
 W:10:0:2:250
 A:10/1
 F:RES_FIRE | EASY_KNOW
 
 N:141:Thermal Lining
-G:=:d
+G:":d
 I:45:9:0
 W:10:0:2:250
 A:10/1
 F:RES_COLD | EASY_KNOW
 
 N:142:Soft Landing
-G:=:d
+G:":d
 I:45:7:0
 W:5:0:2:200
 A:5/1
 F:FEATHER | EASY_KNOW
 
 N:143:Toxin Filtering
-G:=:d
+G:":d
 I:45:20:0
 W:30:0:2:5000
 A:30/2
 F:RES_POIS | EASY_KNOW
 
 N:144:Free Movement
-G:=:d
+G:":d
 I:45:21:0
 W:17:0:2:1500
 A:17/1:18/1:19/1
 F:FREE_ACT | EASY_KNOW
 
 N:145:Weakness
-G:=:d
+G:":d
 I:45:2:-5
 W:5:0:2:0
 A:5/1
 F:CURSED | STR | HIDE_TYPE
 
 N:146:Flames
-G:=:d
+G:":d
 I:45:18:0
 W:25:0:2:5000
 A:25/3
@@ -1080,7 +1080,7 @@ F:RES_FIRE | ACTIVATE | BRAND_FIRE
 d:Affects your armour class.
 
 N:147:Acid
-G:=:d
+G:":d
 I:45:17:0
 W:25:0:2:5000
 A:25/3
@@ -1089,7 +1089,7 @@ F:RES_ACID | ACTIVATE | BRAND_ACID
 d:Affects your armour class.
 
 N:148:Ice
-G:=:d
+G:":d
 I:45:19:0
 W:25:0:2:5000
 A:25/3
@@ -1098,56 +1098,56 @@ F:RES_COLD | ACTIVATE | BRAND_COLD
 d:Affects your armour class.
 
 N:149:Misery
-G:=:d
+G:":d
 I:45:0:-5
 W:50:0:2:0
 A:50/1
 F:CURSED | TELEPORT | WIS | CHR | HIDE_TYPE | AUTO_CURSE
 
 N:150:Stupidity
-G:=:d
+G:":d
 I:45:3:-5
 W:5:0:2:0
 A:5/1
 F:CURSED | INT | HIDE_TYPE
 
 N:151:Damage
-G:=:d
+G:":d
 I:45:29:0
 W:17:0:2:500
 A:17/1
 d:Affects damage you deal in melee combat.
 
 N:152:Accuracy
-G:=:d
+G:":d
 I:45:28:0
 W:15:0:2:500
 A:15/1
 d:Affects your chance to hit in melee or ranged combat.
 
 N:153:Plating
-G:=:d
+G:":d
 I:45:16:0
 W:10:0:2:500
 A:10/1
 d:Affects your armour class.
 
 N:154:Screeching Alarm
-G:=:d
+G:":d
 I:45:1:0
 W:5:0:2:0
 A:5/1
 F:CURSED | AGGRAVATE | EASY_KNOW | AUTO_CURSE
 
 N:155:Hidden Sight
-G:=:d
+G:":d
 I:45:22:0
 W:20:0:2:340
 A:30/1
 F:SEE_INVIS | EASY_KNOW
 
 N:156:Steadiness
-G:=:d
+G:":d
 I:45:10:0
 W:15:0:2:500
 A:15/1
@@ -1155,7 +1155,7 @@ F:CON | WIS | HIDE_TYPE
 F:SUST_CON | SUST_WIS
 
 N:157:Tenacity
-G:=:d
+G:":d
 I:45:11:0
 W:15:0:2:500
 A:15/1
@@ -1163,7 +1163,7 @@ F:STR | WIS | HIDE_TYPE
 F:SUST_STR | SUST_WIS
 
 N:158:Preparedness
-G:=:d
+G:":d
 I:45:12:0
 W:15:0:2:500
 A:15/1
@@ -1171,7 +1171,7 @@ F:CON | INT | HIDE_TYPE
 F:SUST_CON | SUST_INT
 
 N:159:Gallantry
-G:=:d
+G:":d
 I:45:13:0
 W:15:0:2:500
 A:15/1
@@ -1179,21 +1179,21 @@ F:DEX | WIS | HIDE_TYPE
 F:SUST_DEX | SUST_WIS
 
 N:160:Lasting Steadiness
-G:=:d
+G:":d
 I:45:14:0
 W:127:0:2:400
 A:127/0
 F:SUST_CON | SUST_WIS | EASY_KNOW
 
 N:161:Lasting Cunning
-G:=:d
+G:":d
 I:45:15:0
 W:127:0:2:400
 A:127/0
 F:SUST_STR | SUST_INT | EASY_KNOW
 
 N:162:Slaying
-G:=:d
+G:":d
 I:45:30:0
 W:20:0:2:1000
 A:20/1
@@ -1253,7 +1253,7 @@ F:EASY_KNOW
 d:It looks nice.
 
 N:170:Double Scout Armour~
-G:[:s
+G:[:W
 I:37:5:0
 W:16:0:230:700
 A:16/1
@@ -1279,56 +1279,56 @@ F:CURSED | STR | INT | WIS | DEX | CON | CHR | HIDE_TYPE
 F:AUTO_CURSE | CURSE_NO_DROP | HEAVY_CURSE
 
 N:173:Weapon Calibration
-G:?:d
+G:+:d
 I:70:17:0
 W:15:0:5:125
 A:15/1
 D:Modifies weapons, trap kits, power packs. Higher fail chance on item stacks.
 
 N:174:Weapon Overclocking
-G:?:d
+G:+:d
 I:70:18:0
 W:15:0:5:125
 A:15/1
 D:Modifies weapons, trap kits, power packs. Higher fail chance on item stacks.
 
 N:175:Armour Plating
-G:?:d
+G:+:d
 I:70:16:0
 W:15:0:5:125
 A:15/1
 D:Modifies armour. Higher fail chance on item stacks.
 
 N:176:Analysis
-G:?:d
+G:+:d
 I:70:12:0
 W:1:0:5:50
 A:1/1:5/1:10/1:30/1
 d:Identifies an unknown item.
 
 N:177:*Analysis*
-G:?:d
+G:+:d
 I:70:13:0
 W:30:0:5:1000
 A:30/1:50/2:80/1:100/1
 D:Identifies an unknown item and reveals all its hidden powers.
 
 N:178:Rumours
-G:?:d
+G:+:d
 I:70:51:0
 W:1:0:5:10
 A:1/1
 D:It tells a random rumour that may or may not be true.
 
 N:179:Overload
-G:?:d
+G:+:d
 I:70:50:0
 W:100:0:5:10000
 A:100/8
 D:Creates a ball of plasma for 500 damage. Hits the reader too if not resisting.
 
 N:180:Bug Removal
-G:?:d
+G:+:d
 I:70:14:0
 W:10:0:5:100
 A:10/1:20/2:40/2
@@ -1336,14 +1336,14 @@ D:Breaks at least one light sabotage on any of your items,
 D:prioritizing your equipment.
 
 N:181:Flare
-G:?:d
+G:+:d
 I:70:24:0
 W:0:0:5:15
 A:0/1:3/1:10/1
 D:Lights up your close surroundings or a whole room.
 
 N:182:Firebombing
-G:?:d
+G:+:d
 I:70:48:0
 W:50:0:5:1000
 A:50/4
@@ -1351,7 +1351,7 @@ F:IGNORE_FIRE
 D:Creates a ball of fire for 500 damage. Hits the reader too if not resisting.
 
 N:183:Freezing Gas
-G:?:d
+G:+:d
 I:70:49:0
 W:75:0:5:1000
 A:75/6
@@ -1359,7 +1359,7 @@ F:IGNORE_WATER
 D:Creates a ball of ice for 500 damage. Hits the reader too if not resisting.
 
 N:184:Monster Lure
-G:?:d
+G:+:d
 I:70:4:0
 W:1:0:5:0
 A:1/1
@@ -1367,35 +1367,35 @@ d:Summons random, hostile monsters next to you.
 d:Only works in dungeons and not on a staircase or on a shortcut tunnel.
 
 N:185:Short Hop
-G:?:d
+G:+:d
 I:70:8:0
 W:1:0:5:15
 A:1/1
 D:Randomly moves you within a short range
 
 N:186:Escape Route
-G:?:d
+G:+:d
 I:70:9:0
 W:10:0:5:400
 A:10/1
 D:Randomly moves you within a long range.
 
 N:188:Confusing Strikes
-G:?:d
+G:+:d
 I:70:36:0
 W:5:0:5:30
 A:5/1
 D:Makes 1d5 of your subsequent melee attacks apply confusion to your target.
 
 N:189:Area Scan
-G:?:d
+G:+:d
 I:70:25:0
 W:5:0:5:40
 A:5/1
 D:Maps your surroundings.
 
 N:190:Shield Barrier
-G:?:d
+G:+:d
 I:70:38:0
 W:50:0:5:1000
 A:50/2:90/4
@@ -1404,84 +1404,84 @@ D:Enemies cannot attack anyone inside this barrier in melee
 D:and they cannot summon on the runed area either.
 
 N:191:*Bug Removal*
-G:?:d
+G:+:d
 I:70:15:0
 W:50:0:5:8000
 A:50/8:75/8:85/8:95/4
 D:Breaks all light and heavy sabotages on all your items.
 
 N:192:Credit Scan
-G:?:d
+G:+:d
 I:70:26:0
 W:0:0:5:15
 A:0/1
 D:Detects all nearby objects and treasure.
 
 N:194:Trap Scan
-G:?:d
+G:+:d
 I:70:28:0
 W:5:0:5:35
 A:5/1:10/1
 d:Detects all nearby traps.
 
 N:197:Exit Scan
-G:?:d
+G:+:d
 I:70:29:0
 W:5:0:5:25
 A:5/1:10/1:15/1
 d:Detects all nearby doors and stairs.
 
 N:198:Supply Drop
-G:?:d
+G:+:d
 I:70:46:0
 W:20:0:5:50000
 A:20/8
 D:Creates a random equipment piece, quality depending on depth where it's read.
 
 N:199:*Supply Drop*
-G:?:d
+G:+:d
 I:70:47:0
 W:60:0:5:100000
 A:60/16
 D:Creates 2 or 3 random equippables, quality depending on depth where it's read.
 
 N:200:Extermination
-G:?:d
+G:+:d
 I:70:45:0
 W:50:0:5:3000
 A:50/4:100/4
 D:Eradicates all monsters close to you, draining your hit points for each.
 
 N:201:Heat Scan
-G:?:d
+G:+:d
 I:70:30:0
 W:1:0:5:15
 A:1/1
 D:Detects nearby invisible creatures.
 
 N:202:Loud Broadcast
-G:?:d
+G:+:d
 I:70:1:0
 W:5:0:5:0
 A:5/1
 D:Wakes up all nearby monsters and hastes those in your line of sight.
 
 N:203:Trap Network
-G:?:d
+G:+:d
 I:70:7:0
 W:10:0:5:0
 A:10/1
 D:Spawns a cuff of random traps around you.
 
 N:204:Trap and Door Demolition
-G:?:d
+G:+:d
 I:70:39:0
 W:10:0:5:50
 A:10/1
 D:Destroys traps and doors.
 
 N:205:Legendary Modification
-G:?:d
+G:+:d
 I:70:52:0
 W:70:0:5:500000
 A:80/300
@@ -1489,14 +1489,14 @@ F:IGNORE_ACID | IGNORE_FIRE | IGNORE_WATER
 D:Creates a random legendary item from a basic item that must not possess ego-powers.
 
 N:206:Recharging
-G:?:d
+G:+:d
 I:70:22:0
 W:40:0:5:150
 A:40/1
 D:Attempts to recharge emitters, field generators or modules.
 
 N:207:Purge
-G:?:d
+G:+:d
 I:70:44:0
 W:40:0:5:2000
 A:40/4:80/4
@@ -1504,14 +1504,14 @@ D:Eradicates a certain type of monster on the level, determined by which monster
 D:is standing closest to you. It drains your hit points for each monster.
 
 N:208:Blackout
-G:?:d
+G:+:d
 I:70:0:0
 W:1:0:5:0
 A:1/1
 D:Darkens the room you're in and may blind you temporarily.
 
 N:209:Villain Deterrent
-G:?:d
+G:+:d
 I:70:37:0
 W:30:0:5:250
 A:7/2:15/2:30/2
@@ -1519,49 +1519,49 @@ D:Evil creatures that try to hit you in melee might get repelled temporarily.
 D:Loses effectiveness against monsters of higher level than you.
 
 N:210:Ration Drop
-G:?:d
+G:+:d
 I:70:32:0
 W:5:0:5:10
 A:5/1:20/1:50/1:75/1
 D:Removes your hunger and also cures being gorged.
 
 N:211:Droid Shutdown
-G:?:d
+G:+:d
 I:70:42:0
 W:40:0:5:200
 A:40/1
 D:Damages all droids in sight by 100 + your level * 8.
 
 N:212:*Weapon Tuning*
-G:?:d
+G:+:d
 I:70:21:0
 W:20:0:5:1250
 A:20/3:50/2
 D:May modify weapons or power pack up to (+15,+15). Higher fail chance on item stacks.
 
 N:213:Weapon Sabotage
-G:?:d
+G:+:d
 I:70:3:0
 W:50:0:5:0
 A:50/1
 D:Ruins all special features of your equipped weapon and sabotages it.
 
 N:214:*Armour Tuning*
-G:?:d
+G:+:d
 I:70:20:0
 W:20:0:5:1250
 A:20/3:50/2
 D:May modify armour up to [+15]. Higher fail chance on item stacks.
 
 N:215:Armour Sabotage
-G:?:d
+G:+:d
 I:70:2:0
 W:50:0:5:0
 A:50/1
 D:Ruins all special features of your equipped body armour and sabotages it.
 
 N:216:Rogue Droid Activation
-G:?:d
+G:+:d
 I:70:5:0
 W:15:0:5:0
 A:15/1
@@ -1569,28 +1569,28 @@ d:Summons random hostile, non-unique, droids monsters next to you.
 D:Only works in dungeons and not on a staircase or on a shortcut tunnel.
 
 N:217:Battle Tactics
-G:?:d
+G:+:d
 I:70:33:0
 W:1:0:5:15
 A:1/1
 D:Temporarily increases armour class by +6 and hit chance by +3.
 
 N:218:Advanced Battle Tactics
-G:?:d
+G:+:d
 I:70:34:0
 W:10:0:5:200
 A:10/1
 D:Temporarily increases armour class by +10 and hit chance by +5.
 
 N:219:Master Battle Tactics
-G:?:d
+G:+:d
 I:70:35:0
 W:25:0:5:1500
 A:25/1
 D:Temporarily increases armour class by +16 and hit chance by +8.
 
 N:220:Speeder Recall
-G:?:d
+G:+:d
 I:70:11:0
 W:5:0:5:150
 A:5/1
@@ -1598,7 +1598,7 @@ D:Calls a speeder that takes you into or out of dungeons, to a specific floor,
 D:or to specific world map sectors.
 
 N:221:*Demolition*
-G:?:d
+G:+:d
 I:70:41:0
 W:40:0:5:5000
 A:40/8
@@ -2477,7 +2477,7 @@ D:Heals 250 to 400 hit points, depending on gadget skill,
 D:and cures stun and most cuts.
 
 N:330:& Holocron~ of Telekinesis
-G:?:M
+G:*:y
 I:111:0:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -2485,7 +2485,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_WATER | IGNORE_MANA
 
 N:331:& Holocron~ of Force Speed
-G:?:f
+G:*:y
 I:111:1:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -2493,7 +2493,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_FIRE | IGNORE_WATER
 
 N:332:& Holocron~ of Mind Tricks
-G:?:e
+G:*:y
 I:111:2:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -2501,7 +2501,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_ELEC | IGNORE_WATER
 
 N:333:& Holocron~ of Force Sense
-G:?:H
+G:*:y
 I:111:3:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -2509,7 +2509,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_ACID | IGNORE_WATER
 
 N:334:& Holocron~ of Lightsaber Forms
-G:?:Y
+G:*:y
 I:111:4:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -2517,7 +2517,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_WATER
 
 N:335:& Holocron~ of Healing
-G:?:q
+G:#:B
 I:111:5:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -2525,7 +2525,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_WATER
 
 N:336:& Holocron~ of Protection
-G:?:u
+G:#:B
 I:111:6:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -2533,7 +2533,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_WATER
 
 N:337:& Holocron~ of Lightning
-G:?:D
+G:^:R
 I:111:7:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -2541,28 +2541,28 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_WATER
 
 N:338:& Small cargo crate~
-G:~:s
+G:~:u
 I:7:1:0
 W:5:0:250:20
 A:5/1
 P:0:2d3:0:0:0
 
 N:339:& Large cargo crate~
-G:~:s
+G:~:u
 I:7:5:0
 W:15:0:500:60
 A:15/1
 P:0:2d5:0:0:0
 
 N:340:& Small iron strongbox~
-G:~:s
+G:~:D
 I:7:2:0
 W:25:0:400:100
 A:25/1
 P:0:2d4:0:0:0
 
 N:341:& Large iron strongbox~
-G:~:s
+G:~:D
 I:7:6:0
 W:35:0:1000:150
 A:35/1
@@ -2583,14 +2583,14 @@ A:55/1
 P:0:2d6:0:0:0
 
 N:344:& Smashed crate~
-G:~:s
+G:~:u
 I:7:0:0
 W:0:0:250:0
 A:75/1
 F:EASY_KNOW
 
 N:345:& Iron Spike~
-G:~:W
+G:~:s
 I:5:0:0
 W:1:0:4:1
 A:1/1
@@ -2598,7 +2598,7 @@ P:0:1d1:0:0:0
 D:It can be used to jam doors.
 
 N:346:& Glow Rod~
-G:~:u
+G:~:y
 I:39:0:0:4000
 W:1:0:20:3
 A:1/1
@@ -2607,7 +2607,7 @@ F:EASY_KNOW | LITE1 | FUEL_LITE
 d:Glow rods that are running out can be combined to extend their lifespan.
 
 N:347:& Fusion Lantern~
-G:~:U
+G:~:s
 I:39:1:0:7500
 W:3:0:35:150
 A:2/1:3/1:4/1:5/1
@@ -2870,19 +2870,17 @@ P:0:1d1:0:0:0
 F:IGNORE_WATER
 
 $ENABLE_OCCULT$N:379:& Holocron~ of Shadows
-$ENABLE_OCCULT$G:?:A
+$ENABLE_OCCULT$G:*:w
 $ENABLE_OCCULT$I:111:22:0
 $ENABLE_OCCULT$W:50:0:30:25000
-$ENABLE_OCCULT$A:50/50:100/50
 $ENABLE_OCCULT$P:0:1d1:0:0:0
 $ENABLE_OCCULT$F:FULL_NAME | EASY_KNOW | IGNORE_WATER
 $ENABLE_OCCULT$F:RES_DARK
 
 $ENABLE_OCCULT$N:380:& Holocron~ of Spirits
-$ENABLE_OCCULT$G:?:i
+$ENABLE_OCCULT$G:*:w
 $ENABLE_OCCULT$I:111:23:0
 $ENABLE_OCCULT$W:50:0:30:25000
-$ENABLE_OCCULT$A:50/50:100/50
 $ENABLE_OCCULT$P:0:1d1:0:0:0
 $ENABLE_OCCULT$F:FULL_NAME | EASY_KNOW | IGNORE_WATER | IGNORE_FIRE
 $ENABLE_OCCULT$F:RES_LITE
@@ -2897,7 +2895,7 @@ F:EASY_KNOW
 D:The weapon of choice in snowball fights.
 
 N:382:& Mug~ of Strong Jawa Juice
-G:,:y
+G:,:u
 I:80:213:500
 W:15:1:3:5000
 P:0:2d3:0:0:0
@@ -2912,25 +2910,24 @@ P:0:1d1:0:0:0
 D:There is enough space on it for some writing.
 
 $ENABLE_OHERETICISM$N:384:& Corrupted Holocron~ of Plasma
-$ENABLE_OHERETICISM$G:?:Z
+$ENABLE_OHERETICISM$G:*:w
 $ENABLE_OHERETICISM$I:111:24:0
 $ENABLE_OHERETICISM$W:50:0:30:25000
-$ENABLE_OHERETICISM$A:50/50:100/50
 $ENABLE_OHERETICISM$P:0:1d1:0:0:0
 $ENABLE_OHERETICISM$F:FULL_NAME | EASY_KNOW | IGNORE_WATER | IGNORE_FIRE
 $ENABLE_OHERETICISM$# for WIELD_BOOKS:
 $ENABLE_OHERETICISM$F:RES_CHAOS
 
 N:385:& Executioner Lightsaber~
-G:/:r
-I:24:6:0
+G:/:B
+I:24:30:0
 W:40:0:300:800
 A:40/3
 P:0:6d5:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:389:& Kolto Crystal~
-G:~:r
+G:~:B
 I:3:3:0
 W:2:0:20:20
 A:2/1
@@ -2938,7 +2935,7 @@ P:0:1d1:0:0:0
 D:A lump of raw healing crystal. Worth a good price.
 
 N:390:& Small Kolto Crystal~
-G:~:r
+G:~:B
 I:3:6:0
 W:0:0:10:3
 A:0/1
@@ -3010,7 +3007,7 @@ A:5/1
 P:0:1d2:0:0:0
 
 N:399:& Power Hammer~
-G:\:D
+G:\:s
 I:21:19:0
 W:40:0:300:750
 A:40/2:65/2
@@ -3028,7 +3025,7 @@ F:ACTIVATE | IGNORE_ACID
 F:CON
 
 N:401:Shock Trooper Armour~
-G:[:b
+G:[:r
 I:38:2:3
 W:55:0:200:40000
 A:55/50
@@ -3050,7 +3047,7 @@ F:SLOW_DIGEST | BRAND_COLD | SH_COLD
 F:CON
 
 N:403:Flametrooper Armour~
-G:[:r
+G:[:o
 I:38:4:2
 W:65:0:200:60000
 A:65/50
@@ -3071,7 +3068,7 @@ F:ACTIVATE | IGNORE_ACID
 F:CON
 
 N:405:Elite Commando Armour~
-G:[:h
+G:[:s
 I:38:6:0
 W:90:0:200:500000
 A:90/250
@@ -3091,7 +3088,7 @@ F:RES_BLIND
 F:CON
 
 N:406:Phantom Stealth Armour~
-G:[:L
+G:[:D
 I:38:10:0
 W:90:0:200:250000
 A:90/300
@@ -3101,7 +3098,7 @@ F:ACTIVATE | IGNORE_ACID
 F:WRAITH
 
 N:407:Demolition Trooper Armour~
-G:[:B
+G:[:U
 I:38:12:1
 W:80:0:200:100000
 A:80/110
@@ -3111,7 +3108,7 @@ F:ACTIVATE | IGNORE_ACID
 F:CON
 
 N:408:Riot Trooper Armour~
-G:[:U
+G:[:W
 I:38:14:3
 W:50:0:200:30000
 A:50/50
@@ -3121,7 +3118,7 @@ F:ACTIVATE | IGNORE_ACID
 F:CON
 
 N:409:Sonic Trooper Armour~
-G:[:y
+G:[:s
 I:38:16:2
 W:60:0:200:90000
 A:60/90
@@ -3132,7 +3129,7 @@ F:RES_FIRE | RES_ACID | RES_FEAR
 F:CON
 
 N:410:Prototype Reactor Armour~
-G:[:m
+G:[:s
 I:38:18:1
 W:80:0:200:150000
 A:80/130
@@ -3142,7 +3139,7 @@ F:ACTIVATE | IGNORE_ACID
 F:CON
 
 N:411:Balanced Reactor Armour~
-G:[:I
+G:[:W
 I:38:20:0
 W:95:0:200:300000
 A:90/180
@@ -3151,7 +3148,7 @@ F:RES_CHAOS | RES_DISEN | RES_SOUND | RES_SHARDS | LEVITATE |
 F:ACTIVATE | IGNORE_ACID
 
 N:412:Dark Trooper Armour~
-G:[:m
+G:[:D
 I:38:30:0
 W:100:0:200:1000000
 A:100/2000
@@ -3163,7 +3160,7 @@ F:RES_SHARDS | RES_SOUND | RES_DISEN | RES_CONF |
 F:ACTIVATE | IGNORE_ACID | IGNORE_MANA
 
 N:929:Crystal Plated Armour~
-G:[:H
+G:[:B
 I:38:41:0
 W:85:0:200:180000
 A:90/250
@@ -3181,7 +3178,7 @@ F:HOLD_LIFE | LEVITATE | RES_NETHER | RES_COLD | IM_POISON |
 F:ACTIVATE | IGNORE_ACID
 
 N:931:Radiation Trooper Armour~
-G:[:R
+G:[:y
 I:38:43:1
 W:90:0:200:100000
 A:90/48
@@ -3191,7 +3188,7 @@ F:ACTIVATE | IGNORE_ACID
 F:CON
 
 N:932:Jet Trooper Armour~
-G:[:B
+G:[:W
 I:38:44:0
 W:95:0:200:200000
 A:95/300
@@ -3201,7 +3198,7 @@ F:ACTIVATE | IGNORE_ACID | IGNORE_MANA
 F:SH_COLD | RES_COLD | RES_SOUND
 
 N:978:Cryo Commando Armour~
-G:[:c
+G:[:B
 I:38:45:2
 W:55:0:200:70000
 A:55/90
@@ -3212,7 +3209,7 @@ F:SH_COLD
 F:CON
 
 N:413:& Krayt Skull Helm~
-G:]:r
+G:]:w
 I:32:7:0
 W:45:0:50:4000
 A:60/6
@@ -3220,7 +3217,7 @@ P:5:1d3:0:0:10
 F:IGNORE_ACID | IGNORE_WATER | OFTEN_EGO
 
 N:414:& Krayt Scale Shield~
-G:):r
+G:):o
 I:34:6:0
 W:70:0:100:7000
 A:70/3
@@ -3302,49 +3299,49 @@ D:map and detects treasure, secret doors, stairs and traps nearby.
 D:Identifies all your items, tells you about yourself, disperses hallucinations.
 
 N:425:Fearlessness
-G:=:d
+G:":d
 I:45:38:0
 W:6:0:2:300
 A:6/2
 F:RES_FEAR | EASY_KNOW
 
 N:426:Glare and Darkness Resistance
-G:=:d
+G:":d
 I:45:39:0
 W:25:0:2:3000
 A:25/2
 F:RES_LITE | RES_DARK | EASY_KNOW
 
 N:427:Radiation Resistance
-G:=:d
+G:":d
 I:45:40:0
 W:34:0:2:8000
 A:34/2
 F:RES_NETHER | HOLD_LIFE | EASY_KNOW
 
 N:428:Pulse Resistance
-G:=:d
+G:":d
 I:45:41:0
 W:24:0:2:3000
 A:24/2
 F:RES_NEXUS | EASY_KNOW
 
 N:429:Sonic Resistance
-G:=:d
+G:":d
 I:45:42:0
 W:26:0:2:3000
 A:26/2
 F:RES_SOUND | EASY_KNOW
 
 N:430:Confusion Resistance
-G:=:d
+G:":d
 I:45:43:0
 W:22:0:2:3000
 A:22/2
 F:RES_CONF | EASY_KNOW
 
 N:431:Stone Skin
-G:=:d
+G:":d
 I:45:44:0
 W:25:0:2:2500
 A:25/2
@@ -3352,28 +3349,28 @@ F:RES_SHARDS
 d:Affects your armour class.
 
 N:432:Disruptor Resistance
-G:=:d
+G:":d
 I:45:45:0
 W:50:0:2:8000
 A:50/5
 F:RES_DISEN | EASY_KNOW
 
 N:433:Plasma Resistance
-G:=:d
+G:":d
 I:45:46:0
 W:50:0:2:8000
 A:50/2
 F:RES_CHAOS | RES_CONF | EASY_KNOW
 
 N:434:Clear Sight
-G:=:d
+G:":d
 I:45:47:0
 W:20:0:2:3000
 A:20/2
 F:RES_BLIND | EASY_KNOW
 
 N:435:the Warlord
-G:=:d
+G:":d
 I:45:48:0
 W:60:0:2:50000
 A:60/10
@@ -3381,7 +3378,7 @@ F:RES_DISEN | RES_POIS | HOLD_LIFE | FREE_ACT
 d:Affects your armour class.
 
 N:436:Extra Attacks
-G:=:d
+G:":d
 I:45:49:0
 W:40:0:2:7000
 A:40/2
@@ -3413,7 +3410,7 @@ P:0:1d1:0:0:0
 F:FOUNTAIN
 
 N:446:Fireworks
-G:?:R
+G:+:R
 I:70:72:0
 W:127:0:5:1
 A:127/0
@@ -3421,17 +3418,16 @@ F:EASY_KNOW
 D:Releases a strange firework rocket.
 
 $ENABLE_OUNLIFE$N:447:& Tainted Holocron~ of Unlife
-$ENABLE_OUNLIFE$G:?:n
+$ENABLE_OUNLIFE$G:*:w
 $ENABLE_OUNLIFE$I:111:25:0
 $ENABLE_OUNLIFE$W:50:0:30:25000
-$ENABLE_OUNLIFE$A:50/50:100/50
 $ENABLE_OUNLIFE$P:0:1d1:0:0:0
 $ENABLE_OUNLIFE$F:FULL_NAME | EASY_KNOW | IGNORE_WATER
 $ENABLE_OUNLIFE$# for WIELD_BOOKS:
 $ENABLE_OUNLIFE$F:HOLD_LIFE
 
 $ENABLE_DEMOLITIONIST$N:448:& Grinding Tool~
-$ENABLE_DEMOLITIONIST$G:~:D
+$ENABLE_DEMOLITIONIST$G:~:s
 $ENABLE_DEMOLITIONIST$I:12:8:0
 $ENABLE_DEMOLITIONIST$W:1:0:25:80
 $ENABLE_DEMOLITIONIST$$DEMOLITIONIST_IDDC_ONLY!A:5/10:10/20
@@ -3450,21 +3446,21 @@ $ENABLE_DEMOLITIONIST$F:EASY_KNOW | ACTIVATE
 $ENABLE_DEMOLITIONIST$d:Can be heated to turn into charcoal by proficient demolitionists.
 
 N:450:& Small Razor Disc~
-G:{:R
+G:{:s
 I:15:5:0
 W:55:0:40:40
 A:55/4
 P:0:4d5:0:0:0
 
 N:451:& Razor Disc~
-G:{:R
+G:{:s
 I:15:6:0
 W:60:0:60:60
 A:60/4
 P:0:4d7:0:0:0
 
 $ENABLE_SUBINVEN$N:452:& Chemistry Satchel~
-$ENABLE_SUBINVEN$G:~:o
+$ENABLE_SUBINVEN$G:~:u
 $ENABLE_SUBINVEN$I:126:0:9
 $ENABLE_SUBINVEN$W:1:0:25:300
 $ENABLE_SUBINVEN$A:10/10:20/20
@@ -3473,7 +3469,7 @@ $ENABLE_SUBINVEN$F:EASY_KNOW
 $ENABLE_SUBINVEN$D:A small satchel for storing chemical ingredients.
 
 $ENABLE_SUBINVEN$N:453:& Small wooden chest~
-$ENABLE_SUBINVEN$G:~:s
+$ENABLE_SUBINVEN$G:~:u
 $ENABLE_SUBINVEN$I:126:101:2
 $ENABLE_SUBINVEN$W:127:0:250:20
 $ENABLE_SUBINVEN$A:127/0
@@ -3481,7 +3477,7 @@ $ENABLE_SUBINVEN$P:0:2d3:0:0:0
 $ENABLE_SUBINVEN$F:EASY_KNOW
 
 $ENABLE_SUBINVEN$N:454:& Large wooden chest~
-$ENABLE_SUBINVEN$G:~:s
+$ENABLE_SUBINVEN$G:~:u
 $ENABLE_SUBINVEN$I:126:105:3
 $ENABLE_SUBINVEN$W:127:0:500:60
 $ENABLE_SUBINVEN$A:127/0
@@ -3489,7 +3485,7 @@ $ENABLE_SUBINVEN$P:0:2d5:0:0:0
 $ENABLE_SUBINVEN$F:EASY_KNOW
 
 $ENABLE_SUBINVEN$N:455:& Small iron chest~
-$ENABLE_SUBINVEN$G:~:s
+$ENABLE_SUBINVEN$G:~:D
 $ENABLE_SUBINVEN$I:126:102:3
 $ENABLE_SUBINVEN$W:127:0:400:100
 $ENABLE_SUBINVEN$A:127/0
@@ -3497,7 +3493,7 @@ $ENABLE_SUBINVEN$P:0:2d4:0:0:0
 $ENABLE_SUBINVEN$F:EASY_KNOW
 
 $ENABLE_SUBINVEN$N:456:& Large iron chest~
-$ENABLE_SUBINVEN$G:~:s
+$ENABLE_SUBINVEN$G:~:D
 $ENABLE_SUBINVEN$I:126:106:4
 $ENABLE_SUBINVEN$W:127:0:1000:150
 $ENABLE_SUBINVEN$A:127/0
@@ -3631,7 +3627,7 @@ F:SUST_STR | SUST_INT | SUST_WIS | SUST_DEX | SUST_CON | SUST_CHR |
 F:HOLD_LIFE | SLOW_DIGEST | REGEN | REGEN_MANA | EASY_KNOW |
 
 N:476:& Holoprojector~
-G:~:y
+G:~:B
 I:39:107:0
 W:75:0:200:0
 P:0:10d10:0:0:0
@@ -3650,18 +3646,18 @@ W:50:0:3:135000
 F:INSTA_ART
 
 N:479:& Cuff~
-G:=:b
+G:":b
 I:45:57:0
 W:70:0:2:225000
 F:INSTA_ART
 
 N:480:copper credit chips
-G:$:u
+G:$:U
 I:100:1:0
 W:1:0:0:3
 
 N:481:silver credit chips
-G:$:s
+G:$:W
 I:100:2:0
 W:1:0:0:4
 
@@ -3741,7 +3737,7 @@ I:100:17:0
 W:1:0:0:40
 
 N:497:aurodium ingots
-G:$:v
+G:$:o
 I:100:18:0
 W:1:0:0:80
 
@@ -3774,7 +3770,7 @@ P:0:1d1:0:0:0
 F:INSTA_ART
 
 N:502:& Great Kyber Crystal~
-G:~:R
+G:~:B
 I:39:102:0
 W:60:0:5:175000
 P:0:1d1:0:0:0
@@ -3799,43 +3795,43 @@ W:60:0:3:175000
 F:INSTA_ART
 
 N:506:& Cuff~
-G:=:g
+G:":g
 I:45:32:0
 W:50:0:2:100000
 F:INSTA_ART
 
 N:507:& Cuff~
-G:=:d
+G:":d
 I:45:33:0
 W:60:0:2:150000
 F:INSTA_ART
 
 N:508:& Cuff~
-G:=:R
+G:":R
 I:45:34:0
 W:70:0:2:150000
 F:INSTA_ART
 
 N:509:& Cuff~
-G:=:w
+G:":w
 I:45:35:0
 W:80:0:2:200000
 F:INSTA_ART
 
 N:510:& Cuff~
-G:=:b
+G:":b
 I:45:36:0
 W:90:0:2:300000
 F:INSTA_ART
 
 N:511:& Cuff~
-G:=:y
+G:":y
 I:45:37:0
 W:100:0:2:5000000
 F:INSTA_ART
 
 $ENABLE_SUBINVEN$N:512:& Trap Kit Bag~
-$ENABLE_SUBINVEN$G:~:b
+$ENABLE_SUBINVEN$G:~:u
 $ENABLE_SUBINVEN$I:126:1:8
 $ENABLE_SUBINVEN$W:1:0:25:1500
 $ENABLE_SUBINVEN$A:10/10:20/20
@@ -3861,7 +3857,7 @@ A:1/2:5/2
 D:Adds a small, flat amount to your natural health regeneration temporarily.
 
 N:515:& Holocron~ of War
-G:?:B
+G:*:y
 I:111:58:0
 W:50:0:30:14000
 A:15/30:35/65
@@ -3886,14 +3882,14 @@ F:EASY_KNOW | ACTIVATE | EASY_USE
 D:A turquoise container with crackling energy stored inside.
 
 N:518:Heavy Cortosis Plate Armour~
-G:[:v
+G:[:D
 I:37:40:0
 W:85:0:270:50000
 P:76:4d4:-6:0:10
 F:IGNORE_ACID | IGNORE_WATER | IGNORE_MANA | WINNERS_ONLY | FORCE_DEPTH | INSTA_ART
 
 $ENABLE_SUBINVEN$N:520:& Stim Belt~
-$ENABLE_SUBINVEN$G:~:B
+$ENABLE_SUBINVEN$G:~:U
 $ENABLE_SUBINVEN$I:126:3:5
 $ENABLE_SUBINVEN$W:1:0:25:1000
 $ENABLE_SUBINVEN$A:10/10:20/20
@@ -3925,7 +3921,7 @@ F:RES_ACID | RES_ELEC | RES_FIRE | RES_COLD | EASY_KNOW
 d:Provides resistance to fire, cold, acid and lightning.
 
 N:524:& Great Vibrosword~
-G:|:w
+G:\:W
 I:23:29:0
 W:40:0:290:860
 A:40/3
@@ -3941,14 +3937,14 @@ P:0:1d1:0:0:0
 F:EASY_KNOW | IGNORE_FIRE | LITE2 | RES_FEAR
 
 N:526:Splinted Trooper Armour~
-G:[:D
+G:[:w
 I:37:10:0
 W:22:0:250:950
 A:22/2
 P:19:1d4:-2:0:0
 
 N:527:& Everglow Rod~
-G:~:R
+G:~:y
 I:39:2:0
 W:5:0:15:1500
 A:5/10
@@ -3956,7 +3952,7 @@ P:0:1d1:0:0:0
 F:EASY_KNOW | IGNORE_FIRE | LITE1
 
 N:528:& Long Shock Lance~
-G:/:o
+G:/:s
 I:22:26:0
 W:17:0:160:500
 A:17/3
@@ -3964,7 +3960,7 @@ P:0:3d7:0:0:0
 F:SHOW_MODS | SHOULD2H
 
 N:529:& Three-Part Staff~
-G:\:U
+G:\:u
 I:21:11:0
 W:20:0:90:350
 A:20/3
@@ -3972,7 +3968,7 @@ P:0:3d4:0:0:10
 F:SHOW_MODS | SHOULD2H
 
 N:530:& Kyber Lantern~
-G:~:y
+G:~:B
 I:39:4:0
 W:25:0:35:20000
 A:40/10
@@ -3980,7 +3976,7 @@ P:0:1d1:0:0:0
 F:EASY_KNOW | IGNORE_FIRE | LITE3 | LITE1 | RES_FEAR | SEE_INVIS | WHITE_LIGHT
 
 N:531:& Bantha Wool Cloak~
-G:(:W
+G:(:U
 I:35:3:0
 W:12:0:30:285
 A:12/2:30/2
@@ -3998,7 +3994,7 @@ D:A silver glass shard that twinkles. Surprisingly, it reflects your
 D:own image, but not your surroundings! Instead, it shows only grey fog..
 
 N:535:Bantha Hide Armour~
-G:(:s
+G:(:u
 I:36:8:0
 W:15:0:110:300
 A:15/1
@@ -4014,7 +4010,7 @@ P:12:1d2:-1:0:0
 F:IGNORE_WATER | IGNORE_ACID | IGNORE_FIRE | RES_ACID
 
 N:537:& Harvesting Hook~
-G:/:W
+G:/:u
 I:22:3:0
 W:7:0:50:110
 A:7/2
@@ -4030,7 +4026,7 @@ P:0:4d10:0:0:0
 F:SHOW_MODS | MUST2H | KILL_DRAGON | IGNORE_ACID | IGNORE_FIRE
 
 $ENABLE_SUBINVEN$N:540:& Food Bag~
-$ENABLE_SUBINVEN$G:~:U
+$ENABLE_SUBINVEN$G:~:u
 $ENABLE_SUBINVEN$I:126:4:6
 $ENABLE_SUBINVEN$W:1:0:15:45
 $ENABLE_SUBINVEN$A:5/10:15/20
@@ -4047,7 +4043,7 @@ P:0:1d4:0:0:0
 F:SHOW_MODS | IGNORE_WATER | COULD2H
 
 N:543:& Broad Spear~
-G:/:W
+G:/:u
 I:22:7:0
 W:14:0:80:190
 A:14/2
@@ -4063,7 +4059,7 @@ P:0:2d4:0:0:0
 F:SHOW_MODS | COULD2H
 
 N:545:& Rippled Vibrosword~
-G:|:W
+G:\:s
 I:23:26:0
 W:30:0:230:900
 A:30/2
@@ -4071,7 +4067,7 @@ P:0:4d7:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:546:& Two-Handed Vibrosword~
-G:|:W
+G:\:s
 I:23:23:0
 W:40:0:200:524
 A:40/2
@@ -4079,7 +4075,7 @@ P:0:2d8:0:0:0
 F:SHOW_MODS | COULD2H
 
 N:547:& Trandoshan Blade~
-G:|:W
+G:\:s
 I:23:24:0
 W:40:0:200:549
 A:40/3
@@ -4087,7 +4083,7 @@ P:0:2d7:0:0:0
 F:SHOW_MODS | COULD2H
 
 N:548:& Greatblade~
-G:|:W
+G:\:s
 I:23:22:0
 W:25:0:240:800
 A:25/3
@@ -4095,7 +4091,7 @@ P:0:5d5:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:549:Dart Launcher
-G:`:r
+G:`:W
 I:46:2:0
 W:5:0:15:50
 A:5/2:10/2:50/2
@@ -4103,7 +4099,7 @@ F:SHOW_MODS
 d:This trap kit uses blaster bolts.
 
 N:550:Bolt Launcher
-G:`:R
+G:`:s
 I:46:3:0
 W:10:0:20:70
 A:10/2:20/2:50/2
@@ -4135,7 +4131,7 @@ P:0:4d10:0:0:0
 F:SHOW_MODS | MUST2H
 
 N:554:& Hunting Knife~
-G:|:w
+G:\:W
 I:23:9:0
 W:10:0:80:220
 A:10/2
@@ -4143,7 +4139,7 @@ P:0:1d8:0:0:0
 F:SHOW_MODS
 
 N:555:Auto-Blaster
-G:`:o
+G:`:D
 I:46:1:0
 W:1:0:10:40
 A:1/2:20/2
@@ -4158,7 +4154,7 @@ A:16/1
 P:12:1d4:-1:0:0
 
 N:557:Corded Vest~
-G:(:y
+G:(:U
 I:36:9:0
 W:5:0:80:40
 A:5/1
@@ -4166,14 +4162,14 @@ P:6:1d1:0:0:0
 F:IGNORE_WATER
 
 N:558:Flight Suit~
-G:(:w
+G:(:o
 I:36:3:0
 W:5:0:40:40
 A:5/2
 P:4:1d1:0:0:0
 
 N:559:Padded Coat~
-G:(:y
+G:(:U
 I:36:10:0
 W:2:0:60:40
 A:2/1
@@ -4181,7 +4177,7 @@ P:4:1d1:0:0:0
 F:IGNORE_WATER
 
 N:560:Gas Vent
-G:`:b
+G:`:U
 I:46:4:0
 W:3:0:10:50
 A:3/2:30/2
@@ -4189,14 +4185,14 @@ F:EASY_KNOW | IGNORE_FIRE | IGNORE_WATER
 d:This trap kit uses stims or flasks.
 
 N:561:Stone and Hide Armour~
-G:(:U
+G:(:s
 I:36:15:0
 W:20:0:170:900
 A:20/5
 P:15:1d1:-1:0:0
 
 N:562:Datachip Trigger
-G:`:v
+G:`:G
 I:46:5:0
 W:5:0:10:50
 A:5/2:15/2:40/2
@@ -4205,7 +4201,7 @@ F:EASY_KNOW
 d:This trap kit uses datachips or components.
 
 N:563:Gadget Trigger
-G:`:s
+G:`:y
 I:46:6:0
 W:10:0:15:50
 A:10/2:20/2:40/2
@@ -4214,7 +4210,7 @@ F:EASY_KNOW
 d:This trap kit uses gadgets (emitters, field generators and modules).
 
 N:564:Nothing
-G:?:d
+G:+:d
 I:70:53:0
 W:127:0:5:2
 A:127/0
@@ -4229,7 +4225,7 @@ P:0:1d1:0:0:0
 F:NO_RECHARGE
 
 N:567:Adornment
-G:=:d
+G:":d
 I:45:50:0
 W:5:0:2:20
 A:5/1
@@ -4271,7 +4267,7 @@ F:SHOW_MODS | MUST2H | REGEN_MANA
 $WIELD_STAFF_RGM$F:MANA
 
 N:578:Lightning
-G:=:d
+G:":d
 I:45:56:0
 W:25:0:2:5000
 A:25/3
@@ -4280,7 +4276,7 @@ F:RES_ELEC | IGNORE_ELEC | ACTIVATE | BRAND_ELEC
 d:Affects your armour class.
 
 N:582:& Cuff~
-G:=:d
+G:":d
 I:45:52:0
 W:40:25:2:75000
 F:INSTA_ART
@@ -4294,14 +4290,14 @@ P:0:1d1:0:0:0
 F:FOUNTAIN
 
 N:586:Invisibility
-G:=:d
+G:":d
 I:45:53:5
 W:50:0:2:50000
 A:50/80
 F:INVIS | STEALTH | HIDE_TYPE
 
 N:646:& Dewback Rider's Coat~
-G:(:y
+G:(:g
 I:36:16:0
 W:15:0:60:800
 A:25/3
@@ -4315,7 +4311,7 @@ W:15:0:15:25000
 F:INSTA_ART
 
 N:648:& Small Bone Disc~
-G:{:y
+G:{:w
 I:15:1:0
 W:5:0:30:30
 A:5/1
@@ -4323,7 +4319,7 @@ P:0:2d3:0:0:0
 F:IGNORE_WATER
 
 N:649:& Bone Disc~
-G:{:y
+G:{:w
 I:15:2:0
 W:10:0:45:45
 A:10/1
@@ -4331,14 +4327,14 @@ P:0:2d5:0:0:0
 F:IGNORE_WATER
 
 N:650:& Small Metal Disc~
-G:{:y
+G:{:s
 I:15:3:0
 W:15:0:40:40
 A:15/1
 P:0:3d4:0:0:0
 
 N:651:& Metal Disc~
-G:{:y
+G:{:s
 I:15:4:0
 W:20:0:60:60
 A:20/1
@@ -4406,14 +4402,14 @@ P:0:1d1:0:0:0
 F:ACTIVATE | EASY_KNOW
 
 N:661:& Phial~
-G:~:y
+G:~:w
 I:39:103:0
 W:20:0:10:0
 P:0:1d1:0:0:0
 F:INSTA_ART
 
 N:675:& Holoscope~
-G:~:y
+G:~:B
 I:39:104:0
 W:75:0:200:75000
 P:0:10d10:0:0:0
@@ -4796,7 +4792,7 @@ $ENABLE_DEMOLITIONIST$F:EASY_KNOW | ACTIVATE
 $ENABLE_DEMOLITIONIST$D:Mixture of ingredients used by demolitionists for creating explosives.
 
 N:721:& Cortosis Blade~
-G:|:D
+G:\:D
 I:23:33:0
 W:25:0:110:500
 A:25/1:80/2
@@ -4813,7 +4809,7 @@ A:0/1
 P:0:1d1:0:0:0
 
 N:727:& Broken Stick~
-G:~:r
+G:~:u
 I:11:6:0
 W:0:0:3:0
 A:0/1
@@ -4901,7 +4897,7 @@ $ENABLE_DEMOLITIONIST$F:EASY_KNOW | ACTIVATE
 $ENABLE_DEMOLITIONIST$d:Ingredient used by proficient demolitionists for creating explosives.
 
 N:738:& Padawan's Holocron~
-G:?:B
+G:#:B
 I:111:50:0
 W:5:0:30:1500
 A:5/30
@@ -4957,14 +4953,14 @@ P:0:1d1:0:0:0
 F:ACTIVATE | EASY_KNOW
 
 N:755:Hovering
-G:=:d
+G:":d
 I:45:54:0
 W:20:0:2:3000
 A:20/3
 F:LEVITATE | EASY_KNOW
 
 N:756:& Holocron~ of Choke
-G:?:t
+G:^:R
 I:111:8:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -4983,7 +4979,7 @@ F:FULL_NAME | EASY_KNOW | IGNORE_WATER
 d:A Force crystal never wears out.
 
 N:763:& Holocron~ of Rage
-G:?:X
+G:^:R
 I:111:9:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -4991,13 +4987,13 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_WATER | IGNORE_FIRE
 
 N:770:& Cuff~
-G:=:d
+G:":d
 I:45:55:0
 W:127:0:2:3000000
 F:INSTA_ART | WINNERS_ONLY
 
 N:777:& Shadow Blade~
-G:|:D
+G:\:D
 I:23:32:2
 W:50:0:45:2000
 A:48/4:60/4:80/4
@@ -5006,7 +5002,7 @@ F:RES_DARK | STEALTH | UNBLESSED
 F:IGNORE_ACID | IGNORE_WATER
 
 N:778:& Beskad~
-G:|:b
+G:\:B
 I:23:31:0
 W:60:0:60:6000
 A:60/20
@@ -5021,7 +5017,7 @@ A:25/3
 F:RES_POIS | DEX | ACTIVATE
 
 N:785:Power
-G:=:d
+G:":d
 I:45:5:0
 W:100:0:2:1
 A:100/100
@@ -5030,7 +5026,7 @@ F:AUTO_CURSE
 F:SPECIAL_GENE | FULL_NAME
 
 N:786:Climbing Gear~
-G:`:B
+G:`:s
 I:12:0:0
 W:40:0:80:15000
 A:40/3
@@ -5051,14 +5047,14 @@ A:0/1:5/1:10/1
 D:It usually contains a small paper strip with a random message.
 
 N:809:Critical Hits
-G:=:d
+G:":d
 I:45:58:0
 W:55:0:2:10000
 A:55/5
 F:CRIT | HIDE_TYPE
 
 N:810:Holo-Disguise
-G:=:d
+G:":d
 I:45:60:0
 W:5:0:2:250
 A:5/1:15/1:30/1
@@ -5066,7 +5062,7 @@ F:ACTIVATE | HIDE_TYPE | EASY_USE
 d:Those adept in holo-disguise can make use of this.
 
 N:812:Life
-G:?:d
+G:+:d
 I:70:56:0
 W:20:0:5:1000
 A:20/1
@@ -5083,7 +5079,7 @@ P:0:1d1:0:0:0
 D:Casts a lightning bolt for 4..49d23 damage.
 
 N:814:Blood Bond
-G:?:d
+G:+:d
 I:70:58:0
 W:15:0:5:125
 A:15/1
@@ -5307,7 +5303,7 @@ I:80:105:2000
 W:1:0:2:2
 
 N:848:& Holocron~ of the Negotiator
-G:?:y
+G:*:y
 I:111:57:0
 W:50:0:30:14000
 A:15/30:35/65
@@ -5315,7 +5311,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW
 
 N:849:& Holocron~ of the Inquisitor
-G:?:g
+G:^:R
 I:111:56:0
 W:50:0:30:14000
 A:20/30:40/65
@@ -5341,7 +5337,7 @@ F:EASY_KNOW
 D:The main body of a custom droid.
 
 N:852:& Iron Droid Chassis~
-G:*:s
+G:*:D
 I:52:2:0
 W:50:0:7900:800
 A:50/240
@@ -5386,7 +5382,7 @@ F:EASY_KNOW
 D:The main body of a custom droid.
 
 N:857:& Cortosis Droid Chassis~
-G:*:v
+G:*:D
 I:52:7:0
 W:115:0:8200:90000
 A:115/1000
@@ -5395,7 +5391,7 @@ F:EASY_KNOW
 D:The main body of a custom droid.
 
 N:858:& Droid Arm~
-G:*:v
+G:*:s
 I:52:8:0
 W:30:0:400:5000
 A:25/400:50/200
@@ -5403,7 +5399,7 @@ P:0:1d1:0:0:0
 D:A part you need to build a custom droid.
 
 N:859:& Droid Leg~
-G:*:v
+G:*:s
 I:52:9:0
 W:30:0:400:5000
 A:25/400:50/200
@@ -5411,7 +5407,7 @@ P:0:1d1:0:0:0
 D:A part you need to build a custom droid.
 
 N:860:& Droid Chip~ of Attack
-G:?:D
+G:+:G
 I:52:200:0
 W:20:0:10:1000
 A:20/300:40/150
@@ -5421,7 +5417,7 @@ F:IGNORE_ACID | IGNORE_ELEC | IGNORE_FIRE | IGNORE_COLD | IGNORE_WATER
 D:Commands your custom droid to attack anything.
 
 N:861:& Droid Chip~ of Following
-G:?:D
+G:+:G
 I:52:201:0
 W:20:0:10:1000
 A:20/300:40/150
@@ -5431,7 +5427,7 @@ F:IGNORE_ACID | IGNORE_ELEC | IGNORE_FIRE | IGNORE_COLD | IGNORE_WATER
 D:Commands your custom droid to follow you.
 
 N:862:& Droid Chip~ of Guard
-G:?:D
+G:+:G
 I:52:202:0
 W:20:0:10:1000
 A:20/300:40/150
@@ -5441,7 +5437,7 @@ F:IGNORE_ACID | IGNORE_ELEC | IGNORE_FIRE | IGNORE_COLD | IGNORE_WATER
 D:Commands your custom droid to guard its location.
 
 N:863:Droid Assembly
-G:?:d
+G:+:d
 I:70:55:0
 W:10:0:5:1250
 A:10/20:20/10
@@ -5464,14 +5460,14 @@ P:0:1d1:0:0:0
 F:EASY_KNOW
 
 N:881:House creation
-G:?:d
+G:+:d
 I:70:57:0
 W:127:0:5:25000
 A:127/0
 D:Multiple of these can be read at once for creating an even bigger house.
 
 N:882:& Tusken Shield~
-G:):D
+G:):u
 I:34:7:0
 W:40:0:120:15000
 A:40/4
@@ -5481,7 +5477,7 @@ F:STR | CON
 F:IGNORE_ACID | IGNORE_WATER
 
 N:883:& Heavy Fur Cloak~
-G:(:G
+G:(:u
 I:35:7:0
 W:65:0:5:50000
 A:65/4
@@ -5489,7 +5485,7 @@ P:3:0d0:0:0:4
 F:STR | CON | DEX | SUST_STR | SUST_CON | SUST_DEX | IGNORE_WATER
 
 N:884:& Pair~ of Magnetic Boots
-G:]:b
+G:]:s
 I:30:8:0
 W:60:0:80:4000
 A:60/1
@@ -5505,7 +5501,7 @@ P:0:0d0:0:0:0
 F:SEE_INVIS | FREE_ACT | SEARCH
 
 N:886:& Set~ of Pilot Gloves
-G:]:g
+G:]:D
 I:31:4:0
 W:1:0:10:4000
 A:20/16
@@ -5541,7 +5537,7 @@ P:0:0d0:5:5:0
 F:SEE_INVIS | INFRA | ACTIVATE |
 
 N:890:Stealth
-G:=:d
+G:":d
 I:45:61:0
 W:8:0:2:250
 A:8/10
@@ -5614,7 +5610,7 @@ F:AUTO_CURSE | CURSED
 D:Your life will be spared.. once.
 
 N:898:Pit Lottery
-G:?:d
+G:+:d
 I:70:59:0
 W:1:0:5:100
 A:1/1
@@ -5622,14 +5618,14 @@ D:Read this lottery ticket to try your luck.
 D:Any ticket discount is applied to the prize money too.
 
 N:899:Mass Analysis
-G:?:d
+G:+:d
 I:70:60:0
 W:20:0:5:800
 A:20/1:50/2:80/1:100/1
 d:Identifies all items you are carrying.
 
 N:900:Vermin Control
-G:?:d
+G:+:d
 I:70:61:0
 W:15:0:5:1000
 A:15/4
@@ -5655,7 +5651,7 @@ P:0:1d2:0:0:0
 D:*Identifies* an item, revealing all its hidden powers.
 
 N:903:& Lockpick~
-G:`:B
+G:`:s
 I:12:2:0
 W:10:0:2:500
 A:10/3
@@ -5670,7 +5666,7 @@ $TOOL_NOTHEFT_COMBO!F:IGNORE_WATER | EASY_KNOW
 $TOOL_NOTHEFT_COMBO!D:When equipped it protects your purse from thieves.
 
 N:905:& Backpack Safety Lock~
-G:`:B
+G:`:s
 I:12:4:0
 W:35:0:12:15000
 A:35/20
@@ -5680,7 +5676,7 @@ $TOOL_NOTHEFT_COMBO$D:When equipped it very efficiently protects the items in yo
 $TOOL_NOTHEFT_COMBO$D:inventory and the money in your purse from thieves and traps.
 
 N:906:& Tarpaulin~
-G:`:D
+G:`:U
 I:12:5:0
 W:15:0:40:1000
 A:15/5
@@ -5711,7 +5707,7 @@ F:IGNORE_COLD | IGNORE_FIRE
 D:Awards you with some skill points to spend.
 
 N:911:& Flint~
-G:~:r
+G:~:D
 I:12:6:0
 W:0:0:3:100
 A:3/7:5/4:7/10
@@ -5720,7 +5716,7 @@ F:EASY_KNOW
 D:Automatically refills your light source if you carry appropriate items.
 
 N:912:Cancellation
-G:?:d
+G:+:d
 I:70:62:0
 W:25:0:5:0
 A:25/6
@@ -5735,7 +5731,7 @@ P:0:1d1:0:0:0
 D:Attempts to move your target towards you, placing it next to you.
 
 N:914:Desert Mapping
-G:?:d
+G:+:d
 I:70:63:0
 W:15:0:5:500
 A:15/2:30/1
@@ -5745,7 +5741,7 @@ D:To count a dungeon as discovered though, travel there in person
 D:and spot the entrance with your own eyes.
 
 N:915:& Shock Whip~
-G:\:W
+G:\:U
 I:21:21:0
 W:20:0:60:190
 A:20/2
@@ -5753,7 +5749,7 @@ P:0:3d2:0:0:0
 F:SHOW_MODS | STARTUP
 
 N:916:& Desert Wrapping~
-G:`:D
+G:`:U
 I:12:7:-2
 W:10:0:5:100
 A:10/2
@@ -5761,7 +5757,7 @@ F:CHR | EASY_KNOW
 D:Keeps the twin suns off your skin. It has seen better days.
 
 N:917:& Party Cape~
-G:(:B
+G:(:v
 I:35:8:0
 W:32:0:10:150000
 P:2:0d0:0:0:10
@@ -5785,7 +5781,7 @@ F:FOUNTAIN
 D:Restores 1000 MP.
 
 N:922:& Holocron~ of Jedi Mastery
-G:?:J
+G:#:B
 I:111:10:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -5794,7 +5790,7 @@ F:FULL_NAME | EASY_KNOW | IGNORE_WATER
 F:LITE1
 
 N:923:& Holocron~ of Sith Mastery
-G:?:V
+G:^:R
 I:111:11:0
 W:50:0:30:25000
 A:50/50:100/50
@@ -5818,7 +5814,7 @@ W:40:0:3:100000
 F:INSTA_ART
 
 N:933:Eopie Hide Armour~
-G:(:U
+G:(:W
 I:36:17:0
 W:20:0:180:1500
 A:20/9
@@ -5960,7 +5956,7 @@ F:IGNORE_WATER
 D:It's the latest trend!
 
 N:956:& Acolyte's Holocron~
-G:?:m
+G:^:R
 I:111:51:0
 W:50:0:30:14000
 A:20/30:40/70
@@ -5968,7 +5964,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_WATER | IGNORE_FIRE
 
 N:957:& Temple Guard's Holocron~
-G:?:y
+G:#:B
 I:111:52:0
 W:50:0:30:16000
 A:20/30:40/65
@@ -5976,7 +5972,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_WATER
 
 N:958:& Holocron~ of the Duelist
-G:?:g
+G:*:y
 I:111:53:0
 W:50:0:30:15000
 A:20/30:40/65
@@ -5984,7 +5980,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW
 
 N:959:& Holocron~ of the Wayfinder
-G:?:G
+G:*:y
 I:111:54:0
 W:50:0:30:14000
 A:20/30:40/65
@@ -5992,7 +5988,7 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_WATER
 
 N:960:& Holocron~ of the Consular
-G:?:R
+G:#:B
 I:111:55:0
 W:50:0:30:14000
 A:20/30:40/65
@@ -6000,10 +5996,9 @@ P:0:1d1:0:0:0
 F:FULL_NAME | EASY_KNOW | IGNORE_FIRE | IGNORE_WATER
 
 $ENABLE_MAIA$N:974:& Astral Blank holocron~
-$ENABLE_MAIA$G:?:L
+$ENABLE_MAIA$G:*:w
 $ENABLE_MAIA$I:111:18:0
 $ENABLE_MAIA$W:50:0:30:25000
-$ENABLE_MAIA$A:20/30:40/65
 $ENABLE_MAIA$P:0:1d1:0:0:0
 $ENABLE_MAIA$F:FULL_NAME | EASY_KNOW | IGNORE_FIRE | IGNORE_WATER
 
@@ -6032,7 +6027,7 @@ P:74:4d4:-5:0:10
 F:IGNORE_ACID | IGNORE_WATER | WINNERS_ONLY | FORCE_DEPTH | OFTEN_EGO
 
 N:964:Heavy Cortosis Scale Armour~
-G:[:v
+G:[:D
 I:37:31:0
 W:95:0:360:45000
 A:95/48
@@ -6041,7 +6036,7 @@ F:IGNORE_ACID | IGNORE_WATER | IGNORE_MANA | WINNERS_ONLY | FORCE_DEPTH
 F:OFTEN_EGO
 
 N:965:Heavy Cortosis Plate Armour~
-G:[:v
+G:[:D
 I:37:32:0
 W:105:0:380:50000
 A:105/48
@@ -6050,7 +6045,7 @@ F:IGNORE_ACID | IGNORE_WATER | IGNORE_MANA | WINNERS_ONLY | FORCE_DEPTH
 F:OFTEN_EGO
 
 N:966:Heavy Ribbed Cortosis Armour~
-G:[:v
+G:[:D
 I:37:33:0
 W:115:0:400:55000
 A:115/48
@@ -6067,7 +6062,7 @@ P:6:1d3:0:0:10
 F:IGNORE_ACID | IGNORE_WATER | OFTEN_EGO
 
 N:968:& Farmer's Smock~
-G:(:u
+G:(:W
 I:36:20:0
 W:1:0:20:4
 A:1/1:40/1
@@ -6075,7 +6070,7 @@ P:2:0d0:0:0:0
 F:IGNORE_WATER
 
 N:969:& Tunic~
-G:(:o
+G:(:W
 I:36:21:0
 W:1:0:20:8
 A:10/2:60/3
@@ -6083,7 +6078,7 @@ P:2:0d0:0:0:0
 F:IGNORE_WATER
 
 N:970:& Gown~
-G:(:o
+G:(:w
 I:36:22:0
 W:1:0:20:16
 A:20/3:50/3
@@ -6099,7 +6094,7 @@ P:3:0d0:0:0:0
 F:IGNORE_WATER
 
 N:972:& Cloth Hat~
-G:]:o
+G:]:U
 I:32:1:0
 W:1:0:10:10
 A:1/1
@@ -6152,7 +6147,7 @@ F:ESP_ALL | SEE_INVIS
 D:This pendant can be combined with other pendants of the highlands!
 
 N:981:Goggles
-G:]:v
+G:]:W
 I:32:15:0
 W:127:0:5:0
 A:127/0
@@ -6160,7 +6155,7 @@ P:0:0d0:0:0:0
 F:INSTA_ART | EASY_KNOW
 
 N:983:& Rancor Hammer~
-G:\:r
+G:\:w
 I:21:22:0
 W:65:0:360:4000
 A:60/6
@@ -6169,7 +6164,7 @@ F:SHOW_MODS | MUST2H | KILL_DEMON
 F:IGNORE_FIRE | IGNORE_ACID
 
 N:984:& Scourge~ of Repentance
-G:\:o
+G:\:U
 I:21:23:0
 W:40:0:70:3000
 A:40/8
@@ -6178,7 +6173,7 @@ F:SHOW_MODS | SLAY_UNDEAD
 F:SLAY_DEMON | IGNORE_ACID | IGNORE_FIRE
 
 N:985:& Hunting Spear~
-G:/:g
+G:/:u
 I:22:1:0
 W:5:0:60:200
 A:5/4:15/4
@@ -6196,7 +6191,7 @@ F:IGNORE_ACID | IGNORE_WATER | WINNERS_ONLY | FORCE_DEPTH | OFTEN_EGO
 $NEW_SHIELDS_NO_AC$F:EASY_KNOW
 
 N:987:& Cortosis Shield~
-G:):v
+G:):D
 I:34:12:0
 W:110:0:160:25000
 A:110/24
@@ -6207,7 +6202,7 @@ F:OFTEN_EGO
 $NEW_SHIELDS_NO_AC$F:EASY_KNOW
 
 N:988:& Cortosis Helmet~
-G:]:v
+G:]:D
 I:32:11:0
 W:90:0:75:11000
 A:90/16
@@ -6247,30 +6242,27 @@ F:EASY_KNOW
 D:This deed can be turned in at the mayor's office in Anchorhead.
 
 $ENABLE_MCRAFT$N:996:& Greater Crystal~ of Psycho-Power
-$ENABLE_MCRAFT$G:*:T
+$ENABLE_MCRAFT$G:*:w
 $ENABLE_MCRAFT$I:111:19:0
 $ENABLE_MCRAFT$W:50:0:30:25000
-$ENABLE_MCRAFT$A:50/50:100/50
 $ENABLE_MCRAFT$P:0:1d1:0:0:0
 $ENABLE_MCRAFT$F:FULL_NAME | EASY_KNOW | IGNORE_WATER | IGNORE_FIRE | IGNORE_ACID
 $ENABLE_MCRAFT$# for WIELD_BOOKS:
 $ENABLE_MCRAFT$F:FREE_ACT
 
 $ENABLE_MCRAFT$N:997:& Greater Crystal~ of Attunement
-$ENABLE_MCRAFT$G:*:i
+$ENABLE_MCRAFT$G:*:w
 $ENABLE_MCRAFT$I:111:20:0
 $ENABLE_MCRAFT$W:50:0:30:25000
-$ENABLE_MCRAFT$A:50/50:100/50
 $ENABLE_MCRAFT$P:0:1d1:0:0:0
 $ENABLE_MCRAFT$F:FULL_NAME | EASY_KNOW | IGNORE_WATER | IGNORE_FIRE | IGNORE_ACID
 $ENABLE_MCRAFT$# for WIELD_BOOKS:
 $ENABLE_MCRAFT$F:ESP_UNIQUE
 
 $ENABLE_MCRAFT$N:998:& Greater Crystal~ of Mental Intrusion
-$ENABLE_MCRAFT$G:*:P
+$ENABLE_MCRAFT$G:*:w
 $ENABLE_MCRAFT$I:111:21:0
 $ENABLE_MCRAFT$W:50:0:30:25000
-$ENABLE_MCRAFT$A:50/50:100/50
 $ENABLE_MCRAFT$P:0:1d1:0:0:0
 $ENABLE_MCRAFT$F:FULL_NAME | EASY_KNOW | IGNORE_WATER | IGNORE_FIRE | IGNORE_ACID
 $ENABLE_MCRAFT$# for WIELD_BOOKS:
@@ -6285,7 +6277,7 @@ P:0:1d1:0:0:0
 D:This was once an item, but it does not exist anymore.
 
 $NEW_TOMES$N:1001:& Blank holocron~
-$NEW_TOMES$G:?:W
+$NEW_TOMES$G:*:w
 $NEW_TOMES$I:111:100:3
 $NEW_TOMES$W:10:0:20:1500
 $NEW_TOMES$A:10/10:30/10
@@ -6294,7 +6286,7 @@ $NEW_TOMES$F:FULL_NAME | EASY_KNOW | IGNORE_WATER | ACTIVATE
 $NEW_TOMES$D:A blank holocron can hold three powers of the user's choice.
 
 $NEW_TOMES$N:1002:& Holocron~
-$NEW_TOMES$G:?:W
+$NEW_TOMES$G:*:w
 $NEW_TOMES$I:111:101:4
 $NEW_TOMES$W:40:0:25:6000
 $NEW_TOMES$A:40/30:70/30
@@ -6303,7 +6295,7 @@ $NEW_TOMES$F:FULL_NAME | EASY_KNOW | IGNORE_WATER | ACTIVATE
 $NEW_TOMES$D:A holocron can hold four powers of the user's choice.
 
 $NEW_TOMES$N:1003:& Blank holocron~
-$NEW_TOMES$G:?:W
+$NEW_TOMES$G:*:w
 $NEW_TOMES$I:111:102:5
 $NEW_TOMES$W:70:0:30:24000
 $NEW_TOMES$A:70/50:100/50
@@ -6347,7 +6339,7 @@ P:3:0d0:0:0:-5
 F:INSTA_ART
 
 N:1031:Cheque
-G:?:U
+G:+:U
 I:70:71:0
 W:127:0:1:0
 A:127/0
@@ -6356,7 +6348,7 @@ F:EASY_KNOW
 d:Read a cheque like you would read a datachip, to cash it in.
 
 N:1032:& Battered Pick~
-G:\:D
+G:\:u
 I:20:8:1
 W:10:10:150:5000
 P:0:1d4:9:12:0
@@ -6536,7 +6528,7 @@ F:EASY_KNOW
 ##### Lightsabers #####
 
 N:1100:& Training Lightsaber~
-G:|:y
+G:|:B
 I:24:1:0
 W:0:0:30:150
 A:0/0
@@ -6546,7 +6538,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 D:Low power, for practice. It still hurts a lot.
 
 N:1101:& Worn Lightsaber~
-G:|:b
+G:|:B
 I:24:2:0
 W:10:0:32:3000
 A:10/10:30/6
@@ -6556,7 +6548,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 D:The hilt is scratched, but the blade still burns.
 
 N:1102:& Lightsaber Shoto~
-G:|:g
+G:|:B
 I:24:3:0
 W:16:0:22:4500
 A:16/12:35/8
@@ -6576,7 +6568,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 D:A blade of pure plasma that cuts through nearly anything.
 
 N:1104:& Curved-Hilt Lightsaber~
-G:|:r
+G:|:B
 I:24:5:0
 W:30:0:33:16000
 A:30/12:50/6
@@ -6586,7 +6578,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 D:The curved grip allows very precise strikes.
 
 N:1105:& Dual-Phase Lightsaber~
-G:|:v
+G:|:B
 I:24:6:0
 W:40:0:35:26000
 A:40/14:60/7
@@ -6596,7 +6588,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 D:The blade can suddenly double its length.
 
 N:1106:& Double-Bladed Lightsaber~
-G:|:r
+G:/:B
 I:24:7:0
 W:45:0:50:40000
 A:45/16:65/8
@@ -6606,7 +6598,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 D:Two blades on one long hilt. Takes both hands.
 
 N:1107:& Crossguard Lightsaber~
-G:|:R
+G:|:B
 I:24:8:0
 W:50:0:40:48000
 A:50/16:70/8
@@ -6616,7 +6608,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 D:An unstable blade with two short ones at the hilt.
 
 N:1108:& Temple Guard's Training Pike~
-G:|:y
+G:/:B
 I:24:9:0
 W:0:0:50:200
 A:0/0
@@ -6626,7 +6618,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 D:A long, double-bladed practice weapon.
 
 N:1109:& Lightsaber Pike~
-G:|:y
+G:/:B
 I:24:10:0
 W:22:0:52:14000
 A:22/14:45/8
@@ -6636,7 +6628,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 D:The yellow double blade of a Jedi Temple Guard.
 
 N:1110:& Electrum Lightsaber~
-G:|:v
+G:|:B
 I:24:11:0
 W:60:0:34:80000
 A:60/18:90/9
@@ -6646,7 +6638,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 D:A masterwork hilt, plated in electrum.
 
 N:1111:& Great Lightsaber~
-G:|:o
+G:/:B
 I:24:12:0
 W:65:0:60:95000
 A:65/18:90/9
@@ -6668,7 +6660,7 @@ F:IGNORE_FIRE | IGNORE_ACID | IGNORE_WATER | IGNORE_ELEC
 ##### Blasters. The value after the sval is how many charges one shot drains #####
 
 N:1120:& DL-18 Blaster Pistol~
-G:}:U
+G:7:u
 I:19:1:0
 W:0:0:30:60
 A:0/1:25/2
@@ -6677,7 +6669,7 @@ F:SHOW_MODS
 D:This pistol drains 1 charge per shot.
 
 N:1121:& RG-4D Blaster Pistol~
-G:}:u
+G:7:u
 I:19:2:0
 W:3:0:30:140
 A:3/1:28/2
@@ -6686,7 +6678,7 @@ F:SHOW_MODS
 D:This pistol drains 1 charge per shot.
 
 N:1122:& DH-17 Blaster Pistol~
-G:}:W
+G:7:D
 I:19:4:0
 W:6:0:28:320
 A:6/1:31/2
@@ -6695,7 +6687,7 @@ F:SHOW_MODS
 D:This pistol drains 1 charge per shot.
 
 N:1123:& SE-14C Blaster Pistol~
-G:}:s
+G:7:D
 I:19:3:0
 W:10:0:26:950
 A:10/1:35/2
@@ -6705,7 +6697,7 @@ D:This pistol drains 1 charge per shot.
 D:It fires very fast: +1 shot each turn.
 
 N:1124:& S-5 Blaster Pistol~
-G:}:w
+G:7:w
 I:19:5:0
 W:12:0:30:1000
 A:12/1:37/2
@@ -6714,7 +6706,7 @@ F:SHOW_MODS
 D:This pistol drains 1 charge per shot.
 
 N:1125:& Defender Pistol~
-G:}:W
+G:7:W
 I:19:6:0
 W:14:0:20:1400
 A:14/1:39/2
@@ -6723,7 +6715,7 @@ F:SHOW_MODS
 D:This pistol drains 1 charge per shot.
 
 N:1126:& DT-12 Heavy Pistol~
-G:}:g
+G:7:s
 I:19:7:0
 W:16:0:38:2200
 A:16/1:41/2
@@ -6732,7 +6724,7 @@ F:SHOW_MODS
 D:This pistol drains 2 charges per shot.
 
 N:1127:& Blurrg-1120 Pistol~
-G:}:U
+G:7:u
 I:19:9:0
 W:24:0:42:6000
 A:24/2:49/3
@@ -6741,7 +6733,7 @@ F:SHOW_MODS
 D:This pistol drains 2 charges per shot.
 
 N:1128:& DC-17 Hand Blaster~
-G:}:w
+G:7:s
 I:19:8:0
 W:28:0:30:9500
 A:28/2:53/3
@@ -6751,7 +6743,7 @@ D:This pistol drains 1 charge per shot.
 D:It fires very fast: +1 shot each turn.
 
 N:1129:& SE-44 Pistol~
-G:}:w
+G:7:W
 I:19:10:0
 W:30:0:30:9800
 A:30/2:55/3
@@ -6760,7 +6752,7 @@ F:SHOW_MODS
 D:This pistol drains 2 charges per shot.
 
 N:1130:& X-8 Night Sniper~
-G:}:D
+G:7:D
 I:19:14:0
 W:32:0:32:13000
 A:32/2:57/3
@@ -6769,7 +6761,7 @@ F:SHOW_MODS | SEE_INVIS
 D:This pistol drains 2 charges per shot.
 
 N:1131:& Glie-44 Pistol~
-G:}:o
+G:7:s
 I:19:12:0
 W:34:0:30:14000
 A:34/2:59/3
@@ -6778,7 +6770,7 @@ F:SHOW_MODS
 D:This pistol drains 2 charges per shot.
 
 N:1132:& A180 Pistol~
-G:}:s
+G:7:D
 I:19:13:0
 W:36:0:28:15000
 A:36/3:61/4
@@ -6787,7 +6779,7 @@ F:SHOW_MODS
 D:This pistol drains 2 charges per shot.
 
 N:1133:& SE-44C Pistol~
-G:}:W
+G:7:w
 I:19:11:0
 W:38:0:32:18000
 A:38/3:63/4
@@ -6797,7 +6789,7 @@ D:This pistol drains 2 charges per shot.
 D:It fires very fast: +1 shot each turn.
 
 N:1134:& K-16 Bryar Pistol~
-G:}:u
+G:7:s
 I:19:15:0
 W:42:0:44:27000
 A:42/3:67/4
@@ -6806,7 +6798,7 @@ F:SHOW_MODS
 D:This pistol drains 3 charges per shot.
 
 N:1135:& DT-29 Heavy Pistol~
-G:}:D
+G:7:D
 I:19:16:0
 W:45:0:40:32000
 A:45/3:70/4
@@ -6815,7 +6807,7 @@ F:SHOW_MODS
 D:This pistol drains 3 charges per shot.
 
 N:1136:& DL-44 Heavy Pistol~
-G:}:U
+G:7:D
 I:19:17:0
 W:50:0:42:48000
 A:50/3:75/4
@@ -6824,7 +6816,7 @@ F:SHOW_MODS
 D:This pistol drains 3 charges per shot.
 
 N:1137:& E-5 Blaster Rifle~
-G:}:u
+G:L:D
 I:19:20:0
 W:4:0:70:260
 A:4/1:29/2
@@ -6833,7 +6825,7 @@ F:SHOW_MODS
 D:This rifle drains 1 charge per shot.
 
 N:1138:& A280C Blaster Rifle~
-G:}:U
+G:L:u
 I:19:21:0
 W:10:0:80:950
 A:10/1:35/2
@@ -6842,7 +6834,7 @@ F:SHOW_MODS
 D:This rifle drains 2 charges per shot.
 
 N:1139:& E-11 Blaster Rifle~
-G:}:W
+G:L:D
 I:19:22:0
 W:12:0:60:1200
 A:12/1:37/2
@@ -6851,7 +6843,7 @@ F:SHOW_MODS
 D:This rifle drains 2 charges per shot.
 
 N:1140:& EE-4 Carbine~
-G:}:g
+G:L:s
 I:19:23:0
 W:16:0:60:2200
 A:16/1:41/2
@@ -6861,7 +6853,7 @@ D:This rifle drains 1 charge per shot.
 D:It fires very fast: +1 shot each turn.
 
 N:1141:& CR-2 Carbine~
-G:}:s
+G:L:s
 I:19:24:0
 W:22:0:50:5000
 A:22/2:47/3
@@ -6871,7 +6863,7 @@ D:This rifle drains 1 charge per shot.
 D:It fires very fast: +2 shots each turn.
 
 N:1142:& DC-15 Blaster Rifle~
-G:}:w
+G:L:s
 I:19:25:0
 W:24:0:85:5800
 A:24/2:49/3
@@ -6880,7 +6872,7 @@ F:SHOW_MODS
 D:This rifle drains 2 charges per shot.
 
 N:1143:& A280 Blaster Rifle~
-G:}:U
+G:L:s
 I:19:26:0
 W:26:0:80:7000
 A:26/2:51/3
@@ -6889,7 +6881,7 @@ F:SHOW_MODS
 D:This rifle drains 2 charges per shot.
 
 N:1144:& EL-16 Blaster Rifle~
-G:}:o
+G:L:s
 I:19:27:0
 W:30:0:85:9500
 A:30/2:55/3
@@ -6898,7 +6890,7 @@ F:SHOW_MODS
 D:This rifle drains 2 charges per shot.
 
 N:1145:& E-11D Carbine~
-G:}:D
+G:L:D
 I:19:28:0
 W:32:0:65:13000
 A:32/2:57/3
@@ -6907,7 +6899,7 @@ F:SHOW_MODS
 D:This rifle drains 3 charges per shot.
 
 N:1146:& F-11D Blaster Rifle~
-G:}:w
+G:L:w
 I:19:29:0
 W:34:0:65:15000
 A:34/2:59/3
@@ -6916,7 +6908,7 @@ F:SHOW_MODS
 D:This rifle drains 3 charges per shot.
 
 N:1147:& EE-3 Carbine~
-G:}:g
+G:L:s
 I:19:31:0
 W:38:0:60:24000
 A:38/3:63/4
@@ -6926,7 +6918,7 @@ D:This rifle drains 2 charges per shot.
 D:It fires very fast: +1 shot each turn.
 
 N:1148:& ST-W48 Blaster Rifle~
-G:}:r
+G:L:r
 I:19:30:0
 W:40:0:70:22000
 A:40/3:65/4
@@ -6935,7 +6927,7 @@ F:SHOW_MODS
 D:This rifle drains 3 charges per shot.
 
 N:1149:& DC-15A Blaster Rifle~
-G:}:w
+G:L:D
 I:19:32:0
 W:44:0:110:30000
 A:44/3:69/4
@@ -6944,7 +6936,7 @@ F:SHOW_MODS
 D:This rifle drains 3 charges per shot.
 
 N:1150:& EL-16HFE Blaster Rifle~
-G:}:o
+G:L:U
 I:19:33:0
 W:50:0:90:45000
 A:50/3:75/4
@@ -6953,7 +6945,7 @@ F:SHOW_MODS
 D:This rifle drains 4 charges per shot.
 
 N:1151:& RT-97C Heavy Blaster~
-G:}:U
+G:L:u
 I:19:40:0
 W:18:0:220:3800
 A:18/2:43/3
@@ -6963,7 +6955,7 @@ D:This heavy blaster drains 2 charges per shot.
 D:It fires very fast: +1 shot each turn.
 
 N:1152:& T-21 Heavy Blaster~
-G:}:D
+G:L:D
 I:19:41:0
 W:20:0:260:5000
 A:20/2:45/3
@@ -6972,7 +6964,7 @@ F:SHOW_MODS
 D:This heavy blaster drains 3 charges per shot.
 
 N:1153:& DLT-19 Heavy Blaster~
-G:}:D
+G:L:D
 I:19:42:0
 W:26:0:250:8800
 A:26/2:51/3
@@ -6982,7 +6974,7 @@ D:This heavy blaster drains 2 charges per shot.
 D:It fires very fast: +1 shot each turn.
 
 N:1154:& E-5C Heavy Blaster~
-G:}:u
+G:L:s
 I:19:43:0
 W:30:0:200:11000
 A:30/2:55/3
@@ -6992,7 +6984,7 @@ D:This heavy blaster drains 2 charges per shot.
 D:It fires very fast: +2 shots each turn.
 
 N:1155:& M-45 Repeating Blaster~
-G:}:o
+G:L:s
 I:19:44:0
 W:34:0:230:15000
 A:34/2:59/3
@@ -7001,7 +6993,7 @@ F:SHOW_MODS
 D:This heavy blaster drains 3 charges per shot.
 
 N:1156:& T-21B Heavy Blaster~
-G:}:D
+G:L:D
 I:19:45:0
 W:38:0:260:22000
 A:38/3:63/4
@@ -7010,7 +7002,7 @@ F:SHOW_MODS
 D:This heavy blaster drains 4 charges per shot.
 
 N:1157:& DC-15LE Repeating Blaster~
-G:}:w
+G:L:s
 I:19:46:0
 W:42:0:240:29000
 A:42/3:67/4
@@ -7020,7 +7012,7 @@ D:This heavy blaster drains 3 charges per shot.
 D:It fires very fast: +1 shot each turn.
 
 N:1158:& FWMB-10 Repeating Blaster~
-G:}:w
+G:L:w
 I:19:47:0
 W:46:0:260:38000
 A:46/3:71/4
@@ -7030,7 +7022,7 @@ D:This heavy blaster drains 3 charges per shot.
 D:It fires very fast: +2 shots each turn.
 
 N:1159:& TL-50 Heavy Repeater~
-G:}:s
+G:L:D
 I:19:48:0
 W:52:0:280:52000
 A:52/3:77/4
@@ -7040,7 +7032,7 @@ D:This heavy blaster drains 4 charges per shot.
 D:It fires very fast: +1 shot each turn.
 
 N:1160:& FWMB-10K Repeating Blaster~
-G:}:W
+G:L:W
 I:19:49:0
 W:58:0:270:75000
 A:58/4:83/5
@@ -7050,7 +7042,7 @@ D:This heavy blaster drains 4 charges per shot.
 D:It fires very fast: +2 shots each turn.
 
 N:1161:& Cycler Rifle~
-G:}:u
+G:L:u
 I:19:60:0
 W:1:0:85:240
 A:1/1:26/2
@@ -7059,7 +7051,7 @@ F:SHOW_MODS
 D:This sniper rifle drains 3 charges per shot.
 
 N:1162:& Valken-38X Sniper Rifle~
-G:}:w
+G:L:W
 I:19:61:0
 W:14:0:95:2000
 A:14/1:39/2
@@ -7068,7 +7060,7 @@ F:SHOW_MODS
 D:This sniper rifle drains 4 charges per shot.
 
 N:1163:& DLT-20A Sniper Rifle~
-G:}:D
+G:L:D
 I:19:62:0
 W:20:0:130:4800
 A:20/2:45/3
@@ -7077,7 +7069,7 @@ F:SHOW_MODS
 D:This sniper rifle drains 4 charges per shot.
 
 N:1164:& E-5S Sniper Rifle~
-G:}:u
+G:L:s
 I:19:63:0
 W:22:0:90:5600
 A:22/2:47/3
@@ -7086,7 +7078,7 @@ F:SHOW_MODS
 D:This sniper rifle drains 4 charges per shot.
 
 N:1165:& Relby-V10 Sniper Rifle~
-G:}:g
+G:L:u
 I:19:64:0
 W:28:0:110:9800
 A:28/2:53/3
@@ -7095,7 +7087,7 @@ F:SHOW_MODS
 D:This sniper rifle drains 5 charges per shot.
 
 N:1166:& A280-CFE Sniper Rifle~
-G:}:U
+G:L:s
 I:19:65:0
 W:34:0:115:16000
 A:34/2:59/3
@@ -7104,7 +7096,7 @@ F:SHOW_MODS
 D:This sniper rifle drains 5 charges per shot.
 
 N:1167:& DLT-19X Sniper Rifle~
-G:}:D
+G:L:D
 I:19:66:0
 W:40:0:180:25000
 A:40/3:65/4
@@ -7113,7 +7105,7 @@ F:SHOW_MODS
 D:This sniper rifle drains 6 charges per shot.
 
 N:1168:& IQA-11 Sniper Rifle~
-G:}:W
+G:L:s
 I:19:67:0
 W:44:0:120:31000
 A:44/3:69/4
@@ -7122,7 +7114,7 @@ F:SHOW_MODS
 D:This sniper rifle drains 6 charges per shot.
 
 N:1169:& DLT-19D Sniper Rifle~
-G:}:w
+G:L:w
 I:19:68:0
 W:50:0:190:46000
 A:50/3:75/4
@@ -7131,7 +7123,7 @@ F:SHOW_MODS
 D:This sniper rifle drains 7 charges per shot.
 
 N:1170:& NT-242 Sniper Rifle~
-G:}:s
+G:L:s
 I:19:69:0
 W:58:0:160:80000
 A:58/4:83/5
@@ -7140,7 +7132,7 @@ F:SHOW_MODS
 D:This sniper rifle drains 8 charges per shot.
 
 N:1171:& SX-21 Scatter Gun~
-G:}:U
+G:L:u
 I:19:80:0
 W:12:0:90:1500
 A:12/1:37/2
@@ -7150,7 +7142,7 @@ D:This close-range rifle drains 3 charges per shot.
 D:It only reaches 7 squares.
 
 N:1172:& CA-87 Shock Blaster~
-G:}:s
+G:L:s
 I:19:81:0
 W:28:0:100:9000
 A:28/2:53/3
@@ -7160,7 +7152,7 @@ D:This close-range rifle drains 4 charges per shot.
 D:It only reaches 6 squares.
 
 N:1173:& Bowcaster~
-G:}:U
+G:L:u
 I:19:82:0
 W:20:0:180:6500
 A:20/2:45/3
@@ -7170,7 +7162,7 @@ D:This heavy bowcaster drains 3 charges per shot.
 D:You need a lot of strength to load it.
 
 N:1174:& Smart Rocket Launcher~
-G:}:g
+G:L:g
 I:19:83:0
 W:40:0:240:30000
 A:40/3:65/4
@@ -7180,7 +7172,7 @@ D:This rocket launcher drains 10 charges per shot.
 D:Its rockets explode.
 
 N:1175:& DE-10 Disruptor Pistol~
-G:}:v
+G:7:W
 I:19:84:0
 W:35:0:45:24000
 A:35/2:60/3
@@ -7190,7 +7182,7 @@ D:This disruptor pistol drains 8 charges per shot.
 D:It turns its target to ash, but it sometimes backfires.
 
 N:1176:& DXR-6 Disruptor Rifle~
-G:}:v
+G:L:u
 I:19:85:0
 W:52:0:110:70000
 A:52/3:77/4
@@ -7203,7 +7195,7 @@ D:It turns its target to ash, but it sometimes backfires.
 ##### Power packs #####
 
 N:1190:& Scrap Power Pack~
-G:{:u
+G:=:u
 I:16:0:0
 W:0:0:7:2
 A:0/1:20/1
@@ -7213,7 +7205,7 @@ D:Junk that a Jawa has soldered back together.
 D:It holds 25 shots and sometimes misfires.
 
 N:1191:& Power Pack~
-G:{:w
+G:=:w
 I:16:1:0
 W:0:0:5:12
 A:0/1:20/1
@@ -7222,7 +7214,7 @@ F:SHOW_MODS
 D:The common power pack. It holds 40 shots.
 
 N:1192:& High-Capacity Power Pack~
-G:{:W
+G:=:W
 I:16:2:0
 W:12:0:12:70
 A:12/2:32/2
@@ -7231,7 +7223,7 @@ F:SHOW_MODS
 D:A bulky pack that holds 120 shots.
 
 N:1193:& Overcharged Power Pack~
-G:{:r
+G:=:r
 I:16:3:0
 W:18:0:6:140
 A:18/3:38/3
@@ -7240,7 +7232,7 @@ F:SHOW_MODS
 D:Hits much harder, but drains twice as fast. It holds 40 shots.
 
 N:1194:& Focused Power Pack~
-G:{:y
+G:=:y
 I:16:4:0
 W:10:0:5:75
 A:10/2:30/2
@@ -7249,7 +7241,7 @@ F:SHOW_MODS
 D:Tighter bolts that hit more often. It holds 40 shots.
 
 N:1195:& Ion Power Pack~
-G:{:b
+G:=:b
 I:16:5:0
 W:8:0:5:60
 A:8/2:28/2
@@ -7258,7 +7250,7 @@ F:SHOW_MODS | SLAY_UNDEAD | BRAND_ELEC
 D:Fries circuits. Deadly to droids. It holds 40 shots.
 
 N:1196:& Stun Power Pack~
-G:{:B
+G:=:B
 I:16:6:0
 W:5:0:5:35
 A:5/2:25/2
@@ -7267,7 +7259,7 @@ F:SHOW_MODS
 D:Its bolts can knock enemies out. It holds 40 shots.
 
 N:1197:& Incendiary Power Pack~
-G:{:R
+G:=:R
 I:16:7:0
 W:14:0:5:120
 A:14/3:34/3
@@ -7276,7 +7268,7 @@ F:SHOW_MODS | BRAND_FIRE
 D:Sets whatever it hits on fire. It holds 40 shots.
 
 N:1198:& Cryo Power Pack~
-G:{:c
+G:=:c
 I:16:8:0
 W:14:0:5:120
 A:14/3:34/3
@@ -7285,7 +7277,7 @@ F:SHOW_MODS | BRAND_COLD
 D:Freezes and slows whatever it hits. It holds 40 shots.
 
 N:1199:& Explosive Power Pack~
-G:{:o
+G:=:o
 I:16:9:90
 W:30:0:8:650
 A:30/8:50/8
@@ -7294,7 +7286,7 @@ F:SHOW_MODS
 D:Every shot explodes. Very rare. It holds 20 shots.
 
 N:1210:& Blaster Bolt~
-G:{:r
+G:|:R
 I:17:1:0
 W:0:0:1:0
 A:0/0
@@ -7303,7 +7295,7 @@ F:EASY_KNOW
 D:A bolt of energy, already fading.
 
 N:1211:& Blaster Bolt~
-G:{:r
+G:|:R
 I:17:2:0
 W:0:0:1:0
 A:0/0
@@ -7312,7 +7304,7 @@ F:EASY_KNOW
 D:A bolt of energy, already fading.
 
 N:1212:& Blaster Bolt~
-G:{:r
+G:|:R
 I:18:1:0
 W:0:0:1:0
 A:0/0
@@ -7321,7 +7313,7 @@ F:EASY_KNOW
 D:A bolt of energy, already fading.
 
 N:1213:& Blaster Bolt~
-G:{:r
+G:|:R
 I:18:2:0
 W:0:0:1:0
 A:0/0

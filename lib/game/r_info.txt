@@ -1425,7 +1425,7 @@ F:ANIMAL | IM_POIS | HAS_EGG | MORTAL | BASEANGBAND
 D:It has a copper head and sharp poisoned fangs.
 
 N:107:Floating vibroblade
-G:|:W
+G:\:W
 I:130:6d6:20:40:0
 W:6:5:0:30
 E:0:0:0:0:0:0
@@ -6106,7 +6106,7 @@ S:HEAL | SCARE | BO_ACID | BA_ACID | TPORT | S_MONSTER
 D:An old Ugnaught who sold his friends to the Hutts.
 
 N:420:Hunting vibroblade
-G:|:v
+G:\:v
 I:120:11d13:20:80:20
 W:27:2:0:130
 E:0:0:0:0:0:0
@@ -7738,7 +7738,7 @@ S:1_IN_5 | BA_WATE | BO_WATE | HOLD | BR_POIS | BO_ICEE | TELE_TO
 D:A single eye on a stalk, and far too many arms.
 
 N:518:Tactical droid
-G:L:o
+G:d:o
 I:110:26d10:20:60:60
 W:34:2:0:750
 E:1:1:2:2:1:2
@@ -8737,7 +8737,7 @@ S:UNMAGIC
 D:All gadgets fail where it passes.
 
 N:577:Vault droid
-G:L:G
+G:d:G
 I:120:68d10:20:60:60
 W:37:2:0:1500
 E:1:1:2:2:1:2
@@ -9348,7 +9348,7 @@ S:BR_POIS | BR_FIRE | SCARE | CONF | S_HYDRAS
 D:Six heads, six appetites.
 
 N:611:Super tactical droid
-G:L:u
+G:d:u
 I:120:10d100:30:80:30
 W:39:2:2000:3000
 E:1:1:2:2:1:2
@@ -10195,7 +10195,7 @@ S:S_MONSTER | S_UNDEAD | S_DEMON | MISSILE
 D:She commands shadows, spies and droids.
 
 N:658:Master tactical droid
-G:L:r
+G:d:r
 I:120:15d100:20:80:50
 W:41:2:1800:4500
 E:1:1:2:2:1:2
@@ -10351,7 +10351,7 @@ S:BO_NETH | TELE_TO | SLOW
 D:You notice only the cold.
 
 N:666:Iron tactical droid
-G:L:s
+G:d:s
 I:120:19d100:30:100:10
 W:42:4:0:6000
 E:0:0:0:0:1:0
@@ -10880,7 +10880,7 @@ F:MALE | OPEN_DOOR | BASH_DOOR | ZANGBAND | HAS_LITE
 D:They fight in a line and shout at sunrise.
 
 N:694:Lesser reaper droid
-G:L:D
+G:d:D
 I:120:21d100:20:145:50
 W:45:3:2600:7000
 E:1:1:2:2:1:2
@@ -10961,7 +10961,7 @@ D:The richest and proudest krayt dragon in the desert. It sleeps on a pile
 D:of stolen treasure.
 
 N:698:The Storm Blade
-G:|:D
+G:\:D
 I:120:11d123:20:99:0
 W:45:2:0:13333
 E:0:0:0:0:0:0
@@ -11649,7 +11649,7 @@ S:S_UNDEAD | S_DEMON | S_MONSTER | BLINK | BA_ACID | FORGET
 D:A pale bulk on many legs that lives in the maze.
 
 N:735:The Commander in Yellow
-G:L:y
+G:d:y
 I:120:37d100:90:100:10
 W:53:3:0:25000
 E:0:0:0:0:0:0
@@ -11786,7 +11786,7 @@ S:BR_COLD
 D:An immense white krayt. The sand freezes where it breathes.
 
 N:742:Command core droid
-G:L:U
+G:d:U
 I:120:30d100:20:100:50
 W:54:2:3000:8000
 E:1:1:2:2:1:2
@@ -12462,7 +12462,7 @@ S:BA_WATE | DARKNESS | BR_DARK | BR_ACID | BR_POIS
 D:The lake is too small for it.
 
 N:776:Arch tactical droid
-G:L:B
+G:d:B
 I:120:38d100:20:120:50
 W:64:2:0:10000
 E:0:0:0:0:0:0
@@ -12907,7 +12907,7 @@ S:MIND_BLAST | BR_CONF
 D:A crab-clawed giant from an Imperial freezer.
 
 N:798:Reaper droid
-G:L:D
+G:d:D
 I:120:42d100:20:170:50
 W:74:3:1900:20000
 E:1:1:2:2:1:2
@@ -13007,7 +13007,7 @@ S:DRAIN_MANA | HEAL | RAISE_DEAD
 D:A hole in the air that wants more.
 
 N:804:Feagwath, the Mad Droid Commander
-G:L:y
+G:d:y
 I:130:51d100:20:85:50
 W:77:2:1900:30000
 E:1:1:2:2:1:2
@@ -13819,7 +13819,7 @@ S:ROCKET | S_HI_DEMONS
 D:Bigger legs, bigger rockets.
 
 N:844:Proxy, the Emperor's Droid
-G:L:v
+G:d:v
 I:130:68d100:100:100:0
 W:92:3:0:45000
 E:1:1:2:2:1:2

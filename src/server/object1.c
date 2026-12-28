@@ -900,13 +900,19 @@ void flavor_init(void) {
 			if (okay) break;
 		}
 
-		/* All scrolls are white */
+		/* Datachips have bright colours that stay the same as long as the world exists.
+		   (No random numbers here, that would change what all other items look like.)
+		   No brown or orange, because they share their symbol with doors. */
 #ifdef PLAYER_STORES
 		if (i == SV_SCROLL_CHEQUE) scroll_col[i] = TERM_L_UMBER;
 		else
 #endif
 		if (i == SV_SCROLL_FIREWORK) scroll_col[i] = TERM_L_RED; else
-		scroll_col[i] = TERM_WHITE;
+		{
+			static const byte chip[8] = { TERM_WHITE, TERM_L_BLUE, TERM_L_GREEN, TERM_YELLOW, TERM_VIOLET, TERM_L_RED, TERM_BLUE, TERM_GREEN };
+
+			scroll_col[i] = chip[((u32b)seed_flavor / 97 + i * 5 + i / 8) % 8];
+		}
 	}
 
 
@@ -1802,17 +1808,6 @@ void object_flags(object_type *o_ptr, u32b *f1, u32b *f2, u32b *f3, u32b *f4, u3
 		hack_sigil_f[0] = *esp & ~hack_sigil_f[0];
 	} else hack_sigil_f[1] = hack_sigil_f[2] = hack_sigil_f[3] = hack_sigil_f[4] = hack_sigil_f[5] = hack_sigil_f[6] = hack_sigil_f[0] = 0x0;
 
-	/* Hack for mindcrafter spell scrolls:
-	   Since they're called 'crystals', add water+fire immunity.
-	   Acid immunity is only for the greater crystals.
-	   NOTE: When this occurrance of get_spellbook_name_colour() was still
-	   the LUA version (exec_lua(0,..)) instead of this C version it was
-	   probably responsible for (occasional) crash/error on spellcasting. */
-	if (o_ptr->tval == TV_BOOK && o_ptr->sval == SV_SPELLBOOK &&
-	    get_spellbook_name_colour(o_ptr->pval) == TERM_YELLOW) {
-		(*f3) |= TR3_IGNORE_FIRE;
-		(*f5) |= TR5_IGNORE_WATER;
-	}
 
 	if (o_ptr->questor && o_ptr->questor_invincible) {
 		(*f3) |= TR3_IGNORE_FIRE;
@@ -7401,45 +7396,54 @@ bool can_use_verbose(int Ind, object_type *o_ptr) {
 #endif
 }
 
-byte get_book_name_color(object_type *o_ptr) {
-	if (o_ptr->sval == SV_SPELLBOOK) { /* Simple spell scrolls */
-		return(get_spellbook_name_colour(o_ptr->pval));
-	} else if (is_custom_tome(o_ptr->sval)) { /* Custom books */
-		/* first annotated spell decides */
-		if (o_ptr->xtra1)
-			return(get_spellbook_name_colour(o_ptr->xtra1 - 1));
-		else
-			return(TERM_WHITE); /* unused custom book */
-	} else { /* School Tomes -- hard-coding partyyyeh ._. */
-		/* priests */
-		if ((o_ptr->sval >= 12 && o_ptr->sval <= 15) ||
-		    o_ptr->sval == 53 || o_ptr->sval == 56)
-			return(TERM_GREEN);
-		/* druids */
-		else if (o_ptr->sval >= 16 && o_ptr->sval <= 17) return(TERM_L_GREEN);
-		/* astral tome */
-		else if (o_ptr->sval == 18) return(TERM_ORANGE);
-		/* mindcrafters */
-		else if (o_ptr->sval >= 19 && o_ptr->sval <= 21) return(TERM_YELLOW);
-#ifdef ENABLE_OCCULT
-		/* Occult */
- #ifdef ENABLE_OUNLIFE
-		else if (o_ptr->sval >= 22 && o_ptr->sval <= 25) return(TERM_BLUE);
- #else
-  #ifdef ENABLE_OHERETICISM
-		else if (o_ptr->sval >= 22 && o_ptr->sval <= 24) return(TERM_BLUE);
-  #else
-		else if (o_ptr->sval >= 22 && o_ptr->sval <= 23) return(TERM_BLUE);
-  #endif
- #endif
-#endif
-		/* mages (default) */
-		else return(TERM_L_BLUE);
+/* Which side is a Force skill on (in the order of lib/scpt/spells.lua)?
+   0 = Jedi and Sith can both learn it, 1 = Jedi, 2 = Sith */
+static int force_skill_side(int skill) {
+	switch (skill) {
+	case 5: case 6: case 10: return(1); /* Healing, Protection, Jedi Mastery */
+	case 7: case 8: case 9: case 11: return(2); /* Lightning, Choke, Rage, Sith Mastery */
 	}
+	return(0);
+}
+/* Same for a holocron, or -1 if it is still blank */
+int holocron_side(object_type *o_ptr) {
+	/* Force crystals hold a single power */
+	if (o_ptr->sval == SV_SPELLBOOK) return(force_skill_side(spell_school[o_ptr->pval]));
+	/* Home-made ones: the first power decides */
+	if (is_custom_tome(o_ptr->sval)) return(o_ptr->xtra1 ? force_skill_side(spell_school[o_ptr->xtra1 - 1]) : -1);
+
+	switch (o_ptr->sval) {
+	case 50: case 52: case 55: return(1); /* Padawan, Temple Guard, Consular */
+	case 51: case 56: return(2); /* Acolyte, Inquisitor */
+	}
+	return(o_ptr->sval < 12 ? force_skill_side(o_ptr->sval) : 0);
+}
+
+/* Jedi holocrons are blue, Sith holocrons are red, those for both are yellow */
+byte get_book_name_color(object_type *o_ptr) {
+	switch (holocron_side(o_ptr)) {
+	case 1: return(TERM_L_BLUE);
+	case 2: return(TERM_L_RED);
+	case 0: return(TERM_YELLOW);
+	}
+	return(TERM_WHITE);
+}
+
+/* Every lightsaber has a blade color of its own. It is decided when it is first looked at. */
+byte saber_color(object_type *o_ptr) {
+	static const byte blade[5] = { TERM_L_BLUE, TERM_L_GREEN, TERM_YELLOW, TERM_VIOLET, TERM_L_RED };
+
+	/* The name of this one says it */
+	if (k_info[o_ptr->k_idx].d_attr == TERM_L_DARK) return(TERM_L_DARK);
+
+	if (o_ptr->xtra8 < 1 || o_ptr->xtra8 > 5) o_ptr->xtra8 = randint(5);
+	return(blade[o_ptr->xtra8 - 1]);
 }
 
 byte get_attr_from_tval(object_type *o_ptr) {
 	int attr = tval_to_attr[o_ptr->tval];
+
+	if (o_ptr->tval == TV_AXE) return(saber_color(o_ptr));
 
 	/* Gift wrappings: Get the attr from sval */
 	if ((o_ptr->tval == TV_SPECIAL || o_ptr->tval == TV_JUNK) && o_ptr->sval >= SV_GIFT_WRAPPING_START && o_ptr->sval <= SV_GIFT_WRAPPING_END) return(k_info[o_ptr->k_idx].d_attr);
@@ -7476,34 +7480,6 @@ byte get_attr_from_tval(object_type *o_ptr) {
 #endif
 
 	return(attr);
-}
-
-/* Returns the colour of a spell book in inventory/store.
-   This is the C version to prevent exec_lua(0,..) trouble with 'player' LUA var.
-   There is also an unsafe LUA version of this in s_aux.lua. */
-byte get_spellbook_name_colour(int pval) {
-	/* green for priests */
-	if (spell_school[pval] >= SCHOOL_HOFFENSE && spell_school[pval] <= SCHOOL_HSUPPORT) return(TERM_GREEN);
-	/* light green for druids */
-	if (spell_school[pval] == SCHOOL_DRUID_ARCANE || spell_school[pval] == SCHOOL_DRUID_PHYSICAL) return(TERM_L_GREEN);
-	/* orange for astral tome */
-	if (spell_school[pval] == SCHOOL_ASTRAL) return(TERM_ORANGE);
-	/* yellow for mindcrafters */
-	if (spell_school[pval] >= SCHOOL_PPOWER && spell_school[pval] <= SCHOOL_MINTRUSION) return(TERM_YELLOW);
-#ifdef ENABLE_OCCULT
-	/* blue for Occult */
- #ifdef ENABLE_OUNLIFE
-	if (spell_school[pval] >= SCHOOL_OSHADOW && spell_school[pval] <= SCHOOL_OUNLIFE) return(TERM_BLUE);
- #else
-  #ifdef ENABLE_OHERETICISM
-	if (spell_school[pval] >= SCHOOL_OSHADOW && spell_school[pval] <= SCHOOL_OHERETICISM) return(TERM_BLUE);
-  #else
-	if (spell_school[pval] >= SCHOOL_OSHADOW && spell_school[pval] <= SCHOOL_OSPIRIT) return(TERM_BLUE);
-  #endif
- #endif
-#endif
-	/* light blue for the rest (istari schools) */
-	return(TERM_L_BLUE);
 }
 
 /* Search inventory for items inscribed !X to use them to identify a newly picked up object. */

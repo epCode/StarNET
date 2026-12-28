@@ -1546,7 +1546,6 @@ extern void inven_confirm_revision(int Ind, int revision);
 extern byte potion_col[MAX_COLORS];
 #endif
 
-extern byte get_spellbook_name_colour(int pval);
 extern int ring_of_polymorph_level(int r_lev);
 void determine_artifact_timeout(int a_idx, struct worldpos *wpos);
 int get_artifact_timeout(int a_idx);
@@ -2127,6 +2126,10 @@ extern void process_ambient_sfx(void);
 #endif
 extern void sound_item(int Ind, int tval, int sval, cptr action);
 extern cptr gun_sound(int sval);
+extern byte gun_bolt_color(int sval);
+extern char bolt_char(int y, int x, int ny, int nx);
+extern byte saber_color(object_type *o_ptr);
+extern int holocron_side(object_type *o_ptr);
 extern void droid_noise(int m_idx, bool dying);
 extern void force_sound_begin(int Ind, char *name);
 extern void force_sound_end(int Ind);

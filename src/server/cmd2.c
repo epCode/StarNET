@@ -7324,6 +7324,11 @@ void do_cmd_fire(int Ind, int dir) {
 	/* Find the color and symbol for the object for throwing */
 	missile_attr = object_attr(o_ptr);
 	missile_char = object_char(o_ptr);
+	/* Blaster bolts point where they fly, with letters as well as with pictures */
+	if (!boomerang) {
+		missile_attr = gun_bolt_color(j_ptr->sval);
+		missile_char = '|';
+	}
 
 
 	/* Start at the player */
@@ -7471,6 +7476,8 @@ void do_cmd_fire(int Ind, int dir) {
 			prev_x = x;
 			prev_y = y;
 #endif
+
+			if (!boomerang) missile_char = bolt_char(y, x, ny, nx);
 
 			/* Save the new location */
 			x = nx;

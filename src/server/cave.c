@@ -2861,13 +2861,16 @@ void get_object_visual(char32_t *cp, byte *ap, object_type *o_ptr, player_type *
 	/* Normal attr */
 	(*ap) = object_attr(o_ptr);
 
-	/* hacks: mindcrafter 'crystals' are yellow, custom books' colour depends on their content! - C. Blue */
-	if (o_ptr->tval == TV_BOOK) {
-		if (o_ptr->pval >= __lua_M_FIRST && o_ptr->pval <= __lua_M_LAST)
-			(*ap) = TERM_YELLOW;
-		else if (is_custom_tome(o_ptr->sval))
-			(*ap) = get_book_name_color(o_ptr);
+	/* The look of a holocron with chosen content depends on what is in it, unless it has got a picture */
+	if (o_ptr->tval == TV_BOOK && (is_custom_tome(o_ptr->sval) || o_ptr->sval == SV_SPELLBOOK)) {
+		int side = holocron_side(o_ptr);
+
+		(*ap) = get_book_name_color(o_ptr);
+		if ((*cp) == k_info[o_ptr->k_idx].d_char) (*cp) = side == 1 ? '#' : (side == 2 ? '^' : '*');
 	}
+
+	/* Lightsabers have a blade color */
+	if (o_ptr->tval == TV_AXE) (*ap) = saber_color(o_ptr);
 
 	/* hack: colour of fancy shirts or custom objects can vary  */
 	if ((o_ptr->tval == TV_SOFT_ARMOR && o_ptr->sval == SV_SHIRT) ||

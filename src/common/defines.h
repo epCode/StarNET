@@ -7562,6 +7562,12 @@
 
 
 
+/* StarNET: Tactical droids are shown as 'd' like the small krayts, but the rules about
+ * creature types (dungeons, pits, reinforcements..) still know them as 'L'.
+ */
+#define tactical_droid(R)	((R)->d_char == 'd' && ((R)->flags3 & RF3_UNDEAD))
+#define creature_type(R)	(tactical_droid(R) ? 'L' : (R)->d_char)
+
 /*
  * Artifacts use the "name1" field
  */
