@@ -14995,6 +14995,25 @@ static void handle_process_graphics_file(void) {
 }
 #endif
 
+/* Translate a picture beyond MAX_FONT_CHAR back to the letter it stands for,
+   for text files, screenshots, and for windows whose font doesn't have the pictures. */
+char font_pict_to_ascii(char32_t c) {
+	int i;
+
+	if (c <= MAX_FONT_CHAR) return((char)c);
+	/* graphical tileset */
+	if (use_graphics) return((char)MAX_FONT_CHAR);
+
+	/* known items */
+	for (i = 0; i < kind_list_idx; i++)
+		if (Client_setup.k_char[kind_list_kidx[i]] == c) return(kind_list_char[i]);
+	/* unknown items */
+	for (i = 0; i < kind_list_idx; i++)
+		if (kind_list_tval[i] > 0 && kind_list_tval[i] < TV_MAX && Client_setup.u_char[kind_list_tval[i]] == c) return(kind_list_char[i]);
+	/* pile of items, anything else */
+	return('&');
+}
+
 /* Load the default font's or a custom font's pref file aka
     "Access the "visual" system pref file (if any)". */
 /* If graphics is enabled, load graphic's pref file (if any). */
@@ -15037,6 +15056,11 @@ void handle_process_font_file(void) {
 	/* Actually try to load a custom font-xxx.prf file, depending on the main screen font */
  #if defined(WINDOWS) || defined(USE_X11)
 	get_term_main_font_name(fname);
+ #endif
+	/* Does the font have more pictures than fit into MAX_FONT_CHAR? (Codes above it mean something else in a graphical tileset.) */
+	font_max_char = MAX_FONT_CHAR;
+ #if defined(USE_X11) && !defined(WINDOWS)
+	if (!use_graphics) font_max_char = get_term_main_font_max_char();
  #endif
 	if (fname[0]) {
 		FILE *fff;

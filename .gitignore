@@ -62,3 +62,6 @@ server.log
 client.log
 lib/user/*.tmp
 lib/user/*-ghost_*
+
+# Python
+__pycache__/

@@ -472,6 +472,9 @@ struct u32b_char_dict_t *monster_mapping_mod = NULL;
 char floor_mapping_org[MAX_F_IDX + 1];
 struct u32b_char_dict_t *floor_mapping_mod = NULL;
 
+/* Highest character that the main window's font can display. StarNET's picture fonts have item pictures beyond MAX_FONT_CHAR. */
+unsigned int font_max_char = MAX_FONT_CHAR;
+
 /* for DONT_CLEAR_TOPLINE_IF_AVOIDABLE */
 char last_prompt[MSG_LEN] = { 0 };
 bool last_prompt_macro = FALSE;

@@ -4928,10 +4928,12 @@ void display_player(int hist) {
 				/* Footer */
 				color = csheet_boni[i].color;
 				symbol = (csheet_boni[i].symbol ? csheet_boni[i].symbol : ' ');
-				if (symbol > MAX_FONT_CHAR) fprintf(stderr, "Sorry graphical symbols for boni not supported yet\n");
-				sprintf(tmp, "%c", (char)symbol);
-				for (j = 0; j < 1; j++)
-					c_put_str(color, tmp, 6 + j * 20 + i, 77 + x_offset);
+				if (symbol > MAX_FONT_CHAR) Term_draw(77 + x_offset, 6 + i, color, symbol);
+				else {
+					sprintf(tmp, "%c", (char)symbol);
+					for (j = 0; j < 1; j++)
+						c_put_str(color, tmp, 6 + j * 20 + i, 77 + x_offset);
+				}
 			}
 
 			/* AM field - body? skill or monster form */

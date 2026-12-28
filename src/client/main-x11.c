@@ -234,6 +234,8 @@ struct infofnt {
 
 	byte			off;
 
+	unsigned int		max_char;	/* highest character in this font; picture fonts go beyond MAX_FONT_CHAR */
+
 	uint			mono:1;
 	uint			nuke:1;
 };
@@ -857,6 +859,9 @@ static errr Infofnt_prepare(XFontStruct *info) {
 	ifnt->hgt = info->ascent + info->descent;
 	ifnt->wid = cs->width;
 
+	/* Fonts can have several 'pages' of 256 characters */
+	ifnt->max_char = info->max_byte1 * 256 + info->max_char_or_byte2;
+
 #ifdef OBSOLETE_SIZING_METHOD
 	/* Extract default sizing info */
 	ifnt->asc = cs->ascent;
@@ -875,7 +880,8 @@ static errr Infofnt_prepare(XFontStruct *info) {
  *	name: The name of the requested Font
  */
 static errr Infofnt_init_data(cptr name) {
-	XFontStruct *info;
+	XFontStruct *info = NULL;
+	char own_name[128];
 
 
 	/*** Load the info Fresh, using the name ***/
@@ -883,8 +889,15 @@ static errr Infofnt_init_data(cptr name) {
 	/* If the name is not given, report an error */
 	if (!name) return(-1);
 
+	/* StarNET's picture fonts ("..tg") also have pictures of all items.
+	   Other fonts of the same name might be installed too, so try to get our own ones first. */
+	if (strlen(name) > 2 && strlen(name) < 64 && !strcmp(name + strlen(name) - 2, "tg")) {
+		sprintf(own_name, "starnet-%s", name);
+		info = XLoadQueryFont(Metadpy->dpy, own_name);
+	}
+
 	/* Attempt to load the font */
-	info = XLoadQueryFont(Metadpy->dpy, name);
+	if (!info) info = XLoadQueryFont(Metadpy->dpy, name);
 
 	/* The load failed, try to recover */
 	if (!info) return(-1);
@@ -1060,6 +1073,27 @@ static errr Infofnt_text_std(int x, int y, cptr str, int len) {
 		/* Note that the Infoclr is set up to contain the Infofnt */
 		XDrawImageString(Metadpy->dpy, Infowin->win, Infoclr->gc,
 		                 x, y, str, len);
+
+	/* Success */
+	return(0);
+}
+
+
+/*
+ * Draw a single character that can be from any 'page' of the font, for pictures beyond MAX_FONT_CHAR
+ */
+static errr Infofnt_char_wide(int x, int y, char32_t c) {
+	XChar2b c2;
+
+	c2.byte1 = (c >> 8) & 0xFF;
+	c2.byte2 = c & 0xFF;
+
+	/* Be sure the correct font is ready */
+	XSetFont(Metadpy->dpy, Infoclr->gc, Infofnt->info->fid);
+
+	/* Note that the Infoclr is set up to contain the Infofnt */
+	XDrawImageString16(Metadpy->dpy, Infowin->win, Infoclr->gc,
+	    x * Infofnt->wid + (Infofnt->mono ? Infofnt->off : 0), y * Infofnt->hgt + Infofnt->asc, &c2, 1);
 
 	/* Success */
 	return(0);
@@ -2152,6 +2186,24 @@ static errr Term_text_x11(int x, int y, int n, byte a, cptr s) {
 	return(0);
 }
 
+/*
+ * Draw a picture that is part of the font (not a graphical tileset): These have codes above MAX_FONT_CHAR.
+ */
+static errr Term_pict_font_x11(int x, int y, byte a, char32_t c) {
+	/* This window uses a font without that picture? Use a normal letter instead. */
+	if (c > Infofnt->max_char) {
+		char buf[2];
+
+		buf[0] = font_pict_to_ascii(c);
+		buf[1] = 0;
+		return(Term_text_x11(x, y, 1, a, buf));
+	}
+
+	/* Prepare everything (colour, cursor..) as for an empty grid, then draw the picture into it */
+	(void)Term_text_x11(x, y, 1, a, " ");
+	return(Infofnt_char_wide(x, y, c));
+}
+
 
 #ifdef USE_GRAPHICS /* huge block */
 
@@ -3221,6 +3273,10 @@ static errr term_data_init(int index, term_data *td, bool fixed, cptr name, cptr
 	t->curs_hook = Term_curs_x11;
 	t->wipe_hook = Term_wipe_x11;
 	t->text_hook = Term_text_x11;
+
+	/* Pictures that are part of the font (replaced further down if we use a graphical tileset) */
+	t->pict_hook = Term_pict_font_x11;
+	t->higher_pict = TRUE;
 	t->nuke_hook = Term_nuke_x11;
 
 #ifdef USE_GRAPHICS
@@ -4212,6 +4268,12 @@ bool term_get_visibility(int term_idx) {
 /* automatically store name+password to ini file if we're a new player? */
 void store_crecedentials(void) {
 	write_mangrc(TRUE, TRUE, FALSE);
+}
+/* Highest character/picture that the font of the main window has */
+unsigned int get_term_main_font_max_char(void) {
+	if (!strcmp(ANGBAND_SYS, "gcu") || !term_main.fnt) return(MAX_FONT_CHAR);
+	if (term_main.fnt->max_char < MAX_FONT_CHAR) return(MAX_FONT_CHAR);
+	return(term_main.fnt->max_char);
 }
 void get_term_main_font_name(char *buf) {
 	/* fonts aren't available in command-line mode */

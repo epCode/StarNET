@@ -3098,6 +3098,14 @@ static void set_player_font_definitions(int ind, int player) {
 
 		if (p_ptr->k_attr[j] || p_ptr->k_char[j]) custom_font = TRUE;
 
+		/* Allow unmapping of item pictures too. Their codes are beyond all letters, so they can share the terrain's list. */
+		if (connp->use_graphics == UG_NONE) {
+			if (p_ptr->k_char[j] > MAX_FONT_CHAR)
+				p_ptr->f_char_mod = u32b_char_dict_set(p_ptr->f_char_mod, p_ptr->k_char[j], (char)k_info[j].d_char);
+			if (p_ptr->d_char[j] > MAX_FONT_CHAR)
+				p_ptr->f_char_mod = u32b_char_dict_set(p_ptr->f_char_mod, p_ptr->d_char[j], (char)k_info[j].d_char);
+		}
+
 		if (!p_ptr->k_char[j]) p_ptr->k_char[j] = k_info[j].x_char;
 		if (!p_ptr->k_attr[j]) p_ptr->k_attr[j] = k_info[j].x_attr;
 

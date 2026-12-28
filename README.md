@@ -33,15 +33,20 @@ guide has a chapter about what comes after the victory, with a warning in front.
 
 ## Fonts and windows
 
-The game draws walls, terrain and named creatures as little pictures, with
-Tangar's picture font. It comes with the game in 23 sizes, from `5x8tg` to
-`24x36tg`, so you do not have to install any fonts.
+The game draws walls, terrain, named creatures and all items as little pictures.
+The font is Tangar's picture font with StarNET's own item pictures added. It
+comes with the game in 23 sizes, from `5x8tg` to `24x36tg`, so you do not have to
+install any fonts.
 
+- Stims, datachips, emitters, modules, field generators, cuffs, pendants and cactus
+  fruits look plain until you know what they do. Then they show a symbol, like a
+  cross for healing. A bright symbol on a dark label means it is bad for you.
 - If you already play TomeNET with your own font, the first start takes over the
   windows and fonts from `~/.tomenetrc`. Your name and password are not copied.
 - Fonts in `~/.fonts` work too, if that folder has a `fonts.dir` file.
 - Change the font in the game with `=` and then `f`. `CTRL+Q` saves it.
-- For plain letters, pick a font without `tg`, like `10x20`.
+- For plain letters, pick a font without `tg`, like `10x20`. To turn only the item
+  pictures into letters, switch on the option `ascii_items` (`=` and then `/`).
 - Which picture belongs to what is in `lib/user/font-custom-12x24tg.prf` (one file
   for each size).
 
@@ -69,7 +74,8 @@ if other people can reach your server.
 TomeNET was made by C. Blue, Mikael, Kurzel, the_sandman, Evileye, Jir, DarkGod
 and many others, and goes back to MAngband, PernAngband, Angband and Moria. Their
 licence is in `COPYING`: you may copy and change this game, but not sell it.
-The picture font is by Tangar Igroglaz.
+The picture font is by Tangar Igroglaz. The item pictures were drawn for StarNET;
+their source is in `tools/item-pictures`.
 
 This is a fan project. Star Wars belongs to Lucasfilm, and nobody here is
 connected to them.

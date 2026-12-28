@@ -9,6 +9,9 @@
 #
 # F:<terrain number in f_info.txt>:<colour, blank = normal>/<picture number>
 # R:<creature number in r_info.txt>:<colour, blank = normal>/<picture number>
+# K:<item number in k_info.txt>:<colour, blank = normal>/<picture number>
+# U:<item family>:<colour, blank = normal>/<picture number>: items of which you do not know yet what they do
+# The item pictures (256 and up) were made for StarNET.
 
 ### Terrain
 
@@ -215,6 +218,7 @@ R:495:/199 # Tom the Gamorrean
 R:1009:/171 # The Burning Probe
 R:468:/166 # Thorwing, Lord of the Cliff Eagles
 R:505:/188 # Groo, the Wanderer
+R:531:/1042 # Little Boom
 R:971:/208 # The Droid General of the Dune Sea
 R:572:/193 # The Greater Exploding Cactus Beacon
 R:573:/188 # Lorgan, Chief of the Swoop Gangs
@@ -224,6 +228,7 @@ R:598:/188 # Castas the Usurper
 R:650:/180 # The Gargantuan Worrt
 R:616:/168 # Kavlax the Many-Headed
 R:596:/200 # Mother Hydrr
+R:627:/1042 # Big Boom
 R:629:/192 # Shadowfur, the White Eopie
 R:642:/183 # Medu, the Stone-Gaze Sluissi
 R:903:/163 # Jaws
@@ -254,7 +259,6 @@ R:684:/208 # Dusty One
 R:990:/188 # Ulgo the Black
 R:517:/163 # The Dianoga in the Water
 R:695:/196 # The Black Uhvak
-R:698:/152 # The Storm Blade
 R:948:/176 # Greedo
 R:1035:/140 # Golgar, the Living Rock
 R:692:/169 # Skath the Worm
@@ -399,6 +403,13 @@ R:1097:/204 # Darth Vader
 
 ### Strong creatures: a bolder letter than usual
 
+R:185:/287 # , Abandoned pack crate
+R:316:/266 # , Creeping cactus heap
+R:425:/266 # , Fire-spitting cactus
+R:437:/266 # , Corpse plant
+R:486:/266 # , Memory moss
+R:960:/266 # , Burning spore cloud
+R:1062:/266 # , Mandragora
 R:1071:/152 # A Sky Knight
 R:1072:/152 # A Sun Knight
 R:1073:/152 # A Star Knight
@@ -582,3 +593,887 @@ R:522:/250 # z Heavy wrapped security droid
 R:740:/151 # ~ Lesser kraken
 R:775:/151 # ~ Greater kraken
 R:782:/151 # ~ Leviathan
+
+### Items you do not know yet
+
+U:6:/256 # focus
+U:23:/257 # sw_long
+U:35:/258 # cl_plain
+U:40:/259 # pend
+U:45:/260 # cuff
+U:55:/261 # gen
+U:65:/262 # emit
+U:66:/263 # mod
+U:67:/263 # mod
+U:70:/264 # chip
+U:71:/265 # stim
+U:72:/265 # stim
+U:80:/266 # fruit
+U:100:/267 # cr_copper
+
+### Items
+
+K:0:/268 # something
+K:391:/269 # Broken Skull
+K:392:/270 # Broken Bone
+K:393:/271 # Canine Skeleton
+K:394:/272 # Rodent Skeleton
+K:395:/273 # Human Skeleton
+K:396:/274 # Ugnaught Skeleton
+K:397:/275 # Togruta Skeleton
+K:398:/276 # Sullustan Skeleton
+K:459:/277 # Jawa Skeleton
+K:460:/278 # Ewok Skeleton
+K:461:/279 # Tusken Skeleton
+K:462:/280 # Gungan Skeleton
+K:463:/281 # Rodian Skeleton
+K:464:/282 # Trandoshan Skeleton
+K:349:/283 # Empty Stim Case
+K:389:/284 # Kolto Crystal
+K:390:/285 # Small Kolto Crystal
+K:345:/286 # Iron Spike
+K:577:/256 # Focusing Staff
+K:338:/287 # Small cargo crate
+K:339:/288 # Large cargo crate
+K:340:/289 # Small iron strongbox
+K:341:/290 # Large iron strongbox
+K:342:/291 # Small durasteel strongbox
+K:343:/292 # Large durasteel strongbox
+K:344:/293 # Smashed crate
+K:787:/294 # Traveller's Guide to Tatooine ['r' to read]
+K:907:/295 # The Book of the Fallen [Press 'r' to read]
+K:908:/296 # The Mos Eisley Gazette [Press 'r' to read]
+K:976:/297 # Arena Victory Deed
+K:977:/297 # Arena Contender Deed
+K:992:/297 # Master Gladiator's Deed
+K:993:/297 # Gladiator's Deed
+K:994:/297 # Vanquisher's Deed
+K:995:/297 # Gladiator's Entrance
+K:1038:/297 # Dungeon-fleeing Certificate
+K:1039:/298 # Horned Reaper's Autograph
+K:383:/299 # Piece of Wood
+K:517:/300 # Energy Cell
+K:534:/301 # Shard of twinkling, silvery glass
+K:655:/302 # Red Gift Wrapping
+K:656:/302 # Orange Gift Wrapping
+K:657:/302 # Yellow Gift Wrapping
+K:658:/302 # Green Gift Wrapping
+K:659:/302 # Blue Gift Wrapping
+K:660:/302 # Purple Gift Wrapping
+K:726:/303 # Shard of Pottery
+K:727:/304 # Broken Stick
+K:448:/305 # Grinding Tool
+K:786:/306 # Climbing Gear
+K:903:/307 # Lockpick
+K:904:/308 # Money Belt
+K:905:/309 # Backpack Safety Lock
+K:906:/310 # Tarpaulin
+K:911:/311 # Flint
+K:916:/312 # Desert Wrapping
+K:381:/313 # Snowball
+K:879:/314 # White Dame
+K:880:/314 # Black Dame
+K:926:/315 # Heavy Ball
+K:936:/316 # White piece
+K:937:/316 # Black piece
+K:938:/317 # White Pawn
+K:939:/318 # White King
+K:940:/319 # White Queen
+K:941:/320 # White Rook
+K:942:/321 # White Knight
+K:943:/322 # White Bishop
+K:944:/317 # Black Pawn
+K:945:/318 # Black King
+K:946:/319 # Black Queen
+K:947:/320 # Black Rook
+K:948:/321 # Black Knight
+K:949:/322 # Black Bishop
+K:450:/323 # Small Razor Disc
+K:451:/324 # Razor Disc
+K:648:/325 # Small Bone Disc
+K:649:/326 # Bone Disc
+K:650:/327 # Small Metal Disc
+K:651:/328 # Metal Disc
+K:1190:/329 # Scrap Power Pack
+K:1191:/330 # Power Pack
+K:1192:/331 # High-Capacity Power Pack
+K:1193:/332 # Overcharged Power Pack
+K:1194:/333 # Focused Power Pack
+K:1195:/334 # Ion Power Pack
+K:1196:/335 # Stun Power Pack
+K:1197:/336 # Incendiary Power Pack
+K:1198:/337 # Cryo Power Pack
+K:1199:/338 # Explosive Power Pack
+K:1210:/339 # Blaster Bolt
+K:1211:/339 # Blaster Bolt
+K:1212:/339 # Blaster Bolt
+K:1213:/339 # Blaster Bolt
+K:1120:/340 # DL-18 Blaster Pistol
+K:1121:/341 # RG-4D Blaster Pistol
+K:1122:/342 # DH-17 Blaster Pistol
+K:1123:/343 # SE-14C Blaster Pistol
+K:1124:/344 # S-5 Blaster Pistol
+K:1125:/345 # Defender Pistol
+K:1126:/346 # DT-12 Heavy Pistol
+K:1127:/347 # Blurrg-1120 Pistol
+K:1128:/348 # DC-17 Hand Blaster
+K:1129:/349 # SE-44 Pistol
+K:1130:/350 # X-8 Night Sniper
+K:1131:/351 # Glie-44 Pistol
+K:1132:/352 # A180 Pistol
+K:1133:/353 # SE-44C Pistol
+K:1134:/354 # K-16 Bryar Pistol
+K:1135:/355 # DT-29 Heavy Pistol
+K:1136:/356 # DL-44 Heavy Pistol
+K:1137:/357 # E-5 Blaster Rifle
+K:1138:/358 # A280C Blaster Rifle
+K:1139:/359 # E-11 Blaster Rifle
+K:1140:/360 # EE-4 Carbine
+K:1141:/361 # CR-2 Carbine
+K:1142:/362 # DC-15 Blaster Rifle
+K:1143:/363 # A280 Blaster Rifle
+K:1144:/364 # EL-16 Blaster Rifle
+K:1145:/365 # E-11D Carbine
+K:1146:/366 # F-11D Blaster Rifle
+K:1147:/367 # EE-3 Carbine
+K:1148:/368 # ST-W48 Blaster Rifle
+K:1149:/369 # DC-15A Blaster Rifle
+K:1150:/370 # EL-16HFE Blaster Rifle
+K:1151:/371 # RT-97C Heavy Blaster
+K:1152:/372 # T-21 Heavy Blaster
+K:1153:/373 # DLT-19 Heavy Blaster
+K:1154:/374 # E-5C Heavy Blaster
+K:1155:/375 # M-45 Repeating Blaster
+K:1156:/376 # T-21B Heavy Blaster
+K:1157:/377 # DC-15LE Repeating Blaster
+K:1158:/378 # FWMB-10 Repeating Blaster
+K:1159:/379 # TL-50 Heavy Repeater
+K:1160:/380 # FWMB-10K Repeating Blaster
+K:1161:/381 # Cycler Rifle
+K:1162:/382 # Valken-38X Sniper Rifle
+K:1163:/383 # DLT-20A Sniper Rifle
+K:1164:/384 # E-5S Sniper Rifle
+K:1165:/385 # Relby-V10 Sniper Rifle
+K:1166:/386 # A280-CFE Sniper Rifle
+K:1167:/387 # DLT-19X Sniper Rifle
+K:1168:/388 # IQA-11 Sniper Rifle
+K:1169:/389 # DLT-19D Sniper Rifle
+K:1170:/390 # NT-242 Sniper Rifle
+K:1171:/391 # SX-21 Scatter Gun
+K:1172:/392 # CA-87 Shock Blaster
+K:1173:/393 # Bowcaster
+K:1174:/394 # Smart Rocket Launcher
+K:1175:/395 # DE-10 Disruptor Pistol
+K:1176:/396 # DXR-6 Disruptor Rifle
+K:28:/397 # Fusion Pick
+K:84:/398 # Shovel
+K:85:/399 # Powered Shovel
+K:86:/400 # Fusion Shovel
+K:87:/401 # Mining Pick
+K:88:/402 # Heavy Mining Pick
+K:89:/403 # Vibro-Pick
+K:1032:/404 # Battered Pick
+K:48:/405 # Wrecking Ball
+K:49:/406 # Electro-Whip
+K:50:/407 # Chain Flail
+K:51:/408 # Two-Handed Flail
+K:52:/409 # Spiked Mace
+K:53:/410 # Shock Baton
+K:54:/411 # Quarterstaff
+K:55:/412 # Bone Club
+K:56:/413 # Heavy Stun Baton
+K:57:/414 # Concussion Maul
+K:58:/415 # Vibro-Hammer
+K:399:/416 # Power Hammer
+K:498:/417 # Mighty Hammer
+K:529:/418 # Three-Part Staff
+K:542:/419 # Club
+K:915:/420 # Shock Whip
+K:983:/421 # Rancor Hammer
+K:984:/422 # Scourge of Repentance
+K:60:/423 # Vibro-Glaive
+K:61:/424 # Vibro-Axe
+K:62:/425 # Force Pike
+K:63:/426 # Riot Pike
+K:64:/427 # Spear
+K:65:/428 # Trident
+K:66:/429 # Shock Lance
+K:71:/430 # Scythe
+K:72:/431 # Scythe of Slicing
+K:528:/432 # Long Shock Lance
+K:537:/433 # Harvesting Hook
+K:538:/434 # Krayt Lance
+K:543:/435 # Broad Spear
+K:544:/436 # Gaffi Stick
+K:551:/437 # Vibro-Halberd
+K:552:/438 # Hooked Vibro-Axe
+K:553:/439 # Heavy Shock Lance
+K:985:/440 # Hunting Spear
+K:30:/441 # Broken Vibroknife
+K:31:/442 # Heavy Vibrosword
+K:32:/443 # Curved Vibroblade
+K:33:/444 # Desert Blade
+K:34:/445 # Broad Vibrosword
+K:35:/446 # Short Vibroblade
+K:36:/447 # Phrik Greatblade
+K:37:/257 # Long Vibrosword
+K:38:/448 # Parrying Knife
+K:39:/449 # Spacer's Cutlass
+K:40:/450 # Executioner's Vibrosword
+K:41:/451 # Echani Blade
+K:42:/452 # Vibrosword
+K:43:/453 # Vibroknife
+K:44:/454 # Vibro-Rapier
+K:45:/455 # Sabre
+K:46:/456 # Duelling Blade
+K:47:/457 # Broken Vibroblade
+K:524:/458 # Great Vibrosword
+K:545:/459 # Rippled Vibrosword
+K:546:/460 # Two-Handed Vibrosword
+K:547:/461 # Trandoshan Blade
+K:548:/462 # Greatblade
+K:554:/463 # Hunting Knife
+K:721:/464 # Cortosis Blade
+K:777:/465 # Shadow Blade
+K:778:/466 # Beskad
+K:59:/467 # Hooked Gaffi Stick
+K:67:/468 # Great Lightsaber
+K:68:/469 # Battle Lightsaber
+K:69:/470 # Heavy War Lightsaber
+K:70:/471 # Broad Lightsaber
+K:385:/472 # Executioner Lightsaber
+K:1100:/473 # Training Lightsaber
+K:1101:/474 # Worn Lightsaber
+K:1102:/475 # Lightsaber Shoto
+K:1103:/476 # Lightsaber
+K:1104:/477 # Curved-Hilt Lightsaber
+K:1105:/478 # Dual-Phase Lightsaber
+K:1106:/479 # Double-Bladed Lightsaber
+K:1107:/480 # Crossguard Lightsaber
+K:1108:/481 # Temple Guard's Training Pike
+K:1109:/482 # Lightsaber Pike
+K:1110:/483 # Electrum Lightsaber
+K:1111:/468 # Great Lightsaber
+K:1112:/484 # Black-Bladed Lightsaber
+K:91:/485 # Pair of Wrapped Sandals
+K:92:/486 # Pair of Leather Boots
+K:93:/487 # Pair of Armoured Boots
+K:884:/488 # Pair of Magnetic Boots
+K:1030:/489 # Smokin' Boots
+K:125:/490 # Set of Leather Gloves
+K:126:/491 # Set of Gauntlets
+K:127:/492 # Set of Spiked Gauntlets
+K:886:/493 # Set of Pilot Gloves
+K:94:/494 # Leather Cap
+K:95:/495 # Pilot Helmet
+K:96:/496 # Trooper Helmet
+K:97:/497 # Durasteel Helmet
+K:413:/498 # Krayt Skull Helm
+K:967:/499 # Beskar Helmet
+K:972:/500 # Cloth Hat
+K:981:/501 # Goggles
+K:988:/502 # Cortosis Helmet
+K:98:/503 # Command Visor
+K:99:/504 # Tactical Visor
+K:100:/505 # Targeting Visor
+K:378:/506 # Officer's Visor
+K:499:/507 # Massive Iron Crown
+K:122:/508 # Deflector Shield
+K:128:/509 # Small Hide Shield
+K:129:/510 # Large Hide Shield
+K:130:/511 # Small Durasteel Shield
+K:131:/512 # Riot Shield
+K:414:/513 # Krayt Scale Shield
+K:882:/514 # Tusken Shield
+K:986:/515 # Beskar Shield
+K:987:/516 # Cortosis Shield
+K:90:/517 # Camouflage Cloak
+K:123:/258 # Cloak
+K:124:/518 # Shadow Cloak
+K:531:/519 # Bantha Wool Cloak
+K:883:/520 # Heavy Fur Cloak
+K:917:/521 # Party Cape
+K:101:/522 # Robe
+K:102:/523 # Slave Rags
+K:103:/524 # Padded Vest
+K:104:/525 # Reinforced Vest
+K:105:/526 # Leather Armour
+K:106:/527 # Studded Leather Armour
+K:107:/528 # Hide Scale Armour
+K:535:/529 # Bantha Hide Armour
+K:536:/530 # Dune Snake Armour
+K:557:/531 # Corded Vest
+K:558:/532 # Flight Suit
+K:559:/533 # Padded Coat
+K:561:/534 # Stone and Hide Armour
+K:646:/535 # Dewback Rider's Coat
+K:933:/536 # Eopie Hide Armour
+K:955:/537 # Fancy Shirt
+K:968:/538 # Farmer's Smock
+K:969:/539 # Tunic
+K:970:/540 # Gown
+K:971:/541 # Leather Tunic
+K:973:/542 # Wire Mesh Vest
+K:1004:/543 # Costume
+K:108:/544 # Light Plastoid Armour
+K:109:/545 # Scout Armour
+K:110:/546 # Rusty Trooper Armour
+K:111:/547 # Reinforced Scout Armour
+K:112:/548 # Infantry Armour
+K:113:/549 # Composite Armour
+K:114:/550 # Half-Plate Trooper Armour
+K:115:/551 # Lamellar Durasteel Armour
+K:116:/552 # Trooper Armour
+K:117:/553 # Heavy Trooper Armour
+K:118:/554 # Cortosis Plate Armour
+K:119:/555 # Beskar Plate Armour
+K:120:/556 # Beskar Weave Armour
+K:121:/557 # Layered Scout Armour
+K:170:/558 # Double Scout Armour
+K:518:/559 # Heavy Cortosis Plate Armour
+K:526:/560 # Splinted Trooper Armour
+K:556:/561 # Woven Metal Armour
+K:961:/562 # Heavy Beskar Scale Armour
+K:962:/563 # Heavy Beskar Plate Armour
+K:963:/564 # Heavy Ribbed Beskar Armour
+K:964:/565 # Heavy Cortosis Scale Armour
+K:965:/559 # Heavy Cortosis Plate Armour
+K:966:/566 # Heavy Ribbed Cortosis Armour
+K:400:/567 # Hazard Trooper Armour
+K:401:/568 # Shock Trooper Armour
+K:402:/569 # Snowtrooper Armour
+K:403:/570 # Flametrooper Armour
+K:404:/571 # Toxin Trooper Armour
+K:405:/572 # Elite Commando Armour
+K:406:/573 # Phantom Stealth Armour
+K:407:/574 # Demolition Trooper Armour
+K:408:/575 # Riot Trooper Armour
+K:409:/576 # Sonic Trooper Armour
+K:410:/577 # Prototype Reactor Armour
+K:411:/578 # Balanced Reactor Armour
+K:412:/579 # Dark Trooper Armour
+K:918:/580 # Pseudo-Krayt Hide Armour
+K:929:/581 # Crystal Plated Armour
+K:930:/582 # Krayt Bone Armour
+K:931:/583 # Radiation Trooper Armour
+K:932:/584 # Jet Trooper Armour
+K:978:/585 # Cryo Commando Armour
+K:346:/586 # Glow Rod
+K:347:/587 # Fusion Lantern
+K:476:/588 # Holoprojector
+K:500:/589 # Glow Lamp
+K:501:/590 # Star Lamp
+K:502:/591 # Great Kyber Crystal
+K:525:/592 # Miner's Headlamp
+K:527:/593 # Everglow Rod
+K:530:/594 # Kyber Lantern
+K:647:/595 # Stone
+K:652:/596 # Anchor
+K:661:/597 # Phial
+K:675:/598 # Holoscope
+K:29:/599 # Blue Milk Crystal
+K:163:/600 # Brilliance
+K:164:/601 # Charisma
+K:165:/602 # Searching
+K:166:/603 # Random Transit
+K:167:/604 # Slow Metabolism
+K:168:/605 # Acid Resistance
+K:169:/606 # Adornment
+K:171:/607 # the Holocron Keeper
+K:172:/608 # Doom
+K:467:/609 # Lightning Resistance
+K:468:/610 # Wisdom
+K:469:/611 # Regeneration
+K:470:/612 # Night Vision
+K:471:/613 # Devotion
+K:472:/614 # the Weapon Master
+K:473:/615 # Trickery
+K:474:/616 # Mind Reading
+K:475:/617 # Sustenance
+K:477:/618 # Kyber Shard
+K:478:/619 # Kyber Jewel
+K:503:/620 # Pendant
+K:504:/621 # Pendant
+K:505:/622 # Necklace
+K:516:/623 # *Immortality*
+K:521:/624 # Force Resistance
+K:522:/625 # Anti-Transit
+K:523:/626 # Resistance
+K:572:/627 # Nothing
+K:779:/628 # Serpents
+K:885:/629 # Terken
+K:887:/630 # Speed
+K:888:/631 # the Arena
+K:889:/632 # the Twin Suns
+K:891:/633 # Reflection
+K:896:/634 # Rage
+K:897:/635 # Life Saving
+K:920:/636 # *Invincibility*
+K:927:/637 # Pendant
+K:934:/638 # Talisman
+K:935:/639 # Pendant
+K:975:/640 # *Invulnerability*
+K:979:/641 # the Arena
+K:132:/642 # Might
+K:133:/643 # Cunning
+K:134:/644 # Toughness
+K:135:/645 # Prowess
+K:136:/646 # Speed
+K:137:/647 # Searching
+K:138:/648 # Random Transit
+K:139:/649 # Slow Metabolism
+K:140:/650 # Heat Shielding
+K:141:/651 # Thermal Lining
+K:142:/652 # Soft Landing
+K:143:/653 # Toxin Filtering
+K:144:/654 # Free Movement
+K:145:/655 # Weakness
+K:146:/656 # Flames
+K:147:/657 # Acid
+K:148:/658 # Ice
+K:149:/659 # Misery
+K:150:/660 # Stupidity
+K:151:/661 # Damage
+K:152:/662 # Accuracy
+K:153:/663 # Plating
+K:154:/664 # Screeching Alarm
+K:155:/665 # Hidden Sight
+K:156:/666 # Steadiness
+K:157:/667 # Tenacity
+K:158:/668 # Preparedness
+K:159:/669 # Gallantry
+K:160:/670 # Lasting Steadiness
+K:161:/671 # Lasting Cunning
+K:162:/672 # Slaying
+K:425:/673 # Fearlessness
+K:426:/674 # Glare and Darkness Resistance
+K:427:/675 # Radiation Resistance
+K:428:/676 # Pulse Resistance
+K:429:/677 # Sonic Resistance
+K:430:/678 # Confusion Resistance
+K:431:/679 # Stone Skin
+K:432:/680 # Disruptor Resistance
+K:433:/681 # Plasma Resistance
+K:434:/682 # Clear Sight
+K:435:/683 # the Warlord
+K:436:/684 # Extra Attacks
+K:479:/685 # Cuff
+K:506:/686 # Cuff
+K:507:/687 # Cuff
+K:508:/688 # Cuff
+K:509:/689 # Cuff
+K:510:/690 # Cuff
+K:511:/691 # Cuff
+K:567:/692 # Adornment
+K:578:/693 # Lightning
+K:582:/694 # Cuff
+K:586:/695 # Invisibility
+K:755:/696 # Hovering
+K:770:/697 # Cuff
+K:785:/698 # Power
+K:809:/699 # Critical Hits
+K:810:/700 # Holo-Disguise
+K:890:/701 # Stealth
+K:549:/702 # Dart Launcher
+K:550:/703 # Bolt Launcher
+K:555:/704 # Auto-Blaster
+K:560:/705 # Gas Vent
+K:562:/706 # Datachip Trigger
+K:563:/707 # Gadget Trigger
+K:702:/708 # Blast Charge
+K:703:/709 # Large Blast Charge
+K:704:/710 # Surgical Charge
+K:705:/711 # Ground-shaking Charge
+K:706:/712 # Destructor-Charge
+K:707:/713 # Fire Charge
+K:708:/714 # Firestorm Charge
+K:709:/715 # Firewall Charge
+K:710:/716 # Wrecking Charge
+K:711:/717 # Cascading Charge
+K:712:/718 # Tactical Charge
+K:713:/719 # Flash bomb
+K:714:/720 # Concussive Charge
+K:715:/721 # Large Concussive Charge
+K:716:/722 # Underground Charge
+K:449:/723 # Heap of Wood Chips
+K:718:/724 # Smattering of Rust
+K:719:/725 # # Mixture
+K:729:/726 # Piece of Charcoal
+K:730:/727 # Smattering of Sulfur
+K:731:/728 # Smattering of Saltpetre
+K:732:/729 # Dash of Ammonia Salt
+K:733:/730 # Smattering of Reactive Metal Powder
+K:734:/731 # Dash of Caustic Metal Ash
+K:735:/732 # Dash of Potent Caustic Metal Ash
+K:736:/733 # Dash of Caustic Salt
+K:737:/734 # Pinch of Vitriol
+K:839:/735 # Key
+K:840:/736 # Guild Key
+K:850:/737 # Scrap Droid Chassis
+K:851:/738 # Copper Droid Chassis
+K:852:/739 # Iron Droid Chassis
+K:853:/740 # Aluminium Droid Chassis
+K:854:/741 # Silver Droid Chassis
+K:855:/742 # Golden Droid Chassis
+K:856:/743 # Beskar Droid Chassis
+K:857:/744 # Cortosis Droid Chassis
+K:858:/745 # Droid Arm
+K:859:/746 # Droid Leg
+K:860:/747 # Droid Chip of Attack
+K:861:/748 # Droid Chip of Following
+K:862:/749 # Droid Chip of Guard
+K:300:/750 # Trap Scanning
+K:301:/751 # Credit Scanning
+K:303:/752 # Escape Routes
+K:304:/753 # Earthquakes
+K:305:/754 # Monster Luring
+K:306:/755 # Light
+K:307:/756 # *Demolition*
+K:308:/757 # Starlight
+K:309:/758 # Haste Enemies
+K:310:/759 # Slow Enemies
+K:311:/760 # Stun Enemies
+K:312:/761 # Bacta Mist
+K:313:/762 # Heat Scanning
+K:314:/763 # Speed
+K:315:/764 # Slowness
+K:316:/765 # Exit Scanning
+K:317:/766 # Bug Removal
+K:318:/767 # Villain Scanning
+K:319:/768 # Full Cleansing
+K:320:/769 # Villain Suppression
+K:321:/770 # Probing
+K:322:/771 # Blackout
+K:323:/772 # Purging
+K:324:/773 # Power
+K:325:/774 # Energy Restoration
+K:326:/775 # Analysis
+K:327:/776 # Sanctuary
+K:328:/777 # Local Knowledge
+K:329:/778 # Bacta Fog
+K:568:/779 # Nothing
+K:902:/780 # *Analysis*
+K:269:/781 # Light
+K:271:/782 # Cryo Bolts
+K:272:/783 # Fire Bolts
+K:273:/784 # Rock Melting
+K:274:/785 # Mutation
+K:275:/786 # Heal Enemy
+K:276:/787 # Haste Enemy
+K:277:/788 # Slowing
+K:278:/789 # Confusion
+K:279:/790 # Stunning
+K:280:/791 # Life Draining
+K:281:/792 # Trap and Door Demolition
+K:282:/793 # Energy Darts
+K:283:/794 # Cloning
+K:284:/795 # Fear
+K:285:/796 # Repulsion
+K:286:/797 # Disarming
+K:287:/798 # Lightning Bursts
+K:288:/799 # Cryo Bursts
+K:289:/800 # Fire Bursts
+K:290:/801 # Toxic Clouds
+K:291:/802 # Acid Bursts
+K:292:/803 # Wonder
+K:294:/804 # Acid Bolts
+K:295:/805 # Flamethrowing
+K:296:/806 # Cryo Spraying
+K:297:/807 # Elemental Fury
+K:298:/808 # Annihilation
+K:299:/809 # Rockets
+K:566:/810 # Nothing
+K:728:/811 # Wall Creation
+K:813:/812 # Lightning Bolts
+K:913:/813 # Tractor Beams
+K:350:/814 # Havoc
+K:351:/815 # Exit Scanning
+K:352:/816 # Trap Scanning
+K:353:/817 # Probing
+K:354:/818 # Speeder Recall
+K:355:/819 # Illumination
+K:356:/820 # Light
+K:357:/821 # Lightning Bolts
+K:358:/822 # Cryo Bolts
+K:359:/823 # Fire Bolts
+K:360:/824 # Mutation
+K:361:/825 # Slowing
+K:362:/826 # Stunning
+K:363:/827 # Life Draining
+K:364:/828 # Repulsion
+K:365:/829 # Disarming
+K:366:/830 # Lightning Bursts
+K:367:/831 # Cryo Bursts
+K:368:/832 # Fire Bursts
+K:369:/833 # Acid Bursts
+K:370:/834 # Acid Bolts
+K:371:/835 # Local Knowledge
+K:372:/836 # Analysis
+K:373:/837 # Full Cleansing
+K:374:/838 # Healing
+K:375:/839 # Detection
+K:376:/840 # Restoration
+K:377:/841 # Speed
+K:569:/842 # Nothing
+K:173:/843 # Weapon Calibration
+K:174:/844 # Weapon Overclocking
+K:175:/845 # Armour Plating
+K:176:/846 # Analysis
+K:177:/847 # *Analysis*
+K:178:/848 # Rumours
+K:179:/849 # Overload
+K:180:/850 # Bug Removal
+K:181:/851 # Flare
+K:182:/852 # Firebombing
+K:183:/853 # Freezing Gas
+K:184:/854 # Monster Lure
+K:185:/855 # Short Hop
+K:186:/856 # Escape Route
+K:188:/857 # Confusing Strikes
+K:189:/858 # Area Scan
+K:190:/859 # Shield Barrier
+K:191:/860 # *Bug Removal*
+K:192:/861 # Credit Scan
+K:194:/862 # Trap Scan
+K:197:/863 # Exit Scan
+K:198:/864 # Supply Drop
+K:199:/865 # *Supply Drop*
+K:200:/866 # Extermination
+K:201:/867 # Heat Scan
+K:202:/868 # Loud Broadcast
+K:203:/869 # Trap Network
+K:204:/870 # Trap and Door Demolition
+K:205:/871 # Legendary Modification
+K:206:/872 # Recharging
+K:207:/873 # Purge
+K:208:/874 # Blackout
+K:209:/875 # Villain Deterrent
+K:210:/876 # Ration Drop
+K:211:/877 # Droid Shutdown
+K:212:/878 # *Weapon Tuning*
+K:213:/879 # Weapon Sabotage
+K:214:/880 # *Armour Tuning*
+K:215:/881 # Armour Sabotage
+K:216:/882 # Rogue Droid Activation
+K:217:/883 # Battle Tactics
+K:218:/884 # Advanced Battle Tactics
+K:219:/885 # Master Battle Tactics
+K:220:/886 # Speeder Recall
+K:221:/887 # *Demolition*
+K:446:/888 # Fireworks
+K:564:/889 # Nothing
+K:812:/890 # Life
+K:814:/891 # Blood Bond
+K:863:/892 # Droid Assembly
+K:881:/893 # House creation
+K:898:/894 # Pit Lottery
+K:899:/895 # Mass Analysis
+K:900:/896 # Vermin Control
+K:912:/897 # Cancellation
+K:914:/898 # Desert Mapping
+K:1031:/899 # Cheque
+K:222:/900 # Melon Juice
+K:223:/901 # Hubba Juice
+K:224:/902 # Water
+K:225:/903 # Strength
+K:226:/904 # Weakness
+K:227:/905 # Restore Strength
+K:228:/906 # Intelligence
+K:229:/907 # Stupidity
+K:230:/908 # Restore Intelligence
+K:231:/909 # Wisdom
+K:232:/910 # Naivety
+K:233:/911 # Restore Wisdom
+K:234:/912 # Charisma
+K:235:/913 # Ugliness
+K:236:/914 # Restore Charisma
+K:237:/915 # Full Cleansing
+K:238:/916 # Invulnerability
+K:240:/917 # Bacta
+K:241:/918 # Strong Bacta
+K:242:/919 # Bacta Infusion
+K:243:/920 # Constitution
+K:244:/921 # Experience
+K:245:/922 # Sleep
+K:246:/923 # Blindness
+K:247:/924 # Corellian Ale
+K:248:/925 # Poison
+K:249:/926 # Speed
+K:250:/927 # Slowness
+K:251:/928 # Dexterity
+K:252:/929 # Restore Dexterity
+K:253:/930 # Restore Constitution
+K:254:/931 # Lost Memories
+K:255:/932 # Brine
+K:256:/933 # Local Knowledge
+K:257:/934 # Heroism
+K:258:/935 # Battle Rage
+K:259:/936 # Boldness
+K:260:/937 # Restore Life Levels
+K:261:/938 # Resist Heat
+K:262:/939 # Resist Cold
+K:263:/940 # Heat Vision
+K:264:/941 # Slow Poison
+K:265:/942 # Antitoxin
+K:266:/943 # Restore Energy
+K:267:/944 # Night Vision
+K:268:/945 # Resistance
+K:415:/946 # Death
+K:416:/947 # Ruination
+K:417:/948 # Detonations
+K:418:/949 # Augmentation
+K:419:/950 # *Bacta Infusion*
+K:420:/951 # Life
+K:421:/952 # Self-Knowledge
+K:422:/953 # *Local Knowledge*
+K:437:/954 # Light Bacta
+K:438:/955 # Clumsiness
+K:439:/956 # Sickliness
+K:583:/957 # Invisibility
+K:892:/958 # Soothe Mind
+K:893:/959 # Clear Mind
+K:894:/960 # Heal Mind
+K:895:/961 # Restore Mind
+K:901:/962 # the Hawk-Bat
+K:909:/963 # Learning
+K:921:/964 # *Restore Energy*
+K:1029:/965 # Blood
+K:348:/966 # Fuel Canister
+K:717:/967 # Flask of Acid
+K:1:/968 # Blindness
+K:2:/969 # Paranoia
+K:3:/970 # Confusion
+K:4:/971 # Hallucination
+K:5:/972 # Cure Poison
+K:6:/973 # Cure Blindness
+K:7:/974 # Cure Paranoia
+K:8:/975 # Cure Confusion
+K:9:/976 # Weakness
+K:10:/977 # Unhealth
+K:11:/978 # Restore Constitution
+K:12:/979 # Restoring
+K:13:/980 # Stupidity
+K:14:/981 # Naivety
+K:15:/982 # Poison
+K:16:/983 # Sickness
+K:17:/984 # Paralysis
+K:18:/985 # Restore Strength
+K:19:/986 # Disease
+K:20:/987 # Healing Pulp
+K:21:/988 # Ration Bar
+K:22:/989 # Hubba Gourd
+K:23:/990 # Strip of Bantha Jerky
+K:24:/991 # Black Melon
+K:25:/992 # Emergency Ration
+K:26:/993 # Mug of Jawa Juice
+K:27:/994 # Glass of Spotchka
+K:382:/995 # Mug of Strong Jawa Juice
+K:514:/996 # Fast Metabolism
+K:701:/997 # Kolto Leaf
+K:807:/998 # Fortune biscuit
+K:815:/999 # Force Dulling
+K:841:/1000 # Potato
+K:842:/1001 # Head of Cabbage
+K:843:/1002 # Carrot
+K:844:/1003 # Beet
+K:845:/1004 # Squash
+K:846:/1005 # Ear of Corn
+K:653:/1006 # 
+K:480:/267 # copper credit chips
+K:481:/1007 # silver credit chips
+K:482:/1008 # citrines
+K:483:/1009 # amber
+K:484:/1010 # green glass beads
+K:485:/1011 # topazes
+K:486:/1012 # garnets
+K:487:/1013 # aquamarines
+K:488:/1014 # jade
+K:489:/1015 # golden credit chips
+K:490:/1016 # tourmalines
+K:491:/1017 # fire opals
+K:492:/1018 # sapphires
+K:493:/1019 # rubies
+K:494:/1020 # emeralds
+K:495:/1021 # beskar scraps
+K:496:/1022 # corusca gems
+K:497:/1023 # aurodium ingots
+K:679:/1024 # Flash
+K:680:/1025 # Smoke
+K:681:/1026 # Pulse
+K:682:/1027 # Radiation
+K:683:/1028 # Plasma
+K:684:/1029 # Thermal
+K:685:/1030 # Stun Gas
+K:686:/1031 # Glue
+K:687:/1032 # Ion
+K:688:/1033 # Incendiary
+K:689:/1034 # Concussion
+K:690:/1035 # Gravity
+K:691:/1036 # Cryo
+K:692:/1037 # Acid
+K:693:/1038 # Toxic Gas
+K:694:/1039 # Stasis
+K:695:/1040 # Sonic
+K:696:/1041 # Shrapnel
+K:697:/1042 # Baradium
+K:698:/1043 # Shockwave
+K:699:/1044 # Disruptor
+K:330:/1045 # Holocron of Telekinesis
+K:331:/1046 # Holocron of Force Speed
+K:332:/1047 # Holocron of Mind Tricks
+K:333:/1048 # Holocron of Force Sense
+K:334:/1049 # Holocron of Lightsaber Forms
+K:335:/1050 # Holocron of Healing
+K:336:/1051 # Holocron of Protection
+K:337:/1052 # Holocron of Lightning
+K:379:/1053 # Holocron of Shadows
+K:380:/1054 # Holocron of Spirits
+K:384:/1055 # Corrupted Holocron of Plasma
+K:447:/1056 # Tainted Holocron of Unlife
+K:515:/1057 # Holocron of War
+K:738:/1058 # Padawan's Holocron
+K:756:/1059 # Holocron of Choke
+K:757:/1060 # Holocron of #
+K:763:/1061 # Holocron of Rage
+K:848:/1062 # Holocron of the Negotiator
+K:849:/1063 # Holocron of the Inquisitor
+K:922:/1064 # Holocron of Jedi Mastery
+K:923:/1065 # Holocron of Sith Mastery
+K:956:/1066 # Acolyte's Holocron
+K:957:/1067 # Temple Guard's Holocron
+K:958:/1068 # Holocron of the Duelist
+K:959:/1069 # Holocron of the Wayfinder
+K:960:/1070 # Holocron of the Consular
+K:974:/1071 # Astral Blank holocron
+K:996:/1072 # Greater Crystal of Psycho-Power
+K:997:/1073 # Greater Crystal of Attunement
+K:998:/1074 # Greater Crystal of Mental Intrusion
+K:1001:/1075 # Blank holocron
+K:1002:/1060 # Holocron
+K:1003:/1076 # Blank holocron
+K:816:/1077 # Die (1)
+K:817:/1078 # Die (2)
+K:818:/1079 # Die (3)
+K:819:/1080 # Die (4)
+K:820:/1081 # Die (5)
+K:821:/1082 # Die (6)
+K:452:/1083 # Chemistry Satchel
+K:453:/1084 # Small wooden chest
+K:454:/1085 # Large wooden chest
+K:455:/1086 # Small iron chest
+K:456:/1087 # Large iron chest
+K:457:/1088 # Small steel chest
+K:458:/1089 # Large steel chest
+K:512:/1090 # Trap Kit Bag
+K:513:/1091 # Antistatic Wrapping
+K:520:/1092 # Stim Belt
+K:540:/1093 # Food Bag
+K:743:/1094 # Gift, Wrapped in Red Paper
+K:744:/1095 # Gift, Wrapped in Orange Paper
+K:745:/1096 # Gift, Wrapped in Yellow Paper
+K:746:/1097 # Gift, Wrapped in Green Paper
+K:747:/1098 # Gift, Wrapped in Blue Paper
+K:748:/1099 # Gift, Wrapped in Purple Paper
+K:1000:/1100 # Magnetic Seal
+K:1028:/1101 # custom object
+K:1040:/1102 # quest item

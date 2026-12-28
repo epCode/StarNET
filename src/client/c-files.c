@@ -880,7 +880,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 #ifdef USE_GRAPHICS
 			if (!use_graphics)
 #endif
-				if (n2 > MAX_FONT_CHAR) return(1);
+				if (n2 > (int)font_max_char) return(0); /* picture that this font doesn't have: keep the letter */
 #ifndef CUSTOM_MAPPING_ALWAYS
 			if (n1)
 #endif
@@ -906,7 +906,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 #ifdef USE_GRAPHICS
 			if (!use_graphics)
 #endif
-				if (n2 > MAX_FONT_CHAR) return(1);
+				if (n2 > (int)font_max_char) return(0); /* picture that this font doesn't have: keep the letter */
 #ifndef CUSTOM_MAPPING_ALWAYS
 			if (n1)
 #endif
@@ -929,7 +929,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 #ifdef USE_GRAPHICS
 			if (!use_graphics)
 #endif
-				if (n2 > MAX_FONT_CHAR) return(1);
+				if (n2 > (int)font_max_char) return(0); /* picture that this font doesn't have: keep the letter */
 #ifndef CUSTOM_MAPPING_ALWAYS
 			if (n1)
 #endif
@@ -966,7 +966,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 #ifdef USE_GRAPHICS
 			if (!use_graphics)
 #endif
-				if (n2 > MAX_FONT_CHAR) return(1);
+				if (n2 > (int)font_max_char) return(0); /* picture that this font doesn't have: keep the letter */
 #ifndef CUSTOM_MAPPING_ALWAYS
 			if (n1)
 #endif
@@ -991,7 +991,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 #ifdef USE_GRAPHICS
 			if (!use_graphics)
 #endif
-				if (n2 > MAX_FONT_CHAR) return(1);
+				if (n2 > (int)font_max_char) return(0); /* picture that this font doesn't have: keep the letter */
 #ifndef CUSTOM_MAPPING_ALWAYS
 			if (n1)
 #endif
@@ -1023,7 +1023,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 #ifdef USE_GRAPHICS
 			if (!use_graphics)
 #endif
-				if (n2 > MAX_FONT_CHAR) return(1);
+				if (n2 > (int)font_max_char) return(0); /* picture that this font doesn't have: keep the letter */
 #ifndef CUSTOM_MAPPING_ALWAYS
 			if (n1)
 #endif
@@ -1052,7 +1052,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 #ifdef USE_GRAPHICS
 			if (!use_graphics)
 #endif
-				if (n2 > MAX_FONT_CHAR) return(1);
+				if (n2 > (int)font_max_char) return(0); /* picture that this font doesn't have: keep the letter */
 #ifndef CUSTOM_MAPPING_ALWAYS
 			if (n1)
 #endif
@@ -1750,8 +1750,8 @@ errr file_character(cptr name, bool quiet) {
 #endif
 			/* Get the attr/char */
 			(void)(Term_what(x, y, &a, &c));
-			/* Characters above MAX_FONT_CHAR are graphical and will reported as MAX_FONT_CHAR. */
-			if (c > MAX_FONT_CHAR) c = MAX_FONT_CHAR;
+			/* Characters above MAX_FONT_CHAR are pictures and will be reported as the letter they stand for. */
+			if (c > MAX_FONT_CHAR) c = font_pict_to_ascii(c);
 			/* Dump it */
 			buf[x] = (char)c;
 		}
@@ -1774,8 +1774,8 @@ errr file_character(cptr name, bool quiet) {
 #endif
 			/* Get the attr/char */
 			(void)(Term_what(x, y, &a, &c));
-			/* Characters above MAX_FONT_CHAR are graphical and will reported as MAX_FONT_CHAR. */
-			if (c > MAX_FONT_CHAR) c = MAX_FONT_CHAR;
+			/* Characters above MAX_FONT_CHAR are pictures and will be reported as the letter they stand for. */
+			if (c > MAX_FONT_CHAR) c = font_pict_to_ascii(c);
 			/* Dump it */
 			buf[x] = c;
 		}
@@ -1798,8 +1798,8 @@ errr file_character(cptr name, bool quiet) {
 #endif
 			/* Get the attr/char */
 			(void)(Term_what(x, y, &a, &c));
-			/* Characters above MAX_FONT_CHAR are graphical and will reported as MAX_FONT_CHAR. */
-			if (c > MAX_FONT_CHAR) c = MAX_FONT_CHAR;
+			/* Characters above MAX_FONT_CHAR are pictures and will be reported as the letter they stand for. */
+			if (c > MAX_FONT_CHAR) c = font_pict_to_ascii(c);
 			/* Dump it */
 			buf[x] = (char)c;
 		}
@@ -1884,8 +1884,8 @@ errr file_character(cptr name, bool quiet) {
 	for (y = 1; y < Term->hgt; y++) {
 		for (x = 0; x < Term->wid - 1; x++) { /* -1: Hack for angband.oook.cz ladder: 80 chars would cause extra linebreaks there :/ So we just discard the final column.. */
 			(void)(Term_what(x, y, &a, &c));
-			/* Characters above MAX_FONT_CHAR are graphical and will reported as MAX_FONT_CHAR. */
-			if (c > MAX_FONT_CHAR) c = MAX_FONT_CHAR;
+			/* Characters above MAX_FONT_CHAR are pictures and will be reported as the letter they stand for. */
+			if (c > MAX_FONT_CHAR) c = font_pict_to_ascii(c);
 
 			switch (c) {
 			/* Windows client uses ASCII char 31 for paths */
@@ -2295,6 +2295,7 @@ void xhtml_screenshot(cptr name, byte redux) {
 			unm_cc_idx = scr_cc[x];
 			if (NULL != (unm_cc_ptr = u32b_char_dict_get(monster_mapping_mod, unm_cc_idx))) unm_cc = *unm_cc_ptr;
 			else if (NULL != (unm_cc_ptr = u32b_char_dict_get(floor_mapping_mod, unm_cc_idx))) unm_cc = *unm_cc_ptr;
+			else if (unm_cc_idx > MAX_FONT_CHAR) unm_cc = font_pict_to_ascii(unm_cc_idx);
 			else unm_cc = (char) scr_cc[x]; /* no custom mapping found, take as is */
 
 			switch (unm_cc) {
