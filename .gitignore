@@ -61,3 +61,4 @@ build.log
 server.log
 client.log
 lib/user/*.tmp
+lib/user/*-ghost_*
