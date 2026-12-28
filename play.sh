@@ -47,12 +47,39 @@ stop_server() {
 	running && kill -KILL "$PID" 2>/dev/null
 }
 
+# The first start: make the settings file, and take over the windows and fonts
+# that you already use in TomeNET. Nothing else is read from there.
+first_settings() {
+	NEW=$HOME/.starnetrc; OLD=$HOME/.tomenetrc
+	[ -e "$NEW" ] && return
+	cp .starnetrc "$NEW" || return
+	[ -r "$OLD" ] || return
+	awk '
+		function key(k) {
+			sub(/^Mainwindow/, "Term-Main", k); sub(/^Mirrorwindow/, "Term-1", k)
+			sub(/^Recallwindow/, "Term-2", k); sub(/^Choicewindow/, "Term-3", k)
+			if (k ~ /^Term-[4-9]window/) sub(/window/, "", k)
+			return k
+		}
+		$1 ~ /_(Visible|X|Y|Columns|Lines|Font)$/ && NF >= 2 {
+			k = key($1)
+			if (NR == FNR) { v = $0; sub(/^[^ \t]+[ \t]+/, "", v); sub(/[ \t\r]+$/, "", v); old[k] = v; next }
+			# 8x13 is what TomeNET starts with, so then you never chose a font
+			if (old["Term-Main_Font"] != "" && old["Term-Main_Font"] != "8x13" && (k in old)) { print k "\t\t" old[k]; next }
+		}
+		NR != FNR { print }
+	' "$OLD" "$NEW" > "$NEW.tmp" && mv "$NEW.tmp" "$NEW"
+	if cmp -s .starnetrc "$NEW"; then :; else echo "Using the windows and fonts from your TomeNET settings."; fi
+}
+
 case "$1" in
 build) build; exit 0 ;;
 esac
 
 # Build the first time, and again when the source is newer than the game
 if [ ! -x starnet ] || [ ! -x starnet.server ] || [ -n "$(find src -name '*.[ch]' ! -name 'w_*.c' -newer starnet.server 2>/dev/null | head -n 1)" ]; then build; fi
+
+[ "$1" = server ] || first_settings
 
 case "$1" in
 server)

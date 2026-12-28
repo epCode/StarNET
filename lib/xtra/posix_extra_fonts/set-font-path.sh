@@ -19,3 +19,9 @@ for i in */fonts.dir; do
 	xset -fp "${SCRIPTPATH}/${SUBDIR}"
 	xset +fp "${SCRIPTPATH}/${SUBDIR}"
 done
+
+# Fonts that you installed yourself in ~/.fonts, if that folder is set up for the X server (has a fonts.dir file)
+if [ -f "$HOME/.fonts/fonts.dir" ]; then
+	xset -fp "$HOME/.fonts"
+	xset fp+ "$HOME/.fonts"
+fi

@@ -31,6 +31,20 @@ StarNET is made out of [TomeNET](https://www.tomenet.eu/) 4.9.3.
 Press `?` twice in the game to read the guide, or open `StarNET-Guide.txt`. The
 guide has a chapter about what comes after the victory, with a warning in front.
 
+## Fonts and windows
+
+The game draws walls, terrain and named creatures as little pictures, with
+Tangar's picture font. It comes with the game in 23 sizes, from `5x8tg` to
+`24x36tg`, so you do not have to install any fonts.
+
+- If you already play TomeNET with your own font, the first start takes over the
+  windows and fonts from `~/.tomenetrc`. Your name and password are not copied.
+- Fonts in `~/.fonts` work too, if that folder has a `fonts.dir` file.
+- Change the font in the game with `=` and then `f`. `CTRL+Q` saves it.
+- For plain letters, pick a font without `tg`, like `10x20`.
+- Which picture belongs to what is in `lib/user/font-custom-12x24tg.prf` (one file
+  for each size).
+
 ## Play with friends
 
 One person runs `./play.sh server`. The others run `./play.sh ADDRESS`, for
@@ -55,6 +69,7 @@ if other people can reach your server.
 TomeNET was made by C. Blue, Mikael, Kurzel, the_sandman, Evileye, Jir, DarkGod
 and many others, and goes back to MAngband, PernAngband, Angband and Moria. Their
 licence is in `COPYING`: you may copy and change this game, but not sell it.
+The picture font is by Tangar Igroglaz.
 
 This is a fan project. Star Wars belongs to Lucasfilm, and nobody here is
 connected to them.

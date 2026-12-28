@@ -135,6 +135,16 @@ static void choose_name(void) {
   #endif
 	{
   #ifdef LOGO_SOLID
+   #ifdef USE_X11
+		/* In the picture fonts ("..tg") the usual solid block is a little man */
+		char main_font[1024] = { 0 };
+		bool picture_font;
+
+		if (strcmp(ANGBAND_SYS, "gcu") && !force_cui) get_term_main_font_name(main_font);
+		picture_font = strlen(main_font) > 2 && !strcmp(main_font + strlen(main_font) - 2, "tg");
+   #else
+		bool picture_font = FALSE;
+   #endif
 		if (strcmp(ANGBAND_SYS, "gcu") && !force_cui) /* No solid chars in terminal mode for now, seems to cause glitches */
    #if defined(WINDOWS) && defined(USE_LOGFONT)
 		if (!use_logfont) /* doesn't have font_map_solid_walls style characters */
@@ -143,7 +153,7 @@ static void choose_name(void) {
    #ifdef WINDOWS
 			introline[y][x] = FONT_MAP_SOLID_WIN;
    #else
-			introline[y][x] = FONT_MAP_SOLID_X11;
+			introline[y][x] = picture_font ? (char)145 : FONT_MAP_SOLID_X11; /* 145: block of sandstone */
    #endif
   #endif
 		for (y = 0; y < 6; y++)

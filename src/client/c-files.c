@@ -944,7 +944,11 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 				/* Hacky: Try to catch if a custom font mapping puts anything besides walls on '2' or '127' ie the solid-bar/wall symbols,
 				   in which case we assume the font is broken, as these symbols are reserved as 'solid blocks' for UI elements (mainly bars)!
 				   Completely hard-coded unfortunately. */
-				if ((n2 == FONT_MAP_SOLID_X11 || n2 == FONT_MAP_SOLID_WIN) &&
+#ifdef WINDOWS
+				if (n2 == FONT_MAP_SOLID_WIN &&
+#else /* 127 is the door in the picture fonts */
+				if (n2 == FONT_MAP_SOLID_X11 &&
+#endif
 				    !(i == 26 || i == 28 || (i >= 50 && i <= 63) || (i >= 75 && i <= 78) || i == 95 || (i >= 98 && i <= 100) || i == 177 || (i >= 183 && i <= 185) || (i >= 188 && i <= 194)))
 					bad_solid_mapping = TRUE;
 			}

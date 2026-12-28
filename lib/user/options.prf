@@ -15,7 +15,7 @@ Y:highbeep_chat
 X:page_on_privmsg
 Y:page_on_afk_privmsg
 X:big_map
-Y:font_map_solid_walls
+X:font_map_solid_walls
 Y:view_animated_light
 Y:wall_lighting
 Y:view_lamp_walls

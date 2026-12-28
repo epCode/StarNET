@@ -1049,7 +1049,7 @@ void Receive_login(void) {
 				}
 			}
 		}
-		c_put_str(TERM_SLATE, "<free slot>", offset + i + n - 1, COL_CHARS);
+		c_put_str(TERM_SLATE, "(free slot)", offset + i + n - 1, COL_CHARS);
 		create_character_ok_pvp = create_character_ok_iddc = (max_cpa_plus != 0);
 	}
 
