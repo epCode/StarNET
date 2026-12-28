@@ -100,21 +100,9 @@
 #endif
 
 
+#include <string.h>
 #ifdef SET_UID
-
-# ifdef USG
-#  include <string.h>
-# else
-#  include <strings.h>
-extern char *strstr();
-extern char *strchr();
-extern char *strrchr();
-# endif
-
-#else
-
-# include <string.h>
-
+# include <strings.h>
 #endif
 
 
