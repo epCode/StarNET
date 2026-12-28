@@ -882,6 +882,7 @@ static bool choose_class(void) {
 		if (Setup.max_class >= 14) {
 			hidden = Setup.max_class - 13;
 		}
+		for (i = 0; i < Setup.max_class; i++) cmap[i] = i;
 	} else {
 		for (i = 0; i < Setup.max_class; i++) {
 			if (class_info[i].hidden) hidden++;
@@ -957,7 +958,7 @@ class_redraw:
 	while (1) {
 		if (valid_dna) c_put_str(TERM_SLATE, "Choose class (* random, \377B#\377s/\377B%\377s reincarnate, Q quit, BACKSPACE back, ? guide):", n, 0);
 		else c_put_str(TERM_SLATE, "Choose class (* for random, Q to quit, BACKSPACE to go back, 2/4/6/8, ? guide):", n, 0);
-		display_class_diz(sel);
+		display_class_diz(cmap[sel]); /* menu position -> real class: there are unused class numbers in between */
 
 		Term->scr->cx = Term->wid;
 		Term->scr->cu = 1;
@@ -967,11 +968,15 @@ class_redraw:
 		if (c == 'Q' || c == KTRL('Q')) quit(NULL);
 		if (c == KTRL('T')) xhtml_screenshot("screenshot????", FALSE);
 #ifdef RETRY_LOGIN
-		if (rl_connection_destroyed) return(FALSE);
+		if (rl_connection_destroyed) {
+			Setup.max_class += hidden; /* Unhack */
+			return(FALSE);
+		}
 #endif
 		if (c == '\b') {
 			clear_diz();
 			clear_from(n - 3);
+			Setup.max_class += hidden; /* Unhack, or classes would be missing when we come back here */
 			return(FALSE);
 		}
 
@@ -984,7 +989,7 @@ class_redraw:
 		if (c == '4' || c == '-') {//j
 			sel = (Setup.max_class + sel - 1) % Setup.max_class;
 #ifndef CLASS_BEFORE_RACE
-			while (!(race_info[race].choice & BITS(sel)))
+			while (!(race_info[race].choice & BITS(cmap[sel])))
 			    sel = (Setup.max_class + sel - 1) % Setup.max_class;
 #endif
 			goto class_redraw;
@@ -992,7 +997,7 @@ class_redraw:
 		if (c == '6' || c == '+') {//k
 			sel = (sel + 1) % Setup.max_class;
 #ifndef CLASS_BEFORE_RACE
-			while (!(race_info[race].choice & BITS(sel)))
+			while (!(race_info[race].choice & BITS(cmap[sel])))
 			    sel = (sel + 1) % Setup.max_class;
 #endif
 			goto class_redraw;
@@ -1014,7 +1019,7 @@ class_redraw:
 			}
 			else sel -= 4;
 #ifndef CLASS_BEFORE_RACE
-			while (!(race_info[race].choice & BITS(sel))) {
+			while (!(race_info[race].choice & BITS(cmap[sel]))) {
 				if (sel - 4 < 0) sel = sel + ((Setup.max_class - 1 - sel) / 4) * 4;
 				else sel -= 4;
 			}
@@ -1033,7 +1038,7 @@ class_redraw:
 			}
 			else sel += 4;
 #ifndef CLASS_BEFORE_RACE
-			while (!(race_info[race].choice & BITS(sel))) {
+			while (!(race_info[race].choice & BITS(cmap[sel]))) {
 				if (sel + 4 >= Setup.max_class) sel = sel % 4;
 				else sel += 4;
 			}
