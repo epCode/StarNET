@@ -546,7 +546,7 @@ N:67:& Great Lightsaber~
 G:/:B
 I:24:25:0
 W:25:0:230:700
-A:25/1
+A:25/12:45/6
 P:0:5d5:0:0:0
 F:SHOW_MODS | MUST2H
 
@@ -554,7 +554,7 @@ N:68:& Battle Lightsaber~
 G:/:B
 I:24:22:0
 W:15:0:170:434
-A:15/1
+A:15/12:35/8
 P:0:3d6:0:0:0
 F:SHOW_MODS | SHOULD2H
 
@@ -562,7 +562,7 @@ N:69:& Heavy War Lightsaber~
 G:/:B
 I:24:28:0
 W:30:0:250:750
-A:30/2
+A:30/12:50/6
 P:0:4d7:0:0:0
 F:SHOW_MODS | MUST2H
 
@@ -570,7 +570,7 @@ N:70:& Broad Lightsaber~
 G:|:B
 I:24:31:0
 W:15:0:150:304
-A:15/1
+A:15/12:35/8
 P:0:2d6:0:0:0
 F:SHOW_MODS | COULD2H
 
@@ -2922,7 +2922,7 @@ N:385:& Executioner Lightsaber~
 G:/:B
 I:24:30:0
 W:40:0:300:800
-A:40/3
+A:40/14:60/7
 P:0:6d5:0:0:0
 F:SHOW_MODS | MUST2H
 
