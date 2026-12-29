@@ -103,7 +103,11 @@ const $=i=>document.getElementById(i),a=$('a'),local=location.protocol==='file:'
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('starnet-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('starnet-'+k,JSON.stringify(v))}catch{}}};
 const I={play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg>',pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>'};
 const base=f=>f.split('/').pop(),mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const files=new Map(),bad=new Set(store.get('bad',[]));
+const files=new Map();
+/* Marks and kept files belong to a piece, not to a place: when a place gets another piece, they do not go along.
+   The first version saved them under the name of the place. OLD: places that had another piece then. */
+const OLD={},pieceOf=k=>OLD[k]||(T.find(t=>t.track===k&&t.file)||{file:''}).file.split('/').pop();
+const id=t=>t.track+'|'+base(t.file),bad=new Set(store.get('bad',[]).map(k=>k.includes('|')?k:k+'|'+pieceOf(k)).filter(k=>T.some(t=>t.file&&id(t)===k)));
 let tab=store.get('tab','Places'),cur=null,url=null;
 const nice=t=>t.title&&!/exclusive|main title/i.test(t.title)?t.title:base(t.file).replace(/\.ogg$/,'');
 const have=T.filter(t=>t.file);
@@ -114,13 +118,13 @@ if(!tabs.includes(tab))tab='Places';
 for(const n of [...tabs].reverse()){const b=document.createElement('button');b.textContent=n+' '+(n==='Missing'?T.length-have.length:have.filter(t=>t.tab===n).length);b.dataset.tab=n;b.onclick=()=>{tab=n;store.set('tab',n);draw()};$('tabs').prepend(b)}
 function shown(){const q=$('q').value.trim().toLowerCase();
   return T.filter(t=>q?(t.track+' '+t.area+' '+t.when+' '+t.file+' '+t.title).toLowerCase().includes(q):tab==='Missing'?!t.file:t.tab===tab&&t.file)}
-function row(t){const li=document.createElement('li');li.dataset.t=t.track;
+function row(t){const li=document.createElement('li');li.dataset.t=t.track;if(t.file)li.dataset.id=id(t);
   const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=t.track;
   if(!t.file){li.className='none';s.textContent=t.when+'. No music yet.';d.append(b,s);li.append(d);return li}
   s.textContent=t.when+' · '+nice(t)+(t.by?' · placed by you':'');d.append(b,s);
   const g=document.createElement('button');g.className='go';g.onclick=()=>cur===t?toggle():start(t);
   const m=document.createElement('time');m.textContent=mmss(t.secs);
-  const n=document.createElement('button');n.className='no';n.textContent="Doesn't fit";n.onclick=()=>{bad.has(t.track)?bad.delete(t.track):bad.add(t.track);store.set('bad',[...bad]);mark()};
+  const n=document.createElement('button');n.className='no';n.textContent="Doesn't fit";n.onclick=()=>{bad.has(id(t))?bad.delete(id(t)):bad.add(id(t));store.set('bad',[...bad]);mark()};
   li.append(g,d,m,n);return li}
 function draw(){const L=$('list');L.textContent='';const S=shown();
   for(const area of new Set(S.map(t=>t.tab+'|'+t.area))){const R=S.filter(t=>t.tab+'|'+t.area===area),h=document.createElement('h2'),k=document.createElement('small'),u=document.createElement('ul');
@@ -130,7 +134,7 @@ function draw(){const L=$('list');L.textContent='';const S=shown();
 function mark(){for(const b of $('tabs').querySelectorAll('button'))b.setAttribute('aria-pressed',!$('q').value.trim()&&b.dataset.tab===tab);
   for(const li of document.querySelectorAll('li[data-t]')){const on=cur&&li.dataset.t===cur.track,g=li.querySelector('.go'),n=li.querySelector('.no');li.classList.toggle('on',!!on);
     if(g){const p=on&&!a.paused;g.innerHTML=p?I.pause:I.play;g.setAttribute('aria-label',(p?'Pause ':'Play ')+li.dataset.t)}
-    if(n)n.setAttribute('aria-pressed',bad.has(li.dataset.t))}
+    if(n)n.setAttribute('aria-pressed',bad.has(li.dataset.id))}
   $('play').innerHTML=a.paused?I.play:I.pause;$('play').setAttribute('aria-label',a.paused?'Play':'Pause');
   $('copy').hidden=!bad.size;$('copy').textContent='Copy the '+bad.size+" that don't fit"}
 
@@ -168,7 +172,7 @@ let drag=false;$('seek').oninput=()=>{drag=true;if(a.duration)$('time').textCont
 a.ontimeupdate=()=>{if(!drag&&a.duration){$('seek').value=a.currentTime/a.duration*1000;$('time').textContent=mmss(a.currentTime)+' / '+mmss(a.duration)}suns()};
 a.onplay=a.onpause=mark;a.onended=()=>step(1);$('q').oninput=draw;
 addEventListener('keydown',e=>{if(/INPUT|BUTTON/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.code==='ArrowRight')step(1);if(e.code==='ArrowLeft')step(-1)});
-$('copy').onclick=async()=>{const s="These tracks don't fit:\n"+T.filter(t=>bad.has(t.track)).map(t=>`- ${t.track}: ${base(t.file)}`).join('\n');
+$('copy').onclick=async()=>{const s="These tracks don't fit:\n"+T.filter(t=>t.file&&bad.has(id(t))).map(t=>`- ${t.track}: ${base(t.file)}`).join('\n');
   try{await navigator.clipboard.writeText(s);$('copy').textContent='Copied'}catch{const x=document.createElement('textarea');x.value=s;document.body.append(x);x.select();document.execCommand('copy');x.remove();$('copy').textContent='Copied'}};
 
 /* Files: by the name of the track, or of the piece as it was before */
@@ -183,12 +187,13 @@ addEventListener('dragover',e=>{e.preventDefault();$('open').classList.add('drop
 addEventListener('drop',async e=>{e.preventDefault();$('open').classList.remove('drop');const E=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean),out=[];for(const x of E)await walk(x,out);take(out);keep.hidden=!files.size});
 
 /* If you want, this browser keeps the files, so you open the folder only once */
+const pieceName=k=>base(have.find(t=>t.track===k).file);
 const db=()=>new Promise((y,n)=>{const r=indexedDB.open('starnet-music',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
 const keep=document.createElement('button');keep.hidden=true;keep.id='keep';keep.style.marginInlineStart='10px';keep.style.color='var(--plum)';keep.style.background='#ff8455';keep.textContent='Keep them in this browser (500 MB)';$('pick').parentElement.after(keep);
-keep.onclick=async()=>{keep.disabled=true;let n=0;$('open').hidden=false;try{const d=await db();for(const [k,f] of files){await new Promise((y,x)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(f,k);t.oncomplete=y;t.onerror=t.onabort=()=>x(t.error)});$('msg').textContent='Keeping '+(++n)+' of '+files.size}
+keep.onclick=async()=>{keep.disabled=true;let n=0;$('open').hidden=false;try{const d=await db();for(const [k,f] of files){await new Promise((y,x)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(f,pieceName(k));t.oncomplete=y;t.onerror=t.onabort=()=>x(t.error)});$('msg').textContent='Keeping '+(++n)+' of '+files.size}
   $('msg').textContent='Done. Next time the music is here already.'}catch{$('msg').textContent='This browser has no room for that. Open the folder again next time.'}keep.hidden=true};
 if(local){$('open').hidden=true;ready()}
-else db().then(d=>{const s=d.transaction('f').objectStore('f'),r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(c){if(have.some(t=>t.track===c.key))files.set(c.key,c.value);c.continue()}else if(files.size>=have.length){$('open').hidden=true;ready()}else if(files.size)$('msg').textContent=files.size+' of '+have.length+' tracks are ready.'}}).catch(()=>{});
+else db().then(d=>{const s=d.transaction('f','readwrite').objectStore('f'),r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(c){let k=c.key;if(!k.endsWith('.ogg')){k=pieceOf(k);if(k)s.put(c.value,k);c.delete()}const t=have.find(t=>base(t.file)===k);if(t&&!files.has(t.track))files.set(t.track,c.value);c.continue()}else if(files.size>=have.length){$('open').hidden=true;ready()}else if(files.size)$('msg').textContent=files.size+' of '+have.length+' tracks are ready.'}}).catch(()=>{});
 
 scene(null);draw();addEventListener('resize',suns);
 }
