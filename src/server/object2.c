@@ -4597,6 +4597,48 @@ static bool make_artifact_special(struct worldpos *wpos, object_type *o_ptr, u32
 }
 
 
+/* Lightsabers are so rare that hardly anybody would ever find a legendary one. So these can also
+   turn up where another weapon would have become legendary: {artifact, type and subtype of that weapon} */
+static const u16b saber_found_as[][3] = {
+	{81, 23, 20},
+	{82, 23, 17},
+	{84, 23, 23},
+	{91, 23, 30},
+	{92, 23, 31},
+	{101, 23, 22},
+	{102, 23, 17},
+	{103, 23, 21},
+	{104, 23, 10},
+	{105, 23, 18},
+	{106, 23, 12},
+	{145, 23, 26},
+	{150, 23, 17},
+	{154, 23, 25},
+	{155, 23, 17},
+	{156, 23, 16},
+	{157, 23, 15},
+	{158, 23, 28},
+	{159, 23, 11},
+	{219, 23, 25},
+	{235, 23, 31},
+	{243, 23, 29},
+	{246, 23, 32},
+	{248, 23, 23},
+	{273, 23, 28},
+	{279, 23, 29},
+	{286, 23, 4},
+	{287, 23, 4},
+	{0, 0, 0}
+};
+
+static bool is_saber_found_as(int a_idx, int tval, int sval) {
+	int i;
+
+	for (i = 0; saber_found_as[i][0]; i++)
+		if (saber_found_as[i][0] == a_idx) return(saber_found_as[i][1] == tval && saber_found_as[i][2] == sval);
+	return(FALSE);
+}
+
 /*
  * Attempt to change an object into an artifact (true arts except for INSTA_ART)
  *
@@ -4657,8 +4699,8 @@ static bool make_artifact(struct worldpos *wpos, object_type *o_ptr, u32b resf) 
 			if (!(resf & RESF_WINNER) && (a_ptr->flags5 & TR5_WINNERS_ONLY)) continue;
 
 			/* Must have the correct fields */
-			if (a_ptr->tval != o_ptr->tval) continue;
-			if (a_ptr->sval != o_ptr->sval) continue;
+			if ((a_ptr->tval != o_ptr->tval || a_ptr->sval != o_ptr->sval)
+			    && !is_saber_found_as(i, o_ptr->tval, o_ptr->sval)) continue;
 
 			/* We must make the "rarity roll" */
 #ifdef IDDC_EASY_TRUE_ARTIFACTS
@@ -4669,6 +4711,18 @@ static bool make_artifact(struct worldpos *wpos, object_type *o_ptr, u32b resf) 
 
 			/* enforce minimum/maximum ood */
 			if (true_artifact_ood(i, dlev)) continue;
+
+			/* It was another weapon until now */
+			if (a_ptr->tval != o_ptr->tval || a_ptr->sval != o_ptr->sval) {
+				object_type old = *o_ptr;
+
+				invcopy(o_ptr, lookup_kind(a_ptr->tval, a_ptr->sval));
+				o_ptr->wpos = old.wpos;
+				o_ptr->iy = old.iy;
+				o_ptr->ix = old.ix;
+				o_ptr->owner = old.owner;
+				o_ptr->mode = old.mode;
+			}
 
 			/* Hack -- mark the item as an artifact */
 			o_ptr->name1 = i;

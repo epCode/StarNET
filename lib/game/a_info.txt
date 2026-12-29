@@ -462,13 +462,13 @@ F:WINNERS_ONLY | STEALTH | DEX | HIDE_TYPE | INVIS | RES_LITE | RES_DARK |
 F:FREE_ACT | IM_ACID | SEE_INVIS | CLIMB
 D:A cape for people who know where the back door is.
 
-N:51:of the Krayt Hunter
-I:23:5:3
-W:15:30:30:40000
+N:51:of Din Djarin
+I:23:4:3
+W:15:30:24:40000
 P:0:2d5:12:14:0
 F:KILL_DRAGON | IM_FIRE | ESP_DRAGON | RES_FEAR |
 F:DEX | FREE_ACT | SEE_INVIS |
-D:A knife with a blackened blade that has tasted krayt blood.
+D:The knife of a bounty hunter who has killed a mudhorn and a krayt dragon.
 
 N:52:'Lefthand'
 I:31:1:3
@@ -564,15 +564,15 @@ F:KILL_DRAGON |
 F:BRAND_ACID | BRAND_ELEC | BRAND_FIRE | BRAND_COLD | BRAND_POIS
 D:An ion pack that never runs dry. A hunter of droids built it.
 
-N:64:of the One-Armed Man
-I:23:5:3
+N:64:of Kanan Jarrus
+I:23:9:3
 W:13:22:28:75000
 P:0:2d5:12:15:0
 F:INT | DEX | HIDE_TYPE | SPEED | ESP_EVIL |
 F:SLAY_EVIL | SLAY_TROLL | SLAY_GIANT | FREE_ACT | SEE_INVIS | SHOW_MODS
-D:A well balanced knife.
+D:He cut off his hair and beard with it. Sabine Wren kept it.
 
-N:65:'Ironcutter'
+N:65:of Hunter
 I:23:4:4
 W:20:20:28:65000
 P:0:2d4:10:15:5
@@ -580,37 +580,37 @@ F:DEX | HIDE_TYPE | STEALTH | SEARCH | BRAND_POIS |
 F:SLAY_EVIL | SLAY_TROLL | SLAY_ORC | BRAND_ACID |
 F:FREE_ACT | RES_DARK | SUST_DEX | SEE_INVIS | ESP_EVIL | TUNNEL |
 F:SHOW_MODS
-D:It cuts metal like bread.
+D:The vibro-knife of the sergeant of the Bad Batch. It goes through droids.
 
-N:66:'Hot Edge'
-I:23:4:0
+N:66:of Corbo
+I:23:9:0
 W:6:10:24:20000
 P:0:1d4:8:12:0
 F:BRAND_FIRE | IM_FIRE | ACTIVATE | SHOW_MODS | LITE1 | LEVELS
-D:A vibroknife that glows red.
+D:A galley knife that a Rebel recruit took along to see an Imperial defector.
 
-N:67:'Cold Edge'
-I:23:4:0
+N:67:of Ben Kenobi
+I:23:9:0
 W:6:10:24:16000
 P:0:1d4:8:12:0
 F:BRAND_COLD | IM_COLD | ACTIVATE | SHOW_MODS | LEVELS
-D:A vibroknife covered in frost.
+D:An old hermit cut meat with it in the Dune Sea to earn his pay.
 
-N:68:'Live Edge'
+N:68:of Tsoklo
 I:23:4:0
 W:6:10:24:15000
 P:0:1d4:8:12:0
 F:BRAND_ELEC | IM_ELEC | ACTIVATE | SHOW_MODS | LEVELS
-D:A vibroknife that crackles.
+D:A utility vibroblade that kept a Rodian safe.
 
-N:69:of the Poisoner
-I:23:4:0
+N:69:of Mae
+I:23:5:0
 W:8:20:27:35000
 P:0:2d4:9:11:0
 F:SLAY_ORC | IM_POISON | RES_DISEN | ACTIVATE | SHOW_MODS | BRAND_POIS
-D:The green stuff on the blade never dries.
+D:She hunted four Jedi with it. Poison was her other weapon.
 
-N:70:'Swift Edge'
+N:70:of Xi'an
 I:23:4:2
 W:18:25:24:65000
 P:0:2d4:6:9:0
@@ -618,9 +618,9 @@ F:DEX | HIDE_TYPE | SPEED | BLOWS |
 F:BRAND_COLD | RES_COLD |
 F:SEE_INVIS | SLOW_DIGEST | REGEN |
 F:ACTIVATE | SHOW_MODS | BRAND_POIS
-D:It strikes before you decide to.
+D:The throwing knife of a Twi'lek mercenary. She always has one more.
 
-N:71:'Curse of Mos Espa'
+N:71:of Commander Mekedrix
 I:23:21:5
 W:26:15:160:50000
 P:0:5d5:-20:30:0
@@ -628,9 +628,9 @@ F:CON | HIDE_TYPE | DRAIN_HP |
 F:KILL_DRAGON | SLAY_EVIL | SLAY_DEMON | SLAY_TROLL | RES_DISEN |
 F:AGGRAVATE | CURSED | HEAVY_CURSE | SHOW_MODS | ESP_DRAGON | ESP_DEMON
 F:AUTO_CURSE
-D:A strong blade with a bad temper.
+D:This sword is made from the bones of a clone trooper.
 
-N:72:'Kingsblade'
+N:72:of King Katuunko
 I:23:16:4
 W:23:40:150:100000
 P:0:3d6:20:14:0
@@ -639,46 +639,46 @@ F:REGEN | FREE_ACT | SEE_INVIS | RES_COLD | BRAND_COLD |
 F:RES_CHAOS | RES_NETHER | HOLD_LIFE | RES_FEAR |
 F:SLAY_DEMON | SLAY_EVIL | SLAY_DRAGON | SLAY_UNDEAD |
 F:SLOW_DIGEST | SHOW_MODS | HIDE_TYPE | BLESSED
-D:It was carried by the first settlers' chief.
+D:The ceremonial sword of the king of Toydaria.
 
-N:73:'Tuskenhammer'
-I:23:16:1
-W:14:20:150:50000
+N:73:'The Unbroken Dagger'
+I:23:5:1
+W:14:20:40:50000
 P:0:2d6:10:15:0
 F:SEARCH | HIDE_TYPE | BLESSED | SLAY_DEMON |
 F:SLAY_EVIL | BRAND_FIRE | SLAY_ORC | IM_FIRE | RES_LITE | LITE1 |
 F:SLOW_DIGEST | SHOW_MODS | ESP_EVIL
-D:Tuskens call it "Beater".
+D:Vukorah killed the head of the Unbroken Clan with it and took his place.
 
-N:74:'Sharp Lightning'
-I:23:15:5
-W:20:20:100:30000
+N:74:of Krismo Sodi
+I:23:10:5
+W:20:20:80:30000
 P:0:2d5:18:22:0
 F:SEARCH | BLESSED | LITE1 | HIDE_TYPE |
 F:BRAND_ELEC | SLAY_ORC | SLAY_GIANT | SLAY_TROLL | RES_FEAR |
 F:RES_ELEC | RES_FIRE | RES_BLIND | ESP_ORC | ESP_GIANT | ESP_TROLL |
 F:SLOW_DIGEST | SHOW_MODS | WHITE_LIGHT
-D:A curved blade that hums with static.
+D:The electro sword of the leader of the Kage Warriors. He throws it, too.
 
-N:75:'Tuskencleaver'
+N:75:of Arvel Skeen
 I:23:9:3
-W:9:10:80:20000
+W:9:10:40:20000
 P:0:1d8:10:16:0
 F:SEARCH | ESP_ORC | SLAY_DRAGON | ESP_DRAGON | RES_COLD | HIDE_TYPE |
 F:SLAY_EVIL | BRAND_COLD | SLAY_ORC | LITE1 | RES_DARK | WHITE_LIGHT
 F:SLOW_DIGEST | SHOW_MODS
-D:Tuskens call it "Biter".
+D:The knife of a man who robbed the Imperial garrison on Aldhani.
 
-N:76:'Black Iron'
-I:23:25:2
-W:35:30:290:60000
+N:76:of the Commando Captain
+I:23:17:2
+W:35:30:150:60000
 P:0:4d6:13:20:0
 F:STR | HIDE_TYPE | VORPAL | ESP_DRAGON | DRAIN_HP |
 F:IM_FIRE | RES_POIS | BRAND_FIRE | BRAND_POIS |
 F:KILL_DRAGON | SLAY_TROLL | FREE_ACT | SLOW_DIGEST | REGEN | SHOW_MODS
-D:A dark blade that wants to be used.
+D:The vibrosword of a BX commando droid captain. It never gets tired.
 
-N:77:'Zarkuth'
+N:77:of Trudgen
 I:23:22:4
 W:40:40:240:80000
 P:0:5d6:19:25:0
@@ -686,139 +686,139 @@ F:WINNERS_ONLY | STR | CHR | INFRA | HIDE_TYPE | VORPAL | DRAIN_MANA |
 F:KILL_DRAGON | SLAY_ANIMAL | SLAY_EVIL | BRAND_FIRE |
 F:SLAY_UNDEAD | SLAY_DEMON | SLAY_TROLL | SLAY_GIANT | SLAY_ORC |
 F:RES_FIRE | RES_CHAOS | FREE_ACT | SEE_INVIS | AGGRAVATE | SHOW_MODS
-D:A greatblade too strange for any smith to copy.
+D:The huge vibrocleaver of a Knight of Ren. It is as frightening as he is.
 
-N:78:'Black Sword'
-I:23:33:2
-W:30:15:130:0
+N:78:of Ochi of Bestoon
+I:23:5:2
+W:30:15:40:0
 P:0:4d7:0:0:-20
 F:SPEED | IM_FIRE | RES_FIRE | BRAND_FIRE | RES_DISEN | RES_FEAR |
 F:AGGRAVATE | CURSED | HEAVY_CURSE | SHOW_MODS | LEVELS | TY_CURSE |
 F:BLOWS | SLAY_DRAGON | RES_CHAOS | ANTIMAGIC_50 | HIDE_TYPE
 F:DRAIN_MANA | DRAIN_HP | DRAIN_EXP
-D:It is made of cortosis and swallows the light.
+D:An ancient Sith dagger. It wants blood, and it will use you to get it.
 
-N:79:'Saltblade'
+N:79:of Scorza
 I:23:12:4
 W:6:8:90:23000
 P:0:1d7:10:19:0
 F:DEX | STEALTH | HIDE_TYPE |
 F:RES_ACID | RES_ELEC | RES_FIRE | RES_COLD | FEATHER |
 F:SEE_INVIS | REGEN | SHOW_MODS
-D:It never rusts, not even in the salt flats.
+D:The high-density vibroblade of a Weequay pirate. He drew it on Sidon Ithano.
 
-N:80:'Headsman'
-I:23:28:1
-W:50:15:300:111000
+N:80:of the Royal Guard
+I:23:17:1
+W:50:15:150:111000
 P:0:7d6:18:29:0
 F:WINNERS_ONLY | SLAY_DRAGON | SLAY_EVIL | SLAY_UNDEAD | SLAY_TROLL | SLAY_GIANT | BLOWS |
 F:SLAY_ORC | SEE_INVIS | SHOW_MODS | VORPAL | BRAND_POIS
-D:The favourite blade of a very old executioner.
+D:The Emperor's guards carry a vibroblade under their red robes.
 
-N:81:'Eagleclaw'
-I:23:20:5
-W:42:25:70:220000
+N:81:of Asajj Ventress
+I:24:5:5
+W:42:25:60:220000
 P:0:8d4:10:0:0
 F:WINNERS_ONLY | DEX | CRIT | SPEED | HIDE_TYPE |
 F:SUST_DEX | SHOW_MODS
-D:A light, elegant blade.
+D:One of a pair with curved hilts. The other one is never far away.
 
-N:82:'Icestar'
-I:23:17:10
-W:75:120:140:450000
+N:82:of the Skywalkers
+I:24:4:10
+W:75:120:60:450000
 P:0:4d6:22:25:0
 F:WINNERS_ONLY | SPEED | RES_FEAR | BLESSED |
-F:SLAY_EVIL | BRAND_COLD | SLAY_UNDEAD | KILL_DEMON | SLAY_TROLL |
+F:SLAY_EVIL | SLAY_UNDEAD | KILL_DEMON | SLAY_TROLL |
 F:FREE_ACT | RES_COLD | RES_LITE | LITE1 | SEE_INVIS | SLOW_DIGEST | REGEN |
 F:ACTIVATE | SHOW_MODS | WHITE_LIGHT
-D:A blade as cold as the space between the stars.
+D:Anakin built it, Obi-Wan kept it on Tatooine, and Luke lost it on Bespin.
 
-N:83:'Flame of the West'
+N:83:'Sword of Khashyun'
 I:23:23:4
 W:40:40:140:120000
 P:0:2d10:20:20:0
 F:WINNERS_ONLY | STR | DEX | SUST_STR | SUST_DEX | RES_FEAR | FREE_ACT | BLESSED | LUCK
 F:LITE1 | BRAND_FIRE | IM_FIRE | SLAY_EVIL | SLAY_TROLL | SLAY_ORC
 F:SEE_INVIS | ACTIVATE | IGNORE_DISEN | HIDE_TYPE | SHOW_MODS
-D:A reforged two-handed vibrosword. It burns.
+D:Dowutin Sith forged it, because they thought lightsabers were for the weak.
 
-N:84:'Meteor'
-I:23:23:2
-W:40:30:150:60000
+N:84:of Count Dooku
+I:24:5:2
+W:40:30:60:60000
 P:0:2d8:18:18:0
 F:WINNERS_ONLY | STR | CON | SPEED | HIDE_TYPE | RES_LITE | RES_DARK |
 F:SLAY_EVIL | BRAND_ELEC | SLAY_DEMON | FREE_ACT | RES_ELEC |
 F:SEE_INVIS | SHOW_MODS | VORPAL | AGGRAVATE | CURSED
-D:It was forged from a fallen meteor.
+D:An elegant curved hilt for a duelist who looks down on everybody.
 
-N:85:'Kindblade'
-I:23:17:2
-W:12:8:140:25000
+N:85:of Hera Syndulla
+I:23:4:2
+W:12:8:28:25000
 P:0:2d6:15:12:0
 F:DEX | CHR | STEALTH | HIDE_TYPE | ESP_ORC | SLAY_ORC | ESP_TROLL | SLAY_TROLL
 F:RES_FEAR | FEATHER | SEE_INVIS | SHOW_MODS
-D:Its owner was loved by all the townsfolk.
+D:A small vibroblade that she carried on Gorse, long before the Ghost had a crew.
 
-N:86:'Winterblade'
-I:23:7:0
-W:15:8:40:22000
+N:86:of Rey
+I:23:9:0
+W:15:8:28:22000
 P:0:1d6:12:19:0
 F:SLAY_ANIMAL | BRAND_COLD | IM_COLD | RES_LITE | SHOW_MODS
-D:A thin blade that freezes.
+D:A scavenger's knife from Jakku. She cut a little droid out of a net with it.
 
-N:87:'Red Rider'
-I:23:11:2
+N:87:of Jango Fett
+I:23:10:2
 W:20:8:50:90000
 P:0:2d7:10:8:0
-F:DEX | BLOWS | SPEED | CON | SPECIAL_GENE | HIDE_TYPE
+F:DEX | BLOWS | SPEED | CON | HIDE_TYPE
 F:SLAY_DRAGON | SLAY_ANIMAL | SLAY_TROLL | SLAY_GIANT |
 F:SLAY_ORC | SHOW_MODS | ESP_ANIMAL
-D:A cavalry sabre of the first swoop gangs.
+D:It springs out of a Mandalorian gauntlet when nobody expects it.
 
-N:88:'Needle'
-I:23:8:1
-W:22:30:70:75000
+N:88:of Dryden Vos
+I:23:5:1
+W:22:30:40:75000
 P:0:1d6:7:8:0
 F:STR | DEX | CON | BLOWS | SPEED | LEVELS | HIDE_TYPE
 F:ESP_ORC | ESP_UNDEAD | ESP_SPIDER |
 F:SLAY_EVIL | SLAY_UNDEAD | SLAY_ORC | SLAY_ANIMAL | LITE1 | WHITE_LIGHT
 F:FREE_ACT | RES_LITE | SEE_INVIS | SHOW_MODS | SPECIAL_GENE | RES_DISEN
-D:A small blade that hates spiders.
+D:A Kyuzo petar, made to fit his hand. Its edge lights up at a flick.
 
-N:89:'Duneblade'
+N:89:of Gallius Rax
 I:23:18:2
-W:39:8:100:133333
+W:39:8:60:133333
 P:0:2d5:19:11:0
 F:INT | WIS | BLOWS |
 F:SLAY_ANIMAL | SLAY_EVIL | SLAY_UNDEAD | SLAY_DRAGON | SLAY_DEMON |
 F:RES_CHAOS | RES_NEXUS | SEE_INVIS | BLESSED | SHOW_MODS
-D:A curved blade of the deep desert.
+D:One of a pair of sickle blades on a golden chain, from his rooms on the Ravager.
 
-N:90:'Starling'
-I:23:10:2
-W:17:8:80:65000
+N:90:of Paz Vizsla
+I:23:4:2
+W:17:8:30:65000
 P:0:1d7:8:7:0
 F:BLOWS | HIDE_TYPE |
 F:SLAY_ANIMAL | SLOW_DIGEST | REGEN | SHOW_MODS | SEE_INVIS | RES_NEXUS
-D:It is short, quick and lucky.
+D:The vibro-knife of a very big Mandalorian. He hates to lose.
 
-N:91:'Doomcaller'
-I:23:30:2
-W:70:20:180:75000
+N:91:of Darth Maul
+I:24:7:2
+W:70:20:60:75000
 P:0:6d5:22:28:-10
-F:WINNERS_ONLY | KILL_DRAGON | SLAY_ANIMAL | SLAY_EVIL | BRAND_COLD | SLAY_TROLL
+F:WINNERS_ONLY | KILL_DRAGON | SLAY_ANIMAL | SLAY_EVIL | SLAY_TROLL
 F:SLAY_ORC | FREE_ACT | RES_ACID | RES_ELEC | RES_FIRE | RES_COLD
 F:RES_CHAOS | SEE_INVIS | ESP_EVIL | AGGRAVATE | SHOW_MODS | BLOWS
 F:CHAOTIC | VORPAL | VAMPIRIC | BRAND_FIRE | BRAND_POIS | SPECIAL_GENE
-D:A phrik greatblade. Nobody stays to hear its story.
+D:Two red blades and no mercy.
 
-N:92:'Vorpal Beskad'
-I:23:31:2
+N:92:of Mace Windu
+I:24:11:2
 W:60:30:60:160000
 P:0:5d4:32:32:0
 F:WINNERS_ONLY | VORPAL | SLAY_EVIL | HIDE_TYPE
 F:FREE_ACT | SEE_INVIS | SLOW_DIGEST | REGEN | SPEED | STR | DEX
-D:Snicker-snack.
+D:A purple blade in an electrum hilt. There is no other like it.
 
 N:93:of the Herd Master
 I:22:11:4
@@ -890,7 +890,7 @@ F:STR | DEX | SPEED | HIDE_TYPE | RES_FEAR | SLAY_ANIMAL |
 F:SLAY_EVIL | SLAY_TROLL | SLAY_ORC | SEE_INVIS | SHOW_MODS
 D:A lance for charging downhill.
 
-N:101:of the First Miner
+N:101:of Kit Fisto
 I:24:4:2
 W:60:90:60:150000
 P:0:5d9:18:26:15
@@ -898,53 +898,53 @@ F:WINNERS_ONLY | STR | CON | TUNNEL | HIDE_TYPE | ESP_EVIL | RES_FEAR |
 F:SLAY_DRAGON | KILL_DEMON | SLAY_TROLL | SLAY_ORC | FREE_ACT |
 F:RES_ACID | IM_FIRE | RES_LITE | RES_DARK | RES_CHAOS | SHOW_MODS |
 F:BRAND_ACID | BRAND_FIRE | BLOWS
-D:A saber built by a miner who found the wrong crystal.
+D:It works under water as well as in the desert. Its owner smiles a lot.
 
-N:102:of the Herald
-I:24:25:3
+N:102:of Luke Skywalker
+I:24:4:3
 W:36:120:60:100000
 P:0:6d5:15:17:8
 F:WINNERS_ONLY | STR | INT | WIS | DEX | CON | CHR | HIDE_TYPE |
-F:SLAY_EVIL | BRAND_COLD | KILL_DEMON | KILL_UNDEAD | ESP_NONLIVING |
+F:SLAY_EVIL | KILL_DEMON | KILL_UNDEAD | ESP_NONLIVING |
 F:SLAY_ORC | FREE_ACT | IM_COLD | SEE_INVIS | ACTIVATE |
 F:BLESSED | SHOW_MODS | RES_DISEN
-D:A great blade that hums like a trumpet.
+D:He built it himself after he had lost his father's.
 
-N:103:of the Quarry
-I:24:22:3
+N:103:of Plo Koon
+I:24:4:3
 W:30:20:60:85000
 P:0:4d6:8:21:5
 F:STR | CON | STEALTH | HIDE_TYPE | ESP_NONLIVING |
 F:SLAY_DEMON | SLAY_TROLL | SLAY_ORC | FREE_ACT |
 F:RES_ACID | RES_ELEC | RES_FIRE | RES_COLD | RES_BLIND | FEATHER |
 F:SEE_INVIS | REGEN | SHOW_MODS
-D:Heavy and unstoppable.
+D:The blue blade of a Kel Dor who never gave up on his clones.
 
-N:104:'Wide Smile'
-I:24:3:1
+N:104:of Gungi
+I:24:4:1
 W:15:15:60:31000
 P:0:3d4:12:9:0
 F:STR | DEX | HIDE_TYPE | BLOWS | REGEN | RES_SHARDS |
 F:SLAY_TROLL | SLAY_ORC | ACTIVATE | SHOW_MODS
-D:A shoto that leaves a curved scar.
+D:The hilt is made of wood. It belongs to a young Wookiee Jedi.
 
-N:105:of the Forge Masters
-I:24:28:10
+N:105:of Cal Kestis
+I:24:4:10
 W:30:20:60:50000
 P:0:4d9:14:20:0
-F:WINNERS_ONLY | SLAY_EVIL | TUNNEL | INFRA | SEARCH | SLAY_GIANT |
+F:SHOULD2H | WINNERS_ONLY | SLAY_EVIL | TUNNEL | INFRA | SEARCH | SLAY_GIANT |
 F:RES_ACID | RES_ELEC | RES_FIRE | RES_COLD | RES_FEAR |
 F:SHOW_MODS
-D:A heavy war lightsaber with a grip made for small, strong hands.
+D:He rebuilt it again and again. Scrappers can fix everything.
 
-N:106:'Yellow Star'
-I:24:31:3
+N:106:of Ezra Bridger
+I:24:4:3
 W:15:8:60:35000
 P:0:2d6:13:19:0
 F:CON | HIDE_TYPE |
 F:SLAY_EVIL | SLAY_TROLL | SLAY_GIANT | SLAY_ORC |
 F:SEE_INVIS | SHOW_MODS
-D:It has an electrum hilt and a yellow blade.
+D:His first one. He built it from spare parts, and it also stuns people.
 
 N:107:of Wrath
 I:22:5:2
@@ -974,14 +974,14 @@ F:BRAND_COLD | BRAND_FIRE | FREE_ACT | RES_FIRE | RES_COLD |
 F:RES_LITE | SEE_INVIS | ACTIVATE | SHOW_MODS
 D:A scythe with a red blade.
 
-N:110:of the Dawn
-I:23:24:1
-W:40:160:200:100000
+N:110:'Blade of Talzin'
+I:23:18:1
+W:40:160:100:100000
 P:0:3d7:23:23:0
 F:ACTIVATE | BRAND_FIRE | FREE_ACT | RES_FIRE | INFRA | LEVELS | ESP_EVIL |
 F:SLAY_EVIL | KILL_UNDEAD | SLAY_DEMON | VORPAL | CLONE | BLOWS
 F:CHR | SUST_CHR | RES_FEAR | RES_LITE | RES_BLIND | REGEN | SHOW_MODS
-D:A Trandoshan blade given for a thousand kills.
+D:A curved sword from Dathomir that burns with green fire.
 
 N:111:'The Pit Crusher'
 I:21:50:3
@@ -1194,12 +1194,12 @@ P:0:3d4:5:20:0
 F:WINNERS_ONLY | STR | TUNNEL | SUST_STR | HIDE_TYPE | LITE1 | ACTIVATE | CLIMB |
 D:A vibro-pick that goes through stone like water.
 
-N:145:of the Two-Faced Lord
+N:145:of the Grand Inquisitor
 I:24:7:-4
 W:50:8:60:55000
 P:0:5d8:24:23:0
 F:WINNERS_ONLY | BRAND_FIRE | IM_FIRE | CHR | ACTIVATE | SHOW_MODS | CURSED | TY_CURSE
-D:A double-bladed saber with a red and a dark red blade.
+D:A ring with two red blades that spin. It was made to scare Jedi.
 
 N:146:of the Rebel Fleet
 I:16:3:0
@@ -1209,19 +1209,19 @@ F:WINNERS_ONLY | SLAY_EVIL | KILL_DEMON
 F:BRAND_ELEC | BRAND_FIRE | BRAND_COLD
 D:An overcharged pack that never runs dry.
 
-N:147:of Everything
-I:23:17:10
-W:127:255:140:9000000
+N:147:of Rey Skywalker
+I:24:4:10
+W:127:255:60:9000000
 P:0:5d6:21:26:50
 F:WINNERS_ONLY | LIFE | CON | CHR | LUCK | HIDE_TYPE
 F:SUST_STR | SUST_INT | SUST_WIS | SUST_DEX | SUST_CON | SUST_CHR |
-F:BRAND_FIRE | BRAND_COLD | BRAND_ELEC | VORPAL | IM_COLD |
+F:BRAND_FIRE | BRAND_ELEC | VORPAL | IM_COLD |
 F:SLAY_EVIL | SLAY_UNDEAD | SLAY_DEMON | SLAY_TROLL |
 F:FREE_ACT | RES_FIRE | RES_DARK | LITE1 | SEE_INVIS | SLOW_DIGEST | REGEN |
 F:ACTIVATE | SHOW_MODS | BLESSED | WHITE_LIGHT
 F:PRECOGNITION | NO_MAGIC | ULTIMATE
 F:SPECIAL_GENE
-D:This should not exist.
+D:A yellow blade in a hilt made from an old staff. This should not exist yet.
 
 N:148:of Great Luck
 I:36:21:25
@@ -1231,15 +1231,15 @@ F:WINNERS_ONLY | LUCK | SEE_INVIS | FREE_ACT
 F:SUST_STR | SUST_INT | SUST_WIS | SUST_DEX | SUST_CON | SUST_CHR |
 D:There is a coin sewn into the hem.
 
-N:150:of the Dread Commander
-I:23:17:-10
-W:70:40:140:0
+N:150:of Kylo Ren
+I:24:8:-10
+W:70:40:60:0
 P:0:4d6:-22:-25:0
 F:SPEED | STR | WIS | CON | CHR | ESP_UNDEAD | HIDE_TYPE
 F:BRAND_FIRE | SEE_INVIS | SLOW_DIGEST | FREE_ACT |
 F:VAMPIRIC | AGGRAVATE | INVIS | RES_NETHER | RES_NEXUS |
 F:CURSED | HEAVY_CURSE | DG_CURSE | SHOW_MODS | CLONE |
-D:Pale, cold and heavy with bad memories.
+D:The crystal inside is cracked. The blade spits fire and so does its owner.
 
 N:151:of Endless Fire
 I:16:2:0
@@ -1271,52 +1271,52 @@ F:IM_POISON | RES_ELEC | RES_FIRE | RES_ACID | SPECIAL_GENE
 F:TUNNEL | STR | STEALTH | INFRA | ESP_ANIMAL | HIDE_TYPE
 D:A vest made from the skin of a sand borer queen.
 
-N:154:'Kraytbane'
-I:24:28:2
+N:154:of Jaro Tapal
+I:24:7:2
 W:70:45:60:103000
 P:0:4d7:20:28:0
 F:WINNERS_ONLY | BLOWS | KILL_DRAGON | RES_ACID | RES_ELEC | RES_FIRE | RES_COLD |
 F:RES_POIS | SHOW_MODS | RES_SHARDS | FREE_ACT
-D:The saber that killed a greater krayt.
+D:The double-bladed saber of a huge Lasat Master. He gave it to his Padawan.
 
-N:155:'Limbslicer'
-I:24:2:4
+N:155:of Obi-Wan Kenobi
+I:24:4:4
 W:15:5:60:22000
 P:0:2d5:22:15:0
 F:DEX | VORPAL | HIDE_TYPE | SHOW_MODS | FEATHER
-D:In a cantina it settles arguments quickly.
+D:It once ended an argument in the cantina of Mos Eisley, along with an arm.
 
-N:156:'Tusken's Fear'
-I:24:31:4
+N:156:of Anakin Skywalker
+I:24:4:4
 W:15:5:60:18000
 P:0:2d7:20:16:0
 F:ACTIVATE | HIDE_TYPE | SHOW_MODS
 F:STR | DEX | SEARCH | SLAY_ORC | BRAND_FIRE | ESP_ORC
-D:No Sand Person comes near it.
+D:The Sand People still tell stories about the night when he came for his mother.
 
-N:157:of the Night
-I:24:1:4
+N:157:of Darth Sidious
+I:24:4:4
 W:45:20:45:84000
 P:0:2d5:34:22:0
 F:WINNERS_ONLY | DEX | STEALTH | VAMPIRIC | KILL_UNDEAD | RES_DARK | HIDE_TYPE |
 F:SHOW_MODS | SEE_INVIS | ACTIVATE | DRAIN_EXP
-D:A training saber that glows almost black.
+D:A small, precious hilt that fits up a sleeve. Nobody lives to describe it.
 
-N:158:'Naturebane'
+N:158:of Savage Opress
 I:24:7:3
 W:50:20:60:88400
 P:0:5d7:31:27:0
 F:WINNERS_ONLY | STR | SLAY_ANIMAL | SUST_STR | RES_SHARDS | RES_NEXUS | FEATHER |
 F:HIDE_TYPE | SHOW_MODS | ACTIVATE | DRAIN_HP
-D:A double-bladed saber that was used to clear forests.
+D:Two red blades for a Nightbrother with far too much strength.
 
-N:159:of Ice
+N:159:of Stellan Gios
 I:24:8:3
 W:13:15:60:30550
 P:0:2d5:6:15:0
-F:INT | CHR | SUST_DEX | BRAND_COLD | IM_COLD | RES_NEXUS | HIDE_TYPE |
+F:INT | CHR | SUST_DEX | IM_COLD | RES_NEXUS | HIDE_TYPE |
 F:SHOW_MODS
-D:Its crossguard is covered in frost.
+D:A blue blade with a crossguard, from the best days of the Jedi Order.
 
 N:160:of Knowledge
 I:32:5:-3
@@ -1346,13 +1346,13 @@ P:0:0d0:17:27:37
 F:STEALTH | XTRA_SHOTS | XTRA_MIGHT | HIDE_TYPE | ONLY_DEMON
 D:Imperials step on it. Once.
 
-N:164:'The Broken Blade'
+N:164:'Hilt of Khashyun'
 I:23:2:2
 W:17:5:55:50000
 P:0:3d2:6:10:0
 F:WINNERS_ONLY | STR | DEX | HIDE_TYPE | BLESSED |
 F:SLAY_ORC | SLAY_TROLL | RES_FIRE | IM_ACID
-D:The pieces of a famous sword.
+D:The hilt of a broken Sith sword. A good weaponsmith could make it whole.
 
 N:165:'Dance of Life'
 I:32:6:0
@@ -1594,8 +1594,8 @@ F:INSTA_ART
 F:TUNNEL | SUST_INT | SUST_WIS | INT | STR | SEARCH | HIDE_TYPE
 D:It is a battered pick that belonged to a friend of ours.
 
-N:212:'Painfaith'
-I:23:33:2
+N:212:of the Praetorian Guard
+I:23:17:2
 W:50:30:110:120000
 P:0:3d7:10:10:5
 F:WINNERS_ONLY | BLOWS | CON | HIDE_TYPE |
@@ -1605,7 +1605,7 @@ F:SLOW_DIGEST | SHOW_MODS | SEE_INVIS | RES_DISEN |
 F:FREE_ACT | RES_NETHER | HOLD_LIFE |
 F:SUST_STR | SUST_DEX | SUST_CON |
 F:ANTIMAGIC_50 | ANTIMAGIC_20 | DRAIN_MANA
-D:A cortosis blade that hurts its owner's enemies, mostly.
+D:A vibro-arbir blade that can stop a lightsaber. Two of them make a spear.
 
 N:213:'Doublezee'
 I:19:44:3
@@ -1658,14 +1658,14 @@ F:FREE_ACT | HOLD_LIFE | FEATHER | LEVITATE | PASS_WATER | CLIMB |
 F:REGEN_MANA | REGEN | ESP_ALL | SPECIAL_GENE | TUNNEL
 D:For the one who runs the game.
 
-N:219:of Iron Foot
-I:24:22:4
+N:219:of Pong Krell
+I:24:7:4
 W:50:45:60:100000
 P:0:5d9:18:25:0
 F:STR | CON | ESP_ORC | ESP_TROLL | RES_FEAR |
 F:SLAY_TROLL | SLAY_ORC | FREE_ACT |
 F:IM_FIRE | RES_LITE | RES_DARK | SUST_STR | SUST_CON | BRAND_FIRE
-D:A battle saber with an iron hilt.
+D:One of the two double-bladed sabers of a Besalisk with four arms.
 
 N:220:of the First Mandalorian
 I:32:10:3
@@ -1784,12 +1784,12 @@ P:5:1d1:5:5:20
 F:WINNERS_ONLY | BLOWS | HIDE_TYPE | STR | FREE_ACT | RES_FEAR | SHOW_MODS
 D:Spiked gauntlets with a very short temper.
 
-N:235:'Artery Cutter'
-I:23:31:10
+N:235:of Yoda
+I:24:3:10
 W:65:50:50:200000
 P:0:3d4:24:18:0
 F:WINNERS_ONLY | CRIT | SHOW_MODS | VORPAL | RES_ELEC | SEE_INVIS
-D:Do not ask about the name.
+D:Size matters not.
 
 N:236:of Baradium Fire
 I:6:1:12
@@ -1851,13 +1851,13 @@ F:WINNERS_ONLY | SHOW_MODS | STR | HOLD_LIFE | FREE_ACT |
 F:SLAY_EVIL | SLAY_UNDEAD | SLAY_DEMON
 D:After the hammer there is only silence.
 
-N:243:'Icon of Life'
-I:23:29:2
-W:80:50:300:150000
+N:243:of Qui-Gon Jinn
+I:24:4:2
+W:80:50:60:150000
 P:0:4d8:0:0:20
 F:WINNERS_ONLY | SHOW_MODS | LIFE | LITE2 | BLESSED | WHITE_LIGHT
 F:RES_DARK | RES_LITE | RES_NETHER | RES_TIME
-D:A great vibrosword that has never killed an innocent.
+D:A green blade that was drawn only when nothing else helped.
 
 N:244:'Mind Shard'
 I:40:40:10
@@ -1866,20 +1866,20 @@ F:WINNERS_ONLY | HIDE_TYPE | INSTA_ART | SEE_INVIS | INFRA | CURSED | HEAVY_CURS
 F:ACTIVATE | HOLD_LIFE | FREE_ACT | ESP_UNDEAD | KILL_UNDEAD | RES_NETHER
 D:A pendant that hums in your head.
 
-N:245:'Ripsaw'
-I:23:26:0
-W:30:20:230:30000
+N:245:of Mister Bones
+I:23:10:0
+W:30:20:80:30000
 P:0:4d8:15:20:0
 F:SHOW_MODS | RES_ELEC | RES_FIRE | BRAND_FIRE | ESP_GIANT | SLAY_GIANT
-D:It never cuts straight.
+D:It was hidden in the arm of a crazy battle droid that loved to dance.
 
-N:246:'Nightclaw'
-I:23:32:3
-W:50:30:40:120000
+N:246:of the Second Sister
+I:24:7:3
+W:50:30:60:120000
 P:0:4d4:30:15:0
 F:WINNERS_ONLY | SHOW_MODS | VAMPIRIC | SPEED | RES_DARK | SEE_INVIS
 F:RES_FEAR | CRIT | HIDE_TYPE
-D:A shadow blade for those who move in the dark.
+D:The red blades of an Inquisitor who once was a Padawan.
 
 N:247:'Last Mercy'
 I:22:4:2
@@ -2067,13 +2067,13 @@ F:WINNERS_ONLY | STR | CON | RES_ACID | IM_ELEC | RES_MANA | RES_DISEN
 F:RES_SHARDS | RES_FEAR
 D:You do not wear it, you drive it.
 
-N:273:'Skull Splitter'
-I:24:30:5
+N:273:of Baylan Skoll
+I:24:12:5
 W:60:40:60:110000
 P:0:6d6:25:26:0
 F:WINNERS_ONLY | SHOW_MODS | SLAY_GIANT | SLAY_TROLL | SLAY_ORC
 F:SLAY_DEMON | SLAY_DRAGON | SLAY_UNDEAD | STR | RES_FEAR
-D:It is a dual-phase saber. The second length is the surprise.
+D:An orange-red blade as wide as its owner's shoulders.
 
 N:274:of Havoc
 I:6:1:10
@@ -2083,14 +2083,14 @@ F:WINNERS_ONLY | MANA | REGEN_MANA | ACTIVATE
 F:RES_DARK | RES_NETHER | RES_ELEC | RES_COLD | ESP_GOOD
 D:Everything goes wrong around it, for the other side.
 
-N:275:of the Shield Maiden
-I:23:21:4
-W:28:30:160:120000
+N:275:of Jyn Erso
+I:23:9:4
+W:28:30:60:120000
 P:0:4d5:14:21:0
 F:STR | CHR | STEALTH | SPEED |
 F:SLAY_EVIL | KILL_UNDEAD | SLAY_GIANT | SLAY_ANIMAL |
 F:RES_NETHER | RES_FEAR | RES_DARK | RES_COLD
-D:She killed what no man could kill.
+D:Saw Gerrera left her with this knife and a loaded blaster when she was sixteen.
 
 N:276:'Smasher'
 I:21:1:3
@@ -2116,13 +2116,13 @@ F:WINNERS_ONLY | SHOW_MODS | CURSED | HEAVY_CURSE | AUTO_CURSE | STR | CON | BLO
 F:BRAND_FIRE | ACTIVATE | FREE_ACT | RES_FEAR | RES_CHAOS | RES_FIRE | CHAOTIC
 D:A gauntlet with a storm inside.
 
-N:279:'End of Days'
-I:24:12:6
+N:279:of Darth Vader
+I:24:4:6
 W:95:60:60:0
 P:0:7d10:-22:30:0
-F:WINNERS_ONLY | SHOW_MODS | CURSED | HEAVY_CURSE | AUTO_CURSE | STR | IM_FIRE | BRAND_FIRE
+F:SHOULD2H | WINNERS_ONLY | SHOW_MODS | CURSED | HEAVY_CURSE | AUTO_CURSE | STR | IM_FIRE | BRAND_FIRE
 F:SLAY_ANIMAL | SLAY_GIANT | KILL_UNDEAD | KILL_DEMON | KILL_DRAGON
-D:A great lightsaber as long as you are tall.
+D:He took the crystal from a Jedi and made it bleed.
 
 N:280:'Warp Spear'
 I:22:26:0
@@ -2173,18 +2173,18 @@ F:WINNERS_ONLY | RES_POIS | RES_ELEC | RES_ACID | RES_FIRE | RES_COLD
 F:RES_SHARDS
 D:An ancient suit of powered armour.
 
-N:286:of Judgement
-I:23:4:2
-W:45:25:24:120000
+N:286:of Ahsoka Tano
+I:24:4:2
+W:45:25:45:120000
 P:0:4d4:30:20:0
 F:WINNERS_ONLY | HIDE_TYPE | SLAY_EVIL | SLAY_UNDEAD | SLAY_DRAGON | SLAY_DEMON
 F:SEE_INVIS | RES_CHAOS | FREE_ACT | BLOWS
-D:A thin knife that knows who is guilty.
+D:A white blade. She is no Jedi.
 
-N:287:of Mercy
-I:23:4:1
-W:60:45:24:120000
+N:287:of Ahsoka Tano
+I:24:3:1
+W:60:45:45:120000
 P:0:2d4:30:10:10
 F:WINNERS_ONLY | HIDE_TYPE | SPEED | LIFE
 F:RES_POIS | RES_DISEN | RES_NETHER | RES_FEAR | FREE_ACT
-D:A thin knife that knows who is not.
+D:The shorter one of her two white blades.

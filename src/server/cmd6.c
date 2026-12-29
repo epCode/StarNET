@@ -6629,7 +6629,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			o_ptr->recharging = 5;
 			break;
 		case ART_RINGIL:
-			msg_print(Ind, "Your blade glows an intense blue...");
+			msg_print(Ind, "Your lightsaber glows an intense blue...");
 			p_ptr->current_activation = item;
 			get_aim_dir(Ind);
 			return;
@@ -6693,7 +6693,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			o_ptr->recharging = 1000 - get_skill_scale(p_ptr, SKILL_DEVICE, 500);
 			break;
 		case ART_LOTHARANG:
-			msg_print(Ind, "Your battle lightsaber radiates deep purple...");
+			msg_print(Ind, "Your lightsaber hums a deep, calm note...");
 			hp_player(Ind, damroll(4, 8 + get_skill_scale(p_ptr, SKILL_DEVICE, 20)), FALSE, FALSE);
 			if (p_ptr->cut < CUT_MORTAL_WOUND) (void)set_cut(Ind, p_ptr->cut - 50, p_ptr->cut_attacker);
 			o_ptr->recharging = randint(3) + 2 - get_skill_scale(p_ptr, SKILL_DEVICE, 2);//o_o
@@ -7296,7 +7296,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			o_ptr->recharging = randint(75) + 175 - get_skill_scale(p_ptr, SKILL_DEVICE, 100);
 			break;
 		case ART_AXE_GOTHMOG:
-			msg_print(Ind, "Your lochaber lightsaber erupts in fire...");
+			msg_print(Ind, "Your lightsaber spins in a ring of fire...");
 			p_ptr->current_activation = item;
 			get_aim_dir(Ind);
 			return;
@@ -7320,7 +7320,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 			if (p_ptr->prace == RACE_YEEK || (p_ptr->body_monster && (r_info[p_ptr->body_monster].flags3 & RF3_ANIMAL))) {
 				dam = damroll(100, 2);
 				msg_format(Ind, "You are hit by dispelling powers for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, "The Slaughter Lightsaber 'Naturebane'", 0);
+				take_hit(Ind, dam, "The Double-Bladed Lightsaber of Savage Opress", 0);
 			}
  #endif
 			o_ptr->recharging = 200 + randint(200) - get_skill_scale(p_ptr, SKILL_DEVICE, 100);
@@ -7785,8 +7785,8 @@ void do_cmd_activate_dir(int Ind, int dir) {
 			o_ptr->recharging = randint(2) + 5 - get_skill_scale(p_ptr, SKILL_DEVICE, 3);
 			break;
 		case ART_RINGIL:
-			sprintf(p_ptr->attacker, " throws a cryo grenade for");
-			fire_ball(Ind, GF_COLD, dir, 100 + get_skill_scale(p_ptr, SKILL_DEVICE, 300), 2, p_ptr->attacker);
+			sprintf(p_ptr->attacker, " swings a lightsaber for");
+			fire_ball(Ind, GF_PLASMA, dir, 100 + get_skill_scale(p_ptr, SKILL_DEVICE, 300), 2, p_ptr->attacker);
 			o_ptr->recharging = 300 - get_skill_scale(p_ptr, SKILL_DEVICE, 225);
 			break;
 		case ART_ANDURIL:

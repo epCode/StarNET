@@ -3604,7 +3604,7 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_DAL:
 		return("removing fear and curing poison every 5 turns");
 	case ART_RINGIL:
-		return("a frost ball (100..400) every 75..300 turns");
+		return("a burst of plasma (100..400) every 75..300 turns");
 	case ART_ERU:
 		return("healing (1000), curing every 250..500 turns");
 	case ART_DAWN:
@@ -7437,6 +7437,24 @@ byte saber_color(object_type *o_ptr) {
 
 	/* The name of this one says it */
 	if (k_info[o_ptr->k_idx].d_attr == TERM_L_DARK) return(TERM_L_DARK);
+
+	/* Famous lightsabers have the color that everybody knows */
+	switch (o_ptr->name1) {
+	case 82: case 103: case 105: case 106: case 154: case 155: case 156: case 159:
+		return(TERM_L_BLUE);
+	case 101: case 102: case 104: case 219: case 235: case 243:
+		return(TERM_L_GREEN);
+	case 81: case 84: case 91: case 145: case 150: case 157: case 158: case 246: case 279:
+		return(TERM_L_RED);
+	case 92:
+		return(TERM_VIOLET);
+	case 147:
+		return(TERM_YELLOW);
+	case 286: case 287:
+		return(TERM_WHITE);
+	case 273:
+		return(TERM_ORANGE);
+	}
 
 	if (o_ptr->xtra8 < 1 || o_ptr->xtra8 > 5) o_ptr->xtra8 = randint(5);
 	return(blade[o_ptr->xtra8 - 1]);

@@ -1540,25 +1540,14 @@ static bool repair_item(int Ind, int i, bool iac, u16b flags) {
 
 		/* Easteregg, well, or not: Repair Narsil to create Anduril - C. Blue */
 		if (o_ptr->name1 == ART_NARSIL) {
-			/* Requires Elven smith in Lothlorien or Gondolin */
-			store_type *st_ptr;
-			owner_type *ot_ptr;
+			/* Requires the smith of Tosche Station or the Jawa trading camp */
 			int t;
 
 			t = gettown(Ind);
 			if (t != 1 && t != 3) {
 				msg_print(Ind, "\374'Hmm, this broken blade seems special..");
 				msg_print(Ind, "\374 I have to admit it is beyond my abilities to repair this item!");
-				msg_print(Ind, "\374 You might try to find a famous Togruta smith in one of their cities.'");
-				return(FALSE);
-			}
-
-			st_ptr = &town[t].townstore[p_ptr->store_num];
-			ot_ptr = &ow_info[st_ptr->owner];
-			if (!strstr(ow_name + ot_ptr->name, "Elf)")) {
-				msg_print(Ind, "\374'Hmm, I must admit it is beyond my ability to repair this blade.");
-				msg_print(Ind, "\374 But fret not, you have come to the right place!");
-				msg_print(Ind, "\374 Just wait for a Togruta smith I share shifts with, to look at this.'");
+				msg_print(Ind, "\374 Try the weaponsmiths of Tosche Station or the Jawa trading camp.'");
 				return(FALSE);
 			}
 
