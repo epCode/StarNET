@@ -3436,16 +3436,6 @@ void store_stole(int Ind, int item) {
 		msg_print(Ind, "Crime Lords may not own true legendary items!");
 		if (!is_admin(p_ptr)) return;
 	}
-	if ((k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) &&
-#ifdef FALLEN_WINNERSONLY
-	    !p_ptr->once_winner
-#else
-	    !p_ptr->total_winner
-#endif
-	    ) {
-		msg_print(Ind, "Only Crime Lords can own that. Kill Jabba the Hutt to become one.");
-		if (!is_admin(p_ptr)) return;
-	}
 
 	/* Wrapped gifts: Totally enforce level restrictions */
 	if (o_ptr->tval == TV_SPECIAL && o_ptr->sval >= SV_GIFT_WRAPPING_START && o_ptr->sval <= SV_GIFT_WRAPPING_END
@@ -4155,16 +4145,6 @@ void store_purchase(int Ind, int item, int amt) {
 		}
 	}
 
-	if ((k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) &&
-#ifdef FALLEN_WINNERSONLY
-	    !p_ptr->once_winner
-#else
-	    !p_ptr->total_winner
-#endif
-	    ) {
-		msg_print(Ind, "Only Crime Lords can own that. Kill Jabba the Hutt to become one.");
-		if (!is_admin(p_ptr)) return;
-	}
 
 	/* Wrapped gifts: Totally enforce level restrictions */
 	if (o_ptr->tval == TV_SPECIAL && o_ptr->sval >= SV_GIFT_WRAPPING_START && o_ptr->sval <= SV_GIFT_WRAPPING_END
@@ -6793,16 +6773,6 @@ void home_purchase(int Ind, int item, int amt) {
 		}
 	}
 
-	if ((k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) &&
-#ifdef FALLEN_WINNERSONLY
-	    !p_ptr->once_winner
-#else
-	    !p_ptr->total_winner
-#endif
-	    ) {
-		msg_print(Ind, "Only Crime Lords can own that. Kill Jabba the Hutt to become one.");
-		if (!is_admin(p_ptr)) return;
-	}
 
 	/* Wrapped gifts: Totally enforce level restrictions */
 	if (o_ptr->tval == TV_SPECIAL && o_ptr->sval >= SV_GIFT_WRAPPING_START && o_ptr->sval <= SV_GIFT_WRAPPING_END

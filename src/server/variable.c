@@ -212,7 +212,7 @@ server_opts cfg = {
 	"",		// server notes for meta list
 	FALSE,		// artifact creation disabled for maintenance reasons? (arts_disabled)
 	TRUE,		// total winners may not find true arts anymore? (winners_find_randarts)
-	1,		// arts_level_req - Only SPECIAL_GENE arts from DROP_CHOSEN have 0.
+	0,		// arts_level_req - StarNET: nothing is bound to the one who found it.
 	FALSE,		// surface_summoning is disabled by default to prevent BAD cheeze.
 	3,		/* clone_summoning - how many times may a monster summon before the summmons become clones
 				    (and summon -if they can do that- more clones themselves).*/

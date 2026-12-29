@@ -354,6 +354,8 @@ R:791:/170 # Maddra, Rider of the Golden Krayt
 R:810:/179 # Ygol the Headless
 R:813:/181 # The Serpent of the Deep Sand
 R:819:/187 # Count Dooku
+R:1166:/208 # General Grievous
+R:1167:/208 # IG-100 MagnaGuard
 R:859:/192 # The White Unicorn Eopie
 R:780:/187 # Vladd, the Prince of Hunters
 R:814:/181 # Yikk, Father of Serpents
@@ -1003,6 +1005,7 @@ K:535:/529 # Bantha Hide Armour
 K:536:/530 # Dune Snake Armour
 K:557:/531 # Corded Vest
 K:558:/532 # Flight Suit
+K:1267:/532 # Pressure Suit
 K:559:/533 # Padded Coat
 K:561:/534 # Stone and Hide Armour
 K:646:/535 # Dewback Rider's Coat

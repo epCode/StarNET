@@ -151,7 +151,7 @@ def egos(*slots):
         if text and clean(r["name"]) != "-":
             places = dict.fromkeys(WHERE[int(t.split(":")[0])] for t in r.get("T", []) if int(t.split(":")[0]) in WHERE)
             out.append((clean(r["name"]), ", ".join(places), text))
-    out = sorted(set(out), key=lambda row: row[0].replace("*", "").replace("of ", "").lower())
+    out = sorted(sorted(set(out)), key=lambda row: row[0].replace("*", "").replace("of ", "").lower())
     if "armour" in slots:
         return ["|= Name | On | What it does"] + ["| %s | %s | %s" % row for row in out]
     return ["|= Name | What it does"] + ["| %s | %s" % (row[0], row[2]) for row in out]
@@ -463,7 +463,7 @@ def special_gear():
             sabers.append(clean(r["name"]))
         elif text:
             rows.append((clean(r["name"]), r["W"][0].split(":")[0], text))
-    rows = sorted(set(rows), key=lambda row: row[0].lower())
+    rows = sorted(sorted(set(rows)), key=lambda row: row[0].lower())
     return (["|= Name | Level | What it does", "| All real lightsabers | 10+ | Burns."] +
             ["| %s | %s | %s" % row for row in rows])
 

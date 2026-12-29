@@ -1240,7 +1240,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 		}
 		/* Attempting to wield Grond isn't so bad. */
 		if (o_ptr->name1 == ART_GROND) {
-			msg_print(Ind, "You are far too weak to wield the mighty Grond.");
+			msg_print(Ind, "You are far too weak to wield the Pit Crusher. Only a Crime Lord can.");
 			Send_confirm(Ind, (alt_slots & 0x2) ? PKT_WIELD2 : PKT_WIELD);
 			return(-1);
 		}
@@ -1740,10 +1740,6 @@ void do_cmd_drop(int Ind, int item, int quantity) {
 		}
 		if (true_artifact_p(o_ptr) && cfg.anti_arts_pickup) {
 			msg_print(Ind, "\377yYou may not drop a true legendary item inside an inn.");
-			if (!is_admin(p_ptr)) return;
-		}
-		if (k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) {
-			msg_print(Ind, "\377yYou may not drop an item inside an inn that can only be picked up by Crime Lords.");
 			if (!is_admin(p_ptr)) return;
 		}
 	}
@@ -3179,15 +3175,9 @@ void do_cmd_steal_from_monster(int Ind, int m_idx) {
 				msg_print(Ind, "The object itself seems to evade your hand!");
 				s_printf("StealingPvP: %s fails to steal from %s (chance %d%%): restricted item (1).\n", p_ptr->name, q_ptr->name, success);
 			}
-			else if (((k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) &&
-#ifdef FALLEN_WINNERSONLY
-			    !p_ptr->once_winner
-#else
-			    !p_ptr->total_winner
-#endif
-			    )
+			else if (
 			    /* prevent winners picking up true arts accidentally */
-			    || (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
+			    (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
 			    p_ptr->total_winner && cfg.kings_etiquette)
 #ifndef RPG_SERVER
 			    || ((o_ptr->level > p_ptr->lev || o_ptr->level == 0) &&
@@ -3679,15 +3669,9 @@ void do_cmd_steal(int Ind, int dir) {
 				msg_print(Ind, "The object itself seems to evade your hand!");
 				s_printf("StealingPvP: %s fails to steal from %s (chance %d%%): restricted item (1).\n", p_ptr->name, q_ptr->name, success);
 			}
-			else if (((k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) &&
-#ifdef FALLEN_WINNERSONLY
-			    !p_ptr->once_winner
-#else
-			    !p_ptr->total_winner
-#endif
-			    )
+			else if (
 			    /* prevent winners picking up true arts accidentally */
-			    || (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
+			    (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
 			    p_ptr->total_winner && cfg.kings_etiquette)
 #ifndef RPG_SERVER
 			    || ((o_ptr->level > p_ptr->lev || o_ptr->level == 0) &&

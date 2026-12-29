@@ -2318,16 +2318,6 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 			}
 		}
 
-		if ((k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) &&
-#ifdef FALLEN_WINNERSONLY
-		    !p_ptr->once_winner
-#else
-		    !p_ptr->total_winner
-#endif
-		    ) {
-			msg_print(Ind, "Only Crime Lords can own that. Kill Jabba the Hutt to become one.");
-			if (!is_admin(p_ptr)) return;
-		}
 
 		/* Wrapped gifts: Totally enforce level restrictions */
 		if (o_ptr->tval == TV_SPECIAL && o_ptr->sval >= SV_GIFT_WRAPPING_START && o_ptr->sval <= SV_GIFT_WRAPPING_END

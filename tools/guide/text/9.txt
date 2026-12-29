@@ -5,6 +5,8 @@
 * All the rules of the other chapters go on: houses, parties, contracts, traps, bags.
 * You are allowed to have more than level 50 now. Floors that are deep enough for you are only
   here, see [[Experience]].
+* What you find here is for everybody. Bring it home, and other players can use it, even if
+  they have not killed Jabba. Only the level counts, and that is never more than 50.
 * Death still costs 35% of your experience, and the title. Be careful with that.
 * Enemies here have resistances against nearly everything. Look them up before you go: ~ and 7.
 * The first who finds a dungeon gets credits here, too.

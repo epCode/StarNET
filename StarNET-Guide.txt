@@ -1208,8 +1208,8 @@ levels below the Dune Sea. The way to him is guarded by Boba Fett on level 99,
 and Jabba's door stays shut as long as Fett is alive.
 
 Whoever kills Jabba gets the title Crime Lord, because now everything on
-Tatooine belongs to you. Some items say 'Only for Crime Lords'. You can only
-use those after you have killed Jabba.
+Tatooine belongs to you. Only his hammer and his crown are for Crime Lords
+alone. Everything else is for everybody.
 
 
 (1.2) Jabba's Palace and the people in it
@@ -1361,8 +1361,7 @@ JABBA
 
 AFTER YOU HAVE WON
 
-  * Your name is violet, and you can wear and wield things that say 'Only for
-    Crime Lords'.
+  * Your name is violet, and you can use Jabba's hammer and his crown.
   * You can go over level 50. Before the win, 50 is the end.
   * Legendary items that you already carry run out twice as fast.
   * You share experience with other Crime Lords up to 11 levels away, and with
@@ -3676,7 +3675,9 @@ are the owner. After you analyzed it, it may say {+,6}.
 
   * The owner can always use an item, whatever its level is.
   * Another player needs that level. As soon as he picks it up with enough
-    level, he becomes the owner, and you may not be able to use it any more.
+    level, he becomes the owner, and you may not be able to use it any more. No
+    item needs more than level 50, so whatever your friends bring, you can use
+    it one day.
   * A 0 means that nobody but the owner can ever use it. Things that you make
     yourself, and things that you get at the start, are like that. So are some
     stolen things.
@@ -3862,7 +3863,7 @@ Charisma helps, and so does a storekeeper who likes your species.
     For gadgets.
 
 - Only for Crime Lords
-    Kill Jabba first.
+    Jabba's hammer and his crown. Kill him first.
 
 DO THEY ADD UP?
 
@@ -3925,9 +3926,9 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   Sharp                very sharp
   Shocking             lightning, resists lightning; perhaps immune to
                        lightning
-  of Slay Animal       against animals
   of *Slay Animal*     +intelligence, against animals, less hunger, +stealth,
                        senses animals
+  of Slay Animal       against animals
   of *Slay Droid*      +wisdom, terrible against droids, shows the invisible,
                        senses droids, resists radiation
   of Slay Droid        against droids
@@ -3937,18 +3938,18 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of *Slay Giant*      +strength, against giants, senses giants, resists
                        shrapnel
   of Slay Giant        against giants
-  of Slay Imperial     against Imperials
   of *Slay Imperial*   +intelligence, quick energy, terrible against Imperials,
                        senses Imperials, resists fire and plasma
-  of Slay Krayt        against krayt dragons
+  of Slay Imperial     against Imperials
   of *Slay Krayt*      +constitution, terrible against krayt dragons, senses
                        krayt dragons, no fear, one basic resistance; perhaps
                        resists poison
+  of Slay Krayt        against krayt dragons
   of *Slay Tusken*     +dexterity, against Tuskens, senses Tuskens
   of Slay Tusken       against Tuskens
-  of Slay Villain      against villains
   of *Slay Villain*    +wisdom, against villains, senses villains, no fear, one
                        extra ability
+  of Slay Villain      against villains
   of Slaying           bigger damage dice
   of Spinning          +dexterity, +strength, very sharp, can be activated
   of the Admiral       +wisdom, against villains, against droids, against
@@ -4042,13 +4043,13 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of Endurance            boots                 +constitution, +heat vision,
                                                 resists darkness; perhaps
                                                 +strength
-  of Free Action          gloves                free movement
   of Free Action          boots                 free movement
+  of Free Action          gloves                free movement
   Frostwoven              cloak                 freezes attackers, resists
                                                 cold, can be activated
   of Hovering             boots                 hovering
-  of Immunity             armour, special suit  one immunity
   of Immunity             armour                one immunity
+  of Immunity             armour, special suit  one immunity
   of Insulation           shield                resists lightning; perhaps
                                                 immune to lightning
   of Intelligence         helmet                +intelligence
@@ -4080,10 +4081,10 @@ do no harm to most of them. Many of these exist for throwing discs, too.
                                                 one or more resistances, keeps
                                                 all attributes; perhaps quick
                                                 energy, one immunity
-  of Power                gloves                +strength, one rare resistance
   of Power                armour                +strength, quick healing, quick
                                                 energy, free movement, one
                                                 extra ability
+  of Power                gloves                +strength, one rare resistance
   of Preservance          armour                +health, holds your experience,
                                                 keeps constitution, no
                                                 blindness
@@ -4093,8 +4094,8 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of Regeneration         helmet, visor         quick healing, quick energy
   of Resist Acid          armour                resists acid
   of Resist Acid          shield                resists acid
-  of Resist Cold          shield                resists cold
   of Resist Cold          armour                resists cold
+  of Resist Cold          shield                resists cold
   of Resist Fire          armour                resists fire
   of Resist Fire          shield                resists fire
   of Resist Lightning     armour                resists lightning
@@ -4154,16 +4155,16 @@ do no harm to most of them. Many of these exist for throwing discs, too.
                                                 one small ability; perhaps one
                                                 rare resistance, quick energy
   of the Tactician        armour                +intelligence
+  of the Tactician        cloak                 +intelligence, +speed, free
+                                                movement; perhaps quick energy
+  of the Tactician        gloves                +energy, free movement, one
+                                                small ability; perhaps quick
+                                                energy
   of the Tactician        visor                 +intelligence, resists acid,
                                                 lightning, fire and cold, one
                                                 extra ability, one rare
                                                 resistance; perhaps +energy,
                                                 quick energy
-  of the Tactician        gloves                +energy, free movement, one
-                                                small ability; perhaps quick
-                                                energy
-  of the Tactician        cloak                 +intelligence, +speed, free
-                                                movement; perhaps quick energy
   of the Wanderers        shield                resists acid, lightning, fire
                                                 and cold, +constitution, one or
                                                 more resistances
@@ -4176,15 +4177,15 @@ do no harm to most of them. Many of these exist for throwing discs, too.
                                                 light, shows the invisible, no
                                                 blindness, clean light
   of Ugliness             helmet                -charisma
-  Ugnaught                helmet                +heat vision, +constitution,
-                                                resists fire, senses Gamorreans
-                                                and krayt dragons
   Ugnaught                armour                +strength, +constitution, +heat
                                                 vision, free movement, no fear,
                                                 resists darkness and fire
-  of Vulnerability        shield                wakes everybody up, sabotaged
+  Ugnaught                helmet                +heat vision, +constitution,
+                                                resists fire, senses Gamorreans
+                                                and krayt dragons
   of Vulnerability        armour                wakes everybody up, sabotaged
   of Vulnerability        cloak                 wakes everybody up, sabotaged
+  of Vulnerability        shield                wakes everybody up, sabotaged
   of Weakness             gloves                -strength
   of Wisdom               helmet                +wisdom
 
@@ -5206,8 +5207,8 @@ KNOWN ONES
     like a blaster of Han Solo are of this kind.
   * As long as somebody has it, nobody else can find it.
   * It stays for 5 weeks after somebody found it, then it disappears, and can
-    be found again. Those that only Crime Lords can use stay for 10 weeks. I
-    shows how much time is left. The time runs while you are away, too.
+    be found again. The rarest ones stay for 10 weeks. I shows how much time is
+    left. The time runs while you are away, too.
   * When you become Crime Lord, the time of what you carry runs twice as fast.
   * In a dungeon or in the desert they are gone if you leave them on the ground
     and go away. If you want to give one to somebody, do it in town.
@@ -5218,7 +5219,6 @@ RANDOM ONES
   * They get their abilities by chance. Two with the same name can be
     completely different.
   * They do not run out, you can keep them in a house and give them away.
-  * More health on them works only for Crime Lords.
   * 'Aggravating' ones wake everybody up. The stronger an item, the more often
     it does that.
 
@@ -7187,8 +7187,8 @@ of the rich 106, slums 108.
   DUNGEONS
 
 - 1: The Works Factories (27,6)
-    Levels 92 to 95. Boss: The Rogue Foreman Droid. Guards: Armourweave
-    Cloak of General Grievous.
+    Levels 92 to 95. Boss: The Rogue Foreman Droid. Guards: Pressure
+    Suit of Wat Tambor.
 
 - 2: Level 1313 Depths (9,2)
     Levels 97 to 100. Boss: Lom Pyke. Guards: Durasteel Helmet of Marg
@@ -7955,10 +7955,11 @@ that belongs to it; the others are prizes.
     energy, more health, hold life, see invisible, fast energy, immune to
     fire, protects against radiation, plasma, darkness and fear.
 
-- Armourweave Cloak of General Grievous (The Works Factories)
-    There are pockets inside for the lightsabers of the Jedi he killed.
-    Strength, dexterity, speed, free action, critical hits, protects
-    against fire, electricity and shrapnel.
+- Pressure Suit of Wat Tambor (The Works Factories)
+    The Foreman of the Techno Union could not live without it. It keeps
+    the pressure in, and everything else out. Intelligence, constitution,
+    free action, fast healing, immune to acid and poison, protects against
+    fire, confusion and blindness.
 
 - Durasteel Helmet of Marg Krim (Level 1313 Depths)
     The helmet of a Pyke boss who fought both Black Sun and Darth Maul,
@@ -8045,6 +8046,9 @@ that belongs to it; the others are prizes.
     traps, bags.
   * You are allowed to have more than level 50 now. Floors that are deep enough
     for you are only here, see 4.1.
+  * What you find here is for everybody. Bring it home, and other players can
+    use it, even if they have not killed Jabba. Only the level counts, and that
+    is never more than 50.
   * Death still costs 35% of your experience, and the title. Be careful with
     that.
   * Enemies here have resistances against nearly everything. Look them up

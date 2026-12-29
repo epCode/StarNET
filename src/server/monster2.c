@@ -4074,6 +4074,16 @@ int place_monster_aux(struct worldpos *wpos, int y, int x, int r_idx, bool slp, 
 		(void)place_monster_group(wpos, y, x, r_idx, slp, FALSE, clo, clone_summoning);
 	}
 
+	/* General Grievous never comes without his bodyguards */
+	if (r_idx == RI_GRIEVOUS) {
+		int ny, nx, tries = 100, guards = 4;
+
+		while (guards && tries--) {
+			scatter(wpos, &ny, &nx, y, x, 3, 0);
+			if (!cave_empty_bold(zcave, ny, nx)) continue;
+			if (place_monster_one(wpos, ny, nx, RI_MAGNAGUARD, 0, 0, slp, clo, clone_summoning) == 0) guards--;
+		}
+	}
 
 	/* Escorts for certain monsters */
 	if (r_ptr->flags1 & RF1_ESCORT) {

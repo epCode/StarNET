@@ -2572,6 +2572,12 @@ void artifact_stats_aux(int aidx, int alidx, char paste_lines[18][MSG_LEN], bool
 					strcat(info_tmp, p2 + 13);
 					strcpy(info, info_tmp);
 				}
+				if ((p2 = strstr(info, "WINNERS_ONLY"))) { /* only says where it is found, everybody can use it */
+					strcpy(info_tmp, info);
+					info_tmp[(p2 - info)] = '\0';
+					strcat(info_tmp, p2 + 13);
+					strcpy(info, info_tmp);
+				}
 				if ((p2 = strstr(info, "HIDE_TYPE"))) {
 					strcpy(info_tmp, info);
 					info_tmp[(p2 - info)] = '\0';

@@ -7925,4 +7925,12 @@ P:0:0d0:0:0:0
 D:With the stamp of the Empire on it. The upgrade workshop in The Works
 D:needs it.
 
+N:1267:Pressure Suit~
+G:(:s
+I:36:47:0
+W:1:0:120:5000
+P:30:0d0:0:0:0
+D:A heavy suit with tubes, valves and a mask, for people who breathe something
+D:else.
+
 # END PLANETS

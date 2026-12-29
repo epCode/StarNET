@@ -345,6 +345,9 @@ static void rd_item(object_type *o_ptr) {
 	/* Type/Subtype */
 	rd_byte(&o_ptr->tval);
 	rd_byte(&o_ptr->sval);
+	/* StarNET: nothing needs more than level 50, see determine_level_req().
+	   A crate's level says how good its contents are, and anybody can open it. */
+	if (o_ptr->level > 50 && o_ptr->tval != TV_CHEST) o_ptr->level = 50;
 	if (!older_than(4, 2, 6)) {
 		rd_byte(&o_ptr->tval2);
 		rd_byte(&o_ptr->sval2);

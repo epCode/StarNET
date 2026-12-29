@@ -7182,7 +7182,7 @@ void determine_level_req(int level, object_type *o_ptr) {
 
 #if 1 /* experimental */
 	/* Tone down some very high true artifact levels to make them more tradable */
-	if (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr)) {
+	if (true_artifact_p(o_ptr)) {
 		int alev = a_info[o_ptr->name1].level;
 
 		/* olev depends directly on alev */
@@ -7198,7 +7198,7 @@ void determine_level_req(int level, object_type *o_ptr) {
 #endif
 
 	/* Ring of Phasing (not set here, so this is 'dead' code, but keep consistent with xtra2.c anyway) */
-	if (o_ptr->name1 == ART_PHASING && (o_ptr->level < 60 || o_ptr->level > 65)) o_ptr->level = 60 + rand_int(6);
+	if (o_ptr->name1 == ART_PHASING && o_ptr->level < 50) o_ptr->level = 50;
 
 #if 0 /* no need actually, as you can get Morgoth credit at 40 already */
 	/* Special limit for WINNERS_ONLY items */
@@ -7265,6 +7265,10 @@ void determine_level_req(int level, object_type *o_ptr) {
 
 	/* Fix cheap but high +dam weaponry: */
 	if (o_ptr->level * 10 < o_ptr->to_d * 12) o_ptr->level = (o_ptr->to_d * 12) / 10;
+
+	/* StarNET: level 50 is the highest that one can have without winning, and
+	   everybody should be able to use what somebody brings from other worlds */
+	if (o_ptr->level > 50) o_ptr->level = 50;
 }
 #else /* new way, quite reworked */
 void determine_level_req(int level, object_type *o_ptr) {

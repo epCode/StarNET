@@ -1107,8 +1107,9 @@
 #define SEAL_INVALID_OBJECTS
 
 /* Pre-set owner for DROP_CHOSEN items, so you can't cheeze them to someone else
-   by ground-IDing them, then have someone else to pick them up! (especially for Nazgul rings) */
-#define PRE_OWN_DROP_CHOSEN
+   by ground-IDing them, then have someone else to pick them up! (especially for Nazgul rings)
+   StarNET: no, everybody may use what others have found. */
+//#define PRE_OWN_DROP_CHOSEN
 
 /* Base level for speed rings of bpval >= 0 that gets added to their bpval. [31..35]
    At 35 this results in level 50 for +15 speed rings, so that should be max. */
@@ -1438,6 +1439,9 @@
 
 /* Allow fallen winners to wear/wield WINNERS_ONLY items? */
 #define FALLEN_WINNERSONLY
+/* StarNET: TR5_WINNERS_ONLY only means that an item is found on the other worlds
+   and not on Tatooine. Everybody may own and use it. The only things that nobody
+   but a winner can use are Jabba's hammer and crown, see do_cmd_wield(). */
 
 /* Force certain items to drop from certain monsters, to fit their lore? - C. Blue
    Eg swords from swordmasters, blunt weapons from priests.
@@ -2078,6 +2082,8 @@
 #define RI_BAHAMUT		1146
 #define RI_BLUE			1152
 #define RI_MIRROR		1153
+#define RI_GRIEVOUS		1166	/* DROP_CHOSEN */
+#define RI_MAGNAGUARD		1167	/* his bodyguards; they never come alone */
 #define RI_HORNED_REAPER_GE	1154	/* low-power Horned Reaper for 'Dungeon Keeper' event */
 #define RI_SAENATHRA		1155
 #define RI_BLOB_SHRIEK		1162
@@ -3601,6 +3607,7 @@
 #define ART_GLIMDRIR		129
 
 /* Musical Instrument */
+#define ART_JMMAAR		131
 #define ART_ROBINTON		137
 #define ART_PIEMUR		138
 #define ART_MENOLLY		139
@@ -3687,6 +3694,7 @@
 #define ART_EOWYN		275
 #define ART_SMASHER		276
 #define ART_LAMFADA		277
+#define ART_GRIEVOUS		298
 #define ART_FIST		278
 #define ART_ENDOFDAYS		279
 #define ART_WARPSPEAR		280

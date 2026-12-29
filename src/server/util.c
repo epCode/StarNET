@@ -10660,7 +10660,6 @@ int activate_magic_device_chance(int Ind, object_type *o_ptr, byte *permille, bo
 }
 
 bool activate_magic_device(int Ind, object_type *o_ptr, bool bonus) {
-	player_type *p_ptr = Players[Ind];
 	byte permille;
 	int chance;
 
@@ -10670,12 +10669,6 @@ bool activate_magic_device(int Ind, object_type *o_ptr, bool bonus) {
 	if (o_ptr->tval == TV_MSTAFF && (o_ptr->xtra1 || o_ptr->xtra2 || o_ptr->xtra3)) bonus = TRUE; /* We wield the 'magic device' -> bonus as usual */
 #endif
 	chance  = activate_magic_device_chance(Ind, o_ptr, &permille, bonus);
-
-	/* Certain items are heavily restricted (todo: use WINNERS_ONLY flag instead for cleanliness) */
-	if (o_ptr->name1 == ART_PHASING && !p_ptr->total_winner) {
-		msg_print(Ind, "Only Crime Lords may activate this Cuff!");
-		if (!is_admin(p_ptr)) return(FALSE);
-	}
 
 	/* Roll for usage */
 	if (rand_int(1000) < chance * 10 + permille) return(TRUE);

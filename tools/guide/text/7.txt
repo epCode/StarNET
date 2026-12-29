@@ -8,7 +8,8 @@ After you analyzed it, it may say {+,6}.
 
 * The owner can always use an item, whatever its level is.
 * Another player needs that level. As soon as he picks it up with enough level, he
-  becomes the owner, and you may not be able to use it any more.
+  becomes the owner, and you may not be able to use it any more. No item needs more than
+  level 50, so whatever your friends bring, you can use it one day.
 * A 0 means that nobody but the owner can ever use it. Things that you make yourself, and
   things that you get at the start, are like that. So are some stolen things.
 * So if you die, it is better that a friend revives you next to your things than that he
@@ -126,7 +127,7 @@ Charisma helps, and so does a storekeeper who likes your species.
 - Force resistance | Your saving throw is 95%, but you cannot use powers or gadgets.
 - Returns when thrown | It comes back to your hand.
 - Easy to use, recharges twice as fast | For gadgets.
-- Only for Crime Lords | Kill Jabba first.
+- Only for Crime Lords | Jabba's hammer and his crown. Kill him first.
 
 # DO THEY ADD UP?
 
@@ -415,8 +416,8 @@ They have a name of their own. There are two kinds.
   Han Solo are of this kind.
 * As long as somebody has it, nobody else can find it.
 * It stays for 5 weeks after somebody found it, then it disappears, and can be found again.
-  Those that only Crime Lords can use stay for 10 weeks. I shows how much time is left. The
-  time runs while you are away, too.
+  The rarest ones stay for 10 weeks. I shows how much time is left. The time runs while you
+  are away, too.
 * When you become Crime Lord, the time of what you carry runs twice as fast.
 * In a dungeon or in the desert they are gone if you leave them on the ground and go away.
   If you want to give one to somebody, do it in town.
@@ -426,7 +427,6 @@ They have a name of their own. There are two kinds.
 
 * They get their abilities by chance. Two with the same name can be completely different.
 * They do not run out, you can keep them in a house and give them away.
-* More health on them works only for Crime Lords.
 * 'Aggravating' ones wake everybody up. The stronger an item, the more often it does that.
 
 Both kinds cannot be improved, and nothing burns or melts them. They break only when an

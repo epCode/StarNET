@@ -4403,10 +4403,7 @@ void calc_boni(int Ind) {
 			}
 
 			/* Affect life capacity -- currently doesn't exist as base bonus */
-			if ((k_ptr->flags1 & TR1_LIFE) &&
-			    ((o_ptr->name1 != ART_RANDART) ||
-			    (make_resf(p_ptr) & RESF_LIFE) ||
-			    o_ptr->bpval < 0)) //(hack: negative LIFE boni do get applied from randarts even for non-eligible characters)
+			if (k_ptr->flags1 & TR1_LIFE)
 				{ p_ptr->to_l += o_ptr->bpval; csheet_boni[i-INVEN_WIELD].mxhp += o_ptr->bpval; }
 		}
 
@@ -4479,10 +4476,7 @@ void calc_boni(int Ind) {
 		}
 
 		/* Affect life capacity */
-		if ((f1 & (TR1_LIFE)) &&
-		    (o_ptr->name1 != ART_RANDART ||
-		    (make_resf(p_ptr) & RESF_LIFE) ||
-		    o_ptr->pval < 0))
+		if (f1 & TR1_LIFE)
 			{ p_ptr->to_l += o_ptr->pval; csheet_boni[i-INVEN_WIELD].mxhp += o_ptr->pval; }
 
 		/* Affect stealth */
@@ -11178,7 +11172,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 		cptr acc;
 		u32b pid;
 		u32b w, pmode;
-		bool total_winner, once_winner;
+		bool total_winner;
 		char o_name[ONAME_LEN];
 		dungeon_type *d_ptr;
 		struct worldpos wpos;
@@ -11204,7 +11198,6 @@ void handle_request_return_str(int Ind, int id, char *str) {
 		}
 		w = lookup_player_winner(pid);
 		total_winner = (w & 0x1);
-		once_winner = (w & 0x2);
 		plev = lookup_player_level(pid);
 		pmode = lookup_player_mode(pid);
 		olev = o_ptr->level;
@@ -11321,18 +11314,6 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			}
 		}
 
-
-		/* WINNERS_ONLY item restrictions - even for admins ;) */
-		if ((k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) &&
- #ifdef FALLEN_WINNERSONLY
-		    !once_winner
- #else
-		    !total_winner
- #endif
-		    ) {
-			msg_print(Ind, "That item may only be sent to Crime Lords!");
-			return;
-		}
 
 #if 1
 		/* Wrapped gifts: Totally enforce level restrictions */

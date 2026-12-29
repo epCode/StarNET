@@ -1165,6 +1165,24 @@ F:REGEN_MANA
 Z:weigh magic
 D:A brown robe. Its owner lives beyond the Dune Sea.
 
+N:131:of Jmmaar
+I:24:4:3
+W:55:30:60:120000
+P:0:5d7:16:22:0
+F:WIS | DEX | SUST_DEX | HIDE_TYPE | SHOW_MODS | SLAY_EVIL | SLAY_DEMON
+F:FREE_ACT | RES_FEAR | RES_ELEC | SEE_INVIS | REGEN | SPECIAL_GENE
+D:The green blade of a Jedi Master who met General Grievous. It was a fine
+D:addition to the collection.
+
+N:132:of Wat Tambor
+I:36:47:4
+W:94:40:120:450000
+P:45:0d0:0:0:40
+F:INT | CON | IM_ACID | IM_POISON | RES_FIRE | RES_CONF | RES_BLIND
+F:FREE_ACT | REGEN | WINNERS_ONLY | SPECIAL_GENE
+D:The Foreman of the Techno Union could not live without it. It keeps the
+D:pressure in, and everything else out.
+
 N:134:'Lasher'
 I:21:2:3
 W:41:5:30:150000
@@ -2281,11 +2299,11 @@ F:SPECIAL_GENE
 D:The mask of a mad sculptor. Do not listen to it.
 
 N:298:of General Grievous
-I:35:22:5
-W:94:40:24:420000
-P:26:0d0:10:14:32
+I:35:22:3
+W:70:40:24:180000
+P:18:0d0:6:8:20
 F:STR | DEX | SPEED | RES_FIRE | RES_ELEC | RES_SHARDS
-F:FREE_ACT | CRIT | WINNERS_ONLY | SPECIAL_GENE
+F:FREE_ACT | CRIT | SPECIAL_GENE
 D:There are pockets inside for the lightsabers of the Jedi he killed.
 
 N:299:of Marg Krim

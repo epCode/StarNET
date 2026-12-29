@@ -2824,9 +2824,6 @@ void do_cmd_check_server_settings(int Ind) {
 		fprintf(fff, "The game ends the moment you beat the final foe, Jabba.\n");
 
 	if (k != 0) {
-		player_type p_dummy;
-		u32b resf_all, resf_win, resf_owin, resf_howin;
-		bool found = FALSE;
 
 		if ((k = cfg.unique_respawn_time))
 			fprintf(fff, "After winning the game, unique monsters will revive randomly.(%d)\n", k);
@@ -2843,70 +2840,7 @@ void do_cmd_check_server_settings(int Ind) {
 				fprintf(fff, "Fallen winners cannot find/pick up static legendary items.\n");
 		}
 
-		p_dummy.lev = 1;
-		p_dummy.total_winner = p_dummy.once_winner = TRUE;
-		resf_win = make_resf(&p_dummy);
-
-		p_dummy.total_winner = FALSE;
-		resf_owin = make_resf(&p_dummy);
-
-		p_dummy.lev = 50;
-		resf_howin = make_resf(&p_dummy);
-
-		p_dummy.once_winner = FALSE;
-		resf_all = make_resf(&p_dummy);
-
-		fprintf(fff, "WINNERS_ONLY items are findable by: ");
-		if (resf_all & RESF_WINNER) {
-			fprintf(fff, "Everyone");
-			found = TRUE;
-		} else {
-			if (resf_win & RESF_WINNER) {
-				fprintf(fff, "Winners");
-				found = TRUE;
-			}
-			if (resf_owin & RESF_WINNER) {
-				if (found) fprintf(fff, ", ");
-				fprintf(fff, "Fallen Winners");
-				found = TRUE;
-			} else if (resf_howin & RESF_WINNER) {
-				if (found) fprintf(fff, ", ");
-				fprintf(fff, "Fallen Winners of level 50+");
-				found = TRUE;
-			}
-		}
-		if (found) fprintf(fff, ".\n");
-		else fprintf(fff, "Noone.\n");
-
-		fprintf(fff, "WINNERS_ONLY items are usable by: ");
-#ifdef FALLEN_WINNERSONLY
-		fprintf(fff, "Winners and fallen winners");
-#else
-		fprintf(fff, "Winners only");
-#endif
-		fprintf(fff, ".\n");
-
-		fprintf(fff, "+LIFE custom legendary item are findable/usable by: ");
-		if (resf_all & RESF_LIFE) {
-			fprintf(fff, "Everyone");
-			found = TRUE;
-		} else {
-			if (resf_win & RESF_LIFE) {
-				fprintf(fff, "Winners");
-				found = TRUE;
-			}
-			if (resf_owin & RESF_LIFE) {
-				if (found) fprintf(fff, ", ");
-				fprintf(fff, "Fallen Winners");
-				found = TRUE;
-			} else if (resf_howin & RESF_LIFE) {
-				if (found) fprintf(fff, ", ");
-				fprintf(fff, "Fallen Winners of level 50+");
-				found = TRUE;
-			}
-		}
-		if (found) fprintf(fff, ".\n");
-		else fprintf(fff, "Noone.\n");
+		fprintf(fff, "Everybody can use what others have found, except for Jabba's hammer and crown.\n");
 	}
 
 	fprintf(fff, "\n");

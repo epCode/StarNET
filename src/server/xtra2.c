@@ -5854,7 +5854,7 @@ bool monster_death(int Ind, int m_idx) {
 	cave_type **zcave;
 	int dlev, rlev, tol_lev;
 
-	int a_idx, chance, I_kind;
+	int a_idx, a_idx2 = 0, chance, I_kind;
 	artifact_type *a_ptr;
 
 	bool henc_cheezed = FALSE, pvp = ((p_ptr->mode & MODE_PVP) != 0);
@@ -7317,7 +7317,7 @@ bool monster_death(int Ind, int m_idx) {
 				/* Little sanity hack for level requirements
 				   of the Ring of Phasing - would be 92 otherwise */
 				if (a_idx == ART_PHASING) {
-					qq_ptr->level = (60 + rand_int(6));
+					qq_ptr->level = 50;
 					qq_ptr->marked2 = ITEM_REMOVAL_NEVER;
 				}
 
@@ -8238,6 +8238,11 @@ bool monster_death(int Ind, int m_idx) {
 			} else if (r_idx == RI_ARTSI) {
 				a_idx = ART_FIST;
 				chance = 33;
+			} else if (r_idx == RI_GRIEVOUS) {
+				/* two things, each with a chance of its own */
+				a_idx = ART_JMMAAR;
+				a_idx2 = ART_GRIEVOUS;
+				chance = 50;
 			/* Wyrms have a chance of dropping The Amulet of Grom, the Wyrm Hunter: -C. Blue */
 			} else if ((r_ptr->flags3 & RF3_DRAGON)) {
 				a_idx = ART_AMUGROM;
@@ -8256,6 +8261,7 @@ bool monster_death(int Ind, int m_idx) {
 				chance = (chance * SEMI_PROMISED_ARTS_MODIFIER) / 100;
 #endif
 
+second_art:
 			//if ((a_idx > 0) && ((randint(99)<chance) || (wizard)))
 			if ((a_idx > 0) && magik(chance) && !cfg.arts_disabled &&
 			    (a_info[a_idx].cur_num == 0)) {
@@ -8303,7 +8309,7 @@ bool monster_death(int Ind, int m_idx) {
 					/* Little sanity hack for level requirements
 					   of the Ring of Phasing - would be 92 otherwise */
 					if (a_idx == ART_PHASING) {
-						qq_ptr->level = (60 + rand_int(6));
+						qq_ptr->level = 50;
 						qq_ptr->marked2 = ITEM_REMOVAL_NEVER;
 					}
 
@@ -8318,6 +8324,11 @@ bool monster_death(int Ind, int m_idx) {
 #endif
 					drop_near(TRUE, 0, qq_ptr, -1, wpos, y, x);
 				}
+			}
+			if (a_idx2) {
+				a_idx = a_idx2;
+				a_idx2 = 0;
+				goto second_art;
 			}
 		}
 	}
@@ -14735,16 +14746,6 @@ void telekinesis_aux(int Ind, int item) {
 		}
 	}
 #endif
-	if ((k_info[q_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) &&
-#ifdef FALLEN_WINNERSONLY
-	    !p2_ptr->once_winner
-#else
-	    !p2_ptr->total_winner
-#endif
-	    ) {
-		msg_print(Ind, "That item can only be given to Crime Lords, the ones who have killed Jabba the Hutt.");
-		if (!is_admin(p_ptr)) return;
-	}
 
 #if 0
 	/* Wrapped gifts: Totally enforce level restrictions */
