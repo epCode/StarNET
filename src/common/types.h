@@ -2270,6 +2270,7 @@ struct monster_type {
 	s32b npc_angry;			/* id of the player who attacked him or somebody near him */
 	s32b npc_mark, npc_mark_turn;	/* id of the player who aims at him on purpose */
 	s32b npc_hunter;		/* enemies: id of the player who has hurt him */
+	s32b npc_helped;		/* enemies: how much of the damage was done by guards and fighters */
 	s16b npc_foe;			/* the monster who has hurt him */
 	byte npc_fear;			/* runs away for so many turns */
 	bool npc_victim;		/* was attacked without a reason */
@@ -2638,6 +2639,7 @@ struct wilderness_type {
 	struct dun_level surface;	/* To also use dungeon floor flags LF1/LF2, although not all of those are applicable */
 
 	s32b own;	/* King owning the wild */
+	s32b looted;	/* StarNET: turn when things were last put down here, see planet_sector_gen() */
 
 	/* client-side worldmap-sector-specific weather:
 	   (possible ideas for future: transmit x,y,wid,hgt weather frame

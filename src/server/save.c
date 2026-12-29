@@ -702,8 +702,8 @@ static void wr_party(party_type *party_ptr) {
 }
 
 static void wr_wild(wilderness_type *w_ptr) {
-	/* Reserved for future use */
-	wr_u32b(0);
+	/* Was reserved for future use, so it is 0 in old savegames */
+	wr_s32b(w_ptr->looted);
 	/* level flags */
 	wr_u16b(w_ptr->type);
 	wr_u16b(w_ptr->bled);

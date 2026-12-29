@@ -1817,8 +1817,8 @@ static void rd_house(int n) {
 }
 
 static void rd_wild(wilderness_type *w_ptr) {
-	/* future use */
-	strip_bytes(4);
+	/* Was reserved for future use, so it is 0 in old savegames */
+	rd_s32b(&w_ptr->looted);
 
 	/* terrain type */
 	rd_u16b(&w_ptr->type);

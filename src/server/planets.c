@@ -707,8 +707,8 @@ static bool planet_spot(struct worldpos *wpos, int bit, int *yp, int *xp) {
 
 /* Called by wilderness_gen(). Returns FALSE on Tatooine. */
 bool planet_sector_gen(struct worldpos *wpos) {
-	static s32b looted[PLANET_SIZE][PLANET_SIZE][MAX_WORLDS];
-	int i, n, x, y, w = world_of(wpos->wx, wpos->wy), t, lx, ly;
+	wilderness_type *w_ptr = &wild_info[wpos->wy][wpos->wx];
+	int i, n, x, y, w = world_of(wpos->wx, wpos->wy), t;
 	cave_type **zcave = getcave(wpos);
 
 	if (w == WORLD_TATOOINE) return(FALSE);
@@ -717,7 +717,6 @@ bool planet_sector_gen(struct worldpos *wpos) {
 		for (y = 1; y < MAX_HGT - 1; y++) for (x = 1; x < MAX_WID - 1; x++) zcave[y][x].feat = FEAT_PERM_CLEAR;
 		return(TRUE);
 	}
-	lx = world_lx(wpos); ly = world_ly(wpos);
 
 	planet_build(wpos, 0);
 
@@ -741,9 +740,9 @@ bool planet_sector_gen(struct worldpos *wpos) {
 		planet_place_monster(wpos, y, x);
 	}
 
-	/* Things to find: again after some hours */
-	if (!looted[ly][lx][w] || turn - looted[ly][lx][w] > 6L * HOUR) {
-		looted[ly][lx][w] = turn;
+	/* Things to find: again after some hours. The time is saved, or a restart of the server would bring them back. */
+	if (!w_ptr->looted || turn < w_ptr->looted || turn - w_ptr->looted > 6L * HOUR) {
+		w_ptr->looted = turn;
 		object_level = planet_level(wpos);
 		place_object_restrictor = RESF_NOHIDSM;
 		for (n = 3 + rand_int(w == WORLD_CORUSCANT ? 6 : 3); n; n--) {

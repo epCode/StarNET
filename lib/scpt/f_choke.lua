@@ -18,7 +18,7 @@ FCCHOKE_I = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_grid_bolt(Ind, GF_OLD_DRAIN, args.dir, damroll(get_choke_dam(Ind, FCCHOKE_I)), " chokes you for")
+			fire_grid_bolt(Ind, GF_DISP_LIVING, args.dir, damroll(get_choke_dam(Ind, FCCHOKE_I)), " chokes you for")
 	end,
 	["info"] = 	function()
 			local x, y
@@ -43,7 +43,7 @@ FCCHOKE_II = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_grid_bolt(Ind, GF_OLD_DRAIN, args.dir, damroll(get_choke_dam(Ind, FCCHOKE_II)), " chokes you for")
+			fire_grid_bolt(Ind, GF_DISP_LIVING, args.dir, damroll(get_choke_dam(Ind, FCCHOKE_II)), " chokes you for")
 	end,
 	["info"] = 	function()
 			local x, y

@@ -4592,7 +4592,7 @@ void check_experience(int Ind) {
 	char str[160];
 
 	bool newlv = FALSE, reglv = FALSE;
-	int old_lev, i; //old_max_lev = p_ptr->max_lev;
+	int old_lev, old_plv, i; //old_max_lev = p_ptr->max_lev;
 	//long int i;
 #ifdef LEVEL_GAINING_LIMIT
 	int limit;
@@ -4605,6 +4605,7 @@ void check_experience(int Ind) {
 
 	/* Note current level */
 	old_lev = p_ptr->lev;
+	old_plv = p_ptr->max_plv;
 
 	/* Hack -- lower limit */
 	if (p_ptr->exp < 0) p_ptr->exp = 0;
@@ -5212,7 +5213,8 @@ void check_experience(int Ind) {
 				msg_format(Ind, "\374\377oYou never faced a %s. You will stay a %s, but never become a Master.", jedi ? "Sith" : "Jedi", jedi ? "Jedi" : "Sith");
 			break;
 		}
-		if (old_lev < 20 && p_ptr->lev >= 20) {
+		/* Only the first time: whoever has failed the trial cannot lose levels and try again */
+		if (old_lev < 20 && p_ptr->lev >= 20 && old_plv < 20) {
 			p_ptr->ptrait = jedi ? TRAIT_JEDI_MASTER : TRAIT_SITH_MASTER;
 			if (jedi) msg_print(Ind, "\374\377B*** \377yYou have passed your trial. You are now a Jedi Master! \377B***");
 			else msg_print(Ind, "\374\377r*** \377yYour trial is over. You are now a Sith Master! \377r***");
@@ -11976,7 +11978,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 	/* It is dead now */
 	if (m_ptr->hp < 0) {
 		dun_level *l_ptr = getfloor(&p_ptr->wpos);
-		int xp_factor = 100;
+		int xp_factor = 100, share;
 		bool necro = get_skill(p_ptr, SKILL_NECROMANCY) && !p_ptr->anti_magic && !get_skill(p_ptr, SKILL_ANTIMAGIC);
 #ifdef RACE_DIZ
 		bool lore = FALSE;
@@ -12026,6 +12028,11 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 		}
 #endif
 
+		/* Check if it's cloned unique, ie "someone else's spawn".
+		   Before the experience is worked out, or it would be full every time. */
+		if ((r_ptr->flags1 & RF1_UNIQUE) && p_ptr->r_killed[m_ptr->r_idx] == 1)
+			m_ptr->clone = 90; /* still allow some experience to be gained */
+
 		/* prepare for experience calculation further down */
 		if (m_ptr->level == 0) tmp_exp = r_ptr->mexp;
 		else tmp_exp = r_ptr->mexp * m_ptr->level;
@@ -12059,10 +12066,6 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 #endif
 
 		monster_death_message(Ind, m_idx, dam, note, lore);
-
-		/* Check if it's cloned unique, ie "someone else's spawn" */
-		if ((r_ptr->flags1 & RF1_UNIQUE) && p_ptr->r_killed[m_ptr->r_idx] == 1)
-			m_ptr->clone = 90; /* still allow some experience to be gained */
 
 #ifdef SOLO_REKING
 		/* Generate treasure and give kill credit */
@@ -12126,6 +12129,10 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 		/* factor in clone state */
 		tmp_exp = (tmp_exp * (100 - m_ptr->clone)) / 100;
 
+		/* StarNET: factor in what guards and fighters have done, here and in the upper limits below */
+		share = npc_share(m_idx);
+		tmp_exp = (tmp_exp * share) / 100;
+
 		/* Split experience if in a party */
 		if (p_ptr->party == 0 || p_ptr->ghost) {
 			/* Don't allow cheap support from super-high level characters */
@@ -12161,8 +12168,8 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 				/* Never get too much exp off a monster
 				   due to high level difference,
 				   make exception for low exp boosts like "holy jackal" */
-				if ((new_exp > r_ptr->mexp * 4) && (new_exp > 200)) {
-					new_exp = r_ptr->mexp * 4;
+				if ((new_exp > (s64b)r_ptr->mexp * 4 * share / 100) && (new_exp > 200)) {
+					new_exp = (s64b)r_ptr->mexp * 4 * share / 100;
 					new_exp_frac = 0;
 				}
 
@@ -12193,7 +12200,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 			   Otherwise Nether Realm parties are punished.. */
 			//if (!player_is_king(Ind)) party_gain_exp(Ind, p_ptr->party, tmp_exp);
 			//add 2 extra digits to r_ptr->mexp too by multiplying by 100, to match tmp_exp shift
-			if (!(p_ptr->mode & MODE_PVP)) party_gain_exp(Ind, p_ptr->party, tmp_exp, r_ptr->mexp * 100, m_ptr->henc, m_ptr->henc_top);
+			if (!(p_ptr->mode & MODE_PVP)) party_gain_exp(Ind, p_ptr->party, tmp_exp, (s64b)r_ptr->mexp * share, m_ptr->henc, m_ptr->henc_top);
 		}
 
 
@@ -13505,7 +13512,7 @@ bool target_able(int Ind, int m_idx) {
 		if (m_ptr->status & M_STATUS_FRIENDLY) return(FALSE);
 
 		/* StarNET: Friendly people have to be chosen with the ( key */
-		if (npc_friend(Ind, m_idx) && m_ptr->npc_mark != p_ptr->id) return(FALSE);
+		if (npc_peace(Ind, m_idx) && m_ptr->npc_mark != p_ptr->id) return(FALSE);
 
 		/* Assume okay */
 		return(TRUE);
@@ -14110,7 +14117,7 @@ bool target_set_friendly(int Ind, int dir) {
 		if (npc_last[Ind] > 0 && npc_last[Ind] < m_max && m_list[npc_last[Ind]].r_idx && inarea(&m_list[npc_last[Ind]].wpos, wpos))
 			last_d = distance(y, x, m_list[npc_last[Ind]].fy, m_list[npc_last[Ind]].fx) * 10000 + npc_last[Ind] % 10000;
 		for (i = 1; i < m_max; i++) {
-			if (!m_list[i].r_idx || !inarea(&m_list[i].wpos, wpos) || !p_ptr->mon_vis[i] || !npc_friend(Ind, i)) continue;
+			if (!m_list[i].r_idx || !inarea(&m_list[i].wpos, wpos) || !p_ptr->mon_vis[i] || !npc_peace(Ind, i)) continue;
 			d = distance(y, x, m_list[i].fy, m_list[i].fx);
 			if (d > MAX_RANGE || !projectable(wpos, y, x, m_list[i].fy, m_list[i].fx, MAX_RANGE)) continue;
 			d = d * 10000 + i % 10000;

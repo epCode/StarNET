@@ -4802,7 +4802,7 @@ void do_cmd_tunnel(int Ind, int dir, bool quiet_borer) {
 	/* StarNET: this is how to attack friendly people */
 	y = p_ptr->py + ddy[dir];
 	x = p_ptr->px + ddx[dir];
-	if (in_bounds(y, x) && zcave[y][x].m_idx > 0 && npc_friend(Ind, zcave[y][x].m_idx)) {
+	if (in_bounds(y, x) && zcave[y][x].m_idx > 0 && npc_peace(Ind, zcave[y][x].m_idx)) {
 		p_ptr->energy -= level_speed(&p_ptr->wpos);
 		npc_provoke(Ind, zcave[y][x].m_idx);
 		py_attack(Ind, y, x, TRUE);

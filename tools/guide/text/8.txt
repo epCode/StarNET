@@ -465,13 +465,18 @@ pilots, clerks, beggars.
   nearby. When you walk into him again you change places.
 * Street vendors stand behind stalls and awnings. Walk into one and he shows you what he
   has. Type the number of what you want, or the last number to sell him something. He pays
-  about 40% of what it is worth, on Tatooine not more than 400 credits. He has something
-  else after a while.
+  about 40% of what it is worth, on Tatooine not more than 400 credits. The things that a
+  new character starts with are worth nothing to him, the same as in the stores. He has
+  something else after a while.
 
 # THEY TAKE SIDES
 
 * Bouncers, militiamen, gunslingers, bodyguards and guards fight against enemies next to
-  you. They get no experience for it, and you get none for what they kill.
+  you. You get experience only for your own part of the work: whoever does half of the
+  damage gets half.
+* If one of them lands the last blow, the kill is yours when you have done at least a
+  quarter of the damage. If not, you get nothing, and the enemy drops nothing.
+* Against enemies with a name they only do the first half of the work. The rest is yours.
 * The others run away when somebody draws a weapon.
 
 # WHEN YOU ATTACK THEM
@@ -515,7 +520,8 @@ out for your credits.
   the most beginners.
 * Bosses: they flicker in all colors, have a name, and exist only once. If you beat one, he
   is gone for you. For a Crime Lord they come back after a while, except Fett, the
-  henchmen and the masters.
+  henchmen and the masters. If you kill him once more because another player met him, you
+  get a tenth of the experience, and he drops nothing.
 
 # WHO IS WHERE
 

@@ -598,10 +598,15 @@ Three gangs fight for the city: the Pykes (Level 1313), Black Sun (The Works)
 and Crimson Dawn (Uscru District). You can join one of them. Then its people
 leave you alone, its stores are 20% cheaper, and it has three jobs for you.
 The last one ends with a legendary item. The other two gangs will ambush you
-in the streets, and their stores ask 25% more.
+in the streets, and their stores ask 25% more. No discount makes a thing
+cheaper than what the best store would pay you for it.
 
-Leaving a gang costs 100,000 credits. If you kill people of your own gang in
-the streets, they throw you out for free.
+You never hit the people of your own gang by accident, and they step aside
+when you walk into them. If you want to attack one, press + and a direction.
+
+Leaving a gang costs 100,000 credits. If you kill people of your own gang,
+in the streets or in a dungeon, they throw you out for free. But then the next
+gang wants 100,000 credits before it takes you, also if it is the same one.
 
 - The Pykes
     * Red rings: Kill 8 Crimson Dawn enforcers. Reward: 120,000 credits.

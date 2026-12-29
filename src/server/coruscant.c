@@ -124,6 +124,7 @@ static cptr district_name(int type) {
 
 static cptr gang_names[4] = {"nobody", "the Pyke Syndicate", "Black Sun", "Crimson Dawn"};
 
+#define GANG_FEE	100000	/* to leave a gang, and to join one after you have killed your own people */
 static int gang_of(int r_idx) {
 	cptr name;
 
@@ -779,6 +780,11 @@ static void gang_talk(int Ind, int st) {
 	text(Ind, 4, TERM_YELLOW, format("So you want to join %s?", gang_names[g]));
 	text(Ind, 6, TERM_WHITE, "Then our people leave you alone, and our stores are 20% cheaper for you. We also have work for you, and the last job pays very well.");
 	text(Ind, 9, TERM_WHITE, "But the other two gangs will hunt you, and their stores will be 25% more expensive.");
+	if (PD(PD_GANG_OUT)) {
+		text(Ind, 11, TERM_ORANGE, format("\"I hear you kill your own people. Then it costs %d credits first.\"", GANG_FEE));
+		Send_request_cfr(Ind, RID_GANG_JOIN, format("Do you pay %d credits to join %s?", GANG_FEE, gang_names[g]), 0);
+		return;
+	}
 	Send_request_cfr(Ind, RID_GANG_JOIN, format("Do you want to join %s?", gang_names[g]), 0);
 }
 
@@ -908,13 +914,20 @@ void coruscant_confirm(int Ind, int id, bool yes) {
 	case RID_GANG_JOIN:
 		g = st == STORE_PYKE ? 1 : st == STORE_BLACK_SUN_DEN ? 2 : st == STORE_DAWN ? 3 : 0;
 		if (!g || PD(PD_GANG)) return;
+		if (PD(PD_GANG_OUT)) {
+			if (p_ptr->au < GANG_FEE) { msg_print(Ind, "\"Come back when you have the money.\""); return; }
+			p_ptr->au -= GANG_FEE;
+			p_ptr->redraw |= PR_GOLD;
+			PD(PD_GANG_OUT) = 0;
+			Send_gold(Ind, p_ptr->au, p_ptr->balance);
+		}
 		PD(PD_GANG) = g;
 		msg_format(Ind, "\377UYou are now a member of %s.", gang_names[g]);
 		break;
 	case RID_GANG_LEAVE:
 		if (!PD(PD_GANG)) return;
-		if (p_ptr->au < 100000) { msg_print(Ind, "\"You cannot even afford to leave.\""); return; }
-		p_ptr->au -= 100000;
+		if (p_ptr->au < GANG_FEE) { msg_print(Ind, "\"You cannot even afford to leave.\""); return; }
+		p_ptr->au -= GANG_FEE;
 		p_ptr->redraw |= PR_GOLD;
 		msg_format(Ind, "\377oYou have left %s.", gang_names[PD(PD_GANG)]);
 		PD(PD_GANG) = 0;
@@ -1004,12 +1017,13 @@ void planet_kill(int Ind, int r_idx) {
 			cool_down(Ind);
 			add_heat(Ind, 1 + r_info[r_idx].level / 40);
 		}
-		/* Nobody kills his own people for free */
-		if ((g = gang_of(r_idx)) && g == PD(PD_GANG)) {
-			msg_format(Ind, "\377r%s does not forgive that. You are out!", gang_names[g]);
-			PD(PD_GANG) = 0;
-			if (PD(PD_JOB) && jobs[PD(PD_JOB) - 1].gang) PD(PD_JOB) = PD(PD_JOB_STAGE) = 0;
-		}
+	}
+	/* Nobody kills his own people for free, also not where nobody sees it: they never shoot back */
+	if ((g = gang_of(r_idx)) && g == PD(PD_GANG)) {
+		msg_format(Ind, "\377r%s does not forgive that. You are out!", gang_names[g]);
+		PD(PD_GANG) = 0;
+		PD(PD_GANG_OUT) = 1;
+		if (PD(PD_JOB) && jobs[PD(PD_JOB) - 1].gang) PD(PD_JOB) = PD(PD_JOB_STAGE) = 0;
 	}
 }
 

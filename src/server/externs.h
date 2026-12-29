@@ -3052,6 +3052,7 @@ extern bool planet_sought(int Ind, int r_idx);
 extern bool npc_spared(int Ind, int m_idx);
 extern void npc_provoke(int Ind, int m_idx);
 extern void npc_hurt(int Ind, int m_idx, bool dead);
+extern int npc_share(int m_idx);
 extern void npc_process_player(int Ind);
 extern bool npc_bump(int Ind, int m_idx);
 extern bool npc_act(int m_idx);

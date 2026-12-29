@@ -1725,8 +1725,9 @@ up to 12 characters. Nothing expires, even if you do not play for years.
 A Jedi who kills a Sith before reaching level 20 becomes a Jedi Master at
 level 20. A Sith who kills a Jedi before level 20 becomes a Sith Master. If
 you reach level 20 without it, you stay what you are for the rest of your
-life. Masters are a bit stronger in the Force, and there are holocrons that
-only Masters can learn from.
+life, also if you lose levels and reach level 20 again. Masters are a bit
+stronger in the Force, and there are holocrons that only Masters can learn
+from.
 
 Look for them on dungeon levels 12 to 20: the Sith acolyte (for a Jedi) and
 the fugitive Jedi (for a Sith). They only show up for those who need them.
@@ -6216,13 +6217,20 @@ TALKING AND TRADING
   * Street vendors stand behind stalls and awnings. Walk into one and he shows
     you what he has. Type the number of what you want, or the last number to
     sell him something. He pays about 40% of what it is worth, on Tatooine not
-    more than 400 credits. He has something else after a while.
+    more than 400 credits. The things that a new character starts with are
+    worth nothing to him, the same as in the stores. He has something else
+    after a while.
 
 THEY TAKE SIDES
 
   * Bouncers, militiamen, gunslingers, bodyguards and guards fight against
-    enemies next to you. They get no experience for it, and you get none for
-    what they kill.
+    enemies next to you. You get experience only for your own part of the work:
+    whoever does half of the damage gets half.
+  * If one of them lands the last blow, the kill is yours when you have done at
+    least a quarter of the damage. If not, you get nothing, and the enemy drops
+    nothing.
+  * Against enemies with a name they only do the first half of the work. The
+    rest is yours.
   * The others run away when somebody draws a weapon.
 
 WHEN YOU ATTACK THEM
@@ -6273,7 +6281,9 @@ KINDS
     who use many kinds of charges kill the most beginners.
   * Bosses: they flicker in all colors, have a name, and exist only once. If
     you beat one, he is gone for you. For a Crime Lord they come back after a
-    while, except Fett, the henchmen and the masters.
+    while, except Fett, the henchmen and the masters. If you kill him once more
+    because another player met him, you get a tenth of the experience, and he
+    drops nothing.
 
 WHO IS WHERE
 
@@ -7490,10 +7500,15 @@ Three gangs fight for the city: the Pykes (Level 1313), Black Sun (The Works)
 and Crimson Dawn (Uscru District). You can join one of them. Then its people
 leave you alone, its stores are 20% cheaper, and it has three jobs for you.
 The last one ends with a legendary item. The other two gangs will ambush you
-in the streets, and their stores ask 25% more.
+in the streets, and their stores ask 25% more. No discount makes a thing
+cheaper than what the best store would pay you for it.
 
-Leaving a gang costs 100,000 credits. If you kill people of your own gang in
-the streets, they throw you out for free.
+You never hit the people of your own gang by accident, and they step aside
+when you walk into them. If you want to attack one, press + and a direction.
+
+Leaving a gang costs 100,000 credits. If you kill people of your own gang,
+in the streets or in a dungeon, they throw you out for free. But then the next
+gang wants 100,000 credits before it takes you, also if it is the same one.
 
 - The Pykes
     * Red rings: Kill 8 Crimson Dawn enforcers. Reward: 120,000 credits.

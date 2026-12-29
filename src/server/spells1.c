@@ -7508,7 +7508,8 @@ static bool project_m(int Ind, int who, int y_origin, int x_origin, int r, struc
 			obvious = FALSE;
 			no_dam = TRUE;
 		}
-		if (!quiet) p_ptr->ret_dam = dam;
+		/* No life to drain here: nothing to heal from either */
+		if (!quiet) p_ptr->ret_dam = no_dam ? 0 : dam;
 		break;
 
 	case GF_ANNIHILATION:

@@ -20,6 +20,7 @@
  *   npc_bump(Ind, m_idx)	a player walks into him
  *   npc_provoke(Ind, m_idx)	a player wants to attack him
  *   npc_hurt(Ind, m_idx, dead)	a player has hurt or killed him
+ *   npc_share(m_idx)		how much of a kill is the player's own work, in percent
  *   npc_forgive(Ind)	the player has died: everything is forgotten
  *   npc_populate(wpos)	fill a town of Tatooine or its surroundings with people
  *
@@ -646,12 +647,12 @@ bool npc_peace(int Ind, int m_idx) {
 	return(gang_peace(Players[Ind], m_list[m_idx].r_idx) || npc_friend(Ind, m_idx));
 }
 
-/* Friends duck when you shoot, unless you really aim at them */
+/* Friends and your own gang duck when you shoot, unless you really aim at them */
 bool npc_spared(int Ind, int m_idx) {
 	monster_type *m_ptr = &m_list[m_idx];
 	player_type *p_ptr = Players[Ind];
 
-	if (!npc_friend(Ind, m_idx)) return(FALSE);
+	if (!npc_peace(Ind, m_idx)) return(FALSE);
 	if (m_ptr->npc_mark != p_ptr->id) return(TRUE);
 	return(p_ptr->target_who != m_idx && turn - m_ptr->npc_mark_turn > cfg.fps * 2);
 }
@@ -660,7 +661,7 @@ bool npc_spared(int Ind, int m_idx) {
 void npc_provoke(int Ind, int m_idx) {
 	monster_type *m_ptr = &m_list[m_idx];
 
-	if (!npc_friend(Ind, m_idx)) return;
+	if (!npc_peace(Ind, m_idx)) return;
 	m_ptr->npc_mark = Players[Ind]->id;
 	m_ptr->npc_mark_turn = turn;
 }
@@ -855,7 +856,7 @@ static bool npc_has_gun(int r_idx) {
 static void npc_damage(int m_idx, int t_idx, int dam) {
 	monster_type *t_ptr = &m_list[t_idx];
 	monster_race *r_ptr = race_inf(t_ptr);
-	int i;
+	int i, mine;
 	bool fear = FALSE;
 	char m_name[MNAME_LEN], t_name[MNAME_LEN];
 
@@ -863,14 +864,22 @@ static void npc_damage(int m_idx, int t_idx, int dam) {
 	t_ptr->npc_foe = m_idx;
 	if (r_ptr->flags7 & RF7_NO_DEATH) return;
 
+	/* Named enemies are a job for players: the others only do the first half of the work */
+	if (r_ptr->flags1 & RF1_UNIQUE) dam = MAX(0, MIN(dam, t_ptr->hp - t_ptr->maxhp / 2));
+
+	/* What the players have done so far */
+	mine = MAX(0, t_ptr->maxhp - t_ptr->hp - t_ptr->npc_helped);
+	/* They count only what they have really done, see npc_share() */
+	t_ptr->npc_helped = MIN(t_ptr->maxhp, t_ptr->npc_helped + MIN(dam, t_ptr->hp));
+
 	if (t_ptr->hp - dam >= 0 || (r_ptr->flags1 & RF1_UNIQUE)) {
-		t_ptr->hp = MAX(1, t_ptr->hp - dam);
+		t_ptr->hp -= dam;
 		update_health(t_idx);
 		return;
 	}
 
-	/* A player who has already fought against him gets the credit */
-	for (i = 1; i <= NumPlayers; i++) {
+	/* A player who has done at least a quarter of the work gets the credit */
+	if (mine >= t_ptr->maxhp / 4) for (i = 1; i <= NumPlayers; i++) {
 		if (Players[i]->conn == NOT_CONNECTED || Players[i]->id != t_ptr->npc_hunter) continue;
 		if (!inarea(&Players[i]->wpos, &t_ptr->wpos) || distance(Players[i]->py, Players[i]->px, t_ptr->fy, t_ptr->fx) > MAX_RANGE) continue;
 		mon_take_hit(i, t_idx, dam, &fear, " dies");
@@ -884,8 +893,16 @@ static void npc_damage(int m_idx, int t_idx, int dam) {
 		monster_desc(i, t_name, t_idx, 0);
 		msg_format(i, "\377y%^s kills %s.", m_name, t_name);
 	}
-	monster_death_mon(m_idx, t_idx);
+	/* Nothing to pick up for those who only watch */
 	delete_monster_idx(t_idx, TRUE);
+}
+
+/* Percentage of the experience that is left for the player if guards and fighters have helped */
+int npc_share(int m_idx) {
+	monster_type *m_ptr = &m_list[m_idx];
+
+	if (m_ptr->npc_helped <= 0 || m_ptr->maxhp <= 0) return(100);
+	return(MAX(10, 100 - (int)((s64b)m_ptr->npc_helped * 100 / m_ptr->maxhp)));
 }
 
 /* Shoot or hit. Returns FALSE if he can do neither from here. */
@@ -1200,11 +1217,18 @@ void npc_trade(int Ind, int num) {
 	WIPE(o_ptr, object_type);
 }
 
+/* One piece of a stack, with only its own part of the charges */
+static void npc_one_of(object_type *one_ptr, object_type *o_ptr) {
+	*one_ptr = *o_ptr;
+	if (is_magic_device(o_ptr->tval) || o_ptr->tval == TV_SHOT) divide_charged_item(one_ptr, o_ptr, 1);
+	one_ptr->number = 1;
+}
+
 /* He looks at something that the player wants to sell */
 void npc_look_at(int Ind, int item) {
 	player_type *p_ptr = Players[Ind];
 	int m_idx = npc_by_id(Ind, partner[Ind]);
-	object_type *o_ptr, forge;
+	object_type *o_ptr, forge, rest;
 	s64b v;
 	char o_name[ONAME_LEN];
 
@@ -1216,8 +1240,10 @@ void npc_look_at(int Ind, int item) {
 		npc_say(Ind, m_idx, "That is nothing for the street. Keep it.");
 		return;
 	}
-	forge = *o_ptr;
-	forge.number = 1;
+	/* The stores do not take what new characters get for free either */
+	if (o_ptr->mode & MODE_STARTER_ITEM) { npc_say(Ind, m_idx, "Beginner's gear? Worthless. Next!"); return; }
+	rest = *o_ptr;
+	npc_one_of(&forge, &rest);
 	v = object_value(Ind, &forge) * 2 / 5;
 	/* They carry only so much money */
 	v = MIN(v, world_at(&p_ptr->wpos) == WORLD_TATOOINE ? 400 : 12000);
@@ -1231,15 +1257,17 @@ void npc_look_at(int Ind, int item) {
 void npc_sell(int Ind, bool yes) {
 	player_type *p_ptr = Players[Ind];
 	int m_idx = npc_by_id(Ind, partner[Ind]), item = sale_item[Ind];
-	object_type *o_ptr, forge;
+	object_type *o_ptr, forge, rest;
 
 	if (!yes || !m_idx || item < 0 || item >= INVEN_PACK || !sale_price[Ind]) return;
 	o_ptr = &p_ptr->inventory[item];
 	/* Is it still the same thing? */
-	if (!o_ptr->k_idx) return;
-	forge = *o_ptr;
-	forge.number = 1;
+	if (!o_ptr->k_idx || (o_ptr->mode & MODE_STARTER_ITEM)) return;
+	rest = *o_ptr;
+	npc_one_of(&forge, &rest);
 	if (MIN(object_value(Ind, &forge) * 2 / 5, world_at(&p_ptr->wpos) == WORLD_TATOOINE ? 400 : 12000) != sale_price[Ind]) return;
+	/* The charges of the others stay here */
+	*o_ptr = rest;
 	inven_item_increase(Ind, item, -1);
 	inven_item_describe(Ind, item);
 	inven_item_optimize(Ind, item);
@@ -1266,15 +1294,16 @@ bool npc_bump(int Ind, int m_idx) {
 	monster_type *m_ptr = &m_list[m_idx];
 	npc_kind *n_ptr = npc_get(m_ptr->r_idx);
 	cave_type **zcave;
-	bool again;
+	bool again, gang = gang_peace(p_ptr, m_ptr->r_idx);
 	int oy, ox;
 
-	if (!n_ptr || !npc_friend(Ind, m_idx)) return(FALSE);
+	if (!gang && (!n_ptr || !npc_friend(Ind, m_idx))) return(FALSE);
 
-	again = m_ptr->npc_talker == p_ptr->id && turn - m_ptr->npc_talk < cfg.fps * NPC_WALK_AGAIN && turn >= m_ptr->npc_talk;
+	/* The people of your own gang do not talk, they step aside */
+	again = gang || (m_ptr->npc_talker == p_ptr->id && turn - m_ptr->npc_talk < cfg.fps * NPC_WALK_AGAIN && turn >= m_ptr->npc_talk);
 
 	/* Squeeze past, right away if in a hurry */
-	if ((p_ptr->running || (again && n_ptr->role != NPC_VENDOR)) && !(m_ptr->extra3 & NPC_POSTED) && (zcave = getcave(&p_ptr->wpos)) && !p_ptr->confused) {
+	if ((p_ptr->running || (again && (gang || n_ptr->role != NPC_VENDOR))) && !(m_ptr->extra3 & NPC_POSTED) && (zcave = getcave(&p_ptr->wpos)) && !p_ptr->confused) {
 		oy = p_ptr->py; ox = p_ptr->px;
 		store_exit(Ind);
 		p_ptr->py = m_ptr->fy; p_ptr->px = m_ptr->fx;
@@ -1291,6 +1320,7 @@ bool npc_bump(int Ind, int m_idx) {
 		handle_stuff(Ind);
 		return(TRUE);
 	}
+	if (gang) return(TRUE);
 	disturb(Ind, 1, 0);
 	if (again && turn - m_ptr->npc_talk < cfg.fps) return(TRUE); /* the key is held down */
 
@@ -1310,6 +1340,7 @@ bool npc_bump(int Ind, int m_idx) {
 cptr npc_mood(int Ind, int m_idx) {
 	int role = npc_role(m_list[m_idx].r_idx);
 
+	if (gang_peace(Players[Ind], m_list[m_idx].r_idx)) return("friendly");
 	if (role <= NPC_ENEMY || m_list[m_idx].wpos.wz) return(NULL);
 	if (!npc_friend(Ind, m_idx)) return(NULL);
 	if (m_list[m_idx].npc_fear) return("frightened");

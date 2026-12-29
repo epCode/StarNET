@@ -273,7 +273,7 @@ s64b price_item(int Ind, object_type *o_ptr, int greed, bool flip) {
 	owner_type *ot_ptr;
 	store_type *st_ptr;
 	int i, factor, adjust;
-	s64b price;
+	s64b price, value;
 
 	i = gettown(Ind);
 	/* hack: non-town stores (ie dungeon, but could also be wild) are borrowed from town #0 - C. Blue */
@@ -296,6 +296,7 @@ s64b price_item(int Ind, object_type *o_ptr, int greed, bool flip) {
 
 	/* Worthless items */
 	if (price <= 0) return(0L);
+	value = price;
 
 	/* StarNET: gangs look after their own people */
 	if (!flip) price = price * gang_price(p_ptr, st_ptr->st_idx) / 100;
@@ -401,6 +402,12 @@ msg_format(Ind, "0: %d, 10: %d, 20: %d, 30: %d, 40: %d", (price * adjust + 0L) /
 #else /* more easy-going for ammo, for races that are hated by most shopkeepers -> rounding resulting in double cost is too much */
 	price = (price * adjust + 30L) / 100L;
 #endif
+
+	/* StarNET: No discount makes anything cheaper than what the best store pays for it */
+	if (!flip) {
+		value = (value * (100 - STORE_BENEFIT + 1) + 99L) / 100L;
+		if (price < value) price = value;
+	}
 
 	/* Note -- Never become "free" */
 	if (price <= 0L) return(1L);
