@@ -2406,9 +2406,9 @@
 #define BLASTER_VOLT_BONUS	2	/* Voltage (damage multiplier) from 'extra might' */
 #define BLASTER_GEAR_DAM	4	/* One n-th of the damage bonus of cuffs, gloves etc. is added to each bolt */
 #define BLASTER_MAX_PLUS	6	/* Ordinary blasters cannot be upgraded beyond this. Excellent and special ones can. */
-#define BLASTER_NOISE_PISTOL	5	/* A shot can wake up enemies who are this close to you... */
-#define BLASTER_NOISE_RIFLE	7
-#define BLASTER_NOISE_HEAVY	9	/* ...and half as close if there is a wall in between */
+#define BLASTER_NOISE_PISTOL	8	/* A shot can wake up enemies who are this close to you... */
+#define BLASTER_NOISE_RIFLE	10
+#define BLASTER_NOISE_HEAVY	12	/* ...and half as close if there is a wall in between */
 #define BLASTER_SHEET_DIST	6	/* The character sheet shows your chance to hit from this far away */
 #define BLASTER_MIN_HIT		5	/* The worst and the best chance to hit, in percent */
 #define BLASTER_MAX_HIT		100

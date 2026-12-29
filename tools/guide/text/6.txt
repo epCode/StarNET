@@ -146,8 +146,8 @@ gear together.
 ## Noise of blasters
 
 Blasters are loud. Each shot can wake up enemies who sleep near you: with a pistol those
-who are up to 5 squares away from you, with a rifle 7, with a heavy blaster or the rocket
-launcher 9. Next to you everybody wakes up. The further away they are, the more likely they
+who are up to 8 squares away from you, with a rifle 10, with a heavy blaster or the rocket
+launcher 12. Next to you everybody wakes up. The further away they are, the more likely they
 sleep on. If there is a wall in between, they only hear half as far.
 
 What counts is the distance to you, not to your target. So from far away you can still shoot
