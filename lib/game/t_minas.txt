@@ -1,107 +1,117 @@
 # Mos Eisley
-
-# File: t_minas.txt
+#
+# Drawn by tools/towns/make.py: change it there, not here.
 
 %:t_pref.txt
 
-F:Z:63:3
-
-F:a:74:3:0:0:0:0:0:0:13
-
-F:b:74:3:0:0:0:0:0:0:14
-
-F:d:74:3:0:0:0:0:0:0:15
-
-F:e:74:3:0:0:0:0:0:0:11
-
-F:f:74:3:0:0:0:0:0:0:16
-
-F:g:74:3:0:0:0:0:0:0:17
-
-F:h:74:3:0:0:0:0:0:0:18
-
-F:i:74:3:0:0:0:0:0:0:19
-
-F:j:74:3:0:0:0:0:0:0:20
-
-F:k:74:3:0:0:0:0:0:0:21
-
-F:l:74:3:0:0:0:0:0:0:22
-
-F:B:75:3:0:0:0:0:0:0:5
-
-F:m:74:3:0:0:0:0:0:0:56
-
-F:v:74:3:0:0:0:0:0:0:48
-
-F:+:231:3
+F:>:7:3:0:0:0:0:0:0:3
+F:O:200:3
+F:w:125:3
+F:r:207:3
+F:_:304:3
+F:,:88:3
+F:-:91:3
+F:;:316:3
+F:Q:301:3
+F:K:320:3
+F:D:32:3
+F:o:287:3
+F:X:190:3
+F:t:139:3
+F:U:191:3
+F:S:194:3
+F:c:195:3
+F:a:74:3:0:0:0:0:0:0:16
+F:b:74:3:0:0:0:0:0:0:11
+F:d:74:3:0:0:0:0:0:0:17
+F:e:74:3:0:0:0:0:0:0:20
+F:f:74:3:0:0:0:0:0:0:22
+F:h:74:3:0:0:0:0:0:0:14
+F:q:134:4194323
+F:V:198:3
+F:T:98:3
+F:j:74:3:0:0:0:0:0:0:21
 F:P:232:3
+F:~:145:3
+F:+:231:3
+F:A:315:3
+F:=:302:3
+F:k:74:3:0:0:0:0:0:0:56
+F:l:74:3:0:0:0:0:0:0:48
+F:(:120:3
+F:[:116:3
+F:m:74:3:0:0:0:0:0:0:13
+F:u:74:3:0:0:0:0:0:0:81
+F:]:117:3
+F:v:74:3:0:0:0:0:0:0:18
+F:y:74:3:0:0:0:0:0:0:15
+F:z:74:3:0:0:0:0:0:0:19
 
-# Docking Bay 94
-F:n:74:3:0:0:0:0:0:0:81
 D:&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-D:&^^########------------------                                                                     @@@@@@@                   @@@@@@@@@                                                                &
-D:&^^^------############----------             ^                                                   @@VVVVV@@                 @@VVVVVVV@@@@@@@                                       ,,,                &
-D:&^^^----------###----#######-------         ^^^^^                                                @VVVVVVV@@@@@            @@VV@@@@@@VVVVVV@@@@                                   ,,                  &
-D:&^^----ssss-----###--------####------        ^^^^^^                                              @VVVVVV@@VVV@@@          @VV@@    @@@@@@VVVV@@                                 ,,                   &
-D:&^^^---ScSS-------###--#ssss--###-------      ^^^^^^^^                                           @@VVVVVVVV@VVV@@@@@@@@ @@@V@@          @@@@VV@@@@                              ,                    &
-D:&^^----ssss----OO---##--#ScSS---####------     ^^^^^^^^                                           @@V@V,@@@@@@VVVVVVVV@@@VVV@              @@VVVV@@                            ,,                    &
-D:&^^----##a#-----OOO--##--#sssss----###------    ^^^^^^^^                                           @@@@@     @@@@@@@@VVVVV@@@               @@@@VV@@@                        ,,,                     &
-D:&^ ---------------OO--###-#m#7#------###-----   ^^^^^^^^^^                                                           @VVV@@                    @@VVV@@                       ,O,                     &
-D:&^ ScSSSS-----ss---OO---##-----OOOOO---###----   ^^^^^^^^^^^                                                          @@@                       @@VVV@@                      OO                      &
-D:&^^ssssss----Ssss---OOO--##---OOOOOOOO---##----   ^l^^^^^^^                                                                                     @@VVV@                      OO                       &
-D:&^ ####9#---sscSss---OOO--##-OOOOOOOOOOO--##----    ^^^^^                                                                                      @@VVV@@                     OO                        &
-D:&^^^-------##sssSss---OOO--#OOO--s--OOOOO--###---                                                                              @@@@@@@@@@     @@VVV@@                     OO                         &
-D:&^^^######---##ssh--s--OOO-OOO--ScS--OOOOO---##---                                                                            @@VVVVVVVV@@@@@@@V@@@@                     OO                          &
-D:&^^^^----###---##--ssS--OOOOO#--ssss--OOOOOO--##---                                                                           @VVVVVVVVVVVV@@VV@@      OOO              OO                           &
-D:&^^--------###----ssSs#--OOO-##-#####--OOOOOO--##---            ----                                                          @VVVV@@@@VVVVVVV@@      OOOOO         OOOOO                            &
-D:&^ ----------##--#scsi--OOOO--#---------OOOOOO--#------       --------                                                       @@VVV@@  @@VVV@@@@       OO  OO       OO                                &
-D:&^^-----------###-#s#--OOOOOO-##-#sssss--OOOOOO,#####---     -----------                                                    @@VVV@@    @@@@@         OO-   OOOOOOOOO                                 &
-D:&^^-------------##-#--OOO-OOO--#--ssssss--OOOOO,,,,,#----  ---ssssssss---                                                   @VVV@@                 -OO                                               &
-D:&^^--------------#---OOO-c-OOO-##-#SScSS--OOOOOO,##,#---------ssssssss----                                                  @VV@@                --OO-                                               &
-D:&^^^--#----------##-OOO-sssOOO--#--ssssss-OOOOOO--#,#####-----SScSSSSS-----                                                @@VV@                --OO-                                                &
-D:&^^^--#-----------#OOO-#####OOO-##-ssssss--OOOOOO-#,,######---ssssssss--O---                                              @@VVV@                -OO--                                                &
-D:&^^--###----------OOO-------OOO--#-####2#--OOOOOO-##,#k#,,##--ssssssss--O----                                             @VVV@@               --O--                                                 &
-D:&^^^-###---------OOO#--SSScS-OOO-#---------OOOOO---#,,,,,,,#--********--O-----                                           @@VV@@               --OO-                                                  &
-D:&^^-#####-------OOO-#--sssss-OOO-#--ssss--OOOOO--T-#,-----,#--####d###--O------                                          @VVV@               --OO--                                                  &
-D:&^^#######------OOO-##-###j#-OOO-##-ssss--OOOOO-tT-#------,#-------,,,,,O------  #######                                @@VV@@              --OO--                                                   &
-D:&^^^########----OOO--#-------OOO--#-ScSS--OOOOO-TT-#-----,,#------------O------- #######                                @VVV@@             --OO--                                                    &
-D:&^^############-OOO--##-ScSSS-OOO-#-ssss--OOOOO--T-#----,,##---ssssssss-O--------###n###                               @@VV@@             --OOO--                                                    &
-D:&^^^#########---OOO---#-sssss-OOO-#-ssss--OOOOOO---#,,,,,##----SSSSScSS-O---------                                   @@@VVV@             --OOO--                                                     &
-D:&^^#####B###----OOO---#-###6#-OOO-#-##g#---OOOOOO--#######-----ssssssss-O----------                                  @VVVV@@           ---OOO--                                                      &
-D:&^^^#######-----OOO---#-------OOO-#---------OOOOOOOOOOOOOOOOO--###e####-O-----------                                @@VVV@@         ------OO--                                                       &
-D:&^^#######bOOOOOOOO-^^^^^^^^^^MMM^^^^^^^^^^^^OOOOOOOOOOOOOOOOOOOOOOOOOOOO-----------                              @@@VVV@@         ---OOOOOO--                                                       &
-D:&^^#######bOOOOOOO############III############^OOOOOOOOOOOOOOOOOOOOOOOOOOOOO---------                             @@VVVV@@         ---OOOOOO--                                                        &
-D:&^ #######bOOOOOOO############III############^OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO---------                            @VVVV@@        ----OOOOOO----                                                       &
-D:&^ #######bOOOOOOOO-^^^^^^^^^^MMM^^^^^^^^^^^^OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO-------                            @VVV@@      ------OOOO------                                                        &
-D:&^^^######Z-----OOO---#-sSss--OOO-#---------OOOOOOOOOOOOOOOOO-----------OOOOOOO------                 ---------##@VVV@## --------OOOOO-----                                                          &
-D:&^^#########----OOO---#-sSss--OOO-#-sssss--OOOOOO--#######--------sssss-O-OOOOO-----                 --OOOO-----#######--------OOOOOO-----                                                           &
-D:&^^##########---OOO---#-scss--OOO-#-SScSS-OOOOOO---##PP####-------SScSS-O-OOOOO----                 --OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO-----                                                            &
-D:&^^############-OOO--##-sSss--OOO-#-sssss-OOOOO--t-##PP+,,##------sssss-O--OOOOO---                --OOOOOOOOOOOOOOOOOOOOOOOOOOOOOO-----                                                             &
-D:&^^#########----OOO--#--####-OOO--#-sssss-OOOOO-TT-#####-,,#------sssss-O---OOOO---               --OOOOO-OOOOOOOOOOOOOOOOOOOOOOO-------                                                             &
-D:&^^#######------OOO-##-------OOO-##-###3#-OOOOO-Tt-##4#---,#------#####-O---OOOOO---             --OOOO---------#######---------------                                                               &
-D:&^^-#####-------OOO-#--Ssss--OOO-#--------OOOOO--T-#,-----,#------------O----OOOO----           --OOOO---------##@VVV@##-----------                                                                  &
-D:&^^^-###---------OOO#-#scss--OOO-#-ssssss--OOOOO---#,----,,#----ssssss--O-----OOOO----        ---OOOO---         @VVV@@                                                                              &
-D:&^^--###----------OOO--#sSs-OOO--#-ScSSSS--OOOOOO-##,-,,,,##----SScSSS--O------OOOO----      --OOOOO----         @VVV@@                                                                              &
-D:&^^---#-----------#OOO--###-OOO-##-ssssss--OOOOOO-#,,,,####-----ssssss--O-------OOOO----    --OOOOO----          @VVVV@                                                                              &
-D:&^^^--#----------##-OOO----OOO--#--###5##-OOOOOO--#,#####-------####1#--O--------OOOO--------OOOOO----           @@VVV@@@                                                 @@@@                       &
-D:&^^^-------------#---OOO---OOO-##---------OOOOOO,##,#-------------------O---------OOOO----OOOOOO-----             @@VVVV@@@                                             @@@@@@v                      &
-D:&^^-------------##----OOO-OOO--#--ss------OOOOO,,,,,#-------------------O----------OOOOOOOOOOO-----                @@@VVVV@@                                      @@@@@@@@@V@@@                      &
-D:&^^^----------###--ss--OOOOOO-##-ssSs----OOOOOO,#####---------sssssss---O------- ---OOOOOOOOO---                     @@VVVV@@                    @@@@@          @@@@@@@@>@@@@                        &
-D:&^^^---------##---ssSs--OOOO--#--sscs#--OOOOOO--#------ ------SqqqqqS--OO-----    ---OOOOO-----                       @@VVVV@@@                @@@VVV@@@        @@@V@@@@@@@@                         &
-D:&^^--------###---sscss#--OOO-##-ssSs#--OOOOOO--##-----    ----SqqqqqS--O-----      -----------                         @@@VVVV@@@@@         @@@@VVVVVVV@@   @@@@@V@@V@@@V@@                          &
-D:&^^------###-----#Sss#--OOOOO#--sSsf--OOOOOO--##-----      ---sqqqqqs--O----        -------                              @@@VVVVVV@@@@@@@@@@@VVVVV@@@VVV@@@@@VVVV@@@@ @@@@                           &
-D:&^^^######---ss---#s#--OOO-OOO--Ss#--OOOOO---##-----        --####8##-OO----                                               @@VVVVVVVVVVVVVVVVV@@@@@ @@@VVVVVVV@@@@                                   &
-D:&^^^-------ssssS---#--OOO--#OOO--#--OOOOO--###-----          ---------O----                                                 @@@@@@@@@@@@@@@@@@@       @@@@@@@@@                                      &
-D:&^^-sssss-#ssscss----OOO--##-OOO---OOOOO--##------            ------OOO---                                                                                                                           &
-D:&^^-SSScS--#sSsss#--OOO--##---OOOOOOOO---##------               ----O----                                                                                                                            &
-D:&^^-sssss---#ss##--OO---##--X--OOOOO---###------                ---O---                                                                                                                              &
-D:&^^^#####----##---OO--###--XXX-OOO---###------                    ---                                                                                                                                &
-D:&^^^------------OOO--##---XXX#-----###-----                                                                                                                                                          &
-D:&^^--SScSS-----OO---##--XX###---####-----                                                                                                                                                            &
-D:&^^^-sssss--------###--###----###------                                                                                                                                                              &
-D:&^^--#####------###--------####------                                                                                                                                                                &
-D:&^^^----------###----#######------                                                                                                                                                                   &
-D:&^^^------############----------                                                                                                                                                                     &
-D:&^^########-----------------                                                                                                                                                                         &
+D:&                                                                       OOOOO                                                                                                                        &
+D:&                                                                       OOOOO                                           wwwww                                                                        &
+D:&          wwwwwww             wwwwwww                                  OOOOO                  wwwwwww               wwwwrrrwwww               wwwwwww                       wwwwwww        wwwwwww  &
+D:&       wwwrrrrrrrwww         ww_,,,,ww        wwwwwww                  OOOOO                 ww_,,,,ww            wwwrrr---rrrwww          wwwrrrrrrrwww                 wwwrrrrrrrwww    ww_,,,,ww &
+D:&      wwrr;;-;--;rrww       ww,,,,,,,ww      ww_,,,,ww                 OOOOO                ww,,,,,,,ww          wwQrr-Q---Q-rrQww        wwrrr----;;rrww               wwrrrKKKKKrrrww  ww,,,,,,,w &
+D:&     wwrr---;--;--rrrr       ww,,,,,ww      ww,,,,,,,ww                OOOOO                 ww,,,,,ww           wwrr---------rrww       wwrr----;;;--rrww             wwrrKKKKKKKKKrrww  ww,,,,,ww &
+D:&     wwrr--K------rrrr        wwwDwww        ww,,,,,ww                 OOOOO                  wwwDwww            wwQrr-Q---Q-rrQww       wwrr-;K------rrww             wwKKKKKKKKKKKKK;w   wwwDwww  &
+D:&     wwrr-KK-;-;--rrrr                        wwwDwww         OOOOOOOOOOOOOOOOOOOOOOO                             wwwrrr---rrrwww        wwrr-KK--;---rrww             wworKKKKKKKKKrrww            &
+D:&      wwrrr;----rrrww                                   OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO                         wwwwrrrwwww           wwrr;---;-rrrww               wwrrrKKKKKrrrww             &
+D:&       wwwrrrrrrrwww                               OOOOOOOOO           OOOOO           OOOOOOOOO                       wrrrw               wwwrrrrrrrwww                 wwwrrrrrrrwww              &
+D:&          wwwwwww                              OOOOOOO       XXXXXXX   OOOOO   wwwDwww       OOOOOOO                                          wwrrrww                       wwrrrww                 &
+D:&                                            OOOOOO      t   XXUUUUUXX  OOOOO  ww,,,,,ww          OOOOOO                      OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO   &
+D:&                                          OOOOO            XXUUSScUUXX OOOOO ww,,,,,,,ww            OOOOO             OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO  &
+D:&                                      OOOOOO    XXXXXXX     XXUUUUUXX  OOOOO  ww,,,,_ww     XXXXXXX    OOOOOO   OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO   &
+D:&                                    OOOOOO     XXUUUUUXX     XXXaXXX   OOOOO   wwwwwww     XXUUUUUXX     OOOOOOOOOOOOOOOOOOOOOO                            OOOOO                                    &
+D:&                                   OOOOOOOO   XXUUSScUUXX              OOOOO              XXUUSScUUXX   OOOOOOOOOOOOOOOOO                                  OOOOO                                    &
+D:&                                  OOOO OOOOOO  XXUUUUUXX               OOOOO          o    XXUUUUUXX  OOOOOOOOOOOO                                         OOOOO             wwwww                  &
+D:&                                OOOO     OOOOOO XXXbXXX         OOOOOOOOOOOOOOOOOOO         XXXdXXX OOOOOO     OOOO                               XXX      OOOOO        wwwwwrrrrrwwwww          t  &
+D:&      wwwwwww                  OOOO        OOOOOO          OOOOOOOOOOOOOOOOOOOOOOOOOOOOO          OOOOOO        OOOO                           XXXUUUXXX   OOOOO      wwwrrrr-----rrrrwww           &
+D:&    wwrrrrrrrww              OOOO   wwwDwww  OOOOOO     OOOOOOO        OOOOO        OOOOOOO     OOOOOO  XXXXXXX   OOOO                        XXUUSSSUUXX  OOOOO     wwrrr-----------rrrww          &
+D:&   wwrr-----rrww            OOOO   ww,,,,,ww   OOOOOOOOOOOO   XXXXXXX  OOOOO  XXXXXXX   OOOOOOOOOOOO   XXUUUUUXX   OOOO                      XXUUSSScSUUXX OOOOO    wwrr--o-o-o-ooo----rrww         &
+D:&  wwrr-------rrww          OOOO   ww,,,,,,,ww    OOOOOOO     XXUUUUUXX OOOOO XXUUUUUXX     OOOOOOO    XXUUSScUUXX   OOOO                      XXUUSSSUUXX  OOOOO   wwrr-----------------rrww        &
+D:&   wwrr-----rrww          OOOO     ww,,,,_ww     OOOOOOOO   XXUUSScUUXXOOOOOXXUUSScUUXX   OOOOOOOO     XXUUUUUXX     OOOO                      XXXUUUXXX   OOOOO   wwrr-----oo--o-------rrww        &
+D:&    wwrrrrrrrww           OOO       wwwwwww     OOOO OOOOOO  XXUUUUUXX OOOOO XXUUUUUXX  OOOOOO OOOO     XXXeXXX    t  OOO    wwwwwwwwwwwwwww      XfX      OOOOO   wwrr-----------------rrww     t  &
+D:&      wwrrrww            OOO                  OOOOO    OOOOOO XXXhXXX  OOOOO  XXX9XXX OOOOOO    OOOOO                  OOO   wqqqqqqqqqqqqqw               OOOOO    wwrr--o-oo--ooo----rrww         &
+D:&                        OOOO             V   OOOO        OOOOOO        OOOOO        OOOOOO        OOOO                 OOOO  wqqqqqqqqqqqqqw               OOOOO     wwrrr-----------rrrww          &
+D:&      T TTT             OOO    XXXXXXX      OOOO  XXXXXXX  OOOOOO OOOOOOOOOOOOOOO OOOOOO wwwwwwww  OOOO      wwwwwww    OOO  wqqqqqqqqqqqqqw               OOOOO      wwwrrrr-----rrrrwww           &
+D:&     T TTTT            OOOO   XXUUUUUXX     OOO  XXUUUUUXX   OOOOOOOO,,,,,,,,,OOOOOOOO   wUUUUUUw   OOO     ww,,,,,ww   OOOO wqqqqqqqqqqqqqw               OOOOO        wwwwwrrrrrwwwww             &
+D:&       TTT             OOO   XXUUSScUUXj   OOOO XXUUSScUUX3   OOOO,,,,,,,,,,,,,,,OOOO    wUUPPPPw   OOOO   ww,,,,,,,,D   OOO wqqqqqqqqqqqqqw               OOOOO             wrrrw                  &
+D:&                       OOO    XXUUUUUXX   OOOO   XXUUUUUXX   OOOO,;,,,,,,,,,,,,;,,OOOO   wUUPPPPw    OOOO   ww_,,,,ww    OOO wwwwwww8wwwwwww               OOOOO                                 t  &
+D:&                      OOOO   ~ XXXXXXX    OOOO ~  XXXXXXX   OOO,,,,KKKKKKKKKK,,,,,,,OOO  w4ww+www    OOOO    wwwwwww   ~ OOOO   ~       ~~                 OOOOO         A,A ~  =,=    A,A     ~    &
+D:&OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOKKKKKKKKKKKKK;KKKK,,,OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO&
+D:&OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOKKKKKKK;KKKKKK;;KKKKK,OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO&
+D:&OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO,,KKKK;KKKKKKK;KKKKKKOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO&
+D:&                      OOOO     wwwwwww    OOOO    XXXXXXX   OOO,,,,,,,KKKKKKKKK,,,,,OOO   XXXXXXX    OOOO    XXXXXXX     OOOO A,A    A,A    A,A    A,A     OOOOO  =,=        wrrrw                  &
+D:&                       OOO    ww,,,,,ww   OOOO   XXUUUUUXX   OOOO;,,,,,,,,,,,,,,,;OOOO   XXUUUUUXX   OOOO   XXUUUUUXX    OOO                               OOOOO        wwwwwrrrrrwwwww          t  &
+D:&                       OOO   ww,,,,,,,,D   OOOO XXUUSScUUX6   OOOO,,,,,,,;,,,,,,,OOOO   2XUUSScUUXX OOOO   XXUUSScUUXk   OOO        XlX             wwwww  OOOOO     wwwrrrrr-----rrrrrwww          &
+D:&                       OOOO   ww_,,,,ww     OOO  XXUUUUUXX   OOOOOOOO,,,,,,,,,OOOOOOOO   XXUUUUUXX  OOO     XXUUUUUXX   OOOO     XXXUUUXXX       wwwwrrrwwwwOOOO    wwrrr-------------rrrww         &
+D:&                        OOO    wwwwwww      OOOO  XXXXXXX  OOOOOO OOOOOOOOOOOOOOO OOOOOO  XXXXXXX  OOOO      XXXXXXX    OOO     XXUUSSSUUXX    wworooo-ororwwwOO   wwrr-----------------rrww        &
+D:&                        OOOO                 OOOO        OOOOOO        OOOOO        OOOOOO        OOOO   o             OOOO    XXUUSSScSUUXX  wwwrr-------rrwwwO  wwrr-------KKKKK-------rrww       &
+D:&                         OOO                  OOOOO    OOOOOO XXX1XXX  OOOOO  XXX5XXX OOOOOO    OOOOO                  OOO      XXUUSSSUUXX   wwro-ooo--oo-orwwO wwrr------KKKKKKKKK------rrww      &
+D:&   ([[[[[[[,,,[[[[[[[(    OOO  o    XXXXXXX     OOOO OOOOOO  XXUUUUUXX OOOOO XXUUUUUXX  OOOOOO OOOO     XXXmXXX       OOO        XXXUUUXXX    wwwrr-------rrwwwrrrurr----KKKKKKKKKKKKK;---rrww   t  &
+D:&   ],,,,,,,,,,,,,,,,,]    OOOO     XXUUUUUXX     OOOOOOOO   XXUUSScUUXXOOOOOXXUUSScUUXX   OOOOOOOO     XXUUUUUXX     OOOO           XXX        wworooo-ororowwOO wwrr----o-KKKKKKKKK------rrww      &
+D:&   ],,,,,,,,,,,,,,,,,]     OOOO   XXUUSScUUXX    OOOOOOO     XXUUUUUXX OOOOO XXUUUUUXX     OOOOOOO    XXUUSScUUXX   OOOO                         wwwwrrrwwwwOOOO  wwrr-------KKKKK-------rrww       &
+D:&   ],,,,,,,,,,,,,,,,,]      OOOO   XXUUUUUXX   OOOOOOOOOOOO   XXXXXXX  OOOOO  XXXXXXX   OOOOOOOOOOOO   XXUUUUUXX   OOOO                             wrrrw  OOOOO   wwrr-----------------rrww        &
+D:&   ],,,,,,,,,,,,,,,,,]       OOOO   XXX7XXX  OOOOOO     OOOOOOO        OOOOO        OOOOOOO     OOOOOO  XXXXXXX   OOOO                                     OOOOO    wwrrr-------------rrrww         &
+D:&   ],,,,,,,,,,,,,,,,,]         OOOO        OOOOOO          OOOOOOOOOOOOOOOOOOOOOOOOOOOOO          OOOOOO        OOOO                                       OOOOO     wwwrrrrr-----rrrrrwww          &
+D:&   ],,,,,,,,,,,,,,,,,]          OOOO     OOOOOO XXXvXXX         OOOOOOOOOOOOOOOOOOO         XXXyXXX OOOOOO     OOOO                                        OOOOO        wwwwwrrrrrwwwww          t  &
+D:&   ],V,,V,,,,,,,,V,,,]            OOOO OOOOOO  XXUUUUUXX               OOOOO               XXUUUUUXX  OOOOOOOOOOOOOO                                       OOOOO             wwwww                  &
+D:&   ([[[[[[[[[[[[[[[[[(             OOOOOOOO   XXUUSScUUXX              OOOOO  V           XXUUSScUUXX   OOOOOOOOOOOOOOOOOOOOO                              OOOOO                                    &
+D:&                                    OOOOOO     XXUUUUUXX     wwwDwww   OOOOO   XXXXXXX     XXUUUUUXX     OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO   &
+D:&                                      OOOOOO    XXXXXXX     ww,,,,,ww  OOOOO  XXUUUUUXX     XXXXXXX    OOOOOO     OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO  &
+D:&                                          OOOOO            ww,,,,,,,ww OOOOO XXUUSScUUXX            OOOOO                  OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO   &
+D:&        wwwwwwwwwww                         OOOOOO          ww,,,,_ww  OOOOO  XXUUUUUXX   V      OOOOOO                                                                                             &
+D:&      wwwrrrrrrrrrwww                          OOOOOOO       wwwwwww   OOOOO   XXXzXXX       OOOOOOO                        wwrrrww               wwrrrww                                           &
+D:&     wwrrr-------rrrww                             OOOOOOOOO           OOOOO           OOOOOOOOO       ww,,,ww           wwwrrrrrrrwww         wwwrrrrrrrwww             wrrrw                      &
+D:&    wwrQ---Q---Q---Qrrr                                 OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO          ww,,,,,,,ww        wworooo-oorroww       wwrrrKKKKKrrrww         wwwwrrrwwww         wwwDwww   &
+D:&    wwrr-----------rrrr         wwwDwww                       OOOOOOOOOOOOOOOOOOOOOOO               ww,;-----,,ww      wwrr---------rrww     wwrrKKKKKKKKKrrww      wwwrrr--;;rrwww      ww,,,,,ww  &
+D:&    wwrQ---Q---Q---Qrrr        ww,,,,,ww        wwwDwww                OOOOO                       ww,,-------,,ww     wwro-ooo-ooo-rrww     wwKKKKKKKKKKKKK;w     wwwrr-;--;-;rrwww    ww,,,,,,,ww &
+D:&     wwrrr-------rrrww        ww,,,,,,,ww      ww,,,,,ww               OOOOO                        ww,,-->--;,ww      wwrr---------rrww     wworKKKKKKKKKrrww     wwrr--K;-;---rrww     ww,,,,_ww  &
+D:&      wwwrrrrrrrrrwww          ww,,,,_ww      ww,,,,,,,ww              OOOOO                         ww,,,,,,,ww        wworooo-ooorrww       wwrrrKKKKKrrrww      wwwrrKK----;rrwww      wwwwwww   &
+D:&        wwwwwwwwwww             wwwwwww        ww,,,,_ww               OOOOO                           wwwwwww           wwwrrrrrrrwww         wwwrrrrrrrwww        wwwrr;---rrrwww                 &
+D:&                                                wwwwwww                OOOOO                                                wwwwwww               wwwwwww             wwwwrrrwwww                   &
+D:&                                                                       OOOOO                                                                                                                        &
 D:&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+P:27:133

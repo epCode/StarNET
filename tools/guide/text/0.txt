@@ -65,7 +65,7 @@ column.
 | M | M | the map: outside of towns the whole planet, inside a dungeon a small map of the floor
 | l | x | look at things. With p you move the cursor freely, l looks at that square.
 | * | * | choose a target, see [[Targets and directions]]
-| ( | ( | choose another player as the target, the most wounded one first
+| ( | ( | choose another player as the target, the most wounded one first. Without one, the nearest friendly person, see [[People who are not enemies]]
 | ' | ' | look at the equipment of someone in your party, or in sight
 | ~ | ~ | everything you know: enemies, items, places, dungeons, players, server settings
 | \| | \| | the named enemies you know of

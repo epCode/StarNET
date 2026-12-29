@@ -4799,6 +4799,16 @@ void do_cmd_tunnel(int Ind, int dir, bool quiet_borer) {
 		return;
 	}
 
+	/* StarNET: this is how to attack friendly people */
+	y = p_ptr->py + ddy[dir];
+	x = p_ptr->px + ddx[dir];
+	if (in_bounds(y, x) && zcave[y][x].m_idx > 0 && npc_friend(Ind, zcave[y][x].m_idx)) {
+		p_ptr->energy -= level_speed(&p_ptr->wpos);
+		npc_provoke(Ind, zcave[y][x].m_idx);
+		py_attack(Ind, y, x, TRUE);
+		return;
+	}
+
 #ifdef EQUIPPABLE_DIGGERS
 //s_printf("pow %d, sd %d, sd2 %d.  ", power, p_ptr->skill_dig, p_ptr->skill_dig2);
 	/* Do we wield a digging tool in the "wield" slot? */
@@ -7975,7 +7985,7 @@ void do_cmd_fire(int Ind, int dir) {
 			}
 
 			/* Monster here, Try to hit it */
-			if (zcave[y][x].m_idx > 0) {
+			if (zcave[y][x].m_idx > 0 && !npc_spared(Ind, zcave[y][x].m_idx)) {
 				cave_type *c_ptr = &zcave[y][x];
 
 				monster_type *m_ptr = &m_list[c_ptr->m_idx];
@@ -8733,6 +8743,7 @@ bool interfere(int Ind, int chance) {
 			if (r_ptr->flags2 & RF2_NEVER_MOVE) continue;
 			if (r_ptr->flags2 & RF2_NEVER_ACT) continue;
 			if (m_ptr->status & M_STATUS_FRIENDLY) continue;
+			if (npc_peace(Ind, i)) continue; /* StarNET: they do not mind */
 			/* Sleeping etc.. monsters don't interfere o_O - C. Blue */
 			if (m_ptr->csleep || m_ptr->monfear || m_ptr->stunned || m_ptr->confused)
 				continue;
@@ -9463,7 +9474,7 @@ void do_cmd_throw(int Ind, int dir, int item, char bashing) {
 		}
 
 		/* Monster here, Try to hit it */
-		if (zcave[y][x].m_idx > 0) {
+		if (zcave[y][x].m_idx > 0 && !npc_spared(Ind, zcave[y][x].m_idx)) {
 			c_ptr = &zcave[y][x];
 
 			monster_type *m_ptr = &m_list[c_ptr->m_idx];

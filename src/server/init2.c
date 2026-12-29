@@ -3685,6 +3685,7 @@ void init_some_arrays(void) {
 
 	/* Initialize some other arrays */
 	s_printf("[Initializing arrays... (alloc)]\n");
+	npc_init();
 	if (init_alloc()) quit("Cannot initialize alloc stuff");
 
 #ifdef IRONDEEPDIVE_MIXED_TYPES

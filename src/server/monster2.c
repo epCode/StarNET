@@ -2498,7 +2498,7 @@ void update_mon(int m_idx, bool dist) {
 				}
 
 				/* Disturb on appearance */
-				if (!m_list[m_idx].special && !(r_ptr->flags8 & RF8_ALLOW_RUNNING) && !in_bree(&p_ptr->wpos))
+				if (!m_list[m_idx].special && !npc_peace(Ind, m_idx) && !(r_ptr->flags8 & RF8_ALLOW_RUNNING) && !in_bree(&p_ptr->wpos))
 					if (p_ptr->disturb_move) disturb(Ind, 1, 0);
 			}
 
@@ -2549,7 +2549,7 @@ void update_mon(int m_idx, bool dist) {
 				if (p_ptr->health_who == m_idx) p_ptr->redraw |= (PR_HEALTH);
 
 				/* Disturb on disappearance*/
-				if (!m_list[m_idx].special && !(r_ptr->flags8 & RF8_ALLOW_RUNNING))
+				if (!m_list[m_idx].special && !npc_peace(Ind, m_idx) && !(r_ptr->flags8 & RF8_ALLOW_RUNNING))
 					if (p_ptr->disturb_move) disturb(Ind, 1, 0);
 			}
 		}
@@ -2563,7 +2563,7 @@ void update_mon(int m_idx, bool dist) {
 				p_ptr->mon_los[m_idx] = TRUE;
 
 				/* Disturb on appearance */
-				if (!m_list[m_idx].special && !(r_ptr->flags8 & RF8_ALLOW_RUNNING))
+				if (!m_list[m_idx].special && !npc_peace(Ind, m_idx) && !(r_ptr->flags8 & RF8_ALLOW_RUNNING))
 					if (p_ptr->disturb_near || p_ptr->disturb_see) disturb(Ind, 1, 0);
 
 				/* well, is it the right place to be? */
@@ -2582,7 +2582,7 @@ void update_mon(int m_idx, bool dist) {
 				p_ptr->mon_los[m_idx] = FALSE;
 
 				/* Disturb on disappearance */
-				if (!m_list[m_idx].special && !(r_ptr->flags8 & RF8_ALLOW_RUNNING))
+				if (!m_list[m_idx].special && !npc_peace(Ind, m_idx) && !(r_ptr->flags8 & RF8_ALLOW_RUNNING))
 					if (p_ptr->disturb_near || p_ptr->disturb_see) disturb(Ind, 1, 0);
 			}
 		}
@@ -3931,6 +3931,8 @@ static bool place_monster_group(struct worldpos *wpos, int y, int x, int r_idx, 
 
 	/* StarNET: The people of the other worlds are strong enough in small groups */
 	if (r_idx >= RI_PLANET_FIRST && r_idx <= RI_PLANET_LAST) total = r_ptr->hdice < 12 ? 4 + randint(4) : 2 + randint(3);
+	/* On Coruscant everybody walks alone, or with one or two others */
+	if (world_at(wpos) == WORLD_CORUSCANT) total = 2 + rand_int(2);
 
 	/* fewer friends.. */
 	if (little) total >>= 2;
@@ -4058,6 +4060,8 @@ int place_monster_aux(struct worldpos *wpos, int y, int x, int r_idx, bool slp, 
 
 	/* Require the "group" flag */
 	if (!grp) return(0);
+	/* StarNET: Few packs on Coruscant */
+	if (world_at(wpos) == WORLD_CORUSCANT && !magik(wpos->wz ? 35 : 15)) return(0);
 #ifdef BLOODLETTER_SUMMON_GROUP_NERF
 	if (r_idx == RI_BLOODLETTER && !level_generation_time && !(summon_override_checks & SO_ALL)) return(0);
 #endif

@@ -4631,6 +4631,10 @@ void do_cmd_look(int Ind, int dir) {
 		health_track(Ind, c_ptr->m_idx);
 
 		/* Format string */
+		/* StarNET: friendly people */
+		if (npc_mood(Ind, c_ptr->m_idx))
+			snprintf(out_val, sizeof(out_val), "\377G%s (Lv %d, %s, %s)", m_name, m_ptr->level, npc_mood(Ind, c_ptr->m_idx), look_mon_desc(c_ptr->m_idx, FALSE));
+		else
 		if (m_ptr->questor)
 			snprintf(out_val, sizeof(out_val), "\377%c%s (Lv %d, %s)",
 			//snprintf(out_val, sizeof(out_val), "\377%c%s (Lv %d, %s%s)",

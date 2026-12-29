@@ -11755,6 +11755,10 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 
 	if (m_ptr->status & M_STATUS_FRIENDLY) return(FALSE);
 
+	/* StarNET: Friendly people are only hurt on purpose */
+	if (npc_spared(Ind, m_idx)) return(FALSE);
+	if (dam > 0) npc_hurt(Ind, m_idx, m_ptr->hp - dam < 0);
+
 	if (m_ptr->r_idx == RI_BLUE) {
 		if (m_ptr->extra > 1) return(FALSE); //paranoia?
 		if (m_ptr->extra == 1) {
@@ -13494,6 +13498,9 @@ bool target_able(int Ind, int m_idx) {
 
 		if (m_ptr->status & M_STATUS_FRIENDLY) return(FALSE);
 
+		/* StarNET: Friendly people have to be chosen with the ( key */
+		if (npc_friend(Ind, m_idx) && m_ptr->npc_mark != p_ptr->id) return(FALSE);
+
 		/* Assume okay */
 		return(TRUE);
 	}
@@ -14086,6 +14093,36 @@ bool target_set_friendly(int Ind, int dir) {
 		p_ptr->target_idx[p_ptr->target_n] = i;
 		p_ptr->target_n++;
 		p_ptr->target_state[p_ptr->target_n] = q_ptr->afk ? 1 : 0; /* AFK players count as 'asleep' ;) */
+	}
+
+	/* StarNET: No friendly players here? Then the nearest friendly person, for those who
+	   really want to shoot at him. Press the key again to choose the next one. */
+	if (!p_ptr->target_n) {
+		static s16b npc_last[MAX_PLAYERS + 1];
+		int best = 0, best_d = 9999, first = 0, first_d = 9999, last_d = 0, d;
+
+		if (npc_last[Ind] > 0 && npc_last[Ind] < m_max && m_list[npc_last[Ind]].r_idx && inarea(&m_list[npc_last[Ind]].wpos, wpos))
+			last_d = distance(y, x, m_list[npc_last[Ind]].fy, m_list[npc_last[Ind]].fx) * 10000 + npc_last[Ind] % 10000;
+		for (i = 1; i < m_max; i++) {
+			if (!m_list[i].r_idx || !inarea(&m_list[i].wpos, wpos) || !p_ptr->mon_vis[i] || !npc_friend(Ind, i)) continue;
+			d = distance(y, x, m_list[i].fy, m_list[i].fx);
+			if (d > MAX_RANGE || !projectable(wpos, y, x, m_list[i].fy, m_list[i].fx, MAX_RANGE)) continue;
+			d = d * 10000 + i % 10000;
+			if (d < first_d || !first) { first = i; first_d = d; }
+			if (d > last_d && (d < best_d || !best)) { best = i; best_d = d; }
+		}
+		if (!best) best = first;
+		npc_last[Ind] = best;
+		if (!best) return(FALSE);
+		npc_provoke(Ind, best);
+		p_ptr->target_who = best;
+		p_ptr->target_col = m_list[best].fx;
+		p_ptr->target_row = m_list[best].fy;
+		health_track(Ind, best);
+		handle_stuff(Ind);
+		snprintf(out_val, sizeof(out_val), "%s targetted. He is friendly!", r_name_get(&m_list[best]));
+		Send_target_info(Ind, m_list[best].fx - p_ptr->panel_col_prt, m_list[best].fy - p_ptr->panel_row_prt, out_val);
+		return(TRUE);
 	}
 
 	/* First, pre-sort players by distance, before sorting them by woundedness */

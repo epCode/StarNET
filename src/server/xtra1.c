@@ -975,6 +975,9 @@ static void health_redraw(int Ind) {
 		    || m_ptr->status & M_STATUS_FRIENDLY)
 			attr = TERM_L_UMBER;
 
+		/* StarNET: Friendly people */
+		else if (npc_friend(Ind, p_ptr->health_who)) attr = TERM_L_BLUE;
+
 		/* Convert percent into "health" */
 		len = (pct < 10) ? 1 : (pct < 90) ? (pct / 10 + 1) : 10;
 
@@ -10582,6 +10585,7 @@ void clear_current(int Ind) {
 	p_ptr->current_tome_creation = 0;
 	p_ptr->current_mstaff_absorb = 0;
 	p_ptr->current_rune = 0;
+	p_ptr->current_npc = FALSE;
 #ifdef ENABLE_DEMOLITIONIST
 	p_ptr->current_chemical = 0;
 #endif
@@ -11658,6 +11662,9 @@ void handle_request_return_num(int Ind, int id, int num) {
 	case RID_TAXI: case RID_BET:
 		coruscant_number(Ind, id, num);
 		break;
+	case RID_NPC_TRADE:
+		npc_trade(Ind, num);
+		break;
 
 	case RID_SPIN_WHEEL: {
 		bool win = FALSE;
@@ -11953,6 +11960,9 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 		return;
 	case RID_JOB_ACCEPT: case RID_JOB_QUIT: case RID_GANG_JOIN: case RID_GANG_LEAVE: case RID_BRIBE:
 		coruscant_confirm(Ind, id, cfr);
+		return;
+	case RID_NPC_SELL:
+		npc_sell(Ind, cfr);
 		return;
 #ifdef ENABLE_GO_GAME
 	case RID_GO:

@@ -19,6 +19,7 @@
 #include "angband.h"
 #include "planetgen.h"
 #include "planet_data.h"
+#include "npc.h"
 
 typedef struct world_info world_info;
 struct world_info {
@@ -275,7 +276,7 @@ void planets_setup(void) {
 	dungeon_type *d_ptr;
 
 	/* Monsters that did not exist when the world was made */
-	for (i = RI_PLANET_FIRST; i <= RI_PLANET_LAST; i++) if (r_info[i].max_num < 1) r_info[i].max_num = 1;
+	for (i = RI_PLANET_FIRST; i < MAX_R_IDX - 1; i++) if (r_info[i].name && r_info[i].max_num < 1) r_info[i].max_num = 1;
 
 	/* The planets used to be dungeons below the sand of Tatooine */
 	wpos.wz = 0;
@@ -340,6 +341,7 @@ static u32b planet_places(int r_idx) {
 
 	if (!ready) {
 		for (i = 0; planet_monsters[i].r_idx; i++) places[planet_monsters[i].r_idx] = planet_monsters[i].places;
+		for (i = 1; i < MAX_R_IDX; i++) places[i] |= npc_dungeons(i);
 		ready = TRUE;
 	}
 	return(places[r_idx]);
@@ -357,6 +359,8 @@ int planet_monster_percent(int r_idx, int dun_type) {
 	int p = place_of_dungeon(dun_type);
 	u32b places = planet_places(r_idx);
 
+	/* Friendly people come to the streets, not into the dungeons. See npc.c. */
+	if (npc_only_here(r_idx)) return(0);
 	if (p >= 0) return((places & (1U << p)) ? 100 : 0);
 	if (r_idx >= RI_PLANET_FIRST && r_idx <= RI_PLANET_LAST) return(0);
 	return(-1);
@@ -656,6 +660,31 @@ static void planet_build(struct worldpos *wpos, int town_type) {
 		planet_add_house(wpos, pg_houses[i].y, pg_houses[i].x, pg_houses[i].y2, pg_houses[i].x2, pg_houses[i].what);
 }
 
+static bool planet_spot(struct worldpos *wpos, int bit, int *yp, int *xp);
+/* The people in a town: called after everything else is in its place */
+static int planet_cast(struct worldpos *wpos) {
+	int i, n = 0;
+
+	for (i = 0; i < pg_num_cast; i++) {
+		/* A sector of clubs and theatres would get too crowded */
+		if (pg_num_cast > 75 && pg_cast[i].who != CAST_VENDOR && pg_cast[i].who != CAST_POLICE && !magik(7500 / pg_num_cast)) continue;
+		if (npc_cast(wpos, pg_cast[i].y, pg_cast[i].x, pg_cast[i].who)) n++;
+	}
+	return(n);
+}
+void planet_town_people(struct worldpos *wpos) {
+	int i, n = 0, t, y, x;
+
+	if (world_at(wpos) != WORLD_CORUSCANT || npc_place(wpos) < 0) return;
+	for (i = 1; i < m_max; i++) if (m_list[i].r_idx && inarea(&m_list[i].wpos, wpos)) n++;
+	t = 26 + rand_int(9);
+	if (n < 8) {
+		n += planet_cast(wpos);
+		if (t < n + 14) t = n + 14;
+	}
+	for (; n < t; n++) if (planet_spot(wpos, 0, &y, &x)) npc_add(wpos, y, x);
+}
+
 void planet_town_gen(struct worldpos *wpos, int type) {
 	planet_build(wpos, type);
 }
@@ -699,8 +728,14 @@ bool planet_sector_gen(struct worldpos *wpos) {
 	for (i = 1; i < m_max; i++) if (m_list[i].r_idx && inarea(&m_list[i].wpos, wpos)) n++;
 
 	/* New ones */
-	t = (w == WORLD_CORUSCANT ? 12 : w == WORLD_KASHYYYK ? 9 : 8) + rand_int(6);
+	t = (w == WORLD_CORUSCANT ? 34 : w == WORLD_KASHYYYK ? 9 : 8) + rand_int(w == WORLD_CORUSCANT ? 9 : 6);
 	monster_level = planet_level(wpos);
+	/* The people who belong into the scenes: vendors behind their stalls, a band on its stage.. */
+	if (w == WORLD_CORUSCANT && n < 8) {
+		n += planet_cast(wpos);
+		/* ..and those who walk around. A big scene must not leave the streets empty. */
+		if (t < n + 16) t = n + 16;
+	}
 	for (; n < t; n++) {
 		if (!planet_spot(wpos, magik(60) ? PG_MON : 0, &y, &x)) continue;
 		planet_place_monster(wpos, y, x);
@@ -731,6 +766,12 @@ void planet_place_monster(struct worldpos *wpos, int y, int x) {
 	cave_type **zcave = getcave(wpos);
 	dun_level *l_ptr = getfloor(wpos);
 	int r_idx, lev = planet_level(wpos);
+
+	/* Coruscant is full of people, good and bad */
+	if (npc_place(wpos) >= 0) {
+		npc_add(wpos, y, x);
+		return;
+	}
 
 	get_mon_num_hook = planet_surface_okay;
 	set_mon_num2_hook(zcave[y][x].feat);

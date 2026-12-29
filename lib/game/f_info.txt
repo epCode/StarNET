@@ -1930,4 +1930,140 @@ N:295:dance floor
 G:.:v
 F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
 
+# People and streets (npc.c, planetgen.c, the towns of Tatooine)
+
+N:296:canyon between the towers
+G:^:D
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:nothing but air in front of you
+
+N:297:lane of airspeeders
+G:-:y
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a stream of airspeeders in front of you
+
+N:298:lane of airspeeders
+G:-:r
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a stream of airspeeders in front of you
+
+N:299:lane of airspeeders
+G:|:y
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a stream of airspeeders in front of you
+
+N:300:lane of airspeeders
+G:|:r
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a stream of airspeeders in front of you
+
+N:301:parked airspeeder
+G:&:o
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a parked airspeeder blocking your way
+
+N:302:market stall
+G:=:y
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a market stall blocking your way
+
+N:303:glowing hologram
+G:*:B
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING | GLOW
+D:2:a glowing hologram blocking your way
+
+N:304:bed
+G:=:w
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a bed blocking your way
+
+N:305:bacta tank
+G:0:B
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING | GLOW
+D:2:a bacta tank blocking your way
+
+N:306:wall full of graffiti
+G:#:v
+F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a wall full of graffiti blocking your way
+
+N:307:bench
+G:=:s
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a bench blocking your way
+
+N:308:steaming grate
+G:.:W
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:309:steel grating
+G:.:D
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:310:barricade
+G:%:o
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a barricade blocking your way
+
+N:311:shelf full of datatapes
+G:#:u
+F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a shelf full of datatapes blocking your way
+
+N:312:stage
+G:.:y
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | GLOW
+
+N:313:row of plants in water
+G:%:G
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a row of plants blocking your way
+
+N:314:row of seats
+G:":r
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:315:stall below an awning
+G:=:o
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a market stall blocking your way
+
+N:316:heap of scrap metal
+G:;:s
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a heap of scrap metal blocking your way
+
+N:317:hull of a sandcrawler
+G:#:o
+F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:the hull of a sandcrawler blocking your way
+
+N:318:treads of a sandcrawler
+G:=:D
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:the treads of a sandcrawler blocking your way
+
+N:319:podracer
+G:&:R
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a podracer blocking your way
+
+N:320:rusty hull of an old ship
+G:#:s
+F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:the rusty hull of an old ship blocking your way
+
+N:321:packed sand of the race track
+G:.:U
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:322:stone seats of the arena
+G:":u
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:323:water tank
+G:0:b
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a water tank blocking your way
+
 # END PLANETS

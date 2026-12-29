@@ -7821,6 +7821,8 @@ static bool room_build(struct worldpos *wpos, int y, int x, int typ, player_type
 
 	/* Restrict "crowded" rooms */
 	if (dun->crowded && ((typ == 5) || (typ == 6))) return(FALSE);
+	/* StarNET: No rooms full of one and the same enemy on Coruscant */
+	if ((typ == 5 || typ == 6) && world_at(wpos) == WORLD_CORUSCANT) return(FALSE);
 
 	/* Less rooms/vaults in some dungeons? */
 	if (d_ptr) {
@@ -11912,7 +11914,10 @@ void generate_cave(struct worldpos *wpos, player_type *p_ptr) {
 			/* Make a town */
 			town_gen(wpos);
 			setup_objects();
+			npc_rescue_items(wpos);
 			setup_monsters();
+			planet_town_people(wpos);
+			npc_populate(wpos);
 		}
 
 		/* Build wilderness */

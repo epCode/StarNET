@@ -2857,6 +2857,8 @@ static void process_world_player(int Ind) {
 	int i;
 	//int regen_amount, NumPlayers_old = NumPlayers;
 
+	/* StarNET: Is the militia still looking for him? */
+	if (!(turn % cfg.fps)) npc_process_player(Ind);
 
 	/*** Process the monsters ***/
 	/* Note : since monsters are added at a constant rate in real time,
@@ -3482,6 +3484,7 @@ static bool auto_retaliate_test(int Ind) {
 			if (r_ptr0->flags8 & RF8_NO_AUTORET) continue;
 
 			if (m_ptr->status & M_STATUS_FRIENDLY) continue;
+			if (npc_spared(Ind, i)) continue; /* StarNET: friendly people */
 
 #ifdef EXPENSIVE_NO_TARGET_TEST
 			/* Skip monsters we cannot actually target! (Sparrows) */
@@ -9746,9 +9749,9 @@ void process_player_change_wpos(int Ind) {
 		p_ptr->py = y;
 	}
 
-	/* Update the player location */
-	zcave[y][x].m_idx = 0 - Ind;
-	cave_midx_debug(wpos, y, x, -Ind);
+	/* Update the player location. (An admin's place may be another one than x and y.) */
+	zcave[p_ptr->py][p_ptr->px].m_idx = 0 - Ind;
+	cave_midx_debug(wpos, p_ptr->py, p_ptr->px, -Ind);
 
 	/* Update his golem's location */
 	/* Exception: Death Fate does not allow golems */
@@ -11299,6 +11302,7 @@ redo_world:
 
 	/* StarNET: Build the other worlds, or whatever is missing of them */
 	planets_setup();
+	npc_setup();
 
 	/* Initialize wilderness 'level' */
 	init_wild_info_aux(0,0);

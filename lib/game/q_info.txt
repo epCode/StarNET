@@ -165,7 +165,7 @@ C:0
 I:0:1:1:100:FFFFF:FFFF:1:1:1:0:0:1
 T:1:1:1:1:1:1:1:1:1:-1:-1
 Q:1:1:15:15:0:15:u:-1:-1:Old Huff the moisture farmer:4
-L:0:0:0:32:32:0:0:120:40:0:-:0:0
+L:0:0:0:32:32:0:0:80:45:0:-:0:0
 F:0:1:1:0:1:0:0
 U:0:0:0
 W:0:0:0:-:New here, $$T? Sit down, it is too hot to stand.
@@ -176,9 +176,9 @@ Y:0:0:-:*cellar*:-:255
 Y:0:0:-:*dungeon*:-:255
 y:-1:-1:-:*cellar*
 yY:*dungeon*
-yR:-:The farm cellars start just outside of town. Follow the path to the west
-yR:-:until you see the '>'. Something has moved in down there: rats, snakes,
-yR:-:old droids. It is a good place to learn. Take a light with you.
+yR:-:The farm cellars are at the western end of the street. Follow it until you
+yR:-:see the '>' between the rocks. Something has moved in down there: snakes,
+yR:-:rats, old droids. It is a good place to learn. Take a light with you.
 
 Y:0:0:-:*shop*:-:255
 Y:0:0:-:*buy*:-:255

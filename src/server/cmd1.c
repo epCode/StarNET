@@ -4609,6 +4609,7 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 	helpless = (m_ptr->csleep || m_ptr->stunned > 100 || m_ptr->confused);
 
 	if (m_ptr->status & M_STATUS_FRIENDLY) return;
+	if (npc_spared(Ind, c_ptr->m_idx)) return; /* StarNET: friendly people */
 
 	if ((r_ptr->flags3 & RF3_UNDEAD) ||
 	    //(r_ptr->flags3 & RF3_DEMON) ||
@@ -5990,6 +5991,7 @@ void py_bash_mon(int Ind, int y, int x) {
 	if (p_ptr->mon_vis[c_ptr->m_idx]) health_track(Ind, c_ptr->m_idx);
 
 	if (m_ptr->status & M_STATUS_FRIENDLY) return;
+	if (npc_spared(Ind, c_ptr->m_idx)) return; /* StarNET: friendly people */
 
 	/* is it a unique we already got kill credit for? */
 	if ((r_ptr->flags1 & RF1_UNIQUE) &&
@@ -8112,6 +8114,8 @@ void move_player(int Ind, int dir, int do_pickup, char *consume_full_energy) {
 			    && !p_ptr->request_id)
 				quest_interact(Ind, m_list[c_ptr->m_idx].quest, m_list[c_ptr->m_idx].questor_idx, NULL);
 		}
+		/* StarNET: Friendly people talk to you */
+		else if (npc_bump(Ind, c_ptr->m_idx)) return;
 		/* Attack */
 		else {
 			/* hack: admins who are running with their scythe won't perform a run-attack - C. Blue

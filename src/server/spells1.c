@@ -6396,6 +6396,8 @@ static bool project_m(int Ind, int who, int y_origin, int x_origin, int r, struc
 
 	/* There are a couple specific checks for this below, but we just handle everything with this one check here, for now */
 	if (m_ptr->status & M_STATUS_FRIENDLY) return(FALSE);
+	/* StarNET: Friendly people are only hurt on purpose */
+	if (IS_PVP && npc_spared(0 - who, c_ptr->m_idx)) return(FALSE);
 
 	/* A dead monster that drops a potion that smashes cannot get hit by that very effect */
 	if (m_ptr->dead) return(FALSE);
@@ -12982,8 +12984,8 @@ msg_format(-who, "_ x=%d,y=%d,x2=%d,y2=%d",x,y,x2,y2);
 			}
 			/* Check if player fired, not PROJECTOR_TRAP */
 			else if (IS_PVP) {
-				/* always hit monsters */
-				if (c_ptr->m_idx > 0) break;
+				/* always hit monsters, but friendly people duck */
+				if (c_ptr->m_idx > 0 && !npc_spared(0 - who, c_ptr->m_idx)) break;
 
 				/* Hostile players hit each other */
 				if (check_hostile(0 - who, 0 - c_ptr->m_idx)) break;

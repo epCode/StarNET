@@ -324,6 +324,39 @@ never dark. How dangerous it is depends on the quarter: landing fields 90,
 residential towers and parks 94, entertainment 98, factories 102, skyscrapers
 of the rich 106, slums 108.
 
+  GOOD PARTS AND BAD PARTS
+
+Most people whom you meet here are no enemies. How many of them are depends
+on the part of the city. Nothing is strict: about one in ten breaks the rule.
+
+  * Good: residential towers, skyscrapers, parks, the Senate and the
+    Financial District, Monument Plaza. Clerks, tourists, students, droids,
+    and the police.
+  * Mixed: landing fields and the spaceport, CoCo Town, entertainment and
+    Uscru, the area around the Jedi Temple. About half and half.
+  * Bad: factories, slums, The Works and Level 1313. Gangs, hired guns, and
+    things that live in the pipes. A few honest people have to live here, too.
+
+How to talk to people, buy from them and fight at their side:
+see [[People who are not enemies]].
+
+  WHAT THE STREETS LOOK LIKE
+
+No two sectors are the same. There are blocks with narrow and wide streets,
+old quarters without any plan, one huge building over a whole sector, round
+plazas, a wide avenue from corner to corner, and canyons between the towers
+with airspeeders in them. You cannot fall in, but you have to find a bridge.
+
+  * Street life: markets, food stalls, diners, buskers, theatres, clubs,
+    hotels, bath houses, parked speeders.
+  * Landmarks: the opera, universities, medcenters, banks, galleries, the
+    flats of senators, a memorial of the Clone Wars, and portals to the
+    underworld: round shafts that go down for thousands of levels.
+  * Crime: hideouts of gangs, spice dens, warehouses, street fights and
+    illegal races.
+  * Law: police stations with cells, checkpoints, prison transports, and
+    raids that are going on right now.
+
   North is up. Letters are towns, numbers are dungeons.
 
        + + + + + + + + # # # # # # # # = = = = = = = = = = # # # #
@@ -671,12 +704,16 @@ Lightsaber of the Lost Jedi, one of the best weapons in the whole game.
 
   * Speeder taxis: the stop in every district brings you to every other
     district that you have been to. A ride costs 2000 credits.
-  * Wanted level: the police count every trooper and police droid that you
-    kill in the streets (dungeons do not count). From level 1 to 5 they send
-    more and better people after you when you walk through the city: first the
-    Coruscant Guard, then riot troopers, death troopers, purge troopers, and
-    in the end Inquisitors. From level 4 on the spaceport of Coruscant is
-    closed for you.
+  * Wanted level: the police leave you alone until you break the law. They
+    count every trooper and police droid that you kill in the streets
+    (dungeons do not count), and every friendly person that you hurt or kill.
+    From level 1 on every policeman attacks you on sight. From level 1 to 5
+    they also send more and better people after you when you walk through the
+    city: first the Coruscant Guard, then riot troopers, death troopers,
+    purge troopers, and in the end Inquisitors. From level 4 on the spaceport
+    of Coruscant is closed for you.
+  * A Jedi or a Jedi Temple Guard is always wanted here. The police and the
+    troopers attack them on sight, everybody else does not care.
   * To get rid of it, wait: it goes down by itself. Or let somebody clear your
     record, at the Customs Office, at the Slicer or at the Bounty Office. That
     costs more the higher the level is.
@@ -712,6 +749,7 @@ Five places always have a hunt for you: kill a number of one kind of enemy and
 come back. This never ends. The pay grows with every hunt you finish for the
 same place (up to twenty hunts), and every fifth hunt gives you a good item on
 top. You can have one hunt per place at the same time, next to your job.
+On Coruscant you meet more of the kind that you hunt.
 
 - Hunt Board, Rebel Landing Camp, Endor
     10 Forest stormtrooper, 4 Speeder bike scout, 3 Forest AT-ST, 3 Condor
@@ -853,26 +891,28 @@ come in groups.
 
   CORUSCANT
 
-  * Street thug (90, group): He wants your credits. He will also take the
+Here most of them walk alone, now and then with one or two friends.
+
+  * Street thug (90): He wants your credits. He will also take the
     boots.
   * Death stick dealer (92): You do not want to buy death sticks. You want
     to go home and rethink your life.
   * Undercity pickpocket (91): You had more credits a second ago.
-  * Pyke enforcer (98, group): A long face under a long helmet. The spice
+  * Pyke enforcer (98): A long face under a long helmet. The spice
     trade belongs to his people.
   * Pyke spice captain (101): He counts spice by the ton and enemies by the
     grave.
-  * Crimson Dawn enforcer (102, group): A red ring on the sleeve and a
+  * Crimson Dawn enforcer (102): A red ring on the sleeve and a
     vibroblade in each hand.
   * Swoop gang rider (96): He is faster than the police, and he knows it.
-  * Police droid (95, group): "Citizen, stay where you are."
-  * Coruscant Guard trooper (99, group): Red armor. He keeps the peace, and
+  * Police droid (95): "Citizen, stay where you are."
+  * Coruscant Guard trooper (99): Red armor. He keeps the peace, and
     everybody else keeps quiet.
   * Coruscant riot trooper (100): Shield, baton, and no sense of humor.
-  * Coruscant hawk-bat (91, group): It nests on the skyscrapers and dives
+  * Coruscant hawk-bat (91): It nests on the skyscrapers and dives
     for anything that shines.
   * Duracrete slug (97): Ten meters long, and it eats the houses from below.
-  * Armored rat (90, group): It was smaller before somebody poured the waste
+  * Armored rat (90): It was smaller before somebody poured the waste
     down here.
   * Trandoshan bouncer (100): He is paid by the tooth.
   * Zygerrian slaver (103): A whip in one hand and a price list in the
@@ -880,7 +920,7 @@ come in groups.
   * Rogue labor droid (92): It was built to carry engines. Now it throws
     them.
   * Rogue welding droid (94): It still welds. Anything.
-  * Scrapped battle droid (91, group): "Roger roger." The war has been over
+  * Scrapped battle droid (91): "Roger roger." The war has been over
     for years, but nobody told it.
   * Rusty droideka (96): It rolls in, unfolds and does not stop shooting.
   * Foundry smelter droid (95): Full of molten durasteel up to the neck.
@@ -888,30 +928,30 @@ come in groups.
   * Living statue droid (102): It has stood there for a hundred years, in
     the pose of a hero.
   * Art thief (101): He is not here for you. But you have seen his face.
-  * Clone Wars relic droid (100, group): Somebody forgot to take the
+  * Clone Wars relic droid (100): Somebody forgot to take the
     batteries out of this exhibit.
   * Detention guard (103): "Where are you taking this thing?"
-  * Rioting inmate (102, group): Orange clothes, broken bench legs and
+  * Rioting inmate (102): Orange clothes, broken bench legs and
     nothing to lose.
   * Interrogation droid (105): A black ball with a needle. It hums.
-  * Imperial cadet (104, group): Top of the class in marching.
+  * Imperial cadet (104): Top of the class in marching.
   * Combat instructor (107): "Again!"
   * AT-DP training walker (107): They practise with live ammunition here.
   * ISB agent (108): White uniform. He already has a file about you.
   * ISB loyalty officer (110): He asks the questions. All of them.
-  * Death trooper (112, group): He works for Imperial Intelligence, and he
+  * Death trooper (112): He works for Imperial Intelligence, and he
     never takes off the helmet.
   * Purge trooper commander (112): He was here on the night when it burned.
   * Fallen Temple Guard (111): He guards the Temple again, but not for the
     Jedi.
   * Jedi training droid (109): It thinks that this is still a lesson.
-  * Ruin scavenger (108, group): He sells what the Jedi left behind.
+  * Ruin scavenger (108): He sells what the Jedi left behind.
   * Noghri bodyguard (116): The Grand Admiral never goes anywhere without
     one of them. You never see him.
   * Thrawn's sentry droid (115): He trains against these. With his bare
     hands.
   * Star Destroyer captain (115): He has a hat, and he wants a bigger ship.
-  * Undercity mutant (114, group): He went down to look for work. That was a
+  * Undercity mutant (114): He went down to look for work. That was a
     long time ago, and he has changed.
   * Dianoga (113): One eye, seven arms, and it lives in the garbage.
   * Pale stalker (115): White skin, no eyes, and it smells you.
@@ -922,6 +962,146 @@ come in groups.
   * Umbaran court spy (121): Sly Moore's people. They listen at every door.
   * Sovereign Protector (124): The best of the Royal Guards. Only the
     Emperor knows how many there are.
+  * Stone mite (89): A finger-long pest that eats duracrete, and boots.
+  * Feral tooka (89): It had a name once. It bit the one who gave it.
+  * Malfunctioning pit droid (89): Hit it on the nose and it folds. Miss the
+    nose and it does not.
+  * B1 droid straggler (90): Roger roger. Roger? Roger is not answering.
+  * Spice-mad addict (90): He sees things. One of them looks like you, and
+    he hates it.
+  * Undercity scavenger (90): He strips speeders. He strips droids. He looks
+    at your boots.
+  * Grav-ball hooligan (90): His team lost. Somebody has to pay for that.
+  * Cable mynock (90): It chews on power cables, and your blaster smells
+    delicious.
+  * Nikto street tough (91): A face like old leather, and knuckles to match.
+  * Aqualish brawler (91): He does not like you. His friend does not like
+    you either.
+  * Balosar death stick pusher (91): Two small antennas droop from his hair.
+    He sells what makes them droop.
+  * Speeder thief (91): He has a tool for every lock and an excuse for every
+    owner.
+  * Weequay cutthroat (92): He was a pirate, until his captain sold the
+    ship.
+  * Rodian gunman (92): Big black eyes and a small quick blaster. He shoots
+    second.
+  * Devaronian con man (92): Red skin, two horns, and the friendliest smile
+    in the street.
+  * Pyke lookout (92): He has a comlink, a cigarra, and no imagination.
+  * Slythmonger (92): Slyth, spice, death sticks: he sells everything that
+    ends in tears.
+  * Cat burglar (92): Black clothes, soft shoes. That is your necklace, by
+    the way.
+  * Zealot of the New Order (92): He paints "traitors" on the Temple walls,
+    and he would like to paint it on you.
+  * Conduit worm (92): It lives in the wires and feeds on current. You have
+    a full power pack.
+  * Dug loan shark (93): He lends with his feet and collects with his fists.
+    Dugs do everything the other way around.
+  * Pyke spice cutter (93): He mixes the spice with things that you do not
+    want to know.
+  * Pale tunnel dweller (93): His grandparents went down there. He has never
+    seen the sky, and it hurts his eyes.
+  * Protection racketeer (93): Nice street. It would be a shame if something
+    happened to it.
+  * ISB informer (93): He writes everything down. You are on page nine.
+  * Street kouhun (93): Somebody let it out of its box. It was meant for a
+    senator.
+  * Black Sun courier (94): He has a case chained to his arm and a deadline.
+  * Klatooinian bruiser (95): He speaks with his fists, and he has a lot to
+    say.
+  * Zabrak knife fighter (95): Two vibroknives, and he has names for both.
+  * Nautolan gangster (95): A white suit, green tentacles, and three men who
+    laugh when he does.
+  * Gamorrean cartel guard (95): A Hutt pays him in food. It is an honest
+    arrangement.
+  * Smuggler with a grudge (95): You remind him of somebody who still owes
+    him nine thousand.
+  * Corrupt officer (95): He has a badge, and a price list.
+  * Corporate saboteur (95): He works for a rival company. He will not say
+    which one, not even now.
+  * Rogue binary loader (95): Two huge arms made for crates. It has stopped
+    to read the labels.
+  * Trandoshan debt hunter (96): Lose an arm, and he grows a new one. Lose
+    yours, and he keeps it.
+  * Clawdite impostor (96): He looked like an office clerk. His face is
+    still deciding.
+  * Cyborg brawler (96): One arm is his own. The other one hits harder.
+  * Underground pit fighter (96): He practises on people who look at him.
+  * Separatist sleeper agent (96): He has waited twenty years for a signal.
+    You sneezed at the wrong moment.
+  * Relic smuggler (96): He sells pieces of the old Temple to collectors.
+    You look like competition.
+  * Corridor ghoul (96): A blind white hound from the old levels. It hears
+    you think.
+  * LIN demolition droid (96): A small dome on treads that lays mines. That
+    is what it was built for.
+  * Crimson Dawn blade (97): He wears a red scarf so that nobody sees the
+    difference afterwards.
+  * Reactivated B2 droid (97): Somebody found it in the scrap and thought
+    that it would make a good guard.
+  * Zygerrian slave catcher (97): He measures you with his eyes and names a
+    price.
+  * Houk debt collector (98): Two hundred kilos of overdue payment.
+  * Gand findsman (98): He follows signs in the fog that nobody else can
+    see. Today they lead to you.
+  * BX commando droid (98): The war is over. Nobody has told him, and he
+    would not listen.
+  * Hutt cartel overseer (99): A Quarren with a whip who counts everything
+    twice, even fingers.
+  * Besalisk smasher (99): Four arms with four different hammers.
+  * Escaped nexu (99): Somebody in the towers kept it as a pet, until dinner
+    time.
+  * Falleen spice broker (100): His scent makes people agree with him. His
+    guards help with the rest.
+  * Duracrete worm (100): It eats buildings. The street in front of it has a
+    hole now.
+  * Scrapyard crusher droid (100): It sorts metal from everything else.
+  * Hylobon enforcer (101): A tusked face under a Crimson Dawn mask, and an
+    electrostaff.
+  * Kaleesh mercenary (101): The mask is made from the skull of something
+    that lost.
+  * Escaped gundark (101): Two big arms, two small ones, and ears that you
+    should not pull.
+  * Pyke underboss (102): A long breathing mask and a short temper. He
+    answers to Oba Diah and to nobody else.
+  * Bounty hunter with your puck (102): He looks at the hologram, then at
+    you, then at the hologram.
+  * Nightbrother exile (102): Yellow and black skin, and a hate that has
+    lost its address.
+  * Kyuzo contract killer (103): A wide metal hat and a very quiet walk.
+  * IG assassin droid (103): A thin metal cylinder of a head that turns all
+    the way around. So do the arms.
+  * Senate assassin (103): A bodyguard who changed employers, and was told
+    not to tell anybody.
+  * Mandalorian renegade (104): He sold his honour and kept the jetpack.
+  * HK assassin droid (104): It wears a cape. It calls you a target, very
+    politely.
+
+  THE LAW ON CORUSCANT
+
+They leave you alone as long as you are not wanted, but they hunt Jedi and
+Temple Guards.
+
+  * Customs inspector (92): He opens every crate and closes every second
+    one.
+  * Coruscant Security officer (93): A blue uniform and a stun baton. He was
+    here before the Empire, and he hopes to be here after it.
+  * Police massiff handler (93): The beast on his leash has better manners
+    than he does.
+  * Underworld police officer (94): Dark armor, a helmet with a grille, and
+    no illusions left.
+  * Stormtrooper on patrol (95): White armor. All of them look the same, and
+    that is the idea.
+  * Underworld police lieutenant (96): He knows every gang boss by name, and
+    two of them by their birthdays.
+  * Imperial watch officer (97): A grey cap, shiny boots, and a rank plate
+    that he polishes when nobody looks.
+  * Viper probe droid (97): It floats on its long legs around the corner and
+    sends pictures of you to somebody.
+  * Stormtrooper sergeant (98): An orange pauldron and a list with names.
+  * KX patrol droid (99): A black security droid, two metres tall. It is
+    polite as long as its orders are.
 
   BOSSES
 

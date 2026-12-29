@@ -14899,6 +14899,9 @@ void Handle_item(int Ind, int item) {
 		p_ptr->using_up_item = item;
 		mstaff_absorb_aux(Ind, i);
 #endif
+	} else if (p_ptr->current_npc) {
+		npc_look_at(Ind, item);
+		return; /* the pack stays as it is until he agrees */
 	} else if (p_ptr->current_rune) {
 		rune_enchant(Ind, item);
 #ifdef ENABLE_DEMOLITIONIST

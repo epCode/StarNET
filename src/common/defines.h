@@ -576,7 +576,7 @@
 #define MAX_K_IDX	1280	/* Max size for "k_info[]" */
 #define MAX_A_IDX	512	/* Max size for "a_info[]" */
 #define MAX_E_IDX	384	/* Max size for "e_info[]" */
-#define MAX_R_IDX	1408	/* Max size for "r_info[]" */
+#define MAX_R_IDX	1664	/* Max size for "r_info[]" */
 #define MAX_V_IDX 	256	/* Max size for "v_info[]" */
 #define MAX_RE_IDX	128	/* Max size for "re_info[]" */
 #define MAX_TR_IDX	256	/* Max size for "t_info[]" */
@@ -1681,11 +1681,42 @@
 #define FEAT_SHIP	293
 #define FEAT_JOBSPOT	294
 #define FEAT_NEONFLOOR	295
+/* People and streets */
+#define FEAT_CANYON		296
+#define FEAT_TRAFFIC_H1		297
+#define FEAT_TRAFFIC_H2		298
+#define FEAT_TRAFFIC_V1		299
+#define FEAT_TRAFFIC_V2		300
+#define FEAT_SPEEDER		301
+#define FEAT_STALL		302
+#define FEAT_HOLOAD		303
+#define FEAT_BED		304
+#define FEAT_BACTATANK		305
+#define FEAT_GRAFFITI		306
+#define FEAT_BENCH		307
+#define FEAT_STEAM		308
+#define FEAT_GRATING		309
+#define FEAT_BARRICADE		310
+#define FEAT_SHELF		311
+#define FEAT_STAGE		312
+#define FEAT_HYDROPONICS	313
+#define FEAT_SEATS		314
+#define FEAT_AWNING		315
+#define FEAT_SCRAPHEAP		316
+#define FEAT_CRAWLER		317
+#define FEAT_TREADS		318
+#define FEAT_PODRACER		319
+#define FEAT_OLDHULL		320
+#define FEAT_RACETRACK		321
+#define FEAT_STONESEATS		322
+#define FEAT_WATERTANK		323
+/* END STREETS */
 /* END PLANETS */
 
 /* BEGIN PLANET MONSTERS */
 #define RI_PLANET_FIRST	1169
-#define RI_PLANET_LAST	1312
+#define RI_PLANET_OLD_LAST	1312	/* before there were friendly people */
+#define RI_PLANET_LAST	1473	/* RI_LAST_CORUSCANT */
 #define RI_CRIMINAL_FIRST	1291
 #define NUM_CRIMINALS	12
 #define RI_PIT_FIRST	1303
@@ -1926,6 +1957,8 @@
 #define RID_GANG_LEAVE	31
 #define RID_BRIBE	32
 #define RID_LEARN	33	/* learn a technique from a holocron */
+#define RID_NPC_TRADE	34	/* street vendors, see npc.c */
+#define RID_NPC_SELL	35
 #define PDATA_SIZE	64
 
 /* The Force: Techniques are learned from holocrons, for skill points (server/force.c) */

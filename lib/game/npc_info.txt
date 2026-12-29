@@ -1,0 +1,1894 @@
+# File: npc_info.txt
+#
+# The people in the streets: who is friendly, who lives where, what they say and
+# what they sell. What they look like and how strong they are is in r_info.txt.
+# The code is src/server/npc.c. Restart the server after a change.
+#
+# L:name            a set of sentences that several kinds of people share
+# T:sentence        one sentence of it. * at the beginning: he does something
+#                   instead of speaking. $n = the player's name, $r = his species,
+#                   $d = a dungeon nearby and the way to it, $t = a town
+#
+# I:name            a set of goods for street vendors
+# K:item:number     one of them, and how many he has at most
+#
+# N:number:role     somebody from r_info.txt. The roles:
+#                     citizen  talks, and runs away from fights
+#                     vendor   the same, but buys and sells
+#                     fighter  helps you against enemies
+#                     police   the same, but attacks wanted people (and Jedi on Coruscant)
+#                     enemy    attacks everybody. Only needed for people who live
+#                              on Coruscant, all others come from r_info.txt alone
+# P:place=number    where he lives, and how common he is there. The places:
+#                     Coruscant, good:  homes towers park senate financial monument
+#                     Coruscant, mixed: port pads coco uscru night jedi
+#                     Coruscant, bad:   works industry 1313 slums
+#                     Tatooine: anchorhead tosche eisley jawas espa, and desert
+#                               for the sand around the towns
+#                   How many bad people there are in each place is in npc.c.
+# D:dungeons        enemies: also lives in these dungeons of Coruscant: works l1313
+#                   museum detention academy isb temple command undercity palace
+# C:jobs            what he can do in a scene: vendor musician dancer police gang
+#                   boss guest worker medic patient scholar rich prisoner racer
+#                   fighter droid cook vermin pilot
+# G:percent:a:b     so many percent of them come in a group of a to b
+# S:sets            sentences that he uses besides his own
+# T:sentence        his own sentences, twice as common
+# W:goods:number    a vendor's goods, and how many different things he has
+
+L:city
+T:The shuttle is late. The shuttle is always late.
+T:Rent went up again. The view did not.
+T:They closed another level. "Maintenance," they say. Nobody comes back from maintenance.
+T:If you want something real to eat, go to CoCo Town.
+T:Careful at night. The lower you go, the darker it gets.
+T:$t. Take a taxi, not the stairs.
+T:They say there is something interesting around: $d. I would not go there.
+T:I lost my speeder keys on level 4980. I live on 5002. You can imagine.
+T:Do not lean on the railing. People lean on the railing.
+
+L:empire
+T:Lower your voice. The walls work for the ISB.
+T:Long live the Emperor. Is he gone? Good.
+T:My neighbour asked a question in public. I have a new neighbour now.
+T:They pulled down the statue of a Jedi and put up one of him. It is bigger.
+T:Curfew, patrols, checks. At least the trains.. no, the trains are late, too.
+T:If you know any Jedi, tell them to stay away from here. The troopers shoot first.
+
+L:rich
+T:One simply cannot get good droids these days.
+T:The upper levels are full. Of people like you, apparently.
+T:I never go below level 5000. The air has already been used.
+T:I own a painting of the lower city. It is quite enough lower city for me.
+T:My speeder has a bath.
+
+L:night
+T:The night is young, and it is always night down here.
+T:Stay away from the men with the yellow eyes and the long masks. Pykes.
+T:Black Sun drinks here, Crimson Dawn drinks there. Do not mix them.
+T:Somebody offered me death sticks. I went home and thought about my life.
+T:There is a fight tonight, in the Pit. I have money on the Besalisk.
+T:The lights never go off. After a week you forget what sleep is.
+
+L:lower
+T:Up there they have the sun. We have pipes.
+T:Keep walking. Whoever stops gets asked for money.
+T:The gangs take a third, the Empire takes a third, and the rest goes to the landlord.
+T:I heard screams from the old factory. Then I heard nothing. Nothing was worse.
+T:There is a way down not far from here: $d. If you like that sort of thing.
+T:Never follow a crying child into an alley. It is a trick. Even the child is a trick.
+T:A good blaster is cheaper than a good neighbour.
+T:You smell like the upper levels. Do something about that.
+
+L:calm
+T:Sit down for a moment. The city will still be loud afterwards.
+T:There was a sea here once. All of it is below us now.
+T:I count the airspeeders. I got to nine thousand, and then I had to sneeze.
+T:Everybody hurries. Nobody arrives.
+
+L:temple
+T:It burned for three days. We saw the smoke from every level.
+T:They were good to us, the people in the robes. Whatever the Holonet says.
+T:Do not stand in front of the ruins for too long. Somebody counts who does.
+T:My mother saw a small green one once. He laughed at her hat.
+T:There are doors in there that look like walls.
+
+L:tourist
+T:Which way is the Senate? Everybody points up.
+T:We only came for the food at Dex's.
+T:$t, says the map. The map says a lot of things.
+T:Is it always this loud?
+T:Somebody took a picture of us, and then he took the camera.
+
+L:spacer
+T:Landing fees, docking fees, breathing fees.
+T:Customs is in a bad mood today. Hide your spare blaster.
+T:Endor? Nothing there but trees and something that bites your ankles.
+T:I flew to Mustafar once. My boots melted. I left them there.
+T:Do not land without a permit. They shoot, and then they send you the bill.
+T:The Wookiees on Kashyyyk pay well for blaster parts. Do not tell the Empire.
+
+L:market
+T:Look with your eyes, pay with your credits!
+T:For you I make a special price. It is higher.
+T:No refunds. No exchanges. No questions.
+T:Fresh today! The day has thirty hours, right?
+
+L:farm
+T:Two suns, and both of them hate me.
+T:The Tuskens took my neighbour's bantha. Then they took my neighbour.
+T:Water is worth more than credits. You can not drink credits.
+T:If the wind smells of iron, get inside. Sandstorm.
+T:The Hutts send somebody each season. We pay, he leaves. That is the whole law here.
+T:Never leave a vaporator alone with a Jawa.
+
+L:rumor
+T:People talk about a place: $d. Something moved in there.
+T:If you want trouble, I know where you find it: $d.
+T:$t, if you have to go somewhere.
+T:Jabba pays for silence, and he pays for noise. He only never pays late, because nobody dares to ask.
+T:Boba Fett was seen again. Somebody will be missing tomorrow.
+T:They found an old holocron in a cave. It was worth more than the cave.
+T:The Jawas move their camp, but they always come back to the same place.
+T:Do not go out at night without a light. At noon do not go out without water.
+T:A trader told me that the Rancor below the palace has a keeper who loves it. Imagine that.
+
+L:crook
+T:Jabba has ears in every wall. Greasy ones.
+T:Bib Fortuna smiles at you? Then count your fingers.
+T:Greedo owes money to everybody who owes money.
+T:There is a lizard with a net who looks for people like you. Bossk. Do not run, he likes that.
+T:If somebody asks who won the game: he did.
+T:You did not hear that from me. You did not hear anything from me.
+
+L:race
+T:The Boonta Eve is only once a year, but people crash all year.
+T:Below the arena are old tunnels. The noise wakes up what lives there.
+T:Beggar's Canyon at full speed. That is how you find out who you are, and where your teeth are.
+T:Never bet on a human. Well. Once.
+
+L:jawatip
+T:*draws a map into the sand, and wipes it away before you can remember it.
+T:*says "$d" and shakes its head.
+
+L:tmarket
+T:Cheaper than in the store, and it is real!
+T:Do not touch if you do not buy!
+T:My children have to eat. All nineteen.
+T:You haggle like a farmer.
+
+I:food
+K:Ration Bar:4
+K:Strip of Bantha Jerky:5
+K:Hubba Gourd:4
+K:Black Melon:4
+K:Glass of Spotchka:2
+K:Mug of Jawa Juice:2
+K:Dex's Special:2
+K:Wookiee-Ookiee:4
+K:Fortune biscuit:3
+
+I:drinks
+K:Hubba Juice:4
+K:Melon Juice:4
+K:Water:5
+K:Corellian Ale:2
+K:Mug of Strong Jawa Juice:2
+K:Glass of Mustafarian Firewater:1
+K:Light Bacta:4
+
+I:medicine
+K:Light Bacta:6
+K:Bacta:5
+K:Strong Bacta:4
+K:Bacta Infusion:3
+K:Antitoxin:4
+K:Full Cleansing:2
+K:Kolto Leaf:3
+K:Restore Energy:2
+K:Resistance:2
+K:Heroism:4
+
+I:tools
+K:Fuel Canister:5
+K:Fusion Lantern:1
+K:Everglow Rod:1
+K:Miner's Headlamp:1
+K:Vibro-Pick:1
+K:Fusion Pick:1
+K:Lockpick:1
+K:Backpack Safety Lock:1
+K:Tarpaulin:1
+K:Climbing Gear:1
+K:Iron Spike:15
+
+I:chips
+K:Short Hop:8
+K:Escape Route:5
+K:Speeder Recall:4
+K:Analysis:4
+K:Area Scan:4
+K:Bug Removal:2
+K:Battle Tactics:3
+K:Trap and Door Demolition:2
+K:Heat Scan:3
+K:Exit Scan:3
+K:Purge:1
+K:Recharging:1
+
+I:packs
+K:Power Pack:20
+K:High-Capacity Power Pack:12
+K:Overcharged Power Pack:12
+K:Focused Power Pack:12
+K:Ion Power Pack:12
+K:Stun Power Pack:12
+K:Incendiary Power Pack:10
+K:Cryo Power Pack:10
+
+I:trinkets
+K:Pendant:1
+K:Necklace:1
+K:Cuff:1
+K:Kyber Shard:1
+K:Holoprojector:1
+K:Glow Lamp:1
+K:Fancy Shirt:1
+K:Party Cape:1
+K:Cloth Hat:1
+
+I:fence
+K:Lockpick:1
+K:Escape Route:4
+K:Speed:3
+K:Thermal:3
+K:Ion:3
+K:Flash:4
+K:Smoke:4
+K:Set of Leather Gloves:1
+K:Shadow Cloak:1
+K:Short Vibroblade:1
+K:Overcharged Power Pack:15
+K:Strong Bacta:3
+K:Area Scan:1
+
+I:tfood
+K:Ration Bar:4
+K:Strip of Bantha Jerky:5
+K:Hubba Gourd:4
+K:Black Melon:4
+K:Hubba Juice:3
+K:Melon Juice:3
+
+I:tdrinks
+K:Water:5
+K:Hubba Juice:3
+K:Melon Juice:3
+K:Mug of Jawa Juice:2
+K:Corellian Ale:2
+
+I:tmedicine
+K:Light Bacta:4
+K:Bacta:2
+K:Antitoxin:2
+K:Slow Poison:3
+K:Cure Poison:2
+K:Kolto Leaf:2
+K:Resist Heat:2
+K:Boldness:2
+
+I:tscrap
+K:Scrap Power Pack:20
+K:Fuel Canister:3
+K:Glow Rod:2
+K:Fusion Lantern:1
+K:Iron Spike:10
+K:Shovel:1
+K:Mining Pick:1
+K:Bone Club:1
+K:Small Metal Disc:3
+K:Rusty Trooper Armour:1
+K:Vibroknife:1
+K:Goggles:1
+K:Shock Baton:1
+
+I:tpacks
+K:Scrap Power Pack:25
+K:Power Pack:15
+K:High-Capacity Power Pack:8
+K:Ion Power Pack:8
+K:Focused Power Pack:6
+
+I:ttools
+K:Fuel Canister:4
+K:Glow Rod:3
+K:Fusion Lantern:1
+K:Miner's Headlamp:1
+K:Iron Spike:12
+K:Shovel:1
+K:Flare:4
+K:Lockpick:1
+K:Tarpaulin:1
+K:Flint:2
+
+############ Coruscant: those who were there from the beginning ############
+
+# Black Sun soldier
+N:1213:enemy
+P:works=4 financial=3 1313=2 night=2
+C:gang
+G:25:2:3
+
+# Street thug
+N:1224:enemy
+P:slums=8 1313=7 industry=6 works=6 night=5 coco=3
+C:gang fighter
+G:20:2:3
+
+# Death stick dealer
+N:1225:enemy
+P:uscru=5 night=5 1313=3
+
+# Undercity pickpocket
+N:1226:enemy
+P:coco=6 homes=8 park=8 monument=9 towers=5 senate=5 financial=6 port=5 uscru=4 night=3 slums=3
+
+# Pyke enforcer
+N:1227:enemy
+P:1313=5 slums=5
+C:gang
+G:25:2:3
+
+# Pyke spice captain
+N:1228:enemy
+P:1313=1
+C:boss
+
+# Crimson Dawn enforcer
+N:1229:enemy
+P:night=4 uscru=4 1313=2
+C:gang
+G:25:2:3
+
+# Swoop gang rider
+N:1230:enemy
+P:night=5 slums=4 industry=4 pads=2 coco=2
+C:racer
+G:25:2:3
+
+# Police droid
+N:1231:police
+P:homes=5 towers=6 financial=6 senate=4 park=4 coco=3 port=3 uscru=2 night=1 monument=3
+C:police
+G:15:2:2
+
+# Coruscant Guard trooper
+N:1232:police
+P:senate=5 jedi=4 monument=3 port=2 financial=2
+C:police
+G:20:2:3
+
+# Coruscant riot trooper
+N:1233:police
+P:jedi=1 senate=1 night=1
+C:police
+
+# Coruscant hawk-bat
+N:1234:enemy
+P:park=4 towers=3 pads=3 industry=2 slums=2
+G:20:2:2
+
+# Duracrete slug
+N:1235:enemy
+P:slums=3 industry=3 works=2
+
+# Armored rat
+N:1236:enemy
+P:slums=3 industry=2 1313=2
+C:vermin
+
+# Trandoshan bouncer
+N:1237:enemy
+P:night=3 uscru=2 1313=3
+C:boss
+
+# Zygerrian slaver
+N:1238:enemy
+P:1313=3 slums=3 port=2
+C:boss
+
+# ISB agent
+N:1254:police
+P:senate=2 jedi=3 towers=1 monument=1 port=1
+C:police
+
+############ Coruscant: citizens ############
+
+# Office clerk
+N:1313:citizen
+P:homes=6 towers=10 financial=10 senate=4 coco=3 port=3 pads=2
+C:guest rich
+S:city empire
+T:Form 7-B? You want the other tower. They will send you back here, though.
+T:Forty floors of stairs. The turbolift is broken again.
+T:I count credits all day. None of them are mine.
+
+# Senate aide
+N:1314:citizen
+P:senate=14 towers=5 monument=4 financial=3
+C:guest rich
+S:empire rich
+T:The Senator is not available. The Senator is never available.
+T:We still vote, you know. The Emperor still ignores it.
+T:If anybody asks, you did not see me talk to you.
+
+# Senate page
+N:1315:citizen
+P:senate=10 monument=3
+S:empire
+T:Out of my way, please! Message for the rotunda!
+T:Did you know that the pods in the rotunda can fly? I am not allowed to fly them.
+
+# Lobbyist
+N:1316:citizen
+P:senate=9 financial=7 towers=4
+C:rich guest
+S:rich
+T:Everybody has a price, friend. I just print the list.
+T:The Trade Federation was an excellent client. Until it was not.
+
+# Muun banker
+N:1317:citizen
+P:financial=12 towers=5 senate=3
+C:rich guest
+S:rich
+T:Interest never sleeps. Neither do I.
+T:The Banking Clan belongs to the Empire now. My desk stayed the same.
+
+# Neimoidian trader
+N:1318:citizen
+P:financial=8 port=5 pads=4 towers=3
+C:rich guest
+S:rich
+T:Is this legal? I will make it legal.
+T:I had nothing to do with Naboo. Nothing!
+
+# Chagrian politician
+N:1319:citizen
+P:senate=8 towers=3 monument=3
+C:rich guest
+S:empire rich
+T:Order! Order! Sorry. A habit of my people.
+T:In the old Senate we shouted. Now we whisper.
+
+# Pantoran heiress
+N:1320:citizen
+P:towers=8 senate=4 financial=4 uscru=3 monument=3
+C:rich guest dancer
+S:rich
+T:Is that blood on your boots? How original.
+T:The opera is dreadful this season. I have been six times.
+
+# Theelin singer
+N:1321:citizen
+P:uscru=8 night=6 towers=2
+C:musician dancer
+S:night
+T:I sang for a Hutt once. The money was good, the smell was not.
+T:Two shows tonight. Come early, the good tables go first.
+
+# Twi'lek dancer
+N:1322:citizen
+P:uscru=10 night=8 1313=2
+C:dancer guest
+S:night
+T:Buy a drink or move along, sweetheart.
+T:The floor lights up when you step on it. That is all the magic there is.
+
+# Bith musician
+N:1323:citizen
+P:uscru=8 night=7 coco=3 monument=2
+C:musician
+S:night
+T:Any requests? Not that one. Everybody wants that one.
+T:I can hear your heartbeat. You should sit down more often.
+
+# Ortolan musician
+N:1324:citizen
+P:uscru=6 night=6 coco=3
+C:musician
+S:night
+T:Is there food where you come from? Good food?
+T:I play for free if the kitchen is open.
+
+# Holonews reporter
+N:1325:citizen
+P:senate=5 monument=4 coco=3 uscru=3 financial=3
+C:guest scholar
+S:city empire
+T:We are live in three, two.. what do you think about the new curfew?
+T:I had a great story once. It was deleted. So was my colleague.
+
+# Hovering cam droid
+N:1326:citizen
+P:senate=4 monument=4 coco=2 uscru=3
+C:droid
+T:*circles around you and clicks.
+T:*zooms in on your face.
+
+# Opera guest
+N:1327:citizen
+P:towers=5 uscru=5 senate=2
+C:rich guest dancer
+S:rich
+T:Squid Lake! Again! It is about.. water, I believe.
+T:They say the Emperor has a box there. Nobody looks up to check.
+
+# Mon Calamari diplomat
+N:1328:citizen
+P:senate=7 port=3 monument=3
+C:rich guest
+S:empire
+T:My people build the finest ships. The Empire wants them painted grey.
+T:The air here is so dry. How do you all breathe it?
+
+# Gungan tourist
+N:1329:citizen
+P:monument=8 coco=4 port=5 uscru=3 park=3
+C:guest
+S:tourist
+T:Mesa never seein so many bombad big houses!
+T:How wude! That speeder almost hitten mesa!
+T:Wheresa da water in dis place?
+
+# Lurmen tourist
+N:1330:citizen
+P:monument=6 park=4 port=4
+C:guest
+S:tourist
+T:Is this the mountain? The whole mountain? We have bigger rocks at home.
+T:Everybody walks so fast here. Where are they all going?
+
+# Ithorian gardener
+N:1331:citizen
+P:park=14 monument=5 homes=3
+C:worker
+S:calm
+T:Every tree on this planet has a name. I know all of them.
+T:Please do not step on the grass. It has had a hard day.
+
+# Cerean scholar
+N:1332:citizen
+P:senate=3 towers=4 monument=6 jedi=4 homes=3
+C:scholar
+S:calm temple
+T:The university took my lectures about the Republic out of the archive. All of them.
+T:Ask me about history. Quietly.
+
+# Togruta student
+N:1333:citizen
+P:homes=6 coco=5 monument=5 uscru=4 night=3
+C:scholar guest dancer
+S:city night
+T:Exam tomorrow. I have read the title of the book.
+T:My roommate joined the Navy. We do not talk any more.
+
+# University student
+N:1334:citizen
+P:homes=8 coco=6 monument=5 night=5 uscru=5
+C:scholar guest dancer
+S:city night
+T:Do you have two credits for the shuttle? Three? Five?
+T:I study law. By the time I finish there will be none left.
+
+# Nautolan bartender
+N:1335:citizen
+P:uscru=6 night=6 coco=3 1313=2 port=2
+C:cook guest
+S:night
+T:You smell of trouble. That costs extra.
+T:Death sticks? Not in my place. Out.
+
+# Kaminoan physician
+N:1336:citizen
+P:towers=4 financial=2 homes=3
+C:medic
+S:calm
+T:You would benefit from a longer neck. Most people would.
+T:Tipoca City is gone. Do not ask me how. I am not to say.
+
+# Medcenter doctor
+N:1337:citizen
+P:homes=5 towers=3 coco=3 slums=1 1313=1
+C:medic
+S:city
+T:Blaster burns, speeder crashes, and one Hutt with a cold. A quiet day.
+T:Let me see that. No? Then do not bleed on the floor.
+
+# Surgical droid
+N:1338:citizen
+P:homes=3 towers=2 coco=2 port=2
+C:medic droid
+T:Please remain calm. Most of you will still be there afterwards.
+T:*holds up a bone saw, looks at you, and puts it away again.
+
+# Waiting patient
+N:1339:citizen
+P:homes=2 coco=1
+C:patient
+S:city
+T:Number four thousand and twelve. They are at sixty.
+T:It only hurts when I breathe.
+
+# Air taxi pilot
+N:1340:citizen
+P:port=7 pads=6 coco=5 uscru=5 homes=3 financial=3
+C:pilot racer guest
+S:city spacer
+T:Need a ride? The stand is over there. I am on my break.
+T:Never look down. That is the first rule. The second rule is about the tip.
+T:I once had a Jedi in the back seat. He jumped out. In the air!
+
+# Dockworker
+N:1341:citizen
+P:port=12 pads=14 industry=2 works=1
+C:worker pilot guest patient
+S:spacer lower
+T:Mind the crates! They bite. Two of them really do.
+T:Everything on this planet comes through here. We make nothing but paperwork.
+
+############ Coruscant: friendly fighters ############
+
+# Wookiee dockworker
+N:1342:fighter
+P:port=5 pads=6 coco=2 industry=1 works=1
+C:worker
+T:*growls something that sounds friendly.
+T:*pats you on the head and almost breaks your neck.
+
+############ Coruscant: citizens ############
+
+# Duros pilot
+N:1343:citizen
+P:port=9 pads=9 coco=3 uscru=2
+C:pilot guest
+S:spacer
+T:My people flew between the stars when yours were still afraid of fire.
+T:Customs took my cargo, my licence, and my sandwich.
+
+# Sullustan navigator
+N:1344:citizen
+P:port=7 pads=7 coco=3
+C:pilot guest
+S:spacer
+T:Nien Nunb is my cousin. Everybody is my cousin.
+T:Hyperspace is easy. It is the streets here that I cannot understand.
+
+# Protocol droid
+N:1345:citizen
+P:senate=6 financial=5 port=5 towers=5 homes=3 monument=3
+C:droid
+T:I beg your pardon! Was I in your way? I usually am.
+T:The odds that you leave this street alive are.. never mind.
+T:I am fluent in over six million forms of communication. Nobody listens in any of them.
+
+# Astromech droid
+N:1346:citizen
+P:port=7 pads=7 coco=3 towers=2 homes=2 works=1
+C:droid worker
+T:*whistles at you.
+T:*beeps and rolls around you twice.
+T:*makes a sound that would be rude in Basic.
+
+# Mouse droid
+N:1347:citizen
+P:towers=4 financial=4 senate=4 port=3 homes=2
+C:droid
+T:*squeals and turns around.
+T:*stops, thinks, and drives on.
+
+# Gonk droid
+N:1348:citizen
+P:port=4 pads=4 coco=3 homes=2 industry=2 works=2 slums=1
+C:droid
+T:Gonk.
+T:Gonk. Gonk.
+
+# Street sweeper droid
+N:1349:citizen
+P:homes=5 towers=4 senate=4 financial=4 monument=4 park=3 coco=3
+C:droid
+T:*sweeps dust over your boots.
+T:*looks at your boots and sighs. Droids should not be able to sigh.
+
+# Waitress droid
+N:1350:citizen
+P:coco=6 uscru=2 homes=1
+C:cook droid
+T:Hey honey, sit down, I will be right with you.
+T:You want a cup of ardees?
+T:Someone to see you, honey! Oh. My mistake.
+
+# Cooking droid
+N:1351:citizen
+P:coco=3 homes=2 uscru=2
+C:cook droid
+T:*waves a ladle at you.
+T:You call that hungry? Come back when you mean it.
+
+# Street child
+N:1352:citizen
+P:coco=4 homes=4 slums=2 1313=2 night=2 port=2
+C:guest patient
+S:city
+T:Want to see a dead speeder? Costs one credit.
+T:My dad was a pilot. My mum says so.
+T:You talk funny.
+
+# Old beggar
+N:1353:citizen
+P:coco=3 night=4 uscru=3 slums=3 1313=2 port=3 jedi=3
+C:guest patient
+S:lower
+T:Spare a credit? The Emperor will not miss it.
+T:I fought in the war. No, the other side. No, the other one.
+
+# Factory worker
+N:1354:citizen
+P:industry=4 works=4 coco=4 homes=4
+C:worker guest patient
+S:lower
+T:The droids took my job. Then the Empire took the droids.
+T:Do not breathe too deep down here.
+
+# Ugnaught welder
+N:1355:citizen
+P:industry=3 works=3 pads=3 coco=2
+C:worker guest
+S:lower
+T:I have spoken.
+T:Who built this? A Hutt with no hands?
+
+# Talz janitor
+N:1356:citizen
+P:homes=3 towers=3 senate=2 uscru=2
+C:worker guest
+T:*hums a deep, slow song.
+T:*points at the floor. It is wet.
+
+# Xexto juggler
+N:1357:citizen
+P:coco=4 monument=4 night=5 uscru=4
+C:musician dancer
+S:night
+T:Watch this! Do not watch my third hand.
+T:Applause is nice, credits are nicer.
+
+# Elderly Coruscanti
+N:1358:citizen
+P:homes=8 park=8 monument=5 towers=3
+C:guest patient scholar
+S:calm temple
+T:We used to see the Jedi walk by. So polite.
+T:In my day you could see the sun from this bench.
+T:They changed the name of the street four times. I still use the first one.
+
+# Museum guide
+N:1359:citizen
+P:monument=8 senate=3
+C:scholar
+S:tourist
+T:This is Umate, the last mountain top that you can touch. Please do not take any of it home.
+T:The hall about the Clone Wars is closed. It has been closed for years.
+
+# Iktotchi pilot
+N:1360:citizen
+P:port=5 pads=5 uscru=2
+C:pilot guest
+S:spacer
+T:Do not take the third lane today. Just do not.
+T:I had a bad feeling about this landing. Look at my ship.
+
+# Kel Dor engineer
+N:1361:citizen
+P:towers=3 pads=4 port=4 financial=2
+C:pilot worker guest
+S:spacer
+T:You breathe oxygen. On purpose.
+T:This whole level stands on pillars from the Old Republic. I have seen them. Do not jump.
+
+# Dug street racer
+N:1362:citizen
+P:night=5 coco=2 industry=1 slums=1 uscru=2
+C:racer guest
+S:night
+T:Out of the lane, dinosaur legs!
+T:Sebulba was an amateur.
+
+# Swoop bike racer
+N:1363:citizen
+P:night=5 uscru=2 slums=1 1313=1
+C:racer guest
+S:night
+T:The next race is tonight. Under the bridge. You did not hear it from me.
+T:No brakes. Brakes are for the others.
+
+# Anzellan droidsmith
+N:1364:citizen
+P:coco=4 industry=2 works=2 port=2
+C:worker
+S:lower
+T:Hey hey! No squeeze!
+T:Bad motivator. Always bad motivator.
+
+# Mirialan weaver
+N:1365:citizen
+P:coco=5 homes=4 jedi=2 monument=2
+C:guest
+S:calm
+T:That coat has a hole. I could fix it. You could also stop getting shot.
+T:Every thread has two ends. So does every street.
+
+# Phindian gambler
+N:1366:citizen
+P:uscru=6 night=5 1313=2
+C:guest patient
+S:night
+T:One more round and I am rich. Or barefoot.
+T:The house always wins. So I bought a small piece of the house.
+
+# Umbaran clerk
+N:1367:citizen
+P:senate=5 financial=4 towers=3
+C:guest rich
+S:empire
+T:You came from the south. You will leave to the east. Just a guess.
+T:I only keep the records. I do not ask what they are for.
+
+# Abednedo courier
+N:1368:citizen
+P:financial=5 coco=5 homes=4 port=4 night=2
+C:guest
+S:city
+T:Is this level 5120? No? Then where am I?
+T:It is ticking. It is supposed to do that. I think.
+
+# Selkath water engineer
+N:1369:citizen
+P:homes=3 works=3 industry=2 park=2
+C:worker
+S:lower
+T:A trillion people flush every morning. Think about that.
+T:There are things in the pipes. Big ones. I only turn the valves.
+
+# Alley tooka
+N:1370:citizen
+P:homes=4 coco=5 slums=3 1313=3 night=3
+T:*rubs against your leg.
+T:*looks at you as if you owe it a fish.
+T:*yawns and shows all of its teeth.
+
+# Handcuffed prisoner
+N:1371:citizen
+C:prisoner
+T:It was my twin brother! Ask my twin brother!
+T:Tell my wife that I will be late. About nine years.
+
+############ Coruscant: friendly fighters ############
+
+# Retired clone trooper
+N:1372:fighter
+P:coco=4 homes=3 slums=3 1313=3 works=3 jedi=3 night=2 industry=2
+C:guest patient
+S:lower
+T:Good soldiers follow orders. I stopped being one.
+T:I had two million brothers. Now I have a bad knee.
+T:Kid, keep your back to the wall and your pack full.
+
+# Wookiee bodyguard
+N:1373:fighter
+P:towers=3 financial=3 uscru=3 port=2
+T:*looks down at you and yawns.
+T:*growls. The people behind him suddenly walk on the other side.
+
+# Zabrak bodyguard
+N:1374:fighter
+P:towers=4 financial=4 senate=4 uscru=3 monument=2
+C:guest
+S:rich
+T:Keep your distance from my client.
+T:Nice blaster. Leave it where it is.
+
+# Guild hunter with a conscience
+N:1375:fighter
+P:port=2 coco=2 slums=3 1313=4 industry=2 works=2 night=2
+C:guest
+S:lower
+T:I am not here for you. I checked.
+T:The Guild says no questions. I ask them anyway.
+
+# Rebel contact
+N:1376:fighter
+P:coco=2 port=3 night=2 slums=3 1313=3 industry=3 works=3 jedi=3
+C:guest
+S:lower
+T:You did not get my name. Good.
+T:They have the towers. We have the stairs, and there are more stairs.
+T:You never saw me. I never saw you. Good luck out there.
+
+# Smuggler of refugees
+N:1377:fighter
+P:jedi=5 port=2 slums=3 1313=2
+S:temple
+T:Look for the mark on the wall, three lines and a curve. Behind it is a friend.
+T:There is a door behind the ruins. If they come for you, find it.
+T:Do not light that blade here. Not in the open.
+
+# Neighbourhood watchman
+N:1378:fighter
+P:homes=4 coco=5 slums=3 works=2 industry=2
+C:guest
+S:city lower
+T:Somebody has to do it. The police never comes down here.
+T:Lights on, doors locked, and call me if you hear something.
+
+# Besalisk bouncer
+N:1379:fighter
+P:uscru=5 night=5 coco=2 1313=2
+S:night
+T:No weapons on the dance floor. You can keep them, just do not dance.
+T:Name? Not on the list. You could be on the floor, though.
+
+# Lasat refugee
+N:1380:fighter
+P:slums=4 1313=3 industry=3 works=3 coco=2
+C:guest
+S:lower
+T:There are not many of us left. There are enough.
+T:You smell them before you see them. Boot polish.
+
+# Mandalorian exile
+N:1381:fighter
+P:1313=2 slums=2 night=2 port=2 industry=1
+T:This is the way. Down the street, then left.
+T:I hunt gangs. Today that makes us allies.
+
+# Off-duty gladiator
+N:1382:fighter
+P:1313=3 night=2 slums=2
+C:guest fighter
+S:lower
+T:Is he bothering you? Please say yes.
+T:Ten rounds. The tenth one is always somebody you know.
+
+############ Coruscant: street vendors ############
+
+# Ithorian herb seller
+N:1383:vendor
+P:coco=6 park=5 homes=3 monument=3
+C:vendor
+S:market calm
+W:medicine:4
+T:Fresh kolto leaves! Good for wounds, bad for pies.
+T:Smell this. No, with the nose that you have.
+
+# Toydarian parts dealer
+N:1384:vendor
+P:coco=5 port=5 pads=3 works=3 1313=2
+C:vendor
+S:market
+W:tools:4
+T:Republic credits? Imperial credits? Real money, good!
+T:Mind tricks do not work on me. Only money.
+
+# Sullustan gadget peddler
+N:1385:vendor
+P:coco=5 financial=3 uscru=3 port=3 night=3
+C:vendor
+S:market
+W:chips:4
+T:Everything works! Most of it works today!
+T:Two for the price of three. No, wait.
+
+# Rodian noodle cook
+N:1386:vendor
+P:coco=7 homes=4 night=5 slums=2 1313=3 industry=2
+C:vendor cook
+S:market
+W:food:4
+T:Hot noodles! Hot! Do not touch the pot!
+T:Extra spicy or extra extra spicy?
+
+# Besalisk grill cook
+N:1387:vendor
+P:coco=6 port=5 pads=4 uscru=4
+C:vendor cook
+S:market
+W:food:4
+T:Old friend! What can I get you?
+T:Nerf, bantha, or surprise. Take the nerf.
+
+# Ugnaught tool seller
+N:1388:vendor
+P:works=4 industry=4 pads=3 coco=3
+C:vendor
+S:market lower
+W:tools:4
+T:Good steel. Not like the rubbish from upstairs.
+T:You break it, you buy two.
+
+# Duros chip seller
+N:1389:vendor
+P:financial=4 port=5 towers=3 coco=3
+C:vendor
+S:market spacer
+W:chips:4
+T:Maps, codes, tactics. Fresh from a very honest source.
+T:Need to be somewhere else in a hurry? This one here.
+
+# Gran fruit seller
+N:1390:vendor
+P:homes=6 park=4 coco=5 towers=2
+C:vendor
+S:market
+W:food:4
+T:Meilooruns! No, we have no meilooruns. Melons!
+T:Squeeze it and you own it.
+
+# Chadra-Fan tinkerer
+N:1391:vendor
+P:coco=4 works=3 slums=3 1313=3
+C:vendor
+S:market lower
+W:tools:4
+T:It was a toaster yesterday. Now it is much, much better.
+T:Squeak if you see something that you like.
+
+# Quarren fishmonger
+N:1392:vendor
+P:coco=4 port=4 slums=2
+C:vendor
+S:market
+W:food:3
+T:Fresh from the Western Sea! Do not ask how fresh.
+T:That one winked at you. That means it is good.
+
+# Power pack seller
+N:1393:vendor
+P:port=4 pads=4 night=3 1313=5 slums=3 industry=3 works=3
+C:vendor
+S:market lower
+W:packs:4
+T:Empty blaster? Sad story. I have the happy end.
+T:Ion for droids, stun for in-laws.
+
+# Twi'lek jeweller
+N:1394:vendor
+P:uscru=4 monument=4 night=3 towers=2 financial=2
+C:vendor
+S:market rich
+W:trinkets:3
+T:For your wife? For your husband? For both?
+T:The stones are from Mygeeto. The prices are from here.
+
+# Vending droid
+N:1395:vendor
+P:port=5 pads=4 homes=4 towers=4 monument=4 financial=3 night=3 senate=2
+C:vendor
+W:drinks:4
+T:INSERT CREDITS.
+T:THIRSTY? TIRED? WOUNDED? INSERT CREDITS.
+
+# Back-alley medic
+N:1396:vendor
+P:slums=5 1313=5 industry=3 works=3 night=3 coco=1
+C:vendor medic
+S:lower
+W:medicine:4
+T:No names, no records, no refunds.
+T:Bacta is bacta. Do not read the label.
+
+# Tooka-eyed fence
+N:1397:vendor
+P:1313=4 slums=4 night=3 works=2
+C:vendor
+S:lower
+W:fence:4
+T:I do not ask. You do not tell. That is called trust.
+T:That fell off a speeder. While it was flying. We were there.
+
+############ Coruscant: police and guards ############
+
+# Coruscant Security officer
+N:1398:police
+P:senate=7 financial=6 towers=6 homes=5 monument=6 coco=4 uscru=4 park=4 port=4 pads=2 night=2 slums=1
+C:police
+T:Move along.
+T:You look like somebody who carries something. Do you carry something?
+
+# Underworld police officer
+N:1399:police
+P:1313=3 slums=3 night=3 works=2 industry=2 uscru=2
+C:police
+G:20:2:2
+T:The upper levels have laws. Down here we have me.
+T:I arrest six a night. The other six thousand wait.
+
+# Underworld police lieutenant
+N:1400:police
+P:1313=2 slums=1 night=1 works=1
+C:police
+T:Bring me one witness who can still talk. Just one.
+
+# Stormtrooper on patrol
+N:1401:police
+P:senate=6 port=6 pads=5 monument=4 financial=3 towers=2 jedi=4 night=1 works=1 homes=1
+C:police
+G:30:2:3
+T:Move along. Move along.
+T:Have you seen these droids? Any droids?
+T:Those are the old blast marks. Too accurate for Rodians.
+
+# Stormtrooper sergeant
+N:1402:police
+P:senate=3 port=3 pads=2 jedi=2 monument=1
+D:academy command palace
+C:police
+T:Identification.
+T:You there. Slowly.
+
+# Imperial watch officer
+N:1403:police
+P:senate=4 port=3 towers=2 jedi=2 financial=2
+D:academy isb command
+C:police
+T:Everything here is under control. My control.
+T:Report to me if you see robes. Brown ones above all.
+
+# Customs inspector
+N:1404:police
+P:port=5 pads=4
+C:police
+T:Anything to declare? Think before you answer.
+T:That scanner has a mind of its own.
+
+# Viper probe droid
+N:1405:police
+P:jedi=3 senate=1 port=2 slums=1 industry=1
+D:isb temple command
+T:*transmits something in a code that you do not know.
+T:*turns its biggest eye towards you.
+
+# KX patrol droid
+N:1406:police
+P:senate=2 port=2 jedi=1
+D:isb command palace
+C:police
+T:Congratulations. You are not being detained.
+T:State your business. Briefly.
+
+# Police massiff handler
+N:1407:police
+P:port=2 night=2 slums=1 1313=1 pads=1
+C:police
+T:He only bites if you run. So run, if you like.
+
+############ Coruscant: enemies ############
+
+# Nikto street tough
+N:1408:enemy
+P:slums=8 1313=8 industry=5 works=5 night=3 port=2
+D:l1313
+C:gang fighter
+G:20:2:3
+
+# Klatooinian bruiser
+N:1409:enemy
+P:slums=5 1313=6 industry=4 works=4 night=2
+D:l1313 works
+C:gang fighter
+
+# Weequay cutthroat
+N:1410:enemy
+P:slums=7 1313=7 industry=4 works=3 port=3 pads=4 night=3
+D:l1313
+C:gang
+
+# Aqualish brawler
+N:1411:enemy
+P:1313=7 slums=5 night=6 uscru=3 port=3 pads=3
+D:l1313
+C:gang fighter
+
+# Rodian gunman
+N:1412:enemy
+P:slums=6 1313=7 night=4 pads=3 port=3 industry=3 coco=2
+D:l1313
+C:gang
+
+# Devaronian con man
+N:1413:enemy
+P:uscru=6 night=5 towers=5 financial=5 monument=5 port=4 coco=4 homes=3
+D:museum
+
+# Balosar death stick pusher
+N:1414:enemy
+P:uscru=7 night=7 1313=4 coco=3 senate=1 homes=3
+
+# Dug loan shark
+N:1415:enemy
+P:1313=5 night=4 slums=4 uscru=2
+C:boss
+
+# Houk debt collector
+N:1416:enemy
+P:1313=4 slums=4 industry=3 night=2 works=3
+D:l1313
+C:boss fighter
+
+# Trandoshan debt hunter
+N:1417:enemy
+P:1313=5 slums=5 industry=4 works=4 night=2 pads=2
+D:l1313
+C:gang
+
+# Zabrak knife fighter
+N:1418:enemy
+P:1313=5 slums=5 night=4 works=2
+D:detention l1313
+C:gang fighter
+
+# Nautolan gangster
+N:1419:enemy
+P:night=6 uscru=5 1313=5 port=2
+D:museum detention
+C:boss gang
+
+# Falleen spice broker
+N:1420:enemy
+P:uscru=3 night=3 financial=3 towers=2 1313=2
+C:boss
+
+# Black Sun courier
+N:1421:enemy
+P:financial=4 night=4 port=4 1313=3 uscru=3 works=4
+D:works
+C:gang
+
+# Pyke lookout
+N:1422:enemy
+P:1313=7 slums=6 night=3
+D:l1313
+C:gang
+
+# Pyke spice cutter
+N:1423:enemy
+P:1313=5 slums=6 industry=3
+D:l1313
+C:gang
+
+# Pyke underboss
+N:1424:enemy
+P:1313=2 slums=2
+D:l1313
+C:boss
+
+# Hylobon enforcer
+N:1425:enemy
+P:night=2 uscru=2 1313=2 financial=1
+D:detention
+C:boss gang
+
+# Crimson Dawn blade
+N:1426:enemy
+P:night=3 uscru=3 financial=2 towers=1 1313=2
+D:museum
+C:gang
+
+# Gamorrean cartel guard
+N:1427:enemy
+P:1313=5 slums=3 works=2 night=2
+D:l1313
+C:gang fighter
+
+# Hutt cartel overseer
+N:1428:enemy
+P:1313=3 slums=2 industry=1
+D:l1313
+C:boss
+
+# Kyuzo contract killer
+N:1429:enemy
+P:1313=2 slums=1 towers=1 night=1
+
+# Gand findsman
+N:1430:enemy
+P:1313=3 slums=3 industry=3 night=1
+
+# Clawdite impostor
+N:1431:enemy
+P:senate=4 towers=4 financial=4 monument=3 homes=4 uscru=3 port=2
+D:museum isb
+
+# Kaleesh mercenary
+N:1432:enemy
+P:1313=2 slums=2 industry=2 pads=1
+D:detention
+
+# Mandalorian renegade
+N:1433:enemy
+P:1313=1 slums=1 industry=1 pads=1 night=1
+D:detention
+
+# Bounty hunter with your puck
+N:1434:enemy
+P:1313=2 night=2 port=2 slums=2 industry=1 coco=1
+
+# IG assassin droid
+N:1435:enemy
+P:industry=2 works=2 1313=1 slums=1
+D:works l1313
+
+# BX commando droid
+N:1436:enemy
+P:industry=3 works=3 slums=2 1313=1
+D:works undercity
+
+# Reactivated B2 droid
+N:1437:enemy
+P:industry=4 works=4 slums=1
+D:works
+
+# B1 droid straggler
+N:1438:enemy
+P:industry=5 works=5 slums=4
+D:works undercity
+G:25:2:3
+
+# HK assassin droid
+N:1439:enemy
+P:towers=1 1313=1 industry=1 works=1
+D:works
+
+# Cyborg brawler
+N:1440:enemy
+P:1313=5 slums=4 works=3 industry=3 night=2
+D:l1313
+C:fighter gang
+
+# Nightbrother exile
+N:1441:enemy
+P:1313=1 slums=2 industry=1
+D:detention undercity
+
+# Spice-mad addict
+N:1442:enemy
+P:slums=8 1313=6 night=5 uscru=3 industry=3
+
+# Undercity scavenger
+N:1443:enemy
+P:slums=8 industry=6 works=5 1313=4
+D:undercity works
+
+# Pale tunnel dweller
+N:1444:enemy
+P:slums=5 industry=3 works=2
+D:undercity
+
+# Slythmonger
+N:1445:enemy
+P:uscru=4 night=4 1313=3
+
+# Protection racketeer
+N:1446:enemy
+P:coco=6 slums=5 1313=5 homes=3 night=4
+C:gang
+G:25:2:3
+
+# Speeder thief
+N:1447:enemy
+P:homes=6 towers=6 pads=6 port=5 park=4 coco=4 financial=3
+C:racer
+
+# Grav-ball hooligan
+N:1448:enemy
+P:coco=4 night=6 uscru=5 homes=3 park=4 industry=3
+C:fighter
+G:35:2:4
+
+# Underground pit fighter
+N:1449:enemy
+P:1313=4 slums=4 night=3
+D:detention l1313
+C:fighter
+
+# Besalisk smasher
+N:1450:enemy
+P:1313=2 industry=3 works=3 pads=2
+D:works
+C:fighter boss
+
+# Zygerrian slave catcher
+N:1451:enemy
+P:1313=4 slums=5 port=3 pads=3
+C:gang
+
+# Smuggler with a grudge
+N:1452:enemy
+P:port=5 pads=6 night=3 1313=3 coco=2
+
+# Senate assassin
+N:1453:enemy
+P:senate=2 towers=2 financial=2 monument=1
+D:palace isb
+
+# Cat burglar
+N:1454:enemy
+P:towers=6 senate=4 financial=5 homes=6 monument=5 park=4
+D:museum
+
+# Corrupt officer
+N:1455:enemy
+P:homes=3 financial=3 coco=3 uscru=3 night=3 port=3 park=2 senate=2
+D:detention
+
+# Corporate saboteur
+N:1456:enemy
+P:financial=5 towers=4 industry=4 works=4 pads=3
+D:works
+
+# Separatist sleeper agent
+N:1457:enemy
+P:senate=3 port=3 towers=2 pads=2 monument=3 industry=2
+
+# ISB informer
+N:1458:enemy
+P:senate=4 homes=5 coco=5 uscru=4 monument=4 park=4 jedi=6 night=2
+D:isb
+
+# Relic smuggler
+N:1459:enemy
+P:jedi=8 monument=2 port=2
+D:museum temple
+
+# Zealot of the New Order
+N:1460:enemy
+P:jedi=7 senate=2 monument=2 coco=2
+D:academy temple
+G:25:2:3
+
+# Stone mite
+N:1461:enemy
+P:slums=2 industry=3 works=3 pads=1
+D:undercity works
+G:30:2:3
+
+# Conduit worm
+N:1462:enemy
+P:industry=4 works=4 slums=3 1313=2
+D:undercity works
+
+# Street kouhun
+N:1463:enemy
+P:towers=2 homes=2 slums=3 1313=3 uscru=1
+D:l1313 undercity temple
+
+# Feral tooka
+N:1464:enemy
+P:slums=4 1313=3 industry=2 night=1
+D:undercity
+
+# Duracrete worm
+N:1465:enemy
+P:industry=2 works=2 slums=2
+D:undercity
+
+# Corridor ghoul
+N:1466:enemy
+P:slums=4 works=2 industry=2
+D:undercity
+
+# Escaped nexu
+N:1467:enemy
+P:park=3 pads=2 slums=1 monument=1 1313=1
+D:undercity
+
+# Escaped gundark
+N:1468:enemy
+P:pads=2 slums=2 park=2 industry=1
+D:undercity detention
+
+# Cable mynock
+N:1469:enemy
+P:pads=5 port=3 industry=3 works=2
+D:undercity works
+
+# Rogue binary loader
+N:1470:enemy
+P:pads=5 port=3 industry=4 works=4
+D:works
+
+# Scrapyard crusher droid
+N:1471:enemy
+P:industry=3 works=3
+D:works
+
+# Malfunctioning pit droid
+N:1472:enemy
+P:pads=4 industry=4 works=4 port=2
+D:works
+G:30:2:3
+
+# LIN demolition droid
+N:1473:enemy
+P:industry=3 works=3 slums=1
+D:works
+
+############ Tatooine: citizens ############
+
+# Moisture farmer
+N:1474:citizen
+P:anchorhead=10 tosche=5 eisley=3 desert=8 espa=1
+C:guest
+S:farm rumor
+T:Condensers, always the condensers.
+T:Good harvest this year. That means we will only be thirsty on some days.
+T:You walk around with that blaster, and I walk around with a wrench. We all fix something.
+
+# Farmhand
+N:1475:citizen
+P:anchorhead=8 tosche=5 desert=4
+C:worker guest
+S:farm rumor
+T:One more season, then I am out of here. I said that last season.
+T:If you go to Tosche Station, bring me power converters. No? Nobody ever does.
+
+# Settler woman
+N:1476:citizen
+P:anchorhead=7 tosche=2 eisley=4 espa=3
+C:guest
+S:farm
+T:Come in out of the suns before you fall over.
+T:My sister lives in Mos Eisley. I hope that she locks her door.
+
+# Settler child
+N:1477:citizen
+P:anchorhead=7 tosche=2 eisley=3 espa=5
+C:guest
+T:Vroooom! I am in front!
+T:I am Sebulba and you are the wall!
+T:Are you a bounty hunter? A real one?
+
+# Old settler
+N:1478:citizen
+P:anchorhead=6 tosche=2 eisley=3 espa=2
+C:guest
+S:farm rumor
+T:They dug holes everywhere and found nothing. Then something found them.
+T:See that wreck in the dunes? It was there before my grandfather.
+
+# Speeder mechanic
+N:1479:citizen
+P:anchorhead=4 tosche=10 eisley=5 espa=5
+C:worker
+S:rumor
+T:Sand in the repulsor. It is always sand in the repulsor.
+T:Sure, it flies. It only flies left, but it flies.
+
+# Station regular
+N:1480:citizen
+P:tosche=10 anchorhead=2
+C:guest
+S:rumor
+T:The game table is mine until sunset.
+T:There used to be more of us. They all left. Somebody has to stay and complain.
+
+# Cantina regular
+N:1481:citizen
+P:eisley=8 espa=5 tosche=2
+C:guest
+S:rumor crook
+T:My friend here has a problem with your face. I am trying to be nice about it.
+T:Keep your hands where the bartender can see them.
+
+# Cantina dancer
+N:1482:citizen
+P:eisley=4 espa=6
+C:dancer
+S:crook
+T:Never stand on the grate in front of the big slug. Never.
+T:Buy me a drink and I will tell you which table cheats.
+
+# Modal band player
+N:1483:citizen
+P:eisley=5 espa=3
+C:musician
+S:crook
+T:Play the same song. That is what they shout. Every night.
+
+# Friendly Jawa
+N:1484:citizen
+P:jawas=14 anchorhead=2 tosche=3 eisley=4 espa=2 desert=3
+C:guest worker
+T:Utinni!
+T:Ubanya e? Ikee?
+T:*points at your blaster and rubs its hands.
+T:*pulls at your sleeve and offers you a bolt.
+
+# Jawa youngling
+N:1485:citizen
+P:jawas=8
+C:guest
+T:*giggles and hides behind a wheel.
+T:Utinni! Utinni!
+
+# Jawa clan elder
+N:1486:citizen
+P:jawas=4
+C:guest boss
+S:jawatip
+T:*talks for a long time. You understand "sand", "big" and "run".
+T:Mombay m'bwa. Good trade, long life.
+
+# Gonk power droid
+N:1487:citizen
+P:anchorhead=3 tosche=6 eisley=4 jawas=6 espa=4
+C:droid
+T:Gonk.
+T:*walks into a wall, turns, and walks into you.
+
+# Treadwell droid
+N:1488:citizen
+P:anchorhead=5 tosche=5 jawas=5 espa=2
+C:droid
+T:*checks a vaporator that is not there.
+T:*blinks at you.
+
+# Sandblasted protocol droid
+N:1489:citizen
+P:eisley=4 espa=4 jawas=4 anchorhead=1
+C:droid
+T:Sand! In every joint! I was made for embassies!
+T:I speak Bocce. It is like a second language to me. Nobody here says anything nice in it.
+
+# Pit crew droid
+N:1490:citizen
+P:espa=7 tosche=3 jawas=3
+C:droid worker
+T:*salutes and drops a wrench.
+T:*juggles three bolts and swallows one.
+
+# Podrace fan
+N:1491:citizen
+P:espa=12 eisley=2
+C:guest
+S:race
+T:BOONTA! BOONTA! BOONTA!
+T:I put my roof on the blue pod. My wife does not know yet.
+T:You should have seen the crash in the canyon last week. Beautiful!
+
+# Podracer mechanic
+N:1492:citizen
+P:espa=8
+C:worker
+S:race
+T:Two engines, one rope, and a madman between them. That is all.
+T:Do not stand behind it. Do not stand in front of it either.
+
+# Podracer pilot
+N:1493:citizen
+P:espa=3
+C:racer
+S:race
+T:Everybody asks how I steer. Nobody asks how I stop. I do not know, either.
+T:Second place is the first one who explodes.
+
+# Gran bookmaker
+N:1494:citizen
+P:espa=5 eisley=2
+C:guest
+S:race crook
+T:Odds on the red one are twenty to one. There is a reason.
+T:All bets are final. So are most races.
+
+# Quarter resident
+N:1495:citizen
+P:espa=9
+C:guest worker
+S:rumor
+T:They say that we are free. The rent says something else.
+T:Up there, on the third row, that is where the boy lived who won the race.
+
+# Bantha herder
+N:1496:citizen
+P:desert=6 anchorhead=2 espa=1
+C:guest
+S:farm rumor
+T:They are gentle. It is just that they are gentle with their whole weight.
+T:Never walk behind a bantha in single file. Tuskens do that, and look at them.
+
+# Eopie rider
+N:1497:citizen
+P:desert=5 espa=3 anchorhead=2
+C:guest
+S:rumor
+T:Hold your breath. Now. Thank you.
+
+# Dewback handler
+N:1498:citizen
+P:eisley=4 desert=2 tosche=1
+C:worker
+S:rumor
+T:At night they sleep where they stand. So do I.
+T:The troopers like them. The dewbacks do not like the troopers.
+
+# Rodian card player
+N:1499:citizen
+P:eisley=5 espa=4
+C:guest
+S:crook
+T:You have lost before you sit down, friend.
+T:Never play with the Devaronian in the corner. Never.
+
+# Dune sea wanderer
+N:1500:citizen
+P:desert=4 jawas=1 eisley=1
+C:guest
+S:rumor
+T:Forty thousand steps since the last shade.
+T:Walk at dawn, rest at noon, hide at night.
+
+############ Tatooine: friendly fighters ############
+
+# Farm militiaman
+N:1501:fighter
+P:anchorhead=5 tosche=3 desert=5
+S:farm rumor
+T:I shot womp rats from a skyhopper as a boy. Raiders are bigger. That makes it easier.
+T:If the Tuskens come, ring the bell and get behind me.
+
+# Freelance gunslinger
+N:1502:fighter
+P:eisley=5 espa=4 tosche=1
+C:guest
+S:crook rumor
+T:I am between jobs. Yours pays?
+T:Fast is nice. First is better.
+
+# Krayt hunter
+N:1503:fighter
+P:espa=2 desert=2 jawas=1 eisley=1
+S:rumor
+T:You do not hunt a krayt. You wait until it is finished with everybody else.
+T:There is a pearl in the belly. That is the easy part to remember.
+
+# Tusken outcast
+N:1504:fighter
+P:jawas=2 desert=2
+T:*makes the sign for "water", then the sign for "no".
+T:*growls softly and points to the horizon.
+
+# Ronin bounty hunter
+N:1505:fighter
+P:eisley=2 espa=2
+S:rumor crook
+T:Some bounties are not worth the credits.
+T:You are not on my list. I do not have a list any more.
+
+############ Tatooine: street vendors ############
+
+# Water carrier
+N:1506:vendor
+P:anchorhead=4 tosche=2 eisley=5 espa=5
+C:vendor
+S:tmarket
+W:tdrinks:3
+T:Water! Cold water! Well, it was cold this morning.
+
+# Pallie seller
+N:1507:vendor
+P:espa=7 eisley=3
+C:vendor
+S:tmarket
+W:tfood:4
+T:You are all skin and bones. Eat something.
+T:My left knee says that there will be a sandstorm. My left knee is always right.
+
+# Jawa scrap trader
+N:1508:vendor
+P:jawas=12 anchorhead=3 tosche=4 eisley=2 desert=2
+C:vendor
+W:tscrap:4
+T:Utinni! Togo togu!
+T:*shows you a glow rod. It is your glow rod.
+
+# Jawa ion pack trader
+N:1509:vendor
+P:jawas=6 tosche=1 eisley=1
+C:vendor
+W:tpacks:3
+T:*makes the sound of an explosion, and then a sound of regret.
+T:Utinni! Boom boom. Good price.
+
+# Junk dealer
+N:1510:vendor
+P:espa=6 eisley=4
+C:vendor
+S:tmarket
+W:tscrap:4
+T:No money, no parts, no deal!
+T:I have everything. If I do not have it, you do not need it.
+
+# Market cook
+N:1511:vendor
+P:eisley=5 espa=6 anchorhead=2
+C:vendor cook
+S:tmarket
+W:tfood:4
+T:Hot! Fresh! Mostly fresh!
+T:Womp rat? Never! Not on this side of the grill.
+
+# Converter salesman
+N:1512:vendor
+P:tosche=5 anchorhead=3 espa=2
+C:vendor
+S:tmarket
+W:ttools:4
+T:Power converters! Finally somebody who really wants to pick some up!
+
+# Pack and holster man
+N:1513:vendor
+P:eisley=5 espa=4 tosche=2
+C:vendor
+S:tmarket crook
+W:tpacks:4
+T:Your blaster is only as good as what you put into it.
+
+# Desert medic
+N:1514:vendor
+P:eisley=4 espa=4 anchorhead=3 jawas=2
+C:vendor medic
+S:tmarket
+W:tmedicine:4
+T:Sunstroke, sand lung, gaffi stick. I have a stim for each.
+T:Drink more water. That is free. The rest is not.
+
+############ Tatooine: police and guards ############
+
+# Militia guard
+N:1515:police
+P:anchorhead=4 tosche=3
+C:police
+T:We look after each other here.
+T:Quiet day. I like quiet days.
+
+# Mos Eisley constable
+N:1516:police
+P:eisley=5
+C:police
+T:No blasters! No blasters! That is what the bartender shouts, and then he calls me.
+T:I did not see that. Do it again and I will have to see it.
+
+# Sandtrooper on patrol
+N:1517:police
+P:eisley=3 espa=1
+C:police
+G:25:2:2
+T:Let me see your identification.
+T:Look, sir. Droids.
+T:Move along.
+
+# Jawa sentry
+N:1518:police
+P:jawas=6
+C:police
+T:Utinni.
+T:*watches your hands.
+
+# Mos Espa enforcer
+N:1519:police
+P:espa=6
+C:police
+T:The boss likes it peaceful. So be peaceful.
+T:Bets are paid at the arena. Debts are paid to me.
+

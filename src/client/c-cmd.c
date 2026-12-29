@@ -2889,6 +2889,17 @@ static cptr guide_topic[][2] = {
 	{ "tips", "Tips that keep you alive" },
 	{ "tip", "Tips that keep you alive" },
 	{ "friends", "Playing with friends" },
+	{ "npc", "People who are not enemies" },
+	{ "npcs", "People who are not enemies" },
+	{ "people", "People who are not enemies" },
+	{ "citizen", "People who are not enemies" },
+	{ "citizens", "People who are not enemies" },
+	{ "friendly", "People who are not enemies" },
+	{ "talk", "People who are not enemies" },
+	{ "talking", "People who are not enemies" },
+	{ "vendor", "People who are not enemies" },
+	{ "vendors", "People who are not enemies" },
+	{ "militia", "People who are not enemies" },
 	{ "credits", "Where this game comes from" },
 	{ NULL, NULL }
 };

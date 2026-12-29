@@ -12597,6 +12597,12 @@ void process_monsters(void) {
 		/* Not enough energy to move */
 		if (m_ptr->energy < tmp) continue;
 
+		/* StarNET: people who are no enemies, and enemies who fight against them */
+		if (npc_act(i)) {
+			if (m_ptr->r_idx) m_ptr->energy = 0;
+			continue;
+		}
+
 
 		/* Break charm spell when out of range - C. Blue */
 		if (m_ptr->charmedignore) {
@@ -12730,8 +12736,8 @@ void process_monsters(void) {
 			/* Only check him if he is playing */
 			if (p_ptr->conn == NOT_CONNECTED) continue;
 
-			/* StarNET: members of your gang leave you alone */
-			if (gang_peace(p_ptr, m_ptr->r_idx)) continue;
+			/* StarNET: friendly people and members of your gang leave you alone */
+			if (npc_peace(pl, i)) continue;
 
 			/* Make sure he's on the same dungeon level */
 			if (!inarea(&p_ptr->wpos, &m_ptr->wpos)) continue;

@@ -125,11 +125,14 @@ static cptr district_name(int type) {
 static cptr gang_names[4] = {"nobody", "the Pyke Syndicate", "Black Sun", "Crimson Dawn"};
 
 static int gang_of(int r_idx) {
-	switch (r_idx) {
-	case RI_P_PYKE_ENFORCER: case RI_P_PYKE_SPICE_CAPTAIN: return(1);
-	case RI_P_BLACK_SUN_SOLDIER: case RI_P_BLACK_SUN_ASSASSIN: case RI_P_BLACK_SUN_BODYGUARD: return(2);
-	case RI_P_CRIMSON_DAWN_ENFORCER: return(3);
-	}
+	cptr name;
+
+	if (r_idx < RI_PLANET_FIRST || r_idx > RI_PLANET_LAST) return(0);
+	/* Their names say it */
+	name = r_name + r_info[r_idx].name;
+	if (prefix(name, "Pyke ")) return(1);
+	if (prefix(name, "Black Sun ")) return(2);
+	if (prefix(name, "Crimson Dawn ")) return(3);
 	return(0);
 }
 static int gang_store(int st) {
@@ -174,6 +177,8 @@ static void add_heat(int Ind, int heat) {
 	if (wanted_level(p_ptr) > old) msg_format(Ind, "\377rYour wanted level on Coruscant rises to %d of 5.", wanted_level(p_ptr));
 	else if (wanted_level(p_ptr) < old) msg_format(Ind, "\377GYour wanted level on Coruscant sinks to %d of 5.", wanted_level(p_ptr));
 }
+/* The same for crimes that npc.c sees */
+void planet_heat(int Ind, int heat) { add_heat(Ind, heat); }
 /* The police forgets, slowly */
 static void cool_down(int Ind) {
 	player_type *p_ptr = Players[Ind];
@@ -924,6 +929,19 @@ void coruscant_confirm(int Ind, int id, bool yes) {
 		Send_gold(Ind, p_ptr->au, p_ptr->balance);
 		break;
 	}
+}
+
+/* Does he have a hunt or a job that asks for these? Then there are more of them in the
+   streets, see npc_pick() in npc.c. */
+bool planet_sought(int Ind, int r_idx) {
+	player_type *p_ptr = Players[Ind];
+	cor_stage *st;
+	int i;
+
+	for (i = 0; i < 5; i++) if (PD(PD_HUNT + i * 3) == r_idx && PD(PD_HUNT + i * 3 + 1) > 0) return(TRUE);
+	if (!PD(PD_JOB) || PD(PD_JOB_STAGE) >= 3) return(FALSE);
+	st = &jobs[PD(PD_JOB) - 1].st[PD(PD_JOB_STAGE)];
+	return(st->type == ST_KILL && st->a == r_idx);
 }
 
 /* Somebody was killed by this player */

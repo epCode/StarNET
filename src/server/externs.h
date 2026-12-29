@@ -3029,6 +3029,36 @@ extern int Send_force(int Ind);
 
 /* coruscant.c */
 extern bool gang_peace(player_type *p_ptr, int r_idx);
+extern void planet_heat(int Ind, int heat);
+
+/* npc.c */
+extern void planet_town_people(struct worldpos *wpos);
+extern void npc_init(void);
+extern void npc_setup(void);
+extern int npc_role(int r_idx);
+extern bool npc_only_here(int r_idx);
+extern u32b npc_dungeons(int r_idx);
+extern int npc_place(struct worldpos *wpos);
+extern bool npc_cast(struct worldpos *wpos, int y, int x, int job);
+extern bool npc_add(struct worldpos *wpos, int y, int x);
+extern void npc_populate(struct worldpos *wpos);
+extern bool npc_respawn(struct worldpos *wpos);
+extern bool npc_wanted(int Ind);
+extern bool npc_friend(int Ind, int m_idx);
+extern bool npc_peace(int Ind, int m_idx);
+extern bool planet_sought(int Ind, int r_idx);
+extern bool npc_spared(int Ind, int m_idx);
+extern void npc_provoke(int Ind, int m_idx);
+extern void npc_hurt(int Ind, int m_idx, bool dead);
+extern void npc_process_player(int Ind);
+extern bool npc_bump(int Ind, int m_idx);
+extern bool npc_act(int m_idx);
+extern cptr npc_mood(int Ind, int m_idx);
+extern void npc_trade(int Ind, int num);
+extern void npc_look_at(int Ind, int item);
+extern void npc_sell(int Ind, bool yes);
+extern void npc_rescue_items(struct worldpos *wpos);
+
 extern int gang_price(player_type *p_ptr, int st);
 extern int wanted_level(player_type *p_ptr);
 extern int pit_floor(player_type *p_ptr);

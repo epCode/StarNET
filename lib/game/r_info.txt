@@ -21288,4 +21288,3152 @@ S:BLINK | TELE_TO | HASTE | ARROW_4
 D:A mask, two vibroblades, and nine hundred fights. Nobody knows who is
 D:behind it.
 
+##### People and enemies of the streets (written by a script, see npc_info.txt) #####
+
+N:1313:Office clerk
+G:t:W
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A grey suit, a grey face, and a caf that went cold an hour ago.
+
+N:1314:Senate aide
+G:t:B
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:She carries three datapads and knows which one is not to be read.
+
+N:1315:Senate page
+G:t:b
+I:112:9d100:20:40:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A boy in a robe that is one size too big.
+
+N:1316:Lobbyist
+G:t:y
+I:112:9d100:20:40:5
+W:90:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He smiles with exactly as many teeth as the occasion requires.
+
+N:1317:Muun banker
+G:t:w
+I:112:9d100:20:40:5
+W:90:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Tall, thin, and slower to blink than you would like.
+
+N:1318:Neimoidian trader
+G:t:g
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He wears a hat that costs more than your blaster.
+
+N:1319:Chagrian politician
+G:t:B
+I:112:9d100:20:40:5
+W:91:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Blue skin, long horns, and an opinion about everything.
+
+N:1320:Pantoran heiress
+G:t:b
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Golden marks on blue cheeks, and two shopping droids behind her.
+
+N:1321:Theelin singer
+G:t:v
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Purple hair, small horns, and a voice that stops traffic.
+
+N:1322:Twi'lek dancer
+G:t:G
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:She never misses a beat, not even when a glass breaks next to her.
+
+N:1323:Bith musician
+G:t:U
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A big smooth head, no nose, and perfect hearing.
+
+N:1324:Ortolan musician
+G:t:B
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Round, blue, with a trunk, and always looking for the buffet.
+
+N:1325:Holonews reporter
+G:t:o
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:She talks to a droid that films everything except what the Empire
+D:dislikes.
+
+N:1326:Hovering cam droid
+G:t:D
+I:112:11d100:20:60:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:A round lens on a repulsor. It films you from your bad side.
+
+N:1327:Opera guest
+G:t:r
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Dressed for the Galaxies Opera House, and already late.
+
+N:1328:Mon Calamari diplomat
+G:t:o
+I:112:9d100:20:40:5
+W:90:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Big round eyes that look at you one at a time.
+
+N:1329:Gungan tourist
+G:t:g
+I:112:9d100:20:40:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He walks backwards to see the tops of the towers, and bumps into
+D:everybody.
+
+N:1330:Lurmen tourist
+G:t:U
+I:112:9d100:20:40:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Big ears, striped fur, and a map that he holds upside down.
+
+N:1331:Ithorian gardener
+G:t:u
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Two mouths, one long neck, and more patience than the plants.
+
+N:1332:Cerean scholar
+G:t:w
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:His head is so tall because he has two hearts and twice the thoughts.
+
+N:1333:Togruta student
+G:t:o
+I:112:9d100:20:40:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:White marks on her face, blue stripes on her montrals, ink on her hands.
+
+N:1334:University student
+G:t:G
+I:112:9d100:20:40:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Tired eyes and a bag full of unreturned datapads.
+
+N:1335:Nautolan bartender
+G:t:g
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:His head tentacles smell what you feel, so he always knows who will not
+D:pay.
+
+N:1336:Kaminoan physician
+G:t:w
+I:112:9d100:20:40:5
+W:91:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Two and a half metres of polite disapproval.
+
+N:1337:Medcenter doctor
+G:t:w
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:She has not slept since the last shift, or the one before.
+
+N:1338:Surgical droid
+G:t:W
+I:112:11d100:20:60:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:A 2-1B unit. It has very steady hands and no small talk.
+
+N:1339:Waiting patient
+G:t:s
+I:112:9d100:20:40:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He has a number in his hand. It is a very high number.
+
+N:1340:Air taxi pilot
+G:t:y
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Goggles, a scarf, and eleven unpaid tickets.
+
+N:1341:Dockworker
+G:t:u
+I:112:9d100:20:40:5
+W:90:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Arms like landing struts and a voice like a cargo horn.
+
+N:1342:Wookiee dockworker
+G:t:u
+I:130:28d100:25:120:20
+W:92:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+D:He carries alone what four others need a lifter for. The Empire has a
+D:paper that says he belongs to somebody.
+
+N:1343:Duros pilot
+G:t:B
+I:112:9d100:20:40:5
+W:91:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Blue skin, red eyes, and a cup of something that smokes.
+
+N:1344:Sullustan navigator
+G:t:U
+I:112:9d100:20:40:5
+W:90:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Big ears, big eyes, and he never gets lost. On the ground he always
+D:does.
+
+N:1345:Protocol droid
+G:t:y
+I:112:11d100:20:60:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:Golden plates, stiff arms, and six million ways to apologize.
+
+N:1346:Astromech droid
+G:t:b
+I:112:11d100:20:60:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:A blue and white barrel on wheels with a mind of its own.
+
+N:1347:Mouse droid
+G:t:D
+I:112:11d100:20:60:5
+W:86:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:An MSE-6 on an errand. It is afraid of everybody.
+
+N:1348:Gonk droid
+G:t:u
+I:112:11d100:20:60:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:A power generator with feet.
+
+N:1349:Street sweeper droid
+G:t:s
+I:112:11d100:20:60:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:It cleans the same ten metres of street since the days of the Republic.
+
+N:1350:Waitress droid
+G:t:r
+I:112:11d100:20:60:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:A WA-7 on a single wheel, with a tray and an attitude.
+
+N:1351:Cooking droid
+G:t:o
+I:112:11d100:20:60:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:A COO unit that insults its guests while it stirs.
+
+N:1352:Street child
+G:t:U
+I:112:9d100:20:40:5
+W:85:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Small, fast, and already behind you.
+
+N:1353:Old beggar
+G:t:s
+I:112:9d100:20:40:5
+W:85:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He has a bowl, a blanket, and a very straight back.
+
+N:1354:Factory worker
+G:t:u
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Twelve hours on the line, and twelve to dream about it.
+
+N:1355:Ugnaught welder
+G:t:r
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Knee-high to a loader droid, and he yells at it all day.
+
+N:1356:Talz janitor
+G:t:w
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:White fur, four eyes, and a mop.
+
+N:1357:Xexto juggler
+G:t:R
+I:112:9d100:20:40:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Six arms, eleven balls, and a hat on the ground.
+
+N:1358:Elderly Coruscanti
+G:t:W
+I:112:9d100:20:40:5
+W:86:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:She has lived on this level for eighty years, and it was better before.
+
+N:1359:Museum guide
+G:t:b
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He knows the date of everything and the meaning of nothing.
+
+N:1360:Iktotchi pilot
+G:t:r
+I:112:9d100:20:40:5
+W:90:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Thick horns that point down. He says that he feels turbulence before it
+D:comes.
+
+N:1361:Kel Dor engineer
+G:t:o
+I:112:9d100:20:40:5
+W:90:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A mask over his mouth, goggles over his eyes. Your air is poison to him.
+
+N:1362:Dug street racer
+G:t:G
+I:112:9d100:20:40:5
+W:90:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He walks on his hands and steers with his feet.
+
+N:1363:Swoop bike racer
+G:t:R
+I:112:9d100:20:40:5
+W:90:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Leather, chrome, and a scar for every curve.
+
+N:1364:Anzellan droidsmith
+G:t:U
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He is as tall as your hand and repairs droids from the inside.
+
+N:1365:Mirialan weaver
+G:t:g
+I:112:9d100:20:40:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Each mark on her face stands for something that she has done.
+
+N:1366:Phindian gambler
+G:t:y
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Very long arms. Watch his sleeves.
+
+N:1367:Umbaran clerk
+G:t:D
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Pale, thin, and he seems to know your name already.
+
+N:1368:Abednedo courier
+G:t:o
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Always running, always late, always with somebody else's package.
+
+N:1369:Selkath water engineer
+G:t:B
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He keeps the fountains running and the sewers where they belong.
+
+N:1370:Alley tooka
+G:t:U
+I:122:5d100:20:40:5
+W:84:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:CLAW:HURT:3d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND
+D:A street cat with big eyes and no owner. It decided to like you.
+
+N:1371:Handcuffed prisoner
+G:t:o
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He swears that he is innocent. The officer next to him yawns.
+
+N:1372:Retired clone trooper
+G:t:W
+I:130:28d100:25:120:20
+W:93:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+S:1_IN_6
+S:ARROW_4
+D:Grey hair, old armor, and a face that you have seen before. Many times.
+
+N:1373:Wookiee bodyguard
+G:t:u
+I:132:46d100:25:140:20
+W:94:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+D:Somebody pays him a lot to stand still. He is good at the other thing,
+D:too.
+
+N:1374:Zabrak bodyguard
+G:t:r
+I:130:28d100:25:120:20
+W:93:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+S:1_IN_6
+S:ARROW_4
+D:Short horns, crossed arms, and eyes that never rest.
+
+N:1375:Guild hunter with a conscience
+G:t:o
+I:132:47d100:25:140:20
+W:95:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+S:1_IN_4
+S:ARROW_4
+D:He only takes the pucks of people who deserve it. So he is poor.
+
+N:1376:Rebel contact
+G:t:G
+I:130:28d100:25:120:20
+W:93:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+S:1_IN_5
+S:ARROW_4
+D:He leans against a wall that he has checked for microphones.
+
+N:1377:Smuggler of refugees
+G:t:U
+I:130:28d100:25:120:20
+W:92:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+S:1_IN_6
+S:ARROW_3
+D:She brings people who can feel the Force out of the city. The way is
+D:marked on walls, if you know where to look.
+
+N:1378:Neighbourhood watchman
+G:t:y
+I:130:27d100:25:120:20
+W:91:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+D:A volunteer with a stun baton and a very loud whistle.
+
+N:1379:Besalisk bouncer
+G:t:o
+I:132:46d100:25:140:20
+W:94:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+D:Four arms. Two of them are for the first guest who misbehaves.
+
+N:1380:Lasat refugee
+G:t:v
+I:130:28d100:25:120:20
+W:93:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+D:Tall and striped. His home was burned by the Empire, and he has not
+D:forgotten one name.
+
+N:1381:Mandalorian exile
+G:t:s
+I:132:47d100:25:140:20
+W:96:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+S:1_IN_4
+S:ARROW_4
+D:The helmet stays on. The blaster stays close.
+
+N:1382:Off-duty gladiator
+G:t:R
+I:132:47d100:25:140:20
+W:95:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND |
+F:BASH_DOOR | OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE |
+F:DROP_1D2
+D:She fights in the Pit for money and in the street for free.
+
+N:1383:Ithorian herb seller
+G:t:u
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Baskets with leaves from a hundred worlds, and a stereo voice.
+
+N:1384:Toydarian parts dealer
+G:t:b
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He hovers behind a heap of parts and names a price for all of them.
+
+N:1385:Sullustan gadget peddler
+G:t:U
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:His coat has more pockets than the city has levels.
+
+N:1386:Rodian noodle cook
+G:t:g
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A steaming pot on wheels. Do not ask what swims in it.
+
+N:1387:Besalisk grill cook
+G:t:o
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Four arms, four grills, one apron.
+
+N:1388:Ugnaught tool seller
+G:t:r
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He bangs a wrench against his stall until somebody buys something.
+
+N:1389:Duros chip seller
+G:t:B
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A folding table full of datachips, all of them "found".
+
+N:1390:Gran fruit seller
+G:t:u
+I:112:9d100:20:40:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Three eyes on the fruit, none on the change.
+
+N:1391:Chadra-Fan tinkerer
+G:t:U
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A small bat face behind magnifying glasses.
+
+N:1392:Quarren fishmonger
+G:t:o
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Tentacles in front of his mouth, and fish in front of everything else.
+
+N:1393:Power pack seller
+G:t:R
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A belt full of packs, all of them charged. He tested them on the wall
+D:behind him.
+
+N:1394:Twi'lek jeweller
+G:t:G
+I:112:9d100:20:40:5
+W:88:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Glittering things on black cloth. Some of them are real.
+
+N:1395:Vending droid
+G:t:y
+I:112:11d100:20:60:5
+W:87:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:A box on legs that sells drinks and follows you.
+
+N:1396:Back-alley medic
+G:t:s
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:She lost her licence and kept the stims.
+
+N:1397:Tooka-eyed fence
+G:t:y
+I:112:9d100:20:40:5
+W:89:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
+F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He buys what you found and sells what others lost.
+
+N:1398:Coruscant Security officer
+G:t:b
+I:128:14d100:25:110:20
+W:93:1:900:3720
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+F:ALLOW_RUNNING | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR |
+F:OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_6
+S:ARROW_3
+D:A blue uniform and a stun baton. He was here before the Empire, and he
+D:hopes to be here after it.
+
+N:1399:Underworld police officer
+G:t:B
+I:128:14d100:25:110:20
+W:94:1:900:3760
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+F:ALLOW_RUNNING | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR |
+F:OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_6
+S:ARROW_4
+D:Dark armor, a helmet with a grille, and no illusions left.
+
+N:1400:Underworld police lieutenant
+G:t:B
+I:130:29d100:25:120:20
+W:96:1:900:9600
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR |
+F:OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 |
+F:EVIL
+S:1_IN_5
+S:ARROW_4 | SLOW
+D:He knows every gang boss by name, and two of them by their birthdays.
+
+N:1401:Stormtrooper on patrol
+G:u:W
+I:128:15d100:25:110:20
+W:95:1:900:3800
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+F:ALLOW_RUNNING | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR |
+F:OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL |
+F:DEMON | IM_FIRE
+S:1_IN_5
+S:ARROW_4
+D:White armor. All of them look the same, and that is the idea.
+
+N:1402:Stormtrooper sergeant
+G:u:o
+I:130:30d100:25:120:20
+W:98:1:900:9800
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR |
+F:OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 |
+F:EVIL | DEMON | IM_FIRE
+S:1_IN_4
+S:ARROW_4 | SCARE
+D:An orange pauldron and a list with names.
+
+N:1403:Imperial watch officer
+G:u:s
+I:130:29d100:25:120:20
+W:97:1:900:9700
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR |
+F:OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 |
+F:EVIL | DEMON | IM_FIRE
+S:1_IN_4
+S:ARROW_3 | CONF | SCARE
+D:A grey cap, shiny boots, and a rank plate that he polishes when nobody
+D:looks.
+
+N:1404:Customs inspector
+G:t:y
+I:128:14d100:25:110:20
+W:92:1:900:3680
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:ALLOW_RUNNING | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR |
+F:OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_8
+S:ARROW_3
+D:He opens every crate and closes every second one.
+
+N:1405:Viper probe droid
+G:g:D
+I:130:29d100:25:120:20
+W:97:1:900:9700
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:ALLOW_RUNNING | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR |
+F:NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF |
+F:NO_SLEEP | OPEN_DOOR | DROP_90 | DROP_1D2
+S:1_IN_4
+S:ARROW_4 | BLINK
+D:It floats on its long legs around the corner and sends pictures of you
+D:to somebody.
+
+N:1406:KX patrol droid
+G:g:s
+I:132:48d100:25:140:20
+W:99:1:900:19800
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:ALLOW_RUNNING | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR |
+F:NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF |
+F:NO_SLEEP | OPEN_DOOR | DROP_90 | DROP_1D2
+S:1_IN_6
+S:ARROW_4
+D:A black security droid, two metres tall. It is polite as long as its
+D:orders are.
+
+N:1407:Police massiff handler
+G:t:u
+I:128:14d100:25:110:20
+W:93:1:900:3720
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+F:ALLOW_RUNNING | FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR |
+F:OPEN_DOOR | HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_8
+S:ARROW_3
+D:The beast on his leash has better manners than he does.
+
+N:1408:Nikto street tough
+G:h:u
+I:128:13d100:25:110:20
+W:91:1:900:5460
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+D:A face like old leather, and knuckles to match.
+
+N:1409:Klatooinian bruiser
+G:h:o
+I:130:29d100:25:120:20
+W:95:1:900:14250
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+D:He speaks with his fists, and he has a lot to say.
+
+N:1410:Weequay cutthroat
+G:h:U
+I:128:14d100:25:110:20
+W:92:1:900:5520
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_8
+S:ARROW_3
+D:He was a pirate, until his captain sold the ship.
+
+N:1411:Aqualish brawler
+G:h:r
+I:128:13d100:25:110:20
+W:91:1:900:5460
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+D:He does not like you. His friend does not like you either.
+
+N:1412:Rodian gunman
+G:h:g
+I:128:14d100:25:110:20
+W:92:1:900:5520
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_4
+S:ARROW_3
+D:Big black eyes and a small quick blaster. He shoots second.
+
+N:1413:Devaronian con man
+G:h:R
+I:128:14d100:25:110:20
+W:92:1:900:5520
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:TOUCH:EAT_GOLD
+B:TOUCH:EAT_GOLD
+B:HIT:HURT:5d8
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_6
+S:CONF | BLINK
+D:Red skin, two horns, and the friendliest smile in the street.
+
+N:1414:Balosar death stick pusher
+G:p:G
+I:128:13d100:25:110:20
+W:91:1:900:5460
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_6
+S:BA_POIS | CONF | SLOW
+D:Two small antennas droop from his hair. He sells what makes them droop.
+
+N:1415:Dug loan shark
+G:h:U
+I:128:14d100:25:110:20
+W:93:1:900:5580
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_8
+S:SCARE | ARROW_3
+D:He lends with his feet and collects with his fists. Dugs do everything
+D:the other way around.
+
+N:1416:Houk debt collector
+G:O:B
+I:132:48d100:25:140:20
+W:98:1:900:29400
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+D:Two hundred kilos of overdue payment.
+
+N:1417:Trandoshan debt hunter
+G:h:G
+I:130:29d100:25:120:20
+W:96:1:900:14400
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL |
+F:REGENERATE
+S:1_IN_6
+S:ARROW_4
+D:Lose an arm, and he grows a new one. Lose yours, and he keeps it.
+
+N:1418:Zabrak knife fighter
+G:h:r
+I:130:29d100:25:120:20
+W:95:1:900:14250
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+D:Two vibroknives, and he has names for both.
+
+N:1419:Nautolan gangster
+G:h:g
+I:130:29d100:25:120:20
+W:95:1:900:14250
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_5
+S:ARROW_4 | SCARE
+D:A white suit, green tentacles, and three men who laugh when he does.
+
+N:1420:Falleen spice broker
+G:h:G
+I:132:48d100:25:140:20
+W:100:1:900:30000
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_3
+S:CONF | HOLD | SLOW | ARROW_4
+D:His scent makes people agree with him. His guards help with the rest.
+
+N:1421:Black Sun courier
+G:h:s
+I:128:14d100:25:110:20
+W:94:1:900:5640
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_6
+S:ARROW_4 | BLINK
+D:He has a case chained to his arm and a deadline.
+
+N:1422:Pyke lookout
+G:h:y
+I:128:14d100:25:110:20
+W:92:1:900:5520
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_6
+S:ARROW_3 | SHRIEK
+D:He has a comlink, a cigarra, and no imagination.
+
+N:1423:Pyke spice cutter
+G:h:Y
+I:128:14d100:25:110:20
+W:93:1:900:5580
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_5
+S:BA_POIS | CONF
+D:He mixes the spice with things that you do not want to know.
+
+N:1424:Pyke underboss
+G:h:y
+I:132:49d100:25:140:20
+W:102:1:900:30600
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_4
+S:ARROW_4 | SCARE | BLINK
+D:A long breathing mask and a short temper. He answers to Oba Diah and to
+D:nobody else.
+
+N:1425:Hylobon enforcer
+G:H:r
+I:132:49d100:25:140:20
+W:101:1:900:30300
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:ELEC:11d10
+B:HIT:ELEC:11d10
+B:HIT:HURT:11d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL |
+F:IM_ELEC
+D:A tusked face under a Crimson Dawn mask, and an electrostaff.
+
+N:1426:Crimson Dawn blade
+G:p:r
+I:130:29d100:25:120:20
+W:97:1:900:14550
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_6
+S:BLINK | BLIND
+D:He wears a red scarf so that nobody sees the difference afterwards.
+
+N:1427:Gamorrean cartel guard
+G:T:o
+I:130:29d100:25:120:20
+W:95:1:900:14250
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+D:A Hutt pays him in food. It is an honest arrangement.
+
+N:1428:Hutt cartel overseer
+G:h:o
+I:132:48d100:25:140:20
+W:99:1:900:29700
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_5
+S:ARROW_4 | SLOW | SCARE
+D:A Quarren with a whip who counts everything twice, even fingers.
+
+N:1429:Kyuzo contract killer
+G:h:W
+I:132:49d100:25:140:20
+W:103:1:900:30900
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL |
+F:REFLECTING
+S:1_IN_4
+S:ARROW_4 | BLINK
+D:A wide metal hat and a very quiet walk.
+
+N:1430:Gand findsman
+G:h:y
+I:130:30d100:25:120:20
+W:98:1:900:14700
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_4
+S:ARROW_4 | BA_POIS | BLIND
+D:He follows signs in the fog that nobody else can see. Today they lead to
+D:you.
+
+N:1431:Clawdite impostor
+G:t:b
+I:130:29d100:25:120:20
+W:96:1:900:14400
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_4
+S:ARROW_4 | CONF | BLINK
+D:He looked like an office clerk. His face is still deciding.
+
+N:1432:Kaleesh mercenary
+G:h:w
+I:132:49d100:25:140:20
+W:101:1:900:30300
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_5
+S:ARROW_4 | SCARE
+D:The mask is made from the skull of something that lost.
+
+N:1433:Mandalorian renegade
+G:p:s
+I:132:50d100:25:140:20
+W:104:1:900:31200
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL |
+F:REFLECTING
+S:1_IN_4
+S:ARROW_4 | BO_FIRE | BLINK
+D:He sold his honour and kept the jetpack.
+
+N:1434:Bounty hunter with your puck
+G:p:U
+I:132:49d100:25:140:20
+W:102:1:900:30600
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_3
+S:ARROW_4 | HOLD | BLINK
+D:He looks at the hologram, then at you, then at the hologram.
+
+N:1435:IG assassin droid
+G:g:s
+I:132:49d100:25:140:20
+W:103:1:900:30900
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | NONLIVING |
+F:COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF | NO_SLEEP |
+F:OPEN_DOOR | DROP_90 | DROP_1D2
+S:1_IN_3
+S:ARROW_4
+D:A thin metal cylinder of a head that turns all the way around. So do the
+D:arms.
+
+N:1436:BX commando droid
+G:W:U
+I:130:30d100:25:120:20
+W:98:1:900:14700
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | NONLIVING |
+F:COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF | NO_SLEEP |
+F:OPEN_DOOR | DROP_90 | DROP_1D2
+S:1_IN_5
+S:ARROW_4 | BLINK
+D:The war is over. Nobody has told him, and he would not listen.
+
+N:1437:Reactivated B2 droid
+G:W:D
+I:130:29d100:25:120:20
+W:97:1:900:14550
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | NONLIVING |
+F:COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF | NO_SLEEP |
+F:OPEN_DOOR | DROP_90 | DROP_1D2
+S:1_IN_4
+S:ARROW_4
+D:Somebody found it in the scrap and thought that it would make a good
+D:guard.
+
+N:1438:B1 droid straggler
+G:s:y
+I:128:13d100:25:110:20
+W:90:1:900:5400
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | NONLIVING |
+F:COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF | NO_SLEEP |
+F:OPEN_DOOR | DROP_90
+S:1_IN_6
+S:ARROW_3
+D:Roger roger. Roger? Roger is not answering.
+
+N:1439:HK assassin droid
+G:g:o
+I:132:50d100:25:140:20
+W:104:1:900:31200
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | NONLIVING |
+F:COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF | NO_SLEEP |
+F:OPEN_DOOR | DROP_90 | DROP_1D2
+S:1_IN_3
+S:ARROW_4 | BLINK | TELE_TO
+D:It wears a cape. It calls you a target, very politely.
+
+N:1440:Cyborg brawler
+G:p:B
+I:130:29d100:25:120:20
+W:96:1:900:14400
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+D:One arm is his own. The other one hits harder.
+
+N:1441:Nightbrother exile
+G:h:r
+I:132:49d100:25:140:20
+W:102:1:900:30600
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:13d10
+B:HIT:HURT:13d10
+B:HIT:HURT:13d10
+B:HIT:HURT:13d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_8
+S:SCARE
+D:Yellow and black skin, and a hate that has lost its address.
+
+N:1442:Spice-mad addict
+G:p:v
+I:128:13d100:25:110:20
+W:90:1:900:5400
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL | RAND_25
+D:He sees things. One of them looks like you, and he hates it.
+
+N:1443:Undercity scavenger
+G:p:s
+I:128:13d100:25:110:20
+W:90:1:900:5400
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:TOUCH:EAT_ITEM
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+D:He strips speeders. He strips droids. He looks at your boots.
+
+N:1444:Pale tunnel dweller
+G:h:w
+I:128:14d100:25:110:20
+W:93:1:900:5580
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL | HURT_LITE
+D:His grandparents went down there. He has never seen the sky, and it
+D:hurts his eyes.
+
+N:1445:Slythmonger
+G:p:g
+I:128:14d100:25:110:20
+W:92:1:900:5520
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_5
+S:BA_POIS | SLOW | CONF | BLIND
+D:Slyth, spice, death sticks: he sells everything that ends in tears.
+
+N:1446:Protection racketeer
+G:p:o
+I:128:14d100:25:110:20
+W:93:1:900:5580
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+D:Nice street. It would be a shame if something happened to it.
+
+N:1447:Speeder thief
+G:p:u
+I:128:13d100:25:110:20
+W:91:1:900:5460
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_8
+S:BLINK | ARROW_3
+D:He has a tool for every lock and an excuse for every owner.
+
+N:1448:Grav-ball hooligan
+G:p:R
+I:128:13d100:25:110:20
+W:90:1:900:5400
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+D:His team lost. Somebody has to pay for that.
+
+N:1449:Underground pit fighter
+G:p:r
+I:130:29d100:25:120:20
+W:96:1:900:14400
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+D:He practises on people who look at him.
+
+N:1450:Besalisk smasher
+G:h:o
+I:132:48d100:25:140:20
+W:99:1:900:29700
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+D:Four arms with four different hammers.
+
+N:1451:Zygerrian slave catcher
+G:h:v
+I:130:29d100:25:120:20
+W:97:1:900:14550
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_5
+S:SLOW | HOLD | ARROW_4
+D:He measures you with his eyes and names a price.
+
+N:1452:Smuggler with a grudge
+G:p:U
+I:130:29d100:25:120:20
+W:95:1:900:14250
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_4
+S:ARROW_4
+D:You remind him of somebody who still owes him nine thousand.
+
+N:1453:Senate assassin
+G:p:D
+I:132:49d100:25:140:20
+W:103:1:900:30900
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+B:HIT:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL |
+F:INVISIBLE
+S:1_IN_4
+S:ARROW_4 | BLINK | BLIND
+D:A bodyguard who changed employers, and was told not to tell anybody.
+
+N:1454:Cat burglar
+G:p:B
+I:128:14d100:25:110:20
+W:92:1:900:5520
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:TOUCH:EAT_ITEM
+B:TOUCH:EAT_ITEM
+B:HIT:HURT:5d8
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_6
+S:BLINK | BLIND
+D:Black clothes, soft shoes. That is your necklace, by the way.
+
+N:1455:Corrupt officer
+G:p:b
+I:130:29d100:25:120:20
+W:95:1:900:14250
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_5
+S:ARROW_4 | HOLD
+D:He has a badge, and a price list.
+
+N:1456:Corporate saboteur
+G:p:W
+I:130:29d100:25:120:20
+W:95:1:900:14250
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_5
+S:TRAPS | ARROW_3 | BLINK
+D:He works for a rival company. He will not say which one, not even now.
+
+N:1457:Separatist sleeper agent
+G:p:u
+I:130:29d100:25:120:20
+W:96:1:900:14400
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_4
+S:ARROW_4 | CONF
+D:He has waited twenty years for a signal. You sneezed at the wrong
+D:moment.
+
+N:1458:ISB informer
+G:p:w
+I:128:14d100:25:110:20
+W:93:1:900:5580
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+B:HIT:HURT:6d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+S:1_IN_6
+S:SHRIEK | ARROW_3 | SLOW
+D:He writes everything down. You are on page nine.
+
+N:1459:Relic smuggler
+G:h:o
+I:130:29d100:25:120:20
+W:96:1:900:14400
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | DROP_1D2 | EVIL
+S:1_IN_5
+S:ARROW_4 | BLINK
+D:He sells pieces of the old Temple to collectors. You look like
+D:competition.
+
+N:1460:Zealot of the New Order
+G:p:r
+I:128:14d100:25:110:20
+W:92:1:900:5520
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+B:HIT:HURT:5d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | OPEN_DOOR |
+F:HAS_LITE | NO_CONF | DROP_90 | DROP_CORPSE | EVIL
+D:He paints "traitors" on the Temple walls, and he would like to paint it
+D:on you.
+
+N:1461:Stone mite
+G:I:s
+I:134:5d100:25:70:20
+W:89:1:900:1780
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:4d8
+B:BITE:HURT:4d8
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | ANIMAL
+D:A finger-long pest that eats duracrete, and boots.
+
+N:1462:Conduit worm
+G:w:y
+I:128:14d100:25:110:20
+W:92:1:900:5520
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:ELEC:5d10
+B:BITE:ELEC:5d10
+B:BITE:UN_POWER
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | ANIMAL |
+F:DROP_CORPSE | IM_ELEC
+D:It lives in the wires and feeds on current. You have a full power pack.
+
+N:1463:Street kouhun
+G:c:w
+I:128:14d100:25:110:20
+W:93:1:900:5580
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:POISON:6d10
+B:STING:POISON:6d10
+B:STING:LOSE_CON:4d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | ANIMAL |
+F:DROP_CORPSE
+D:Somebody let it out of its box. It was meant for a senator.
+
+N:1464:Feral tooka
+G:f:u
+I:134:5d100:25:70:20
+W:89:1:900:1780
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:4d8
+B:BITE:HURT:4d8
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | ANIMAL
+D:It had a name once. It bit the one who gave it.
+
+N:1465:Duracrete worm
+G:w:U
+I:132:48d100:25:140:20
+W:100:1:900:30000
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:ACID:13d10
+B:CRUSH:HURT:14d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | ANIMAL |
+F:DROP_CORPSE | IM_ACID
+D:It eats buildings. The street in front of it has a hole now.
+
+N:1466:Corridor ghoul
+G:C:w
+I:130:29d100:25:120:20
+W:96:1:900:14400
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:8d10
+B:BITE:HURT:8d10
+B:BITE:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | ANIMAL |
+F:DROP_CORPSE | HURT_LITE
+D:A blind white hound from the old levels. It hears you think.
+
+N:1467:Escaped nexu
+G:f:y
+I:138:48d100:25:140:20
+W:99:1:900:29700
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:12d10
+B:BITE:HURT:12d10
+B:BITE:HURT:12d10
+B:BITE:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | ANIMAL |
+F:DROP_CORPSE
+D:Somebody in the towers kept it as a pet, until dinner time.
+
+N:1468:Escaped gundark
+G:P:U
+I:132:49d100:25:140:20
+W:101:1:900:30300
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:12d10
+B:BITE:HURT:12d10
+B:BITE:HURT:12d10
+B:BITE:HURT:12d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | ANIMAL |
+F:DROP_CORPSE
+D:Two big arms, two small ones, and ears that you should not pull.
+
+N:1469:Cable mynock
+G:b:u
+I:134:5d100:25:70:20
+W:90:1:900:1800
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:UN_POWER
+B:BITE:HURT:4d8
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | ANIMAL |
+F:CAN_FLY | IM_ELEC
+D:It chews on power cables, and your blaster smells delicious.
+
+N:1470:Rogue binary loader
+G:g:u
+I:130:29d100:25:120:20
+W:95:1:900:14250
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | NONLIVING |
+F:COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF | NO_SLEEP |
+F:OPEN_DOOR | DROP_90 | DROP_1D2
+D:Two huge arms made for crates. It has stopped to read the labels.
+
+N:1471:Scrapyard crusher droid
+G:g:D
+I:132:48d100:25:140:20
+W:100:1:900:30000
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:CRUSH:HURT:14d10
+B:CRUSH:HURT:14d10
+B:CRUSH:HURT:14d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | NONLIVING |
+F:COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF | NO_SLEEP |
+F:OPEN_DOOR | DROP_90 | DROP_1D2
+D:It sorts metal from everything else.
+
+N:1472:Malfunctioning pit droid
+G:s:W
+I:134:5d100:25:70:20
+W:89:1:900:1780
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:4d8
+B:HIT:HURT:4d8
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | NONLIVING |
+F:COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF | NO_SLEEP |
+F:OPEN_DOOR | DROP_90
+D:Hit it on the nose and it folds. Miss the nose and it does not.
+
+N:1473:LIN demolition droid
+G:g:r
+I:130:29d100:25:120:20
+W:96:1:900:14400
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+B:HIT:HURT:8d10
+F:FORCE_SLEEP | FORCE_MAXHP | BASEANGBAND | BASH_DOOR | NONLIVING |
+F:COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF | NO_SLEEP |
+F:OPEN_DOOR | DROP_90 | DROP_1D2
+S:1_IN_3
+S:TRAPS | BA_FIRE
+D:A small dome on treads that lays mines. That is what it was built for.
+
+N:1474:Moisture farmer
+G:t:u
+I:110:7d8:20:11:5
+W:3:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Sun-burnt hands and a tool belt. He talks to his vaporators, and to you
+D:if he has to.
+
+N:1475:Farmhand
+G:t:U
+I:110:6d8:20:10:5
+W:2:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Young, dusty, and dreaming of something else.
+
+N:1476:Settler woman
+G:t:y
+I:110:6d8:20:10:5
+W:2:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:She carries two canisters of water and knows what each drop costs.
+
+N:1477:Settler child
+G:t:G
+I:110:4d8:20:9:5
+W:1:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He plays podracer with two wooden blocks and a string.
+
+N:1478:Old settler
+G:t:W
+I:110:6d8:20:10:5
+W:2:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He came here for the mining, fifty years ago. The mining lasted three.
+
+N:1479:Speeder mechanic
+G:t:o
+I:110:9d8:20:12:5
+W:4:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Only his boots stick out from below the speeder.
+
+N:1480:Station regular
+G:t:b
+I:110:7d8:20:11:5
+W:3:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He has been sitting at this table since school.
+
+N:1481:Cantina regular
+G:t:r
+I:110:12d8:20:14:5
+W:6:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Every town between here and the dune sea wants to hang him. He says.
+
+N:1482:Cantina dancer
+G:t:R
+I:110:9d8:20:12:5
+W:4:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:She used to dance in the palace. She does not talk about it.
+
+N:1483:Modal band player
+G:t:w
+I:110:9d8:20:12:5
+W:4:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A Bith with a kloo horn. He knows one song that everybody likes, and he
+D:is sick of it.
+
+N:1484:Friendly Jawa
+G:t:y
+I:110:9d8:20:12:5
+W:4:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Two yellow eyes below a brown hood, and a smell that arrives first.
+
+N:1485:Jawa youngling
+G:t:y
+I:110:6d8:20:10:5
+W:2:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Half the size of a Jawa. It has already stolen your shadow.
+
+N:1486:Jawa clan elder
+G:t:u
+I:110:15d8:20:16:5
+W:8:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:It wears more bolts around its neck than the others, and it sits in the
+D:best shade.
+
+N:1487:Gonk power droid
+G:t:s
+I:110:7d8:20:11:5
+W:3:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:A box on two legs. It walks to where it is needed, slowly.
+
+N:1488:Treadwell droid
+G:t:W
+I:110:7d8:20:11:5
+W:3:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:A pair of eyes on a stalk, on treads, with too many arms.
+
+N:1489:Sandblasted protocol droid
+G:t:y
+I:110:7d8:20:11:5
+W:3:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:It lost its polish in the first storm and its patience in the second.
+
+N:1490:Pit crew droid
+G:t:o
+I:110:7d8:20:11:5
+W:3:1:900:0
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | NONLIVING | COLD_BLOOD | EMPTY_MIND | IM_POIS | NO_FEAR |
+F:NO_CONF | NO_SLEEP
+D:A DUM-series droid. Hit the nose and it folds up.
+
+N:1491:Podrace fan
+G:t:G
+I:110:9d8:20:12:5
+W:4:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Painted face, painted scarf, no voice left.
+
+N:1492:Podracer mechanic
+G:t:r
+I:110:11d8:20:13:5
+W:5:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Half of his eyebrows burned off last year, the other half this morning.
+
+N:1493:Podracer pilot
+G:t:R
+I:110:17d8:20:17:5
+W:9:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Six races, four crashes, and still all of his fingers. Almost.
+
+N:1494:Gran bookmaker
+G:t:u
+I:110:11d8:20:13:5
+W:5:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Three eyes, three datapads, and a door that opens from the inside only.
+
+N:1495:Quarter resident
+G:t:s
+I:110:6d8:20:10:5
+W:2:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He lives in the old slave quarters. The chip is gone, the scar is not.
+
+N:1496:Bantha herder
+G:t:u
+I:110:12d8:20:14:5
+W:6:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He whistles, and a hill with horns starts to walk.
+
+N:1497:Eopie rider
+G:t:w
+I:110:11d8:20:13:5
+W:5:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:The eopie has a long nose and bad gas. The rider sits upwind.
+
+N:1498:Dewback handler
+G:t:g
+I:110:14d8:20:15:5
+W:7:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He rents out big slow lizards to people who are in no hurry.
+
+N:1499:Rodian card player
+G:t:G
+I:110:11d8:20:13:5
+W:5:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:One card in his hand, one in his sleeve, one that he forgot.
+
+N:1500:Dune sea wanderer
+G:t:U
+I:110:11d8:20:13:5
+W:5:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He walks from well to well and counts his steps.
+
+N:1501:Farm militiaman
+G:t:b
+I:112:18d10:22:34:10
+W:9:1:1200:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d8
+B:HIT:HURT:1d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR |
+F:BASEANGBAND | HAS_LITE | NO_CONF | DROP_60 | DROP_CORPSE | MORTAL
+S:1_IN_8
+S:ARROW_1
+D:A farmer with a rifle. He learned to shoot on womp rats.
+
+N:1502:Freelance gunslinger
+G:t:s
+I:112:19d10:22:40:10
+W:16:1:1200:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d8
+B:HIT:HURT:1d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR |
+F:BASEANGBAND | HAS_LITE | NO_CONF | DROP_60 | DROP_CORPSE | MORTAL
+S:1_IN_5
+S:ARROW_2
+D:A long coat, a low holster, and an eye on the door.
+
+N:1503:Krayt hunter
+G:t:o
+I:116:23d10:22:48:10
+W:22:1:1200:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d8
+B:HIT:HURT:2d8
+B:HIT:HURT:2d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR |
+F:BASEANGBAND | HAS_LITE | NO_CONF | DROP_60 | DROP_CORPSE | MORTAL
+S:1_IN_6
+S:ARROW_2
+D:He has a necklace of teeth, and two teeth that are not on it yet.
+
+N:1504:Tusken outcast
+G:t:y
+I:112:19d10:22:40:10
+W:18:1:1200:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d8
+B:HIT:HURT:2d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR |
+F:BASEANGBAND | HAS_LITE | NO_CONF | DROP_60 | DROP_CORPSE | MORTAL
+D:His tribe is gone. He nods at you, and that is a long speech for him.
+
+N:1505:Ronin bounty hunter
+G:t:r
+I:116:49d10:22:60:10
+W:26:1:1200:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d8
+B:HIT:HURT:2d8
+B:HIT:HURT:2d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR |
+F:BASEANGBAND | HAS_LITE | NO_CONF | DROP_60 | DROP_CORPSE | MORTAL
+S:1_IN_4
+S:ARROW_2
+D:He threw his last puck into the sand and walked the other way.
+
+N:1506:Water carrier
+G:t:B
+I:110:7d8:20:11:5
+W:3:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Four canisters on a yoke. They get lighter, and his purse gets heavier.
+
+N:1507:Pallie seller
+G:t:U
+I:110:7d8:20:11:5
+W:3:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:An old woman with a basket of fruit and a smile for every child.
+
+N:1508:Jawa scrap trader
+G:t:o
+I:110:11d8:20:13:5
+W:5:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:It spreads a blanket full of things that were bolted to something
+D:yesterday.
+
+N:1509:Jawa ion pack trader
+G:t:R
+I:110:12d8:20:14:5
+W:6:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:It built the packs itself. It sits very far away from them.
+
+N:1510:Junk dealer
+G:t:b
+I:110:12d8:20:14:5
+W:6:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A Toydarian with a round belly and quick wings.
+
+N:1511:Market cook
+G:t:r
+I:110:9d8:20:12:5
+W:4:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Skewers over a fire. It was a dewback, or it knew one.
+
+N:1512:Converter salesman
+G:t:y
+I:110:9d8:20:12:5
+W:4:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:Power converters, fuel, lamps. He has heard the joke.
+
+N:1513:Pack and holster man
+G:t:W
+I:110:14d8:20:15:5
+W:7:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:He sells to both sides, at different ends of the street.
+
+N:1514:Desert medic
+G:t:G
+I:110:12d8:20:14:5
+W:6:1:900:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
+F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+D:A bag full of stims and a hat with a hole in it.
+
+N:1515:Militia guard
+G:t:B
+I:112:19d10:22:40:10
+W:18:1:1200:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d8
+B:HIT:HURT:2d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR |
+F:BASEANGBAND | HAS_LITE | NO_CONF | DROP_60 | DROP_CORPSE | MORTAL
+S:1_IN_6
+S:ARROW_1
+D:A neighbour with a badge. Behind him stands the whole town.
+
+N:1516:Mos Eisley constable
+G:t:b
+I:116:54d10:22:65:10
+W:30:1:1200:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:3d8
+B:HIT:HURT:3d8
+B:HIT:HURT:3d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR |
+F:BASEANGBAND | HAS_LITE | NO_CONF | DROP_60 | DROP_CORPSE | MORTAL
+S:1_IN_5
+S:ARROW_2
+D:He is paid by the city, by the port, and by two people whom he does not
+D:mention.
+
+N:1517:Sandtrooper on patrol
+G:u:y
+I:116:66d10:22:60:10
+W:34:1:1200:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:3d8
+B:HIT:HURT:3d8
+B:HIT:HURT:3d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR |
+F:BASEANGBAND | HAS_LITE | NO_CONF | DROP_60 | DROP_CORPSE | MORTAL
+S:1_IN_5
+S:ARROW_3
+D:White armor, brown with dust, and one orange shoulder.
+
+N:1518:Jawa sentry
+G:t:r
+I:116:32d10:22:57:10
+W:24:1:1200:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d8
+B:HIT:HURT:2d8
+B:HIT:HURT:2d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR |
+F:BASEANGBAND | HAS_LITE | NO_CONF | DROP_60 | DROP_CORPSE | MORTAL
+S:1_IN_4
+S:ARROW_2
+D:A small hood behind a big ion blaster.
+
+N:1519:Mos Espa enforcer
+G:t:v
+I:116:192d10:22:90:10
+W:40:1:1200:0
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+B:HIT:HURT:4d8
+B:HIT:HURT:4d8
+F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR |
+F:BASEANGBAND | HAS_LITE | NO_CONF | DROP_60 | DROP_CORPSE | MORTAL
+S:1_IN_5
+S:ARROW_3
+D:A Klatooinian in the pay of the Hutts. He keeps the streets quiet,
+D:because noise is bad for business.
+
+N:1520:Profogg
+G:r:u
+I:110:2d10:20:7:20
+W:1:2:1000:2
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:1d4
+F:WILD_EASY | WILD_TOO | WILD_DESERT | MORTAL | BASEANGBAND | ANIMAL |
+F:DROP_CORPSE | RAND_25
+D:A fat little digger with big teeth. It is the reason why nobody walks
+D:barefoot.
+
+N:1521:Sand skitter
+G:c:y
+I:120:2d10:20:7:20
+W:2:2:1000:4
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:1d4
+F:WILD_EASY | WILD_TOO | WILD_DESERT | MORTAL | BASEANGBAND | ANIMAL |
+F:DROP_CORPSE | RAND_25
+D:It runs over the sand as if the sand were hot. The sand is hot.
+
+N:1522:Gorg
+G:R:g
+I:110:3d10:20:12:20
+W:3:2:1000:8
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:1d6
+F:WILD_TOO | WILD_SWAMP | WILD_SHORE | MORTAL | BASEANGBAND | ANIMAL |
+F:DROP_CORPSE | RAND_25
+D:People eat them. This one is big enough to have another opinion.
+
+N:1523:Card cheat
+G:p:o
+I:110:4d10:20:15:40
+W:4:2:1000:11
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:WILD_EASY | WILD_TOO | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR |
+F:BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE
+S:1_IN_10
+S:BLINK
+D:You caught him. He would like you to forget that.
+
+N:1524:Worrt
+G:R:u
+I:110:4d10:20:20:20
+W:5:2:1000:14
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:1d10
+F:WILD_TOO | WILD_DESERT | WILD_WASTE | MORTAL | BASEANGBAND | ANIMAL |
+F:DROP_CORPSE | RAND_25
+D:It sits very still with its mouth open. Everything that walks past goes
+D:in.
+
+N:1525:Stray massiff
+G:C:s
+I:120:4d10:20:20:20
+W:5:2:1000:14
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:1d5
+B:BITE:HURT:1d5
+F:WILD_EASY | WILD_TOO | MORTAL | BASEANGBAND | ANIMAL | DROP_CORPSE |
+F:RAND_25
+D:Its owner did not come back. It found out that people are slower than
+D:rats.
+
+N:1526:Vaporator vandal
+G:p:U
+I:110:5d10:20:16:40
+W:6:2:1000:18
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+B:HIT:HURT:1d6
+F:WILD_EASY | WILD_TOO | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR |
+F:BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE
+D:He breaks them, and next week he sells the spare parts.
+
+N:1527:Jawa scrap bandit
+G:k:r
+I:110:5d10:20:16:40
+W:7:2:1000:20
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d6
+F:WILD_TOO | WILD_WASTE | WILD_DESERT | MORTAL | BASEANGBAND | EVIL |
+F:OPEN_DOOR | BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
+D:The clan threw it out. It took the ion blaster.
+
+N:1528:Aqualish thug
+G:h:r
+I:110:7d10:20:24:40
+W:8:2:1000:25
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d8
+B:HIT:HURT:1d8
+F:WILD_TOO | WILD_EASY | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR |
+F:BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE
+D:He starts fights in the cantina, and he finishes them outside.
+
+N:1529:Rock wart
+G:S:u
+I:110:8d10:20:24:20
+W:9:2:1000:25
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:STING:POISON:1d6
+B:STING:POISON:1d6
+F:WILD_TOO | WILD_MOUNTAIN | WILD_WASTE | MORTAL | BASEANGBAND |
+F:ANIMAL | DROP_CORPSE | RAND_25
+D:Eight legs, a stinger, and it looks like a stone until you sit down.
+
+N:1530:Dune Sea pirate
+G:p:y
+I:110:7d10:20:23:40
+W:11:2:1000:37
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:1d9
+B:HIT:HURT:1d9
+F:WILD_TOO | WILD_DESERT | WILD_WASTE | MORTAL | BASEANGBAND | EVIL |
+F:OPEN_DOOR | BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE
+S:1_IN_7
+S:ARROW_1
+D:He waits on a skiff behind the next dune.
+
+N:1531:Klatooinian raider
+G:h:o
+I:110:9d10:20:30:40
+W:12:2:1000:40
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d6
+B:HIT:HURT:2d6
+F:WILD_TOO | WILD_WASTE | WILD_GRASS | MORTAL | BASEANGBAND | EVIL |
+F:OPEN_DOOR | BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE
+D:He comes at noon, when the farmers sleep.
+
+N:1532:Womp rat matriarch
+G:r:R
+I:110:11d10:20:25:20
+W:13:2:1000:40
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:1d8
+B:BITE:HURT:1d8
+B:BITE:HURT:1d8
+F:WILD_TOO | WILD_MOUNTAIN | WILD_WASTE | MORTAL | BASEANGBAND |
+F:ANIMAL | DROP_CORPSE | RAND_25
+D:Three metres long. All the others in this burrow are her children.
+
+N:1533:Kintan Strider biker
+G:h:u
+I:120:9d10:20:30:40
+W:14:2:1000:57
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d6
+B:HIT:HURT:2d6
+F:WILD_TOO | WILD_WASTE | WILD_DESERT | WILD_EASY | MORTAL |
+F:BASEANGBAND | EVIL | OPEN_DOOR | BASH_DOOR | HAS_LITE | DROP_60 |
+F:DROP_CORPSE
+S:1_IN_8
+S:ARROW_1
+D:A Nikto on a fast bike. His gang takes "protection" from small towns.
+
+N:1534:Rodian hired gun
+G:h:g
+I:110:7d10:20:30:40
+W:15:2:1000:57
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d6
+F:WILD_TOO | WILD_EASY | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR |
+F:BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE
+S:1_IN_3
+S:ARROW_2
+D:He is sure that he will shoot first.
+
+N:1535:Hutt tax collector
+G:p:Y
+I:110:9d10:20:30:40
+W:17:2:1000:73
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d8
+B:HIT:HURT:2d8
+F:WILD_TOO | WILD_EASY | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR |
+F:BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+S:1_IN_8
+S:SCARE
+D:He has a list. You are not on it. He writes you down.
+
+N:1536:Pyke spice runner
+G:h:y
+I:110:9d10:20:30:40
+W:18:2:1000:80
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d7
+B:HIT:HURT:2d7
+F:WILD_TOO | WILD_WASTE | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR |
+F:BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+S:1_IN_5
+S:ARROW_2
+D:He moves crates at night and does not like witnesses.
+
+N:1537:Raging bantha bull
+G:q:u
+I:110:24d10:20:35:20
+W:19:2:1000:75
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BUTT:HURT:3d8
+B:BUTT:HURT:3d8
+F:WILD_TOO | WILD_DESERT | WILD_GRASS | MORTAL | BASEANGBAND | ANIMAL |
+F:DROP_CORPSE | RAND_25
+D:Somebody took its calf. It thinks that it was you.
+
+N:1538:Nikto skiff guard
+G:h:U
+I:110:12d10:20:40:40
+W:20:2:1000:114
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:3d6
+B:HIT:HURT:3d6
+F:WILD_TOO | WILD_DESERT | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR |
+F:BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+S:1_IN_7
+S:ARROW_2
+D:He pushes people off a plank for a living.
+
+N:1539:Wild dewback bull
+G:R:g
+I:110:21d10:20:40:20
+W:21:2:1000:90
+E:0:1:0:2:1:4
+O:0:0:0:0
+B:BITE:HURT:3d8
+B:BITE:HURT:3d8
+F:WILD_TOO | WILD_DESERT | WILD_WASTE | MORTAL | BASEANGBAND | ANIMAL |
+F:DROP_CORPSE | RAND_25
+D:A thick green lizard that is slow at night and very quick at noon.
+
+N:1540:Weequay skiff guard
+G:h:U
+I:110:10d10:20:38:40
+W:22:2:1000:86
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:2d7
+B:HIT:HURT:2d7
+B:HIT:HURT:2d7
+F:WILD_TOO | WILD_DESERT | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR |
+F:BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+S:1_IN_6
+S:ARROW_2
+D:He sees everything from the rail, and today he sees you.
+
+N:1541:Tusken marksman
+G:o:y
+I:110:13d10:20:40:40
+W:23:2:1000:92
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:3d6
+F:WILD_TOO | WILD_MOUNTAIN | WILD_DESERT | MORTAL | BASEANGBAND | EVIL |
+F:OPEN_DOOR | BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90 |
+F:ORC
+S:1_IN_3
+S:ARROW_3
+D:One shot, from very far away. Then he shouts.
+
+N:1542:Slave trader
+G:p:v
+I:110:14d10:20:47:40
+W:24:2:1000:106
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:3d7
+B:HIT:HURT:3d7
+F:WILD_TOO | WILD_EASY | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR |
+F:BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+S:1_IN_6
+S:SLOW | HOLD | ARROW_2
+D:Slavery is illegal in the Republic. There is no Republic.
+
+N:1543:Gran hitman
+G:h:u
+I:110:22d10:20:50:40
+W:26:2:1000:143
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:3d6
+B:HIT:HURT:3d6
+F:WILD_TOO | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR | BASH_DOOR |
+F:HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+S:1_IN_3
+S:ARROW_3
+D:Three eyes on you. He never needs a second shot.
+
+N:1544:Trandoshan tracker
+G:h:G
+I:110:24d10:20:50:40
+W:27:2:1000:172
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:3d6
+B:HIT:HURT:3d6
+B:HIT:HURT:3d6
+F:WILD_TOO | WILD_MOUNTAIN | WILD_WASTE | MORTAL | BASEANGBAND | EVIL |
+F:OPEN_DOOR | BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90 |
+F:REGENERATE
+S:1_IN_7
+S:ARROW_2
+D:He smelled your water from the other side of the canyon.
+
+N:1545:Twi'lek palace spy
+G:h:v
+I:110:25d10:20:55:40
+W:28:2:1000:270
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:3d6
+B:HIT:HURT:3d6
+F:WILD_TOO | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR | BASH_DOOR |
+F:HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90 | INVISIBLE
+S:1_IN_5
+S:CONF | BLINK | BLIND
+D:She writes down who hates her master. It is a thick book.
+
+N:1546:Night Wind assassin
+G:p:s
+I:120:25d10:20:55:40
+W:30:2:1000:345
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:3d8
+B:HIT:HURT:3d8
+B:HIT:HURT:3d8
+F:WILD_TOO | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR | BASH_DOOR |
+F:HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90 | CAN_CLIMB
+S:1_IN_8
+S:BLINK | BLIND
+D:Shields up, batons on, and no word. He belongs to an old order.
+
+N:1547:Zygerrian slave hunter
+G:h:Y
+I:110:27d10:20:60:40
+W:32:2:1000:517
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d6
+B:HIT:HURT:4d6
+B:HIT:HURT:4d6
+F:WILD_TOO | WILD_DESERT | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR |
+F:BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+S:1_IN_6
+S:SLOW | HOLD
+D:Whip, net, collar. He has brought your size.
+
+N:1548:Tusken blood rider
+G:o:r
+I:110:44d10:20:50:40
+W:34:2:1000:500
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d7
+B:HIT:HURT:4d7
+B:HIT:HURT:4d7
+F:WILD_TOO | WILD_DESERT | WILD_MOUNTAIN | MORTAL | BASEANGBAND | EVIL |
+F:OPEN_DOOR | BASH_DOOR | HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90 |
+F:ORC
+D:He rides a bantha that has walked in his tribe since before he was born.
+
+N:1549:Rogue assassin droid
+G:g:s
+I:120:36d10:20:69:40
+W:38:2:1000:1150
+E:1:1:2:2:1:2
+O:0:0:0:0
+B:HIT:HURT:5d6
+B:HIT:HURT:5d6
+B:HIT:HURT:5d6
+F:WILD_TOO | MORTAL | BASEANGBAND | NONLIVING | COLD_BLOOD |
+F:EMPTY_MIND | IM_POIS | NO_FEAR | NO_CONF | NO_SLEEP | OPEN_DOOR |
+F:BASH_DOOR | DROP_60 | DROP_90
+S:1_IN_4
+S:ARROW_3
+D:It has no master any more, and it has kept the list.
+
+N:1550:Pyke gunner
+G:h:Y
+I:110:87d10:20:80:40
+W:40:2:1000:2300
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:4d8
+B:HIT:HURT:4d8
+F:WILD_TOO | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR | BASH_DOOR |
+F:HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+S:1_IN_2
+S:ARROW_3
+D:A heavy blaster on a tripod, and he is very fond of it.
+
+N:1551:Disruptor duelist
+G:p:W
+I:120:95d10:20:90:40
+W:43:2:1000:2875
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d8
+B:HIT:HURT:5d8
+F:WILD_TOO | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR | BASH_DOOR |
+F:HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+S:1_IN_3
+S:ARROW_4 | BLINK
+D:Disruptors are illegal everywhere. He has two.
+
+N:1552:Hutt grand enforcer
+G:T:o
+I:110:193d10:20:75:40
+W:46:2:1000:3000
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d8
+B:HIT:HURT:5d8
+B:HIT:HURT:5d8
+B:HIT:HURT:5d8
+F:WILD_TOO | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR | BASH_DOOR |
+F:HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+D:A Gamorrean who outlived four masters and still wears their rings.
+
+N:1553:Hutt cousins' assassin
+G:p:D
+I:120:83d10:20:100:40
+W:50:2:1000:4370
+E:1:1:2:2:1:2
+O:30:30:20:20
+B:HIT:HURT:5d9
+B:HIT:HURT:5d9
+B:HIT:HURT:5d9
+B:HIT:HURT:5d9
+F:WILD_TOO | MORTAL | BASEANGBAND | EVIL | OPEN_DOOR | BASH_DOOR |
+F:HAS_LITE | DROP_60 | DROP_CORPSE | DROP_90
+S:1_IN_5
+S:ARROW_4 | BLINK | SCARE
+D:The cousins want the big chair in the palace, and you stand next to it.
+D:He is paid by the finger.
+
+##### End of the people #####
+
 # END PLANETS

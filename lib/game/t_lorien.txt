@@ -1,108 +1,110 @@
 # Jawa Trading Camp
-
-
+#
+# Drawn by tools/towns/make.py: change it there, not here.
 
 %:t_pref.txt
 
-F:y:98:3
-
-F:x:98:3
-
-F:a:74:3:0:0:0:0:0:0:23
-
-F:B:75:3:0:0:0:0:0:0:2
-
-F:b:74:3:0:0:0:0:0:0:24
-
-F:c:74:3:0:0:0:0:0:0:11
-
-F:d:74:3:0:0:0:0:0:0:16
-
-F:f:74:3:0:0:0:0:0:0:17
-
-F:g:74:3:0:0:0:0:0:0:25
-
-F:h:74:3:0:0:0:0:0:0:26
-
-F:i:74:3:0:0:0:0:0:0:21
-
-F:j:74:3:0:0:0:0:0:0:22
-
-F:k:91:3
-F:l:91:3
-F:m:91:3
-
-F:o:74:3:0:0:0:0:0:0:56
-
-F:+:231:3
+F:>:7:3:0:0:0:0:0:0:3
+F:,:88:3
+F:Z:318:3
+F:T:98:3
+F:C:317:3
+F:t:139:3
+F:g:309:3
+F:;:316:3
+F:K:320:3
+F:M:286:3
+F:o:287:3
+F:a:74:3:0:0:0:0:0:0:24
+F:b:74:3:0:0:0:0:0:0:56
+F:(:120:3
+F:[:116:3
+F:]:117:3
+F:w:125:3
+F:U:191:3
 F:P:232:3
+F:D:32:3
+F:_:304:3
+F:+:231:3
+F:~:145:3
+F:d:74:3:0:0:0:0:0:0:25
+F:=:302:3
+F:n:307:3
+F:F:144:3
+F:A:315:3
+F:q:134:4194323
+F:e:74:3:0:0:0:0:0:0:16
+F:f:74:3:0:0:0:0:0:0:23
+F:h:74:3:0:0:0:0:0:0:26
+F:j:74:3:0:0:0:0:0:0:21
+F:k:74:3:0:0:0:0:0:0:11
+F:l:74:3:0:0:0:0:0:0:22
 
 D:&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-D:&tTTTTTTTTTTTTTTTTtTTTTTTTTTTTTTTTTTtTTTTTTTTTTTTTTTTTTTTTTTTtTT                                   .              ,    ,                ,,                         , ,             ,                 &
-D:&TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTtTTTTTTTTTTTTTTTTTtTTtTTTT                                    .                                                                                               , &
-D:&TTttTTTTTTTTTTTTTTTTTTTTTTTTTTtTTTTTTTTTTTtttTTTTTTTTTTTTT     ,                                  .                                                                                                 &
-D:&TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT                               ,,           , .                                        ,      ,                                               , &
-D:&TTTTTTTTTTTTTttTTTTTTTTTTTTTTTTTTTTTTTT                   ,,     ,                                ,               ,                ,,          ,              ,               , ,              ,    &
-D:&TTTTTTTTTTTTTTTTTTTTTTTTTTttT           ,            ,                  ,     ,                   ,        ,                                     ,                                                  &
-D:&TTTTTTTTTTtttTTTTTTTTTTTT           ,                             ,                               ,x                                          ,                                 ,                   &
-D:&TTTTTTTTTTTTTTTTTTTTTTT                                                                           ,                              >            ,                ,        ,                           &
-D:&TTTTtTTTTTTTTTTTTTTTTt               ,,     ,                                                     ,     ,    ,,                            ,                              ,                ,        &
-D:&TTTTTTTTTTTTTTTTTTTTTT          ,            ,                                                    ,                       ,                                                                         &
-D:&TTTTTTTTTTTTTTTTTTTTT                         ,  ,                  ,                             ,    -TTTt     ,    ,                ,,                         , ,             ,                 &
-D:&TTTTTTTTTTTTTTTTTt                      ,                                                       --,-- --TTtTTT                                                                                    , &
-D:&TTTTTTttTTTT               ,              ,                                                  ##---,---##TTTTTttTTT                                                                                  &
-D:&tTTTTt                      ,                                                             ,,####,-,-,####TTTTTTTTtTTTTTTTTTT                                                                      , &
-D:&               ,              ,                                                 ###   ,,,,,,###1,,,,,h###TTTTTTTTTTTTTTTTTTTTTTTTT                                                                  &
-D:&                           ,                            ,              ###  ,, #####,,,,,,,,####,-,-,####TTTTTTTTTTTTTTTTTTTTTTTT          ,      ,                                               , &
-D:&                   ,,     ,                                           #####,,,,#####---------##---,---##tTTTTTTTTTTTTTTTTTT        ,,          ,              ,               , ,              ,    &
-D:&           ,                            ,    ,                     ,,,#####,,,,#####TtT#####-##---,---##TTTTTTTTtTT                              ,                                                  &
-D:&           ,                  ,                   #              #,---#####TTTT##o##TTT#PP######,-,-,####TTTTTTTTTTTT                         ,                                 ,                   &
-D:&               ,,     ,                          ###            ###----#g#-TTtT-,.,-TT-+PPP####c,,,,,9###TTTTTTTTTTT                       ,                              ,                ,        &
-D:&                           ,                      ####  ,     ####TTTT-,,,-TTTT--,,-tT-#########,-,-,####TTttTTTTTT                        ,      ,                                               , &
-D:&                   ,,     ,                        ##############TTttT--,-TTTTTT-,-TTT-T#4#--##T--,---##TTTTTTtTTTTTT              ,,          ,              ,               , ,              ,    &
-D:&           ,                            ,    ,     ##############,------,-tTTTTT-,-TTT--,,,--TTTT-,---##TTTTTTTtTTTTTT                           ,                                                  &
-D:&           ,                  ,                     ###########j,,,,,,,,,,,,,,---,--TT---,--TTtTT-,--####TTT---TTTTTTT                        ,                                 ,                   &
-D:&          ,            ,                           #####B########,------,----,,,,,,,,,,,,,,,,,,,,,,,,d###TTT-y-tTTTTTt    ,                                                                         &
-D:&                         ,  ,                      ##############TTTTt--,--t----------------------,-,####--,,--TTTTTT ,                ,,                         , ,             ,                 &
-D:&                      ,                          ,####TTTtTTTT####TTTT-,,,-TTTTt---tTTTTT--tTTTTT-,-TT##--,-----,                                                                                 , &
-D:&               ,              ,                  ###TTTTTTTTTTTT###TTT-#6#-TTTTT-###TTTT###TTTTtT-,-TTTT-,---###,,###tTTTT                                                                          &
-D:&           ,                  ,                 TT#TTTTTTTTTTTTTT#TTT--###-tTTTTT###TTTt###TTTTT--,--TT,,--T##########TTTTTTTTTTTtt                        ,                                 ,      &
-D:&                                               tTTTTTTTTTTTTTTTTTTTTTT#####TTTTtT#7#TTTT#i#TTT-,,,,,,,,,--TT##########TTTTTTttTtTTTTTTTTt          ,                ,        ,                      &
-D:&               ,,     ,                     tTTTTTTTTTTTTTTTTTTttTTTTTT###TTTTT--,,,----,,,TT--,--,---,-,-TTT#3#--###-------TTTTTTTTTTTTTTTTTTTTTTTTTT               ,                              &
-D:&          ,            ,               TTTTTTTTTTTTTtTTTTTTTTTTTTTTTTTTTTTTTtTT---,------,----,,--,---,----TT,,,---,--#####,--TTTTtTTTTTTTTTtTTTTTTTTTTTTT                                          &
-D:&                         ,  ,  TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT,,,--,,,,,,,,,,,,,--,,,--,-------,--,-,-##qqq##--TTTTTTTTTTTTTTTTTTtTTtTTTTTTT         ,,                         , ,  &
-D:&                      ,    TTtTTTTTTTTTTTTTTTTTTTTTTTTTTTttTTTTTTTTTTTTTTTTT,,-,,,,-----------,,,,b,,,,,,,,,,,,,,,,,,,8qqqq#--TTTTTTTTTTTTTTTTTtTTTTTTTTTT                                          &
-D:&               ,          TTTTTTTTTTTTTTTTTTtTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT-,--,TTTTTTtTTtTTTTTT-,,,-------------,---##qqq##--TTTTTTTTTTTtttTTTTTTT                                                 &
-D:&                          TTTTTTTttTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTtTTTT--,--TTTtTTTTTTTTTtTTTT-,---VVV-------,,,---#####--TTTTTTTTTTTT                ,    ,                                     &
-D:&                   ,,      TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTt----,----TTtTTTTTTTTTTTTT-,-VWWWV--TTTT-#2#----------TTTTt         ,,          ,              ,               , ,           &
-D:&           ,                   TTTTTtTTTTTTTTTTTTTTTTTTTtTTTTTTTTTTTTTt---VV,VV---TTTTTTTTTTTTTTT-,-VWWVV-TTTTT#####TTTTTTTT-TTT,,,,                          ,                                     &
-D:&          ,            ,               ttTTTTTTTTTTTTTTTTTTTT     TTTT---VVW,WVV---TTTTTTTTTTTTTt-,-VVVV-TTTTTT#####TTtTTTTT-TTTT--,,,                                                              &
-D:&                         ,  ,                 tTTTTTTTTTTTTTT    TTTTl---VWWaWVV---mTTTTTTtTTTTTT-,,-----TTTTTTT###TTT,  tTT--------,,           ,,                         , ,             ,       &
-D:&                                                    TTtTTTTTTTT  TTTTT---VVWWWVV---TTTTTTTTTTTtt----,,,-TTTTTTTTTTTTTT    TTTtTTT--,,           ,                ,        ,                         &
-D:&               ,,     ,                                 TTTTTT    tTTTT---VVVVV---TTt,,,,,,,,,,,,,,,-,-TTTTTTT,   tt           ,,,,,           ,                              ,                ,    &
-D:&                                                                   TtTTT---------TTT-,--------------,,,TTTTTTTTT                              ,                ,        ,                           &
-D:&                      ,                          ,                    ---TT---TTTTTT-,---tTTTTTTTTTT#5#TTTTTTTTTTT                                                                                , &
-D:&               ,              ,                                     --- TTTTkTTTTTTT-,-TTTTTttTTTTTT###TTTTTtTTTTtT                                                                                 &
-D:&                           ,                            ,                TTTTTTTTTTT,,,TTTTTTTTTTTTT###TTttTTTTTT                          ,      ,                                               , &
-D:&                   ,,     ,                                              tTTTTTTTTTT###TTTTTTTTtTTTTTTTTTTTTTT    ,                ,,          ,              ,               , ,              ,    &
-D:&           ,                            ,    ,                          TTTTTTTTTTT#####TTTTTTTTTTTTTTTt   ,                                     ,                                                  &
-D:&           ,                  ,                                   ,   TTTTTTTTTTTTT#####TTTTTTTT                                              ,                                 ,                   &
-D:&                                                                        TttTTTTTTTTT###TTTTTTt                                                ,                ,        ,                           &
-D:&               ,,     ,                                                    TTTTTtTTTTttTTTTTT           ,    ,,                            ,                              ,                ,        &
-D:&          ,            ,                                                                                                  ,                                                                         &
-D:&                         ,  ,                                       ,                                            ,    ,                ,,                         , ,             ,                 &
-D:&                           ,                            ,                          ,,           ,                                          ,      ,                                               , &
-D:&                   ,,     ,                                                                                       ,                ,,          ,              ,               , ,              ,    &
-D:&           ,                            ,    ,                          ,     ,                            ,                                     ,                                                  &
-D:&           ,                  ,                                   ,                                                                           ,                                 ,                   &
-D:&                                                                                                                                              ,                ,        ,                           &
-D:&               ,,     ,                                                                                 ,    ,,                            ,                              ,                ,        &
-D:&                      ,                          ,                                                                                                                                                , &
-D:&               ,              ,                                                                                                                                                                     &
-D:&                           ,                            ,                          ,,           ,                                          ,      ,                                               , &
-D:&                   ,,     ,                                                                                       ,                ,,          ,              ,               , ,              ,    &
+D:&                                                                                                                                                                                                    &
+D:&                                                                                  ,ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ                                                                                   &
+D:&         TT                                                                      CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC                                                               TTTTTTTTT           &
+D:&       TTTTT T                                                        ,,        ,CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC                                                            TTTTTTTTTTT           &
+D:&     TTTTTTTT                               ZZZZZZZZZZZZZZZZZZZZZZZZ   ,,,,,,,,,,CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC                                                            TTTTTTTT     ,      &
+D:&      TTTTTT                                CCCCCCCCCCCCCCCCCCCCCCCCCC  ,,,,,,,,,CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC             ZZZZZZZZZZZZZZZZZZZZZZZZ                      TT TT         ,,    &
+D:&                                           CCCCCCCCCCCCCCCCCCCCCCCCCCC       ,   CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC           CCCCCCCCCCCCCCCCCCCCCCCCCC                t   ,              ,,,,   &
+D:&                                         CCCCCCCCCCCCCCCCCCCCCCCCCCCCC           CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC            CCCgggggggggggggggggggggCCCC                  ,,           ,,,,,,   &
+D:&               ;;K;;KKKK;K              CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC           CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC              CCCgggggMg;ggogoggogggggCCCCCC                ,,,,,,,,,,,,,,,,,,,   &
+D:&            KKKKKKKKKK;KKKKKKK           CCCCCCCCCCCCCCCCCCCCCCCCCCCCC           CCCCCCCCCCaCCCCCCCCCCCCCbCCCCCCC               CCCgggggggggggggggggggggCCCCCC                 ,,,,,,,,,,,,,,,,,    &
+D:&           KKKKKKKK>,,,,,,,,,,,,,,         CCCCCCCCCCCCCCCCCCCCCCCCCCC             ZZZZZZZC,CZZZZZZZZZZZC,CZZZZZZ     t         CCCgggggggogggooogggggggCCCCCC                   ,,,,,,,,,,,,,      &
+D:&             KKK;;KK;K;KKKKK;KK             CCCC1CCCCCCCCCCC2CCCCCCCCC                     ,             ,                      CCCgggggggggggggggggggggCCCC                           ,            &
+D:&                 K;KK;KK                    ZZZC,CZZZZZZZZZC,CZZZZZZ                                                            CCCCCCCC3CCCCCCggCC6CCCCCC                                          &
+D:&                                                ,           ,                                                                     ZZZZZC,CZZZZZggZC,CZZZZZ                t                         &
+D:&                                                                                                                                        ,          ,       ;                                        &
+D:&                                       ;                                                                                                                                                            &
+D:&                                        ;           ;                                             ,                                                          ; ;;; ;    CCCCCCCCCCCCCC              &
+D:&                                     ;    ;     ; ;            ([[[[[[[[[[[[[[[(,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,([[[[[[[[[[[[[[[(                         ;          CCCCCCCCCCCCCC              &
+D:&                                                               ],M,M,,,,,,,M,M,],,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,],M,M,,,,,,,M,M,]                                  ZZCCCCCCCCCCCCCCZZ            &
+D:&               wwwwwwww       wwwwwww                          ],,,,,,,,,,,,,,,],,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,],,,,,,,,,,,,,,,]                                  CCCCCCCCCCCCCCCCZZ            &
+D:&               wUUUUUUw      ww,,,,,ww                         ],,,,,,,,,,,,,;,],,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,],,,,,,,,,,,,,;,],                                 ,,9CCCCCCCCCCCCCZZ            &
+D:&               wUUPPPPw     ww,,,,,,,,D                     ,,,([[[[[[,,,[[[[[[(,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,([[[[[[,,,[[[[[[(,,,,,                             CCCCCCCCCCCCCCCCZZ            &
+D:&               wUUPPPPw      ww_,,,,ww                   ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,                          ZZCCCCCCCCCCCCCCZZ            &
+D:&               w4ww+www       wwwwwww                  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,                        ZZCCCCCCCCCCCCCCZZ            &
+D:&                                                     ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,                      CCCCCCCCCCCCCCCCZZ            &
+D:&                                        t          ,,,,,,,,,,,,,,,,,,,,,,,,,,,,~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~,,,,,,,,,,,,,,,,,,,,,,,,,,,,                    ,,dCCCCCCCCCCCCCZZ            &
+D:&               ,                                  ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=,=,,,,,,,,,=,=,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,    ;              CCCCCCCCCCCCCCCCZZ            &
+D:&                ,,                              ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,; ;;   ;         ZZCCCCCCCCCCCCCCZZ         ,, &
+D:&               ,,,,                            ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=,=,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=,=,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,;;  ;               CCCCCCCCCC,,,,,,,,,,,,,,, &
+D:& ,           ,,,,,,                   t        ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,                      CCCCCC   ,,,,,,,,,,,,,, &
+D:& ,,,,,,,,,,,,,,,,,,                           ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,n,,,,,,     ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,;,,,,,,,,,                                ,,,,,,,,,,,, &
+D:& ,TTTTT,,,,,,,,,,,                            ,,,,,,;,,,,,,;,,,,;,,,,,,,,,,,,,,,,,,,,,,,,,,,,,    F    ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,;,;,,;;,,,,,,,,,                                      ,      &
+D:&   TTTTT,,,,,,,,                              ,,,,,,,;,,;;;;,,,;,,,,,,,,,,,,,A,A,,,,,,,,,,,,,,  FFFFF  ,,,,,,,,,,,,,,A,A,,,,,,,,,,,,,,,,,,,,;;;,,,,,,,,                                             &
+D:&   T TTT ,                                    ,,,,,,,,,;,,;;;,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,    F    ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,;,,;,;,,,,,,,,,,                                             &
+D:&                                              ,,,,,,,,,,,,,;,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,     ,,,,,,n,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,    t                                        &
+D:&                                               ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,;,,,,,,,,,,                                              &
+D:&            ZZZZZZZZZZZZZZZ                    ,,,,,,,,;,,,,,,,,,,,,,,,,,,,,,,,,,A,A,,,,,,,,,,,,,,,,,,,,,,,,,,,,,=,=,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,                        CCCCCC                &
+D:&             CCCCCCCCCCCCCCC                    ,;,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,                       CCCCCCCCCC              &
+D:&             CwwwwwwwwwwwwwC                ;  ; ;,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,A,A,,,,,,,,,A,A,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,                     ZZCCCCCCCCCCCCCCZZ          &
+D:&             CwqqqqqqqqqqqwC                   ;  ;,,,,,,,,,,,,,,,,,,,,,,,,,,,,~,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,~,,,,,,,,,,,,,,,,,,,,,,,,,,,,                      CCCCCCCCCCCCCCCCZZ          &
+D:&             CwqqqqqqqqqqqwC                         ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,           t            ,,eCCCCCCCCCCCCCZZ          &
+D:&             CwqqqqqqqqqqqwC                           ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,                          CCCCCCCCCCCCCCCCZZ          &
+D:&             Cwqqqqqqqqqqq8,,                            ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,([[[[[[,,,[[[[[[(,,,,,,,,,,                            ZZCCCCCCCCCCCCCCZZ          &
+D:&             CwqqqqqqqqqqqwC                                ,,,,,([[[[[[,,,[[[[[[(,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,],M,M,,,,,,,M,M,],,,,,,,                               ZZCCCCCCCCCCCCCCZZ          &
+D:&             CwqqqqqqqqqqqwC                                    ,],M,M,,,,,,,M,M,],,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,],,,,,,,,,,,,,,,],,,                                   CCCCCCCCCCCCCCCCZZ          &
+D:&             CwwwwwwwwwwwwwC                                     ],,,,,,,,,,,,,,,],,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,],,,,,,,,,,,,,;,]                                      ,,fCCCCCCCCCCCCCZZ          &
+D:&             CCCCCCCCCCCCCCC                                     ],,,,,,,,,,,,,;,],,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,([[[[[[[[[[[[[[[(                                      CCCCCCCCCCCCCCCCZZ          &
+D:&            ZZZZZZZZZZZZZZZ ;                                    ([[[[[[[[[[[[[[[(,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,                                                   ZZCCCCCCCCCCCCCCZZ          &
+D:&                           ;                                                                      ,                                                              ;        CCCCCCCCCCCCCC            &
+D:&                               ;  ;                                                                                                                                       CCCCCCCCCCCCCC            &
+D:&             ,              ;                 ,           ,                                                                                                    ;;;                                  &
+D:&              ,,            ;             ZZZC,CZZZZZZZZZC,CZZZZZZ                                                   t                ,           ,        t  ;                                     &
+D:&             ,,,,                         CCCChCCCCCCCCCCC5CCCCCCCCC                                                            ZZZZZC,CZZZZZZZZZC,CZZZZ                                            &
+D:&           ,,,,,,                        CCCCCCCCCCCCCCCCCCCCCCCCCCC                     ,             ,                      CCCCCCCC7CCCCCCCCCCCjCCCCC                                            &
+D:& ,,,,,,,,,,,,,,,,                      CCCCCCCCCCCCCCCCCCCCCCCCCCCCC                 ZZZC,CZZZZZZggZZZC,CZZZZZZ               CCCCCCCCCCCCCCCCCCCCCCCCCCCC                                          &
+D:& ,,,,,,,,,,,,,,,                      CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC  t              CCCCkCCCCCCCggCCCClCCCCCCCCC             CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC                                        &
+D:& ,,,,,,,,,,,,,                         CCCCCCCCCCCCCCCCCCCCCCCCCCCCC                CCCgggggggggggggggggggggggCCC             CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC                                        &
+D:&       ,                                 CCCCCCCCCCCCCCCCCCCCCCCCCCC          t   CCCCCggggggggg;gg;ggMgMgggggCCC         ,   CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC                                        &
+D:&                                          CCCCCCCCCCCCCCCCCCCCCCCCCC             CCCCCCgggggggggggggggggggggggCCC         ,,  CCCCCCCCCCCCCCCCCCCCCCCCCCCC                               TTTT T     &
+D:&     TTT                                  ZZZZZZZZZZZZZZZZZZZZZZZZ                CCCCCgg;gggggggMggggggggggggCCC       ,,,,, CCCCCCCCCCCCCCCCCCCCCCCCCC                                TTTTTTT     &
+D:&    TTTTTTT               t                                                         CCCgggggggggggggggggggggggCCC,,,,,,,,,,,    ZZZZZZZZZZZZZZZZZZZZZZZZ                               TTTTTTTT     &
+D:&  TTTTTTTTTT                                                                         CCCCCCCCCCCCCCCCCCCCCCCCCCCC,,,,,,,,,,                                                              TTTTTTT    &
+D:&                                                                                     ZZZZZZZZZZZZZZZZZZZZZZZZZZ      ,                                                                              &
 D:&                                                                                                                                                                                                    &
 D:&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
-P:13:99
-
+P:42:21

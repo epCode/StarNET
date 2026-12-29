@@ -767,6 +767,9 @@ void wild_add_monster(struct worldpos *wpos) {
 	/* Don't spawn during highlander tournament or global events in general (ancient D vs lvl 10 is silyl) */
 	if (sector000separation && in_sector000(wpos)) return;
 
+	/* StarNET: Coruscant and the towns of Tatooine have a population of their own */
+	if (npc_respawn(wpos)) return;
+
 	/* reset the monster sorting function */
 	set_mon_num_hook_wild(wpos);
 
@@ -4078,6 +4081,7 @@ void wilderness_gen(struct worldpos *wpos) {
 		if (!(w_ptr->flags & WILD_F_INHABITED)) {
 			//for (i = 0; i < w_ptr->type; i++) wild_add_monster(wpos);
 			for (i = 0; i < rand_int(8) + 3; i++) wild_add_monster(wpos);
+			npc_populate(wpos); /* StarNET: farmers and travellers near the towns */
 			w_ptr->flags |= WILD_F_INHABITED;
 		}
 	}
@@ -4087,6 +4091,7 @@ void wilderness_gen(struct worldpos *wpos) {
 		if (!(w_ptr->flags & WILD_F_INHABITED)) {
 			//for (i = 0; i < w_ptr->type; i++) wild_add_monster(wpos);
 			for (i = 0; i < rand_int(8) + 3; i++) wild_add_monster(wpos);
+			npc_populate(wpos); /* StarNET: farmers and travellers near the towns */
 			w_ptr->flags |= WILD_F_INHABITED;
 		}
 	}

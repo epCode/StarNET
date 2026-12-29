@@ -22,21 +22,41 @@ storekeeper.
 
 # ANCHORHEAD
 
+One curved street with a market in its bend, and fields of vaporators around it. The farm
+cellars are at the western end of the street, between the rocks. You start in the cantina
+at the market. Old Huff stands in front of its door.
+
 {{town:Anchorhead}}
 
 # TOSCHE STATION
+
+A big garage in the dunes with seven stores inside, a reactor next to it, and a yard full
+of scrap in the north-west. The bars and the medics are in the south, on the other side of
+the road. The stairs are between the cliffs in the north-east.
 
 {{town:Tosche Station}}
 
 # MOS EISLEY
 
+The old quarter is a wheel: eight streets, three rings, and the wreck of the Dowager Queen
+in the middle. The cantina is at the main street that leads east. Docking bays are
+everywhere, and most of them are full of sand. The stairs are in a small one in the south.
+
 {{town:Mos Eisley}}
 
 # JAWA TRADING CAMP
 
+Sandcrawlers in a ring, with a market around a fire in the middle and pens full of droids.
+The stores are in the crawlers. Two of the crawlers are open. The stairs are below the old
+wreck in the north-west.
+
 {{town:Jawa Trading Camp}}
 
 # MOS ESPA
+
+One long street winds from the west to the east, through the crater with the old city. The
+slave quarters are north of it, the junkyard is in the south-west, and the arena of the
+podraces is in the south-east. The stairs are in the hills in the south-west.
 
 {{town:Mos Espa}}
 
@@ -426,10 +446,52 @@ key take them. {-@m1\\r is a macro that puts that note on whatever you choose.
 | Shield Barrier | holds somebody in place
 | Life | hurts droids, heals everybody else
 
+## People who are not enemies
+
+In the towns of Tatooine, on the sand around them and in the streets of Coruscant live
+people who do not want to fight. About 140 kinds: farmers, Jawas, droids, dancers,
+pilots, clerks, beggars.
+
+# HOW TO KNOW THEM
+
+* Nearly all of them have the letter t. Look at them (l) and the game says 'friendly'.
+* When you look at one, his health bar is light blue.
+* Your shots, your grenades and your Force powers pass them by, and they do not stop you
+  when you run.
+
+# TALKING AND TRADING
+
+* Walk into somebody to talk to him. Some of them know the way to a dungeon or a town
+  nearby. When you walk into him again you change places.
+* Street vendors stand behind stalls and awnings. Walk into one and he shows you what he
+  has. Type the number of what you want, or the last number to sell him something. He pays
+  about 40% of what it is worth, on Tatooine not more than 400 credits. He has something
+  else after a while.
+
+# THEY TAKE SIDES
+
+* Bouncers, militiamen, gunslingers, bodyguards and guards fight against enemies next to
+  you. They get no experience for it, and you get none for what they kill.
+* The others run away when somebody draws a weapon.
+
+# WHEN YOU ATTACK THEM
+
+You never hit a friendly person by accident. If you want to, there are two ways:
+
+| + | and a direction: hit the one who stands there
+| ( | choose the nearest friendly person as the target. Then shoot at him
+
+* He can die, and everybody sees it. Guards nearby come after you, and friendly fighters
+  who see it join them.
+* On Tatooine the militia of the towns looks for you for some minutes, and calls for more
+  guards as long as you stay in a town. Leave, or wait until they stop.
+* On Coruscant your wanted level goes up.
+
 ## Enemies
 
-Every letter that moves by itself is an enemy, apart from other players and a few people
-who want to talk. Even in Anchorhead some are out for your credits.
+Most letters that move by themselves are enemies. In the towns of Tatooine and on
+Coruscant many are not, see [[People who are not enemies]]. Even in Anchorhead some are
+out for your credits.
 
 # KINDS
 

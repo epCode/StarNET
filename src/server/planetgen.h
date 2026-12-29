@@ -22,6 +22,8 @@
 #define PD_CRIM_PRIZE	15
 #define PD_TAXI	16
 #define PD_HUNT	32	/* 5 x 3 */
+#define PD_TOWN_HEAT	48	/* the militia on Tatooine is after you, in seconds */
+#define PD_TOWN_TURN	49
 
 #define PG_MAX_SPOTS	32
 

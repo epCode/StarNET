@@ -17,6 +17,7 @@
 #endif
 #include "planetgen.h"
 #include "planet_data.h"
+#include "npc.h"
 #include <math.h>
 
 u16b pg_map[MAX_HGT][MAX_WID];
@@ -118,6 +119,17 @@ static void strew(int y1, int x1, int y2, int x2, int n, int f, int on) {
 	while (n--) {
 		y = rr(y1, y2); x = rr(x1, x2);
 		if (IN(y, x) && (on < 0 || G(y, x) == on)) G(y, x) = f;
+	}
+}
+
+/* The same for things that block the way: only where there is room around them */
+static void strew_open(int n, int f, int on) {
+	int y, x, i, j;
+
+	while (n--) {
+		y = rr(2, MAX_HGT - 3); x = rr(2, MAX_WID - 3);
+		for (i = -1; i < 2; i++) for (j = -1; j < 2; j++) if (G(y + i, x + j) != on) i = 9;
+		if (i < 9) G(y, x) = f;
 	}
 }
 
@@ -657,48 +669,7 @@ static void pad(int y1, int x1, int y2, int x2) {
 	mark(y1, x1, y2, x2, PG_MON);
 }
 
-static void lot(char c, int y1, int x1, int y2, int x2) {
-	int k = rn(100), m;
-
-	switch (c) {
-	case 'h':
-		if (k < 15) park(y1, x1, y2, x2);
-		else if (k < 60 && x2 - x1 > 30) { m = (x1 + x2) / 2; apartments(y1, x1, y2, m - 2, FEAT_SKYSCRAPER, FEAT_TILE); apartments(y1, m + 2, y2, x2, FEAT_SKYSCRAPER, FEAT_TILE); }
-		else apartments(y1, x1, y2, x2, FEAT_SKYSCRAPER, k < 80 ? FEAT_TILE : FEAT_CARPET);
-		break;
-	case 't':
-		if (k < 12) park(y1, x1, y2, x2);
-		else if (k < 45 && x2 - x1 > 30) { m = (x1 + x2) / 2; glass_tower(y1, x1, y2, m - 2); glass_tower(y1, m + 2, y2, x2); }
-		else if (k < 85) glass_tower(y1, x1, y2, x2);
-		else apartments(y1, x1, y2, x2, FEAT_GLASS_WALL, FEAT_CARPET);
-		break;
-	case 'i':
-		if (k < 78) factory(y1, x1, y2, x2);
-		else if (k < 90) pad(y1, x1, y2, x2);
-		else { rect(y1, x1, y2, x2, FEAT_DIRT); disc((y1 + y2) / 2, (x1 + x2) / 2, 5, FEAT_TAINTED_WATER); strew(y1, x1, y2, x2, 40, FEAT_RUBBLE, FEAT_DIRT); mark(y1, x1, y2, x2, PG_MON); }
-		break;
-	case 's':
-		if (k < 75) shacks(y1, x1, y2, x2);
-		else if (k < 90) apartments(y1, x1, y2, x2, FEAT_PERM_EXTRA, FEAT_DIRT);
-		else factory(y1, x1, y2, x2);
-		break;
-	case 'g':
-		if (k < 75) park(y1, x1, y2, x2);
-		else glass_tower(y1, x1, y2, x2);
-		break;
-	case 'p':
-		if (k < 65) pad(y1, x1, y2, x2);
-		else if (k < 85) factory(y1, x1, y2, x2);
-		else apartments(y1, x1, y2, x2, FEAT_SKYSCRAPER, FEAT_TILE);
-		break;
-	default: /* 'n' */
-		if (k < 60 && x2 - x1 > 26) club(y1, x1, y2, x2);
-		else if (k < 80) apartments(y1, x1, y2, x2, FEAT_SKYSCRAPER, FEAT_CARPET);
-		else { rect(y1, x1, y2, x2, FEAT_STREET); strew(y1, x1, y2, x2, 9, FEAT_NEON, FEAT_STREET); disc((y1 + y2) / 2, (x1 + x2) / 2, 3, FEAT_DECO_WATER); mark(y1, x1, y2, x2, PG_MON); }
-	}
-}
-
-/* Streets: they are at the same place in every sector, so the whole planet is one net */
+/* The streets of the districts with stores */
 static void streets(int road) {
 	int y, x;
 
@@ -708,41 +679,891 @@ static void streets(int road) {
 	for (y = 1; y < MAX_HGT - 1; y++) if (y % 2) { put(y, CX - 2, FEAT_LANE); put(y, CX + 2, FEAT_LANE); }
 }
 
-static void gen_coruscant(int lx, int ly) {
-	int cols[5] = {2, 0, 105, 0, MAX_WID - 2}, rows[5] = {2, 0, 37, 0, MAX_HGT - 2};
-	char c = land(WORLD_CORUSCANT, lx, ly), d;
-	int i, j, x1, x2, y1, y2, tall, wide;
-	bool done[4][4];
+/* ------------------------------- The city itself ------------------------------- */
 
-	streets(c == 's' ? FEAT_DIRT : FEAT_STREET);
-	memset(done, 0, sizeof(done));
-	for (j = 0; j < 4; j++) {
-		/* The side streets lie differently on each side of the avenues */
-		if (!(j % 2)) rows[j + 1] = j ? rr(48, 55) : rr(13, 20);
-		for (i = 0; i < 4; i++) {
-			if (!(i % 2)) cols[i + 1] = i ? rr(136, 164) : rr(36, 66);
-			if (done[j][i]) continue;
-			/* Some buildings take two lots */
-			tall = !(j % 2) && pc(16) && !done[j + 1][i];
-			wide = !(i % 2) && pc(16) && !tall;
-			if (tall) done[j + 1][i] = TRUE;
-			if (wide) done[j][i + 1] = TRUE;
-			y1 = rows[j] + 1; x1 = cols[i] + 1;
-			y2 = (j + tall) % 2 ? (j < 2 ? 29 : 63) : rows[j + 1] - 2;
-			x2 = (i + wide) % 2 ? (i < 2 ? 93 : 194) : cols[i + 1] - 3;
-			/* Near the border the next district begins */
-			d = c;
-			if (pc(30)) d = land(WORLD_CORUSCANT, lx + (i == 0 ? -1 : i == 3), ly + (j == 0 ? 1 : j == 3 ? -1 : 0));
-			/* One big building, or two small ones */
-			if (!tall && !wide && pc(25) && x2 - x1 > 34) {
-				lot(d, y1, x1, y2, (x1 + x2) / 2 - 2);
-				lot(d, y1, (x1 + x2) / 2 + 2, y2, x2);
-			} else lot(d, y1, x1, y2, x2);
+/* Somebody belongs here: npc.c finds a person for each job */
+pg_role pg_cast[PG_MAX_CAST];
+int pg_num_cast;
+
+static void cast(int y, int x, int who) {
+	if (!IN(y, x) || pg_num_cast >= PG_MAX_CAST) return;
+	pg_cast[pg_num_cast].y = y; pg_cast[pg_num_cast].x = x;
+	pg_cast[pg_num_cast++].who = who;
+}
+/* n of them, on ground of a certain kind */
+static void crowd(int y1, int x1, int y2, int x2, int n, int who, int on) {
+	int y, x, tries = n * 12;
+
+	while (n > 0 && tries--) {
+		y = rr(y1, y2); x = rr(x1, x2);
+		if (!IN(y, x) || (on >= 0 ? G(y, x) != on : blocked(G(y, x)))) continue;
+		cast(y, x, who); n--;
+	}
+}
+
+/* What kind of district is this? */
+static char district;
+static bool good_part(void) { return(strchr("htg", district) != NULL); }
+static bool bad_part(void) { return(strchr("is", district) != NULL); }
+static int street_of(void) { return(district == 's' ? FEAT_DIRT : FEAT_STREET); }
+
+/* Walls are not the same everywhere */
+static int some_wall(void) {
+	switch (district) {
+	case 'h': return(pc(55) ? FEAT_SKYSCRAPER : pc(50) ? FEAT_PERM_EXTRA : 125);
+	case 't': return(pc(50) ? FEAT_SKYSCRAPER : pc(60) ? FEAT_GLASS_WALL : 125);
+	case 'g': return(pc(50) ? 125 : FEAT_GLASS_WALL);
+	case 'n': return(pc(50) ? FEAT_PERM_EXTRA : pc(60) ? FEAT_SKYSCRAPER : FEAT_GRAFFITI);
+	case 's': return(pc(35) ? FEAT_GRAFFITI : pc(60) ? FEAT_PERM_EXTRA : FEAT_SKYSCRAPER);
+	}
+	return(pc(70) ? FEAT_PERM_EXTRA : FEAT_SKYSCRAPER);
+}
+
+/* An empty building with doors in the middle of some sides (bits: 1 south, 2 north, 4 west, 8 east) */
+static void shell(int y1, int x1, int y2, int x2, int wall, int floor, int doors) {
+	int m = (x1 + x2) / 2, c = (y1 + y2) / 2;
+
+	rect(y1, x1, y2, x2, floor); frame(y1, x1, y2, x2, wall);
+	if (doors & 1) { put(y2, m, FEAT_DOOR_HEAD); put(y2, m + 1, FEAT_DOOR_HEAD); }
+	if (doors & 2) { put(y1, m, FEAT_DOOR_HEAD); put(y1, m + 1, FEAT_DOOR_HEAD); }
+	if (doors & 4) put(c, x1, FEAT_DOOR_HEAD);
+	if (doors & 8) put(c, x2, FEAT_DOOR_HEAD);
+	mark(y1 + 1, x1 + 1, y2 - 1, x2 - 1, PG_MON | PG_IN);
+}
+/* An inner wall across a building, with a door in it */
+static void wall_h(int y, int x1, int x2, int wall, int door) { int x; for (x = x1; x <= x2; x++) put(y, x, wall); if (door) put(y, door, FEAT_DOOR_HEAD); }
+static void wall_v(int x, int y1, int y2, int wall, int door) { int y; for (y = y1; y <= y2; y++) put(y, x, wall); if (door) put(door, x, FEAT_DOOR_HEAD); }
+
+/* A table with people around it */
+static void table(int y, int x, int who) {
+	put(y, x, FEAT_WOODEN_TABLE); put(y, x + 1, FEAT_WOODEN_TABLE);
+	if (who && pc(70)) cast(y, x - 1, who);
+	if (who && pc(60)) cast(y, x + 2, who);
+}
+/* Airspeeders, parked in a row */
+static void parked(int y, int x1, int x2, int gap) {
+	int x;
+
+	for (x = x1; x + 1 <= x2; x += gap) if (pc(80)) { put(y, x, FEAT_SPEEDER); put(y, x + 1, FEAT_SPEEDER); }
+}
+
+/* --------------------------------- Street life --------------------------------- */
+
+/* A square full of stalls, with somebody behind each of them */
+static void b_market(int y1, int x1, int y2, int x2) {
+	int y, x, f = pc(50) ? FEAT_TILE : street_of();
+
+	rect(y1, x1, y2, x2, f);
+	for (y = y1 + 2; y + 2 <= y2; y += 5) for (x = x1 + 2 + rn(3); x + 4 <= x2; x += rr(8, 11)) {
+		if (pc(12)) continue;
+		rect(y, x, y, x + 3, pc(50) ? FEAT_STALL : FEAT_AWNING);
+		if (pc(55)) { put(y + 1, x, FEAT_CRATE); put(y + 1, x + 3, FEAT_CRATE); }
+		put(y, x + 1, f); cast(y, x + 1, CAST_VENDOR); /* in the gap, so that one can talk to him */
+		if (pc(45)) cast(y - 1, x + 1 + rn(3), CAST_GUEST);
+	}
+	strew(y1, x1, y2, x2, 5, FEAT_BURNING_LAMP, f); strew(y1, x1, y2, x2, 4, FEAT_CRATE, f);
+	mark(y1, x1, y2, x2, PG_MON);
+}
+/* A diner: a counter around the kitchen, and tables */
+static void b_diner(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, y, x;
+
+	shell(y1, x1, y2, x2, some_wall(), pc(50) ? FEAT_TILE : FEAT_FLOOR, 1 | 4);
+	for (x = x1 + 2; x < x2 - 1; x += 3) put(y2, x, G(y2, x) == FEAT_DOOR_HEAD ? FEAT_DOOR_HEAD : FEAT_WINDOW);
+	rect(y1 + 3, m - 7, y1 + 3, m + 7, FEAT_STALL); put(y1 + 1, m - 5, FEAT_MACHINE); put(y1 + 1, m, FEAT_MACHINE); put(y1 + 1, m + 5, FEAT_MACHINE);
+	cast(y1 + 2, m - 3, CAST_COOK); cast(y1 + 2, m + 3, CAST_COOK);
+	for (y = y1 + 5; y <= y2 - 2; y += 3) for (x = x1 + 3; x <= x2 - 5; x += 7) table(y, x, CAST_GUEST);
+	put(y1 - 1, m, FEAT_NEON);
+}
+/* A place with benches around a fountain, and a band that plays for change */
+static void b_plaza(int y1, int x1, int y2, int x2) {
+	int c = (y1 + y2) / 2, m = (x1 + x2) / 2, i;
+
+	rect(y1, x1, y2, x2, FEAT_TILE);
+	if (pc(60)) { disc(c, m, 2.4, FEAT_DECO_WATER); ring(c, m, 2.5, 3.2, 126); }
+	else { put(c, m, FEAT_STATUE); ring(c, m, 1, 1.6, FEAT_FLOWER); }
+	for (i = 0; i < 8; i++) put(c + (int)(4.6 * sin(i * .785)), m + (int)(9.4 * cos(i * .785)), i % 2 ? FEAT_BENCH : FEAT_BURNING_LAMP);
+	if (x2 - x1 > 26) {
+		rect(y1 + 1, x1 + 2, y1 + 2, x1 + 7, FEAT_STAGE);
+		cast(y1 + 1, x1 + 3, CAST_MUSICIAN); cast(y1 + 1, x1 + 6, CAST_MUSICIAN); if (pc(50)) cast(y1 + 2, x1 + 4, CAST_DANCER);
+		crowd(y1 + 3, x1 + 1, y1 + 5, x1 + 10, 4, CAST_GUEST, FEAT_TILE);
+	}
+	crowd(y1, x1, y2, x2, 3, CAST_GUEST, FEAT_TILE);
+	if (pc(70)) { put(y2 - 1, x2 - 5, FEAT_AWNING); put(y2 - 1, x2 - 3, FEAT_AWNING); cast(y2 - 1, x2 - 4, CAST_VENDOR); }
+	mark(y1, x1, y2, x2, PG_MON);
+}
+/* Decks full of parked speeders */
+static void b_parking(int y1, int x1, int y2, int x2) {
+	int y;
+
+	rect(y1, x1, y2, x2, FEAT_GRATING);
+	for (y = y1 + 1; y <= y2 - 1; y += 3) parked(y, x1 + 2, x2 - 2, 4);
+	hut(y1, x2 - 7, y1 + 3, x2, FEAT_PERM_EXTRA, FEAT_TILE, 2, FEAT_DOOR_HEAD);
+	crowd(y1, x1, y2, x2, 2, CAST_PILOT, FEAT_GRATING);
+	mark(y1, x1, y2, x2, PG_MON); mark(y1 + 1, x2 - 6, y1 + 2, x2 - 1, PG_LOOT);
+}
+/* A workshop for speeders and droids */
+static void b_garage(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, x;
+
+	shell(y1, x1, y2, x2, FEAT_PERM_EXTRA, FEAT_GRATING, 1 | 2);
+	rect(y2, m - 2, y2, m + 3, FEAT_GRATING);
+	for (x = x1 + 4; x + 6 < x2; x += 9) { rect((y1 + y2) / 2, x, (y1 + y2) / 2, x + 2, FEAT_SPEEDER); if (pc(60)) cast((y1 + y2) / 2 + 1, x + 1, CAST_WORKER); }
+	for (x = x1 + 2; x < x2 - 1; x += 4) if (ABS(x - m) > 2) put(y1 + 1, x, pc(50) ? FEAT_MACHINE : FEAT_CRATE);
+	strew(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 5, FEAT_SCRAPHEAP, FEAT_GRATING);
+	if (pc(60)) cast(y2 - 1, x1 + 3, CAST_DROID);
+	mark(y1 + 1, x1 + 1, y1 + 2, x2 - 1, PG_LOOT);
+}
+/* A hotel: a lobby, and rooms along two corridors */
+static void b_hotel(int y1, int x1, int y2, int x2) {
+	int w = some_wall(), m = (x1 + x2) / 2, x, c = (y1 + y2) / 2;
+
+	apartments(y1, x1, y2, x2, w, FEAT_CARPET);
+	/* the lobby goes through the middle */
+	rect(y1 + 1, m - 5, y2 - 1, m + 5, FEAT_TILE); wall_v(m - 6, y1, y2, w, c); wall_v(m + 6, y1, y2, w, c);
+	put(y2, m, FEAT_DOOR_HEAD); put(y1, m, FEAT_DOOR_HEAD);
+	rect(c - 2, m - 2, c - 2, m + 2, FEAT_STALL); cast(c - 3, m, CAST_DROID);
+	for (x = x1 + 3; x < x2 - 2; x += 5) if (ABS(x - m) > 7) { if (G(y1 + 1, x) == FEAT_CARPET) put(y1 + 1, x, FEAT_BED); if (G(y2 - 1, x) == FEAT_CARPET) put(y2 - 1, x, FEAT_BED); }
+	crowd(y1 + 1, m - 5, y2 - 1, m + 5, 3, CAST_RICH, FEAT_TILE);
+}
+/* Rows of seats in front of a holoscreen */
+static void b_theatre(int y1, int x1, int y2, int x2) {
+	int y, x;
+
+	shell(y1, x1, y2, x2, some_wall(), FEAT_CARPET, 1);
+	rect(y1 + 1, x1 + 3, y1 + 1, x2 - 3, FEAT_HOLOAD); rect(y1 + 2, x1 + 5, y1 + 2, x2 - 5, FEAT_STAGE);
+	for (y = y1 + 5; y <= y2 - 2; y += 2) for (x = x1 + 3; x <= x2 - 3; x++) if (x % 9) put(y, x, FEAT_SEATS);
+	crowd(y1 + 4, x1 + 2, y2 - 1, x2 - 2, 5, CAST_GUEST, FEAT_SEATS);
+	if (pc(60)) { cast(y1 + 2, (x1 + x2) / 2, CAST_MUSICIAN); cast(y1 + 2, (x1 + x2) / 2 + 4, CAST_DANCER); }
+}
+/* Offices: desks behind glass */
+static void b_offices(int y1, int x1, int y2, int x2) {
+	int y, x, c = (y1 + y2) / 2;
+
+	shell(y1, x1, y2, x2, some_wall(), FEAT_TILE, 1 | 2 | 4 | 8);
+	for (y = y1 + 1; y < y2; y += 1) for (x = x1 + 8; x < x2 - 3; x += 8) if (ABS(y - c) > 1) put(y, x, FEAT_GLASS_WALL);
+	for (x = x1 + 1; x < x2; x++) { if (x % 8 != (x1 + 4) % 8) { if (G(c - 2, x) != FEAT_GLASS_WALL) put(c - 2, x, FEAT_GLASS_WALL); if (y2 - c > 3 && G(c + 2, x) != FEAT_GLASS_WALL) put(c + 2, x, FEAT_GLASS_WALL); } }
+	put(c - 2, (x1 + x2) / 2, FEAT_DOOR_HEAD); if (y2 - c > 3) { put(c + 2, (x1 + x2) / 2, FEAT_DOOR_HEAD); put(c + 2, (x1 + x2) / 2 + 1, FEAT_DOOR_HEAD); }
+	for (x = x1 + 3; x + 3 < x2; x += 8) { put(y1 + 2, x, FEAT_WOODEN_TABLE); put(y1 + 2, x + 1, FEAT_WOODEN_TABLE); if (pc(60)) cast(y1 + 1, x, CAST_RICH); }
+	crowd(c - 1, x1 + 1, c + 1, x2 - 1, 3, pc(50) ? CAST_RICH : CAST_DROID, FEAT_TILE);
+	mark(y1 + 1, x1 + 1, c - 3, x2 - 1, PG_LOOT);
+}
+/* Bath house: warm water and steam */
+static void b_baths(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, c = (y1 + y2) / 2;
+
+	shell(y1, x1, y2, x2, 125, FEAT_TILE, 1 | 2);
+	rect(c - 1, x1 + 4, c + 1, m - 3, FEAT_DECO_WATER); rect(c - 1, m + 4, c + 1, x2 - 4, FEAT_DECO_WATER);
+	strew(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 14, FEAT_STEAM, FEAT_TILE);
+	put(y1 + 1, x1 + 2, FEAT_BENCH); put(y1 + 1, x2 - 2, FEAT_BENCH); put(y2 - 1, x1 + 2, FEAT_BENCH); put(y2 - 1, x2 - 2, FEAT_BENCH);
+	crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 4, CAST_RICH, FEAT_TILE);
+}
+/* Something new is being built, as always */
+static void b_construction(int y1, int x1, int y2, int x2) {
+	int y, x;
+
+	rect(y1, x1, y2, x2, FEAT_DIRT);
+	for (x = x1; x <= x2; x += 2) { put(y1, x, FEAT_BARRICADE); put(y2, x, FEAT_BARRICADE); }
+	for (y = y1 + 2; y <= y2 - 2; y += 4) for (x = x1 + 3; x <= x2 - 3; x += 6) { put(y, x, FEAT_SKYSCRAPER); if (pc(50)) rect(y, x + 1, y, x + 3, FEAT_GRATING); if (pc(35)) put(y, x + 4, FEAT_CRATE); }
+	strew(y1, x1, y2, x2, 12, FEAT_RUBBLE, FEAT_DIRT);
+	crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 4, CAST_WORKER, FEAT_DIRT); crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 1, CAST_DROID, FEAT_DIRT);
+	mark(y1, x1, y2, x2, PG_MON | PG_LOOT);
+}
+/* Gardens under glass that feed the towers */
+static void b_hydroponics(int y1, int x1, int y2, int x2) {
+	int y, x;
+
+	shell(y1, x1, y2, x2, FEAT_GLASS_WALL, FEAT_GRATING, 1 | 2 | 4 | 8);
+	for (y = y1 + 2; y <= y2 - 2; y += 2) for (x = x1 + 3; x <= x2 - 3; x++) if (x % 12 > 1) put(y, x, pc(88) ? FEAT_HYDROPONICS : FEAT_FLOWER);
+	crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 3, CAST_WORKER, FEAT_GRATING);
+	mark(y1 + 1, x1 + 1, y1 + 1, x2 - 1, PG_LOOT);
+}
+/* Children, benches, a hedge */
+static void b_garden(int y1, int x1, int y2, int x2) {
+	int y, x, c = (y1 + y2) / 2, m = (x1 + x2) / 2;
+
+	rect(y1, x1, y2, x2, FEAT_GRASS);
+	if (pc(50)) { /* a maze of hedges */
+		for (y = y1 + 1; y <= y2 - 1; y += 2) for (x = x1 + 1; x <= x2 - 1; x++) put(y, x, FEAT_BUSH);
+		for (y = y1 + 1; y <= y2 - 1; y += 2) for (x = x1 + 1 + rn(8); x <= x2 - 1; x += rr(7, 14)) put(y, x, FEAT_GRASS);
+		disc(c, m, 2.2, FEAT_TILE); put(c, m, FEAT_STATUE);
+	} else { /* a pond with a path around it */
+		disc(c, m, MIN(4.4, (y2 - y1) / 2.0 - 1), FEAT_TILE); disc(c, m, MIN(3.4, (y2 - y1) / 2.0 - 2), FEAT_SHAL_WATER);
+		strew(y1, x1, y2, x2, 14, FEAT_TREE, FEAT_GRASS); strew(y1, x1, y2, x2, 20, FEAT_FLOWER, FEAT_GRASS); strew(y1, x1, y2, x2, 4, FEAT_BENCH, FEAT_GRASS);
+	}
+	crowd(y1, x1, y2, x2, 3, CAST_GUEST, FEAT_GRASS);
+	mark(y1, x1, y2, x2, PG_MON);
+}
+
+/* ---------------------------------- Landmarks ---------------------------------- */
+
+/* The opera: a round stage, and seats around it */
+static void b_opera(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, c = y1 + 5, r, i;
+	double a;
+
+	shell(y1, x1, y2, x2, 125, FEAT_CARPET, 1 | 4 | 8);
+	for (r = 5; r < y2 - c - 1; r += 2) for (i = 0; i < 90; i++) { a = i * .0349; put(c + (int)(r * sin(a)), m + (int)(2 * r * cos(a)), i % 15 < 2 ? FEAT_CARPET : FEAT_SEATS); }
+	disc(c, m, 3.4, FEAT_STAGE);
+	rect(y1 + 1, x1 + 1, y1 + 1, x2 - 1, FEAT_CARPET);
+	cast(c, m, CAST_MUSICIAN); cast(c - 1, m - 4, CAST_MUSICIAN); cast(c - 1, m + 4, CAST_MUSICIAN); cast(c + 1, m, CAST_DANCER); cast(c, m - 2, CAST_DANCER); cast(c, m + 2, CAST_DANCER);
+	crowd(c + 4, x1 + 1, y2 - 1, x2 - 1, 9, CAST_RICH, FEAT_SEATS);
+	for (i = x1 + 3; i < x2 - 2; i += 7) if (ABS(i - m) > 3) put(y2 + 1, i, FEAT_STATUE);
+}
+/* A round shaft that goes down for thousands of levels. Traffic all around it. */
+static void b_portal(int y1, int x1, int y2, int x2) {
+	int c = (y1 + y2) / 2, m = (x1 + x2) / 2, y, x, r = MIN((y2 - y1) / 2, (x2 - x1) / 4);
+	double d;
+
+	rect(y1, x1, y2, x2, FEAT_TILE);
+	for (y = y1; y <= y2; y++) for (x = x1; x <= x2; x++) {
+		d = hypot((x - m) / 2.0, y - c);
+		if (d < r - 2.4) put(y, x, FEAT_CANYON);
+		else if (d < r - 1.5) put(y, x, (x + y) % 3 ? ((x + y) % 2 ? FEAT_TRAFFIC_H1 : FEAT_TRAFFIC_H2) : FEAT_CANYON);
+		else if (d < r - .7) put(y, x, FEAT_CORDON_N);
+	}
+	cast(y1, x1 + 2, CAST_POLICE); cast(y2, x2 - 2, CAST_POLICE);
+	put(y1, x1, FEAT_HOLOAD); put(y1, x2, FEAT_HOLOAD); put(y2, x1, FEAT_HOLOAD); put(y2, x2, FEAT_HOLOAD);
+	crowd(y1, x1, y2, x2, 3, CAST_PILOT, FEAT_TILE);
+	mark(y1, x1, y2, x2, PG_MON);
+}
+/* A medcenter: beds on both sides, tanks in the back */
+static void b_hospital(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, c = (y1 + y2) / 2, x;
+
+	shell(y1, x1, y2, x2, 125, FEAT_TILE, 1);
+	wall_h(c, x1, x2, 125, m); put(c, m + 1, FEAT_DOOR_HEAD);
+	for (x = x1 + 3; x < x2 - 2; x += 5) {
+		if (ABS(x - m) > 2) { put(y1 + 1, x, pc(35) ? FEAT_BACTATANK : FEAT_BED); if (pc(45)) cast(y1 + 2, x, CAST_PATIENT); }
+	}
+	crowd(y1 + 2, x1 + 1, c - 1, x2 - 1, 3, CAST_MEDIC, FEAT_TILE);
+	rect(c + 2, m - 3, c + 2, m + 4, FEAT_STALL); cast(c + 1, m, CAST_MEDIC);
+	for (x = x1 + 2; x < m - 5; x += 4) put(y2 - 1, x, FEAT_BENCH);
+	crowd(c + 2, x1 + 1, y2 - 1, m - 5, 3, CAST_PATIENT, FEAT_TILE);
+	mark(y1 + 1, x1 + 1, c - 1, x2 - 1, PG_LOOT);
+}
+/* The university: a lecture hall and a library */
+static void b_university(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, y, x, c = (y1 + y2) / 2;
+
+	shell(y1, x1, y2, x2, 125, FEAT_CARPET, 1 | 2);
+	wall_v(m - 2, y1, y2, 125, c); wall_v(m + 3, y1, y2, 125, c);
+	/* left: seats in front of a desk */
+	rect(c - 1, x1 + 2, c + 1, x1 + 2, FEAT_WOODEN_TABLE); cast(c, x1 + 1, CAST_SCHOLAR);
+	for (x = x1 + 6; x < m - 4; x += 3) for (y = y1 + 2; y <= y2 - 2; y++) if (y != c) put(y, x, FEAT_SEATS);
+	crowd(y1 + 2, x1 + 5, y2 - 2, m - 4, 6, CAST_SCHOLAR, FEAT_SEATS);
+	/* right: shelves */
+	for (y = y1 + 2; y <= y2 - 2; y += 2) for (x = m + 6; x <= x2 - 3; x++) if (x % 9 > 1) put(y, x, FEAT_SHELF);
+	crowd(y1 + 1, m + 5, y2 - 1, x2 - 1, 3, CAST_SCHOLAR, FEAT_CARPET);
+	mark(y1 + 1, m + 4, y2 - 1, x2 - 1, PG_LOOT);
+}
+/* Where senators live: few rooms, big ones, with a garden on the roof */
+static void b_penthouse(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, c = (y1 + y2) / 2, w = pc(50) ? FEAT_GLASS_WALL : 125;
+
+	shell(y1, x1, y2, x2, w, FEAT_CARPET, 1);
+	wall_v(m - 6, y1, y2, w, c); wall_v(m + 7, y1, y2, w, c);
+	rect(y1 + 1, m + 8, y2 - 1, x2 - 1, FEAT_GRASS); strew(y1 + 1, m + 8, y2 - 1, x2 - 1, 7, FEAT_TREE, FEAT_GRASS); strew(y1 + 1, m + 8, y2 - 1, x2 - 1, 9, FEAT_FLOWER, FEAT_GRASS);
+	disc(c, m, 1.4, FEAT_DECO_WATER);
+	put(y1 + 1, x1 + 3, FEAT_BED); put(y1 + 1, x1 + 4, FEAT_BED); put(y2 - 2, x1 + 4, FEAT_WOODEN_TABLE);
+	put(y1 + 1, m - 4, FEAT_STATUE); put(y1 + 1, m + 5, FEAT_STATUE);
+	cast(y2 - 1, m - 3, CAST_POLICE); cast(y2 - 1, m + 4, CAST_POLICE);
+	crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 3, CAST_RICH, FEAT_CARPET); crowd(y1 + 1, x1 + 1, y2 - 1, m, 1, CAST_DROID, FEAT_CARPET);
+	mark(y1 + 1, x1 + 1, y2 - 1, m - 7, PG_LOOT);
+}
+/* A gallery */
+static void b_gallery(int y1, int x1, int y2, int x2) {
+	int x, y, c = (y1 + y2) / 2;
+
+	shell(y1, x1, y2, x2, 125, FEAT_TILE, 1 | 2 | 4 | 8);
+	for (y = y1 + 2; y <= y2 - 2; y += MAX(3, (y2 - y1 - 4))) for (x = x1 + 4; x < x2 - 3; x += 6) put(y, x, pc(70) ? FEAT_STATUE : FEAT_HOLOAD);
+	rect(c, x1 + 2, c, x2 - 2, FEAT_CARPET);
+	crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 3, CAST_RICH, FEAT_TILE); cast(c, x1 + 3, CAST_SCHOLAR);
+	mark(y1 + 1, x1 + 1, y1 + 2, x2 - 1, PG_LOOT);
+}
+/* A bank with its vault */
+static void b_vault(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, c = (y1 + y2) / 2, i;
+
+	shell(y1, x1, y2, x2, FEAT_SKYSCRAPER, FEAT_TILE, 1);
+	for (i = 0; i < 4; i++) { put(y2 - 2, m - 9 + i * 6, FEAT_STATUE); }
+	rect(c + 1, x1 + 3, c + 1, x2 - 3, FEAT_STALL); put(c + 1, x1 + 5, FEAT_TILE);
+	for (i = x1 + 8; i < x2 - 4; i += 7) cast(c, i, CAST_RICH);
+	hut(y1 + 1, m - 6, c - 1, m + 7, FEAT_PERM_EXTRA, FEAT_TILE, 2, FEAT_DOOR_HEAD + 6);
+	mark(y1 + 2, m - 5, c - 2, m + 6, PG_LOOT);
+	cast(y2 - 1, m - 3, CAST_POLICE); cast(y2 - 1, m + 4, CAST_POLICE);
+	crowd(c + 2, x1 + 1, y2 - 1, x2 - 1, 3, CAST_RICH, FEAT_TILE);
+}
+/* A memorial for the dead of the Clone Wars. The Empire took the names off. */
+static void b_memorial(int y1, int x1, int y2, int x2) {
+	int x, c = (y1 + y2) / 2;
+
+	rect(y1, x1, y2, x2, FEAT_TILE);
+	rect(c, x1, c, x2, FEAT_CARPET);
+	for (x = x1 + 3; x <= x2 - 3; x += 5) { put(c - 2, x, FEAT_STATUE); put(c + 2, x, FEAT_STATUE); if (pc(60)) { put(c - 3, x, FEAT_FLOWER); put(c + 3, x, FEAT_FLOWER); } }
+	put(c, (x1 + x2) / 2, 131); /* a flame */
+	crowd(y1, x1, y2, x2, 3, CAST_GUEST, FEAT_TILE);
+	mark(y1, x1, y2, x2, PG_MON);
+}
+
+/* ------------------------------------- Crime ------------------------------------- */
+
+/* A gang lives here: barricades, a big table, and what they have stolen */
+static void b_hideout(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, c = (y1 + y2) / 2, x;
+
+	shell(y1, x1, y2, x2, pc(60) ? FEAT_GRAFFITI : FEAT_PERM_EXTRA, FEAT_FLOOR, 1 | 4);
+	wall_v(x2 - 9, y1, y2, FEAT_PERM_EXTRA, c);
+	for (x = m - 6; x <= m + 6; x += 2) if (ABS(x - m) > 1) put(y2 - 2, x, FEAT_BARRICADE);
+	table(c, m - 6, CAST_GANG); table(c - 2, x1 + 5, CAST_GANG);
+	cast(c, m - 1, CAST_BOSS); cast(y2 - 1, m - 3, CAST_GANG); cast(y2 - 1, m + 3, CAST_GANG);
+	strew(y1 + 1, x2 - 8, y2 - 1, x2 - 1, 9, FEAT_CRATE, FEAT_FLOOR);
+	mark(y1 + 1, x2 - 8, y2 - 1, x2 - 1, PG_LOOT);
+}
+/* A spice den: cushions, smoke, and nobody who asks */
+static void b_den(int y1, int x1, int y2, int x2) {
+	int y, x;
+
+	shell(y1, x1, y2, x2, FEAT_PERM_EXTRA, FEAT_CARPET, pc(50) ? 1 : 2);
+	for (y = y1 + 2; y <= y2 - 2; y += 3) for (x = x1 + 3; x <= x2 - 3; x += 6) { put(y, x, pc(50) ? FEAT_BED : FEAT_SEATS); if (pc(40)) cast(y, x + 1, pc(60) ? CAST_GUEST : CAST_GANG); }
+	strew(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 16, FEAT_STEAM, FEAT_CARPET);
+	cast(y1 + 1, x2 - 2, CAST_BOSS);
+	mark(y1 + 1, x2 - 5, y1 + 2, x2 - 1, PG_LOOT);
+}
+/* Two fight, everybody else has money on it */
+static void b_fight(int y1, int x1, int y2, int x2) {
+	int c = (y1 + y2) / 2, m = (x1 + x2) / 2, i, f = pc(50) ? FEAT_DIRT : FEAT_GRATING;
+	double r = MIN(4.0, (y2 - y1) / 2.0 - 2);
+
+	rect(y1, x1, y2, x2, f);
+	ring(c, m, r - .4, r + .4, FEAT_BARS_N); put(c + (int)r, m, f); put(c + (int)r, m + 1, f); put(c - (int)r, m, f);
+	cast(c, m - 2, CAST_FIGHTER); cast(c, m + 2, CAST_FIGHTER);
+	for (i = 0; i < 12; i++) { int y = c + (int)((r + 1.6) * sin(i * .5236)), x = m + (int)(2 * (r + 1.6) * cos(i * .5236)); if (y > y1 && y < y2 && pc(65)) cast(y, x, pc(80) ? CAST_GUEST : CAST_GANG); }
+	put(y1, x1, FEAT_SMALL_CAMPFIRE); put(y1, x2, FEAT_SMALL_CAMPFIRE); put(y2, x1, FEAT_SMALL_CAMPFIRE); put(y2, x2, FEAT_SMALL_CAMPFIRE);
+	mark(y1, x1, y2, x2, PG_MON);
+}
+/* The start of an illegal race */
+static void b_race(int y1, int x1, int y2, int x2) {
+	int y, x, c = (y1 + y2) / 2;
+
+	rect(y1, x1, y2, x2, FEAT_STREET);
+	for (y = c - 2; y <= c + 2; y++) for (x = x1; x <= x2; x++) if (y == c - 2 || y == c + 2 ? x % 3 : (x < x1 + 5 && (x + y) % 2)) put(y, x, FEAT_LANE);
+	for (y = c - 1; y <= c + 1; y++) { put(y, x1 + 7, FEAT_SPEEDER); put(y, x1 + 8, FEAT_SPEEDER); cast(y, x1 + 6, CAST_RACER); }
+	for (x = x1 + 12; x < x2; x += 9) { put(c - 2, x, FEAT_NEON); put(c + 2, x, FEAT_NEON); }
+	crowd(y1, x1, c - 3, x2, 5, CAST_GUEST, FEAT_STREET); crowd(c + 3, x1, y2, x2, 4, CAST_GUEST, FEAT_STREET); crowd(c + 3, x1, y2, x2, 1, CAST_GANG, FEAT_STREET);
+	mark(y1, x1, y2, x2, PG_MON);
+}
+/* Crates up to the ceiling, and people who do not want to be seen between them */
+static void b_warehouse(int y1, int x1, int y2, int x2) {
+	int y, x;
+
+	shell(y1, x1, y2, x2, FEAT_PERM_EXTRA, FEAT_FLOOR, 1 | 2);
+	for (y = y1 + 2; y <= y2 - 2; y++) for (x = x1 + 3; x <= x2 - 3; x++) if ((x - x1) % 7 > 1 && (y - y1) % 4 > 1 && pc(92)) put(y, x, FEAT_CRATE);
+	crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 3, bad_part() ? CAST_GANG : CAST_WORKER, FEAT_FLOOR);
+	if (bad_part()) crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 1, CAST_BOSS, FEAT_FLOOR);
+	mark(y1 + 1, x1 + 1, y2 - 1, x2 - 1, PG_LOOT);
+}
+/* Cards, dice, and a man with four arms at the door */
+static void b_casino(int y1, int x1, int y2, int x2) {
+	int y, x, m = (x1 + x2) / 2;
+
+	shell(y1, x1, y2, x2, some_wall(), FEAT_CARPET, 1);
+	for (x = x1; x <= x2; x += 4) put(y1, x, FEAT_NEON);
+	for (y = y1 + 3; y <= y2 - 3; y += 4) for (x = x1 + 5; x <= x2 - 6; x += 9) { disc(y, x, 1, FEAT_WOODEN_TABLE); if (pc(75)) cast(y, x - 3, CAST_GUEST); if (pc(75)) cast(y, x + 3, CAST_GUEST); if (pc(40)) cast(y - 2, x, CAST_RICH); }
+	cast(y2 - 1, m - 2, bad_part() ? CAST_BOSS : CAST_MUSICIAN);
+	mark(y1 + 1, x1 + 1, y1 + 1, x2 - 1, PG_LOOT);
+}
+
+/* ------------------------------------- Law ------------------------------------- */
+
+/* A police station: the desk, the cells, the lockers */
+static void b_police(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, c = (y1 + y2) / 2, x;
+
+	shell(y1, x1, y2, x2, FEAT_SKYSCRAPER, FEAT_TILE, 1);
+	for (x = x1; x + 5 <= x2; x += 6) {
+		wall_v(x, y1, c - 2, FEAT_SKYSCRAPER, 0);
+		rect(c - 2, x + 1, c - 2, x + 5, FEAT_BARS_V); put(c - 2, x + 3, FEAT_DOOR_HEAD + 4);
+		if (pc(55)) cast(y1 + 1, x + 2, CAST_PRISONER);
+		put(y1 + 1, x + 4, FEAT_BED);
+	}
+	frame(y1, x1, y2, x2, FEAT_SKYSCRAPER); put(y2, m, FEAT_DOOR_HEAD); put(y2, m + 1, FEAT_DOOR_HEAD);
+	rect(c + 1, m - 4, c + 1, m + 4, FEAT_STALL); cast(c, m, CAST_POLICE);
+	cast(y2 - 1, m - 3, CAST_POLICE); cast(y2 - 1, m + 4, CAST_POLICE); cast(c, x1 + 3, CAST_POLICE);
+	hut(y2 - 4, x2 - 7, y2, x2, FEAT_SKYSCRAPER, FEAT_TILE, 4, FEAT_DOOR_HEAD + 5);
+	mark(y2 - 3, x2 - 6, y2 - 1, x2 - 1, PG_LOOT);
+}
+/* A checkpoint: barricades across the square, and a scanner */
+static void b_checkpoint(int y1, int x1, int y2, int x2) {
+	int y, c = (y1 + y2) / 2, m = (x1 + x2) / 2;
+
+	rect(y1, x1, y2, x2, FEAT_TILE);
+	for (y = y1; y <= y2; y++) if (ABS(y - c) > 1) { put(y, m - 5, y % 2 ? FEAT_BARRICADE : FEAT_CORDON_V); put(y, m + 6, y % 2 ? FEAT_BARRICADE : FEAT_CORDON_V); }
+	hut(y1 + 1, m - 2, y1 + 4, m + 3, FEAT_PERM_EXTRA, FEAT_TILE, 2, FEAT_DOOR_HEAD);
+	put(c - 1, m - 6, FEAT_HOLOAD); put(c + 1, m + 7, FEAT_HOLOAD);
+	cast(c, m - 3, CAST_POLICE); cast(c, m + 4, CAST_POLICE); cast(c + 2, m, CAST_POLICE); cast(c + 1, m + 1, CAST_DROID);
+	crowd(c - 1, x1, c + 1, m - 7, 4, CAST_GUEST, FEAT_TILE);
+	mark(y1, x1, y2, x2, PG_MON); mark(y1 + 2, m - 1, y1 + 3, m + 2, PG_LOOT);
+}
+/* The police has found a hideout, right now */
+static void b_raid(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, c = (y1 + y2) / 2, x;
+
+	rect(y1, x1, y2, x2, FEAT_STREET);
+	shell(y1, x1 + 3, c + 1, x2 - 3, FEAT_GRAFFITI, FEAT_FLOOR, 1);
+	put(c + 1, m - 7, FEAT_RUBBLE); put(c + 1, m - 6, FEAT_FLOOR); put(c + 2, m - 7, FEAT_SMALL_CAMPFIRE);
+	strew(y1 + 1, x1 + 4, c, x2 - 4, 8, FEAT_CRATE, FEAT_FLOOR); strew(y1 + 1, x1 + 4, c, x2 - 4, 4, FEAT_BARRICADE, FEAT_FLOOR);
+	crowd(y1 + 1, x1 + 4, c, x2 - 4, 4, CAST_GANG, FEAT_FLOOR); crowd(y1 + 1, x1 + 4, c, x2 - 4, 1, CAST_BOSS, FEAT_FLOOR);
+	for (x = m - 12; x <= m + 12; x += 6) { put(y2 - 2, x, FEAT_SPEEDER); put(y2 - 2, x + 1, FEAT_SPEEDER); if (ABS(x - m) > 1) cast(y2 - 1, x, CAST_POLICE); }
+	cast(c + 2, m - 3, CAST_POLICE); cast(c + 2, m + 4, CAST_POLICE);
+	mark(y1, x1, y2, x2, PG_MON); mark(y1 + 1, x1 + 4, c, x2 - 4, PG_LOOT);
+}
+/* Prisoners on their way to a ship */
+static void b_transport(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, c = (y1 + y2) / 2, i, k;
+
+	rect(y1, x1, y2, x2, FEAT_TILE); frame(y1, x1, y2, x2, FEAT_BARS_N); rect(y2, m - 2, y2, m + 3, FEAT_TILE); put(c, x1, FEAT_TILE);
+	disc(c, m + 6, MIN(5, (y2 - y1) / 2 - 1), FEAT_LAUNCHPAD);
+	for (i = -8; i <= 8; i++) for (k = -(8 - ABS(i)) / 3; k <= (8 - ABS(i)) / 3; k++) put(c + k, m + 6 + i, FEAT_SHIP);
+	for (i = 0; i < 4; i++) cast(c, m - 6 - i * 3, CAST_PRISONER);
+	cast(c - 1, m - 8, CAST_POLICE); cast(c + 1, m - 11, CAST_POLICE); cast(c + 2, m - 5, CAST_POLICE);
+	mark(y1, x1, y2, x2, PG_MON);
+}
+
+/* --------------------------------- The dark parts --------------------------------- */
+
+/* What is left of a tower that came down */
+static void b_ruin(int y1, int x1, int y2, int x2) {
+	int y, x, w = some_wall();
+
+	for (y = y1; y <= y2; y++) for (x = x1; x <= x2; x++) put(y, x, pc(60) ? FEAT_DIRT : pc(50) ? FEAT_FLOOR : pc(40) ? FEAT_RUBBLE : FEAT_ASH);
+	for (x = x1; x <= x2; x++) { if (pc(55)) put(y1, x, w); if (pc(45)) put(y2, x, w); if (pc(35)) put((y1 + y2) / 2, x, w); }
+	for (y = y1; y <= y2; y++) { if (pc(55)) put(y, x1, w); if (pc(55)) put(y, x2, w); if (pc(40)) put(y, (x1 + x2) / 2, w); }
+	strew(y1, x1, y2, x2, 3, FEAT_SMALL_CAMPFIRE, FEAT_DIRT);
+	crowd(y1, x1, y2, x2, 2, CAST_VERMIN, FEAT_DIRT);
+	mark(y1, x1, y2, x2, PG_MON | PG_LOOT);
+}
+/* Canals of something that was water once, with gratings across */
+static void b_canals(int y1, int x1, int y2, int x2) {
+	int y, x;
+
+	rect(y1, x1, y2, x2, FEAT_FLOOR);
+	for (y = y1 + 2; y <= y2 - 2; y += 4) rect(y, x1 + 1, y + 1, x2 - 1, FEAT_TAINTED_WATER);
+	for (x = x1 + 4 + rn(4); x < x2 - 1; x += rr(9, 14)) rect(y1, x, y2, x + 1, FEAT_GRATING);
+	for (x = x1 + 2; x < x2; x += 11) put(y1, x, FEAT_MACHINE);
+	strew(y1, x1, y2, x2, 8, FEAT_STEAM, FEAT_FLOOR);
+	crowd(y1, x1, y2, x2, 2, CAST_VERMIN, FEAT_FLOOR);
+	mark(y1, x1, y2, x2, PG_MON);
+}
+/* A yard full of dead speeders, dead droids and living dogs */
+static void b_scrapyard(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2;
+
+	rect(y1, x1, y2, x2, FEAT_DIRT); frame(y1, x1, y2, x2, FEAT_BARS_N);
+	rect(y2, m - 1, y2, m + 2, FEAT_DIRT); rect(y1, m - 1, y1, m + 2, FEAT_DIRT);
+	strew(y1 + 1, x1 + 1, y2 - 1, x2 - 1, (y2 - y1) * (x2 - x1) / 7, FEAT_SCRAPHEAP, FEAT_DIRT);
+	strew(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 10, FEAT_SPEEDER, FEAT_DIRT);
+	hut(y1 + 1, x1 + 1, y1 + 4, x1 + 8, FEAT_LOGS, FEAT_DIRT, 2, FEAT_DOOR_HEAD); cast(y1 + 5, x1 + 4, CAST_VENDOR);
+	crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 2, bad_part() ? CAST_GANG : CAST_WORKER, FEAT_DIRT);
+	mark(y1 + 1, x1 + 1, y2 - 1, x2 - 1, PG_MON | PG_LOOT);
+}
+/* A power station: generators in cages, and a glowing core */
+static void b_power(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2, c = (y1 + y2) / 2, x;
+
+	shell(y1, x1, y2, x2, FEAT_PERM_EXTRA, FEAT_GRATING, 1 | 2 | 4 | 8);
+	disc(c, m, 2.6, FEAT_PERM_EXTRA); disc(c, m, 1.5, FEAT_DEEP_LAVA); ring(c, m, 3.5, 4.1, FEAT_CORDON_N);
+	for (x = x1 + 3; x < x2 - 2; x += 5) if (ABS(x - m) > 10) { rect(c - 2, x, c - 1, x + 1, FEAT_MACHINE); rect(c + 1, x, c + 2, x + 1, FEAT_MACHINE); }
+	strew(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 10, FEAT_STEAM, FEAT_GRATING);
+	crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 3, CAST_WORKER, FEAT_GRATING);
+	mark(y1 + 1, x1 + 1, y1 + 1, x2 - 1, PG_LOOT);
+}
+/* Doss house: beds, beds, beds */
+static void b_doss(int y1, int x1, int y2, int x2) {
+	int y, x;
+
+	shell(y1, x1, y2, x2, some_wall(), FEAT_FLOOR, 1);
+	for (y = y1 + 2; y <= y2 - 2; y += 2) for (x = x1 + 2; x <= x2 - 2; x += 4) if (pc(80)) put(y, x, FEAT_BED);
+	crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 4, pc(50) ? CAST_GUEST : CAST_PATIENT, FEAT_FLOOR);
+	mark(y1 + 1, x1 + 1, y2 - 1, x2 - 1, PG_LOOT);
+}
+
+/* The older kinds, in this form */
+static void b_flats(int y1, int x1, int y2, int x2) { apartments(y1, x1, y2, x2, some_wall(), pc(60) ? FEAT_TILE : FEAT_CARPET); }
+static void b_poor_flats(int y1, int x1, int y2, int x2) { apartments(y1, x1, y2, x2, some_wall(), FEAT_DIRT); }
+static void b_tower(int y1, int x1, int y2, int x2) { glass_tower(y1, x1, y2, x2); crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 3, CAST_RICH, FEAT_TILE); }
+static void b_factory(int y1, int x1, int y2, int x2) { factory(y1, x1, y2, x2); crowd(y1 + 1, x1 + 1, y2 - 1, x2 - 1, 2, CAST_WORKER, FEAT_FLOOR); }
+static void b_club(int y1, int x1, int y2, int x2) {
+	int m = (x1 + x2) / 2;
+
+	club(y1, x1, y2, x2);
+	crowd(y1 + 4, m - 7, y2 - 3, m + 7, 4, CAST_DANCER, FEAT_NEONFLOOR); crowd(y1 + 4, x1 + 2, y2 - 2, m - 9, 4, CAST_GUEST, FEAT_CARPET);
+	cast(y1 + 2, m - 3, CAST_MUSICIAN); cast(y1 + 2, m, CAST_MUSICIAN); cast(y1 + 2, m + 3, CAST_MUSICIAN); cast(y1 + 2, x1 + 4, CAST_COOK);
+}
+static void b_shacks(int y1, int x1, int y2, int x2) { shacks(y1, x1, y2, x2); }
+static void b_park(int y1, int x1, int y2, int x2) { park(y1, x1, y2, x2); crowd(y1, x1, y2, x2, 3, CAST_GUEST, FEAT_GRASS); }
+static void b_pad(int y1, int x1, int y2, int x2) { pad(y1, x1, y2, x2); crowd(y1, x1, y2, x2, 2, CAST_PILOT, FEAT_TILE); crowd(y1, x1, y2, x2, 2, CAST_WORKER, FEAT_TILE); }
+
+/* Which building stands where: smallest size, how common it is in each kind of
+ * district (homes, towers, industry, slums, green, pads, night), and how many of
+ * them one sector may have. */
+typedef struct building building;
+struct building {
+	void (*draw)(int y1, int x1, int y2, int x2);
+	byte hgt, wid;
+	byte h, t, i, s, g, p, n;
+	byte max;
+};
+static const building buildings[] = {
+	/*		 hgt wid   h   t   i   s   g   p   n  max */
+	{b_flats,	  9, 14,  34, 10,  4,  0,  6,  4, 10,  6},
+	{b_poor_flats,	  9, 14,   0,  0,  6, 16,  0,  2,  6,  3},
+	{b_tower,	  9, 16,   8, 34,  0,  0, 10,  4,  6,  5},
+	{b_offices,	  8, 20,   4, 22,  4,  0,  4,  8,  4,  3},
+	{b_factory,	  9, 18,   0,  0, 34, 10,  0, 12,  2,  4},
+	{b_club,	 10, 32,   0,  0,  0,  2,  0,  0, 26,  2},
+	{b_shacks,	  8, 14,   0,  0,  6, 34,  0,  0,  4,  4},
+	{b_park,	  7, 16,  12, 12,  0,  0, 34,  0,  2,  3},
+	{b_garden,	  8, 16,  10,  8,  0,  0, 30,  0,  2,  3},
+	{b_pad,		 11, 26,   2,  4, 10,  0,  0, 40,  2,  4},
+	{b_market,	  8, 18,  12,  4,  4, 10,  8, 12, 12,  2},
+	{b_diner,	  9, 20,  10,  5,  3,  3,  4, 10, 14,  2},
+	{b_plaza,	  9, 22,  10, 12,  0,  0, 20,  4, 12,  2},
+	{b_parking,	  7, 18,   8,  8,  6,  2,  2, 16,  8,  2},
+	{b_garage,	  8, 20,   4,  2, 10,  6,  0, 16,  5,  2},
+	{b_hotel,	 10, 30,  10, 10,  0,  0,  4, 10, 12,  1},
+	{b_theatre,	 11, 22,   7,  6,  0,  0,  6,  0, 16,  1},
+	{b_baths,	  8, 24,   4,  8,  0,  0,  8,  0,  6,  1},
+	{b_construction,  8, 18,   5,  5,  8,  4,  2,  5,  4,  1},
+	{b_hydroponics,	  8, 18,   4,  3,  8,  0, 16,  0,  0,  1},
+	{b_opera,	 15, 32,   3, 10,  0,  0, 10,  0,  8,  1},
+	{b_portal,	 13, 28,   7,  7,  7, 10,  4,  8,  9,  1},
+	{b_hospital,	 11, 28,  10,  6,  1,  2,  5,  4,  3,  1},
+	{b_university,	 10, 32,   9,  7,  0,  0, 10,  0,  0,  1},
+	{b_penthouse,	 10, 30,   3, 14,  0,  0,  7,  0,  2,  1},
+	{b_gallery,	  9, 20,   4, 10,  0,  0, 12,  0,  5,  1},
+	{b_vault,	 11, 26,   2, 12,  0,  0,  0,  3,  4,  1},
+	{b_memorial,	  9, 22,   4,  5,  0,  0, 12,  0,  1,  1},
+	{b_hideout,	 10, 26,   1,  0, 12, 16,  0,  4,  8,  2},
+	{b_den,		  8, 16,   1,  0,  6, 14,  0,  2, 12,  2},
+	{b_fight,	 11, 24,   0,  0, 10, 13,  0,  3,  8,  1},
+	{b_race,	 11, 28,   1,  0,  9,  6,  0,  4, 11,  1},
+	{b_warehouse,	  8, 18,   0,  0, 24,  9,  0, 18,  4,  2},
+	{b_casino,	 10, 24,   0,  4,  0,  4,  0,  2, 18,  1},
+	{b_police,	 11, 26,   7,  7,  3,  3,  3,  7,  6,  1},
+	{b_checkpoint,	 10, 26,   5,  8,  4,  3,  4, 10,  5,  1},
+	{b_raid,	 13, 30,   3,  2,  8, 10,  0,  5,  8,  1},
+	{b_transport,	 11, 30,   2,  2,  5,  4,  0,  9,  2,  1},
+	{b_ruin,	  7, 14,   0,  0, 12, 20,  0,  0,  2,  2},
+	{b_canals,	  9, 20,   0,  0, 14, 14,  0,  0,  1,  1},
+	{b_scrapyard,	  9, 22,   0,  0, 16, 12,  0,  5,  1,  1},
+	{b_power,	  9, 24,   1,  1, 14,  3,  0,  4,  1,  1},
+	{b_doss,	  8, 16,   0,  0,  4, 12,  0,  2,  5,  2},
+	{NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+};
+#define NUM_BUILDINGS	((int)(sizeof(buildings) / sizeof(building)) - 1)
+static byte built[64];
+
+/* Something for this lot. What stands here already becomes less likely, so that
+ * every block looks different. */
+static void lot(char c, int y1, int x1, int y2, int x2) {
+	int i, w, sum, pass, r = 0, hgt = y2 - y1 + 1, wid = x2 - x1 + 1;
+	const building *b;
+	char old = district;
+
+	if (hgt < 3 || wid < 5) { rect(y1, x1, y2, x2, FEAT_PERM_EXTRA); return; }
+	district = c;
+	for (pass = 0; pass < 2; pass++) {
+		for (i = sum = 0; i < NUM_BUILDINGS; i++) {
+			b = &buildings[i];
+			if (hgt < b->hgt || wid < b->wid || built[i] >= b->max) continue;
+			switch (c) {
+			case 'h': w = b->h; break;
+			case 't': w = b->t; break;
+			case 'i': w = b->i; break;
+			case 's': w = b->s; break;
+			case 'g': w = b->g; break;
+			case 'p': w = b->p; break;
+			default: w = b->n;
+			}
+			/* Big things want big lots */
+			if (b->hgt * b->wid * 5 < hgt * wid) w = w * 2 / 3;
+			w = w * 6 / (1 + 3 * built[i]);
+			sum += w;
+			if (pass && r < sum) { built[i]++; b->draw(y1, x1, y2, x2); district = old; return; }
+		}
+		if (!sum) break;
+		r = rn(sum);
+	}
+	/* Too small for anything */
+	if (bad_part()) { rect(y1, x1, y2, x2, FEAT_DIRT); strew(y1, x1, y2, x2, 6, FEAT_RUBBLE, FEAT_DIRT); strew(y1, x1, y2, x2, 3, FEAT_CRATE, FEAT_DIRT); }
+	else if (pc(50)) { rect(y1, x1, y2, x2, FEAT_GRASS); strew(y1, x1, y2, x2, 8, FEAT_TREE, FEAT_GRASS); strew(y1, x1, y2, x2, 6, FEAT_FLOWER, FEAT_GRASS); }
+	else rect(y1, x1, y2, x2, some_wall());
+	district = old;
+}
+
+/* -------------------------------- Plans of the streets -------------------------------- */
+
+/* The kind of the neighbour begins near the border */
+static char here(int lx, int ly, int y, int x) {
+	int dx = x < 40 ? -1 : x > 158 ? 1 : 0, dy = y < 14 ? 1 : y > 52 ? -1 : 0;
+
+	if (dx && dy) { if (pc(50)) dx = 0; else dy = 0; }
+	if ((dx || dy) && pc(30)) return(land(WORLD_CORUSCANT, lx + dx, ly + dy));
+	return(land(WORLD_CORUSCANT, lx, ly));
+}
+
+/* Cut a block into smaller ones, with streets of different width between them */
+static void blocks(int lx, int ly, int y1, int x1, int y2, int x2, int big) {
+	int hgt = y2 - y1 + 1, wid = x2 - x1 + 1, s, cut;
+
+	/* Letters are twice as high as wide */
+	if (hgt <= 26 && wid <= 58 && hgt >= 9 && wid >= 18 && pc(16)) { /* a big one */
+		lot(here(lx, ly, (y1 + y2) / 2, (x1 + x2) / 2), y1, x1, y2, x2);
+		return;
+	}
+	if (hgt * 2 > wid ? hgt >= 19 + big : 0) {
+		s = pc(25) ? 3 : pc(60) ? 2 : 1;
+		cut = y1 + rr(8, hgt - 9 - s);
+		blocks(lx, ly, y1, x1, cut - 1, x2, big); blocks(lx, ly, cut + s, x1, y2, x2, big);
+		return;
+	}
+	if (wid >= 37 + big * 2) {
+		s = pc(25) ? 5 : pc(60) ? 3 : 2;
+		cut = x1 + rr(16, wid - 17 - s);
+		blocks(lx, ly, y1, x1, y2, cut - 1, big); blocks(lx, ly, y1, cut + s, y2, x2, big);
+		return;
+	}
+	if (hgt >= 21 + big) {
+		s = pc(50) ? 2 : 1;
+		cut = y1 + rr(8, hgt - 9 - s);
+		blocks(lx, ly, y1, x1, cut - 1, x2, big); blocks(lx, ly, cut + s, x1, y2, x2, big);
+		return;
+	}
+	lot(here(lx, ly, (y1 + y2) / 2, (x1 + x2) / 2), y1, x1, y2, x2);
+}
+
+/* A street cuts through houses: they get a new wall there */
+static bool is_street[MAX_HGT][MAX_WID];
+static void heal(void) {
+	int y, x, dy, dx, i;
+	bool edge;
+
+	for (y = 2; y < MAX_HGT - 2; y++) for (x = 2; x < MAX_WID - 2; x++) {
+		if (is_street[y][x]) { pg_info[y][x] &= ~(PG_IN | PG_LOOT); continue; }
+		for (edge = FALSE, dy = -1; dy <= 1; dy++) for (dx = -1; dx <= 1; dx++) if (is_street[y + dy][x + dx]) edge = TRUE;
+		if (edge && (pg_info[y][x] & PG_IN)) { G(y, x) = pc(8) ? FEAT_DOOR_HEAD : FEAT_SKYSCRAPER; pg_info[y][x] &= ~(PG_IN | PG_LOOT); }
+	}
+	/* Whoever stood there is gone */
+	for (i = 0; i < pg_num_cast; i++) if (is_street[pg_cast[i].y][pg_cast[i].x] || blocked(G(pg_cast[i].y, pg_cast[i].x))) pg_cast[i--] = pg_cast[--pg_num_cast];
+}
+
+/* A canyon between the towers, with traffic in it and bridges across */
+static void canyon(bool upright, int at, int half) {
+	int y, x, i, k, w, n, len = upright ? MAX_HGT : MAX_WID;
+	int next = upright ? rr(8, 14) : rr(16, 30);
+
+	for (i = 2; i < len - 2; i++) {
+		w = half + (int)(1.6 * sin(i * (upright ? .16 : .07) + at));
+		if (upright) w *= 2;
+		for (k = -w - 2; k <= w + 2; k++) {
+			y = upright ? i : at + k; x = upright ? at + k : i;
+			if (!IN(y, x) || y < 2 || x < 2 || y > MAX_HGT - 3 || x > MAX_WID - 3) continue;
+			is_street[y][x] = TRUE;
+			if (ABS(k) > w) { G(y, x) = ABS(k) == w + 2 ? FEAT_STREET : FEAT_TILE; continue; }
+			if (ABS(k) == w) { G(y, x) = upright ? 127 : 126; continue; }
+			n = upright ? k / 2 : k;
+			G(y, x) = FEAT_CANYON;
+			if (n % 2 && (i * 7 + n * 13 + rn(5)) % 5 < 3) G(y, x) = upright ? (n > 0 ? FEAT_TRAFFIC_V1 : FEAT_TRAFFIC_V2) : (n > 0 ? FEAT_TRAFFIC_H1 : FEAT_TRAFFIC_H2);
 		}
 	}
-	/* Lamps, drains and garbage */
-	strew(1, 1, MAX_HGT - 2, MAX_WID - 2, 34, FEAT_BURNING_LAMP, FEAT_STREET);
-	if (c == 's') strew(1, 1, MAX_HGT - 2, MAX_WID - 2, 60, FEAT_RUBBLE, FEAT_DIRT);
+	/* Bridges, and platforms where taxis stop */
+	for (i = next; i < len - 6; i += upright ? rr(12, 18) : rr(24, 42)) {
+		w = (half + 2) * (upright ? 2 : 1);
+		for (k = -w - 1; k <= w + 1; k++) for (n = 0; n < (upright ? 2 : 4); n++) {
+			y = upright ? i + n : at + k; x = upright ? at + k : i + n;
+			if (IN(y, x) && y > 1 && x > 1 && y < MAX_HGT - 2 && x < MAX_WID - 2) { G(y, x) = FEAT_GRATING; is_street[y][x] = TRUE; }
+		}
+	}
+}
+
+/* Curved buildings around a big round square */
+static void radial(int lx, int ly) {
+	int y, x, i, spokes = rr(4, 7), k;
+	double d, a, u, r1 = rr(8, 10), r2 = r1 + rr(7, 9), off = rn(100) / 100.0;
+
+	blocks(lx, ly, 3, 3, MAX_HGT - 4, MAX_WID - 4, 0);
+	for (y = 2; y < MAX_HGT - 2; y++) for (x = 2; x < MAX_WID - 2; x++) {
+		d = hypot((x - CX) / 2.0, y - CY); a = atan2(y - CY, (x - CX) / 2.0) / 6.28319 + 1 + off;
+		u = a * spokes - floor(a * spokes); u = MIN(u, 1 - u) * d * 6.28319 / spokes; /* distance to the next spoke */
+		if (d < r2 + 2.6) {
+			pg_info[y][x] = 0; is_street[y][x] = TRUE;
+			if (d < r1 || d > r2 || u < 1.3) { G(y, x) = d < r1 ? FEAT_TILE : FEAT_STREET; continue; }
+			/* a ring of houses with rooms */
+			if (d < r1 + .9 || d > r2 - .9 || u < 2.2) G(y, x) = d < r1 + .9 && ((x / 2 + y) % 3 == 0) ? FEAT_WINDOW : FEAT_SKYSCRAPER;
+			else { G(y, x) = FEAT_CARPET; pg_info[y][x] |= PG_IN | PG_MON | PG_LOOT; }
+		} else if (u < 1.2 && d < 60) { G(y, x) = FEAT_STREET; is_street[y][x] = TRUE; }
+	}
+	/* a door in each arc, towards the square */
+	for (k = 0; k < spokes; k++) {
+		a = (k + .5) / spokes - off;
+		for (d = r1 - 1; d < r1 + 2.4; d += .4) { y = CY + (int)floor(d * sin(a * 6.28319) + .5); x = CX + (int)floor(2 * d * cos(a * 6.28319) + .5); if (IN(y, x) && G(y, x) != FEAT_TILE && G(y, x) != FEAT_CARPET) { G(y, x) = FEAT_DOOR_HEAD; if (IN(y, x + 1) && G(y, x + 1) != FEAT_CARPET) G(y, x + 1) = FEAT_DOOR_HEAD; } }
+	}
+	heal();
+	/* The square itself */
+	switch (rn(5)) {
+	case 0: disc(CY, CX, 4, FEAT_DECO_WATER); ring(CY, CX, 4.1, 4.9, 126); disc(CY, CX, 1, FEAT_STATUE); break;
+	case 1: b_market(CY - 5, CX - 13, CY + 5, CX + 13); break;
+	case 2: b_portal(CY - 6, CX - 13, CY + 6, CX + 13); break;
+	case 3: disc(CY, CX, 6, FEAT_GRASS); for (i = 0; i < 14; i++) put(CY + (int)(5 * sin(i * .449)), CX + (int)(10 * cos(i * .449)), FEAT_TREE); put(CY, CX, FEAT_STATUE); break;
+	default: disc(CY, CX, 3, FEAT_STAGE); cast(CY, CX, CAST_MUSICIAN); cast(CY, CX - 3, CAST_MUSICIAN); cast(CY + 1, CX + 2, CAST_DANCER); crowd(CY - 6, CX - 12, CY + 6, CX + 12, 8, CAST_GUEST, FEAT_TILE);
+	}
+	crowd(CY - 7, CX - 14, CY + 7, CX + 14, 4, CAST_GUEST, FEAT_TILE);
+}
+
+/* One huge building over the whole sector: halls, courts, and streets inside */
+static void megablock(int lx, int ly) {
+	int w = some_wall(), x, y, i, cx, n = rr(2, 3), wid;
+	int fl = bad_part() ? FEAT_FLOOR : FEAT_TILE;
+
+	rect(4, 6, MAX_HGT - 5, MAX_WID - 7, fl);
+	frame(4, 6, MAX_HGT - 5, MAX_WID - 7, w); frame(5, 7, MAX_HGT - 6, MAX_WID - 8, w);
+	mark(5, 7, MAX_HGT - 6, MAX_WID - 8, PG_IN | PG_MON);
+	/* gates */
+	for (i = 0; i < 2; i++) {
+		rect(i ? MAX_HGT - 6 : 4, CX - 3, i ? MAX_HGT - 5 : 5, CX + 3, fl);
+		rect(CY - 1, i ? MAX_WID - 8 : 6, CY + 1, i ? MAX_WID - 7 : 7, fl);
+	}
+	/* courts in a row, with the lots of the inner city around them */
+	wid = (MAX_WID - 20) / n;
+	for (i = 0; i < n; i++) {
+		cx = 10 + i * wid + wid / 2;
+		blocks(lx, ly, 8, 10 + i * wid, CY - 9, 10 + (i + 1) * wid - 4, 4);
+		blocks(lx, ly, CY + 9, 10 + i * wid, MAX_HGT - 9, 10 + (i + 1) * wid - 4, 4);
+		if (pc(40)) b_plaza(CY - 6, cx - 14, CY + 6, cx + 14);
+		else if (pc(50)) b_market(CY - 5, cx - 16, CY + 5, cx + 16);
+		else if (bad_part()) b_canals(CY - 5, cx - 16, CY + 5, cx + 16);
+		else b_garden(CY - 5, cx - 14, CY + 5, cx + 14);
+	}
+	for (x = 12; x < MAX_WID - 12; x += 9) for (y = CY - 8; y <= CY + 8; y += 16) if (G(y, x) == fl) put(y, x, pc(50) ? 125 : FEAT_BURNING_LAMP);
+}
+
+/* The oldest parts: houses that nobody has planned, and alleys between them */
+static void alleys(int lx, int ly) {
+	int tries, y, x, h, w, i, j, wall;
+	bool free;
+
+	/* Something bigger first, so that there is a reason to come here */
+	for (i = 0; i < 3; i++) { x = 12 + i * 62 + rn(16); y = pc(50) ? rr(5, 14) : rr(34, 44); lot(here(lx, ly, y + 6, x + 16), y, x, y + rr(11, 15), x + rr(28, 38)); }
+	for (tries = 0; tries < 1500; tries++) {
+		h = rr(4, 7); w = rr(8, 17);
+		y = rr(3, MAX_HGT - 5 - h); x = rr(3, MAX_WID - 5 - w);
+		for (free = TRUE, i = y - 1; i <= y + h && free; i++) for (j = x - 2; j <= x + w + 1; j++) if (G(i, j) != street_of()) { free = FALSE; break; }
+		if (!free) continue;
+		wall = some_wall();
+		hut(y, x, y + h - 1, x + w - 1, wall, pc(50) ? FEAT_FLOOR : FEAT_DIRT, pc(50) ? 2 : 8, pc(80) ? FEAT_DOOR_HEAD : FEAT_BROKEN);
+		if (h > 5 && w > 11 && pc(50)) wall_v(x + w / 2, y, y + h - 1, wall, y + h / 2);
+		if (pc(50)) put(y + 1, x + 1, FEAT_BED);
+		if (pc(40)) put(y + h - 2, x + w - 2, FEAT_WOODEN_TABLE);
+		mark(y + 1, x + 1, y + h - 2, x + w - 2, PG_IN | PG_MON | (pc(35) ? PG_LOOT : 0));
+	}
+}
+
+/* Rows of houses, each row with streets at other places */
+static void brickwork(int lx, int ly) {
+	int y = 3, x, h, w;
+
+	while (y < MAX_HGT - 9) {
+		h = rr(9, 14);
+		if (y + h > MAX_HGT - 13) h = MAX_HGT - 3 - y;
+		for (x = 3 + rn(8); x < MAX_WID - 14; x += w + rr(3, 5)) {
+			w = rr(16, 40);
+			if (x + w > MAX_WID - 20) w = MAX_WID - 4 - x;
+			lot(here(lx, ly, y + h / 2, x + w / 2), y, x, y + h - 1, x + w - 1);
+		}
+		y += h + rr(2, 3);
+	}
+}
+
+/* A wide avenue from corner to corner */
+static void diagonal(int lx, int ly) {
+	int y, x, s = pc(50) ? 1 : -1, off = rr(-18, 18);
+	double d;
+
+	blocks(lx, ly, 3, 3, MAX_HGT - 4, MAX_WID - 4, 0);
+	for (y = 2; y < MAX_HGT - 2; y++) for (x = 2; x < MAX_WID - 2; x++) {
+		d = fabs((x - CX - off) / 2.0 - s * (y - CY) * 1.15);
+		if (d > 4.4) continue;
+		is_street[y][x] = TRUE;
+		G(y, x) = d < .6 ? ((y % 2) ? FEAT_LANE : FEAT_STREET) : d > 3.4 && (x + y) % 11 == 0 ? (good_part() ? FEAT_TREE : FEAT_BURNING_LAMP) : FEAT_STREET;
+	}
+	heal();
+}
+
+/* Everything that stands and lies around in the streets */
+static void furniture(char c) {
+	int i, y, x, s = street_of(), n;
+
+	strew_open(60, FEAT_BURNING_LAMP, FEAT_STREET);
+	if (good_part()) { strew_open(26, FEAT_BENCH, FEAT_STREET); strew_open(16, FEAT_TREE, FEAT_STREET); }
+	if (c == 'n' || c == 'p' || c == 't') strew_open(24, FEAT_HOLOAD, FEAT_STREET);
+	if (c == 'n') strew_open(26, FEAT_NEON, FEAT_STREET);
+	if (bad_part()) {
+		strew_open(70, FEAT_RUBBLE, s); strew(1, 1, MAX_HGT - 2, MAX_WID - 2, 60, FEAT_PUDDLE, s);
+		strew_open(26, FEAT_CRATE, s); strew(1, 1, MAX_HGT - 2, MAX_WID - 2, 12, FEAT_SMALL_CAMPFIRE, s); strew_open(14, FEAT_SCRAPHEAP, s);
+	}
+	strew(1, 1, MAX_HGT - 2, MAX_WID - 2, c == 'g' ? 10 : 50, FEAT_STEAM, s);
+	/* parked speeders, stalls at the corners, buskers */
+	for (i = 0; i < 400; i++) {
+		y = rr(3, MAX_HGT - 5); x = rr(4, MAX_WID - 10);
+		for (n = -1; n < 5; n++) if (G(y, x + n) != s || G(y + 1, x + n) != s) break;
+		if (n < 5) continue;
+		if (i % 5 < 3) { put(y, x, FEAT_SPEEDER); put(y, x + 1, FEAT_SPEEDER); i += 30; }
+		else if (i % 5 == 3) { put(y, x + 1, FEAT_AWNING); put(y, x + 2, FEAT_AWNING); cast(y + 1, x + 1, CAST_VENDOR); i += 90; }
+		else { cast(y, x + 1, CAST_MUSICIAN); cast(y + 1, x + 2, CAST_GUEST); i += 110; }
+	}
+}
+
+static void gen_coruscant(int lx, int ly) {
+	char c = land(WORLD_CORUSCANT, lx, ly);
+	int x, y, k = rn(100), i, s;
+	/* percentages: blocks, radial, canyon, megablock, alleys, brickwork, diagonal */
+	static const byte plan[7][7] = {
+		{24, 14, 18, 10,  6, 16, 12},	/* homes */
+		{18, 20, 26,  8,  0, 10, 18},	/* towers */
+		{26,  4, 18, 18, 10, 18,  6},	/* industry */
+		{ 8,  4, 16, 14, 42, 12,  4},	/* slums */
+		{22, 26, 14,  4,  0, 18, 16},	/* green */
+		{30,  8, 26,  8,  4, 18,  6},	/* pads */
+		{16, 16, 20, 14, 14, 10, 10},	/* night */
+	};
+	const char *order = "htisgpn", *t = strchr(order, c);
+	const byte *p = plan[t ? t - order : 0];
+
+	district = c;
+	memset(built, 0, sizeof(built));
+	memset(is_street, 0, sizeof(is_street));
+	s = street_of();
+	rect(1, 1, MAX_HGT - 2, MAX_WID - 2, s);
+	for (i = 0; i < 6 && k >= p[i]; i++) k -= p[i];
+
+	switch (i) {
+	case 1: radial(lx, ly); break;
+	case 2:
+		blocks(lx, ly, 3, 3, MAX_HGT - 4, MAX_WID - 4, 0);
+		if (pc(65)) canyon(FALSE, rr(22, 44), rr(4, 6)); else canyon(TRUE, rr(60, 138), rr(4, 6));
+		heal();
+		break;
+	case 3: megablock(lx, ly); break;
+	case 4: alleys(lx, ly); break;
+	case 5: brickwork(lx, ly); break;
+	case 6: diagonal(lx, ly); break;
+	default: blocks(lx, ly, 3, 3, MAX_HGT - 4, MAX_WID - 4, pc(50) ? 0 : 5);
+	}
+	/* The streets along the border are the same everywhere, so that one can always go on */
+	for (x = 1; x < MAX_WID - 1; x++) { G(1, x) = G(2, x) = G(MAX_HGT - 2, x) = s; if (blocked(G(MAX_HGT - 3, x)) && x % 9 == 0) G(MAX_HGT - 3, x) = s; }
+	for (y = 1; y < MAX_HGT - 1; y++) { G(y, 1) = G(y, 2) = G(y, MAX_WID - 2) = G(y, MAX_WID - 3) = s; }
+	furniture(c);
 }
 
 /* ------------------------------- The entrances ------------------------------- */
@@ -1015,6 +1836,10 @@ static void town_spaceport(void) {
 	CSHOP(37, 74, 42, 90, STORE_TAXI, 8); CSHOP(37, 108, 42, 124, STORE_TRAVEL, 8);
 	CSHOP(24, 30, 28, 46, STORE_TEMPLE, 2);
 	for (k = 14; k < 190; k += 12) if (k < 70 || k > 128) { put(29, k, FEAT_BURNING_LAMP); put(36, k, k % 24 < 12 ? FEAT_BURNING_LAMP : FEAT_CRATE); }
+	/* People */
+	crowd(3, 6, 19, 190, 8, CAST_WORKER, FEAT_TILE); crowd(47, 6, 62, 190, 6, CAST_PILOT, FEAT_TILE);
+	for (i = 0; i < 4; i++) { int x = 50 + i * 28 + (i > 1) * 14; put(33, x, FEAT_AWNING); put(33, x + 2, FEAT_AWNING); cast(33, x + 1, CAST_VENDOR); }
+	cast(30, 80, CAST_POLICE); cast(30, 116, CAST_POLICE);
 }
 
 static void town_coco(void) {
@@ -1030,6 +1855,9 @@ static void town_coco(void) {
 	park(20, 164, 46, 192);
 	strew(18, 5, 48, 66, 14, FEAT_CRATE, FEAT_STREET);
 	for (i = 0; i < 12; i++) put(i % 2 ? 31 : 35, 8 + i * 16, FEAT_BURNING_LAMP);
+	/* People */
+	for (i = 0; i < 10; i += 2) { cast(22, 10 + i * 6, CAST_VENDOR); if (i % 4) cast(41, 10 + i * 6, CAST_VENDOR); cast(25, 12 + i * 6, CAST_GUEST); }
+	cast(36, 40, CAST_MUSICIAN); cast(36, 43, CAST_MUSICIAN); crowd(30, 70, 36, 130, 4, CAST_GUEST, FEAT_STREET);
 }
 
 static void town_uscru(void) {
@@ -1048,6 +1876,9 @@ static void town_uscru(void) {
 	disc(CY, CX, 6, FEAT_TILE); ring(CY, CX, 4, 4.9, FEAT_NEONFLOOR); disc(CY, CX, 2.2, FEAT_DECO_WATER);
 	for (i = 0; i < 12; i++) put(i % 2 ? 30 : 36, 66 + i * 6, FEAT_NEON);
 	memset(pg_info, 0, sizeof(pg_info));
+	for (i = 0; i < 6; i++) cast(CY + (int)(5 * sin(i * 1.05)), CX + (int)(10 * cos(i * 1.05)), i % 3 ? CAST_DANCER : CAST_MUSICIAN);
+	cast(16, 78, CAST_GUEST); cast(16, 118, CAST_GUEST); cast(48, 78, CAST_GUEST); cast(28, 90, CAST_VENDOR); cast(39, 106, CAST_VENDOR);
+	crowd(7, 26, 25, 40, 5, CAST_DANCER, FEAT_NEONFLOOR); crowd(42, 26, 60, 40, 5, CAST_DANCER, FEAT_NEONFLOOR);
 }
 
 static void town_senate(void) {
@@ -1066,6 +1897,8 @@ static void town_senate(void) {
 	glass_tower(4, 8, 20, 34); glass_tower(4, 164, 20, 190); glass_tower(42, 8, 60, 34); glass_tower(42, 164, 60, 190);
 	for (i = 74; i <= 124; i += 10) if (ABS(i - CX) > 11) { put(36, i, FEAT_TREE); put(48, i, FEAT_TREE); put(60, i, FEAT_TREE); }
 	memset(pg_info, 0, sizeof(pg_info));
+	for (i = 0; i < 4; i++) { cast(40 + i * 6, 89, CAST_POLICE); }
+	crowd(34, 90, 62, 108, 7, CAST_RICH, FEAT_CARPET);
 }
 
 static void town_financial(void) {
@@ -1085,6 +1918,7 @@ static void town_financial(void) {
 	for (i = 40; i < 72; i += 6) { put(24, i, FEAT_TREE); put(42, i, FEAT_TREE); put(24, i + 84, FEAT_TREE); put(42, i + 84, FEAT_TREE); }
 	for (i = 1; i < MAX_WID - 1; i++) { put(CY, i, FEAT_STREET); }
 	memset(pg_info, 0, sizeof(pg_info));
+	crowd(28, 4, 38, 194, 8, CAST_RICH, FEAT_STREET); cast(22, 55, CAST_POLICE); cast(22, 139, CAST_POLICE); cast(37, 100, CAST_VENDOR);
 }
 
 static void town_works(void) {
@@ -1099,6 +1933,7 @@ static void town_works(void) {
 	rect(54, 108, 61, 130, FEAT_DIRT); disc(57, 119, 3, FEAT_TAINTED_WATER);
 	strew(28, 70, 38, 134, 14, FEAT_CRATE, FEAT_STREET); strew(50, 66, 63, 134, 20, FEAT_RUBBLE, FEAT_STREET);
 	memset(pg_info, 0, sizeof(pg_info));
+	crowd(5, 8, 25, 62, 3, CAST_WORKER, FEAT_FLOOR); crowd(41, 8, 60, 62, 5, CAST_GANG, FEAT_FLOOR); cast(30, 100, CAST_VENDOR);
 }
 
 static void town_1313(void) {
@@ -1123,6 +1958,9 @@ static void town_1313(void) {
 	for (i = 0; i < 12; i++) strew(8, 40, 58, 158, 1, FEAT_NEON, FEAT_DIRT);
 	memset(pg_info, 0, sizeof(pg_info));
 	mark(32, CX - 5, 38, CX + 5, PG_KEEP);
+	/* The audience of the Pit, and those who live from it */
+	for (i = 0; i < 9; i++) cast(33 + (int)(8 * sin(i * .7)), CX + (int)(16 * cos(i * .7)), i % 4 ? CAST_GUEST : CAST_GANG);
+	cast(20, 80, CAST_VENDOR); cast(20, 118, CAST_VENDOR); cast(46, 100, CAST_VENDOR);
 }
 
 static void town_monument(void) {
@@ -1140,6 +1978,7 @@ static void town_monument(void) {
 	house(20, 8, 29, 26, 6); house(38, 8, 47, 26, 6); house(20, 170, 29, 188, 4); house(38, 170, 47, 188, 4);
 	park(20, 32, 29, 46); park(38, 32, 47, 46); park(20, 153, 29, 166); park(38, 153, 47, 166);
 	memset(pg_info, 0, sizeof(pg_info));
+	cast(CY + 8, CX, CAST_SCHOLAR); cast(27, 60, CAST_VENDOR); cast(39, 138, CAST_VENDOR); crowd(26, 60, 40, 140, 6, CAST_GUEST, FEAT_TILE);
 }
 
 static void town_jedi(void) {
@@ -1160,6 +1999,7 @@ static void town_jedi(void) {
 	CSHOP(41, 70, 50, 88, STORE_TAXI, 8); CSHOP(41, 110, 50, 130, STORE_TEMPLE, 8);
 	park(54, 68, 63, 132);
 	memset(pg_info, 0, sizeof(pg_info));
+	cast(31, 96, CAST_POLICE); cast(31, 104, CAST_POLICE); cast(31, 70, CAST_POLICE); crowd(31, 40, 36, 160, 3, CAST_SCHOLAR, FEAT_STREET);
 }
 
 /* ------------------------------- Entry points ------------------------------- */
@@ -1213,6 +2053,24 @@ static void join_up(int y, int x) {
 	pg_flood(by, bx);
 }
 
+/* Rooms without a door get one */
+static void open_up(int sy, int sx) {
+	static const int dy[4] = {0, 0, 1, -1}, dx[4] = {1, -1, 0, 0};
+	int y, x, d, n = 0;
+
+	for (y = 3; y < MAX_HGT - 3; y++) for (x = 3; x < MAX_WID - 3; x++) {
+		if (!blocked(G(y, x)) || (pg_info[y][x] & PG_KEEP) || G(y, x) == FEAT_CANYON) continue;
+		for (d = 0; d < 4; d++) {
+			if (!(pg_info[y + dy[d]][x + dx[d]] & PG_REACH) || G(y + dy[d], x + dx[d]) == FEAT_SHOP) continue;
+			if ((pg_info[y - dy[d]][x - dx[d]] & PG_REACH) || !(pg_info[y - dy[d]][x - dx[d]] & PG_IN) || !passable(G(y - dy[d], x - dx[d]))) continue;
+			G(y, x) = FEAT_DOOR_HEAD;
+			pg_flood(sy, sx);
+			if (++n > 60) return;
+			break;
+		}
+	}
+}
+
 /* Draw a sector or a town. (ex,ey) is the way into a dungeon, or 0. */
 void pg_sector(int w, int lx, int ly, u32b world_seed, int town_type, int ent, int ex, int ey) {
 	int y, x, i;
@@ -1220,7 +2078,8 @@ void pg_sector(int w, int lx, int ly, u32b world_seed, int town_type, int ent, i
 	base_seed = mix(world_seed + 77);
 	seed(w, lx, ly, 1);
 	memset(pg_info, 0, sizeof(pg_info));
-	pg_num_shops = pg_num_houses = 0;
+	pg_num_shops = pg_num_houses = pg_num_cast = 0;
+	district = 't';
 	path_floor = FEAT_DIRT; path_cross = FEAT_WALKWAY;
 
 	switch (town_type) {
@@ -1260,6 +2119,7 @@ void pg_sector(int w, int lx, int ly, u32b world_seed, int town_type, int ent, i
 	else if (land(w, lx, ly) == 'v') { y = 8; x = 99; }
 	for (i = 0; !passable(G(y, x)) && i < 400; i++) { x += i % 2 ? i : -i; if (!IN(y, x)) { x = CX; y += 3; if (y > 60) y = 4; } }
 	pg_flood(y, x);
+	if (w == WORLD_CORUSCANT) open_up(y, x);
 	for (i = 0; i < pg_num_shops; i++) join_up(pg_shops[i].y, pg_shops[i].x);
 	if (ex) join_up(ey, ex);
 	if (w != WORLD_CORUSCANT) {

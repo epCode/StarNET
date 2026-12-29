@@ -2263,6 +2263,16 @@ struct monster_type {
 	//add status effects too, eg slept/feared/...?
 
 	s32b temp;			/* Misc/temp stuff -- unused */
+
+	/* StarNET: people, see npc.c. Not saved. */
+	s32b npc_id;			/* number of a vendor */
+	s32b npc_talk, npc_talker;	/* turn and player id of the last conversation */
+	s32b npc_angry;			/* id of the player who attacked him or somebody near him */
+	s32b npc_mark, npc_mark_turn;	/* id of the player who aims at him on purpose */
+	s32b npc_hunter;		/* enemies: id of the player who has hurt him */
+	s16b npc_foe;			/* the monster who has hurt him */
+	byte npc_fear;			/* runs away for so many turns */
+	bool npc_victim;		/* was attacked without a reason */
 };
 
 typedef struct monster_ego monster_ego;
@@ -3683,6 +3693,7 @@ struct player_type {
 #endif
 	bool suppress_ingredients;	/* don't find ingredients */
 	s16b current_rune;
+	bool current_npc;		/* StarNET: selling something to a street vendor */
 	s16b current_force_stack;	/* which level 0 item we're planning to stack */
 	s16b current_wand;
 	s16b current_item;
