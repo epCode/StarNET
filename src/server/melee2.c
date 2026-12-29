@@ -563,6 +563,8 @@ static cptr monster_gun_sound(int m_idx, int sfx_typ) {
 	monster_race *r_ptr = race_inf(&m_list[m_idx]);
 	bool ewok = my_strcasestr(r_name + r_ptr->name, "ewok") != NULL;
 
+	if (sfx_typ != SFX_BOLT_MISSILE && is_droid(r_ptr)) return("gun_droid");
+
 	switch (sfx_typ) {
 	case SFX_BOLT_SHOT: return(ewok ? "fire_shot" : "gun_pistol");
 	case SFX_BOLT_ARROW: return(ewok ? "fire_arrow" : "gun_rifle");
@@ -590,7 +592,7 @@ static void bolt(int Ind, int m_idx, int typ, int dam_hp, int sfx_typ) {
 	if (p_ptr->sfx_monsterattack)
 		switch (sfx_typ) {
 		case SFX_BOLT_MAGIC:
-			sound(Ind, "cast_bolt", NULL, SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), "cast_bolt", SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_SHOT:
 			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_SHOT), "fire_shot", SFX_TYPE_MON_SPELL, TRUE);
@@ -611,7 +613,7 @@ static void bolt(int Ind, int m_idx, int typ, int dam_hp, int sfx_typ) {
  #else
 	switch (sfx_typ) {
 	case SFX_BOLT_MAGIC:
-		sound_near_monster_atk(m_idx, 0, "cast_bolt", NULL, SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), "cast_bolt", SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_SHOT:
 		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_SHOT), "fire_shot", SFX_TYPE_MON_SPELL);
@@ -645,7 +647,7 @@ static void grid_bolt(int Ind, int m_idx, int typ, int dam_hp, int sfx_typ) {
 	if (p_ptr->sfx_monsterattack)
 		switch (sfx_typ) {
 		case SFX_BOLT_MAGIC:
-			sound(Ind, "cast_bolt", NULL, SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), "cast_bolt", SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_SHOT:
 			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_SHOT), "fire_shot", SFX_TYPE_MON_SPELL, TRUE);
@@ -666,7 +668,7 @@ static void grid_bolt(int Ind, int m_idx, int typ, int dam_hp, int sfx_typ) {
  #else
 	switch (sfx_typ) {
 	case SFX_BOLT_MAGIC:
-		sound_near_monster_atk(m_idx, 0, "cast_bolt", NULL, SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), "cast_bolt", SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_SHOT:
 		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_SHOT), "fire_shot", SFX_TYPE_MON_SPELL);

@@ -2457,8 +2457,8 @@ bool set_blessed(int Ind, int v, bool own) {
 				msg_format_near(Ind, "%s is enveloped by by pale moonlight.", p_ptr->name);
 				msg_print(Ind, "You are enveloped by pale moonlight!");
 			} else {
-				msg_format_near(Ind, "%s has become righteous.", p_ptr->name);
-				msg_print(Ind, "You feel righteous!");
+				msg_format_near(Ind, "%s looks ready for battle.", p_ptr->name);
+				msg_print(Ind, "You feel ready for battle!");
 			}
 			notice = TRUE;
 		}
@@ -2471,7 +2471,7 @@ bool set_blessed(int Ind, int v, bool own) {
 				msg_format_near(Ind, "%s is no longer enveloped by strange light.", p_ptr->name);
 				msg_print(Ind, "The strange light has faded.");
 			} else {
-				msg_format_near(Ind, "%s has become less righteous.", p_ptr->name);
+				msg_format_near(Ind, "%s no longer looks ready for battle.", p_ptr->name);
 				msg_print(Ind, "The power has expired.");
 			}
 			notice = TRUE;
@@ -2810,9 +2810,9 @@ bool set_zeal(int Ind, int p, int v) {
 	if (v) {
 		if (!p_ptr->zeal) {
 #ifndef ENABLE_OHERETICISM
-			msg_print(Ind, "You heed a righteous call!");
+			msg_print(Ind, "You attack faster!");
 #else
-			if (p_ptr->ptrait != TRAIT_CORRUPTED) msg_print(Ind, "You heed a righteous call!");
+			if (p_ptr->ptrait != TRAIT_CORRUPTED) msg_print(Ind, "You attack faster!");
 			else msg_print(Ind, "You let your rage reign freely!");
 #endif
 			notice = TRUE;
@@ -2823,9 +2823,9 @@ bool set_zeal(int Ind, int p, int v) {
 	else {
 		if (p_ptr->zeal) {
 #ifndef ENABLE_OHERETICISM
-			msg_print(Ind, "The righteous call fades.");
+			msg_print(Ind, "Your attacks slow down again.");
 #else
-			if (p_ptr->ptrait != TRAIT_CORRUPTED) msg_print(Ind, "The righteous call fades.");
+			if (p_ptr->ptrait != TRAIT_CORRUPTED) msg_print(Ind, "Your attacks slow down again.");
 			else msg_print(Ind, "Your rage is contained again, for now.");
 #endif
 			notice = TRUE;
@@ -2879,8 +2879,8 @@ bool set_martyr(int Ind, int v) {
 			notice = TRUE;
 			s_printf("MARTYRDOM: %s\n", p_ptr->name);
 		} else {
-			msg_print(Ind, "\377wYou burn in righteous fire!");
-			msg_format_near(Ind, "\377w%s burns in righteous fire!", p_ptr->name);
+			msg_print(Ind, "\377wYou burn with energy!");
+			msg_format_near(Ind, "\377w%s burns with energy!", p_ptr->name);
 			/* assumes that martyr starts at -15 turns! : */
 			p_ptr->chp = (p_ptr->mhp * p_ptr->martyr) / p_ptr->martyr_dur;
 			/* Update health bars */

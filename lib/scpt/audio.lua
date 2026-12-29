@@ -363,6 +363,67 @@ audio_sfx = {
     "droid_beep",
     "droid_voice",
     "droid_die",
+
+    --[StarNET: every gun can have a sound of its own; without one it uses the sound of its kind, see above]
+    "gun_dl18",
+    "gun_rg4d",
+    "gun_se14c", --310
+    "gun_dh17",
+    "gun_s5",
+    "gun_defender",
+    "gun_dt12",
+    "gun_dc17",
+    "gun_blurrg1120",
+    "gun_se44",
+    "gun_se44c",
+    "gun_glie44",
+    "gun_a180", --320
+    "gun_x8",
+    "gun_k16",
+    "gun_dt29",
+    "gun_dl44",
+    "gun_e5",
+    "gun_a280c",
+    "gun_e11",
+    "gun_ee4",
+    "gun_cr2",
+    "gun_dc15", --330
+    "gun_a280",
+    "gun_el16",
+    "gun_e11d",
+    "gun_f11d",
+    "gun_stw48",
+    "gun_ee3",
+    "gun_dc15a",
+    "gun_el16hfe",
+    "gun_rt97c",
+    "gun_t21", --340
+    "gun_dlt19",
+    "gun_e5c",
+    "gun_m45",
+    "gun_t21b",
+    "gun_dc15le",
+    "gun_fwmb10",
+    "gun_tl50",
+    "gun_fwmb10k",
+    "gun_valken38x",
+    "gun_dlt20a", --350
+    "gun_e5s",
+    "gun_relbyv10",
+    "gun_a280cfe",
+    "gun_dlt19x",
+    "gun_iqa11",
+    "gun_dlt19d",
+    "gun_nt242",
+    "gun_de10",
+    "gun_dxr6",
+
+    --[StarNET: the shots of droids]
+    "gun_droid", --360
+
+    --[StarNET: more lightsaber sounds: the killing blow, and hitting the ground]
+    "saber_kill",
+    "saber_sparks",
 }
 function get_sound_name(idx)
     if audio_sfx[idx + 1] == nil then return "" end

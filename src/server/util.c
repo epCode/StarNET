@@ -2593,8 +2593,67 @@ void process_ambient_sfx(void) {
 		wild_info[Players[i]->wpos.wy][Players[i]->wpos.wx].ambient_sfx_counteddown = FALSE;
 	}
 }
-/* Every kind of blaster has its own sound */
+/* Every gun can have its own sound. Clients that have none for it play the one of its kind instead. */
 cptr gun_sound(int sval) {
+	switch (sval) {
+	case 1: return("gun_dl18");
+	case 2: return("gun_rg4d");
+	case 3: return("gun_se14c");
+	case 4: return("gun_dh17");
+	case 5: return("gun_s5");
+	case 6: return("gun_defender");
+	case 7: return("gun_dt12");
+	case 8: return("gun_dc17");
+	case 9: return("gun_blurrg1120");
+	case 10: return("gun_se44");
+	case 11: return("gun_se44c");
+	case 12: return("gun_glie44");
+	case 13: return("gun_a180");
+	case 14: return("gun_x8");
+	case 15: return("gun_k16");
+	case 16: return("gun_dt29");
+	case 17: return("gun_dl44");
+	case 20: return("gun_e5");
+	case 21: return("gun_a280c");
+	case 22: return("gun_e11");
+	case 23: return("gun_ee4");
+	case 24: return("gun_cr2");
+	case 25: return("gun_dc15");
+	case 26: return("gun_a280");
+	case 27: return("gun_el16");
+	case 28: return("gun_e11d");
+	case 29: return("gun_f11d");
+	case 30: return("gun_stw48");
+	case 31: return("gun_ee3");
+	case 32: return("gun_dc15a");
+	case 33: return("gun_el16hfe");
+	case 40: return("gun_rt97c");
+	case 41: return("gun_t21");
+	case 42: return("gun_dlt19");
+	case 43: return("gun_e5c");
+	case 44: return("gun_m45");
+	case 45: return("gun_t21b");
+	case 46: return("gun_dc15le");
+	case 47: return("gun_fwmb10");
+	case 48: return("gun_tl50");
+	case 49: return("gun_fwmb10k");
+	case 61: return("gun_valken38x");
+	case 62: return("gun_dlt20a");
+	case 63: return("gun_e5s");
+	case 64: return("gun_relbyv10");
+	case 65: return("gun_a280cfe");
+	case 66: return("gun_dlt19x");
+	case 67: return("gun_iqa11");
+	case 68: return("gun_dlt19d");
+	case 69: return("gun_nt242");
+	case 84: return("gun_de10");
+	case 85: return("gun_dxr6");
+	}
+	return(gun_kind_sound(sval));
+}
+
+/* Every kind of blaster has its own sound */
+cptr gun_kind_sound(int sval) {
 	switch (sval) {
 	case SV_GUN_CYCLER: return("gun_cycler");
 	case SV_GUN_SCATTER: return("gun_scatter");
@@ -2610,24 +2669,27 @@ cptr gun_sound(int sval) {
 	return("gun_sniper");
 }
 
-/* Droids beep, talk (battle droids, commandos, tactical droids, hunter-killers)
-   and power down. Does nothing for anything that is not a droid. */
-void droid_noise(int m_idx, bool dying) {
-	static s32b last = 0;
-	monster_race *r_ptr = race_inf(&m_list[m_idx]);
+bool is_droid(monster_race *r_ptr) {
 	cptr mname = r_name + r_ptr->name;
 
 	switch (r_ptr->d_char) {
 	/* People who work with droids, and leftovers of droids that can't speak */
 	case 'p': case 'h': case 'q': case 'Q': case 'e': case 'b': case 'U': case '#':
-		return;
+		return(FALSE);
 	case 'g': case 'Z':
-		if (!(r_ptr->flags3 & RF3_NONLIVING)) return;
-		break;
-	default:
-		if (!my_strcasestr(mname, "droid") && !my_strcasestr(mname, "drone") &&
-		    !strstr(mname, "IG-88") && !strstr(mname, "4-LOM") && !my_strcasestr(mname, "hunter-killer")) return;
+		return((r_ptr->flags3 & RF3_NONLIVING) != 0);
 	}
+	return(my_strcasestr(mname, "droid") || my_strcasestr(mname, "drone") ||
+	    strstr(mname, "IG-88") || strstr(mname, "4-LOM") || my_strcasestr(mname, "hunter-killer"));
+}
+
+/* Droids beep, talk (battle droids, commandos, tactical droids, hunter-killers)
+   and power down. Does nothing for anything that is not a droid. */
+void droid_noise(int m_idx, bool dying) {
+	static s32b last = 0;
+	monster_race *r_ptr = race_inf(&m_list[m_idx]);
+
+	if (!is_droid(r_ptr)) return;
 
 	if (dying) {
 		sound_near_monster(m_idx, "droid_die", NULL, SFX_TYPE_MON_MISC);

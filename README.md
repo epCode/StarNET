@@ -57,7 +57,10 @@ own sounds. They come with the game, in `lib/xtra/starnet-sounds`:
 
 - Press `=` and then `n` to listen to every sound, turn it off or change its volume.
 - To use another sound, put an OGG or WAV file into that folder and write its name
-  into `sound.cfg` there.
+  into `sound.cfg` there. Better still, make a `my-sounds.cfg` next to it that lists only
+  your own choices: it wins over `sound.cfg`, and updates of the game never touch it.
+- Every gun has a sound slot of its own (`gun_dl44`, `gun_e11` ...). A gun without one
+  uses the sound of its kind.
 - `credits.txt` says who made them. All of them are public domain (CC0).
 
 The other sounds and the music are not part of StarNET, because they are too big.

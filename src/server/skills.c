@@ -563,7 +563,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		if (old_value < 400 && new_value >= 400)
 			msg_print(Ind, "\374\377GYou fight against Imperials with fury.");
 		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYou fight against evil with righteous fury.");
+			msg_print(Ind, "\374\377GYou fight against evil with fury.");
 		break;
 	case SKILL_HDEFENSE:
 		if (old_value < 300 && new_value >= 300)

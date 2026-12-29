@@ -4114,8 +4114,9 @@ static void py_attack_player(int Ind, int y, int x, byte old) {
 
 #ifdef USE_SOUND_2010
 				/* hack: always play 'hit' sfx for final killing hit,
-				   so if we didn't play it already (we did so if sfx==0) then play it now instead. */
-				if (sfx && p_ptr->sfx_combat) {
+				   so if we didn't play it already (we did so if sfx==0) then play it now instead.
+				   Lightsabers have a sound of their own for it. */
+				if ((sfx || o_ptr->tval == TV_AXE) && p_ptr->sfx_combat) {
 					if (o_ptr->k_idx && (is_melee_weapon(o_ptr->tval) ||
  #ifdef EQUIPPABLE_DIGGERS
 					    o_ptr->tval == TV_DIGGING ||
@@ -4126,7 +4127,7 @@ static void py_attack_player(int Ind, int y, int x, byte old) {
 						case TV_BLUNT:	if (o_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 								else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 								break;
-						case TV_AXE: sound(Ind, "saber_hit", "hit_axe", SFX_TYPE_ATTACK, FALSE); break;
+						case TV_AXE: sound(Ind, "saber_kill", sfx ? "saber_hit" : NULL, SFX_TYPE_ATTACK, FALSE); break;
 						case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_ATTACK, FALSE); break;
  #ifdef EQUIPPABLE_DIGGERS
 						case TV_DIGGING:
@@ -5476,8 +5477,9 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 
 #ifdef USE_SOUND_2010
 				/* hack: always play 'hit' sfx for final killing hit,
-				   so if we didn't play it already (we did so if sfx==0) then play it now instead. */
-				if (sfx && p_ptr->sfx_combat) {
+				   so if we didn't play it already (we did so if sfx==0) then play it now instead.
+				   Lightsabers have a sound of their own for it. */
+				if ((sfx || o_ptr->tval == TV_AXE) && p_ptr->sfx_combat) {
 					if (o_ptr->k_idx && (is_melee_weapon(o_ptr->tval) ||
  #ifdef EQUIPPABLE_DIGGERS
 					    o_ptr->tval == TV_DIGGING ||
@@ -5488,7 +5490,7 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 						case TV_BLUNT:	if (o_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 								else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_ATTACK, FALSE);
 								break;
-						case TV_AXE: sound(Ind, "saber_hit", "hit_axe", SFX_TYPE_ATTACK, FALSE); break;
+						case TV_AXE: sound(Ind, "saber_kill", sfx ? "saber_hit" : NULL, SFX_TYPE_ATTACK, FALSE); break;
 						case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_ATTACK, FALSE); break;
  #ifdef EQUIPPABLE_DIGGERS
 						case TV_DIGGING:

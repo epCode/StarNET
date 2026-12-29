@@ -599,7 +599,7 @@ static bool sound_sdl_init(bool no_cache) {
 	bool events_loaded_semaphore;
 
 	/* StarNET's own sounds, in their own folder */
-	bool starnet_sounds = FALSE;
+	bool starnet_sounds = FALSE, my_sounds = FALSE;
 	char path_starnet[2048];
 
 	/* Note: referencef-feature is for music only (music.cfg), not available for sounds (in sound.cfg). */
@@ -741,6 +741,7 @@ static bool sound_sdl_init(bool no_cache) {
 		char *next_token;
 		int event;
 		char *c;
+		bool replace;
 
 		cur_line++;
 
@@ -880,13 +881,11 @@ static bool sound_sdl_init(bool no_cache) {
 		 * Now we find all the sample names and add them one by one
 		*/
 		events_loaded_semaphore = FALSE;
-		/* StarNET's own sound for this event replaces the one from the sound pack */
-		if (starnet_sounds) {
-			if (samples[event].num) audio_sfx--;
-			samples[event].num = 0;
-		}
+		/* StarNET's own sound for this event replaces the one from the sound pack,
+		   as soon as we know that at least one of its files is really there */
+		replace = starnet_sounds;
 		while (cur_token) {
-			int num = samples[event].num;
+			int num = replace ? 0 : samples[event].num;
 
 			/* Don't allow too many samples */
 			if (num >= MAX_SAMPLES) break;
@@ -911,6 +910,12 @@ static bool sound_sdl_init(bool no_cache) {
 					goto next_token_snd;
 				}
 			}
+			if (replace) {
+				if (samples[event].num) audio_sfx--;
+				samples[event].num = 0;
+				replace = FALSE;
+			}
+
 			/* Initialize as 'not being played' */
 			samples[event].current_channel = -1;
 
@@ -964,6 +969,15 @@ static bool sound_sdl_init(bool no_cache) {
 		starnet_sounds = TRUE;
 		path_build(path_starnet, sizeof(path_starnet), ANGBAND_DIR_XTRA, "starnet-sounds");
 		path_build(path, sizeof(path), path_starnet, "sound.cfg");
+		cur_line = 0;
+		fff = my_fopen(path, "r");
+		if (fff) goto read_cfg;
+	}
+
+	/* And the player's own sounds on top of those. This file is never part of the game's download. */
+	if (!my_sounds) {
+		my_sounds = TRUE;
+		path_build(path, sizeof(path), path_starnet, "my-sounds.cfg");
 		cur_line = 0;
 		fff = my_fopen(path, "r");
 		if (fff) goto read_cfg;

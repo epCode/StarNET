@@ -1204,7 +1204,7 @@ int remove_curse_aux(int Ind, int all, int pInd) {
 	u32b f1, f2, f3, f4, f5, f6, esp;
 
 #ifdef NEW_REMOVE_CURSE
-	if (pInd) msg_format(Ind, "%s recites some righteous words..", Players[pInd]->name);
+	if (pInd) msg_format(Ind, "%s checks your equipment..", Players[pInd]->name);
 #endif
 
 	for (j = 0; j < INVEN_TOTAL; j++) {

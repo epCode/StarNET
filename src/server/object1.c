@@ -74,7 +74,7 @@ static void init_GF_names(void) {
 	strcpy(GF_name[GF_KILL_WALL], "stone-to-mud"); strcpy(GF_name_short[GF_KILL_WALL], "s2mud");
 	strcpy(GF_name[GF_DISP_UNDEAD], "dispelling droids"); strcpy(GF_name_short[GF_DISP_UNDEAD], "droids");
 	strcpy(GF_name[GF_STUN], "stun"); strcpy(GF_name_short[GF_STUN], "stun");
-	strcpy(GF_name[GF_HOLY_FIRE], "righteous fire"); strcpy(GF_name_short[GF_HOLY_FIRE], "righteous");
+	strcpy(GF_name[GF_HOLY_FIRE], "white fire"); strcpy(GF_name_short[GF_HOLY_FIRE], "white");
 	//strcpy(GF_name[GF_AWAY_ALL], "teleportation"); strcpy(GF_name_short[GF_AWAY_ALL], "tele");
 	//strcpy(GF_name[GF_TURN_ALL], "fear"); strcpy(GF_name_short[GF_TURN_ALL], "fear");
 	strcpy(GF_name[GF_DISINTEGRATE], "disintegration"); strcpy(GF_name_short[GF_DISINTEGRATE], "disi");
@@ -3788,7 +3788,7 @@ cptr item_activation(object_type *o_ptr) {
 	case ART_BILBO:
 		return("destroying locks and traps every 5..30+d10 turns");
 	case ART_SOULGRIP:
-		return("righteous power (+20 AC) every 50..150+d100 turns");
+		return("battle readiness (+20 AC) every 50..150+d100 turns");
 	case ART_GOGGLES_DM:
 		return("identifying possessions");
 	case ART_AMUGROM:
@@ -6175,7 +6175,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	else if (f1 & TR1_SLAY_DEMON) ff_print("It strikes hard at Imperials with fury.", 1, TR1_SLAY_DEMON);
 	if (f1 & TR1_KILL_DRAGON) ff_print("It is a terror for krayt dragons.", 1, TR1_KILL_DRAGON);
 	else if (f1 & TR1_SLAY_DRAGON) ff_print("It is especially deadly against krayt dragons.", 1, TR1_SLAY_DRAGON);
-	if (f1 & TR1_SLAY_EVIL) ff_print("It fights against evil with righteous fury.", 1, TR1_SLAY_EVIL);
+	if (f1 & TR1_SLAY_EVIL) ff_print("It fights against evil with fury.", 1, TR1_SLAY_EVIL);
 	if (f1 & TR1_MANA) ff_print("It affects your energy capacity.", 1, TR1_MANA);
 	if (f5 & TR5_INVIS) ff_print("It makes you invisible.", 5, TR5_INVIS);
 	if (o_ptr->tval != TV_TRAPKIT) {

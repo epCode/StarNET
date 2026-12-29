@@ -3026,7 +3026,7 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 			//if (p_ptr->prace == RACE_VAMPIRE) {
 				dam = damroll(30, 3);
 				msg_format(Ind, "You are hit by a tuning for \377o%d \377wdamage!", dam);
-				take_hit(Ind, dam, o_ptr ? "a Datachip of Master Battle Tactics" : "a righteous power", 0);
+				take_hit(Ind, dam, o_ptr ? "a Datachip of Master Battle Tactics" : "a tuning", 0);
 			} else if (p_ptr->blessed_power <= 16) {
 				p_ptr->blessed_power = 16;
 				if (set_blessed(Ind, randint(48) + 24, FALSE)) ident = TRUE; /* removed stacking */
@@ -3816,7 +3816,7 @@ bool use_staff(int Ind, int sval, int rad, bool msg, bool *use_charge) {
 		    ) {
 			dam = damroll(50, 3);
 			msg_format(Ind, "You are hit by dispelling powers for \377o%d \377wdamage!", dam);
-			take_hit(Ind, dam, msg ? "a field generator of Sanctuary" : "righteous aura", 0);
+			take_hit(Ind, dam, msg ? "a field generator of Sanctuary" : "dispelling powers", 0);
 			ident = TRUE;
 		} else {
 			k = get_skill_scale(p_ptr, SKILL_DEVICE, 25);

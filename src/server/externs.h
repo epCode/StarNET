@@ -2126,6 +2126,8 @@ extern void process_ambient_sfx(void);
 #endif
 extern void sound_item(int Ind, int tval, int sval, cptr action);
 extern cptr gun_sound(int sval);
+extern cptr gun_kind_sound(int sval);
+extern bool is_droid(monster_race *r_ptr);
 extern byte gun_bolt_color(int sval);
 extern char bolt_char(int y, int x, int ny, int nx);
 extern byte saber_color(object_type *o_ptr);

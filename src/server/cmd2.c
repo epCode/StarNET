@@ -5000,7 +5000,7 @@ void do_cmd_tunnel(int Ind, int dir, bool quiet_borer) {
 				case TV_BLUNT:	if (o_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 						else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 						break;
-				case TV_AXE: sound(Ind, "saber_hit", "hit_axe", SFX_TYPE_NO_OVERLAP, TRUE); break;
+				case TV_AXE: sound(Ind, "saber_sparks", "saber_hit", SFX_TYPE_NO_OVERLAP, TRUE); break;
 				case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 				case TV_MSTAFF: sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 				}
@@ -5024,7 +5024,7 @@ void do_cmd_tunnel(int Ind, int dir, bool quiet_borer) {
 					case TV_BLUNT:	if (o2_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 							else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 							break;
-					case TV_AXE: sound(Ind, "saber_hit", "hit_axe", SFX_TYPE_NO_OVERLAP, TRUE); break;
+					case TV_AXE: sound(Ind, "saber_sparks", "saber_hit", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					case TV_MSTAFF: sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					}
@@ -5038,7 +5038,7 @@ void do_cmd_tunnel(int Ind, int dir, bool quiet_borer) {
 					case TV_BLUNT:	if (o3_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 							else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 							break;
-					case TV_AXE: sound(Ind, "saber_hit", "hit_axe", SFX_TYPE_NO_OVERLAP, TRUE); break;
+					case TV_AXE: sound(Ind, "saber_sparks", "saber_hit", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					case TV_MSTAFF: sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					}
@@ -7396,7 +7396,7 @@ void do_cmd_fire(int Ind, int dir) {
  #else
 		switch (o_ptr->tval) {
  #endif
-		case TV_SHOT: sound(Ind, gun_sound(j_ptr->sval), "fire_shot", SFX_TYPE_ATTACK, FALSE); break;
+		case TV_SHOT: sound(Ind, gun_sound(j_ptr->sval), gun_kind_sound(j_ptr->sval), SFX_TYPE_ATTACK, FALSE); break;
 		case TV_ARROW: sound(Ind, "fire_arrow", NULL, SFX_TYPE_ATTACK, FALSE); break;
 		case TV_BOLT: sound(Ind, "fire_bolt", NULL, SFX_TYPE_ATTACK, FALSE); break;
 		case TV_BOOMERANG: sound(Ind, "fire_boomerang", NULL, SFX_TYPE_ATTACK, FALSE); break;
@@ -8081,7 +8081,7 @@ void do_cmd_fire(int Ind, int dir) {
 						   so if we didn't play it already (we did so if sfx==0) then play it now instead. */
 						if (sfx && p_ptr->sfx_combat)
 							switch (o_ptr->tval) {
-							case TV_SHOT: sound(Ind, gun_sound(j_ptr->sval), "fire_shot", SFX_TYPE_ATTACK, FALSE); break;
+							case TV_SHOT: sound(Ind, gun_sound(j_ptr->sval), gun_kind_sound(j_ptr->sval), SFX_TYPE_ATTACK, FALSE); break;
 							case TV_ARROW: sound(Ind, "fire_arrow", NULL, SFX_TYPE_ATTACK, FALSE); break;
 							case TV_BOLT: sound(Ind, "fire_bolt", NULL, SFX_TYPE_ATTACK, FALSE); break;
 							case TV_BOOMERANG: sound(Ind, "fire_boomerang", NULL, SFX_TYPE_ATTACK, FALSE); break;
