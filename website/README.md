@@ -31,6 +31,13 @@ You need a Linux server (Debian, Ubuntu, Arch or Fedora). For a domain, first ma
 
 Without a domain, use the IP address of the server. Then there is no HTTPS.
 
+If nginx on that server already shows another website, this one can live in a folder of it:
+
+    sudo sh install.sh example.com/starnet
+
+That adds one line to the settings of the other website, and keeps a copy of how they
+were before in `/etc/nginx`. If nginx does not like the result, everything is put back.
+
 The script installs git, Python and nginx, gets a certificate, and starts the website
 as a service that starts again by itself. At the end it shows what to enter at
 [Settings, Webhooks](https://github.com/epCode/StarNET/settings/hooks/new) on GitHub.
@@ -58,6 +65,9 @@ To remove it:
     sudo rm -r /etc/systemd/system/starnet-web.service /etc/starnet-web.env /var/lib/starnet-web
     sudo rm /etc/nginx/*/starnet-web.conf && sudo systemctl reload nginx
     sudo userdel starnet-web
+
+If it was in a folder of another website, the line `include /etc/nginx/snippets/starnet-web*.conf;`
+in the settings of that one does nothing any more, and you can delete it.
 
 ## Look
 

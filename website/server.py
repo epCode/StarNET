@@ -137,12 +137,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, STATIC[url.path], self.website.static[url.path])
         if url.path == "/" + pages.GUIDE_FILE and site.guide:
             return self.send(200, "text/plain; charset=utf-8", site.guide.text.encode())
-        path = url.path.rstrip("/") or "/"
         try:
             query = dict(parse_qsl(url.query, keep_blank_values=True, max_num_fields=20))
-            status, page = pages.respond(site, path, query)
+            status, page = pages.respond(site, url.path, query)
         except ValueError:
-            status, page = 400, pages.not_found(site)
+            status, page = 400, pages.near(pages.not_found(site), url.path)
         self.send(status, "text/html; charset=utf-8", page.encode("utf-8", "replace"))
 
     do_HEAD = do_GET

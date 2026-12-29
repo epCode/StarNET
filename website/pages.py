@@ -317,10 +317,20 @@ PAGES = {"/": news, "/about": about, "/getting-started": getting_started, "/down
          "/links": links, "/skill-builder": skill_builder}
 
 
-def respond(site, path, query):
+def near(page, path):
+    """Makes the links to our own pages start from this page instead of from the top
+    of the address. So the website also works in a folder like example.com/starnet/."""
+    top = "../" * (path.count("/") - 1) or "./"
+    return re.sub(r'\b(href|src|action)="/', lambda match: match.group(1) + '="' + top, page)
+
+
+def respond(site, address, query):
     """(status, HTML) for an address."""
+    path = address.rstrip("/") or "/"
     if path == "/guide":
-        return guide(site, query)
-    if path in PAGES:
-        return 200, PAGES[path](site)
-    return 404, not_found(site)
+        status, page = guide(site, query)
+    elif path in PAGES:
+        status, page = 200, PAGES[path](site)
+    else:
+        status, page = 404, not_found(site)
+    return status, near(page, address)
