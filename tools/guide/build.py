@@ -259,6 +259,9 @@ def build(text):
     table_ = client[client.find("guide_topic[][2] = {"):]
     jumps = re.findall(r'\{ "[^"]*", "([^"]*)" \}', table_[:table_.find("};")])
     jumps += re.findall(r'find_guide_chapter\(chapter, "([^"]*)"\)', client)
+    words = re.findall(r'\{ "([^"]*)", "', table_[:table_.find("};")])
+    for word in sorted({w for w in words if words.count(w) > 1}):
+        problems.append("src/client/c-cmd.c has the word '%s' twice" % word)
     for title in jumps:
         if title not in numbers:
             problems.append("src/client/c-cmd.c wants a section called '%s'" % title)

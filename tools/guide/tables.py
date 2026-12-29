@@ -390,7 +390,8 @@ def stances():
     text = read("src/server/skills.c")
     body = text[text.index("case SKILL_STANCE:"):text.index("case SKILL_ARCHERY:", text.index("case SKILL_STANCE:"))]
     out = ["|= Class | Defensive | Offensive"]
-    for title, tag in (("Soldier", "WARRIOR"), ("Jedi Temple Guard", "PALADIN"), ("Infiltrator", "MIMIC"),
+    for title, tag in (("Soldier", "WARRIOR"), ("Jedi Temple Guard", "PALADIN"), ("Sith", "SITH"),
+                       ("Infiltrator", "MIMIC"),
                        ("Bounty Hunter", "RANGER")):
         part = body[body.index("CLASS_" + tag):]
         part = part[:part.index("break;")]

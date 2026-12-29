@@ -263,8 +263,6 @@ You learn better ranks with your level:
 
 {{stances}}
 
-The Sith can use both from the start, but only rank 1.
-
 ## Holo-disguise details
 
 Infiltrators and Adventurers can look like enemies, and fight like them.

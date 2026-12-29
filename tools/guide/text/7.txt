@@ -453,8 +453,6 @@ powers. They are very rare. The Black Markets sometimes have one, for a lot.
   better.
 * One in ten is sabotaged and weak.
 * Your level, your luck and the place do not matter.
-* A Crime Lord can get more health on it. If you do not want that, put the note !L on the
-  chip.
 
 # WHAT CAN IT GET?
 

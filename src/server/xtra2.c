@@ -8229,8 +8229,7 @@ bool monster_death(int Ind, int m_idx) {
 				a_idx = ART_GOTHMOG;
 				chance = 80;
 			} else if (r_idx == RI_EOL) {
-				if (magik(25)) a_idx = ART_ANGUIREL;
-				else a_idx = ART_EOL;
+				a_idx = ART_EOL;
 				chance = 65;
 			} else if (r_idx == RI_KRONOS) {
 				a_idx = ART_KRONOS;

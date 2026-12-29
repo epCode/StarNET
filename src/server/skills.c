@@ -383,6 +383,7 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 			}
 			break;
 		case CLASS_PALADIN:
+		case CLASS_SITH:
 #ifdef ENABLE_DEATHKNIGHT
 		case CLASS_DEATHKNIGHT:
 #endif

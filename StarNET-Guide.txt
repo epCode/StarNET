@@ -359,7 +359,7 @@ ITEMS
                pile becomes 0, so nobody else can use it then. SHIFT and the
                letter of the item splits a pile instead.
   q    q       use a stim
-  r    r       read a datachip
+  r    r       read a datachip, or learn from a holocron
   a    z       aim an emitter
   u    Z       use a field generator
   z    a       use a module
@@ -1297,8 +1297,9 @@ WAYS TO COME BACK
   Datachip of Life  read by another player who stands right next to you. Not in
                     vaults and not over water. It is also the only way to stay
                     where your things are.
-  Jedi Healing      the power Revive Ally does the same. It costs 41% of your
-                    experience at first and 30% if the Jedi is good at it.
+  Revive Ally       a technique of the Force that heals does the same, see 5.5.
+                    It costs 40% of your experience if the healer is new to it,
+                    and 20% if he is level 50.
   Instant revival   only for Everlasting characters, see below.
 
 A drone goes up and down with < and >, also where there are no stairs. If
@@ -1620,7 +1621,7 @@ Soloists.
 
 A name can have letters, digits and spaces. It belongs to your account for a
 day after the character is gone, so you can make him again. An account can have
-several characters. Nothing expires, even if you do not play for years.
+up to 12 characters. Nothing expires, even if you do not play for years.
 
 
 ===============================================================================
@@ -1756,19 +1757,19 @@ Adventurer (a bit of everything, and nothing really well).
 
 WHO CAN DO WHAT
 
-                     Two weapons  Stances      Energy from
-  --------------------------------------------------------
-  Soldier            yes          yes          -
-  Jedi               -            -            wisdom
-  Smuggler           yes          -            -
-  Infiltrator        -            yes          intelligence
-  Gunslinger         -            -            -
-  Jedi Temple Guard  -            yes          wisdom
-  Bounty Hunter      yes          yes          -
-  Adventurer         yes          -            both
-  Specialist         -            -            -
-  Sith               yes          rank 1 only  intelligence
-  Demolitionist      -            -            intelligence, some dexterity
+                     Two weapons  Stances  Energy from
+  ----------------------------------------------------
+  Soldier            yes          yes      -
+  Jedi               -            -        wisdom
+  Smuggler           yes          -        -
+  Infiltrator        -            yes      intelligence
+  Gunslinger         -            -        -
+  Jedi Temple Guard  -            yes      wisdom
+  Bounty Hunter      yes          yes      -
+  Adventurer         yes          -        both
+  Specialist         -            -        -
+  Sith               yes          yes      intelligence
+  Demolitionist      -            -        intelligence, some dexterity
 
 See 6.9 and 4.7.
 
@@ -1961,6 +1962,15 @@ Soldier. Some skills raise related skills a little.
 
 .Potency
     Your techniques and charges act as if your level was higher.
+
+.Dual-wield
+    Lets you fight with a one-handed weapon in each hand. Needs light
+    armour. With two weapons you do more damage: half of your level, up to
+    +25.
+
+.Combat Stances
+    Lets you fight carefully or recklessly. You learn better stances with
+    your level, by yourself.
 
 .Climbing
     Lets you climb mountains and cliffs.
@@ -2412,10 +2422,9 @@ You learn better ranks with your level:
   ----------------------------------------
   Soldier            5, 15, 35   10, 20, 40
   Jedi Temple Guard  5, 20, 35   15, 25, 40
+  Sith               5, 20, 35   15, 25, 40
   Infiltrator        10, 20, 40  15, 25, 40
   Bounty Hunter      10, 20, 40  15, 25, 40
-
-The Sith can use both from the start, but only rank 1.
 
 
 (4.8) Holo-disguise details
@@ -3496,6 +3505,8 @@ Press m to see your chance, if you have Combat.
     best.
   * Being confused, blind, stunned or seeing things makes both worse.
   * With 25 or more in Lightsaber Combat you bat blaster bolts away.
+  * While your lightsaber flies through the air after a Saber Throw, you cannot
+    parry, block or deflect anything. You can still dodge.
 
 CRITICAL HITS OF ENEMIES
 
@@ -5288,8 +5299,6 @@ for a lot.
     cannot get better.
   * One in ten is sabotaged and weak.
   * Your level, your luck and the place do not matter.
-  * A Crime Lord can get more health on it. If you do not want that, put the
-    note !L on the chip.
 
 WHAT CAN IT GET?
 
@@ -8090,6 +8099,9 @@ that belongs to it; the others are prizes.
   * What you find here is for everybody. Bring it home, and other players can
     use it, even if they have not killed Jabba. Only the level counts, and that
     is never more than 50.
+  * A legendary item that you make here with a datachip can also get more
+    health. It cannot at home. If you do not want that, put the note !L on the
+    chip.
   * Death still costs 35% of your experience, and the title. Be careful with
     that.
   * Enemies here have resistances against nearly everything. Look them up

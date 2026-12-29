@@ -37,7 +37,7 @@ guide_class = {
     "Demolitionist",
 }
 
-guide_skills = 37
+guide_skills = 39
 guide_skill = {
     ".Combat",
     ".Melee Weapons",
@@ -68,6 +68,8 @@ guide_skill = {
     ".Traps",
     ".Lightsaber Combat",
     ".Potency",
+    ".Dual-wield",
+    ".Combat Stances",
     ".Climbing",
     ".Explosives",
     ".Flash Charges",

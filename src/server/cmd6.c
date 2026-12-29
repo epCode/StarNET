@@ -8613,6 +8613,7 @@ void do_cmd_stance(int Ind, int stance) {
 			}
 		break;
 		case CLASS_PALADIN:
+		case CLASS_SITH:
 #ifdef ENABLE_DEATHKNIGHT
 		case CLASS_DEATHKNIGHT:
 #endif
@@ -8682,6 +8683,7 @@ void do_cmd_stance(int Ind, int stance) {
 			}
 			break;
 		case CLASS_PALADIN:
+		case CLASS_SITH:
 #ifdef ENABLE_DEATHKNIGHT
 		case CLASS_DEATHKNIGHT:
 #endif
@@ -8737,6 +8739,7 @@ void do_cmd_stance(int Ind, int stance) {
 			}
 			break;
 		case CLASS_PALADIN:
+		case CLASS_SITH:
 #ifdef ENABLE_DEATHKNIGHT
 		case CLASS_DEATHKNIGHT:
 #endif
@@ -8808,6 +8811,7 @@ void do_cmd_stance(int Ind, int stance) {
 		case CLASS_HELLKNIGHT:
 #endif
 		case CLASS_PALADIN:
+		case CLASS_SITH:
 			if (p_ptr->max_lev < 25) {
 				power = 0;
 				msg_print(Ind, "\377sYou enter offensive stance rank I");

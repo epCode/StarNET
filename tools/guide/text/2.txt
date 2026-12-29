@@ -80,5 +80,5 @@ All characters of all modes can play and trade with each other, except Soloists.
 ## Names
 
 A name can have letters, digits and spaces. It belongs to your account for a day after
-the character is gone, so you can make him again. An account can have several
+the character is gone, so you can make him again. An account can have up to 12
 characters. Nothing expires, even if you do not play for years.

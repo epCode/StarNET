@@ -2475,7 +2475,6 @@ static cptr guide_topic[][2] = {
 	{ "level", "Experience" },
 	{ "levels", "Experience" },
 	{ "depth", "Experience" },
-	{ "technique", "Techniques" },
 	{ "st", "Techniques" },
 	{ "stamina", "Techniques" },
 	{ "st  ", "Techniques" },

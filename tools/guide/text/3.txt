@@ -25,7 +25,7 @@ everything, and nothing really well).
 | Bounty Hunter | yes | yes | -
 | Adventurer | yes | - | both
 | Specialist | - | - | -
-| Sith | yes | rank 1 only | intelligence
+| Sith | yes | yes | intelligence
 | Demolitionist | - | - | intelligence, some dexterity
 
 See [[Two weapons]] and [[Stances]].

@@ -330,6 +330,8 @@ Press m to see your chance, if you have Combat.
   Guards are nearly as good. Soldiers and Temple Guards block best.
 * Being confused, blind, stunned or seeing things makes both worse.
 * With 25 or more in Lightsaber Combat you bat blaster bolts away.
+* While your lightsaber flies through the air after a Saber Throw, you cannot parry, block or
+  deflect anything. You can still dodge.
 
 # CRITICAL HITS OF ENEMIES
 

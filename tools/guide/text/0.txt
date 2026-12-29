@@ -40,7 +40,7 @@ column.
 | k | CTRL+D | destroy an item. Legendary items cannot be destroyed this way.
 | K | CTRL+C | join two piles that do not join by themselves. The level of the pile becomes 0, so nobody else can use it then. SHIFT and the letter of the item splits a pile instead.
 | q | q | use a stim
-| r | r | read a datachip
+| r | r | read a datachip, or learn from a holocron
 | a | z | aim an emitter
 | u | Z | use a field generator
 | z | a | use a module

@@ -232,6 +232,20 @@ D:Nobody trains this. Techniques of the Force are learned from holocrons.
 I:1000:0
 F:HIDDEN
 
+N:78:Dual-wield
+D:Lets you fight with a one-handed weapon in each hand. Needs light armour.
+D:With two weapons you do more damage: half of your level, up to +25.
+A:1:Switch between one weapon and two
+I:1000:0
+F:MAX_1
+
+N:79:Combat Stances
+D:Lets you fight carefully or recklessly. You learn better stances with your
+D:level, by yourself.
+A:13:Switch combat stance
+I:1000:0
+F:MKEY_HARDCODE | AUTO_MAX
+
 N:83:Force Powers
 D:Nobody trains this. Techniques of the Force are learned from holocrons.
 I:1000:0
@@ -320,6 +334,8 @@ T:Vibroblades:Critical Strikes
 T:Melee Weapons:Lightsaber Combat
 T:Melee Weapons:Batons and Clubs
 T:Melee Weapons:Polearms
+T:Melee Weapons:Dual-wield
+T:Melee Weapons:Combat Stances
 T:Combat:Marksmanship
 T:Marksmanship:Pistols
 T:Marksmanship:Rifles

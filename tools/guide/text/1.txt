@@ -29,7 +29,7 @@ twice.
 
 | Med clinic | fly into the 4 of any town. Costs experience, no credits.
 | Datachip of Life | read by another player who stands right next to you. Not in vaults and not over water. It is also the only way to stay where your things are.
-| Jedi Healing | the power Revive Ally does the same. It costs 41% of your experience at first and 30% if the Jedi is good at it.
+| Revive Ally | a technique of the Force that heals does the same, see [[All techniques]]. It costs 40% of your experience if the healer is new to it, and 20% if he is level 50.
 | Instant revival | only for Everlasting characters, see below.
 
 A drone goes up and down with < and >, also where there are no stairs. If enemies that
