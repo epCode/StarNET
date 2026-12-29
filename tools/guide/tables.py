@@ -520,7 +520,7 @@ def blasters():
     source = read("src/server/tables.c")
     part = source[source.index("gun_type gun_info[] = {"):]
     words = ("voltage", "drain", "rate", "range", "handling", "spread")
-    rows = re.findall(r"^\t\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\}", part[:part.index("\n};")], re.M)
+    rows = re.findall(r"^\t\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+), (\d+)(?:, \d+)?\}", part[:part.index("\n};")], re.M)
     return {int(row[0]): dict(zip(words, map(int, row[1:]))) for row in rows if row[0] != "0"}
 
 

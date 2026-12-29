@@ -2473,7 +2473,7 @@ void artifact_stats_aux(int aidx, int alidx, char paste_lines[18][MSG_LEN], bool
 					}
 				} else if (tval == TV_BOW) {
 					empty = FALSE;
-					/* Same voltages as gun_info[] on the server */
+					/* The voltages of legendary blasters in gun_info[] on the server */
 					{
 						static const byte volt[88] = {
 							8,8,8,8,8,8,8,12,8,12, 12,12,12,12,12,16,16,16,16,16,

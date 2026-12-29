@@ -2802,9 +2802,10 @@ struct gun_type {
 	byte mult;		/* Damage multiplier: this is the voltage */
 	byte drain;		/* Charges used up per shot */
 	byte rate;		/* Rate of fire x10: your trained shots per turn are multiplied by this */
-	byte range;		/* Range, or 0 for the usual one */
+	byte range;		/* Range, or 0 for the usual 18 */
 	byte handling;		/* How hard it is to aim at all, whatever the distance. High = bad */
 	byte spread;		/* How much accuracy each square of distance costs. High = bad */
+	byte legendary;		/* Damage multiplier of legendary blasters of this model, or 0 if it is the same */
 };
 
 /* What a power pack holds */

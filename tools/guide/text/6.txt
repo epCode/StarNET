@@ -70,8 +70,9 @@ others carry a shield. Both must be for one hand. Press W to put on the second o
 ## Shooting: range and damage
 
 A pack does (1d6 + its bonus + the bonus of the blaster), and the blaster multiplies all
-of that. That is all: your skills and your level do not make a bolt stronger. Every
-blaster hurts, no matter who fires it. The question is whether it hits, see [[Accuracy]].
+of that. That is all: your skills and your level do not make a bolt stronger. A
+blaster hurts as much in your hands as in those of a master. The question is whether it
+hits, see [[Accuracy]].
 
 A little more damage comes from what you wear. A quarter of the damage bonus of your
 cuffs, gloves and other gear is added to each bolt, after the multiplier. 'Extra might'
@@ -106,7 +107,8 @@ These help you, from the most to the least:
   at 50, +30 in all takes away half of the misses, and with +60 every bolt is on target,
   though some enemies can still block or reflect it. With less training it does less.
 * Dexterity, your class and your species.
-* An enemy who sleeps: you aim twice as well.
+* An enemy who sleeps: you aim twice as well. But a bolt that misses him or bounces off him
+  wakes him up.
 
 These are against you:
 
@@ -121,8 +123,8 @@ Each blaster has two numbers for this, press I to see them. Lower is better.
 - Handling | How hard it is to aim at all. Pistols are quick to aim, rifles need more
   room, heavy blasters more still, and sniper rifles are clumsy.
 - Spread | How much each square of distance costs. Bad with pistols, better with rifles,
-  almost nothing with sniper rifles. A higher rate of fire makes it worse. The X-8 and
-  the big rifles that shoot 18 squares are better than others of their kind. The Scatter
+  almost nothing with sniper rifles. A higher rate of fire makes it worse. The X-8, the
+  DC-15A, the EL-16HFE, the T-21B and the DXR-6 are better than others of their kind. The Scatter
   Gun and the CA-87 hardly need to be aimed, but do not reach far.
 
 At first your chance is aim / (aim + trouble + half the armour). Trouble is handling + spread x

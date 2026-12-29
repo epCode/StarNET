@@ -6728,7 +6728,11 @@ gun_type *get_gun(object_type *o_ptr) {
 	return(&gun_info[i]);
 }
 int get_shooter_mult(object_type *o_ptr) {
-	return(get_gun(o_ptr)->mult);
+	gun_type *gun = get_gun(o_ptr);
+
+	/* Legendary blasters are not weak, even when they are built on a cheap model */
+	if (o_ptr->name1 && gun->legendary) return(gun->legendary);
+	return(gun->mult);
 }
 /* Which skill does a blaster use? */
 int gun_skill(int sval) {
@@ -6785,11 +6789,27 @@ int blaster_hit_chance(player_type *p_ptr, object_type *g_ptr, object_type *o_pt
 	if (chance > BLASTER_MAX_HIT) return(BLASTER_MAX_HIT);
 	return(chance);
 }
+/* A bolt that hisses past somebody who sleeps, or bounces off him, wakes him up */
+static void bolt_wakes_monster(int Ind, int m_idx) {
+	monster_type *m_ptr = &m_list[m_idx];
+
+	if (!m_ptr->csleep) return;
+	m_ptr->csleep = 0;
+	if (m_ptr->custom_lua_awoke) exec_lua(0, format("custom_monster_awoke(%d,%d,%d)", Ind, m_idx, m_ptr->custom_lua_awoke));
+#ifdef USE_SOUND_2010
+	droid_noise(m_idx, FALSE);
+#endif
+	msg_print_near_monster(m_idx, "wakes up.");
+	/* The health bar shows who sleeps */
+	update_health(m_idx);
+}
 /* How far a blaster shoots */
 int blaster_range(player_type *p_ptr, object_type *g_ptr) {
 	gun_type *gun = get_gun(g_ptr);
-	int range = gun->range ? gun->range : 9 + 3 * (gun->mult / 4 + p_ptr->xtra_might);
+	int range = gun->range ? gun->range : MAX_RANGE;
 
+	/* Not for those that spray */
+	if (range >= 15) range += 3 * p_ptr->xtra_might;
 	return(range > MAX_RANGE ? MAX_RANGE : range);
 }
 /* The usual armour of enemies on this level, to tell players how well they shoot */
@@ -7938,6 +7958,7 @@ void do_cmd_fire(int Ind, int dir) {
 					/* Experimental: Boomerangs can't be deflected - C. Blue */
 					if (!boomerang && (r_ptr->flags2 & RF2_REFLECTING) && magik(50)) {
 						if (visible) msg_format(Ind, "The %s was deflected.", o_name);
+						bolt_wakes_monster(Ind, c_ptr->m_idx);
 						if (!num_ricochet) { /* Gain ricochet (for bows and xbows, who don't have it natively) */
 							num_ricochet = 1;
 							hit_body = 1;
@@ -8249,6 +8270,8 @@ void do_cmd_fire(int Ind, int dir) {
 					break;
 #endif
 				}
+				/* Missed! That does not go unnoticed. */
+				else if (!boomerang) bolt_wakes_monster(Ind, c_ptr->m_idx);
 			}
 
 			/* server crashed further below when ny was 66, dir was 10 but then became 3, odd stuff.. */

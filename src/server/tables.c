@@ -3831,21 +3831,23 @@ byte mtech_lev[MAX_CLASS][16] = {
 
 /* All blasters */
 gun_type gun_info[] = {
-	/* sval, voltage, drain, rate of fire x10, range, handling, spread
+	/* sval, voltage, drain, rate of fire x10, range, handling, spread, voltage if legendary
 
 	   Handling is how hard the blaster is to aim at all, spread is how much each square of
 	   distance costs: see blaster_hit_chance(). Pistols are quick to aim, but useless far away.
 	   Sniper rifles are clumsy, but hardly care about distance. Fast blasters spread more.
-	   The voltages are also in c-init.c of the client. */
-	{1, 8, 1, 10, 0, 10, 30},	/* DL-18 Blaster Pistol */
-	{2, 8, 1, 11, 0, 10, 32},	/* RG-4D Blaster Pistol */
-	{4, 8, 1, 12, 0, 10, 33},	/* DH-17 Blaster Pistol */
-	{3, 8, 1, 15, 0, 10, 38},	/* SE-14C Blaster Pistol */
-	{5, 8, 1, 10, 0, 10, 30},	/* S-5 Blaster Pistol */
-	{6, 8, 1, 15, 0, 10, 38},	/* Defender Pistol */
-	{7, 12, 2, 9, 0, 10, 28},	/* DT-12 Heavy Pistol */
+	   Cheap blasters have less voltage: half of what the others have for the first ones, and
+	   as much as they do from level 24 on. Legendary ones on those models have the last number.
+	   The voltages of legendary blasters are also in c-init.c of the client. */
+	{1, 4, 1, 10, 15, 10, 30, 8},	/* DL-18 Blaster Pistol */
+	{2, 4, 1, 11, 15, 10, 32, 8},	/* RG-4D Blaster Pistol */
+	{4, 5, 1, 12, 15, 10, 33, 8},	/* DH-17 Blaster Pistol */
+	{3, 6, 1, 15, 15, 10, 38, 8},	/* SE-14C Blaster Pistol */
+	{5, 6, 1, 10, 15, 10, 30, 8},	/* S-5 Blaster Pistol */
+	{6, 6, 1, 15, 15, 10, 38, 8},	/* Defender Pistol */
+	{7, 10, 2, 9, 0, 10, 28, 12},	/* DT-12 Heavy Pistol */
 	{9, 12, 2, 13, 0, 10, 34},	/* Blurrg-1120 Pistol */
-	{8, 8, 1, 16, 0, 10, 39},	/* DC-17 Hand Blaster */
+	{8, 8, 1, 16, 15, 10, 39},	/* DC-17 Hand Blaster */
 	{10, 12, 2, 11, 0, 10, 32},	/* SE-44 Pistol */
 	{14, 12, 2, 12, 18, 10, 22},	/* X-8 Night Sniper */
 	{12, 12, 2, 12, 0, 10, 33},	/* Glie-44 Pistol */
@@ -3854,11 +3856,11 @@ gun_type gun_info[] = {
 	{15, 16, 3, 9, 0, 10, 28},	/* K-16 Bryar Pistol */
 	{16, 16, 3, 10, 0, 10, 30},	/* DT-29 Heavy Pistol */
 	{17, 16, 3, 9, 0, 10, 28},	/* DL-44 Heavy Pistol */
-	{20, 12, 1, 11, 0, 30, 21},	/* E-5 Blaster Rifle */
-	{21, 12, 2, 12, 0, 30, 22},	/* A280C Blaster Rifle */
-	{22, 12, 2, 10, 0, 30, 20},	/* E-11 Blaster Rifle */
-	{23, 8, 1, 14, 0, 30, 24},	/* EE-4 Carbine */
-	{24, 8, 1, 17, 0, 30, 27},	/* CR-2 Carbine */
+	{20, 7, 1, 11, 0, 30, 21, 12},	/* E-5 Blaster Rifle */
+	{21, 8, 2, 12, 0, 30, 22, 12},	/* A280C Blaster Rifle */
+	{22, 9, 2, 10, 0, 30, 20, 12},	/* E-11 Blaster Rifle */
+	{23, 7, 1, 14, 15, 30, 24, 8},	/* EE-4 Carbine */
+	{24, 8, 1, 17, 15, 30, 27},	/* CR-2 Carbine */
 	{25, 12, 2, 9, 0, 30, 19},	/* DC-15 Blaster Rifle */
 	{26, 12, 2, 13, 0, 30, 23},	/* A280 Blaster Rifle */
 	{27, 12, 2, 9, 0, 30, 19},	/* EL-16 Blaster Rifle */
@@ -3868,8 +3870,8 @@ gun_type gun_info[] = {
 	{30, 16, 3, 11, 0, 30, 21},	/* ST-W48 Blaster Rifle */
 	{32, 16, 3, 11, 18, 30, 17},	/* DC-15A Blaster Rifle */
 	{33, 20, 4, 9, 18, 30, 15},	/* EL-16HFE Blaster Rifle */
-	{40, 12, 2, 14, 0, 40, 31},	/* RT-97C Heavy Blaster */
-	{41, 16, 3, 9, 0, 40, 25},	/* T-21 Heavy Blaster */
+	{40, 10, 2, 14, 0, 40, 31, 12},	/* RT-97C Heavy Blaster */
+	{41, 15, 3, 9, 0, 40, 25, 16},	/* T-21 Heavy Blaster */
 	{42, 12, 2, 15, 0, 40, 32},	/* DLT-19 Heavy Blaster */
 	{43, 12, 2, 18, 0, 40, 36},	/* E-5C Heavy Blaster */
 	{44, 16, 3, 11, 0, 40, 27},	/* M-45 Repeating Blaster */
@@ -3878,19 +3880,19 @@ gun_type gun_info[] = {
 	{47, 16, 3, 17, 0, 40, 35},	/* FWMB-10 Repeating Blaster */
 	{48, 20, 4, 14, 0, 40, 31},	/* TL-50 Heavy Repeater */
 	{49, 20, 4, 16, 0, 40, 34},	/* FWMB-10K Repeating Blaster */
-	{60, 16, 3, 8, 18, 80, 7},	/* Cycler Rifle */
-	{61, 20, 4, 10, 18, 80, 8},	/* Valken-38X Sniper Rifle */
-	{62, 20, 4, 10, 18, 80, 8},	/* DLT-20A Sniper Rifle */
-	{63, 20, 4, 11, 18, 80, 8},	/* E-5S Sniper Rifle */
+	{60, 6, 3, 8, 18, 80, 7, 16},	/* Cycler Rifle */
+	{61, 16, 4, 10, 18, 80, 8, 20},	/* Valken-38X Sniper Rifle */
+	{62, 18, 4, 10, 18, 80, 8, 20},	/* DLT-20A Sniper Rifle */
+	{63, 19, 4, 11, 18, 80, 8, 20},	/* E-5S Sniper Rifle */
 	{64, 24, 5, 9, 18, 80, 8},	/* Relby-V10 Sniper Rifle */
 	{65, 24, 5, 12, 18, 80, 9},	/* A280-CFE Sniper Rifle */
 	{66, 28, 6, 10, 18, 80, 8},	/* DLT-19X Sniper Rifle */
 	{67, 28, 6, 10, 18, 80, 8},	/* IQA-11 Sniper Rifle */
 	{68, 32, 7, 10, 18, 80, 8},	/* DLT-19D Sniper Rifle */
 	{69, 36, 8, 8, 18, 80, 7},	/* NT-242 Sniper Rifle */
-	{80, 16, 3, 9, 7, 5, 14},	/* SX-21 Scatter Gun */
+	{80, 12, 3, 9, 7, 5, 14, 16},	/* SX-21 Scatter Gun */
 	{81, 20, 4, 8, 6, 5, 14},	/* CA-87 Shock Blaster */
-	{82, 20, 3, 8, 0, 40, 23},	/* Bowcaster */
+	{82, 18, 3, 8, 0, 40, 23, 20},	/* Bowcaster */
 	{83, 24, 10, 7, 18, 40, 22},	/* Smart Rocket Launcher */
 	{84, 24, 8, 8, 0, 10, 27},	/* DE-10 Disruptor Pistol */
 	{85, 32, 12, 8, 18, 30, 14},	/* DXR-6 Disruptor Rifle */
@@ -3901,7 +3903,7 @@ gun_type gun_info[] = {
 	{18, 16, 3, 13, 0, 10, 34},	/* LL-30 Blaster Pistol */
 	{19, 16, 3, 15, 0, 10, 38},	/* WESTAR-35 Blaster Pistol */
 	{50, 16, 3, 20, 0, 40, 39},	/* Z-6 Rotary Blaster Cannon */
-	{0, 8, 1, 10, 0, 10, 30}	/* end marker, also the fallback for anything unknown */
+	{0, 4, 1, 10, 15, 10, 30}	/* end marker, also the fallback for anything unknown */
 };
 
 /* All power packs, by sval */

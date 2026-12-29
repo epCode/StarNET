@@ -427,6 +427,7 @@ extern bool set_tim_invis(int Ind, int v);
 extern bool set_tim_infra(int Ind, int v);
 extern bool set_mindboost(int Ind, int p, int v);
 extern bool set_kinetic_shield(int Ind, int v);
+extern bool set_saber_guard(int Ind, int v);
 #ifdef ENABLE_OCCULT
 extern bool set_savingthrow(int Ind, int v);
 extern bool set_spirit_shield(int Ind, int power, int v);
@@ -518,7 +519,7 @@ extern bool fire_cloud(int Ind, int typ, int dir, int dam, int rad, int time, in
 extern bool fire_wave(int Ind, int typ, int dir, int dam, int rad, int time, int interval, s32b eff, char *attacker);
 extern bool fire_bolt(int Ind, int typ, int dir, int dam, char *attacker);
 extern bool fire_beam(int Ind, int typ, int dir, int dam, char *attacker);
-extern bool throw_saber(int Ind, int dir, int dam, char *attacker);
+extern bool throw_saber(int Ind, int dir, int range, char *attacker);
 extern bool fire_bolt_or_beam(int Ind, int prob, int typ, int dir, int dam, char *attacker);
 extern bool fire_grid_bolt(int Ind, int typ, int dir, int dam, char *attacker);
 extern bool fire_grid_beam(int Ind, int typ, int dir, int dam, char *attacker);

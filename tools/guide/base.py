@@ -15,7 +15,7 @@ def wr(f, s): (ROOT / f).write_text(s, encoding='latin1')
 # gun_info[] of the game: sval -> voltage, drain, rate, range, handling, spread
 _src = rd('src/server/tables.c')
 _src = _src[_src.index('gun_type gun_info[] = {'):]
-GUN = {int(r[0]): list(map(int, r[1:])) for r in re.findall(r'^\t\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\}', _src[:_src.index('\n};')], re.M)}
+GUN = {int(r[0]): list(map(int, r[1:])) for r in re.findall(r'^\t\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+), (\d+)(?:, \d+)?\}', _src[:_src.index('\n};')], re.M)}
 def parse(f):
     out=[];cur=None
     for l in rd(f).split('\n'):
@@ -198,7 +198,7 @@ ch('6','Weapons')
 sub('6.1','Blasters')
 p("A blaster needs a power pack. Both are worn ('w'). Fire with 'f'. Everybody can use a blaster, and every blaster hurts, no matter who fires it. But hitting something is hard, and gets harder with every square between you and the enemy. The skill Marksmanship and the skill Pistols or Rifles make you hit, and so does every +1 to hit. That is what to look for first. A fast blaster is great, too, but only for somebody who hits.")
 p("There are only two kinds: pistols and rifles. Whatever is not a pistol is a rifle, from the carbine to the rocket launcher. Some rifles are special. Those marked 'heavy' slow you down until you are good with rifles. Those marked 'scope' are clumsy, but hardly care about distance, do twice the damage to somebody who sleeps, and half of it to somebody next to you. Bowcasters take a lot of strength to load.")
-p("The blaster multiplies the damage of the pack, and big weapons drain more charges per shot.")
+p("The blaster multiplies the damage of the pack, and big weapons drain more charges per shot. Cheap blasters are weak: the first ones have half the multiplier of later ones, or less. A legendary blaster is never weak, even if it is built on a cheap model.")
 p("An ordinary blaster can be upgraded to +6 and no further. Only excellent ones, those with a name like 'of Accuracy', can get better than that.")
 p("The table shows the dungeon level where a blaster starts to show up, the damage multiplier, hit and damage bonus, the charges for one shot, and the rate of fire. The rate of fire multiplies the shots per turn that you have from training: 3 shots per turn with a x1.5 gun make 4.5. Handling is how hard it is to aim at all, spread is how much accuracy each square of distance costs. With both, less is better. 'Accuracy' further down in this chapter tells you more. Press 'I' to inspect a blaster and see how often you would hit with it.")
 K=parse('lib/game/k_info.txt')
