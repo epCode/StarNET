@@ -525,8 +525,8 @@ def blasters():
 
 
 def accuracy():
-    """how often three people hit from different distances, worked out like
-    blaster_aim() and blaster_hit_chance() in cmd2.c do it"""
+    """how often a human Gunslinger with 18/20 dexterity hits from different distances,
+    worked out like blaster_hit_chance() in cmd2.c does it"""
     source = read("src/common/defines.h")
 
     def number(name):
@@ -534,21 +534,28 @@ def accuracy():
     plus, skill, marks = number("BLASTER_AIM_PLUS"), number("BLASTER_AIM_GUN_SKILL"), number("BLASTER_AIM_MARKSMAN")
     low, high = number("BLASTER_MIN_HIT"), number("BLASTER_MAX_HIT")
     calm_gun, calm_marks = number("BLASTER_STEADY_GUN"), number("BLASTER_STEADY_MARKSMAN")
+    full = number("BLASTER_GEAR_FULL")
     guns = (("DL-44 (pistol)", 17), ("E-11 (rifle)", 22), ("DLT-19 (heavy)", 42), ("DLT-20A (sniper)", 62))
     people = (("Level 1, no training", 1, 0, 0, 0),
-              ("Level 25, both skills at 25, +10 to hit", 25, 25, 25, 10),
-              ("Level 50, both skills at 50, +10 to hit", 50, 50, 50, 10),
-              ("Level 50, both skills at 50, +60 to hit", 50, 50, 50, 60))
+              ("Level 25, both skills at 25", 25, 25, 25, 0),
+              ("Level 25, both skills at 25, equipment +20", 25, 25, 25, 20),
+              ("Level 50, both skills at 50", 50, 50, 50, 0),
+              ("Level 50, both skills at 50, equipment +30", 50, 50, 50, 30),
+              ("Level 50, both skills at 50, equipment +%d" % full, 50, 50, 50, full))
     squares = (1, 3, 6, 10, 15)
     out = []
     for who, level, gun_skill, marksmanship, hits in people:
-        aim = 60 + skill * gun_skill // 50 + marks * marksmanship // 50 + plus * hits
+        aim = 84 + plus * 7 + skill * gun_skill // 50 + marks * marksmanship // 50 + plus * hits
         left = 100 - calm_gun * gun_skill // 50 - calm_marks * marksmanship // 50
         armour = 12 + level * 17 // 10
         out += ["# " + who, "", "|= Squares away | " + " | ".join(map(str, squares))]
         for name, sval in guns:
             gun = blasters()[sval]
-            chances = [aim * 100 // (aim + (gun["handling"] + gun["spread"] * far) * left // 100 + armour // 2) for far in squares]
+            chances = []
+            for far in squares:
+                chance = aim * 1000 // (aim + (gun["handling"] + gun["spread"] * far) * left // 100 + armour // 2)
+                chance += (1000 - chance) * min(hits, full) * (100 - left) // (full * (calm_gun + calm_marks))
+                chances.append((chance + 5) // 10)
             out.append("| %s | " % name + " | ".join("%d%%" % min(high, max(low, c)) for c in chances))
         out.append("")
     return out

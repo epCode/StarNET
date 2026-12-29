@@ -4640,12 +4640,12 @@ static void display_ammo_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f1,
 static void display_shooter_accuracy(int Ind, FILE *fff) {
 	player_type *p_ptr = Players[Ind];
 	object_type *b_ptr = &p_ptr->inventory[INVEN_BOW];
-	int i, aim = blaster_aim(p_ptr, b_ptr, &p_ptr->inventory[INVEN_AMMO]), range = blaster_range(p_ptr, b_ptr);
+	int i, range = blaster_range(p_ptr, b_ptr);
 	static const int dist[] = {1, 3, 6, 10, 14, 18, 0};
 
 	fprintf(fff, "\377sYour chance to hit an enemy of your level, by squares of distance:\n   ");
 	for (i = 0; dist[i] && dist[i] <= range; i++) {
-		int chance = blaster_hit_chance(p_ptr, b_ptr, aim, dist[i], blaster_typical_ac(p_ptr->lev), TRUE, FALSE);
+		int chance = blaster_hit_chance(p_ptr, b_ptr, &p_ptr->inventory[INVEN_AMMO], dist[i], blaster_typical_ac(p_ptr->lev), TRUE, FALSE);
 
 		fprintf(fff, "%s%d: \377%c%d%%\377s", i ? ", " : " ", dist[i],
 		    chance >= 60 ? 'G' : (chance >= 30 ? 'y' : 'o'), chance);

@@ -92,17 +92,20 @@ A key that shoots the nearest enemy is on F1. If you make your own, the keys are
 ## Accuracy
 
 Accuracy is what matters most about a blaster. Blasters do a lot of damage, but far away
-most bolts miss, and a fast blaster only misses faster. With training and good gear you
-hit from everywhere.
+most bolts miss, and a fast blaster only misses faster. Levels and training bring you up to
+about 89% from ten squares away. The rest of the way, up to 100%, is good equipment.
 
 These help you, from the most to the least:
 
 * Skill, and it helps twice. 1 point in Blaster Pistols, Blaster Rifles, Heavy Blasters or
   Sniper Rifles is worth as much as +1.5 to hit with that kind, and 1 point in Marksmanship
   as much as +1 with all of them. Both also take away what handling and distance cost, up to
-  nine tenths with 50 points in each. A master hits from everywhere. Without training you
-  still get a little better with each level.
-* Every +1 to hit on the blaster, the pack, your cuffs, gloves and other gear.
+  nine tenths with 50 points in each. Without training you still get a little better with
+  each level.
+* Equipment: every +1 to hit on the blaster, the pack, your cuffs, gloves and other gear. It
+  helps you to aim, and then it turns a part of your misses into hits. If both skills are
+  at 50, +30 in all takes away half of the misses, and with +60 every bolt is on target,
+  though some enemies can still block or reflect it. With less training it does less.
 * Dexterity, your class and your species.
 * An enemy who sleeps: you aim twice as well.
 
@@ -111,7 +114,8 @@ These are against you:
 * Distance, more than anything else. Get close, or get good.
 * The armour of the enemy.
 * An enemy whom you cannot see: you aim half as well. Blind: a quarter.
-* A shield on your arm costs at least 10 to hit, and then a third of your aim.
+* A shield on your arm costs at least 10 to hit, and then a third of your aim and of what
+  your equipment does.
 
 Each blaster has two numbers for this, press I to see them. Lower is better.
 
@@ -122,16 +126,18 @@ Each blaster has two numbers for this, press I to see them. Lower is better.
   the big rifles that shoot 18 squares are better than others of their kind. The Scatter
   Gun and the CA-87 hardly need to be aimed, but do not reach far.
 
-Your chance is aim / (aim + trouble + half the armour). Trouble is handling + spread x
+At first your chance is aim / (aim + trouble + half the armour). Trouble is handling + spread x
 squares. Each point in the skill of the blaster takes away 1.08% of the trouble, and each
 point in Marksmanship 0.72%. Aim is 4 for
 each +1 to hit, 6 for a point in the skill of the blaster, 4 for a point in Marksmanship,
-and 20 to 110 for your class and species. It is never less than 5% and never more than
-95%. The character sheet (C) shows your chance from 6 squares away, and I shows it for
+and 20 to 110 for your class and species. Then each +1 to hit from equipment takes away 1/60
+of your misses if you are fully trained, and less if you are not. It is never less than 5%.
+The character sheet (C) shows your chance from 6 squares away, and I shows it for
 every distance.
 
-Some examples against an enemy of your own level. The bonus to hit is everything together:
-blaster, pack, gear and dexterity.
+Some examples for a human Gunslinger with 18/20 dexterity, against an enemy of the same
+level. Most other classes hit a little less. 'Equipment' is the blaster, the pack and the
+gear together.
 
 {{accuracy}}
 

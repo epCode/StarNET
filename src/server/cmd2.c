@@ -6737,30 +6737,46 @@ int gun_skill(int sval) {
 	if (sval <= SV_GUN_HEAVY_END || sval == SV_GUN_BOWCASTER || sval == SV_P_HBOWCASTER || sval == SV_P_RBOWCASTER || sval == SV_GUN_ROCKET) return(SKILL_HEAVY);
 	return(SKILL_SNIPER);
 }
-/* How well a player aims this blaster with this power pack. Training counts most
-   (see calc_boni()), then the hit bonuses of the blaster, the pack and the gear. */
-int blaster_aim(player_type *p_ptr, object_type *g_ptr, object_type *o_ptr) {
-	int aim, plus = p_ptr->to_h + p_ptr->to_h_ranged * (p_ptr->ranged_precision ? 2 : 1) + g_ptr->to_h;
-
-	if (o_ptr && o_ptr->k_idx) plus += o_ptr->to_h;
-	aim = p_ptr->skill_thb + plus * BLASTER_AIM_PLUS;
-	/* A shield is in the way */
-	if (p_ptr->awkward_shoot) aim = (aim * 2) / 3;
-	if (p_ptr->blind) aim /= 4;
-	return(aim < 10 ? 10 : aim);
-}
-/* The chance to hit in percent. Aim competes with the handling of the weapon,
-   the distance and the armour of the target. Training also takes away most of what
-   handling and distance cost. */
-int blaster_hit_chance(player_type *p_ptr, object_type *g_ptr, int aim, int dis, int ac, bool visible, bool still) {
+/* The chance to hit in percent, with this blaster and this power pack (or NULL).
+   - Aim comes from training most of all (see calc_boni()), and from dexterity and equipment.
+   - It competes with the handling of the weapon, the distance and the armour of the target.
+     Training also takes away most of what handling and distance cost.
+   - Whatever would still miss then, equipment turns into hits: all of it at BLASTER_GEAR_FULL,
+     but only as far as the player is trained. */
+int blaster_hit_chance(player_type *p_ptr, object_type *g_ptr, object_type *o_ptr, int dis, int ac, bool visible, bool still) {
 	gun_type *gun = get_gun(g_ptr);
-	int chance, trouble = ((gun->handling + gun->spread * dis) * (100 - p_ptr->blaster_steady)) / 100;
+	int chance, aim, trouble, gear = p_ptr->to_h + g_ptr->to_h;
 
-	if (!visible) aim = (aim + 1) / 2;
+	if (o_ptr && o_ptr->k_idx) gear += o_ptr->to_h;
+	aim = p_ptr->skill_thb + (gear + p_ptr->to_h_ranged * (p_ptr->ranged_precision ? 2 : 1)) * BLASTER_AIM_PLUS;
+	if (gear < 0) gear = 0;
+	if (gear > BLASTER_GEAR_FULL) gear = BLASTER_GEAR_FULL;
+
+	/* A shield is in the way */
+	if (p_ptr->awkward_shoot) {
+		aim = (aim * 2) / 3;
+		gear = (gear * 2) / 3;
+	}
+	if (p_ptr->blind) {
+		aim /= 4;
+		gear /= 4;
+	}
+	if (!visible) {
+		aim /= 2;
+		gear /= 2;
+	}
+	if (aim < 10) aim = 10;
 	/* Somebody who sleeps does not move */
 	if (still) aim *= 2;
-	if (ac < 0) ac = 0;
-	chance = (aim * 100) / (aim + trouble + ac / 2);
+
+	trouble = ((gun->handling + gun->spread * dis) * (100 - p_ptr->blaster_steady)) / 100;
+	if (ac > 0) trouble += ac / 2;
+
+	/* In tenths of a percent */
+	chance = (aim * 1000) / (aim + trouble);
+	chance += ((1000 - chance) * gear * p_ptr->blaster_steady) / (BLASTER_GEAR_FULL * (BLASTER_STEADY_GUN + BLASTER_STEADY_MARKSMAN));
+	chance = (chance + 5) / 10;
+
 	if (chance < BLASTER_MIN_HIT) return(BLASTER_MIN_HIT);
 	if (chance > BLASTER_MAX_HIT) return(BLASTER_MAX_HIT);
 	return(chance);
@@ -7043,7 +7059,7 @@ void do_cmd_fire(int Ind, int dir) {
 
 	if (!boomerang) {
 		/* Actually "fire" the object */
-		chance = blaster_aim(p_ptr, j_ptr, o_ptr);
+		chance = 0; /* not used, see blaster_hit_chance() */
 
 		//tmul = j_ptr->sval % 10;
 		tmul = get_shooter_mult(j_ptr);
@@ -7627,7 +7643,7 @@ void do_cmd_fire(int Ind, int dir) {
 						/* Did we hit it (penalize range) */
 #ifndef PVP_AC_REDUCTION
 						if (((boomerang ? test_hit_fire(chance - cur_dis, q_ptr->ac + q_ptr->to_a, visible)
-						    : magik(blaster_hit_chance(p_ptr, j_ptr, chance, cur_dis, q_ptr->ac + q_ptr->to_a, visible, FALSE)))
+						    : magik(blaster_hit_chance(p_ptr, j_ptr, o_ptr, cur_dis, q_ptr->ac + q_ptr->to_a, visible, FALSE)))
 						    || (p_ptr->ranged_precision && visible))
 						    && (!q_ptr->shadow_running || !rand_int(3))) {
 #else
@@ -7635,7 +7651,7 @@ void do_cmd_fire(int Ind, int dir) {
 						int target_ac = (q_ptr->ac + q_ptr->to_a > AC_CAP) ? AC_CAP : q_ptr->ac + q_ptr->to_a;
 
 						if (((boomerang ? test_hit_fire(chance - cur_dis, target_ac, visible)
-						    : magik(blaster_hit_chance(p_ptr, j_ptr, chance, cur_dis, target_ac, visible, FALSE)))
+						    : magik(blaster_hit_chance(p_ptr, j_ptr, o_ptr, cur_dis, target_ac, visible, FALSE)))
 						    || (p_ptr->ranged_precision && visible))
 						    && (!q_ptr->shadow_running || !rand_int(3))) {
 #endif
@@ -7893,7 +7909,7 @@ void do_cmd_fire(int Ind, int dir) {
 
 				/* Did we hit it (penalize range) */
 				if ((boomerang ? test_hit_fire(chance - cur_dis, m_ptr->ac, visible)
-				    : magik(blaster_hit_chance(p_ptr, j_ptr, chance, cur_dis, m_ptr->ac, visible, m_ptr->csleep != 0)))
+				    : magik(blaster_hit_chance(p_ptr, j_ptr, o_ptr, cur_dis, m_ptr->ac, visible, m_ptr->csleep != 0)))
 				    || (p_ptr->ranged_precision && visible)) {
 					bool fear = FALSE;
 					char m_name[MNAME_LEN];

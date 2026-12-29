@@ -2387,18 +2387,20 @@
 #define BREAK_GLYPH	350		/* Rune of protection resistance */
 #define BTH_PLUS_ADJ	3		/* Adjust BTH per plus-to-hit */
 
-/* Blasters: see blaster_aim() and blaster_hit_chance() */
+/* Blasters: see blaster_hit_chance(). Training alone brings a master to about 89% from ten
+   squares away, and equipment does the rest. */
 #define BLASTER_AIM_PLUS	4	/* Aim for each plus-to-hit of the blaster, the pack, your gear and your dexterity */
 #define BLASTER_AIM_GUN_SKILL	300	/* Aim from 50 points in Pistols, Rifles, Heavy Blasters or Sniper Rifles */
 #define BLASTER_AIM_MARKSMAN	200	/* Aim from 50 points in Marksmanship */
 #define BLASTER_STEADY_GUN	54	/* Percentage of handling and spread that 50 points in the skill of the blaster take away... */
 #define BLASTER_STEADY_MARKSMAN	36	/* ...and 50 points in Marksmanship. Masters hardly care about distance. */
+#define BLASTER_GEAR_FULL	60	/* With this much to-hit from equipment a master never misses. Less takes away a part of the misses. */
 #define BLASTER_VOLT_BONUS	2	/* Voltage (damage multiplier) from 'extra might' */
 #define BLASTER_GEAR_DAM	4	/* One n-th of the damage bonus of cuffs, gloves etc. is added to each bolt */
 #define BLASTER_MAX_PLUS	6	/* Ordinary blasters cannot be upgraded beyond this. Excellent and special ones can. */
 #define BLASTER_SHEET_DIST	6	/* The character sheet shows your chance to hit from this far away */
 #define BLASTER_MIN_HIT		5	/* The worst and the best chance to hit, in percent */
-#define BLASTER_MAX_HIT		95
+#define BLASTER_MAX_HIT		100
 #define ordinary_blaster(o_ptr)	((o_ptr)->tval == TV_BOW && !(o_ptr)->name1 && !(o_ptr)->name2 && !(o_ptr)->name2b)
 #define MON_MULT_ADJ	8		/* High value slows multiplication */
 #define MON_SUMMON_ADJ	2		/* Adjust level of summoned creatures */
