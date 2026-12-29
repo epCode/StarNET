@@ -7002,7 +7002,7 @@ void do_cmd_fire(int Ind, int dir) {
 	object_flags(o_ptr, &f1a, &fx, &fx, &fx, &fx, &fx, &esp);
 
 	/* Use the proper number of shots */
-	if (!(thits = p_ptr->num_fire)) return; //div/0 check
+	if (!(thits = p_ptr->shots10)) return; //div/0 check -- note: in tenths
 
 	if (!boomerang) {
 		/* Actually "fire" the object */
@@ -7080,12 +7080,12 @@ void do_cmd_fire(int Ind, int dir) {
 	   (Paranoid todo: account for stationary targetting, could potentially be exploited if insane) */
 	if (p_ptr->tsc_lasttarget != p_ptr->target_who
 	    /* leeway - don't apply it to already pretty slow attackers */
-	    && p_ptr->num_fire > 2) {
+	    && p_ptr->shots10 > 20) {
 		/* we switched to a new target? */
 		if (p_ptr->tsc_lasttarget) { //todo: maybe allow 'double shot' technique to sometimes bypass switching cost?
 			p_ptr->tsc_lasttarget = p_ptr->target_who;
 			/* skip a shot worth of energy, for setting aim to our new target */
-			p_ptr->energy -= level_speed(&p_ptr->wpos) / thits;
+			p_ptr->energy -= (level_speed(&p_ptr->wpos) * 10) / thits;
 		} else
 			/* we actually just began ranged combat, attacking our very first target - we're already prepared. */
 			p_ptr->tsc_lasttarget = p_ptr->target_who;
@@ -7097,7 +7097,7 @@ void do_cmd_fire(int Ind, int dir) {
 	/* boomerang is harder to intercept since it can just be swung as weapon :> - C. Blue */
 	if (boomerang) {
 		if (interfere(Ind, 25)) {
-			p_ptr->energy -= level_speed(&p_ptr->wpos) / thits;
+			p_ptr->energy -= (level_speed(&p_ptr->wpos) * 10) / thits;
 #ifdef INTERFERE_KEEPS_FTK
 			if (p_ptr->shooty_till_kill) {
 				p_ptr->shooting_till_kill = TRUE;
@@ -7118,7 +7118,7 @@ void do_cmd_fire(int Ind, int dir) {
 				p_ptr->energy -= level_speed(&p_ptr->wpos) / 2;
 			else
 				/* Take a (partial) turn */
-				p_ptr->energy -= (level_speed(&p_ptr->wpos) /
+				p_ptr->energy -= ((level_speed(&p_ptr->wpos) * 10) /
 				    (thits * (p_ptr->ranged_double && p_ptr->cst >= 1 ? 2 : 1)));
 
 #ifdef INTERFERE_KEEPS_FTK
@@ -7199,11 +7199,11 @@ void do_cmd_fire(int Ind, int dir) {
 
 		/* prevent possible exploit (fire 4 rounds with a 5bpr shooter, then switch to 2bpr shooter)
 		   although hardly someone will use that =-p */
-		if (p_ptr->ranged_double_used >= thits) p_ptr->ranged_double_used = 0;
+		if (p_ptr->ranged_double_used >= (thits + 9) / 10) p_ptr->ranged_double_used = 0;
 
 		if (!p_ptr->ranged_double_used) {
 			if (!rand_int(5)) use_stamina(p_ptr, 1); /* artificially: slow drain */
-			p_ptr->ranged_double_used = thits;
+			p_ptr->ranged_double_used = (thits + 9) / 10;
 		}
 		p_ptr->ranged_double_used--;
 	}
@@ -7213,7 +7213,7 @@ void do_cmd_fire(int Ind, int dir) {
 		p_ptr->energy -= level_speed(&p_ptr->wpos) / 2;
 	else
 		/* Take a (partial) turn */
-		p_ptr->energy -= (level_speed(&p_ptr->wpos) / thits);
+		p_ptr->energy -= ((level_speed(&p_ptr->wpos) * 10) / thits);
 
 	/* if we intended to shoot till kill, then we did succeed now,
 	   passed all tests that might return() instead, and ARE shooting
@@ -7263,7 +7263,7 @@ void do_cmd_fire(int Ind, int dir) {
 
 	/* Adjust VAMPIRIC draining to shooting speed, since
 	   do_cmd_fire only handles ONE shot :/ */
-	drain_left /= thits;
+	drain_left = (drain_left * 10) / thits;
 
 	/* Hack -- suppress messages */
 	if (p_ptr->taciturn_messages) suppress_message = TRUE;
@@ -7376,7 +7376,7 @@ void do_cmd_fire(int Ind, int dir) {
 
 #ifdef USE_SOUND_2010
 	if (p_ptr->cut_sfx_attack) {
-		sfx = (extract_energy[p_ptr->pspeed] / 10) * p_ptr->num_fire;
+		sfx = ((extract_energy[p_ptr->pspeed] / 10) * p_ptr->shots10) / 10;
 		if (sfx) {
 			p_ptr->count_cut_sfx_attack += 10000 / sfx;
 			if (p_ptr->count_cut_sfx_attack >= 200) { /* 5 attacks per turn */

@@ -5723,7 +5723,7 @@ int Receive_skills(void) {
 	p_ptr->skill_dis = tmp[6];
 	p_ptr->skill_dev = tmp[7];
 	p_ptr->num_blow = tmp[8] & 0x1F; p_ptr->extra_blows = (tmp[8] & 0xE0) >> 5;
-	p_ptr->num_fire = tmp[9];
+	p_ptr->shots10 = tmp[9]; /* in tenths */
 	p_ptr->num_spell = tmp[10];
 	if (is_atleast(&server_version, 4, 7, 3, 1, 0, 0)) {
 		p_ptr->see_infra = tmp[11] & 0x3F;

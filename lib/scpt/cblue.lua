@@ -275,7 +275,7 @@ function status(name)
     end
     msg_print(Ind, line1..linetab.."  \255sIdle:   "..players(p).turns_idle)
 
-    msg_print(Ind, "BpR: "..players(p).num_blow.."   SpR: "..players(p).num_fire.."   CpR: "..players(p).num_spell.."   Au : "..players(p).au.."   Bank:  "..players(p).balance)
+    msg_print(Ind, "BpR: "..players(p).num_blow.."   SpR: "..(players(p).shots10 / 10).."   CpR: "..players(p).num_spell.."   Au : "..players(p).au.."   Bank:  "..players(p).balance)
 
     if players(p).lev < 100 then
 	if players(p).exp == players(p).max_exp then

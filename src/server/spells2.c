@@ -2253,16 +2253,16 @@ bool detect_creatures_xxx(int Ind, u32b match_flag) {
 		desc_monsters = "good";
 		break;
 	case RF3_DEMON:
-		desc_monsters = "demons";
+		desc_monsters = "Imperials";
 		break;
 	case RF3_UNDEAD:
-		desc_monsters = "the droids";
+		desc_monsters = "droids";
 		break;
 	case RF3_ORC:
-		desc_monsters = "orcs";
+		desc_monsters = "Tuskens";
 		break;
 	case RF3_DRAGON:
-		desc_monsters = "dragonkind";
+		desc_monsters = "krayt dragons";
 		break;
 	case RF3_ANIMAL:
 		desc_monsters = "animals";

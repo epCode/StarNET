@@ -5701,11 +5701,7 @@ void calc_boni(int Ind) {
 
 			p_ptr->to_h_ranged += sk / 20;
 			if (archery != SKILL_BOOMERANG) {
-				int shots = get_gun(o_ptr)->shots;
-
 				p_ptr->skill_thb += sk / 10;
-				p_ptr->num_fire += shots;
-				csheet_boni[14].shot += shots;
 			}
 
 			switch (archery) {
@@ -7671,6 +7667,13 @@ void calc_boni(int Ind) {
 	if ((p_ptr->prace == RACE_VAMPIRE && p_ptr->body_monster == RI_VAMPIRIC_MIST) ||
 	    never_blow_ranged)
 		p_ptr->num_fire = 0;
+
+	/* Some blasters fire faster than others: their rate of fire multiplies your shots.
+	   No shot can take more than two turns to load (see limit_energy()). */
+	p_ptr->shots10 = p_ptr->num_fire * 10;
+	o_ptr = &p_ptr->inventory[INVEN_BOW];
+	if (o_ptr->k_idx && o_ptr->tval == TV_BOW) p_ptr->shots10 = p_ptr->num_fire * get_gun(o_ptr)->rate;
+	if (p_ptr->num_fire && p_ptr->shots10 < 6) p_ptr->shots10 = 6;
 
 	/* hack: remember temporary +EA to colourise 'BpR' display accordingly */
 	p_ptr->extra_blows = extra_blows_tmp;

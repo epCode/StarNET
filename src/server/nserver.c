@@ -10571,7 +10571,7 @@ int Send_skills(int Ind) {
 	/* Number of blows */
 	if (is_older_than(&p_ptr->version, 4, 7, 3, 1, 0, 0)) skills[8] = p_ptr->num_blow;
 	else skills[8] = p_ptr->num_blow | (p_ptr->extra_blows << 5); //hack: allowing for up to 31 total BpR and up to 7 temp-EA
-	skills[9] = p_ptr->num_fire;
+	skills[9] = p_ptr->shots10; /* in tenths */
 	skills[10] = p_ptr->num_spell;
 
 	/* Infravision */
@@ -11763,7 +11763,7 @@ static int Receive_fire(int ind) {
 		player = GetInd[connp->id];
 		use_esp_link(&player, LINKF_OBJ);
 		p_ptr = Players[player];
-		if (!p_ptr->num_fire) return(1); //prevent div/0 in energy check below
+		if (!p_ptr->shots10) return(1); //prevent div/0 in energy check below
 	}
 
 	//if ((n = Packet_scanf(&connp->r, "%c%c%hd", &ch, &dir, &item)) <= 0)
@@ -11773,7 +11773,7 @@ static int Receive_fire(int ind) {
 	}
 
 	/* Avoid div/0 */
-	if (!p_ptr->num_fire) return(1);
+	if (!p_ptr->shots10) return(1);
 
 	/* Check confusion */
 	if (p_ptr->confused) {
@@ -11790,19 +11790,19 @@ static int Receive_fire(int ind) {
 	   (Paranoid todo: account for stationary targetting, could potentially be exploited if insane) */
 	if (p_ptr->tsc_lasttarget != p_ptr->target_who
 	    /* leeway - don't apply it to already pretty slow attackers */
-	    && p_ptr->num_fire > 2) {
+	    && p_ptr->shots10 > 20) {
 		/* we switched to a new target? */
 		if (p_ptr->tsc_lasttarget) //todo: maybe allow 'double shot' technique to sometimes bypass switching cost?
 			/* require twice as much energy as for a shot, for setting aim to our new target first */
-			energy = level_speed(&p_ptr->wpos) / p_ptr->num_fire * 2;
+			energy = (level_speed(&p_ptr->wpos) * 10) / p_ptr->shots10 * 2;
 		else
 			/* normal energy requirements */
-			energy = level_speed(&p_ptr->wpos) / p_ptr->num_fire;
+			energy = (level_speed(&p_ptr->wpos) * 10) / p_ptr->shots10;
 	} else
 		/* normal energy requirements */
-		energy = level_speed(&p_ptr->wpos) / p_ptr->num_fire;
+		energy = (level_speed(&p_ptr->wpos) * 10) / p_ptr->shots10;
 #else
-	energy = level_speed(&p_ptr->wpos) / p_ptr->num_fire;
+	energy = (level_speed(&p_ptr->wpos) * 10) / p_ptr->shots10;
 #endif
 
 	if (p_ptr && p_ptr->energy >= energy) {

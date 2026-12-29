@@ -2799,7 +2799,7 @@ struct gun_type {
 	byte sval;
 	byte mult;		/* Damage multiplier: this is the voltage */
 	byte drain;		/* Charges used up per shot */
-	byte shots;		/* Extra shots per turn */
+	byte rate;		/* Rate of fire x10: your trained shots per turn are multiplied by this */
 	byte range;		/* Range, or 0 for the usual one */
 };
 
@@ -3984,7 +3984,8 @@ struct player_type {
 #endif
 
 	s16b num_blow;			/* Number of blows */
-	s16b num_fire;			/* Number of shots */
+	s16b num_fire;			/* Number of shots, from training and equipment */
+	s16b shots10;			/* What you really get with your blaster: num_fire x its rate of fire. In tenths. */
 	s16b num_spell;			/* Number of spells */
 
 	byte tval_xtra;			/* Correct xtra tval */

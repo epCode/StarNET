@@ -3749,7 +3749,7 @@ void display_player(int hist) {
 			c_put_str(p_ptr->extra_blows ? TERM_L_BLUE : TERM_L_GREEN, format("%d", p_ptr->num_blow), y_row3, 69);
 
 			put_str("Shots/Round:", y_row3 + 1, 55);
-			c_put_str(TERM_L_GREEN, format("%d", p_ptr->num_fire), y_row3 + 1, 69);
+			c_put_str(TERM_L_GREEN, format("%d.%d", p_ptr->shots10 / 10, p_ptr->shots10 % 10), y_row3 + 1, 69);
 #if 0
 			put_str("Powers/Round:", y_row3 + 2, 55);
 			c_put_str(TERM_L_GREEN, format("%d", p_ptr->num_spell), y_row3 + 2, 69);
