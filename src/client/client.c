@@ -719,7 +719,10 @@ bool write_mangrc(bool creds_only, bool update_creds, bool audiopacks_only) {
 #ifdef USE_SOUND_2010
 				if (!creds_only) {
 					/* hack: disable one-time hint */
-					if (!strncmp(buf, "sound", 5) && strncmp(buf, "soundpackFolder", 15) && sound_hint) fputs("hintSound\n", config2);
+					if (!strncmp(buf, "sound", 5) && strncmp(buf, "soundpackFolder", 15) && sound_hint) {
+						fputs("hintSound\n", config2);
+						sound_hint = FALSE;
+					}
 				}
 #endif
 			}
@@ -781,7 +784,12 @@ bool write_mangrc(bool creds_only, bool update_creds, bool audiopacks_only) {
 			//}
 
 			fclose(config);
-			fclose(config2);
+			/* Keep the old file if the new one is incomplete, eg because the disk is full */
+			i = ferror(config2);
+			if (fclose(config2) || i) {
+				remove(config_name2);
+				return(FALSE);
+			}
 
 			/* replace old by new */
 			remove(mangrc_filename);
@@ -912,6 +920,8 @@ bool write_mangrc(bool creds_only, bool update_creds, bool audiopacks_only) {
 
 			/* rename temporary file to new ".starnetrc" */
 			rename(config_name2, mangrc_filename);
+
+			return(TRUE); //success
 		}
 
 	/* shouldn't really happen, but Matfil had a weird bug where only 'hintBigMap' is left in his .starnetrc as the only line, so maybe: */
@@ -988,7 +998,12 @@ bool write_mangrc_colourmap(void) {
 			}
 
 			fclose(config);
-			fclose(config2);
+			/* Keep the old file if the new one is incomplete, eg because the disk is full */
+			i = ferror(config2);
+			if (fclose(config2) || i) {
+				remove(config_name2);
+				return(FALSE);
+			}
 
 			/* replace old by new */
 			remove(mangrc_filename);

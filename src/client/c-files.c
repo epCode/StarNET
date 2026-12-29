@@ -755,6 +755,9 @@ static void key_autoconvert(char *tmp, byte fmt) {
 }
 
 
+/* Are we reading the macro file of the character itself? */
+static bool macro_file_own = FALSE;
+
 /*
  * Parse a sub-file of the "extra info" (format shown below)
  *
@@ -1123,6 +1126,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 		if (macro_trigger_exclusive[0] && strcmp(macro_trigger_exclusive, tmp)) return(0);
 
 		macro_add(tmp, macro__buf, FALSE, FALSE);
+		if (!macro_file_own) macro_note_default(tmp);
 		return(0);
 
 	/* Process "H:<str>" -- create hybrid macro */
@@ -1134,6 +1138,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 		if (macro_trigger_exclusive[0] && strcmp(macro_trigger_exclusive, tmp)) return(0);
 
 		macro_add(tmp, macro__buf, FALSE, TRUE);
+		if (!macro_file_own) macro_note_default(tmp);
 		return(0);
 
 	/* Process "C:<str>" -- create command macro */
@@ -1145,6 +1150,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 		if (macro_trigger_exclusive[0] && strcmp(macro_trigger_exclusive, tmp)) return(0);
 
 		macro_add(tmp, macro__buf, TRUE, FALSE);
+		if (!macro_file_own) macro_note_default(tmp);
 		return(0);
 
 	/* Process "D:<str>" -- delete a macro */
@@ -1178,6 +1184,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 			    streq(option_info[i].o_text, buf + 2)) {
 				(*option_info[i].o_var) = FALSE;
 				Client_setup.options[i] = FALSE;
+				option_from_file[i] = FALSE;
 				check_immediate_options(i, FALSE, in_game);
 				return(0);
 			}
@@ -1192,6 +1199,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 			    streq(option_info[i].o_text, buf + 2)) {
 				(*option_info[i].o_var) = TRUE;
 				Client_setup.options[i] = TRUE;
+				option_from_file[i] = TRUE;
 				check_immediate_options(i, TRUE, in_game);
 				return(0);
 			}
@@ -1202,6 +1210,13 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 	case 'W':
 		if (tokenize(buf + 2, 2, zz) == 2) {
 			i = (byte)strtol(zz[0], NULL, 0);
+			if (i >= ANGBAND_TERM_MAX) break;
+			/* "W:<window>:m<flags>" -- all flags of a window at once */
+			if (i != 0 && zz[1][0] == 'm') {
+				window_flag[i] = strtoul(zz[1] + 1, NULL, 10);
+				check_for_playerlist();
+				return(0);
+			}
 			if (i != 0) { /* Main window [0] isn't allowed to display arbitrary stuff, it always shows the main screen */
 				window_flag[i] = 1L << ((byte)strtol(zz[1], NULL, 0));
 				check_for_playerlist();
@@ -1219,6 +1234,7 @@ errr process_pref_file_aux_aux(char *buf, byte fmt) {
 /* Warn not for every bad mapping line, but once after all mapping lines were loaded: */
 #define BAD_MAPPING_BUNDLE
 errr process_pref_file_aux(char *buf, cptr name, bool quiet) {
+	bool macro_file_own_old = macro_file_own;
 	FILE *fp;
 	int n, err;
 	char *buf2;
@@ -1233,6 +1249,9 @@ errr process_pref_file_aux(char *buf, cptr name, bool quiet) {
 		}
 		return(-1);
 	}
+
+	/* Macros from the file of the character itself aren't default macros */
+	if (cname[0] && !strcmp(name, format("%s.prf", cname))) macro_file_own = TRUE;
 
 	/* Process the file */
 	while (0 == (err = my_fgets2(fp, &buf2, &n, &fmt))) {
@@ -1290,6 +1309,8 @@ errr process_pref_file_aux(char *buf, cptr name, bool quiet) {
 
 	/* Close the file */
 	my_fclose(fp);
+
+	macro_file_own = macro_file_own_old;
 
 	/* Success */
 	return(err);
@@ -2380,12 +2401,30 @@ void xhtml_screenshot(cptr name, byte redux) {
 }
 
 
+/* Write all auto-inscriptions into an open file */
+void auto_inscriptions_dump_file(FILE *fp) {
+	int i;
+
+	/* write header (1 line) */
+	fprintf(fp, "Auto-Inscriptions file for StarNET v%d.%d.%d%s\n",
+		VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, CLIENT_VERSION_TAG);
+
+	/* write inscriptions (2 lines each) */
+	for (i = 0; i < MAX_AUTO_INSCRIPTIONS; i++) {
+		fprintf(fp, "%s%s\n", auto_inscription_force[i] ? "!" : "", auto_inscription_match[i]);
+		fprintf(fp, "%s\n", auto_inscription_tag[i]);
+		fprintf(fp, "%d\n", auto_inscription_autopickup[i]);
+		fprintf(fp, "%d\n", auto_inscription_autodestroy[i]);
+		fprintf(fp, "%d\n", auto_inscription_subinven[i]); //ENABLE_SUBINVEN
+		fprintf(fp, "%d\n", auto_inscription_disabled[i]);
+	}
+}
+
 /* Save Auto-Inscription file (*.ins) - C. Blue */
 void save_auto_inscriptions(cptr name) {
 	FILE *fp;
 	char buf[1024];
 	char file_name[256];
-	int i;
 
 	strncpy(file_name, name, 249);
 	file_name[249] = '\0';
@@ -2409,19 +2448,7 @@ void save_auto_inscriptions(cptr name) {
 		return;
 	}
 
-	/* write header (1 line) */
-	fprintf(fp, "Auto-Inscriptions file for StarNET v%d.%d.%d%s\n",
-		VERSION_MAJOR, VERSION_MINOR, VERSION_PATCH, CLIENT_VERSION_TAG);
-
-	/* write inscriptions (2 lines each) */
-	for (i = 0; i < MAX_AUTO_INSCRIPTIONS; i++) {
-		fprintf(fp, "%s%s\n", auto_inscription_force[i] ? "!" : "", auto_inscription_match[i]);
-		fprintf(fp, "%s\n", auto_inscription_tag[i]);
-		fprintf(fp, "%d\n", auto_inscription_autopickup[i]);
-		fprintf(fp, "%d\n", auto_inscription_autodestroy[i]);
-		fprintf(fp, "%d\n", auto_inscription_subinven[i]); //ENABLE_SUBINVEN
-		fprintf(fp, "%d\n", auto_inscription_disabled[i]);
-	}
+	auto_inscriptions_dump_file(fp);
 
 	fclose(fp);
 

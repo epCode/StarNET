@@ -110,6 +110,10 @@ light blue. Lightsabers show their blade.
 - `./play.sh build` builds the game again. After a `git pull` this happens by itself.
 - Characters are in `lib/save`, the server settings in `lib/config/starnet.cfg`,
   the window settings in `~/.starnetrc`.
+- Options, macros and windows are saved automatically while you play. Options and
+  macros belong to one character (`lib/user/<name>.opt` and `.prf`), the windows are
+  the same for all. A `.bak` file next to them is the version from before your last
+  session with changes.
 - To start over with a new world, delete everything in `lib/save` except
   `delete.me`.
 - Most of the game is data: monsters, items, dungeons and towns are text files in

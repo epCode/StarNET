@@ -607,6 +607,7 @@ extern bool my_freadable(cptr file);
 extern errr get_safe_file(char *buf, cptr file);
 extern void xhtml_screenshot(cptr name, byte redux);
 extern void save_auto_inscriptions(cptr name);
+extern void auto_inscriptions_dump_file(FILE *fp);
 extern void load_auto_inscriptions(cptr name);
 extern void save_birth_file(cptr cname, bool touch);
 extern void load_birth_file(cptr cname);
@@ -724,7 +725,14 @@ extern int rain1_sound_idx, rain2_sound_idx, snow1_sound_idx, snow2_sound_idx, t
 extern int browse_sound_idx, browsebook_sound_idx, browseinven_sound_idx;
 extern int casino_craps_sound_idx, casino_inbetween_sound_idx, casino_wheel_sound_idx, casino_slots_sound_idx;
 #endif
+extern bool option_from_file[OPT_MAX];
 extern errr options_dump(cptr fname);
+extern void macro_note_default(cptr pat);
+extern void autosave_settings(void);
+extern void autosave_tick(void);
+extern void autosave_begin(void);
+extern void autosave_end(void);
+extern void change_form_macros(cptr new_form);
 extern bool parse_macro;
 extern bool inkey_sleep, inkey_sleep_semaphore;
 extern bool abort_prompt;

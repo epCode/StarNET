@@ -98,8 +98,8 @@ column.
 | , | , | answer the last person who wrote to you
 | CTRL+Q | CTRL+Q | save and leave. Do this in a town: elsewhere your character stays in the game for a while.
 
-If you close the window with the mouse, changes to the windows and the volume are not
-saved.
+Closing a window with the mouse leaves the game too. Options, macros, windows and the
+volume are saved by themselves while you play, so you never have to save them.
 
 
 ## Typing and chatting
@@ -354,8 +354,8 @@ letters matter.
   A line with only a # means everything. This works only while the options
   'auto_pickup' and 'auto_destroy' are on, and never inside houses.
 * 'destroy_all_unmatched' destroys everything that no line fits. Think twice.
-* s saves the list. If the file has the name of your character, your species or your
-  class, it is loaded by itself.
+* The list is saved by itself, for this character. s copies it to another file: one with
+  the name of a species or class is loaded for all characters of that kind.
 
 The game has notes of its own, if the option 'auto_inscr_server' is on:
 
@@ -375,9 +375,8 @@ life on a single key. That is a macro: a key that types other keys for you.
 # THE EASY WAY
 
 Press % and then z. The macro wizard asks you what the key should do and which one it
-is. Then press s to save, and just confirm the name that it suggests: a file with the
-name of your character is loaded every time you play it. Wherever the wizard asks for
-the name of an item, you can also type a note like @q1.
+is. That is all: your macros are saved by themselves, for this character. Wherever the
+wizard asks for the name of an item, you can also type a note like @q1.
 
 # KEYS THAT WORK FROM THE START
 
@@ -388,7 +387,7 @@ searches this guide.
 # BY HAND
 
 Press % and then a, and type what the key should do. Then press h ('hybrid macro') and
-the key. Do not forget to save with s.
+the key.
 
 | \\e)q1 | use the stim with the note @q1
 | \\e)r@Short Hop\\r | read a Short Hop, no matter which note it has
@@ -440,7 +439,8 @@ writes down what you type until you open the menu again.
 
 # FILES
 
-Macros are kept in 'lib/user'. These are loaded one after another, and a later one wins:
+Macros are saved by themselves, in the file of your character in 'lib/user'. With s you
+can copy them to another file. These are loaded one after another, and a later one wins:
 global.prf, the file of your species, of your class, and of your character. Capital
 letters matter. If you use disguises, 'Name^Womp rat.prf' is loaded while Name looks like
 a womp rat. linux_fighter.prf and linux_caster.prf are examples to start from: load one
@@ -471,9 +471,8 @@ option 'use_old_target' you keep a target as long as it can be hit, and with
 ## Options
 
 Press =. The numbers are pages with options, and the other letters are for windows, fonts,
-colors and sound. A change counts until you leave. To keep it, save it to a file (s): a
-file called global.opt is for all characters, and one with the name of a character only for
-that one.
+colors and sound. Changes are saved by themselves, for this character. A new character
+starts with the defaults, or with your own ones if you copy them to global.opt with S.
 
 These are worth knowing. The word in front is also what /opty and /optn want.
 
@@ -637,8 +636,8 @@ play.sh does everything for you: it builds the game, starts a server and opens t
 | ./play.sh build | build the game again
 
 Your settings are in the file .starnetrc in your home folder. There you can write down your
-account and password (nick and pass), so that you do not have to type them. Leave with CTRL+Q,
-or the game cannot save its window places.
+account and password (nick and pass), so that you do not have to type them. The windows,
+fonts, colors and the volume are saved there by themselves, for all characters.
 
 # POSIX COMMAND-LINE OPTIONS
 

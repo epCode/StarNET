@@ -62,6 +62,10 @@ server.log
 client.log
 lib/user/*.tmp
 lib/user/*-ghost_*
+lib/user/*.opt
+lib/user/*.ins
+lib/user/*.bak
+lib/user/*.new
 
 # Python
 __pycache__/

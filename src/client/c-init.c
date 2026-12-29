@@ -186,7 +186,7 @@ void initialize_main_pref_files(void) {
 #else
 	for (i = 0; i < OPT_MAX; i++) {
 		if (option_info[i].o_var)
-			Client_setup.options[i] = (*option_info[i].o_var) = option_info[i].o_norm;
+			Client_setup.options[i] = (*option_info[i].o_var) = option_from_file[i] = option_info[i].o_norm;
 	}
 #endif
 	for (i = 0; i < TV_MAX; i++) Client_setup.u_char[i] = Client_setup.u_attr[i] = 0;
@@ -3306,6 +3306,9 @@ static void quit_hook(cptr s) {
 #endif
 #endif
 
+	/* Save the settings first, before anything else can go wrong */
+	autosave_end();
+
 	Net_cleanup();
 
 	c_quit = 1;
@@ -3707,6 +3710,7 @@ void client_init(char *argv1, bool skip) {
 	}
 
 	/* also wipe all previously loaded macros, so they don't accidentally get merged */
+	autosave_end();
 	clear_macros();
 
 	status = 0; //not required, paranoia?
@@ -4441,12 +4445,12 @@ bool ask_for_bigmap_generic(void) {
 	}
 
 	/* Remember that we got the hint */
-	bigmap_hint = FALSE;
 #ifdef WINDOWS
 	WritePrivateProfileString("Base", "HintBigmap", "0", ini_file);
 #else //assume POSIX
-	write_mangrc(FALSE, FALSE, FALSE); //implicitely clears bigmap_hint if it's set
+	write_mangrc(FALSE, FALSE, FALSE); //notes the hint in the file only if bigmap_hint is still set
 #endif
+	bigmap_hint = FALSE;
 
 	Term_clear();
 	return(ok);

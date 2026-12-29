@@ -1519,6 +1519,23 @@ static void resize_window_x11_timers_handle(void) {
 }
 
 
+/* The message that a window manager sends when somebody clicks the X of a window */
+static Atom x11_wm_delete = None;
+
+/* Somebody closed one of our windows. Without this the window manager would just cut us off,
+   and we could not save anything. */
+static void quit_by_window(void) {
+#ifdef RETRY_LOGIN
+	/* Really quit, instead of returning to the character screen */
+	rl_connection_destructible = FALSE;
+	rl_connection_state = 0;
+#endif
+	/* Don't ask about the chat log */
+	save_chat = 3;
+
+	quit(NULL);
+}
+
 /*
  * Process events
  */
@@ -1574,6 +1591,11 @@ static errr CheckEvent(bool wait) {
 		XRefreshKeyboardMapping(&xev->xmapping);
 		return(0);
 	}
+
+	/* Notice that a window gets closed */
+	if (xev->type == ClientMessage && xev->xclient.format == 32 &&
+	    x11_wm_delete != None && (Atom)xev->xclient.data.l[0] == x11_wm_delete)
+		quit_by_window();
 
 
 	/* Main screen, inner window */
@@ -3223,6 +3245,9 @@ static errr term_data_init(int index, term_data *td, bool fixed, cptr name, cptr
 	} else Infowin_set_name(name);
 	Infowin_set_class_hint(name);
 	Infowin_set_size_hints(topx, topy, wid_outer, hgt_outer, DEFAULT_X11_INNER_BORDER_WIDTH, td->fnt->wid, td->fnt->hgt, fixed);
+	/* Tell us when somebody clicks the X, instead of killing us */
+	x11_wm_delete = XInternAtom(Metadpy->dpy, "WM_DELETE_WINDOW", False);
+	XSetWMProtocols(Metadpy->dpy, Infowin->win, &x11_wm_delete, 1);
 	Infowin_map();
 
 	/* Create a sub-window for playing field */

@@ -2818,6 +2818,9 @@ int Receive_char_info(void) {
 			(*option_info[CO_FONT_MAP_SOLID_WALLS].o_var) = FALSE;
 			Client_setup.options[CO_FONT_MAP_SOLID_WALLS] = FALSE;
 		}
+
+		/* From now on, save whatever the player changes */
+		autosave_begin();
 	}
 
 	if (screen_icky) Term_switch(0);
@@ -2842,13 +2845,7 @@ int Receive_various(void) {
 	p_ptr->age = age;
 	p_ptr->sc = sc;
 
-	if (c_cfg.load_form_macros && strcmp(c_p_ptr->body_name, buf)) {
-		char tmp[MAX_CHARS];
-
-		if (strcmp(buf, "Player")) sprintf(tmp, "%s%c%s.prf", cname, PRF_BODY_SEPARATOR, buf);
-		else sprintf(tmp, "%s.prf", cname);
-		(void)process_pref_file(tmp);
-	}
+	if (c_cfg.load_form_macros && strcmp(c_p_ptr->body_name, buf)) change_form_macros(buf);
 	strcpy(c_p_ptr->body_name, buf);
 
 	/*printf("Received various info: height %d, weight %d, age %d, sc %d\n", hgt, wgt, age, sc);*/
@@ -7673,6 +7670,9 @@ void update_ticks(void) {
  * happen, such as an overflow of our send queue.
  */
 void do_keepalive(void) {
+	/* We are called all the time while in the game, even in menus */
+	autosave_tick();
+
 	/*
 	 * Check to see if it has been 2 seconds since we last sent anything.  Assume
 	 * that each game turn lasts 100 ms.

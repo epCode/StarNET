@@ -166,6 +166,7 @@ static int MACRO_XWAIT = 30; //hack: ASCII 30 (RS/Record Separator) which is pra
 //Note that inkey() actually treats ASCII 30 special, as control-caret, but this usage seems deprecated so we don't have any collision here with MACRO_XWAIT.
 
 static void ascii_to_text(char *buf, cptr str);
+static void reload_macros(void);
 
 static bool after_macro = FALSE;
 bool parse_macro = FALSE; /* are we inside the process of executing a macro */
@@ -5150,9 +5151,86 @@ static void ascii_to_text(char *buf, cptr str) {
 	*s = '\0';
 }
 
-static errr macro_dump(cptr fname) {
-	int i, j, n;
+/* Default macros that pref files added, and that this character might have deleted again */
+static cptr macro_default[MACRO_MAX];
+static int macro_defaults = 0;
 
+/* A pref file (other than the one of the character) added a macro: Remember it,
+   so that a deleted default macro does not come back on the next login. */
+void macro_note_default(cptr pat) {
+	int i;
+
+	for (i = 0; i < macro_defaults; i++)
+		if (streq(macro_default[i], pat)) return;
+	if (macro_defaults < MACRO_MAX) macro_default[macro_defaults++] = string_make(pat);
+}
+
+static void macro_forget_defaults(void) {
+	while (macro_defaults) string_free(macro_default[--macro_defaults]);
+}
+
+/* Write all macros into an open file */
+static void macro_dump_file(FILE *fff) {
+	int i, j, n;
+	char buf[1024];
+	char buf2[4096];
+
+	/* Skip space */
+	fprintf(fff, "\n\n");
+
+	/* Start dumping */
+	fprintf(fff, "# Macro dump\n\n");
+
+	/* Dump them */
+	for (i = 0; i < macro__num; i++) {
+		/* Start the macro */
+		fprintf(fff, "# Macro '%d'\n\n", i);
+
+		/* Support really long macros - mikaelh */
+		fprintf(fff, "A:");
+
+		for (j = 0, n = strlen(macro__act[i]); j < n; j += 1023) {
+			/* Take a piece of the action */
+			strncpy(buf, &macro__act[i][j], 1023);
+			buf[1023] = '\0';
+
+			/* Convert it */
+			ascii_to_text(buf2, buf);
+
+			/* Dump it */
+			fprintf(fff, "%s", buf2);
+		}
+
+		fprintf(fff, "\n");
+
+		/* Extract the action */
+		ascii_to_text(buf, macro__pat[i]);
+
+		/* Dump command macro */
+		if (macro__hyb[i]) fprintf(fff, "H:%s\n", buf);
+		else if (macro__cmd[i]) fprintf(fff, "C:%s\n", buf);
+		/* Dump normal macros */
+		else fprintf(fff, "P:%s\n", buf);
+
+		/* End the macro */
+		fprintf(fff, "\n\n");
+	}
+
+	/* Default macros that were deleted */
+	for (i = 0; i < macro_defaults; i++) {
+		for (j = 0; j < macro__num; j++)
+			if (streq(macro__pat[j], macro_default[i])) break;
+		if (j < macro__num) continue;
+
+		ascii_to_text(buf, macro_default[i]);
+		fprintf(fff, "# Deleted default macro\nD:%s\n\n", buf);
+	}
+
+	/* Finish dumping */
+	fprintf(fff, "\n\n\n\n");
+}
+
+static errr macro_dump(cptr fname) {
 	FILE *fff;
 
 	char buf[1024];
@@ -5182,57 +5260,7 @@ static errr macro_dump(cptr fname) {
 
 	c_msg_format("Macros saved to file %s", fname);
 
-	/* Skip space */
-	fprintf(fff, "\n\n");
-
-	/* Start dumping */
-	fprintf(fff, "# Macro dump\n\n");
-
-	/* Dump them */
-	for (i = 0; i < macro__num; i++) {
-		/* Start the macro */
-		fprintf(fff, "# Macro '%d'\n\n", i);
-
-#if 0
-		/* Extract the action */
-		ascii_to_text(buf, macro__act[i]);
-
-		/* Dump the macro */
-		fprintf(fff, "A:%s\n", buf);
-#else
-		/* Support really long macros - mikaelh */
-		fprintf(fff, "A:");
-
-		for (j = 0, n = strlen(macro__act[i]); j < n; j += 1023) {
-			/* Take a piece of the action */
-			strncpy(buf, &macro__act[i][j], 1023);
-			buf[1023] = '\0';
-
-			/* Convert it */
-			ascii_to_text(buf2, buf);
-
-			/* Dump it */
-			fprintf(fff, "%s", buf2);
-		}
-
-		fprintf(fff, "\n");
-#endif
-
-		/* Extract the action */
-		ascii_to_text(buf, macro__pat[i]);
-
-		/* Dump command macro */
-		if (macro__hyb[i]) fprintf(fff, "H:%s\n", buf);
-		else if (macro__cmd[i]) fprintf(fff, "C:%s\n", buf);
-		/* Dump normal macros */
-		else fprintf(fff, "P:%s\n", buf);
-
-		/* End the macro */
-		fprintf(fff, "\n\n");
-	}
-
-	/* Finish dumping */
-	fprintf(fff, "\n\n\n\n");
+	macro_dump_file(fff);
 
 	/* Close */
 	my_fclose(fff);
@@ -5772,7 +5800,7 @@ void interact_macros(void) {
 		Term_clear();
 
 		/* Describe */
-		Term_putstr(0, 0, -1, TERM_L_GREEN, "Interact with Macros");
+		Term_putstr(0, 0, -1, TERM_L_GREEN, "Interact with Macros (they are saved automatically)");
 
 
 		/* Selections */
@@ -5783,7 +5811,7 @@ void interact_macros(void) {
 		Term_putstr(5, l++, -1, TERM_L_BLUE, "(\377yZ\377w) Invoke macro helper and implicitely choose macro-set creation.");
 		l++;
 		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yd\377w) Delete a macro from a key   (restores a key's normal behaviour)");
-		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yI\377w) Reinitialize all macros     (discards all unsaved macros)");
+		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yI\377w) Reinitialize all macros     (reloads them from their files)");
 		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yG\377w/\377yC\377w/\377yB\377w/\377yU\377w/\377yX\377w) Forget global.prf / <character>.prf / both / most / all");
 		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yt\377w/\377yi\377w) Test a key for an existing macro / list all currently defined macros");
 		Term_putstr(5, l++, -1, TERM_WHITE, "(\377yw\377w) Swap the macro(s) of two keys");
@@ -7077,52 +7105,9 @@ void interact_macros(void) {
 			/* Forget all macros, then reload all macro files */
 			Term_putstr(0, l, -1, TERM_L_GREEN, "Command: Reinitialize all macros");
 
-			for (i = 0; i < macro__num; i++) {
-				string_free(macro__pat[i]);
-				macro__pat[i] = NULL;
-				string_free(macro__act[i]);
-				macro__act[i] = NULL;
-				macro__cmd[i] = FALSE;
-				macro__hyb[i] = FALSE;
-			}
-			macro__num = 0;
-			for (i = 0; i < 256; i++) macro__use[i] = 0;
-
-			macro_processing_exclusive = TRUE;
-
-			/* Access the "basic" pref file */
-			strcpy(buf, "pref.prf");
-			process_pref_file(buf);
-			/* Access the "basic" system pref file */
-			sprintf(buf, "pref-%s.prf", ANGBAND_SYS);
-			process_pref_file(buf);
-#ifdef FORGET_MACRO_VISUALS
-			/* Access the "visual" system pref file (if any) */
-			handle_process_font_file();
-#endif
-			/* Access the "global" macro file */
-			sprintf(buf, "global.prf");
-			process_pref_file(buf);
-			/* Access the "race" pref file */
-			if (race < Setup.max_race) {
-				sprintf(buf, "%s.prf", race_info[race].title);
-				process_pref_file(buf);
-			}
-			/* Access the "trait" pref file */
-			if (trait < Setup.max_trait) {
-				sprintf(buf, "%s.prf", trait_info[trait].title);
-				process_pref_file(buf);
-			}
-			/* Access the "class" pref file */
-			if (class < Setup.max_class) {
-				sprintf(buf, "%s.prf", class_info[class].title);
-				process_pref_file(buf);
-			}
-			/* Access the "character" pref file */
-			load_charspec_macros(cname);
-
-
-			macro_processing_exclusive = FALSE;
+			/* Don't lose what was changed just now */
+			autosave_settings();
+			reload_macros();
 			c_msg_print("Reninitialized all macros.");
 		}
 
@@ -7195,7 +7180,7 @@ Chain_Macro:
 			/* Describe */
 			Term_putstr(29, 0, -1, TERM_L_UMBER, "*** Macro helper ***");
 			//Term_putstr(25, 22, -1, TERM_L_UMBER, "[Press ESC to exit anytime]");
-			Term_putstr(1, 4, -1, TERM_L_DARK, "Don't forget to save your macros with 's' when you are back in the macro menu!");
+			Term_putstr(1, 4, -1, TERM_L_DARK, "Your macros are saved automatically.");
 			Term_putstr(19, 5, -1, TERM_L_UMBER, "----------------------------------------");
 
 			/* Initialize wizard state: First state */
@@ -11777,8 +11762,76 @@ static void do_cmd_options_mus(void) {
 }
 #endif
 
-errr options_dump(cptr fname) {
+/* What the pref files said about each option */
+bool option_from_file[OPT_MAX] = { FALSE };
+
+/* The state of an option that belongs into the file. The terminal client switches some
+   options off because it can't show them, but they still count for the normal client. */
+static bool option_to_save(int i) {
+	if (!strcmp(ANGBAND_SYS, "gcu") &&
+	    (option_info[i].o_var == &c_cfg.palette_animation ||
+	    option_info[i].o_var == &c_cfg.disable_lightning ||
+	    option_info[i].o_var == &c_cfg.font_map_solid_walls))
+		return(option_from_file[i]);
+	return(*option_info[i].o_var);
+}
+
+/* Write all options and the contents of the windows into an open file */
+static void options_dump_file(FILE *fff) {
 	int i, j;
+
+	/* Skip space */
+	fprintf(fff, "\n\n");
+
+	/* Start dumping */
+	fprintf(fff, "# Automatic option dump\n\n");
+
+	/* Dump them */
+	for (i = 0; i < OPT_MAX; i++) {
+		/* Require a real option */
+		if (!option_info[i].o_desc) continue;
+
+		/* Comment */
+		fprintf(fff, "# Option '%s'\n", option_info[i].o_desc);
+
+		/* Dump the option */
+		if (option_to_save(i))
+			fprintf(fff, "Y:%s\n", option_info[i].o_text);
+		else
+			fprintf(fff, "X:%s\n", option_info[i].o_text);
+
+		/* End the option */
+		fprintf(fff, "\n");
+	}
+
+	fprintf(fff, "\n");
+
+	/* Dump window flags. All flags of a window go into one line, because a window
+	   can show several things, or nothing at all. Hidden windows keep theirs too. */
+	for (i = 1; i < ANGBAND_TERM_MAX; i++) {
+		u32b flags = 0x0;
+
+		/* Check each flag */
+		for (j = 0; j < NR_OPTIONS_SHOWN; j++) {
+			/* Require a real flag */
+			if (!window_flag_desc[j]) continue;
+
+			/* Dump the flag */
+			if (window_flag[i] & (1L << j)) {
+				fprintf(fff, "# Window '%s', Flag '%s'\n",
+				    ang_term_name[i], window_flag_desc[j]);
+				flags |= (1L << j);
+			}
+		}
+		if (!flags) fprintf(fff, "# Window '%s' is empty\n", ang_term_name[i]);
+		fprintf(fff, "W:%d:m%lu\n\n", i, (unsigned long)flags);
+	}
+
+	/* Finish dumping */
+	fprintf(fff, "\n\n\n\n");
+}
+
+errr options_dump(cptr fname) {
 	FILE *fff;
 	char buf[1024];
 
@@ -11805,65 +11858,296 @@ errr options_dump(cptr fname) {
 	/* Failure */
 	if (!fff) return(-1);
 
-
-	/* Skip space */
-	fprintf(fff, "\n\n");
-
-	/* Start dumping */
-	fprintf(fff, "# Automatic option dump\n\n");
-
-	/* Dump them */
-	for (i = 0; i < OPT_MAX; i++) {
-		/* Require a real option */
-		if (!option_info[i].o_desc) continue;
-
-		/* Comment */
-		fprintf(fff, "# Option '%s'\n", option_info[i].o_desc);
-
-		/* Dump the option */
-		if (*option_info[i].o_var)
-			fprintf(fff, "Y:%s\n", option_info[i].o_text);
-		else
-			fprintf(fff, "X:%s\n", option_info[i].o_text);
-
-		/* End the option */
-		fprintf(fff, "\n");
-	}
-
-	fprintf(fff, "\n");
-
-	/* Dump window flags */
-	for (i = 1; i < ANGBAND_TERM_MAX; i++) {
-		/* Require a real window */
-		if (!ang_term[i]) continue;
-
-		/* Check each flag */
-		for (j = 0; j < NR_OPTIONS_SHOWN; j++) {
-			/* Require a real flag */
-			if (!window_flag_desc[j]) continue;
-
-			/* Dump the flag */
-			if (window_flag[i] & (1L << j)) {
-				/* Comment */
-				fprintf(fff, "# Window '%s', Flag '%s'\n",
-						ang_term_name[i], window_flag_desc[j]);
-
-				fprintf(fff, "W:%d:%d\n", i, j);
-
-				/* Skip a line */
-				fprintf(fff, "\n");
-			}
-		}
-	}
-
-	/* Finish dumping */
-	fprintf(fff, "\n\n\n\n");
+	options_dump_file(fff);
 
 	/* Close */
 	my_fclose(fff);
 
 	/* Success */
 	return(0);
+}
+
+
+/*
+ * Autosave.
+ *
+ * Every two seconds we check if anything changed, and save it. That way nothing is lost,
+ * no matter how the game ends.
+ *  - options and window contents go to <character>.opt
+ *  - macros go to <character>.prf, or to the file of the current form if it has one
+ *  - auto-inscriptions go to <character>.ins
+ *  - windows, fonts, colours and the audio mixer go to the config file, for all characters
+ */
+#define AUTOSAVE_TICKS	20
+
+enum { AS_OPT = 0, AS_PRF, AS_INS, AS_RC, AS_COLOUR, AS_MAX };
+
+/* A character is in the game, and its files are loaded */
+static bool autosave_ready = FALSE;
+/* Checksums of what is in the files */
+static u32b autosave_sum[AS_MAX];
+/* Did we keep a copy of the file from before this session? */
+static bool autosave_backup[AS_MAX];
+/* Complain only once */
+static bool autosave_failed = FALSE;
+
+static u32b sum_data(u32b sum, const void *data, size_t len) {
+	const byte *p = data;
+
+	while (len--) sum = (sum ^ *p++) * 16777619U;
+	return(sum);
+}
+static u32b sum_int(u32b sum, s32b n) {
+	return(sum_data(sum, &n, sizeof(n)));
+}
+static u32b sum_text(u32b sum, cptr str) {
+	return(sum_data(sum, str, strlen(str) + 1));
+}
+
+/* Find out if the current form has a macro file of its own, and its name */
+static bool form_macro_file(char *name) {
+	char buf[1024];
+
+	if (!c_cfg.load_form_macros || !c_p_ptr->body_name[0] || !strcmp(c_p_ptr->body_name, "Player")) return(FALSE);
+
+	sprintf(name, "%s%c%s.prf", cname, PRF_BODY_SEPARATOR, c_p_ptr->body_name);
+	path_build(buf, 1024, ANGBAND_DIR_USER, name);
+	return(my_fexists(buf));
+}
+
+/* Checksum of the current state */
+static u32b autosave_state(int what) {
+	u32b sum = 2166136261U;
+	int i;
+
+	switch (what) {
+	case AS_OPT:
+		for (i = 0; i < OPT_MAX; i++)
+			if (option_info[i].o_desc) sum = sum_int(sum, *option_info[i].o_var ? 1 : 0);
+		for (i = 1; i < ANGBAND_TERM_MAX; i++) sum = sum_int(sum, window_flag[i]);
+		break;
+	case AS_PRF:
+		for (i = 0; i < macro__num; i++) {
+			sum = sum_text(sum, macro__pat[i]);
+			sum = sum_text(sum, macro__act[i]);
+			sum = sum_int(sum, (macro__hyb[i] ? 2 : 0) + (macro__cmd[i] ? 1 : 0));
+		}
+		break;
+	case AS_INS:
+		for (i = 0; i < MAX_AUTO_INSCRIPTIONS; i++) {
+			sum = sum_text(sum, auto_inscription_match[i]);
+			sum = sum_text(sum, auto_inscription_tag[i]);
+			sum = sum_int(sum, auto_inscription_force[i]);
+			sum = sum_int(sum, auto_inscription_autopickup[i]);
+			sum = sum_int(sum, auto_inscription_autodestroy[i]);
+			sum = sum_int(sum, auto_inscription_subinven[i]);
+			sum = sum_int(sum, auto_inscription_disabled[i]);
+		}
+		break;
+	case AS_RC:
+#ifdef USE_X11
+		if (!strcmp(ANGBAND_SYS, "x11")) {
+			all_term_data_to_term_prefs();
+			for (i = 0; i < ANGBAND_TERM_MAX; i++) {
+				sum = sum_int(sum, term_prefs[i].visible ? 1 : 0);
+				sum = sum_int(sum, term_prefs[i].x);
+				sum = sum_int(sum, term_prefs[i].y);
+				sum = sum_int(sum, term_prefs[i].columns);
+				sum = sum_int(sum, term_prefs[i].lines);
+				sum = sum_text(sum, term_prefs[i].font);
+			}
+		}
+#endif
+#ifdef USE_GRAPHICS
+		sum = sum_int(sum, use_graphics_new);
+		sum = sum_text(sum, graphic_tiles);
+#endif
+#ifdef USE_SOUND_2010
+		sum = sum_text(sum, cfg_soundpackfolder);
+		sum = sum_text(sum, cfg_musicpackfolder);
+		sum = sum_int(sum, cfg_audio_master);
+		sum = sum_int(sum, cfg_audio_music);
+		sum = sum_int(sum, cfg_audio_sound);
+		sum = sum_int(sum, cfg_audio_weather);
+		sum = sum_int(sum, cfg_audio_master_volume);
+		sum = sum_int(sum, cfg_audio_music_volume);
+		sum = sum_int(sum, cfg_audio_sound_volume);
+		sum = sum_int(sum, cfg_audio_weather_volume);
+#endif
+		break;
+	case AS_COLOUR:
+		for (i = 0; i < BASE_PALETTE_SIZE; i++) sum = sum_int(sum, (s32b)client_color_map[i]);
+		break;
+	}
+	return(sum);
+}
+
+/* Replace a file in the user folder in one go, so that there is never half a file.
+   The version from before this session stays as .bak file. */
+static bool autosave_file(int what, cptr name, void (*dump)(FILE *fff)) {
+	FILE *fff;
+	char buf[1024], buf_new[1040], buf_bak[1040];
+	bool failed;
+
+	path_build(buf, 1024, ANGBAND_DIR_USER, name);
+	sprintf(buf_new, "%s.new", buf);
+	sprintf(buf_bak, "%s.bak", buf);
+
+	fff = my_fopen(buf_new, "w");
+	if (!fff) return(FALSE);
+	dump(fff);
+	failed = (fflush(fff) != 0 || ferror(fff));
+	my_fclose(fff);
+	if (failed) {
+		remove(buf_new);
+		return(FALSE);
+	}
+
+	if (!autosave_backup[what] && my_fexists(buf)) {
+		remove(buf_bak);
+		rename(buf, buf_bak);
+	}
+	autosave_backup[what] = TRUE;
+
+#ifdef WINDOWS
+	remove(buf);
+#endif
+	return(rename(buf_new, buf) == 0);
+}
+
+/* Save everything that changed */
+void autosave_settings(void) {
+	int what;
+
+	if (!autosave_ready || !cname[0]) return;
+
+	for (what = 0; what < AS_MAX; what++) {
+		u32b sum = autosave_state(what);
+		char name[MAX_CHARS_WIDE];
+		bool ok = TRUE;
+
+		if (sum == autosave_sum[what]) continue;
+
+		switch (what) {
+		case AS_OPT:
+			sprintf(name, "%s.opt", cname);
+			ok = autosave_file(what, name, options_dump_file);
+			break;
+		case AS_PRF:
+			/* The arcade games come with their own macros */
+			if (s_ARCADE) continue;
+			if (!form_macro_file(name)) sprintf(name, "%s.prf", cname);
+			ok = autosave_file(what, name, macro_dump_file);
+			break;
+		case AS_INS:
+			sprintf(name, "%s.ins", cname);
+			ok = autosave_file(what, name, auto_inscriptions_dump_file);
+			break;
+#ifndef WINDOWS /* Windows writes its ini file when we quit */
+		case AS_RC:
+			ok = write_mangrc(FALSE, FALSE, FALSE);
+			break;
+		case AS_COLOUR:
+			ok = write_mangrc_colourmap();
+			break;
+#endif
+		}
+
+		if (ok) autosave_sum[what] = sum;
+		else if (!autosave_failed) {
+			autosave_failed = TRUE;
+			c_msg_print("\377rYour settings could not be saved! Is the disk full, or the folder read-only?");
+		}
+	}
+}
+
+/* Called all the time while a character is in the game */
+void autosave_tick(void) {
+	static int last = 0;
+
+	if (ticks >= last && ticks - last < AUTOSAVE_TICKS) return;
+	last = ticks;
+	autosave_settings();
+}
+
+/* The files of a character were just loaded, so there is nothing to save yet */
+void autosave_begin(void) {
+	int what;
+
+	for (what = 0; what < AS_MAX; what++) {
+		autosave_sum[what] = autosave_state(what);
+		autosave_backup[what] = FALSE;
+	}
+	/* The windows might have changed already before we logged in */
+	autosave_sum[AS_RC] = 0;
+	autosave_failed = FALSE;
+	autosave_ready = TRUE;
+}
+
+/* The character leaves the game */
+void autosave_end(void) {
+	autosave_settings();
+	autosave_ready = FALSE;
+}
+
+/* Forget all macros, then reload all macro files */
+static void reload_macros(void) {
+	char buf[1024];
+
+	clear_macros();
+
+	macro_processing_exclusive = TRUE;
+
+	/* Access the "basic" pref file */
+	process_pref_file("pref.prf");
+	/* Access the "basic" system pref file */
+	sprintf(buf, "pref-%s.prf", ANGBAND_SYS);
+	process_pref_file(buf);
+#ifdef FORGET_MACRO_VISUALS
+	/* Access the "visual" system pref file (if any) */
+	handle_process_font_file();
+#endif
+	/* Access the "global" macro file */
+	process_pref_file("global.prf");
+	/* Access the "race" pref file */
+	if (race < Setup.max_race) {
+		sprintf(buf, "%s.prf", race_info[race].title);
+		process_pref_file(buf);
+	}
+	/* Access the "trait" pref file */
+	if (trait < Setup.max_trait) {
+		sprintf(buf, "%s.prf", trait_info[trait].title);
+		process_pref_file(buf);
+	}
+	/* Access the "class" pref file */
+	if (class < Setup.max_class) {
+		sprintf(buf, "%s.prf", class_info[class].title);
+		process_pref_file(buf);
+	}
+	/* Access the "character" pref file */
+	load_charspec_macros(cname);
+
+	macro_processing_exclusive = FALSE;
+}
+
+/* We take on another form, which can have macros of its own */
+void change_form_macros(cptr new_form) {
+	char name[MAX_CHARS_WIDE];
+	bool had_macros = form_macro_file(name);
+
+	autosave_settings();
+	strcpy(c_p_ptr->body_name, new_form);
+
+	/* Don't let the macros of the old form get into the file of the new one */
+	if (had_macros) reload_macros();
+	else {
+		if (strcmp(new_form, "Player")) sprintf(name, "%s%c%s.prf", cname, PRF_BODY_SEPARATOR, new_form);
+		else sprintf(name, "%s.prf", cname);
+		(void)process_pref_file(name);
+	}
+
+	autosave_sum[AS_PRF] = autosave_state(AS_PRF);
+	autosave_backup[AS_PRF] = FALSE;
 }
 
 /* For installing audio packs via = I menu: */
@@ -13018,10 +13302,10 @@ void do_cmd_options(void) {
 			Term_putstr(1, l++, -1, TERM_L_DARK, "(\377sb\377D/\377sM\377D/\377sm\377D) Toggle/enable/disable big_map (double size) - NOT AVAILABLE ON GCU");
 #endif
 		l++;
-		Term_putstr(1, l++, -1, TERM_WHITE, "(\377os\377w/\377oS\377w)   Save all options & flags / Save to global.opt file (account-wide)");
+		Term_putstr(1, l++, -1, TERM_WHITE, "(\377os\377w/\377oS\377w)   Copy all options & flags to a file / to global.opt (account-wide)");
 		Term_putstr(1, l++, -1, TERM_WHITE, "(\377ol\377w)     Load all options & flags");
 		if (strcmp(ANGBAND_SYS, "gcu")) {
-			Term_putstr(1, l++, -1, TERM_WHITE, "(\377oT\377w)     Save current window, positions and sizes to current config file");
+			Term_putstr(1, l++, -1, TERM_WHITE, "(\377oT\377w)     Save windows, positions and sizes to the config file right now");
 
 #ifdef WINDOWS
 			Term_putstr(1, l++, -1, TERM_SLATE, format("        (Filename: %s)", ini_file));
@@ -13037,7 +13321,7 @@ void do_cmd_options(void) {
 
 		Term_putstr(1, l++, -1, TERM_L_DARK, "-----------------------------------------------------------------------------");
 
-		Term_putstr(1, l++, -1, TERM_SLATE, "The following settings are mostly saved automatically on quitting via CTRL+Q:");
+		Term_putstr(1, l++, -1, TERM_SLATE, "All settings are saved automatically, also the windows and your macros.");
 		l++;
 #ifdef USE_SOUND_2010
 		if (c_cfg.rogue_like_commands)
@@ -15131,6 +15415,8 @@ void clear_macros(void) {
 	}
 	macro__num = 0;
 	for (i = 0; i < 256; i++) macro__use[i] = 0;
+
+	macro_forget_defaults();
 }
 #endif
 
