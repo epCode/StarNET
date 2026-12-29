@@ -81,7 +81,7 @@ FSOBJECT = add_spell {
 	end,
 	["desc"] = 	{
 		"Tells you what an item does.",
-		"At level 17 it covers everything you carry.",
+		"At power 17 it covers everything you carry.",
 	}
 }
 
@@ -99,6 +99,7 @@ FSAREA = add_spell {
 	["info"] = 	function()
 			return ""
 	end,
+	["bonus"] = 	"From level 30 on, nothing can hide from you.",
 	["desc"] = 	{
 		"Builds a picture of the area in your mind.",
 	}
@@ -156,6 +157,7 @@ FSMASTER = add_spell {
 	["info"] = 	function()
 			return ""
 	end,
+	["bonus"] = 	"At level 50 you know every trap at a glance.",
 	["desc"] = 	{
 		"Reveals absolutely everything about one item.",
 	}

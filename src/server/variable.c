@@ -880,6 +880,7 @@ int __lua_OFEAR = 0;
 int __lua_OFEAR;
 #endif
 int __lua_FOCUS;
+int __lua_MTCHARM = 9999, __lua_MTRELEASE = 9999;
 
 /* for cron_1h (using turns % 3600 isn't precise enough, might happen that
    one hour gets skipped, eg if transition is 1:59 -> 3:00; so now we're

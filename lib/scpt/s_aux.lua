@@ -8,10 +8,6 @@ __schools_num = 0
 __tmp_spells = {}
 __tmp_spells_num = 0
 
--- for WIELD_BOOKS, bad hack :(
-__cur_inven_slot = -1
-
-
 -- define get_check2() for older clients
 if rawget(globals(), "get_check2") == nil then
 	function get_check2(prompt, defaultyes)
@@ -99,7 +95,6 @@ __spell_name2 = {}
 __spell_info = {}
 __spell_desc = {}
 __spell_school = {}
-school_book = {}
 
 -- Find a spell by name
 function find_spell(name)
@@ -112,187 +107,79 @@ function find_spell(name)
 	end
 	return -1
 end
--- Find a spell by item+position
-function find_spell_from_item(inven_slot, s_ind, school_name)
-	local s, book, i
-
-	s = get_inven_pval(Ind, inven_slot)
-	book = get_inven_sval(Ind, inven_slot)
-
-	if book == 255 then
-		-- spell scrolls only have 1 spell (index 1)
-		if s_ind == 1 then
-			return s
-		else
-			return -1
-		end
-	end
-
-	-- custom tomes
-	if book == 100 or book == 101 or book == 102 then
-		if s_ind > 9 then
-			return -1
-		end
-
-		s = get_inven_xtra(Ind, inven_slot, s_ind) - 1
-		if s ~= -1 then
-			return s
-		end
-		return -1
-	end
-
-	-- static books aka handbooks and tomes
-	for i, s in school_book[book] do
-		if i == s_ind then
-			return s
-		end
-	end
-	return -1
-end
-
--- Find if the school is under the influence of a god, returns nil or the level
---
--- pgod? 100% sure it won't work
---[[
-function get_god_level(i, sch)
---	local ply
-
-	-- client-side (0) or server-side (>=1) ?
-	if i ~= 0 then
-		ply = players(i)
-	else
-		ply = player
-	end
-
-	if __schools[sch].gods[ply.pgod] then
-		return (s_info[__schools[sch].gods[ply.pgod].skill + 1].value * __schools[sch].gods[ply.pgod].mul) / __schools[sch].gods[ply.pgod].div
-	else
-		return nil
-	end
-end
-]]
-
--- Change this fct if I want to switch to learnable spells
-function get_level_school(i, s, max, min, inven_slot)
-	local lvl, sch, index, num, bonus, ply
-
-	-- client-side (0) or server-side (>=1) ?
-	if i ~= 0 then
-		ply = players(i)
-	else
-		ply = player
-	end
-
-	lvl = 0
-	num = 0
-	bonus = 0
-
-	-- No max specified ? assume 50
-	if not max then
-		max = 50
-	end
-
-	for index, sch in __spell_school[s] do
-		local r, p, ok = 0, 0, 0, 0
-
-		-- Take the basic skill value
-		r = ply.s_info[(school(sch).skill) + 1].value
-
-		-- Are we under sorcery effect ?
-		p = 0
-		if __schools[sch].sorcery then
-			p = ply.s_info[SKILL_SORCERY + 1].value
-		end
-
-		-- Find the higher
-		ok = r
-		if r < p then ok = p end
-
-		-- Do we need to add a special bonus ?
-		if __schools[sch].bonus_level then
-			bonus = bonus + (__schools[sch].bonus_level() * SKILL_STEP)
-		end
-
-		-- Apply it
-		lvl = lvl + ok
-		num = num + 1
-	end
-
-	-- / 10 because otherwise we can overflow a s32b and we cannot use a u32b because the value can be negative
-	-- The loss of information should be negligible since 1 skill = 1000 internaly
-	lvl = (lvl / num) / 10
-	if not min then
-		lvl = lua_get_level(i, s, lvl, max, 1, bonus)
-	else
-		lvl = lua_get_level(i, s, lvl, max, min, bonus)
-	end
-
-	-- for WIELD_BOOKS:
-	if (inven_slot == INVEN_WIELD and lvl > 0) then lvl = lvl + 1 end
-
---	--Hack: Disruption Shield only for Istari. Not for Adventurer/Ranger.
---	if spell(s).name == "Disruption Shield" then
---		if ply.pclass == CLASS_RANGER then
---			lvl = 0
---		end
---		if ply.pclass == CLASS_ADVENTURER then
---			lvl = 0
---		end
---	end
-
-	return lvl
-end
-
--- The real get_level, works for schooled magic and for innate powers
+-- How strong is a technique? It grows with the character: level minus half of its base level.
+-- (see lua_get_level() in lua_bind.c, for the server and for the client)
 function get_level(i, s, max, min)
-	-- baaad hack, ugh - for WIELD_BOOKS - needed because get_level() is called from spell_spell and spell_info, which both do not have access to inven_slot!
-	local inven_slot = __cur_inven_slot
+	if not max then max = 50 end
+	if not min then min = 1 end
+	return lua_get_level(i, s, 0, max, min, 0)
+end
 
-	if type(s) == "number" then
-		return get_level_school(i, s, max, min, inven_slot)
-	else
--- this shouldn't happen for now
-		return get_level_power(i, s, max, min)
+-- ===================================================================
+-- Learning techniques of the Force from holocrons. Both the server and the client use these rules.
+
+-- 0 = everybody who can use the Force, 1 = Jedi, 2 = Sith
+function learn_side(s)
+	local t = __spell_school[s][1]
+
+	if t == SCHOOL_HEALING or t == SCHOOL_PROTECTION or t == SCHOOL_JEDI_MASTERY then return 1 end
+	if t == SCHOOL_LIGHTNING or t == SCHOOL_CHOKE or t == SCHOOL_RAGE or t == SCHOOL_SITH_MASTERY then return 2 end
+	return 0
+end
+
+-- From which level on? The base level may be up to twice your own.
+function learn_level(s)
+	return (spell(s).skill_level + 1) / 2
+end
+
+-- How many skill points does it take?
+function learn_cost(i, s)
+	local ply, cost
+
+	if i ~= 0 then ply = players(i) else ply = player end
+
+	cost = 2 + spell(s).skill_level / 4
+	-- Those who don't live for the Force have a harder time
+	if ply.pclass == CLASS_TEMPLE_GUARD then cost = (cost * 3 + 1) / 2 end
+	if ply.pclass == CLASS_ADVENTURER then cost = cost * 2 end
+	return cost
+end
+
+-- Why can't you learn it? Returns nothing ("") if you can.
+function learn_reason(i, s)
+	local ply, c, t, side
+
+	if i ~= 0 then ply = players(i) else ply = player end
+	c = ply.pclass
+	t = __spell_school[s][1]
+	side = learn_side(s)
+
+	if c ~= CLASS_JEDI and c ~= CLASS_SITH and c ~= CLASS_TEMPLE_GUARD and c ~= CLASS_ADVENTURER then
+		return "You cannot use the Force."
 	end
+	if lua_force_knows(i, s) == 1 then return "You know this already." end
+	if side == 1 and c == CLASS_SITH then return "Only Jedi can learn this." end
+	if side == 2 and (c == CLASS_JEDI or c == CLASS_TEMPLE_GUARD) then return "Only Sith can learn this." end
+	if t == SCHOOL_JEDI_MASTERY and ply.ptrait ~= TRAIT_JEDI_MASTER then return "Only a Jedi Master can learn this." end
+	if t == SCHOOL_SITH_MASTERY and ply.ptrait ~= TRAIT_SITH_MASTER then return "Only a Sith Master can learn this." end
+	if c == CLASS_TEMPLE_GUARD and t == SCHOOL_MIND_TRICKS then return "Temple Guards do not learn mind tricks." end
+	if c == CLASS_ADVENTURER and (t == SCHOOL_CHOKE or t == SCHOOL_RAGE) then return "Adventurers cannot learn this." end
+	if ply.lev < learn_level(s) then return "You must be level "..learn_level(s).."." end
+	if ply.skill_points < learn_cost(i, s) then
+		return "It takes "..learn_cost(i, s).." skill points. You have "..ply.skill_points.."."
+	end
+	return ""
 end
 
 -- Can we cast the spell ?
 function is_ok_spell(i, s)
+	if lua_force_knows(i, s) == 0 then return nil end
 	if get_level(i, s, 50, 0) == 0 then return nil end
 	return 1
 end
---New: Allow spells of identical name; use 'priority' to figure out which one is better
-function is_ok_spell2(i, s)
-	local lev = get_level(i, s, 50, 0)
-
-	if lev == 0 then return nil end
-	if __tmp_spells[s].priority then lev = lev + __tmp_spells[s].priority end
-
-	return lev
-end
-
--- Get the amount of mana(or power) needed
+-- Get the amount of energy needed
 function get_mana(i, s, inven_slot)
---	local mana, ply
---	mana = spell(s).mana + get_level(i, s, spell(s).mana_max - spell(s).mana, 0)
-
---	--under influence of Martyrdom, spells cost more mana:
---	if i ~= 0 then ply = players(i) else ply = player end
---	--exempt Martyrdom itself from its double mana cost
---	if ply.martyr > 0 and s ~= HMARTYR then mana = mana * 2 end
-
---	return mana
-
-	-- for WIELD_BOOKS:
-	local __prev_inven_slot = __cur_inven_slot
-	__cur_inven_slot = inven_slot
-	local lcost = spell(s).mana + get_level(i, s, spell(s).mana_max - spell(s).mana, 0)
-	__cur_inven_slot = __prev_inven_slot
-
-	--round up? - we need to use this, because this function is also called for spell information when browsing, so it must not be random
-	if (inven_slot == INVEN_WIELD) then lcost = ((lcost * 80) + 99) / 100 end
-
-	return lcost
+	return spell(s).mana + get_level(i, s, spell(s).mana_max - spell(s).mana, 0)
 end
 
 -- Return the amount of power(mana, piety, whatever) for the spell
@@ -335,379 +222,152 @@ function adjust_power(i, s, x)
 	end
 end
 
--- Print the book and the spells
--- XXX client only
-function print_book2(i, inven_slot, sval, spl)
-	local x, y, index, sch, size, s, book
+-- The techniques that the character knows, sorted by skill tree. XXX client only
+__force_order = {}
+__force_order_num = 0
+function sort_powers()
+	local n, t, b
 
-	x = 0
-	y = 2
-	size = 0
-
---[[STOREBROWSE
-	if inven_slot ~= -1 then
-		--from inventory
-		book = get_inven_sval(i, inven_slot)
-	else
-		--browsing within a store!
-		book = sval
-	end
-]]
-	if inven_slot >= 0 then
-		--from inventory
-		book = get_inven_sval(i, inven_slot)
-	else
-		--browsing within a store!
-		book = sval
-	end
-
-	-- Hack for custom tomes
-	if book == 100 or book == 101 or book == 102 then
-		return print_custom_tome(i, inven_slot)
-	end
-
-	-- Hack if the book is 255 it is a random book
-	if book == 255 then
-		school_book[book] = {spl}
-	end
-
-	__cur_inven_slot = inven_slot
-
-	-- Parse all spells
-	for index, s in school_book[book] do
-		local color = TERM_L_DARK
-		local lvl = get_level(i, s, 50, -50)
-		local xx, sch_str
-
-		if is_ok_spell(i, s) then
-			if get_mana(i, s, inven_slot) > get_power(i, s) then color = TERM_ORANGE
-			else color = TERM_L_GREEN end
-		end
-
-		xx = nil
-		sch_str = ""
-
-		for index, sch in __spell_school[s] do
-			if xx then
-				sch_str = sch_str.."/"..school(sch).name
-			else
-				xx = 1
-				sch_str = sch_str..school(sch).name
+	t = 0
+	while t < __schools_num do
+		b = 0
+		while b <= 60 do
+			n = 0
+			while n < __tmp_spells_num do
+				if __spell_school[n][1] == t and spell(n).skill_level == b then
+					__force_order[__force_order_num] = n
+					__force_order_num = __force_order_num + 1
+				end
+				n = n + 1
 			end
+			b = b + 1
 		end
-		sch_str = sch_str_lim(sch_str)
-
-		c_prt(color, format("%c) %-22s%-16s %3d %4s %3d%s %s", size + strbyte("a"), spell(s).name, sch_str, lvl, get_mana(i, s, inven_slot), spell_chance(i, s, inven_slot), "%", __spell_info[s]()), y, x)
-		y = y + 1
-		size = size + 1
+		t = t + 1
 	end
+end
+function known_power(num)
+	local n, k
 
-	__cur_inven_slot = -1
+	if __force_order_num == 0 then sort_powers() end
+	n = 0
+	k = 0
+	while n < __force_order_num do
+		if lua_force_knows(0, __force_order[n]) == 1 then
+			if k == num then return __force_order[n] end
+			k = k + 1
+		end
+		n = n + 1
+	end
+	return -1
+end
+function known_powers()
+	local n, k
 
-	prt(format("   %-22s%-14s Level Cost Fail Info", "Name", "Skill"), 1, x)
+	n = 0
+	k = 0
+	while n < __tmp_spells_num do
+		if lua_force_knows(0, n) == 1 then k = k + 1 end
+		n = n + 1
+	end
+	return k
+end
+
+-- What the F2 key does: the simplest attack that you know
+function basic_attack()
+	if lua_force_knows(0, FLSHOCK_I) == 1 then return FLSHOCK_I end
+	if lua_force_knows(0, FPUSH_I) == 1 then return FPUSH_I end
+	if lua_force_knows(0, FCCHOKE_I) == 1 then return FCCHOKE_I end
+	if lua_force_knows(0, SFTHROW) == 1 then return SFTHROW end
+	return known_power(0)
+end
+
+-- Color of a side
+function side_color(side)
+	if side == 1 then return TERM_L_BLUE end
+	if side == 2 then return TERM_L_RED end
+	return TERM_YELLOW
+end
+
+-- One page of them
+function print_known_powers(first, num)
+	local n, s, y, color
+
+	prt(format("   %-22s%-13s Power Energy Fail  Info", "Technique", "Skill tree"), 1, 0)
+	y = 2
+	n = 0
+	while n < num do
+		s = known_power(first + n)
+		if s == -1 then break end
+		color = TERM_L_GREEN
+		if not is_ok_spell(0, s) then color = TERM_L_DARK
+		elseif get_mana(0, s, -1) > get_power(0, s) then color = TERM_ORANGE end
+		prt("", y, 0)
+		c_prt(color, format("%c) %-22s", n + strbyte("a"), spell(s).name), y, 0)
+		c_prt(side_color(learn_side(s)), format("%-13s", school(__spell_school[s][1]).name), y, 25)
+		c_prt(color, format("%4d %6d %4d%s  %s", get_level(0, s, 50, 0), get_mana(0, s, -1), spell_chance(0, s, -1), "%", __spell_info[s]()), y, 39)
+		y = y + 1
+		n = n + 1
+	end
+	prt("", y, 0)
 	return y
 end
 
-function print_custom_tome(i, inven_slot)
-	local x, y, index, sch, size, s, custom_book
+-- Everything about one technique
+function print_power_page(s, y, teach)
+	local side, who, why, index, desc
 
-	x = 0
-	y = 2
-	size = 0
+	side = learn_side(s)
+	who = "Jedi and Sith"
+	if side == 1 then who = "Jedi" end
+	if side == 2 then who = "Sith" end
+	if __spell_school[s][1] == SCHOOL_JEDI_MASTERY then who = "Jedi Masters" end
+	if __spell_school[s][1] == SCHOOL_SITH_MASTERY then who = "Sith Masters" end
 
---[[STOREBROWSE
---HACK/problem: can't browse custom tomes in shops!:
-	if inven_slot == -1 then return 0 end
-]]
-
-	custom_book = {}
-
-	if get_inven_xtra(Ind, inven_slot, 1) ~= 0 then
-		custom_book[1] = get_inven_xtra(Ind, inven_slot, 1) - 1
-	end
-	if get_inven_xtra(Ind, inven_slot, 2) ~= 0 then
-		custom_book[2] = get_inven_xtra(Ind, inven_slot, 2) - 1
-	end
-	if get_inven_xtra(Ind, inven_slot, 3) ~= 0 then
-		custom_book[3] = get_inven_xtra(Ind, inven_slot, 3) - 1
-	end
-	if get_inven_xtra(Ind, inven_slot, 4) ~= 0 then
-		custom_book[4] = get_inven_xtra(Ind, inven_slot, 4) - 1
-	end
-	if get_inven_xtra(Ind, inven_slot, 5) ~= 0 then
-		custom_book[5] = get_inven_xtra(Ind, inven_slot, 5) - 1
-	end
-	if get_inven_xtra(Ind, inven_slot, 6) ~= 0 then
-		custom_book[6] = get_inven_xtra(Ind, inven_slot, 6) - 1
-	end
-	if get_inven_xtra(Ind, inven_slot, 7) ~= 0 then
-		custom_book[7] = get_inven_xtra(Ind, inven_slot, 7) - 1
-	end
-	if get_inven_xtra(Ind, inven_slot, 8) ~= 0 then
-		custom_book[8] = get_inven_xtra(Ind, inven_slot, 8) - 1
-	end
-	if get_inven_xtra(Ind, inven_slot, 9) ~= 0 then
-		custom_book[9] = get_inven_xtra(Ind, inven_slot, 9) - 1
-	end
-
-	__cur_inven_slot = inven_slot
-
-	-- Parse all spells
-	for index, s in custom_book do
-		local color = TERM_L_DARK
-		local lvl = get_level(i, s, 50, -50)
-		local xx, sch_str
-
-		if is_ok_spell(i, s) then
-			if get_mana(i, s, inven_slot) > get_power(i, s) then color = TERM_ORANGE
-			else color = TERM_L_GREEN end
-		end
-
-		xx = nil
-		sch_str = ""
-
-		for index, sch in __spell_school[s] do
-			if xx then
-				sch_str = sch_str.."/"..school(sch).name
-			else
-				xx = 1
-				sch_str = sch_str..school(sch).name
-			end
-		end
-		sch_str = sch_str_lim(sch_str)
-
-		c_prt(color, format("%c) %-22s%-16s %3d %4s %3d%s %s", size + strbyte("a"), spell(s).name, sch_str, lvl, get_mana(i, s, inven_slot), spell_chance(i, s, inven_slot), "%", __spell_info[s]()), y, x)
+	prt("", y, 0)
+	c_prt(side_color(side), spell(s).name, y, 1)
+	c_prt(TERM_WHITE, school(__spell_school[s][1]).name..", for "..who..". Base level "..spell(s).skill_level..".", y, 26)
+	y = y + 1
+	if type(__spell_desc[s]) == "string" then
+		prt("", y, 0)
+		c_prt(TERM_L_WHITE, __spell_desc[s], y, 3)
 		y = y + 1
-		size = size + 1
-	end
-
-	__cur_inven_slot = -1
-
-	prt(format("   %-22s%-14s Level Cost Fail Info", "Name", "Skill"), 1, x)
-	return y
-end
-
--- XXX client only
-function print_spell_desc(s, y)
-	local index, desc, x
-
-	x = 0
-
-	if type(__spell_desc[s]) == "string" then c_prt(TERM_L_BLUE, __spell_desc[s], y, x)
 	else
 		for index, desc in __spell_desc[s] do
-			c_prt(TERM_L_BLUE, desc, y, x)
+			prt("", y, 0)
+			c_prt(TERM_L_WHITE, desc, y, 3)
 			y = y + 1
 		end
 	end
-	if check_affect(s, "piety", FALSE) then
-		c_prt(TERM_L_WHITE, "It uses piety to cast.", y, x)
+	if __tmp_spells[s].bonus then
+		prt("", y, 0)
+		c_prt(TERM_L_GREEN, "Side benefit: "..__tmp_spells[s].bonus, y, 3)
 		y = y + 1
 	end
 	if not check_affect(s, "blind") then
-		c_prt(TERM_ORANGE, "It is castable even while blinded.", y, x)
+		prt("", y, 0)
+		c_prt(TERM_L_WHITE, "You can use it while you are blind.", y, 3)
 		y = y + 1
 	end
-	if not check_affect(s, "confusion") then
-		c_prt(TERM_ORANGE, "It is castable even while confused.", y, x)
+	prt("", y, 0)
+	if get_level(0, s, 50, 0) > 0 then
+		c_prt(TERM_WHITE, format("For you: power %d, %d energy, %d%s fail. %s", get_level(0, s, 50, 0), get_mana(0, s, -1), spell_chance(0, s, -1), "%", __spell_info[s]()), y, 3)
 		y = y + 1
 	end
-
-	return y
-end
-
-
--- paste-spells-to-chat special functions (client side only) --
--- Note: inven_slot is just needed for the wield-quirk boni calculations
-function print_spell_chat(s, inven_slot)
-	local index, desc
-	local i = 0
-
-	local lvl = get_level(i, s, 50, -50)
-	local xx = nil
-	local sch_str = ""
-
-	for index, sch in __spell_school[s] do
-		if xx then
-			sch_str = sch_str.."/"..school(sch).name
+	if teach == 1 then
+		prt("", y, 0)
+		why = learn_reason(0, s)
+		if why == "" then
+			c_prt(TERM_L_GREEN, "Learn it for "..learn_cost(0, s).." skill points. You have "..player.skill_points..".", y, 3)
 		else
-			xx = 1
-			sch_str = sch_str..school(sch).name
+			c_prt(TERM_ORANGE, why, y, 3)
+			if strsub(why, 1, 14) == "You must be le" then
+				c_prt(TERM_L_WHITE, "Then it takes "..learn_cost(0, s).." skill points.", y, 27)
+			end
 		end
+		y = y + 1
 	end
-	sch_str = sch_str_lim(sch_str)
-
-	--format("   %-22s%-14s Level Cost Fail Info", "Name", "Skill")
-	--c_msg_print(format("\255G%-22s%-16s %3d %4s %3d%s %s", spell(s).name, sch_str, lvl, get_mana(i, s, inven_slot), spell_chance(i, s, inven_slot), "%", __spell_info[s]()))
-	Send_msg(format("\255G%-22s%-16s %3d %4s %3d%s %s", spell(s).name, sch_str, lvl, get_mana(i, s, inven_slot), spell_chance(i, s, inven_slot), "%", __spell_info[s]()))
-end
-function print_spell_desc_chat(s)
-	local index, desc
-	local msg = ""
-
-	if type(__spell_desc[s]) == "string" then Send_msg("\255W"..__spell_desc[s])
-	else
-		for index, desc in __spell_desc[s] do
-			msg = msg..desc.." "
-		end
-		Send_msg("\255W"..msg)
-	end
-	if check_affect(s, "piety", FALSE) then
-		Send_msg("\255wIt uses piety to cast.")
-	end
-	if not check_affect(s, "blind") then
-		Send_msg("\255oIt is castable even while blinded.")
-	end
-	if not check_affect(s, "confusion") then
-		Send_msg("\255oIt is castable even while confused.")
-	end
-end
-
-
-function book_spells_num2(inven_slot, sval)
-	local size, index, sch, book
-
-	size = 0
-
---[[STOREBROWSE
-	if inven_slot ~= -1 then
-		book = get_inven_sval(Ind, inven_slot)
-	else
-		book = sval
-	end
-]]
-	if inven_slot >= 0 then
-		book = get_inven_sval(Ind, inven_slot)
-	else
-		book = sval
-	end
-
-	-- Hack: if the book sval is 255 it is a spell scroll, which always has exactly 1 spell
-	if book == 255 then
-		return 1
-	end
-
-	-- Hacks for custom tomes
-	if book == 100 or book == 101 or book == 102 then
---[[STOREBROWSE
---HACK/problem: can't browse custom tomes in shops!:
-		if inven_slot == -1 then return 0 end
-]]
-		if get_inven_xtra(Ind, inven_slot, 9) ~= 0 then
-			return 9
-		end
-		if get_inven_xtra(Ind, inven_slot, 8) ~= 0 then
-			return 8
-		end
-		if get_inven_xtra(Ind, inven_slot, 7) ~= 0 then
-			return 7
-		end
-		if get_inven_xtra(Ind, inven_slot, 6) ~= 0 then
-			return 6
-		end
-		if get_inven_xtra(Ind, inven_slot, 5) ~= 0 then
-			return 5
-		end
-		if get_inven_xtra(Ind, inven_slot, 4) ~= 0 then
-			return 4
-		end
-		if get_inven_xtra(Ind, inven_slot, 3) ~= 0 then
-			return 3
-		end
-		if get_inven_xtra(Ind, inven_slot, 2) ~= 0 then
-			return 2
-		end
-		if get_inven_xtra(Ind, inven_slot, 1) ~= 0 then
-			return 1
-		end
-		--no spells in this custom tome yet
-		return 0
-	end
-
-	-- Parse all spells
-	for index, s in school_book[book] do
-		size = size + 1
-	end
-
-	return size
-end
-
-function spell_x2(inven_slot, sval, spl, s)
-	local book
-
---[[STOREBROWSE
-	if inven_slot ~= -1 then
-		book = get_inven_sval(Ind, inven_slot)
-	else
-		book = sval
-	end
-]]
-	if inven_slot >= 0 then
-		book = get_inven_sval(Ind, inven_slot)
-	else
-		book = sval
-	end
-
-	if book == 255 then
-		return spl
-	elseif book == 100 or book == 101 or book == 102 then
---[[STOREBROWSE
---HACK/problem: can't browse custom tomes in shops!:
-		if inven_slot == -1 then return 0 end
-]]
-		if s == 0 then return get_inven_xtra(Ind, inven_slot, 1) - 1 end
-		if s == 1 then return get_inven_xtra(Ind, inven_slot, 2) - 1 end
-		if s == 2 then return get_inven_xtra(Ind, inven_slot, 3) - 1 end
-		if s == 3 then return get_inven_xtra(Ind, inven_slot, 4) - 1 end
-		if s == 4 then return get_inven_xtra(Ind, inven_slot, 5) - 1 end
-		if s == 5 then return get_inven_xtra(Ind, inven_slot, 6) - 1 end
-		if s == 6 then return get_inven_xtra(Ind, inven_slot, 7) - 1 end
-		if s == 7 then return get_inven_xtra(Ind, inven_slot, 8) - 1 end
-		if s == 8 then return get_inven_xtra(Ind, inven_slot, 9) - 1 end
-		--failure?
-		return 0
-	else
-		local i, x, val
-
-		i, val = next(school_book[book], nil)
-		x = 0
-		while x < s do
-			i, val = next(school_book[book], i)
-			x = x + 1
-		end
-		return val
-	end
-end
-
-function spell_in_book2(inven_slot, book, spell)
-	local i, s
-
-	--treat exception
-	if book == 255 then
-		return FALSE
-	end
-
-	--hack of custom tomes
-	if book == 100 or book == 101 or book == 102 then
-		return spell_in_custom_tome(inven_slot, spell)
-	end
-
-	for i, s in school_book[book] do
-		if s == spell then return TRUE end
-	end
-	return FALSE
-end
-
-function spell_in_custom_tome(inven_slot, spell)
-	local i
-
-	for i = 1, 9 do
-		if get_inven_xtra(Ind, inven_slot, i) - 1 == spell then
-			return TRUE
-		end
-	end
-
-	return FALSE
+	prt("", y, 0)
+	return y + 1
 end
 
 -- Returns spell chance of failure for spell
@@ -731,10 +391,7 @@ function spell_chance(i, s, inven_slot)
 		hack_force_spell_level = 0
 	end
 
-	local __prev_inven_slot = __cur_inven_slot
-	__cur_inven_slot = -1
 	local lev = get_level(i, s, 50)
-	__cur_inven_slot = inven_slot
 
 	-- Hack: "101" means 100% chance to succeed ('fail' is unsigned byte, so it'll be 157) - C. Blue
 	if (s_ptr.fail == 101) then
@@ -747,8 +404,6 @@ function spell_chance(i, s, inven_slot)
 		chance = lua_spell_chance(i, s_ptr.fail, lev, s_ptr.skill_level, get_mana(i, s, inven_slot), get_power(i, s), get_spell_stat(s, ply))
 	end
 
-	__cur_inven_slot = __prev_inven_slot
-
 	--unhack: LIMIT_SPELLS
 	-- client-side (0) or server-side (>=1) ?
 	if i ~= 0 then
@@ -757,12 +412,6 @@ function spell_chance(i, s, inven_slot)
 	--client version recent enough to even know 'hack_force_spell_level'? (otherwise we'd get a lua error)
 	elseif (def_hack("hack_force_spell_level", nil)) then
 		hack_force_spell_level = ls
-	end
-
-	--for WIELD_BOOKS:
-	if (inven_slot == INVEN_WIELD) then
-		chance = chance - 5 -- note: we allow going below the usual minimum chance (derived from adj_mag_fail) here
-		if (chance < 0) then chance = 0 end
 	end
 
 	-- Return the chance
@@ -875,9 +524,8 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 		end
 
 		-- Level requirements met?
-		if (get_level(i, s, 50, -50) < 1) then
-			msg_print(i, "\255sYour skill is not high enough!")
-			lua_intrusion(i, "bad spell level")
+		if (get_level(i, s, 50, 0) < 1) then
+			msg_print(i, "\255sYou are too weak for "..spell(s).name.." now. You must be level "..learn_level(s).." again.")
 			return 0
 		end
 
@@ -888,7 +536,6 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 			ply.energy = ply.energy - energy / 3
 			--if (get_check2("You do not have enough "..get_power_name(s)..", do you want to try anyway?", FALSE) == FALSE) then return end
 			msg_print(i, "\255oYou do not have enough energy for "..spell(s).name..".")
-			__cur_inven_slot = -1
 			return 0
 		end
 
@@ -901,13 +548,7 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 
 		-- Invoke the spell effect
 		if (magik(spell_chance(i, s, other.book)) == FALSE) then
-			local mp_cost = get_mana(i, s, -1) --actually DON'T apply WIELD_BOOKS bonus here yet, we do it below, for fractional chance..
-			--allow fractions of MP, conferred as +1 being applied at appropriate chance. Never go below 1 MP cost though.
-			if (other.book == INVEN_WIELD and mp_cost > 1) then
-				local mp_costr = mod(mp_cost, 5)
-				mp_cost = (mp_cost * 80) / 100 --LUA will round down (int)
-				if (mp_costr ~= 0 and randint(5) > mp_costr) then mp_cost = mp_cost + 1 end
-			end
+			local mp_cost = get_mana(i, s, -1)
 
 			msg_print(i, "You use "..spell(s).name..".")
 
@@ -916,7 +557,6 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 			adjust_power(i, s, -mp_cost)
 			use = TRUE
 
-			__cur_inven_slot = other.book
 			force_sound_begin(i, get_force_sound(s))
 			if (__spell_spell[s](other) ~= nil) then
 				--correct the situation - we have to do it this way round,
@@ -928,7 +568,6 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 				force_sound_begin(0, "")
 			end
 			force_sound_end(i)
-			__cur_inven_slot = -1
 		else
 			local index, sch
 
@@ -952,7 +591,6 @@ function cast_school_spell(i, s, s_ptr, no_cost, other)
 	else
 		__spell_spell[s](other)
 	end
-	__cur_inven_slot = -1
 
 	if use == TRUE then
 		-- Take a turn
@@ -996,27 +634,12 @@ function test_school_spell(i, s, inven_slot)
 	end
 
 	-- Level requirements met?
-	if (get_level(i, s, 50, -50) < 1) then
+	if (get_level(i, s, 50, 0) < 1) then
 		return 4
 	end
 
 	return 0
 end
-
---WARNING: Don't call this via exec_lua(0,..) from within a function that uses 'player' LUA variable!
---The C version is get_book_name_color() in object1.c.
-function get_spellbook_name_colour(i)
-	local s
-
-	s = __spell_school[i][1]
-	-- blue for the Jedi
-	if (s == SCHOOL_HEALING or s == SCHOOL_PROTECTION or s == SCHOOL_JEDI_MASTERY) then return TERM_L_BLUE end
-	-- red for the Sith
-	if (s == SCHOOL_LIGHTNING or s == SCHOOL_CHOKE or s == SCHOOL_RAGE or s == SCHOOL_SITH_MASTERY) then return TERM_L_RED end
-	-- yellow for what both can learn
-	return TERM_YELLOW
-end
-
 
 -- Helper functions
 HAVE_ARTIFACT = 0
@@ -1112,106 +735,4 @@ end
 function get_spell_friendly(s)
 	if not __tmp_spells[s].friendly then return 0
 	else return __tmp_spells[s].friendly end
-end
-
--- Reduce length of multi-school spells' "School" entry string
-function sch_str_lim(s)
-	local i
-
-	-- nothing to do?
-	if strlen(s) <= 16 then
-		return s
-	end
-
-	-- shorten common words
-	while 1 do
-		i = strfind(s, "Holy ")
-		if i ~= nil then
-			s = strsub(s, 1, i).."."..strsub(s, i + 5)
-		else
-			break
-		end
-	end
-
-	while 1 do
-		i = strfind(s, "Lore")
-		if i ~= nil then
-			s = strsub(s, 1, i).."."..strsub(s, i + 4)
-		else
-			break
-		end
-	end
-
-	while 1 do
-		i = strfind(s, "Thought ")
-		if i ~= nil then
-			s = strsub(s, 1, i).."."..strsub(s, i + 8)
-		else
-			break
-		end
-	end
-	while 1 do
-		i = strfind(s, "Mental ")
-		if i ~= nil then
-			s = strsub(s, 1, i).."."..strsub(s, i + 7)
-		else
-			break
-		end
-	end
-	while 1 do
-		i = strfind(s, "Psycho-")
-		if i ~= nil then
-			s = strsub(s, 1, i).."."..strsub(s, i + 7)
-		else
-			break
-		end
-	end
-
-	-- limit length if still not enough
-	s = strsub(s, 1, 16)
-
-	return s
-end
-
-
--- ===================================================================
--- for new spell system rework, with I,II,III,IV,V discrete stages etc
-
--- Return the name of the spell at position #s_ind
--- in the spell book in inventory slot inven_slot - C. Blue
-function get_spellname_in_book(inven_slot, s_ind)
-	local s, book, i
-
-	s = get_inven_pval(Ind, inven_slot)
-	book = get_inven_sval(Ind, inven_slot)
-
-	if book == 255 then
-		-- spell scrolls only have 1 spell (index 1)
-		if s_ind == 1 then
-			return spell(s).name
-		else
-			return ""
-		end
-	end
-
-	-- custom tomes
-	if book == 100 or book == 101 or book == 102 then
-		if s_ind > 9 then
-			return ""
-		end
-
-		s = get_inven_xtra(Ind, inven_slot, s_ind) - 1
-		if s ~= -1 then
-			return spell(s).name
-		end
-		return ""
-	end
-
-	-- static books aka handbooks and tomes
-	for i, s in school_book[book] do
-		if i == s_ind then
-			return spell(s).name
-		end
-	end
-	return ""
 end

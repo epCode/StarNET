@@ -866,474 +866,156 @@ void do_ghost(void) {
 
 
 /*
- * Schooled magic
+ * StarNET: Techniques of the Force. The character has learned them from
+ * holocrons and carries them in his head (p_ptr->force_known).
  */
-
-/*
- * Find a spell in any books/objects
- *
- * This is modified code from ToME. - mikaelh
- *
- * Note: Added bool inven_first because it's used for
- * get_item_extra_hook; it's unused here though - C. Blue
- */
-static int hack_force_spell = -1;
 int hack_force_spell_level = 0;
-#ifndef DISCRETE_SPELL_SYSTEM /* good method before the big spell system rework */
-bool get_item_hook_find_spell(int *item, int mode) {
-	int i, spell;
-	char buf[80];
-	char buf2[100];
 
-	(void) mode; /* suppress compiler warning */
+/* How many fit onto one page of the list */
+#define FORCE_PAGE	20
 
-	strcpy(buf, "");
-	if (!get_string("Power name? ", buf, 79))
-		return(FALSE);
-	sprintf(buf2, "return find_spell(\"%s\")", buf);
-	spell = exec_lua(0, buf2);
-	if (spell == -1) return(FALSE);
+/* Find a technique by (the beginning of) its name */
+static int find_known_power(cptr name) {
+	int i, s, num = exec_lua(0, "return known_powers()"), len = strlen(name), found = -1;
 
-	for (i = 0; i < INVEN_TOTAL; i++) {
-		object_type *o_ptr = &inventory[i];
-
-		if (o_ptr->tval == TV_BOOK) {
-			/* A random book ? */
-			if ((o_ptr->sval == SV_SPELLBOOK) && (o_ptr->pval == spell)) {
-				*item = i;
-				hack_force_spell = spell;
-				return(TRUE);
-			}
-			/* A normal book */
-			else {
-				sprintf(buf2, "return spell_in_book2(%d, %d, %d)", i, o_ptr->sval, spell);
-				if (exec_lua(0, buf2)) {
-					*item = i;
-					hack_force_spell = spell;
-					return(TRUE);
-				}
-			}
-		}
+	if (!len) return(-1);
+	for (i = 0; i < num; i++) {
+		s = exec_lua(0, format("return known_power(%d)", i));
+		if (s < 0) break;
+		if (!strcasecmp(school_spells[s].name, name)) return(s);
+		if (found == -1 && !strncasecmp(school_spells[s].name, name, len)) found = s;
 	}
-
-	return(FALSE);
+	return(found);
 }
-#else /* new method that allows to enter partial spell names, for comfortable 'I/II/III..' handling */
-#define ALLOW_DUPLICATE_NAMES /* Allow multiple spells of the same name? (in different schools). It picks the spell with highest level. */
-bool get_item_hook_find_spell(int *item, int mode) {
-	int i, spos, highest = 0, current, spell;
-#ifdef ALLOW_DUPLICATE_NAMES
-	int slev, slev_max = 0;
-#endif
-	char buf[80], buf2[100], sname[40], *bufptr;
-	object_type *o_ptr;
-	bool exact_match = FALSE, combo_spell, found_something = FALSE;
 
-	(void) mode; /* suppress compiler warning */
-
-
-	strcpy(buf, "");
-	if (!get_string("Power name? ", buf, 79)) return(FALSE);
-
-	if (strlen(buf) >= 4) {
-		bufptr = buf + strlen(buf);
-		if (!strcasecmp(bufptr - 2, " I") ||
-		    !strcasecmp(bufptr - 3, " II") ||
-		    !strcasecmp(bufptr - 4, " III") ||
-		    !strcasecmp(bufptr - 3, " IV") ||
-		    !strcasecmp(bufptr - 2, " V") ||
-		    !strcasecmp(bufptr - 3, " VI"))
-			exact_match = TRUE;
-	}
-
-	/* Note about WIELD_BOOKS: This inventory iteration does not break if it finds a match,
-	   so any spells at INVEN_WIELD will override their equivalents up to INVEN_PACK,
-	   hence the search order from inven slot 0 upwards is correct. */
-	for (i = 0; i < INVEN_TOTAL; i++) {
-		o_ptr = &inventory[i];
-		if (o_ptr->tval != TV_BOOK) continue;
-
-		spos = 0;
-		do {
-			spos++;
-			sprintf(buf2, "return get_spellname_in_book(%d, %d)", i, spos); //note: get_spellname_in_book() is not ready for DSS_EXPANDED_SCROLLS!
-			strcpy(sname, string_exec_lua(0, buf2));
-			if (!sname[0]) break;
-
-			/* does this spell actually have different versions? */
-			combo_spell = FALSE;
-			current = 0;
-			if (strlen(sname) >= 4) {
-				bufptr = sname + strlen(sname);
-				if (!strcasecmp(bufptr - 2, " I")) current = 1;
-				if (!strcasecmp(bufptr - 3, " II")) current = 2;
-				if (!strcasecmp(bufptr - 4, " III")) current = 3;
-				if (!strcasecmp(bufptr - 3, " IV")) current = 4;
-				if (!strcasecmp(bufptr - 2, " V")) current = 5;
-				if (!strcasecmp(bufptr - 3, " VI")) current = 6;
-				if (current) combo_spell = TRUE;
-			}
-
-			/* Only allow testing for partial match if it's a combo spell */
-			if (exact_match || !combo_spell) {
-				if (strcasecmp(buf, sname)) continue;
-			} else {
-				if (strncasecmp(buf, sname, strlen(buf))) continue;
-			}
-
-			/* get the spell's spell array index */
-#ifndef ALLOW_DUPLICATE_NAMES /* old method: doesn't allow two spells of similar name (when in different schools), and is redundant as we already know item+pos of spell -> no need to search for it again */
-			sprintf(buf2, "return find_spell(\"%s\")", sname);
-#else
-			sprintf(buf2, "return find_spell_from_item(%d, %d, \"%s\")", i, spos, buf);
-#endif
-			spell = exec_lua(0, buf2);
-			if (spell == -1) return(FALSE); /* paranoia - can't happen */
-
-			/* hack: if this is a multi-version spell, keep it in mind but continue
-			   checking, if we can not cast this particular version of it. */
-			if (!exact_match && combo_spell) {
-				if (!found_something) {
-					/* assume that we can probably cast this spell */
-					*item = i;
-					hack_force_spell = spell;
-					found_something = TRUE;
-				}
-
-#ifndef ALLOW_DUPLICATE_NAMES /* old method: doesn't allow two spells of similar name (when in different schools) */
-				sprintf(buf2, "return is_ok_spell(0, %d)", spell);
-				if (!exec_lua(0, buf2)) continue;
-#else
-				sprintf(buf2, "return is_ok_spell2(0, %d)", spell);
-				if (!(slev = exec_lua(0, buf2))) continue;
-				if (slev > slev_max && current == highest) {
-					slev_max = slev;
-					/* the highest spell we found so far that we can cast -
-					   it's same tier, but from a different school and actually of higher spell-level! */
-					*item = i;
-					hack_force_spell = spell;
-				}
-#endif
-
-				if (current > highest) {
-					/* the highest spell we found so far that we can cast */
-					*item = i;
-					hack_force_spell = spell;
-					highest = current;
-				}
-
-				/* continue checking, maybe we find a higher spell variant that is still usable */
-				continue;
-			}
-
-#ifndef ALLOW_DUPLICATE_NAMES /* old method: doesn't allow two spells of similar name (when in different schools) */
-			/* assume that we can probably cast this spell */
-			*item = i;
-			hack_force_spell = spell;
-			found_something = TRUE;
-
-			/* Ok, we found a spell that we can use, or we didn't find
-			   an alternative compound-spell's sub-spell variant. */
-			return(TRUE);
-#else
-			sprintf(buf2, "return is_ok_spell2(0, %d)", spell);
-			if (!(slev = exec_lua(0, buf2))) continue;
-			if (slev > slev_max) {
-				slev_max = slev;
-				/* the highest spell we found so far that we can cast -
-				   it's same tier, but from a different school and actually of higher spell-level! */
-				*item = i;
-				hack_force_spell = spell;
-				found_something = TRUE;
-			}
-			//continue searching, maybe we find a spell of higher level and same name from another school..
-#endif
-		} while (TRUE);
-	}
-
-	if (found_something) return(TRUE);
-	return(FALSE);
-}
-#endif
-
-/*
- * Get a spell from a book
- */
-s32b get_school_spell(cptr do_what, int *item_book) {
-	int i, item;
-	u32b spell = -1;
-	int num = 0, where = 1;
-	int ask;
-	bool flag, redraw;
+/* Everything about one technique that you know. Returns TRUE if you want to use it now. */
+static bool explain_power(int s) {
 	char choice;
-	char out_val[160], out_val2[160];
-	char buf2[40];
-	object_type *o_ptr;
-	//int tmp;
-	int sval, pval;
+	bool use = FALSE, attack = exec_lua(0, format("return get_spell_ftk(%d)", s)) != 0;
 
-//TODO: Subinventories!!! Prevent sending a wrong item_book etc to Receive_activate_skill!
-
-	hack_force_spell = -1;
-	hack_force_spell_level = 0;
-
-	if (*item_book < 0) {
-		get_item_extra_hook = get_item_hook_find_spell;
-		item_tester_tval = TV_BOOK;
-		sprintf(buf2, "You have no book to %s from.", do_what);
-		sprintf(out_val, "%s from which book?", do_what);
-		out_val[0] = toupper(out_val[0]);
-		if (sflags1 & SFLG1_LIMIT_SPELLS) {
-			if (!c_get_item(&item, out_val, (USE_INVEN |
-			    USE_EQUIP | /* for WIELD_BOOKS */
-			    USE_EXTRA | USE_LIMIT | NO_FAIL_MSG) )) {
-				if (item == -2) c_msg_format("%s", buf2);
-				return(-1);
-			}
-		} else {
-			if (!c_get_item(&item, out_val, (USE_INVEN |
-			    USE_EQUIP | /* for WIELD_BOOKS */
-			    USE_EXTRA | NO_FAIL_MSG) )) {
-				if (item == -2) c_msg_format("%s", buf2);
-				return(-1);
-			}
+	Term_save();
+	Term_clear();
+	exec_lua(0, format("return print_power_page(%d, 2, 0)", s));
+	while (TRUE) {
+		if (attack) Term_putstr(3, 12, -1, TERM_L_WHITE, p_ptr->force_auto == s + 1 ?
+		    "You use this by yourself when an enemy is next to you. (o = stop that)" :
+		    "o = use it by yourself whenever an enemy is next to you               ");
+		if (!get_com("(u = use it now, ESC = back) ", &choice)) break;
+		if (choice == 'u') {
+			use = TRUE;
+			break;
 		}
-	} else {
-		/* Already given */
-		item = *item_book;
+		if (choice == 'o' && attack) {
+			Send_msg(p_ptr->force_auto == s + 1 ? "/arf -" : format("/arf %s", school_spells[s].name));
+			break;
+		}
 	}
+	Term_load();
+	return(use);
+}
 
-	/* Get the item (in the pack) */
-	if (item >= 0) o_ptr = &inventory[item];
-	else return(-1);
+/* Pick one of the techniques that you know. Returns -1 if you didn't. */
+s32b get_force_power(void) {
+	int num = exec_lua(0, "return known_powers()"), start = 0, here, i, s = -1, where;
+	char choice, buf[MAX_CHARS], prompt[MAX_CHARS];
+	bool ok = FALSE;
 
-	/* Nothing chosen yet */
-	flag = FALSE;
-
-	/* No redraw yet */
-	redraw = FALSE;
-
-	/* No spell to cast by default */
-	spell = -1;
-
-	/* Is it a random book, or something else ? */
-	if (o_ptr->tval == TV_BOOK) {
-		sval = o_ptr->sval;
-		pval = o_ptr->pval;
-	} else {
-		/* Only books allowed */
+	if (!num) {
+		c_msg_print("You haven't learned any techniques of the Force yet. Find a holocron, and press 'r'.");
 		return(-1);
 	}
 
-	if (hack_force_spell == -1) {
-		sprintf(out_val, "return book_spells_num2(%d, %d)", item, sval);
-		num = exec_lua(0, out_val);
+	Term_save();
+	while (!ok) {
+		here = num - start > FORCE_PAGE ? FORCE_PAGE : num - start;
+		Term_restore();
+		where = exec_lua(0, format("return print_known_powers(%d, %d)", start, here));
+		screen_line_icky = where;
+		sprintf(prompt, "Use what? (%c-%c, %c-%c = explain, @ = name%s, ESC) ", I2A(0), I2A(here - 1), I2A(0) - 'a' + 'A', I2A(here - 1) - 'a' + 'A',
+		    num > FORCE_PAGE ? ", SPACE = more" : "");
+		if (!get_com(prompt, &choice)) break;
 
-		/* Build a prompt (accept all spells) */
-		if (num)
-			strnfmt(out_val2, 78, "(Powers %c-%c, Descs %c-%c, *=List, ESC=exit) %^s which power? ",
-			    I2A(0), I2A(num - 1), I2A(0) - 'a' + 'A', I2A(num - 1) - 'a' + 'A',  do_what);
-		else
-			strnfmt(out_val2, 78, "No powers available - ESC=exit");
-
-		if (c_cfg.always_show_lists) {
-			/* Show list */
-			redraw = TRUE;
-
-			/* Save the screen */
-			Term_save();
-
-			/* Display a list of spells */
-			sprintf(out_val, "return print_book2(0, %d, %d, %d)", item, sval, pval);
-			where = exec_lua(0, out_val);
+		if (choice == ' ' || choice == '+') {
+			start += FORCE_PAGE;
+			if (start >= num) start = 0;
+			continue;
 		}
-
-		/* Get a spell from the user */
-		while (!flag && get_com(out_val2, &choice)) {
-			/* Request redraw */
-			if (((choice == ' ') || (choice == '*') || (choice == '?'))) {
-				/* Show the list */
-				if (!redraw) {
-					/* Show list */
-					redraw = TRUE;
-
-					/* Save the screen */
-					Term_save();
-
-					/* Display a list of spells */
-					sprintf(out_val, "return print_book2(0, %d, %d, %d)", item, sval, pval);
-					where = exec_lua(0, out_val);
-				}
-
-				/* Hide the list */
-				else {
-					/* Hide list */
-					redraw = FALSE;
-					where = 1;
-
-					/* Restore the screen */
-					Term_load();
-				}
-
-				/* Redo asking */
-				continue;
+		if (choice == '-') {
+			start -= FORCE_PAGE;
+			if (start < 0) start = ((num - 1) / FORCE_PAGE) * FORCE_PAGE;
+			continue;
+		}
+		/* (old macros still pick a book here) */
+		if (choice >= '0' && choice <= '9') continue;
+		if (choice == '.') { /* the F2 key */
+			s = exec_lua(0, "return basic_attack()");
+			ok = TRUE;
+		} else if (choice == '@') {
+			buf[0] = 0;
+			if (!get_string("Name? ", buf, 40)) continue;
+			s = find_known_power(buf);
+			if (s == -1) {
+				Term_restore();
+				bell();
+				c_msg_format("You don't know a technique called '%s'.", buf);
+				break;
 			}
-
-			/* Note verify */
-			ask = (isupper(choice));
-
-			/* Lowercase */
-			if (ask) choice = tolower(choice);
-
-			/* Extract request */
-			i = (islower(choice) ? A2I(choice) : -1);
-
-			/* Totally Illegal */
-			if ((i < 0) || (i >= num)) {
+			ok = TRUE;
+		} else {
+			i = islower(choice) ? A2I(choice) : (isupper(choice) ? choice - 'A' : -1);
+			if (i < 0 || i >= here) {
 				bell();
 				continue;
 			}
-
-			/* Verify it */
-			if (ask) {
-				/* Show the list */
-				if (!redraw) {
-					/* Show list */
-					redraw = TRUE;
-
-					/* Save the screen */
-					Term_save();
-
-				}
-
-				/* Display a list of spells */
-				sprintf(out_val, "return print_book2(0, %d, %d, %d)", item, sval, pval);
-				where = exec_lua(0, out_val);
-				sprintf(out_val, "print_spell_desc(spell_x2(%d, %d, %d, %d), %d)", item, sval, pval, i, where);
-				exec_lua(0, out_val);
-			} else {
-				/* Save the spell index */
-				sprintf(out_val, "return spell_x2(%d, %d, %d, %d)", item, sval, pval, i);
-				spell = exec_lua(0, out_val);
-
-				/* Require "okay" spells */
-				sprintf(out_val, "return is_ok_spell(0, %d)", spell);
-				if (!exec_lua(0, out_val)) {
-					bell();
-					c_msg_format("You may not %s that power.", do_what);
-					spell = -1;
-					continue;
-				}
-
-				/* Stop the loop */
-				flag = TRUE;
+			s = exec_lua(0, format("return known_power(%d)", start + i));
+			if (isupper(choice)) {
+				if (!explain_power(s)) continue;
 			}
+			ok = TRUE;
 		}
-	} else {
-		/* Require "okay" spells */
-		sprintf(out_val, "return is_ok_spell(0, %d)", hack_force_spell);
-		if (exec_lua(0, out_val)) {
-			flag = TRUE;
-			spell = hack_force_spell;
-		} else {
+		if (!exec_lua(0, format("return is_ok_spell(0, %d)", s))) {
 			bell();
-			c_msg_format("You may not %s that power.", do_what);
-			spell = -1;
+			c_msg_format("You are too weak for %s now. You must be level %d again.", school_spells[s].name, (int)exec_lua(0, format("return learn_level(%d)", s)));
+			ok = FALSE;
+			break;
 		}
-	}
-
-	/* Restore the screen */
-	if (redraw) Term_load();
-
-	/* Abort if needed */
-	if (!flag) return(-1);
-
-	//tmp = spell;
-	*item_book = item;
-	return(spell + 1000 * hack_force_spell_level);
-}
-
-/* TODO: handle blindness */
-void browse_school_spell(int item, int book, int pval) {
-	int i;
-	int num = 0, where = 1;
-	int ask;
-	char choice;
-	char out_val[160], out_val2[160];
-	int sval = book;
-
-#ifdef USE_SOUND_2010
-	if (sval == SV_SPELLBOOK) sound(browse_sound_idx, SFX_TYPE_COMMAND, 100, 0, 0, 0);
-	else sound(browsebook_sound_idx, SFX_TYPE_COMMAND, 100, 0, 0, 0);
-#endif
-
-	sprintf(out_val, "return book_spells_num2(%d, %d)", item, sval);
-	num = exec_lua(0, out_val);
-
-	/* Build a prompt (accept all spells) */
-	if (num)
-		strnfmt(out_val2, 78, "(Powers %c-%c, Paste to chat %c-%c, ESC=exit) which power? ", I2A(0), I2A(num - 1), I2A(0) - 'a' + 'A', I2A(num - 1) - 'a' + 'A');
-	else
-		strnfmt(out_val2, 78, "No powers available - ESC=exit");
-
-	/* Save the screen */
-	Term_save();
-
-	/* Display a list of spells */
-	sprintf(out_val, "return print_book2(0, %d, %d, %d)", item, sval, pval);
-	where = exec_lua(0, out_val);
-	/* Allow rest of the screen starting at this line to keep getting updated instead of staying frozen */
-	screen_line_icky = where;
-
-	/* Get a spell from the user */
-	while (get_com(out_val2, &choice)) {
-		/* Restore the screen (ie Term_load() without 'popping' it) */
-		Term_restore();
-
-		/* Display a list of spells */
-		sprintf(out_val, "return print_book2(0, %d, %d, %d)", item, sval, pval);
-		where = exec_lua(0, out_val);
-
-		/* Note verify */
-		ask = (isupper(choice));
-
-		/* Lowercase */
-		if (ask) choice = tolower(choice);
-
-		/* Extract request */
-		i = (islower(choice) ? A2I(choice) : -1);
-
-		/* Totally Illegal */
-		if ((i < 0) || (i >= num)) {
-			bell();
-			continue;
-		}
-
-		/* Restore the screen */
-		/* Term_load(); */
-
-		/* Specialty: We use 'ask' aka upper-case spell letter here to paste the spell entry to chat. */
-		if (ask) {
-			/* Display a list of spells */
-			sprintf(out_val, "print_spell_chat(spell_x2(%d, %d, %d, %d), %d)", item, sval, pval, i, item);
-			exec_lua(0, out_val);
-			sprintf(out_val, "print_spell_desc_chat(spell_x2(%d, %d, %d, %d))", item, sval, pval, i);
-			exec_lua(0, out_val);
-			continue;
-		}
-
-		/* Display a list of spells */
-		sprintf(out_val, "return print_book2(0, %d, %d, %d)", item, sval, pval);
-		where = exec_lua(0, out_val);
-		sprintf(out_val, "return print_spell_desc(spell_x2(%d, %d, %d, %d), %d)", item, sval, pval, i, where);
-		where = exec_lua(0, out_val);
-		/* Allow rest of the screen starting at this line to keep getting updated instead of staying frozen */
-		screen_line_icky = where;
 	}
 	screen_line_icky = -1;
 	screen_column_icky = -1;
+	Term_load();
+	return(ok ? s : -1);
+}
 
-	/* Restore the screen */
+/* Look inside of a holocron. (Negative item: in a shop) */
+void browse_school_spell(int item, int book, int pval) {
+	object_type *o_ptr = item < 0 ? &store.stock[-item - 1] : &inventory[item];
+	int list[9], n = 0, i, y;
+	char choice;
+
+#ifdef USE_SOUND_2010
+	sound(browse_sound_idx, SFX_TYPE_COMMAND, 100, 0, 0, 0);
+#endif
+
+	if (book == SV_SPELLBOOK) list[n++] = pval;
+	else {
+		if (o_ptr->xtra1 > 0) list[n++] = o_ptr->xtra1 - 1;
+		if (o_ptr->xtra2 > 0) list[n++] = o_ptr->xtra2 - 1;
+		if (o_ptr->xtra3 > 0) list[n++] = o_ptr->xtra3 - 1;
+	}
+
+	Term_save();
+	Term_clear();
+	y = 2;
+	for (i = 0; i < n; i++) y = exec_lua(0, format("return print_power_page(%d, %d, 1)", list[i], y));
+
+	while (get_com(item < 0 ? "(ESC = back) " : "(l = learn, ESC = back) ", &choice)) {
+		if (choice == 'l' && item >= 0) {
+			Term_load();
+			Send_read(item);
+			return;
+		}
+		if (choice == ' ') break;
+	}
 	Term_load();
 }
 

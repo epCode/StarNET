@@ -1,4 +1,4 @@
-"""Reads species, classes, skills and Force powers out of the game's own files,
+"""Reads species, classes, skills and techniques of the Force out of the game's own files,
 for the skill builder. The rules are the ones in src/server/skills.c."""
 import ast
 import operator
@@ -145,31 +145,46 @@ def skill_list(text):
 def masters(text, defines):
     """What a Jedi or Sith Master gets on top, from shape_Maia_skills()."""
     found = {}
-    for name, block in re.findall(r"case TRAIT_(\w+)_MASTER:(.*?)break;", text, re.S):
+    for case in re.finditer(r"case TRAIT_(\w+)_MASTER:", text):
+        name, block = case.group(1), text[case.end():text.index("break;", case.end())]
         master = {"set": {}, "better": {}}
         for skill, ratio in re.findall(r"s_info\[(SKILL_\w+)\]\.mod = (\d+);", block):
             base = re.search(r"s_info\[%s\]\.value = (\d+);" % skill, block)
             master["set"][defines.number(skill)] = [int(base.group(1)) if base else 0, int(ratio)]
         for skill, percent in re.findall(r"improve_skill_mod\(p_ptr, (SKILL_\w+), (\d+)\)", block):
             master["better"][defines.number(skill)] = int(percent)
-        if master["set"]:
+        if master["set"] or master["better"]:
             found[name.capitalize()] = master
     return found
 
 
-def powers(root, defines):
-    """{skill number: [[level, name], ...]} from the Force power scripts."""
-    schools = {name: defines.number(skill) for name, skill in re.findall(
-        r'(SCHOOL_\w+)\s*=\s*add_school\s*\{.*?\["skill"\]\s*=\s*(SKILL_\w+)', read(root, SCHOOLS), re.S)}
-    found = {}
+# Who can learn from which holocrons: learn_side() and learn_reason() in lib/scpt/s_aux.lua
+FORCE = ("Jedi", "Jedi Temple Guard", "Sith", "Adventurer")
+LEARNERS = {"MIND_TRICKS": ("Jedi", "Sith", "Adventurer"), "HEALING": ("Jedi", "Jedi Temple Guard", "Adventurer"),
+            "PROTECTION": ("Jedi", "Jedi Temple Guard", "Adventurer"), "LIGHTNING": ("Sith", "Adventurer"),
+            "CHOKE": ("Sith",), "RAGE": ("Sith",), "JEDI_MASTERY": ("Jedi",), "SITH_MASTERY": ("Sith",)}
+
+# What they know from the start: force_birth() in src/server/force.c
+BEGIN = {"Jedi": ("Force Push", "Force Barrier", "Ignite"), "Jedi Temple Guard": ("Force Barrier", "Ignite"),
+         "Sith": ("Shock", "Fury", "Ignite")}
+
+
+def techniques(root):
+    """The techniques of the Force, from the scripts lib/scpt/f_*.lua."""
+    trees = dict(re.findall(r'SCHOOL_(\w+)\s*=\s*add_school\s*\{.*?\["name"\]\s*=\s*"([^"]+)"', read(root, SCHOOLS), re.S))
+    found = []
     for path in sorted((Path(root) / "lib/scpt").glob("f_*.lua")):
         for block in re.split(r"=\s*add_spell\b", path.read_text(encoding="utf-8", errors="replace"))[1:]:
             name = re.search(r'\["name"\]\s*=\s*"([^"]+)"', block)
-            level = re.search(r'\["level"\]\s*=\s*(\d+)', block)
-            school = re.search(r'\["school"\]\s*=\s*\{?\s*(SCHOOL_\w+)', block)
-            if name and level and school and school.group(1) in schools:
-                found.setdefault(schools[school.group(1)], []).append([int(level.group(1)), name.group(1)])
-    return {skill: sorted(entries) for skill, entries in found.items()}
+            base = re.search(r'\["level"\]\s*=\s*(\d+)', block)
+            tree = re.search(r'\["school"\]\s*=\s*\{?\s*SCHOOL_(\w+)', block)
+            # Release Minds comes with You Are Not Needed
+            if name and base and tree and tree.group(1) in trees and name.group(1) != "Release Minds":
+                found.append({"name": name.group(1), "base": int(base.group(1)), "tree": trees[tree.group(1)],
+                              "classes": LEARNERS.get(tree.group(1), FORCE),
+                              "free": [c for c in BEGIN if name.group(1) in BEGIN[c]], "master": tree.group(1).endswith("_MASTERY")})
+    order = list(trees.values())
+    return sorted(found, key=lambda t: (order.index(t["tree"]), t["base"]))
 
 
 def read(root, name):
@@ -195,7 +210,7 @@ def load(root):
         "species": [species(row, defines) for row in c_table(tables, "race_info")],
         "classes": [cls for cls in classes if cls],
         "skills": skill_list(read(root, SKILLS)),
-        "powers": powers(root, defines),
+        "techniques": techniques(root),
         "statNames": STATS,
         "pointsPerLevel": 5 if not defines.get("SKILL_NB_BASE") else max(
             int(n) for n in re.findall(r"define\s+SKILL_NB_BASE\s+(\d+)", read(root, DEFINES))),

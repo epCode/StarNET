@@ -2862,12 +2862,17 @@ void get_object_visual(char32_t *cp, byte *ap, object_type *o_ptr, player_type *
 	/* Normal attr */
 	(*ap) = object_attr(o_ptr);
 
-	/* The look of a holocron with chosen content depends on what is in it, unless it has got a picture */
-	if (o_ptr->tval == TV_BOOK && (is_custom_tome(o_ptr->sval) || o_ptr->sval == SV_SPELLBOOK)) {
-		int side = holocron_side(o_ptr);
+	/* A holocron looks like the technique inside of it. (The first twelve kinds in k_info.txt
+	   are only there for this: They have the letters and pictures of the skill trees.) */
+	if (o_ptr->tval == TV_BOOK) {
+		int side = holocron_side(o_ptr), list[FORCE_GREAT_MAX];
 
+		if (o_ptr->sval == SV_SPELLBOOK && force_inside(o_ptr, list)) {
+			int k = lookup_kind(TV_BOOK, spell_school[list[0]]);
+
+			(*cp) = p_ptr->ascii_items ? k_info[k].d_char : p_ptr->k_char[k];
+		} else if ((*cp) == k_info[o_ptr->k_idx].d_char) (*cp) = side == 1 ? '#' : (side == 2 ? '^' : '*');
 		(*ap) = get_book_name_color(o_ptr);
-		if ((*cp) == k_info[o_ptr->k_idx].d_char) (*cp) = side == 1 ? '#' : (side == 2 ? '^' : '*');
 	}
 
 	/* Lightsabers have a blade color */
@@ -5581,10 +5586,25 @@ static void wild_display_mini_map(int Ind, char mode) {
 	mc[0][0] = mc[0][x] = mc[y][0] = mc[y][x] = '+';
 
 	/* Draw the horizontal edges */
-	for (x = 1; x < max_wx; x++) mc[0][x] = mc[y][x] = '-';
+	for (x = 1; x < max_wx - 1; x++) mc[0][x] = mc[y][x] = '-';
 
 	/* Draw the vertical edges */
-	for (y = 1; y < max_wy; y++) mc[y][0] = mc[y][x] = '|';
+	x = max_wx - 1;
+	for (y = 1; y < max_wy - 1; y++) mc[y][0] = mc[y][x] = '|';
+
+	/* The frame is visible, and says which world this is */
+	for (x = 0; x < max_wx; x++) ma[0][x] = ma[max_wy - 1][x] = TERM_L_WHITE;
+	for (y = 0; y < max_wy; y++) ma[y][0] = ma[y][max_wx - 1] = TERM_L_WHITE;
+	{
+		cptr name = world_name(cw);
+		int len = strlen(name), x1 = (max_wx - len) / 2;
+
+		mc[0][x1 - 1] = mc[0][x1 + len] = ' ';
+		for (x = 0; x < len; x++) {
+			mc[0][x1 + x] = name[x];
+			ma[0][x1 + x] = TERM_YELLOW;
+		}
+	}
 
 
 	/* If we are off-screen, don't draw the usual '@' icon */
@@ -5609,8 +5629,9 @@ static void wild_display_mini_map(int Ind, char mode) {
 	} else Send_mini_map_pos(Ind, mmpx + offset_x, mmpy, p_ptr->wpos.wy - wy0 - p_ptr->tmp_y, ma[mmpy][mmpx], mc[mmpy][mmpx]);
 
 
-	/* Display each map line in order */
-	for (y = 0; y < max_wy; ++y) {
+	/* Display each map line in order.
+	   The map of a small world doesn't fill the screen: Wipe the rest, or it shows through. */
+	for (y = 0; y < CL_WINDOW_HGT; ++y) {
 		/* Clear the screen buffer */
 #if 0
 		memset(sa, 0, sizeof(sa));
@@ -5624,7 +5645,7 @@ static void wild_display_mini_map(int Ind, char mode) {
 #endif
 
 		/* Display the line */
-		for (x = 0; x < max_wx; ++x) {
+		for (x = 0; x < max_wx && y < max_wy; ++x) {
 			ta = ma[y][x];
 			tc = mc[y][x];
 
@@ -5681,8 +5702,9 @@ void do_cmd_view_map(int Ind, char mode) {
 	/* if not in town or the dungeon, do normal map */
 	/* is player in a town or dungeon? */
 	/* only off floor ATM */
-	if ((Players[Ind]->wpos.wz != 0 || (istown(&Players[Ind]->wpos)))
-	    && !(mode & 0x1))
+	/* (the Death Star has no land around it) */
+	if (((Players[Ind]->wpos.wz != 0 || (istown(&Players[Ind]->wpos)))
+	    && !(mode & 0x1)) || in_death_star(&Players[Ind]->wpos))
 		display_mini_map(Ind, &cy, &cx);
 	/* do wilderness map */
 	/* pfft, fix me pls, Evileye ;) */

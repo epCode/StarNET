@@ -14,7 +14,7 @@ These are in nearly every town:
 | 6 | Gadget Shop | emitters, field generators, modules, cuffs, pendants
 | 7 | Black Market | all kinds of things, better ones too, for a lot. Pays badly
 | 8 | Cantina | you are safe inside. Go there when you leave the keyboard
-| 9 | Holocron Dealer | holocrons and Force crystals
+| 9 | Holocron Dealer | simple holocrons, see [[Where to find holocrons]]
 
 A 0 is the Explosives Depot, where there is one. The other doors, marked with +, are
 different in every town. The numbers behind the services are what they cost at a normal

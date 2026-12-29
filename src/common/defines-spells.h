@@ -107,6 +107,7 @@
 #define GF_DISP_UNDEAD		67
 #define GF_DISP_EVIL		68
 #define GF_DISP_ALL		69
+#define GF_DISP_LIVING		71
 
 #define	GF_HEAL_PLAYER		70
 #define	GF_STONE_WALL		71

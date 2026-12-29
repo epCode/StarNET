@@ -277,6 +277,7 @@
 #define PKT_STORE_SPECIAL_ANIM	217	/* For the casino: Special store screen animations */
 #define PKT_REQUEST_NUM		218	/* (special) gets a number from the player */
 #define PKT_MACRO_FAILURE	219
+#define PKT_FORCE		220	/* StarNET: which techniques of the Force you know */
 
 /*
  * Possible error codes returned

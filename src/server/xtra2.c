@@ -4488,8 +4488,8 @@ void hack_skill(int Ind, int s, int v, int m) {
 }
 
 #ifdef ENABLE_MAIA
-/* A Jedi or Sith who becomes a Master may train skills nobody else can,
-   and gets a little better at the ones they already know. */
+/* A Jedi or Sith who becomes a Master may learn techniques nobody else can,
+   and gets a little better with the Force and the lightsaber. */
 static void improve_skill_mod(player_type *p_ptr, int s, int percent) {
 	int m = (p_ptr->s_info[s].mod * percent) / 100;
 
@@ -4502,17 +4502,9 @@ void shape_Maia_skills(int Ind, bool live) {
 
 	switch (p_ptr->ptrait) {
 	case TRAIT_JEDI_MASTER:
-		p_ptr->s_info[SKILL_JEDI_MASTERY].mod = 1500;
-		if (p_ptr->s_info[SKILL_JEDI_MASTERY].value < 1000) p_ptr->s_info[SKILL_JEDI_MASTERY].value = 1000;
-		improve_skill_mod(p_ptr, SKILL_HEALING, 110);
-		improve_skill_mod(p_ptr, SKILL_PROTECTION, 110);
-		improve_skill_mod(p_ptr, SKILL_SABER, 110);
-		break;
 	case TRAIT_SITH_MASTER:
-		p_ptr->s_info[SKILL_SITH_MASTERY].mod = 1500;
-		if (p_ptr->s_info[SKILL_SITH_MASTERY].value < 1000) p_ptr->s_info[SKILL_SITH_MASTERY].value = 1000;
-		improve_skill_mod(p_ptr, SKILL_CHOKE, 110);
-		improve_skill_mod(p_ptr, SKILL_RAGE, 110);
+		improve_skill_mod(p_ptr, SKILL_MAGIC, 110);
+		improve_skill_mod(p_ptr, SKILL_SPELL, 110);
 		improve_skill_mod(p_ptr, SKILL_SABER, 110);
 		break;
 	default:
@@ -4520,7 +4512,7 @@ void shape_Maia_skills(int Ind, bool live) {
 	}
 
 	if (live) for (i = 1; i < MAX_SKILLS; i++)
-		if (p_ptr->s_info[i].touched || i == SKILL_JEDI_MASTERY || i == SKILL_SITH_MASTERY) Send_skill_info(Ind, i, TRUE);
+		if (p_ptr->s_info[i].touched || i == SKILL_MAGIC || i == SKILL_SPELL || i == SKILL_SABER) Send_skill_info(Ind, i, TRUE);
 }
 #endif
 
@@ -7739,16 +7731,8 @@ bool monster_death(int Ind, int m_idx) {
 			/* Get local object */
 			qq_ptr = &forge;
 
-			/* Well, this variant doesn't have Raal's Tome of Destruction =p
-			   So we make some other books that are destructerino somehow.. */
-			switch (rand_int(5)) {
-			case 0:
-				invcopy(qq_ptr, lookup_kind(TV_BOOK, 11)); break; //Udun, mh
-			case 1: case 2:
-				invcopy(qq_ptr, lookup_kind(TV_BOOK, 51)); break; //Elementalist, pft
-			case 3: case 4:
-				invcopy(qq_ptr, lookup_kind(TV_BOOK, 55)); break; //Destroyer, woot
-			}
+			invcopy(qq_ptr, lookup_kind(TV_BOOK, SV_SPELLBOOK));
+			apply_magic(wpos, qq_ptr, -1, FALSE, FALSE, FALSE, FALSE, RESF_NONE);
 
 			/* Drop it in the dungeon */
 			drop_near(TRUE, 0, qq_ptr, -1, wpos, y, x);
@@ -7968,7 +7952,7 @@ bool monster_death(int Ind, int m_idx) {
 			drop_near(TRUE, 0, qq_ptr, -1, wpos, y, x);
 
 			object_wipe(qq_ptr);
-			invcopy(qq_ptr, lookup_kind(TV_BOOK, 2));
+			invcopy(qq_ptr, lookup_kind(TV_BOOK, SV_SPELLBOOK));
 			qq_ptr->number = 1;
 			qq_ptr->note = local_quark;
 			qq_ptr->note_utag = strlen(quark_str(local_quark));
@@ -14647,7 +14631,12 @@ void telekinesis_aux(int Ind, int item) {
 	p_ptr->current_telekinesis = NULL;
 	if (!get_inven_item(Ind, item, &q_ptr)) return;
 
-	Ind2 = get_player(Ind, o_ptr);
+	/* Force Toss knows already who gets it */
+	if (p_ptr->force_toss_id) {
+		for (Ind2 = NumPlayers; Ind2 > 0; Ind2--) if (Players[Ind2]->id == p_ptr->force_toss_id) break;
+		p_ptr->force_toss_id = 0;
+	}
+	else Ind2 = get_player(Ind, o_ptr);
 	if (!Ind2) return;
 	p2_ptr = Players[Ind2];
 

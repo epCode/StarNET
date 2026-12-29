@@ -54,6 +54,8 @@ ENTER opens and closes a group.
 * A skill can be at most 2 above your level, and never above 50.
 * Skills raise the skill above them a little. Swimming, Climbing and Digging help Health a
   lot.
+* Jedi, Sith, Temple Guards and Adventurers also need skill points to learn from holocrons,
+  see [[Learning from a holocron]]. Those points do not come back.
 * If you made a mistake, type /undoskills. That works once per level, and only before you
   go into a dungeon again.
 * The Fence in the Jawa Trading Camp can take back skill points later, see
@@ -74,7 +76,7 @@ ENTER opens and closes a group.
 - Melee Weapons | 1 more to hit for 3 points and 1 more damage for 10 points. You parry
   better: up to 10% with one hand, 15% with a big weapon in both hands, 20% with a real
   two-handed one. A few more critical hits.
-- Vibroblades, Polearms, Batons and Clubs, Lightsaber Forms | Much better with that kind
+- Vibroblades, Polearms, Batons and Clubs, Lightsaber Combat | Much better with that kind
   of weapon. One more blow at 25 and at 50.
 - Critical Strikes | Only for blades and polearms up to 10 lb. 2.5 points are worth about
   as much as +1 critical hits on a cuff.
@@ -84,15 +86,18 @@ ENTER opens and closes a group.
   level. It works best against shots. It does not stop shouts, breath or rockets, and not
   while you are blind, stunned or confused. Press m to see your chance.
 - Marksmanship | You hit more often with every blaster: 1 point is worth as much as +1 to
-  hit, and distance costs you less. It also teaches you tricks, see [[Special shots]]. It does not add damage.
-- Blaster Pistols | 1 point is worth +1.5 to hit with pistols, and distance costs you less. One more shot at 10, 20, 30, 40 and 50. Bolts
-  can bounce to other enemies. From 15 on they bounce towards enemies, from 25 on they
-  leave sleeping ones alone. The note !R on the blaster stops the bouncing.
-- Blaster Rifles | 1 point is worth +1.5 to hit with rifles, and distance costs you less. One more shot at 12.5, 25, 37.5 and 50.
-- Heavy Blasters | 1 point is worth +1.5 to hit with heavy blasters, and distance costs you less. One more shot at 25 and 50. The
-  weight slows you by 4 at first and by nothing from 40 on.
-- Sniper Rifles | 1 point is worth +1.5 to hit with sniper rifles, and distance costs you less. One more shot at 25 and 50. A bolt
-  into somebody who sleeps does twice the damage. Next to an enemy your damage is halved.
+  hit, and distance costs you less. It also teaches you tricks, see [[Special shots]]. It
+  does not add damage.
+- Pistols | 1 point is worth +1.5 to hit with pistols, and distance costs you less. One more
+  shot at 10, 20, 30, 40 and 50. Bolts can bounce to other enemies. From 15 on they bounce
+  towards enemies, from 25 on they leave sleeping ones alone. The note !R on the blaster
+  stops the bouncing.
+- Rifles | For every blaster that is not a pistol. 1 point is worth +1.5 to hit with them,
+  and distance costs you less. One more shot at 12.5, 25, 37.5 and 50 with a plain rifle, at
+  25 and 50 with a heavy one or a bowcaster, and at 50 with one that has a scope (a
+  Specialist gets one at 25 too). Heavy ones slow you by 4 at first and by nothing from 40
+  on. With a scope, a bolt into somebody who sleeps does twice the damage, and next to an
+  enemy your damage is halved.
 - Throwing Discs | One more throw at 17, 34 and 50, and more damage. The disc comes back
   more often. Discs can bounce, and enemies who reflect shots cannot reflect them.
 
@@ -120,6 +125,8 @@ with it: see [[Accuracy]]. The rate of fire of your blaster multiplies your shot
 
 # OTHER SKILLS
 
+- The Force | More energy to use the Force with.
+- Potency | Every technique of the Force that you know gets stronger, up to 40% at 50.
 - Gadgets | You use gadgets with less failure, they get stronger, and modules recharge
   faster. From 10 on you can use an antistatic wrapping. See [[Gadgets in detail]].
 - Force Resistance | Each point gives 1% to stop powers near you, those of enemies and those

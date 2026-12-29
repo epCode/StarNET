@@ -322,6 +322,7 @@ To choose the place yourself, put the note @R on it and type where you want to g
 
 | /rec -7 | to floor 7 of the dungeon at whose entrance you stand
 | /rec 32 32 | to the place 32,32 on the map, which is Anchorhead
+| /rec mos eisley | to a town or dungeon that you know, by its name
 | /rec | just use it
 
 If you have switched on 'depth_in_feet', floors are counted in feet: floor 7 is -350.

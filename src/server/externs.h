@@ -160,6 +160,7 @@ extern int gun_skill(int sval);
 extern int blaster_hit_chance(player_type *p_ptr, object_type *g_ptr, object_type *o_ptr, int dis, int ac, bool visible, bool still);
 extern int blaster_range(player_type *p_ptr, object_type *g_ptr);
 extern int blaster_typical_ac(int lev);
+extern int gun_class(int sval);
 extern int pack_capacity(object_type *o_ptr);
 extern int pack_charges(object_type *o_ptr);
 extern int gun_drain(object_type *g_ptr, object_type *o_ptr);
@@ -2135,6 +2136,7 @@ extern byte gun_bolt_color(int sval);
 extern char bolt_char(int y, int x, int ny, int nx);
 extern byte saber_color(object_type *o_ptr);
 extern int holocron_side(object_type *o_ptr);
+extern int force_side(int s);
 extern void droid_noise(int m_idx, bool dying);
 extern void force_sound_begin(int Ind, char *name);
 extern void force_sound_end(int Ind);
@@ -2741,6 +2743,7 @@ extern int __lua_HHEALING, __lua_HBLESSING, __lua_HDELFEAR;
 extern int __lua_BLINK;
 extern int __lua_MSCARE, __lua_M_FIRST, __lua_M_LAST;
 extern int __lua_P_FIRST, __lua_P_LAST;
+extern int __lua_MTCHARM, __lua_MTRELEASE;
 extern int __lua_OFEAR, __lua_FOCUS, __lua_POWERBOLT, __lua_HEALING_I;
 
 extern int cron_1h_last_hour; /* manage cron_1h calls */
@@ -2934,6 +2937,8 @@ extern int world_hgt(int w);
 extern cptr world_name(int w);
 extern bool world_step(struct worldpos *wpos, int dx, int dy);
 extern void world_port(int w, struct worldpos *wpos);
+extern void recall_stay_here(int Ind);
+extern bool in_death_star(struct worldpos *wpos);
 extern void planet_map_symbol(int type, char32_t *c, byte *a);
 extern void planets_setup(void);
 extern bool planet_sector_gen(struct worldpos *wpos);
@@ -2961,6 +2966,33 @@ extern bool saber_in_air(int Ind);
 extern void saber_in_air_msg(int Ind);
 extern bool saber_cannot_hit(int Ind);
 extern void process_saber(int Ind);
+
+/* temples.c */
+extern void temple_place(struct worldpos *wpos, int rows, int cols);
+extern void temple_enter(int Ind);
+extern void vault_secret_door(struct worldpos *wpos, int y, int x);
+
+/* force.c */
+extern bool force_user(player_type *p_ptr);
+extern bool force_knows(player_type *p_ptr, int s);
+extern s32b lua_force_knows(int Ind, int s);
+extern void force_refresh(int Ind);
+extern int force_inside(object_type *o_ptr, int *list);
+extern int force_min_level(object_type *o_ptr);
+extern void force_holocron(object_type *o_ptr, int level, int place);
+extern void force_altar(struct worldpos *wpos, int y, int x, bool sith);
+extern void force_read(int Ind, int item);
+extern void force_confirm(int Ind, bool yes);
+extern void force_learn_all(int Ind);
+extern void force_make(int Ind, char *names);
+extern void force_birth(player_type *p_ptr);
+extern void force_auto_command(int Ind, cptr name);
+extern bool force_auto_attack(int Ind);
+extern void force_toss(int Ind, int max_weight);
+extern void force_old_item(object_type *o_ptr);
+extern bool force_old_carried(player_type *p_ptr);
+extern void force_old_character(player_type *p_ptr);
+extern int Send_force(int Ind);
 
 /* coruscant.c */
 extern bool gang_peace(player_type *p_ptr, int r_idx);

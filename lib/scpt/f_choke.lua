@@ -1,12 +1,10 @@
 -- Choke: Sith only
 
-function get_choke_dam(Ind, limit_lev)
-	local lev
+function get_choke_dam(Ind, s)
+	local lev = get_level(Ind, s, 50)
 
-	lev = get_level(Ind, FCCHOKE_I, 50)
-	if limit_lev ~= 0 and lev > limit_lev then lev = limit_lev + (lev - limit_lev) / 3 end
-
-	return 4 + lev, 5 + (lev * 3) / 5
+	if s == FCCHOKE_I then return 5 + lev / 3, 5 + lev / 5 end
+	return 11 + (lev * 13) / 20, 10 + lev / 3
 end
 
 FCCHOKE_I = add_spell {
@@ -20,12 +18,12 @@ FCCHOKE_I = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_grid_bolt(Ind, GF_OLD_DRAIN, args.dir, damroll(get_choke_dam(Ind, 3)), " chokes you for")
+			fire_grid_bolt(Ind, GF_OLD_DRAIN, args.dir, damroll(get_choke_dam(Ind, FCCHOKE_I)), " chokes you for")
 	end,
 	["info"] = 	function()
 			local x, y
 			
-			x, y = get_choke_dam(Ind, 3)
+			x, y = get_choke_dam(Ind, FCCHOKE_I)
 			return "dam "..x.."d"..y
 	end,
 	["desc"] = 	{
@@ -45,12 +43,12 @@ FCCHOKE_II = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_grid_bolt(Ind, GF_OLD_DRAIN, args.dir, damroll(get_choke_dam(Ind, 24)), " chokes you for")
+			fire_grid_bolt(Ind, GF_OLD_DRAIN, args.dir, damroll(get_choke_dam(Ind, FCCHOKE_II)), " chokes you for")
 	end,
 	["info"] = 	function()
 			local x, y
 			
-			x, y = get_choke_dam(Ind, 24)
+			x, y = get_choke_dam(Ind, FCCHOKE_II)
 			return "dam "..x.."d"..y
 	end,
 	["desc"] = 	{
@@ -92,11 +90,12 @@ FCCRUSH = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	2,
 	["spell"] = 	function(args)
-			fire_ball(Ind, GF_FORCE, args.dir, 130 + get_level(Ind, FCCRUSH, 620), 1, " crushes you for")
+			fire_ball(Ind, GF_FORCE, args.dir, 130 + get_level(Ind, FCCRUSH, 390), 1, " crushes you for")
 	end,
 	["info"] = 	function()
-			return "dam "..(130 + get_level(Ind, FCCRUSH, 620)).." rad 1"
+			return "dam "..(130 + get_level(Ind, FCCRUSH, 390)).." rad 1"
 	end,
+	["bonus"] = 	"At level 40, nothing can drain your strength.",
 	["desc"] = 	{
 		"Crumples an enemy like a ration tin. Works on droids too.",
 	}
@@ -111,10 +110,10 @@ FCALL = add_spell {
 	["mana_max"] = 	45,
 	["fail"] = 	-50,
 	["spell"] = 	function()
-			project_los(Ind, GF_DISP_LIVING, 60 + get_level(Ind, FCALL, 420), "strangles you")
+			project_los(Ind, GF_DISP_LIVING, 60 + get_level(Ind, FCALL, 300), "strangles you")
 	end,
 	["info"] = 	function()
-			return "dam "..(60 + get_level(Ind, FCALL, 420))
+			return "dam "..(60 + get_level(Ind, FCALL, 300))
 	end,
 	["desc"] = 	{
 		"Chokes every living enemy you can see.",

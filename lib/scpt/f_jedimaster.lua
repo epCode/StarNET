@@ -4,10 +4,10 @@ JMABSORB = add_spell {
 	["name"] = 	"Tutaminis",
 	["name2"] = 	"Tutaminis",
 	["school"] = 	{SCHOOL_JEDI_MASTERY},
-	["level"] = 	1,
+	["level"] = 	20,
 	["mana"] = 	20,
 	["mana_max"] = 	20,
-	["fail"] = 	-10,
+	["fail"] = 	-67,
 	["spell"] = 	function()
 			local dur = randint(10) + 15 + get_level(Ind, JMABSORB, 60)
 			
@@ -30,15 +30,15 @@ JMWAVE = add_spell {
 	["name"] = 	"Force Wave",
 	["name2"] = 	"FWave",
 	["school"] = 	{SCHOOL_JEDI_MASTERY},
-	["level"] = 	10,
+	["level"] = 	30,
 	["mana"] = 	35,
 	["mana_max"] = 	35,
-	["fail"] = 	-30,
+	["fail"] = 	-90,
 	["spell"] = 	function()
-			fire_wave(Ind, GF_FORCE, 0, 90 + get_level(Ind, JMWAVE, 330), 1, 6 + get_level(Ind, JMWAVE, 5), 5, EFF_WAVE, " unleashes a wave of the Force for")
+			fire_wave(Ind, GF_FORCE, 0, 90 + get_level(Ind, JMWAVE, 385), 1, 6 + get_level(Ind, JMWAVE, 5), 5, EFF_WAVE, " unleashes a wave of the Force for")
 	end,
 	["info"] = 	function()
-			return "dam "..(90 + get_level(Ind, JMWAVE, 330)).." rad "..(6 + get_level(Ind, JMWAVE, 5))
+			return "dam "..(90 + get_level(Ind, JMWAVE, 385)).." rad "..(6 + get_level(Ind, JMWAVE, 5))
 	end,
 	["desc"] = 	{
 		"A huge wave of the Force rolls outward from you.",
@@ -49,10 +49,10 @@ JMINSPIRE = add_spell {
 	["name"] = 	"Inspire Allies",
 	["name2"] = 	"Inspire",
 	["school"] = 	{SCHOOL_JEDI_MASTERY},
-	["level"] = 	18,
+	["level"] = 	36,
 	["mana"] = 	40,
 	["mana_max"] = 	40,
-	["fail"] = 	-30,
+	["fail"] = 	-84,
 	["spell"] = 	function()
 			local dur = 20 + randint(10) + get_level(Ind, JMINSPIRE, 40)
 			
@@ -74,10 +74,10 @@ JMSERENITY = add_spell {
 	["name"] = 	"Serenity",
 	["name2"] = 	"Serenity",
 	["school"] = 	{SCHOOL_JEDI_MASTERY},
-	["level"] = 	28,
+	["level"] = 	46,
 	["mana"] = 	90,
 	["mana_max"] = 	90,
-	["fail"] = 	-50,
+	["fail"] = 	-104,
 	["spell"] = 	function()
 			fire_ball(Ind, GF_HEAL_PLAYER, 0, 1024 + 300 + get_level(Ind, JMSERENITY, 500), 5, " fills you with calm.")
 			set_confused(Ind, 0)
@@ -88,6 +88,7 @@ JMSERENITY = add_spell {
 	["info"] = 	function()
 			return "heal "..(300 + get_level(Ind, JMSERENITY, 500)).." rad 5"
 	end,
+	["bonus"] = 	"At level 40 sabotaged gear cannot harm you. At 50 you need no food.",
 	["desc"] = 	{
 		"A great wash of calm that heals you and everyone nearby.",
 	}

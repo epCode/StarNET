@@ -670,6 +670,9 @@ static void rd_item(object_type *o_ptr) {
 	}
 #endif
 
+	/* StarNET: Holocrons used to be spell books */
+	if (older_than(4, 9, 24)) force_old_item(o_ptr);
+
 	/* Obtain k_idx from tval/sval instead :) */
 	if (o_ptr->k_idx) /* zero is cipher :) */
 		o_ptr->k_idx = lookup_kind(o_ptr->tval, o_ptr->sval);
@@ -1281,6 +1284,9 @@ static errr rd_store(store_type *st_ptr) {
 
 		/* Hack -- verify item */
 		if (!forge.k_idx) s_printf("Warning! Non-existing item detected(erased).\n");
+
+		/* StarNET: Shops sell other holocrons now */
+		else if (forge.tval == TV_BOOK && older_than(4, 9, 24)) continue;
 
 		/* Acquire valid items */
 		else if (st_ptr->stock_num < STORE_INVEN_MAX &&
@@ -2814,6 +2820,12 @@ static errr rd_inventory(int Ind) {
 		/* StarNET: Traps used to leave blaster bolts behind */
 		if (is_fired_bolt(forge.tval)) continue;
 
+		/* StarNET: Holocrons used to be spell books. Now the character knows it himself. */
+		if (forge.tval == TV_BOOK) {
+			if (older_than(4, 9, 24) && force_old_carried(p_ptr)) continue;
+			n = 0; /* nobody holds them like a weapon any more */
+		}
+
 #if 1 /* there's a bug wheren carrier is != id even though the item was transferred normally in cmd1.c, added bug-tracking code there now */
 #ifdef FLUENT_ARTIFACT_RESETS
 		/* hack: If an artifact wasn't successfully erased when it should have been
@@ -3513,6 +3525,19 @@ static errr rd_savefile_new_aux(int Ind) {
 			if (i < PDATA_SIZE) p_ptr->pdata[i] = tmp32s;
 		}
 	}
+
+	/* StarNET: techniques of the Force */
+	if (!older_than(4, 9, 24)) {
+		rd_byte(&tmp8u);
+		for (i = 0; i < tmp8u; i++) {
+			byte b;
+
+			rd_byte(&b);
+			if (i < FORCE_BYTES) p_ptr->force_known[i] = b;
+		}
+		rd_s16b(&p_ptr->force_spent);
+		rd_s16b(&p_ptr->force_auto);
+	} else force_old_character(p_ptr);
 
 #ifdef VERIFY_CHECKSUMS
 	/* Save the checksum */

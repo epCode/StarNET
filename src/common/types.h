@@ -2556,6 +2556,8 @@ struct dun_level {
 	/* for IDDC_REFUGES */
 	byte refuge_x, refuge_y;
 
+	byte temple;		/* StarNET: 1 = there is a Jedi temple on this floor, 2 = a Sith temple */
+
 	/* for obtaining statistical IDDC information: */
 	int monsters_generated, monsters_spawned, monsters_killed;
 };
@@ -4015,6 +4017,13 @@ struct player_type {
 	s16b num_blow;			/* Number of blows */
 	s16b num_fire;			/* Number of shots, from training and equipment */
 	s32b pdata[PDATA_SIZE];		/* StarNET: what you have done on the other worlds, see coruscant.c */
+	byte force_known[FORCE_BYTES];	/* StarNET: which techniques of the Force you have learned */
+	s16b force_spent;		/* skill points that went into them */
+	s16b force_auto;		/* the one that hits enemies next to you by itself, + 1 */
+	byte force_ready;		/* the side benefits have been worked out once */
+	s16b force_ask;			/* the technique you were just asked about */
+	u32b temple_seen;		/* the floor on which you have noticed the temple */
+	s32b force_toss_id;		/* who gets the thing that you toss with the Force */
 	s16b shots10;			/* What you really get with your blaster: num_fire x its rate of fire. In tenths. */
 	s16b num_spell;			/* Number of spells */
 

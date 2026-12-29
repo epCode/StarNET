@@ -79,6 +79,15 @@ bool on_planet(struct worldpos *wpos) {
 	return(d_ptr && d_ptr->type == DI_NETHER_REALM);
 }
 
+/* Is this place on the Death Star? */
+bool in_death_star(struct worldpos *wpos) {
+	struct dungeon_type *d_ptr;
+
+	if (!wpos->wz) return(FALSE);
+	d_ptr = getdungeon(wpos);
+	return(d_ptr && d_ptr->type == DI_NETHER_REALM);
+}
+
 /* Is this place inside of Jabba's Palace? */
 bool in_palace(struct worldpos *wpos) {
 	struct dungeon_type *d_ptr;
@@ -464,6 +473,25 @@ void planet_fly(int Ind, int num) {
 	recall_player(Ind, "The ship lifts off with a roar.");
 }
 
+/* The speeder stays on this planet: Correct a destination that lies on another one. */
+void recall_stay_here(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	struct dungeon_type *d_ptr = NULL;
+	int w = world_at(&p_ptr->wpos);
+	bool away = world_of(p_ptr->recall_pos.wx, p_ptr->recall_pos.wy) != w;
+
+	/* The Death Star isn't on Tatooine either */
+	if (!away && p_ptr->recall_pos.wz) {
+		d_ptr = getdungeon(&p_ptr->recall_pos);
+		if (d_ptr && d_ptr->type == DI_NETHER_REALM) away = TRUE;
+	}
+	if (!away) return;
+
+	world_port(w, &p_ptr->recall_pos);
+	p_ptr->recall_x = p_ptr->recall_y = 0;
+	msg_format(Ind, "\377oA speeder cannot leave %s. You need a ship from the spaceport for that.", world_name(w));
+}
+
 /* Called for every player who is about to arrive somewhere. Corrects the
  * destination if someone leaves the Death Star, or sneaks past Boba Fett.
  */
@@ -492,7 +520,7 @@ void planet_check_arrival(int Ind) {
 	}
 
 	/* Nobody can stand between the worlds */
-	else if (world_of(dest.wx, dest.wy) == WORLD_NONE && !is_admin(p_ptr)) {
+	else if (world_of(dest.wx, dest.wy) == WORLD_NONE) {
 		world_port(WORLD_TATOOINE, &dest);
 		p_ptr->new_level_method = LEVEL_TO_PORT;
 	}

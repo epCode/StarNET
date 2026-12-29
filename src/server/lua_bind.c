@@ -255,71 +255,28 @@ school_type *grab_school_type(s16b num) {
 	return(&schools[num]);
 }
 
-/* Change this fct if I want to switch to learnable spells */
 /* NOTE: KEEP CONSISTENT WITH CLIENT-SIDE lua_bind.c:lua_get_level()! */
 s32b lua_get_level(int Ind, s32b s, s32b lvl, s32b max, s32b min, s32b bonus) {
+	/* StarNET: Nobody trains techniques of the Force. They grow with your level:
+	 *   power = level - base level / 2, at least 1, at most 50.
+	 * (All of this is in hundredths. 'lvl' and 'bonus' aren't used any more.) */
 	player_type *p_ptr = Players[Ind];
-	s32b tmp;
+	s32b tmp, base = school_spells[s].skill_level;
 
-#ifdef FIX_LUA_GET_LEVEL
-	/* Improved version with the following changes:
-	 * - Fixed spell power calculations so that they have an effect with small values of 'max'.
-	 * - Higher resolution for spell-power calculations.
-	 * - Fixed LIMIT_SPELLS
-	 */
-	tmp = lvl - ((school_spells[s].skill_level - 1) * (SKILL_STEP / 10));
+	if (Ind < 1 || !p_ptr) return(min);
+	(void) lvl;
+	(void) bonus;
 
-	/* Require at least one spell level before applying bonus */
-	if (tmp >= (SKILL_STEP / 10)) {
-		/* Applying spell power bonus here makes it work for small values of 'max' */
-		if (school_spells[s].spell_power) {
-			tmp += tmp * get_skill_scale(p_ptr, SKILL_SPELL, 4000) / 10000;
-		}
+	if (p_ptr->lev * 2 < base) return(min > 0 ? min : (min < -1 ? -1 : 0)); /* too weak for it */
+	tmp = p_ptr->lev * 100 - base * 50;
+	if (tmp < 100) tmp = 100;
+	if (tmp > 5000) tmp = 5000;
 
-		/* Currently not used... */
-		tmp += bonus;
-	}
+	/* Potency */
+	if (school_spells[s].spell_power) tmp += tmp * get_skill_scale(p_ptr, SKILL_SPELL, 4000) / 10000;
 
- #ifdef LIMIT_SPELLS
-	if (p_ptr->limit_spells > 0) {
-		s32b tmp_limit = p_ptr->limit_spells * (SKILL_STEP / 10);
-		if (tmp > tmp_limit) tmp = tmp_limit;
-	}
- #endif
-
-	tmp = (tmp * (max * (SKILL_STEP / 10)) / (SKILL_MAX / 10));
-
-	if (tmp < 0) /* Shift all negative values, so they map to appropriate integer */
-		tmp -= SKILL_STEP / 10 - 1;
-
-	/* Now, we can safely divide */
-	lvl = tmp / (SKILL_STEP / 10);
-
-	if (lvl < min)
-		lvl = min;
-#else
-	tmp = lvl - ((school_spells[s].skill_level - 1) * (SKILL_STEP / 10));
-	lvl = (tmp * (max * (SKILL_STEP / 10)) / (SKILL_MAX / 10)) / (SKILL_STEP / 10);
-
-	//hack to fix rounding-down, for correctly displaying spell levels <= 0:
-	if (tmp < 0 && tmp % 100) lvl--;
-
-	if (lvl < min) lvl = min;
-	else if (lvl > 0) {
-		tmp += bonus;
-		lvl = (tmp * (max * (SKILL_STEP / 10)) / (SKILL_MAX / 10)) / (SKILL_STEP / 10);
-		if (school_spells[s].spell_power) {
-			lvl *= (100 + get_skill_scale(p_ptr, SKILL_SPELL, 40));
-			lvl /= 100;
-		}
-	}
-
- #ifdef LIMIT_SPELLS
-	if (p_ptr->limit_spells > 0 && lvl > p_ptr->limit_spells) lvl = p_ptr->limit_spells;
- #endif
-#endif
-
-	return(lvl);
+	lvl = (tmp * max) / 5000;
+	return(lvl < min ? min : lvl);
 }
 
 /* adj_mag_stat? stat_ind??  pfft */

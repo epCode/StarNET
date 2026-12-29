@@ -1,5 +1,6 @@
 -- The Force.
--- This file sets up the twelve Force skill trees and the holocrons that teach them.
+-- This file sets up the twelve skill trees of the Force. Techniques are learned from holocrons,
+-- one by one: see s_aux.lua for the rules and src/server/force.c for the rest.
 
 SCHOOL_TELEKINESIS = add_school {
 	["name"] = "Telekinesis",
@@ -76,40 +77,9 @@ __lua_POWERBOLT = 999
 __lua_TERROR = FRTERROR
 __lua_M_FIRST = 999
 __lua_M_LAST = 999
+-- Whoever controls minds can also release them
+__lua_MTCHARM = MTCHARM
+__lua_MTRELEASE = MTRELEASE
 
--- Holocrons, one for each skill tree
-
-school_book[0] = { FPUSH_I, FPUSH_II, FPUSH_III, FUNLOCK, FPULL, FDEBRIS, FTOSS, FREPULSE, FSHATTER }
-school_book[1] = { FLEAP, FDASH, FJUMP, FSPEED, FCHARGE, FSLOW }
-school_book[2] = { MTCONFUSE, MTSLEEP, MTBLAST_I, MTBLAST_II, MTSILENCE, MTCROWD, MTCLOAK, MTCHARM, MTRELEASE }
-school_book[3] = { FSPRESENCE, FSDANGER, FSPASSAGE, FSOBJECT, FSAREA, FSHIDDEN, FSAWARE, FSMASTER }
-school_book[4] = { SFLIGHT, SFSHIICHO, SFTHROW, SFSORESU, SFATARU, SFDJEMSO }
-school_book[5] = { FCURE, FHEAL_I, FHEAL_II, FHEAL_III, FCALM, FTRANCE, FRESTORE, FREVIVE }
-school_book[6] = { FPBARRIER, FPELEMENTS, FPWARD, FPSHIELD, FPFIELD, FPABSORB }
-school_book[7] = { FLSHOCK_I, FLSHOCK_II, FLSHOCK_III, FLCHAIN, FLBURST, FLSTORM }
-school_book[8] = { FCCHOKE_I, FCCHOKE_II, FCHOLD, FCCRUSH, FCALL }
-school_book[9] = { FRFURY, FRSCARE, FRBLOOD, FRENDURE, FRBERSERK, FRTERROR }
-school_book[10] = { JMABSORB, JMWAVE, JMINSPIRE, JMSERENITY }
-school_book[11] = { SMDRAIN, SMCRUSH, SMSTORM, SMDARK }
-
--- Small holocrons for beginners
--- Padawan
-school_book[50] = { FPUSH_I, FLEAP, FSPRESENCE, FPBARRIER, FHEAL_I, SFLIGHT }
--- Acolyte
-school_book[51] = { FLSHOCK_I, FCCHOKE_I, FRFURY, FLEAP, FSPRESENCE, SFLIGHT }
--- Temple Guard
-school_book[52] = { SFLIGHT, SFSHIICHO, FPBARRIER, SFTHROW, FPUSH_I, FPELEMENTS }
-
--- Holocrons that mix several trees
--- Duelist
-school_book[53] = { SFSHIICHO, SFTHROW, SFSORESU, SFATARU, FLEAP, FCHARGE, FSPEED }
--- Wayfinder
-school_book[54] = { FSPRESENCE, FSDANGER, FSPASSAGE, FSOBJECT, FSAREA, SFLIGHT, FUNLOCK, FLEAP, FDASH }
--- Consular
-school_book[55] = { FHEAL_II, FCURE, FCALM, FPELEMENTS, FPWARD, MTCONFUSE, MTSLEEP, FSPRESENCE }
--- Inquisitor
-school_book[56] = { FLCHAIN, FCHOLD, FCCHOKE_II, FRSCARE, FRBLOOD, MTBLAST_II, FCHARGE }
--- Negotiator
-school_book[57] = { MTCONFUSE, MTSLEEP, MTCROWD, MTCLOAK, MTCHARM, MTRELEASE, FLEAP }
--- War
-school_book[58] = { FPUSH_III, FREPULSE, FDEBRIS, FSPEED, FSHATTER, FPULL }
+-- Techniques are saved by their number. New ones must come last: Give them a file of
+-- their own and load it after the others.

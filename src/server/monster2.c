@@ -6419,25 +6419,8 @@ static bool check_for_spell(player_type *p_ptr, cptr spell_name) {
 		return(FALSE);
 	}
 
-	/* We are not eligible for this spell anyway, even if we had it with us? */
-	if (!exec_lua(p_ptr->Ind, format("return is_ok_spell(%d, %d)", p_ptr->Ind, s))) return(FALSE);
-
-	for (i = 0; i < INVEN_PACK; i++) {
-		o_ptr = &p_ptr->inventory[i];
-		if (!o_ptr->tval) return(FALSE);
-
-		if (o_ptr->tval != TV_BOOK) continue;
-
-		if (o_ptr->sval == SV_SPELLBOOK) {
-			if (o_ptr->pval != s) continue;
-			return(TRUE);
-		} else {
-			if (!exec_lua(p_ptr->Ind, format("return spell_in_book2(%d, %d, %d)", i, o_ptr->sval, s))) continue;
-			return(TRUE);
-		}
-	}
-
-	return(FALSE);
+	/* StarNET: You carry them in your head */
+	return(exec_lua(p_ptr->Ind, format("return is_ok_spell(%d, %d)", p_ptr->Ind, s)) != 0);
 }
 #endif
 void py2mon_update_base(monster_type *m_ptr, player_type *p_ptr) {
@@ -6727,9 +6710,7 @@ else s_printf("\n");
 
 	if (p_ptr->inventory[INVEN_BOW].tval == TV_BOOMERANG && get_skill(p_ptr, SKILL_BOOMERANG) >= thresh_skill) { r_ptr->flags4 |= RF4_ARROW_4; magicness++; } //it's "missile", but we don't have a monster-boomerang-skill
 	if (p_ptr->inventory[INVEN_BOW].tval == TV_BOW) {
-		if (get_skill(p_ptr, SKILL_SLING) >= thresh_skill && p_ptr->inventory[INVEN_BOW].tval == SV_SLING && p_ptr->inventory[INVEN_AMMO].tval == TV_SHOT) { r_ptr->flags4 |= RF4_ARROW_2; magicness++; }
-		if (get_skill(p_ptr, SKILL_BOW) >= thresh_skill && (p_ptr->inventory[INVEN_BOW].tval == SV_SHORT_BOW || p_ptr->inventory[INVEN_BOW].tval == SV_LONG_BOW) && p_ptr->inventory[INVEN_AMMO].tval == TV_ARROW) { r_ptr->flags4 |= RF4_ARROW_1; magicness++; }
-		if (get_skill(p_ptr, SKILL_XBOW) >= thresh_skill && (p_ptr->inventory[INVEN_BOW].tval == SV_LIGHT_XBOW || p_ptr->inventory[INVEN_BOW].tval == SV_HEAVY_XBOW) && p_ptr->inventory[INVEN_AMMO].tval == TV_BOLT) { r_ptr->flags4 |= RF4_ARROW_3; magicness++; }
+		if (get_skill(p_ptr, gun_skill(p_ptr->inventory[INVEN_BOW].sval)) >= thresh_skill && p_ptr->inventory[INVEN_AMMO].tval == TV_SHOT) { r_ptr->flags4 |= RF4_ARROW_2; magicness++; }
 	}
 
 

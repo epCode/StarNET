@@ -77,7 +77,7 @@ extern errr init_gtk(int, char **);
 
 /* c-spell.c */
 /*extern void show_browse(int book); */
-extern s32b get_school_spell(cptr do_what, int *item_book);
+extern s32b get_force_power(void);
 extern int get_spell(s32b *sn, cptr prompt, int book);
 extern void show_browse(object_type *o_ptr);
 extern void browse_school_spell(int item, int book, int pval);
@@ -1042,6 +1042,7 @@ extern s16b new_spell(int i, cptr name);
 extern spell_type *grab_spell_type(s16b num);
 extern school_type *grab_school_type(s16b num);
 extern s32b lua_get_level(int Ind, s32b s, s32b lvl, s32b max, s32b min, s32b bonus);
+extern s32b lua_force_knows(int Ind, int s);
 extern s32b lua_spell_chance(int i, s32b chance, int level, int skill_level, int mana, int cur_mana, int stat);
 extern int get_inven_sval(int Ind, int inven_slot);
 extern s16b get_inven_xtra(int Ind, int inven_slot, int n);

@@ -1,13 +1,11 @@
 -- Telekinesis: move things, and enemies, with the Force
 
-function get_push_dam(Ind, limit_lev)
-	local lev, lev2
+function get_push_dam(Ind, s)
+	local lev = get_level(Ind, s, 50)
 
-	lev = get_level(Ind, FPUSH_I, 50)
-	lev2 = get_level(Ind, FPUSH_I, 20)
-	if limit_lev ~= 0 and lev > limit_lev then lev = limit_lev + (lev - limit_lev) / 3 end
-
-	return 3 + lev, 2 + lev2
+	if s == FPUSH_I then return 4 + lev / 3, 2 + (lev * 2) / 5 end
+	if s == FPUSH_II then return 8 + (lev * 5) / 8, 6 + (lev * 2) / 5 end
+	return 16 + (lev * 5) / 4, 10 + (lev * 2) / 5
 end
 
 FPUSH_I = add_spell {
@@ -21,12 +19,12 @@ FPUSH_I = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_bolt(Ind, GF_FORCE, args.dir, damroll(get_push_dam(Ind, 1)), " pushes with the Force for")
+			fire_bolt(Ind, GF_FORCE, args.dir, damroll(get_push_dam(Ind, FPUSH_I)), " pushes with the Force for")
 	end,
 	["info"] = 	function()
 			local x, y
 			
-			x, y = get_push_dam(Ind, 1)
+			x, y = get_push_dam(Ind, FPUSH_I)
 			return "dam "..x.."d"..y
 	end,
 	["desc"] = 	{
@@ -45,12 +43,12 @@ FPUSH_II = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_bolt(Ind, GF_FORCE, args.dir, damroll(get_push_dam(Ind, 20)), " pushes with the Force for")
+			fire_bolt(Ind, GF_FORCE, args.dir, damroll(get_push_dam(Ind, FPUSH_II)), " pushes with the Force for")
 	end,
 	["info"] = 	function()
 			local x, y
 			
-			x, y = get_push_dam(Ind, 20)
+			x, y = get_push_dam(Ind, FPUSH_II)
 			return "dam "..x.."d"..y
 	end,
 	["desc"] = 	{
@@ -69,12 +67,12 @@ FPUSH_III = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_bolt(Ind, GF_FORCE, args.dir, damroll(get_push_dam(Ind, 0)), " pushes with the Force for")
+			fire_bolt(Ind, GF_FORCE, args.dir, damroll(get_push_dam(Ind, FPUSH_III)), " pushes with the Force for")
 	end,
 	["info"] = 	function()
 			local x, y
 			
-			x, y = get_push_dam(Ind, 0)
+			x, y = get_push_dam(Ind, FPUSH_III)
 			return "dam "..x.."d"..y
 	end,
 	["desc"] = 	{
@@ -132,10 +130,10 @@ FDEBRIS = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	2,
 	["spell"] = 	function(args)
-			fire_ball(Ind, GF_SHARDS, args.dir, 30 + get_level(Ind, FDEBRIS, 330), 2 + get_level(Ind, FDEBRIS, 2), " hurls debris for")
+			fire_ball(Ind, GF_SHARDS, args.dir, 30 + get_level(Ind, FDEBRIS, 290), 2 + get_level(Ind, FDEBRIS, 2), " hurls debris for")
 	end,
 	["info"] = 	function()
-			return "dam "..(30 + get_level(Ind, FDEBRIS, 330)).." rad "..(2 + get_level(Ind, FDEBRIS, 2))
+			return "dam "..(30 + get_level(Ind, FDEBRIS, 290)).." rad "..(2 + get_level(Ind, FDEBRIS, 2))
 	end,
 	["desc"] = 	{
 		"Picks up loose rock and scrap and hurls it at a group.",
@@ -150,25 +148,15 @@ FTOSS = add_spell {
 	["mana"] = 	10,
 	["mana_max"] = 	10,
 	["fail"] = 	0,
-	["get_item"] = {
-			["prompt"] = 	"Send which item? ",
-			["inven"] = 	TRUE,
-			["get"] = 	function (obj)
-				if obj.weight * obj.number <= 4 + get_level(Ind, FTOSS, 390, 0) then
-					return TRUE
-				end
-				return FALSE
-			end,
-	},
 	["spell"] = 	function()
-			telekinesis_aux(Ind, args.item)
+			force_toss(Ind, 4 + get_level(Ind, FTOSS, 390, 0))
 	end,
 	["info"] = 	function()
 			return "max wgt "..((4 + get_level(Ind, FTOSS, 390, 0)) / 10).." lb"
 	end,
 	["desc"] = 	{
-		"Sends one of your items to another player.",
-		"Inscribe your holocron with @Pplayername first, then pick an item.",
+		"Sends one of your items to another player, wherever they are.",
+		"Aim at the player first. In a party of two it finds your friend by itself.",
 	}
 }
 
@@ -182,10 +170,10 @@ FREPULSE = add_spell {
 	["fail"] = 	-30,
 	["ftk"] = 	2,
 	["spell"] = 	function()
-			fire_ball(Ind, GF_FORCE, 0, 80 + get_level(Ind, FREPULSE, 420), 2 + get_level(Ind, FREPULSE, 3), " repulses you with the Force for")
+			fire_ball(Ind, GF_FORCE, 0, 80 + get_level(Ind, FREPULSE, 290), 2 + get_level(Ind, FREPULSE, 3), " repulses you with the Force for")
 	end,
 	["info"] = 	function()
-			return "dam "..(80 + get_level(Ind, FREPULSE, 420)).." rad "..(2 + get_level(Ind, FREPULSE, 3))
+			return "dam "..(80 + get_level(Ind, FREPULSE, 290)).." rad "..(2 + get_level(Ind, FREPULSE, 3))
 	end,
 	["desc"] = 	{
 		"Throws back everything around you at once.",
@@ -206,6 +194,7 @@ FSHATTER = add_spell {
 	["info"] = 	function()
 			return "rad "..(2 + get_level(Ind, FSHATTER, 9))
 	end,
+	["bonus"] = 	"At level 40, raw energy barely burns you.",
 	["desc"] = 	{
 		"Shakes the ground hard enough to bring walls down.",
 	}

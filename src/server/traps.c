@@ -2319,15 +2319,14 @@ bool player_activate_trap_type(int Ind, s16b y, s16b x, object_type *i_ptr, int 
 
 			msg_print(Ind, "Suddenly you felt something really splendid just happened to you!");
 
-			/* 0 - 17 = Tomes */
-			invcopy(o_ptr, lookup_kind(TV_BOOK, rand_range(0, 17)));
+			/* StarNET: a technique of the Force */
+			invcopy(o_ptr, lookup_kind(TV_BOOK, SV_SPELLBOOK));
+			force_holocron(o_ptr, getlevel(&p_ptr->wpos), 0);
 			o_ptr->number = 1;
 			o_ptr->discount = 100;
 			o_ptr->owner = p_ptr->id;
 			o_ptr->ident |= ID_NO_HIDDEN;
 			o_ptr->mode = p_ptr->mode;
-			//o_ptr->level = 0; --too often pointless if level 0, leeway needed for moar fun
-			o_ptr->level = 25; //standard level in BMs is 19..21 mostly
 			o_ptr->note = quark_add("!*");
 			o_ptr->iron_trade = p_ptr->iron_trade;
 			o_ptr->iron_turn = turn;

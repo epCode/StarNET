@@ -1715,7 +1715,6 @@ void do_cmd_mimic(int Ind, int spell, int dir) {
  */
 void cast_school_spell(int Ind, int book, int spell, int dir, int item, int aux) {
 	player_type *p_ptr = Players[Ind];
-	object_type *o_ptr = &p_ptr->inventory[book];
 #ifdef ENABLE_XID_SPELL
  #ifdef XID_REPEAT
 	object_type *i_ptr;
@@ -1747,47 +1746,17 @@ void cast_school_spell(int Ind, int book, int spell, int dir, int item, int aux)
 		if (dir == 5) p_ptr->shooty_till_kill = TRUE; /* so for now we are just ATTEMPTING to shoot till kill (assumed we have a monster for target) */
 	}
 
-	if (!can_use_verbose(Ind, o_ptr)) return;
-
 	if (p_ptr->no_house_magic && inside_house(&p_ptr->wpos, p_ptr->px, p_ptr->py)) {
 		msg_print(Ind, "You decide to better not use a power inside a house.");
 		p_ptr->energy -= level_speed(&p_ptr->wpos) / 2;
 		return;
 	}
 
-	if (o_ptr->tval != TV_BOOK) {
-		/* log for debugging */
-		s_printf("CAST_SCHOOL_SPELL_ERROR: TV_BOOK != %d ('%s')\n", o_ptr->tval, p_ptr->name);
-
-		//msg_print(Ind, "Ahah dont try to hack your client please :) :: tval");
+	/* StarNET: You use what you have learned, not a book */
+	book = -1;
+	if (!force_knows(p_ptr, spell)) {
+		msg_print(Ind, "You don't know that technique.");
 		return;
-	} else if (o_ptr->sval == SV_SPELLBOOK) {
-		if (o_ptr->pval != spell) {
-			/* log for debugging */
-			s_printf("CAST_SCHOOL_SPELL_ERROR: SV_SPELLBOOK - %d != %d ('%s')\n", o_ptr->pval, spell, p_ptr->name);
-
-			//msg_print(Ind, "Ahah dont try to hack your client please :) :: sval 255");
-			return;
-		}
-	} else {
-		if (MY_VERSION < (4 << 12 | 4 << 8 | 1U << 4 | 8)) {
-			if (exec_lua(Ind, format("return spell_in_book(%d, %d)", o_ptr->sval, spell)) == FALSE) {
-			/* no longer supported! to make s_aux.lua slimmer */
-				/* log for debugging */
-				s_printf("CAST_SCHOOL_SPELL_ERROR: MY_VERSION < - %d, %d ('%s')\n", o_ptr->sval, spell, p_ptr->name);
-
-				//msg_print(Ind, "Ahah dont try to hack your client please :) :: sval != 255");
-				return;
-			}
-		} else {
-			if (exec_lua(Ind, format("return spell_in_book2(%d, %d, %d)", book, o_ptr->sval, spell)) == FALSE) {
-				/* log for debugging */
-				s_printf("CAST_SCHOOL_SPELL_ERROR: MY_VERSION >= - %d, %d, %d ('%s')\n", book, o_ptr->sval, spell, p_ptr->name);
-
-				//msg_print(Ind, "Ahah dont try to hack your client please :) :: sval != 255");
-				return;
-			}
-		}
 	}
 
 	/* New '+' feat in 4.4.6.2 */

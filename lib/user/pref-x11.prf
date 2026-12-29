@@ -287,10 +287,10 @@ A:\e)*tf-
 H:^__FFBE\r
 
 # 4.9.3: Standard spellcast macro for any starter spells we get on birth, 1st spell on F2, 2nd (Maiar only) on SHIFT+F2.
-A:\e)*tm@11\r1a-
+A:\e)*tm@11\r.-
 H:^__FFBF\r
 
-A:\e)*tm@11\r2a-
+A:\e)*tm@11\rb-
 H:^_S_FFBF\r
 
 

@@ -2275,7 +2275,7 @@ s64b object_value_real(int Ind, object_type *o_ptr) {
 			ego_value = value - k_ptr->cost;
 			ev = ego_value > 700 ? 700 : ego_value;
 			/* override k_info.txt to have easier handling of possible changes here */
-			value = 2; //half value!
+			value = 4; /* as much as the techniques one by one */
 			if ((sl = o_ptr->xtra1) && sl <= max_spells) {
 				sl = school_spells[sl - 1].skill_level + 5;
 				v += value * (sl * sl);
@@ -3196,7 +3196,7 @@ s64b artifact_value_real(int Ind, object_type *o_ptr) {
 			ego_value = value - k_ptr->cost;
 			ev = ego_value > 700 ? 700 : ego_value;
 			/* override k_info.txt to have easier handling of possible changes here */
-			value = 2; //half value!
+			value = 4; /* as much as the techniques one by one */
 			if ((sl = o_ptr->xtra1) && sl <= max_spells) {
 				sl = school_spells[sl - 1].skill_level + 5;
 				v += value * (sl * sl);
@@ -3748,6 +3748,8 @@ bool object_similar_tval(int Ind, object_type *o_ptr, object_type *j_ptr, s16b t
 	case TV_LITE:
 	case TV_TOOL:
 	case TV_BOOK:	/* Books can be 'fireproof' */
+		/* StarNET: Great Holocrons stay apart */
+		if (o_ptr->tval == TV_BOOK && is_custom_tome(o_ptr->sval)) return(FALSE);
 		/* custom tomes which appear identical, spell-wise too, may stack */
 		if (o_ptr->tval == TV_BOOK && is_custom_tome(o_ptr->sval) &&
 		    ((o_ptr->xtra1 != j_ptr->xtra1) ||
@@ -6104,6 +6106,9 @@ static void a_m_aux_3(object_type *o_ptr, int level, int power, u32b resf) {
 static void a_m_aux_4(object_type *o_ptr, int level, int power, u32b resf) {
 	u32b f1, f2, f3, f4, f5, f6, esp;
 
+	/* Holocrons are all alike from the outside */
+	if (o_ptr->tval == TV_BOOK) power = 0;
+
 	/* Very good */
 	if (power > 1) {
 		/* Make ego item */
@@ -6119,30 +6124,8 @@ static void a_m_aux_4(object_type *o_ptr, int level, int power, u32b resf) {
 	/* Apply magic (good or bad) according to type */
 	switch (o_ptr->tval) {
 	case TV_BOOK:
-		/* Randomize random books */
-		if (o_ptr->sval == SV_SPELLBOOK) {
-			int i = 0, tries = 1000;
-
-			while (tries) {
-				tries--;
-
-				/* Pick a spell */
-				i = rand_int(max_spells);
-
-				/* Only random ones */
-				//if (exec_lua(format("return can_spell_random(%d)", i)) == FALSE) continue;
-
-				/* Test if it passes the level check */
-				if (rand_int(school_spells[i].skill_level * 3) <= level) {
-					/* Ok */
-					break;
-				}
-			}
-			/* Use globe of light(or the first one) */
-			if (!tries) o_ptr->pval = 0;
-			else o_ptr->pval = i;
-		}
-
+		/* Which technique of the Force is inside? */
+		force_holocron(o_ptr, level, 0);
 		break;
 
 	case TV_LITE:
@@ -6795,6 +6778,11 @@ void determine_level_req(int level, object_type *o_ptr) {
 	artifact_type *a_ptr = NULL;
 	u32b f1, f2, f3, f4, f5, f6, esp;
 
+	/* StarNET: Holocrons have a rule of their own */
+	if (o_ptr->tval == TV_BOOK) {
+		o_ptr->level = force_min_level(o_ptr);
+		return;
+	}
 
 	/* -------------------- Dungeon level hacks -------------------- */
 
@@ -8781,9 +8769,9 @@ static int reward_ranged_check(player_type *p_ptr, long int treshold) {
 	long int rnd_result = 0, selection = 0;
 	long int choice1 = 0, choice2 = 0, choice3 = 0, choice4 = 0;
 
-	if (p_ptr->s_info[SKILL_BOW].value >= treshold) choice1 = p_ptr->s_info[SKILL_BOW].value;
-	if (p_ptr->s_info[SKILL_XBOW].value >= treshold) choice2 = p_ptr->s_info[SKILL_XBOW].value;
-	if (p_ptr->s_info[SKILL_SLING].value >= treshold) choice3 = p_ptr->s_info[SKILL_SLING].value;
+	/* a plain rifle or a heavy one, or a pistol */
+	if (p_ptr->s_info[SKILL_RIFLE].value >= treshold) choice1 = choice2 = p_ptr->s_info[SKILL_RIFLE].value / 2;
+	if (p_ptr->s_info[SKILL_PISTOL].value >= treshold) choice3 = p_ptr->s_info[SKILL_PISTOL].value;
 	if (p_ptr->s_info[SKILL_BOOMERANG].value >= treshold) choice4 = p_ptr->s_info[SKILL_BOOMERANG].value;
 	rnd_result = randint(choice1 + choice2 + choice3 + choice4);
 	if (!rnd_result) return(0);
@@ -12152,13 +12140,6 @@ s16b inven_carry(int Ind, object_type *o_ptr) {
 void inven_carry_equip(int Ind, object_type *o_ptr) {
 	player_type *p_ptr = Players[Ind];
 	int item;
-
-	/* Inscribe basic spell for use with F1 predefined macro;
-	   Maiar can receive more than 1 TV_BOOK item as they are granted a Power Bolt scroll racially. */
-	if (o_ptr->tval == TV_BOOK) {
-		if (p_ptr->prace != RACE_MAIA || o_ptr->pval == __lua_POWERBOLT) o_ptr->note = quark_add("@m1");
-		else o_ptr->note = quark_add("@m2"); // Maia of a class that receives a spell too
-	}
 
 	/* First, put it into the inventory */
 	item = inven_carry(Ind, o_ptr);

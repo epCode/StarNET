@@ -105,7 +105,7 @@
 /* For savefile purpose only */
 #define SF_VERSION_MAJOR	4
 #define SF_VERSION_MINOR	9
-#define SF_VERSION_PATCH	23
+#define SF_VERSION_PATCH	24
 #define SF_VERSION_EXTRA	0 /* <- not used in version checks! */
 
 /* For quests savefile purpose only */
@@ -1925,7 +1925,15 @@
 #define RID_GANG_JOIN	30
 #define RID_GANG_LEAVE	31
 #define RID_BRIBE	32
+#define RID_LEARN	33	/* learn a technique from a holocron */
 #define PDATA_SIZE	64
+
+/* The Force: Techniques are learned from holocrons, for skill points (server/force.c) */
+#define FORCE_BYTES	16	/* room for 128 techniques */
+#define FORCE_SHOP_MAX	10	/* shops sell nothing above this base level */
+#define FORCE_FIND_MIN	12	/* temples hold nothing below this one */
+#define FORCE_GREAT_MAX	3	/* techniques in a Great Holocron, at most */
+#define SV_GREAT_HOLOCRON	SV_CUSTOM_TOME_1
 /* END PLANET IDS */
 
 #define DI_MIRKWOOD		1
@@ -2390,7 +2398,7 @@
 /* Blasters: see blaster_hit_chance(). Training alone brings a master to about 89% from ten
    squares away, and equipment does the rest. */
 #define BLASTER_AIM_PLUS	4	/* Aim for each plus-to-hit of the blaster, the pack, your gear and your dexterity */
-#define BLASTER_AIM_GUN_SKILL	300	/* Aim from 50 points in Pistols, Rifles, Heavy Blasters or Sniper Rifles */
+#define BLASTER_AIM_GUN_SKILL	300	/* Aim from 50 points in Pistols or Rifles */
 #define BLASTER_AIM_MARKSMAN	200	/* Aim from 50 points in Marksmanship */
 #define BLASTER_STEADY_GUN	54	/* Percentage of handling and spread that 50 points in the skill of the blaster take away... */
 #define BLASTER_STEADY_MARKSMAN	36	/* ...and 50 points in Marksmanship. Masters hardly care about distance. */
@@ -4357,8 +4365,13 @@
 #define SV_BOOM_RAZOR			6	/* 4d7  */
 
 /* The "sval" codes for TV_BOW (note information in "sval") */
-/* Blasters: 1-19 pistols, 20-39 rifles, 40-59 heavy blasters, 60-79 sniper
-   rifles, 80+ special weapons. All stats are in gun_info[] in tables.c. */
+/* StarNET: There are two kinds of guns: Pistols (1-19) and rifles (everything else).
+   Some of the rifles are heavy (40-59) or have a scope (60-79), 80+ are special ones.
+   All stats are in gun_info[] in tables.c. */
+#define GUN_PLAIN	0
+#define GUN_HEAVY	1	/* slows you down */
+#define GUN_SCOPE	2	/* for hiding and shooting from afar */
+#define GUN_BOWCASTER	3	/* needs strength */
 #define SV_GUN_PISTOL_END		19
 #define SV_GUN_RIFLE_END		39
 #define SV_GUN_HEAVY_END		59
@@ -5880,6 +5893,7 @@
 #define GF_TURN_ALL		66
 #define GF_DISP_UNDEAD		67
 #define GF_DISP_EVIL		68
+#define GF_DISP_LIVING		71 /* StarNET: chokes everybody who breathes */
 #define GF_DISP_ALL		69
 
 #define	GF_HEAL_PLAYER		70
@@ -6018,7 +6032,6 @@
 
 
 #if 0	/* Let's implement one by one.. - New types for Zangband begin here... */
-#define GF_DISP_LIVING		71
 #define GF_DEATH_RAY		77
 #define GF_CONTROL_UNDEAD	83
 #define GF_CONTROL_ANIMAL	84

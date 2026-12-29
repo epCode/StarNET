@@ -53,23 +53,25 @@ A:6:Shooting techniques
 I:1000:0
 F:MKEY_HARDCODE
 
-N:8:Blaster Pistols
-D:More accurate and faster with pistols. Shots can bounce to more enemies.
+N:8:Pistols
+D:More accurate and faster with every pistol. Shots can bounce to more
+D:enemies.
 I:1000:0
 
-N:9:Blaster Rifles
-D:More accurate and faster with blaster rifles and carbines.
+N:9:Rifles
+D:More accurate and faster with every blaster that is not a pistol, from the
+D:carbine to the sniper rifle. The weight of heavy ones slows you less.
 I:1000:0
 
 N:10:Heavy Blasters
-D:More accurate and faster with heavy repeaters. Their weight slows you less.
+D:Part of Rifles now.
 I:1000:0
+F:HIDDEN
 
 N:38:Sniper Rifles
-D:More accurate and faster with sniper rifles, which do huge damage,
-D:above all to enemies who have not noticed you.
-D:Hard to use against anything standing right next to you.
+D:Part of Rifles now.
 I:1000:0
+F:HIDDEN
 
 N:11:Backstabbing
 D:Extra damage against sleeping and fleeing enemies.
@@ -77,8 +79,10 @@ D:Needs a blade or polearm of up to 10 lbs, or bare hands.
 I:1000:0
 
 N:12:The Force
-D:Gives you more energy to use your powers with.
+D:Gives you more energy to use the Force with. The techniques are learned
+D:from holocrons, for skill points. They grow stronger with your level.
 D:For Infiltrators and Demolitionists it is skill with their equipment.
+A:11:Use the Force
 I:1000:0
 
 N:13:Fire-till-kill
@@ -164,85 +168,84 @@ A:10:Set trap
 I:1000:46
 F:MKEY_HARDCODE
 
-N:47:Lightsaber Forms
-D:Better use of lightsabers, and the forms that go with them.
-D:At 25+ you bat blaster bolts away.
-A:11:Use a power
-I:1000:111
+N:47:Lightsaber Combat
+D:Better use of lightsabers. At 25+ you bat blaster bolts away.
+D:(The forms, like Soresu and Ataru, are learned from holocrons.)
+I:1000:0
 
 N:48:Force Speed
-D:Leaps, dashes and bursts of speed.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:49:Potency
-D:Your powers and charges act as if they were higher level.
+D:Your techniques and charges act as if your level was higher.
 I:1000:0
 
 N:50:Telekinesis
-D:Push, pull and throw things with the Force.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:52:Lightning
-D:Force lightning. Sith only.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:56:Force Sense
-D:Feel creatures, traps and hidden things around you.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:57:Sith Mastery
-D:Powers that only a Sith Master can learn.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:58:Rage
-D:Turn hate and pain into strength. Sith only.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:59:Mind Tricks
-D:Confuse, calm and mislead weak minds.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:60:Choke
-D:Crush and hold enemies from a distance. Sith only.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:71:Protection
-D:Barriers and shields. Jedi only.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:72:Healing
-D:Heal yourself and others. Jedi only.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:73:Jedi Mastery
-D:Powers that only a Jedi Master can learn.
-A:11:Use a power
-I:1000:111
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
+I:1000:0
+F:HIDDEN
 
 N:83:Force Powers
-D:Powers that both Jedi and Sith can learn.
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
 I:1000:0
-F:DUMMY
+F:DUMMY | HIDDEN
 
 N:84:Light Side
-D:Powers of the Jedi.
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
 I:1000:0
-F:DUMMY
+F:DUMMY | HIDDEN
 
 N:85:Dark Side
-D:Powers of the Sith.
+D:Nobody trains this. Techniques of the Force are learned from holocrons.
 I:1000:0
-F:DUMMY
+F:DUMMY | HIDDEN
 
 N:90:Climbing
 D:Lets you climb mountains and cliffs.
@@ -314,34 +317,18 @@ T:Combat:Unarmed Combat
 T:Combat:Interception
 T:Melee Weapons:Vibroblades
 T:Vibroblades:Critical Strikes
-T:Melee Weapons:Lightsaber Forms
+T:Melee Weapons:Lightsaber Combat
 T:Melee Weapons:Batons and Clubs
 T:Melee Weapons:Polearms
 T:Combat:Marksmanship
-T:Marksmanship:Blaster Pistols
-T:Marksmanship:Blaster Rifles
-T:Marksmanship:Heavy Blasters
-T:Marksmanship:Sniper Rifles
+T:Marksmanship:Pistols
+T:Marksmanship:Rifles
 T:Combat:Throwing Discs
 T:Main:The Force
-T:The Force:Force Powers
-T:The Force:Light Side
-T:The Force:Dark Side
 T:The Force:Explosives
 T:The Force:Holo-Disguise
 T:The Force:Potency
 T:The Force:Gadgets
-T:Force Powers:Telekinesis
-T:Force Powers:Force Speed
-T:Force Powers:Mind Tricks
-T:Force Powers:Force Sense
-T:Light Side:Healing
-T:Light Side:Protection
-T:Light Side:Jedi Mastery
-T:Dark Side:Lightning
-T:Dark Side:Choke
-T:Dark Side:Rage
-T:Dark Side:Sith Mastery
 T:Explosives:Flash Charges
 T:Explosives:Smoke Charges
 T:Explosives:Pulse Charges
@@ -365,24 +352,20 @@ T:Health:Digging
 # Relations
 f:Critical Strikes:Vibroblades%5
 f:Vibroblades:Melee Weapons%15
-f:Lightsaber Forms:Melee Weapons%15
+f:Lightsaber Combat:Melee Weapons%15
 f:Polearms:Melee Weapons%15
 f:Batons and Clubs:Melee Weapons%15
 f:Backstabbing:Critical Strikes%15
-f:Blaster Pistols:Marksmanship%15
-f:Blaster Rifles:Marksmanship%15
-f:Heavy Blasters:Marksmanship%15
-f:Sniper Rifles:Marksmanship%15
+f:Pistols:Marksmanship%15
+f:Rifles:Marksmanship%15
 f:Melee Weapons:Combat%20
 f:Vibroblades:Combat%20
-f:Lightsaber Forms:Combat%20
+f:Lightsaber Combat:Combat%20
 f:Polearms:Combat%20
 f:Batons and Clubs:Combat%20
 f:Marksmanship:Combat%15
-f:Blaster Pistols:Combat%15
-f:Blaster Rifles:Combat%15
-f:Heavy Blasters:Combat%15
-f:Sniper Rifles:Combat%15
+f:Pistols:Combat%15
+f:Rifles:Combat%15
 f:Throwing Discs:Combat%15
 f:Unarmed Combat:Combat%20
 f:Gadgets:The Force%7
@@ -400,17 +383,6 @@ f:Swimming:Health%40
 f:Digging:Health%35
 f:Climbing:Health%40
 f:Unarmed Combat:Dodging%20
-f:Telekinesis:The Force%10
-f:Force Speed:The Force%10
-f:Mind Tricks:The Force%10
-f:Force Sense:The Force%10
-f:Healing:The Force%10
-f:Protection:The Force%10
-f:Jedi Mastery:The Force%10
-f:Lightning:The Force%10
-f:Choke:The Force%10
-f:Rage:The Force%10
-f:Sith Mastery:The Force%10
 f:Flash Charges:The Force%15
 f:Smoke Charges:The Force%15
 f:Pulse Charges:The Force%15
@@ -418,19 +390,5 @@ f:Radiation Charges:The Force%15
 f:Plasma Charges:The Force%15
 f:Thermal Charges:The Force%15
 E:The Force:Force Resistance
-E:Force Powers:Force Resistance
-E:Light Side:Force Resistance
-E:Dark Side:Force Resistance
 E:Potency:Force Resistance
 E:Holo-Disguise:Force Resistance
-E:Telekinesis:Force Resistance
-E:Force Speed:Force Resistance
-E:Mind Tricks:Force Resistance
-E:Force Sense:Force Resistance
-E:Healing:Force Resistance
-E:Protection:Force Resistance
-E:Jedi Mastery:Force Resistance
-E:Lightning:Force Resistance
-E:Choke:Force Resistance
-E:Rage:Force Resistance
-E:Sith Mastery:Force Resistance

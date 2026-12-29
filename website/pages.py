@@ -299,6 +299,11 @@ def skill_builder(site):
 <p class="banner" id="points"></p>
 <div id="info"></div>
 <table class="skills" id="skills"></table>
+<div id="force" hidden>
+<h2>Techniques of the Force</h2>
+<p>They are learned from holocrons, for skill points. Each one grows with your level by itself.</p>
+<table class="skills" id="techniques"></table>
+</div>
 <script type="application/json" id="data">%s</script>
 <script src="/static/skills.js"></script>""" % (
         NAME, json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")))

@@ -696,9 +696,10 @@ static void mass_produce(object_type *o_ptr, store_type *st_ptr) {
 		break;
 
 	case TV_BOOK:
-		if (cost <= 50L) size += mass_roll(2, 3);
-		if (cost <= 500L) size += mass_roll(1, 3);
-		break;
+		/* StarNET: A holocron is never one of a pile */
+		o_ptr->discount = 0;
+		o_ptr->number = 1;
+		return;
 
 	case TV_SOFT_ARMOR:
 	case TV_HARD_ARMOR:
@@ -1697,6 +1698,9 @@ static bool black_market_crap(object_type *o_ptr, int st_idx) {
 #endif
 
 
+	/* StarNET: Holocrons must be found */
+	if (o_ptr->tval == TV_BOOK) return(TRUE);
+
 #if 1 /* not that big impact on the game, so, optional */
 	/* No golem items? */
 	if (o_ptr->tval == TV_GOLEM) return(TRUE);
@@ -2139,6 +2143,17 @@ static void store_create(store_type *st_ptr) {
 		if (st_info[st_ptr->st_idx].flags1 & SF1_GREAT) great = TRUE;
 		else great = FALSE;
 		apply_magic(&o_ptr->wpos, o_ptr, level, FALSE, good, great, FALSE, resf);
+
+		/* StarNET: Shops only have simple techniques of the Force. The others must be found. */
+		if (o_ptr->tval == TV_BOOK) {
+			int k;
+
+			force_holocron(o_ptr, st_ptr->st_idx == STORE_HOLOCRONS ? 2 * FORCE_SHOP_MAX : FORCE_SHOP_MAX, 1);
+			/* One of each is plenty */
+			for (k = 0; k < st_ptr->stock_num; k++)
+				if (st_ptr->stock[k].tval == TV_BOOK && st_ptr->stock[k].pval == o_ptr->pval) break;
+			if (k < st_ptr->stock_num) continue;
+		}
 
 #ifdef PREVENT_CURSED_TOOLS
 		/* prevent 'cursed' diggers/tools which aren't really cursed (see a_m_aux_1) - C. Blue */

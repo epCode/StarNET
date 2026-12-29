@@ -7905,7 +7905,7 @@ Chain_Macro:
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "a) reply to last incoming whisper                            :+:");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "b) repeat previous chat command or message                   :^P\\r");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "c) toggle AFK state                                          :/afk\\r");
-						Term_putstr(2, l++, -1, TERM_L_GREEN, "d) Speeder Recall (datachip/module/holocron must be inscribed '@R')");
+						Term_putstr(2, l++, -1, TERM_L_GREEN, "d) Speeder Recall (datachip/module must be inscribed '@R')");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "e) cough (reduces sleep of monsters nearby)                  :/cough\\r");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "f) shout (breaks sleep of monsters nearby)                   :/shout\\r");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "g) shooting, power packs, trapping, throwing");
@@ -7916,8 +7916,8 @@ Chain_Macro:
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "l) steal from shop more of the last interacted-with item     Z+\\wNN");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "m) display some extra information                            :/ex\\r");
 						Term_putstr(2, l++, -1, TERM_L_GREEN, "n) display in-game time (daylight is 6am-10pm)               :/time\\r");
-						Term_putstr(2, l++, -1, TERM_L_GREEN, "o) use power 'a)' from a holocron '@m1' (w/ or w/o target)      \\e)*tm@11\\r1a-");
-						Term_putstr(2, l++, -1, TERM_L_GREEN, "p) use power 'a)' from a holocron '@m2' (w/ or w/o target)      \\e)*tm@11\\r2a-");
+						Term_putstr(2, l++, -1, TERM_L_GREEN, "o) use your first technique of the Force (w/ or w/o target)    \\e)*tm@11\\ra-");
+						Term_putstr(2, l++, -1, TERM_L_GREEN, "p) use your second technique of the Force (w/ or w/o target)   \\e)*tm@11\\rb-");
 						/* Hack: Hide the cursor */
 						Term->scr->cx = Term->wid;
 						Term->scr->cu = 1;
@@ -8204,8 +8204,8 @@ Chain_Macro:
 							break; }
 						case 'm': strcpy(buf2, ":/ex\\r"); break;
 						case 'n': strcpy(buf2, ":/time\\r"); break;
-						case 'o': strcpy(buf2, "\\e)*tm@11\\r1a-"); break;
-						case 'p': strcpy(buf2, "\\e)*tm@11\\r2a-"); break;
+						case 'o': strcpy(buf2, "\\e)*tm@11\\ra-"); break;
+						case 'p': strcpy(buf2, "\\e)*tm@11\\rb-"); break;
 						}
 
 						/* hack before we exit: remember menu choice 'common' */

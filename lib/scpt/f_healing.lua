@@ -1,35 +1,26 @@
 -- Healing: Jedi only
 
-function get_fheal_percents(limit_lev)
-	local perc
+function get_fheal_percents(s)
+	local lev = get_level(Ind, s, 50)
 
-	perc = get_level(Ind, FHEAL_I, 31)
-	if limit_lev ~= 0 then
-		if perc > (limit_lev * 3) / 5 then
-			perc = (limit_lev * 3) / 5 + (perc - (limit_lev * 3) / 5) / 3
-		end
-	end
-	return 25 + perc
+	if s == FHEAL_I then return 4 + lev / 6 end
+	if s == FHEAL_II then return 8 + (lev * 11) / 40 end
+	return 14 + lev / 2
 end
-function get_fheal_cap(limit_lev)
-	local pow
 
-	pow = ((10 + get_level(Ind, FHEAL_I, 417)) * (get_level(Ind, FHEAL_I, 417) + 209)) / 1562 + 1
-	if limit_lev ~= 0 then
-		if pow > limit_lev * 3 then
-			pow = limit_lev * 3 + (pow - limit_lev * 3) / 3
-		end
-	end
+function get_fheal_cap(s)
+	local lev = get_level(Ind, s, 50)
 
-	pow = (pow * 5) / 2
-	if pow > 400 then pow = 400 end
-	return pow
+	if s == FHEAL_I then return 10 + (lev * 6) / 5 end
+	if s == FHEAL_II then return 40 + (lev * 3) / 2 end
+	return 90 + (lev * 9) / 4
 end
-function get_fheal_power(limit_lev)
+
+function get_fheal_power(s)
 	local pow, cap
 
-	pow = player.mhp * get_fheal_percents(limit_lev) / 100
-	cap = get_fheal_cap(limit_lev)
+	pow = player.mhp * get_fheal_percents(s) / 100
+	cap = get_fheal_cap(s)
 	if pow > cap then pow = cap end
 	return pow
 end
@@ -53,7 +44,7 @@ FCURE = add_spell {
 	end,
 	["desc"] = 	{
 		"Cures poison, sickness and bleeding.",
-		"***Also helps players next to you***",
+		"Also helps players next to you.",
 	}
 }
 
@@ -66,14 +57,14 @@ FHEAL_I = add_spell {
 	["mana_max"] = 	8,
 	["fail"] = 	10,
 	["spell"] = 	function()
-			fire_ball(Ind, GF_HEAL_PLAYER, 0, 1024 + get_fheal_power(8), 1, " heals your wounds.")
+			fire_ball(Ind, GF_HEAL_PLAYER, 0, 1024 + get_fheal_power(FHEAL_I), 1, " heals your wounds.")
 	end,
 	["info"] = 	function()
-			return "heal "..get_fheal_percents(8).."% (max "..get_fheal_cap(8)..") = "..get_fheal_power(8)
+			return "heal "..get_fheal_percents(FHEAL_I).."% (max "..get_fheal_cap(FHEAL_I)..") = "..get_fheal_power(FHEAL_I)
 	end,
 	["desc"] = 	{
-		"Heals part of your health, up to a limit that grows with skill.",
-		"***Also heals players next to you for 3/4 of the amount***",
+		"Heals part of your health, up to a limit that grows with its power.",
+		"Also heals players next to you for 3/4 of the amount.",
 	}
 }
 
@@ -89,14 +80,14 @@ FHEAL_II = add_spell {
 	["mana_max"] = 	25,
 	["fail"] = 	-10,
 	["spell"] = 	function()
-			fire_ball(Ind, GF_HEAL_PLAYER, 0, 1024 + get_fheal_power(25), 1, " heals your wounds.")
+			fire_ball(Ind, GF_HEAL_PLAYER, 0, 1024 + get_fheal_power(FHEAL_II), 1, " heals your wounds.")
 	end,
 	["info"] = 	function()
-			return "heal "..get_fheal_percents(25).."% (max "..get_fheal_cap(25)..") = "..get_fheal_power(25)
+			return "heal "..get_fheal_percents(FHEAL_II).."% (max "..get_fheal_cap(FHEAL_II)..") = "..get_fheal_power(FHEAL_II)
 	end,
 	["desc"] = 	{
-		"Heals part of your health, up to a limit that grows with skill.",
-		"***Also heals players next to you for 3/4 of the amount***",
+		"Heals part of your health, up to a limit that grows with its power.",
+		"Also heals players next to you for 3/4 of the amount.",
 	}
 }
 
@@ -109,14 +100,15 @@ FHEAL_III = add_spell {
 	["mana_max"] = 	60,
 	["fail"] = 	-60,
 	["spell"] = 	function()
-			fire_ball(Ind, GF_HEAL_PLAYER, 0, 1024 + get_fheal_power(0), 1, " heals your wounds.")
+			fire_ball(Ind, GF_HEAL_PLAYER, 0, 1024 + get_fheal_power(FHEAL_III), 1, " heals your wounds.")
 	end,
 	["info"] = 	function()
-			return "heal "..get_fheal_percents(0).."% (max "..get_fheal_cap(0)..") = "..get_fheal_power(0)
+			return "heal "..get_fheal_percents(FHEAL_III).."% (max "..get_fheal_cap(FHEAL_III)..") = "..get_fheal_power(FHEAL_III)
 	end,
+	["bonus"] = 	"At level 50 you lose less when a med drone brings you back.",
 	["desc"] = 	{
-		"Heals part of your health, up to a limit that grows with skill.",
-		"***Also heals players next to you for 3/4 of the amount***",
+		"Heals part of your health, up to a limit that grows with its power.",
+		"Also heals players next to you for 3/4 of the amount.",
 	}
 }
 
@@ -159,6 +151,7 @@ FTRANCE = add_spell {
 	["info"] = 	function()
 			return "dur "..(8 + get_level(Ind, FTRANCE, 50)).."+d10"
 	end,
+	["bonus"] = 	"From level 30 on you heal faster, and poison wears off sooner.",
 	["desc"] = 	{
 		"Your wounds keep closing by themselves for a while.",
 	}
@@ -207,8 +200,9 @@ FREVIVE = add_spell {
 	["info"] = 	function()
 			return "exp -"..get_frevive_loss().."%"
 	end,
+	["bonus"] = 	"At level 40, cuts and stuns wear off sooner.",
 	["desc"] = 	{
 		"Revives a fallen player whose med drone is right next to you.",
-		"The higher your skill, the less experience they lose.",
+		"The higher its power, the less experience they lose.",
 	}
 }

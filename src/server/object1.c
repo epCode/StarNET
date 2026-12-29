@@ -2429,12 +2429,6 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		return;
 
 	case TV_BOOK:
-		/* hack for mindcrafter spell scrolls -> spell crystals - C. Blue */
-		if (o_ptr->pval >= __lua_M_FIRST && o_ptr->pval <= __lua_M_LAST)
-			basenm = "& Force crystal~ of #";
-		/* hack for priest spell scrolls -> prayer scrolls - C. Blue */
-		if (o_ptr->pval >= __lua_P_FIRST && o_ptr->pval <= __lua_P_LAST)
-			basenm = "& Power Datachip~ of #";
 		//basenm = k_name + k_ptr->name;
 		if (o_ptr->sval == SV_SPELLBOOK) {
 			if (school_spells[o_ptr->pval].name)
@@ -3987,10 +3981,6 @@ cptr item_activation(object_type *o_ptr) {
 		return("Recall");
 #endif
 
-	if (o_ptr->tval == TV_BOOK && is_custom_tome(o_ptr->sval))
-		//return("transcribing a spell scroll or spell crystal into it");
-		return(format("transcribing up to %d power datachips or Force crystals into it", o_ptr->bpval));
-
 	if (o_ptr->tval == TV_RUNE) return("tracing a sigil onto equipment");
 
 #ifdef MSTAFF_MDEV_COMBO
@@ -4566,7 +4556,7 @@ static void display_ammo_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f1,
 		break;
 	case TV_BOLT:
 		if (ob_ptr->tval != TV_BOW || (ob_ptr->sval != SV_LIGHT_XBOW && ob_ptr->sval != SV_HEAVY_XBOW)) {
-			fprintf(fff, "\n\377s(You need to have a heavy blaster equipped to calculate power packs damage.)\n");
+			fprintf(fff, "\n\377s(You need to have a blaster equipped to calculate power packs damage.)\n");
 			return;
 		}
 		break;
@@ -5015,6 +5005,20 @@ static void display_weapon_handling(int Ind, object_type *o_ptr, FILE *fff, int 
 }
 
 /* display ranged weapon encumberment changes, so we won't have to guess in shops - C. Blue */
+/* StarNET: Which skill does this gun use? */
+static void display_gun_kind(object_type *o_ptr, FILE *fff) {
+	int sval = get_gun(o_ptr)->sval;
+
+	fprintf(fff, "\377sIt is a %s.\n", gun_skill(sval) == SKILL_PISTOL ? "pistol" : "rifle");
+	switch (gun_class(sval)) {
+	case GUN_HEAVY:
+		fprintf(fff, "\377sIt is heavy. It slows you down until you are good with rifles.\n");
+		break;
+	case GUN_SCOPE:
+		fprintf(fff, "\377sIt has a scope: strong against enemies who are asleep or far away,\n\377sweak against those next to you.\n");
+		break;
+	}
+}
 static void display_shooter_handling(int Ind, object_type *o_ptr, FILE *fff, int Ind_target) {
 	player_type *p_ptr = Ind_target ? Players[Ind_target] : Players[Ind], p_backup;
 	object_type forge, *old_ptr = &forge;
@@ -5919,6 +5923,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	if (o_ptr->name1 == ART_GROND && full) fprintf(fff, "\377vOnly for Crime Lords. Kill Jabba the Hutt first to use it.\377w\n");
 	else if (o_ptr->name1 == ART_MORGOTH && full) fprintf(fff, "\377vOnly for Crime Lords. Kill Jabba the Hutt first to wear it.\377w\n");
 
+	if (o_ptr->tval == TV_BOW) display_gun_kind(o_ptr, fff);
 	if (o_ptr->tval == TV_BOW) display_shooter_handling(Ind, &forge, fff, Ind_target);
 	else if (is_melee_weapon(o_ptr->tval)) display_weapon_handling(Ind, &forge, fff, Ind_target);
 	else if (is_armour(o_ptr->tval)) display_armour_handling(Ind, &forge, fff, Ind_target);
@@ -5926,41 +5931,17 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 
 	/* specialty: recognize custom spell books and display their contents! - C. Blue */
 	if (o_ptr->tval == TV_BOOK) {
-		if (is_custom_tome(o_ptr->sval)) {
-			if (!o_ptr->xtra1) fprintf(fff, "It contains no powers yet.\n");
-			else fprintf(fff, "It contains powers:\n");
-			if (o_ptr->xtra1) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra1 - 1)));
-			if (o_ptr->xtra2) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra2 - 1)));
-			if (o_ptr->xtra3) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra3 - 1)));
-			if (o_ptr->xtra4) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra4 - 1)));
-			if (o_ptr->xtra5) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra5 - 1)));
-			if (o_ptr->xtra6) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra6 - 1)));
-			if (o_ptr->xtra7) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra7 - 1)));
-			if (o_ptr->xtra8) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra8 - 1)));
-			if (o_ptr->xtra9) fprintf(fff, "- %s\n", string_exec_lua(0, format("return(__tmp_spells[%d].name)", o_ptr->xtra9 - 1)));
-		} else if (o_ptr->sval != SV_SPELLBOOK && is_admin(p_ptr)) { /* Predefined book (handbook or tome) */
-			char powers[MSG_LEN], tmp[MAX_CHARS], *pp;
+		int list[FORCE_GREAT_MAX], i, n = force_inside(o_ptr, list);
 
-			powers[0] = 0;
-			power_inscribe(o_ptr, TRUE, powers); //TRUE:redux
-			pp = powers;
-			/* split long line */
-			do {
-				strncpy(tmp, pp, MAX_CHARS - 1);
-				if (strlen(pp) < 80) {
-					fprintf(fff, " %s\n", tmp);
-					break;
-				}
+		for (i = 0; i < n; i++) {
+			fprintf(fff, "It teaches \377%c%s\377w (%s, base level %d).\n", force_side(list[i]) == 1 ? 'B' : (force_side(list[i]) == 2 ? 'R' : 'y'),
+			    school_spells[list[i]].name, schools[spell_school[list[i]]].name, school_spells[list[i]].skill_level);
+			if (Ind) {
+				cptr why = string_exec_lua(Ind, format("return learn_reason(%d, %d)", Ind, list[i]));
 
-				/* keep reducing string char by char until we hit a ',' separator, for a clean cut */
-				while (tmp[strlen(tmp) - 1] != ',' && tmp[strlen(tmp) - 1] != 0 && strlen(tmp) >= 60) tmp[strlen(tmp) - 1] = 0;
-				/* if we didn't find a separator, just reset to taking the whole line */
-				if (strlen(tmp) < 60) strncpy(tmp, pp, MAX_CHARS - 1);
-				tmp[MAX_CHARS - 1] = 0;
-
-				fprintf(fff, " %s\n", tmp);
-				pp += strlen(tmp);
-			} while (TRUE);
+				if (why[0]) fprintf(fff, "   %s\n", why);
+				else fprintf(fff, "   You can learn it for %d skill points.\n", (int)exec_lua(Ind, format("return learn_cost(%d, %d)", Ind, list[i])));
+			}
 		}
 	}
 
@@ -7282,8 +7263,7 @@ int breakage_chance_with_skill(int Ind, object_type *o_ptr, byte *permille) {
 /* Takes an ammo object and returns the relevant skill, without relying
    on what's equipped, since breakage chance doesn't depend on shooter. */
 int get_archery_skill_from_ammo(object_type *o_ptr) {
-	if (o_ptr->tval == TV_ARROW) return(SKILL_BOW);
-	if (o_ptr->tval == TV_BOLT) return(SKILL_XBOW);
+	if (o_ptr->tval == TV_ARROW || o_ptr->tval == TV_BOLT) return(SKILL_RIFLE);
 	if (o_ptr->tval == TV_SHOT) return(SKILL_PISTOL);
 	else return(-1);
 }
@@ -7424,18 +7404,16 @@ static int force_skill_side(int skill) {
 	}
 	return(0);
 }
+/* Same for a technique */
+int force_side(int s) {
+	return(s < 0 || s >= max_spells ? 0 : force_skill_side(spell_school[s]));
+}
 /* Same for a holocron, or -1 if it is still blank */
 int holocron_side(object_type *o_ptr) {
-	/* Force crystals hold a single power */
-	if (o_ptr->sval == SV_SPELLBOOK) return(force_skill_side(spell_school[o_ptr->pval]));
-	/* Home-made ones: the first power decides */
-	if (is_custom_tome(o_ptr->sval)) return(o_ptr->xtra1 ? force_skill_side(spell_school[o_ptr->xtra1 - 1]) : -1);
+	int list[FORCE_GREAT_MAX], n = force_inside(o_ptr, list);
 
-	switch (o_ptr->sval) {
-	case 50: case 52: case 55: return(1); /* Padawan, Temple Guard, Consular */
-	case 51: case 56: return(2); /* Acolyte, Inquisitor */
-	}
-	return(o_ptr->sval < 12 ? force_skill_side(o_ptr->sval) : 0);
+	/* The first one decides (they lie in Great Holocrons in any order) */
+	return(n ? force_side(list[0]) : -1);
 }
 
 /* Jedi holocrons are blue, Sith holocrons are red, those for both are yellow */
@@ -7698,7 +7676,7 @@ void apply_XID(int Ind, object_type *o_ptr, int slot) {
 	}
 #endif
 
-#ifdef ENABLE_XID_SPELL
+#if 0 /* StarNET: no powers from books */
 	/* Lastly, check for ID spells -- IDENTIFY or MIDENTIFY or even STARIDENTIFY or BAGIDENTIFY. */
 	for (index = 0; index < INVEN_PACK; index++) {
 		i_ptr = &(p_ptr->inventory[index]);

@@ -1,12 +1,10 @@
 -- Mind Tricks: these are not the droids you are looking for
 
-function get_mindblast_dam(Ind, limit_lev)
-	local lev
+function get_mindblast_dam(Ind, s)
+	local lev = get_level(Ind, s, 50)
 
-	lev = get_level(Ind, MTBLAST_I, 50)
-	if limit_lev ~= 0 and lev > limit_lev then lev = limit_lev + (lev - limit_lev) / 3 end
-
-	return 2 + lev, 4 + (lev * 3) / 5
+	if s == MTBLAST_I then return 3 + (lev * 2) / 5, 5 + lev / 4 end
+	return 9 + (lev * 7) / 10, 8 + (lev * 2) / 5
 end
 
 MTCONFUSE = add_spell {
@@ -60,12 +58,12 @@ MTBLAST_I = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_grid_bolt(Ind, GF_PSI, args.dir, damroll(get_mindblast_dam(Ind, 8)), " assaults your mind for")
+			fire_grid_bolt(Ind, GF_PSI, args.dir, damroll(get_mindblast_dam(Ind, MTBLAST_I)), " assaults your mind for")
 	end,
 	["info"] = 	function()
 			local x, y
 			
-			x, y = get_mindblast_dam(Ind, 8)
+			x, y = get_mindblast_dam(Ind, MTBLAST_I)
 			return "dam "..x.."d"..y
 	end,
 	["desc"] = 	{
@@ -85,14 +83,15 @@ MTBLAST_II = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_grid_bolt(Ind, GF_PSI, args.dir, damroll(get_mindblast_dam(Ind, 28)), " assaults your mind for")
+			fire_grid_bolt(Ind, GF_PSI, args.dir, damroll(get_mindblast_dam(Ind, MTBLAST_II)), " assaults your mind for")
 	end,
 	["info"] = 	function()
 			local x, y
 			
-			x, y = get_mindblast_dam(Ind, 28)
+			x, y = get_mindblast_dam(Ind, MTBLAST_II)
 			return "dam "..x.."d"..y
 	end,
+	["bonus"] = 	"At level 40 it is hard to drive you mad.",
 	["desc"] = 	{
 		"Drives a spike of pain into an enemy's mind.",
 		"Has no effect on droids and other mindless things.",
@@ -133,6 +132,7 @@ MTCROWD = add_spell {
 	["info"] = 	function()
 			return "power "..(8 + get_level(Ind, MTCROWD, 110))
 	end,
+	["bonus"] = 	"From level 30 on, confusion wears off sooner.",
 	["desc"] = 	{
 		"Clouds the mind of everyone you can see.",
 	}
@@ -172,6 +172,7 @@ MTCHARM = add_spell {
 	["info"] = 	function()
 			return "power "..(10 + get_level(Ind, MTCHARM, 150))
 	end,
+	["bonus"] = 	"You also learn Release Minds. At level 50 nearly nothing shakes you.",
 	["desc"] = 	{
 		"Convinces an enemy to ignore you completely.",
 		"Holding on to them slowly drains your energy.",

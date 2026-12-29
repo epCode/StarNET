@@ -450,6 +450,7 @@ static void Receive_init(void) {
 	receive_tbl[PKT_SFLAGS]		= Receive_sflags;
 	receive_tbl[PKT_CHAR_DIRECT]	= Receive_char;
 	receive_tbl[PKT_MACRO_FAILURE] 	= Receive_macro_failure;
+	receive_tbl[PKT_FORCE]		= Receive_force;
 }
 
 
@@ -2952,6 +2953,23 @@ int Receive_skill_init(void) {
 	return(1);
 }
 
+/* StarNET: which techniques of the Force we know */
+int Receive_force(void) {
+	int n, i;
+	char ch, hex[MAX_CHARS];
+	s16b autos;
+	unsigned int b;
+
+	if ((n = Packet_scanf(&rbuf, "%c%hd%s", &ch, &autos, hex)) <= 0) return(n);
+	for (i = 0; i < FORCE_BYTES; i++) {
+		b = 0;
+		if ((int)strlen(hex) >= i * 2 + 2) sscanf(hex + i * 2, "%2x", &b);
+		p_ptr->force_known[i] = (byte)b;
+	}
+	p_ptr->force_auto = autos;
+	return(1);
+}
+
 int Receive_skill_points(void) {
 	int n;
 	char ch;
@@ -3871,7 +3889,7 @@ int Receive_spell_request(void) {
 	if (!screen_icky && !topline_icky) {
 		clear_topline();
 		/* Ask for a spell, allow cancel */
-		if ((spell = get_school_spell("choose", &item)) == -1) return(1);
+		if ((spell = get_force_power()) == -1) return(1);
 		Send_spell(item, spell);
 	} else {
 		if ((n = Packet_printf(&qbuf, "%c%d", ch, item)) <= 0) return(n);

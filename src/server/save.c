@@ -1730,6 +1730,12 @@ static bool wr_savefile_new(int Ind) {
 	wr_u16b(PDATA_SIZE);
 	for (i = 0; i < PDATA_SIZE; i++) wr_s32b(p_ptr->pdata[i]);
 
+	/* StarNET: techniques of the Force */
+	wr_byte(FORCE_BYTES);
+	for (i = 0; i < FORCE_BYTES; i++) wr_byte(p_ptr->force_known[i]);
+	wr_s16b(p_ptr->force_spent);
+	wr_s16b(p_ptr->force_auto);
+
 	/* Write the "value check-sum" */
 	wr_u32b(v_stamp);
 

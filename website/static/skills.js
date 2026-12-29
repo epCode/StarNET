@@ -6,6 +6,7 @@ const data = JSON.parse(document.getElementById("data").textContent);
 const $ = id => document.getElementById(id);
 const byId = new Map(data.skills.map(skill => [skill.id, skill]));
 let spent = {};     // points per skill
+let learned = new Set();    // names of techniques of the Force
 let state = {};     // what follows from them
 
 function element(tag, props, ...children) {
@@ -73,16 +74,32 @@ function change(id, by) {
 	}
 }
 
+// Techniques of the Force: the rules in lib/scpt/s_aux.lua
+const canLearn = t => t.classes.includes(cls().name) && (!t.master || master());
+const isFree = t => t.free.includes(cls().name);    // known from the start
+const learnLevel = t => Math.floor((t.base + 1) / 2);
+function cost(t) {
+	if (isFree(t)) return 0;
+	const points = 2 + Math.floor(t.base / 4);
+	if (cls().name === "Jedi Temple Guard") return Math.floor((points * 3 + 1) / 2);
+	return cls().name === "Adventurer" ? points * 2 : points;
+}
+const power = (t, level) => Math.max(1, Math.min(50, level - Math.floor(t.base / 2)));
+const chosenTechniques = () => data.techniques.filter(t => (learned.has(t.name) || isFree(t)) && canLearn(t));
+
 // A skill can only grow while it is below your level + 2, and every level gives
 // a few points. The skill that needs the highest level decides.
 function requirement() {
-	const points = Object.values(spent).reduce((a, b) => a + b, 0);
+	const points = Object.values(spent).reduce((a, b) => a + b, 0) +
+		chosenTechniques().reduce((sum, t) => sum + cost(t), 0);
 	let level = 1 + Math.ceil(points / data.pointsPerLevel), because = null;
 	if (master() && level < 20) { level = 20; because = $("master_label").innerText.trim(); }
 	for (const [id, n] of Object.entries(spent)) {
 		const s = state[id], needed = Math.floor((s.value + (n - 1) * s.ratio) / 1000) - 1;
 		if (needed > level) { level = needed; because = byId.get(+id).name; }
 	}
+	for (const t of chosenTechniques())
+		if (learnLevel(t) > level) { level = learnLevel(t); because = t.name; }
 	return { points, level, because, left: (level - 1) * data.pointsPerLevel - points };
 }
 
@@ -166,6 +183,28 @@ function showSkills() {
 	$("skills").replaceChildren(...rows);
 }
 
+function showTechniques() {
+	const list = data.techniques.filter(canLearn), level = requirement().level;
+	const rows = [element("tr", {}, ...["Technique", "Base level", "Skill points", "From level", "Power at level " + level]
+		.map(text => element("th", { textContent: text })))];
+	let tree = null;
+	for (const t of list) {
+		if (t.tree !== tree) {
+			tree = t.tree;
+			rows.push(element("tr", { className: "group" }, element("td", { colSpan: 5, textContent: tree })));
+		}
+		const box = element("input", { type: "checkbox", checked: learned.has(t.name) || isFree(t), disabled: isFree(t), onchange: () => {
+			if (box.checked) learned.add(t.name); else learned.delete(t.name);
+			update();
+		} });
+		rows.push(element("tr", {}, element("td", {}, element("label", {}, box, " " + t.name)),
+			...[t.base, cost(t), learnLevel(t), level < learnLevel(t) ? "-" : power(t, level)].map(
+				text => element("td", { className: "value", textContent: text }))));
+	}
+	$("techniques").replaceChildren(...rows);
+	$("force").hidden = !list.length;
+}
+
 function showSummary() {
 	const chosen = data.skills.filter(skill => spent[skill.id]);
 	const table = element("table", {}, element("tr", {}, ...["skill", "spent", "total"].map(
@@ -173,12 +212,9 @@ function showSummary() {
 	for (const skill of chosen) table.append(element("tr", {}, element("td", { textContent: skill.name }),
 		element("td", { textContent: spent[skill.id] }), element("td", { textContent: fixed(state[skill.id].total) })));
 	const parts = chosen.length ? [table] : [];
-	const known = data.skills.map(skill => [skill, (data.powers[skill.id] || []).filter(
-		power => state[skill.id].ratio && power[0] <= state[skill.id].total / 1000)]).filter(entry => entry[1].length);
-	if (known.length) parts.push(element("h4", { textContent: "Force powers (level)" }));
-	for (const [skill, list] of known) for (const [level, name] of list)
-		parts.push(element("div", {}, skill.name + ": " + name + " (" +
-			(Math.floor(state[skill.id].total / 1000) - level + 1) + ")"));
+	const known = chosenTechniques(), level = requirement().level;
+	if (known.length) parts.push(element("h4", { textContent: "The Force (power at level " + level + ")" }));
+	for (const t of known) parts.push(element("div", {}, t.name + " (" + power(t, level) + ")"));
 	$("summary").replaceChildren(...parts);
 	$("summary").hidden = !parts.length;
 }
@@ -186,8 +222,10 @@ function showSummary() {
 // The build is kept in the address, so that you can send it to somebody
 function saveBuild() {
 	const points = Object.entries(spent).map(([id, n]) => id + "." + n).join("-");
-	const build = [species().name, cls().name + (master() ? "*" : ""), points].map(encodeURIComponent).join("|");
-	history.replaceState(null, "", location.pathname + "?b=" + build);
+	const build = [species().name, cls().name + (master() ? "*" : ""), points];
+	if (learned.size) build.push([...learned].join("~"));
+	const address = build.map(encodeURIComponent).join("|");
+	history.replaceState(null, "", location.pathname + "?b=" + address);
 }
 
 function loadBuild() {
@@ -204,6 +242,7 @@ function loadBuild() {
 	calculate();
 	const wishes = (parts[2] || "").split("-").map(x => x.split(".").map(Number)).filter(x => state[x[0]] && x[1] > 0);
 	for (const [id, n] of wishes) change(id, Math.min(n, 1000));
+	learned = new Set((parts[3] || "").split("~").filter(name => data.techniques.some(t => t.name === name && canLearn(t))));
 }
 
 const allowed = (s, c) => (s.classes & c.bit) !== 0;
@@ -223,12 +262,14 @@ function update(save = true) {
 	showPoints();
 	showInfo();
 	showSkills();
+	showTechniques();
 	showSummary();
 	if (save) saveBuild();
 }
 
 function restart() {
 	spent = {};
+	learned = new Set();
 	update();
 }
 

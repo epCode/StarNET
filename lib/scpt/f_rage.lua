@@ -33,6 +33,7 @@ FRSCARE = add_spell {
 	["info"] = 	function()
 			return "power "..(8 + get_level(Ind, FRSCARE, 90)).." rad "..(2 + get_level(Ind, FRSCARE, 4))
 	end,
+	["bonus"] = 	"From level 10 on you feel no fear.",
 	["desc"] = 	{
 		"Sends enemies around you running.",
 	}
@@ -107,6 +108,7 @@ FRBERSERK = add_spell {
 	["info"] = 	function()
 			return "dur "..(9 + get_level(Ind, FRBERSERK, 14)).."+d5, +1 attack"
 	end,
+	["bonus"] = 	"At level 40 your wounds close by themselves.",
 	["desc"] = 	{
 		"Wild, reckless attacks. You hit harder and more often,",
 		"but leave yourself open.",

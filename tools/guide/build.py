@@ -4,11 +4,11 @@
     python3 tools/guide/build.py            build
     python3 tools/guide/build.py --check    only say what is wrong
 
-The guide has two sources. The first sections of each chapter come from another
-script. This one adds the sections in text/0.txt to text/9.txt behind them, gives
-them their numbers, and writes the list of contents. It can run as often as you
+The guide has two sources. The first sections of each chapter come from base.py.
+This one adds the sections in text/0.txt to text/9.txt behind them, gives them
+their numbers, and writes the list of contents. It can run as often as you
 like: sections that it knows are taken out first and put back in fresh. So after
-the other script has written a new guide, just run this one again.
+base.py has written a new guide, just run this one again.
 
 How the text files work:
 

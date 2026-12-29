@@ -97,9 +97,8 @@ about 89% from ten squares away. The rest of the way, up to 100%, is good equipm
 
 These help you, from the most to the least:
 
-* Skill, and it helps twice. 1 point in Blaster Pistols, Blaster Rifles, Heavy Blasters or
-  Sniper Rifles is worth as much as +1.5 to hit with that kind, and 1 point in Marksmanship
-  as much as +1 with all of them. Both also take away what handling and distance cost, up to
+* Skill, and it helps twice. 1 point in Pistols or in Rifles is worth as much as +1.5 to hit with that kind, and 1 point in Marksmanship
+  as much as +1 with both. Both also take away what handling and distance cost, up to
   nine tenths with 50 points in each. Without training you still get a little better with
   each level.
 * Equipment: every +1 to hit on the blaster, the pack, your cuffs, gloves and other gear. It
@@ -162,10 +161,10 @@ auto-retaliation.
 | @Ox | weapon | You never hit back with it.
 | @O | blaster, pack | You shoot back.
 | @O | gadget | You use it to fight back.
-| @Oa | holocron | You use power a) of that holocron. b, c and so on for the others.
-| @Q, @Qa | gadget, holocron | The same, but when you have no energy or charge left, you hit with your weapon.
-| @Ot, @Ota | all | Only in and around towns.
+| @Q | gadget | The same, but when you have no energy or charge left, you hit with your weapon.
+| @Ot | all | Only in and around towns.
 
+* /arf chooses a technique of the Force, see [[Using the Force]].
 * /arm chooses a power of your disguise, /arr a charge. /arm help and /arr help explain
   it.
 * Nothing that moves you, like Short Hop, can be used that way.
@@ -328,7 +327,7 @@ Press m to see your chance, if you have Combat.
 * Soldiers, Jedi, Sith, Smugglers and Bounty Hunters parry best. Infiltrators and Temple
   Guards are nearly as good. Soldiers and Temple Guards block best.
 * Being confused, blind, stunned or seeing things makes both worse.
-* With 25 or more in Lightsaber Forms you bat blaster bolts away.
+* With 25 or more in Lightsaber Combat you bat blaster bolts away.
 
 # CRITICAL HITS OF ENEMIES
 

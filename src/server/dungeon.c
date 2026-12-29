@@ -3160,43 +3160,6 @@ static bool retaliate_item(int Ind, int item, cptr inscription, bool fallback) {
 		}
 		break;
 
-	/* spellbooks - mikaelh */
-	case TV_BOOK:
-		if (o_ptr->sval == SV_SPELLBOOK) {
-			/* It's a spellbook */
-
-			/* There's only one spell in a spellbook */
-			spell = o_ptr->pval;
-		} else {
-			/* It's a tome */
-
-			/* Get the spell */
-			if (MY_VERSION < (4 << 12 | 4 << 8 | 1U << 4 | 8)) {
-				/* no longer supported! to make s_aux.lua slimmer */
-				spell = exec_lua(Ind, format("return spell_x(%d, %d, %d)", o_ptr->sval, o_ptr->pval, choice));
-			} else {
-				spell = exec_lua(Ind, format("return spell_x2(%d, %d, %d, %d)", item, o_ptr->sval, o_ptr->pval, choice));
-			}
-		}
-
-		/* Book doesn't contain a spell in the selected slot */
-		if (spell == -1) break;
-
-		/* Check if we're out of mana (or other problem), to handle 'fallback' to melee  --
-		   in any case suppress OoM message (which would be displayed if do_cmd_mimic() gets called) */
-		res = exec_lua(Ind, format("return test_school_spell(%d, %d, %d)", Ind, spell, item));
-		if (res) {
-			if (!fallback || p_ptr->fail_no_melee) {
-#ifndef AUTORET_FAIL_FREE
-				p_ptr->energy -= level_speed(&p_ptr->wpos) / 3;
-#endif
-				return(TRUE); //just out of mana (or other valid problem), but no fallback
-			}
-			return(FALSE); //fallback to melee
-		}
-		/* just let cast_school_spell() handle all failures, because it also deducts correct energy for each result case */
-		cast_school_spell(Ind, item, spell, 5, -1, 0);
-		return(TRUE);
 	}
 
 	/* If all fails, then melee */
@@ -3216,6 +3179,9 @@ static bool retaliate_item(int Ind, int item, cptr inscription, bool fallback) {
 static bool retaliate_cmd(int Ind, bool fallback) {
 	player_type *p_ptr = Players[Ind];
 	u16b ar = p_ptr->autoret_mu;
+
+	/* StarNET: Is there a technique of the Force for this? */
+	if (p_ptr->force_auto && force_auto_attack(Ind)) return(TRUE);
 
 	/* no autoret set? */
 	if (!ar) return(FALSE);
@@ -4584,6 +4550,9 @@ static void do_recall(int Ind, bool bypass) {
 		}
 	}
 
+	/* A speeder can't leave the planet, not even for a dungeon master. Only ships from the spaceport do. */
+	if (!p_ptr->wpos.wz && !bypass) recall_stay_here(Ind);
+
 	if (!p_ptr->wpos.wz && !bypass) {
 		wilderness_type *w_ptr = &wild_info[p_ptr->recall_pos.wy][p_ptr->recall_pos.wx];
 		dungeon_type *d_ptr = NULL;
@@ -4687,8 +4656,8 @@ static void do_recall(int Ind, bool bypass) {
 			p_ptr->recall_pos.wy = p_ptr->town_y;
 		}
 
-		/* The speeder can't fly to another world */
-		if (world_of(p_ptr->recall_pos.wx, p_ptr->recall_pos.wy) != world_at(&p_ptr->wpos) && !is_admin(p_ptr)) world_port(world_at(&p_ptr->wpos), &p_ptr->recall_pos);
+		/* (It may be the last town on another world) */
+		recall_stay_here(Ind);
 
 #ifdef RECALL_MAX_RANGE
 		dis = distance(p_ptr->recall_pos.wy, p_ptr->recall_pos.wx,
@@ -5065,6 +5034,9 @@ static bool process_player_end_aux(int Ind) {
 	int minus_magic = 1;
 	int minus_health = get_skill_scale_fine(p_ptr, SKILL_HEALTH, 2); /* was 3, but then HEALTH didn't give HP.. */
 	int minus_combat = get_skill_scale_fine(p_ptr, SKILL_COMBAT, 3);
+
+	/* StarNET: Did you just walk into an old temple? */
+	if (l_ptr && l_ptr->temple) temple_enter(Ind);
 
 	/* form-intrinsic AM (DISBELIEVE) must be punished in the same manner or it'd be a too inconsistent advantage */
 	if (p_ptr->body_monster && r_info[p_ptr->body_monster].flags7 & RF7_DISBELIEVE) {
@@ -10016,19 +9988,6 @@ void process_player_change_wpos(int Ind) {
 		msg_print(Ind, "\374\377y      (the '>' outside of town) and come out here when you are stronger.");
 		s_printf("warning_dungeon: %s\n", p_ptr->name);
 		p_ptr->warning_dungeon = 1;
-	}
-
-	if (!p_ptr->warning_powins) {
-		for (j = 1; j < INVEN_PACK; j++) {
-			if (!p_ptr->inventory[j].tval) break;
-			if (p_ptr->inventory[j].tval != TV_BOOK || !is_custom_tome(p_ptr->inventory[j].sval)) continue;
-
-			msg_print(Ind, "\374\377yHINT: Press \377o{\377- to power-inscribe your own holocrons.");
-			msg_print(Ind, "\374\377y      When prompted for inscription, just enter: \377y@@@");
-			s_printf("warning_powins: %s\n", p_ptr->name);
-			p_ptr->warning_powins = 1;
-			break;
-		}
 	}
 
 	/* Hack -- jail her/him */

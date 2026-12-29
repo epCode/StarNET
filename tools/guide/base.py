@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Writes the first sections of each chapter of StarNET-Guide.txt out of the game's
+own files, and lib/scpt/guide.lua, the names that the search in the game knows.
+
+    python3 tools/guide/base.py && python3 tools/guide/build.py
+
+build.py puts the other sections behind them, so always run both.
+"""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+def rd(f): return (ROOT / f).read_text(encoding='latin1')
+def wr(f, s): (ROOT / f).write_text(s, encoding='latin1')
+# gun_info[] of the game: sval -> voltage, drain, rate, range, handling, spread
+_src = rd('src/server/tables.c')
+_src = _src[_src.index('gun_type gun_info[] = {'):]
+GUN = {int(r[0]): list(map(int, r[1:])) for r in re.findall(r'^\t\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\}', _src[:_src.index('\n};')], re.M)}
+def parse(f):
+    out=[];cur=None
+    for l in rd(f).split('\n'):
+        l=re.sub(r'^\$[A-Z_]+\$','',l)
+        m=re.match(r'^N:(\d+):(.*)',l)
+        if m: cur={'i':int(m[1]),'n':m[2],'D':[]}; out.append(cur); continue
+        if cur is None or ':' not in l: continue
+        k,v=l.split(':',1)
+        if k=='D': cur['D'].append(v)
+        elif len(k)==1: cur.setdefault(k,v)
+    return out
+clean=lambda n: re.sub(r'\s+',' ',n.replace('& ','').replace('~','')).strip()
+def unc(s): return re.sub(r'\\255.','',s)
+def diz(f,var):
+    s=rd(f); s=s[s.index(var):]
+    r=[]
+    for m in re.finditer(r'\n"([^"]+)",\s*\n\s*\{(.*?)\},',s,re.S):
+        L=[unc(x) for x in re.findall(r'"((?:[^"\\]|\\.)*)"',m[2])]
+        r.append((m[1],[x for x in L if x]))
+    return r
+import textwrap
+G=[];C=[]
+def ch(no,title): C.append((no,title)); G.extend(['','='*79,f'({no}) {title}' if len(no)==1 else f'({no}) {title}','='*79 if len(no)==1 else '-'*79,''])
+def sub(no,title): C.append((no,title)); G.extend(['',f'({no}) {title}','-'*79,''])
+def p(t,ind=0):
+    for para in t.strip().split('\n\n'):
+        G.extend(textwrap.wrap(' '.join(para.split()),78,initial_indent=' '*ind,subsequent_indent=' '*ind)); G.append('')
+def bl(items):
+    for t in items: G.extend(textwrap.wrap(' '.join(t.split()),78,initial_indent='  * ',subsequent_indent='    '))
+    G.append('')
+def ent(n,L): G.append('- '+n); G.extend(textwrap.wrap(' '.join(L),74,initial_indent='    ',subsequent_indent='    ')); G.append('')
+
+ch('0','Quickstart')
+p("Everything you need for the first hour. The rest of the guide is for looking things up.")
+sub('0.1','Getting into the game')
+bl(["Start the server and the client with './play.sh' in the StarNET folder. It starts both for you.",
+"Type an account name and a password of your choice. The first time, this creates your account.",
+"In the character list press 'n' (or 'N' if it says so) for a new character. Pick a sex, a species and a class. A Human Soldier is the easiest start; a Gunslinger is the easiest start with a blaster.",
+"You also pick a mode. 'Normal' gives you five lives and is the one to start with. 'One life' is what it says. 'Soloist' cannot trade with or team up with other players. 'Everlasting' can always come back, but never gets into the high scores. Once you have a character, 'Hellish' is offered too: one life, and everything is a lot harder."])
+sub('0.2','The most important keys')
+G.extend("""  number pad / arrows   move, and hit what stands in the way
+  SHIFT + direction     run
+  > and <               take a staircase down or up
+  g                     pick something up
+  i   e                 look at your backpack / your equipment
+  w   t                 put something on / take it off
+  F1                    fire your blaster at the nearest enemy
+  F2                    use the Force on the nearest enemy (Jedi and Sith)
+  F3                    use the stim marked @q1 (your first bacta)
+  F6                    read the chip that is marked @r1 (your Short Hop)
+  f                     fire: then a direction, or * and t to aim, or - for the
+                        enemy you aimed at before
+  v                     throw something
+  q   r   E             use a stim / read a datachip or a holocron / eat
+  a   u   z   A         use an emitter / field generator / module / other
+  m                     use an ability (the Force, charges, traps)
+  b                     look into a holocron
+  G                     spend skill points
+  I                     look at an item closely
+  l   *                 look around / aim at an enemy (* next one, t take it)
+  {                     mark an item for the F keys, for example with @q1
+  M   L                 map
+  C                     your character
+  ~                     what you know: monsters, items, towns, dungeons
+  R                     rest until you are better (R, then Enter)
+  _                     drink or refill at a fountain
+  T                     tunnel through rock, rubble
+  :                     chat (only needed with other players)
+  =                     options
+  ?                     key list; press ? again for this guide
+  CTRL+S or CTRL+Q      save and leave. The game also saves by itself.""".split('\n')); G.append('')
+sub('0.3','The first hour')
+bl(["You start in Anchorhead, a small and safe town. The numbers are shops: 1 General Store, 2 Armour Shop, 3 Weapon Shop, 4 Med Clinic, 5 Pharmacy, 6 Gadget Shop, 7 Black Market, 8 Cantina, 9 Holocron Dealer.",
+"Put on everything you have ('w'), the glow rod too, and load a power pack: packs are worn, just like the blaster.",
+"Buy two or three stims of Light Bacta and a few datachips of Short Hop. If you have credits left, buy a datachip of Speeder Recall. It brings you from a dungeon to town and back.",
+"The farm cellars below Anchorhead are the first dungeon. Look for the '>' and press '>' on it.",
+"See an enemy? Press F1 to shoot. If it comes too close, walk into it to hit it, or read a Short Hop with F6.",
+"After each level press 'G' and spend your skill points. Pick two or three skills and stay with them.",
+"Go back to town when your backpack is full. Selling is worth it.",
+"When level 8 or 10 feels easy, go to the Womp Rat Dens or to Mos Eisley."])
+sub('0.4','Tips that keep you alive')
+bl(["Never fight at less than half of your health if you can leave.",
+"A datachip of Short Hop jumps you a few steps, one of Escape Route takes you far away. Always carry both.",
+"Do not go down faster than your own level at the beginning.",
+"Droids do not feel pain, do not sleep and do not bleed. Ion weapons and ion packs hurt them most.",
+"Krayt dragons spit acid, fire and worse. Bring the right protection or stay away.",
+"If something invisible hits you, leave. Come back with something that lets you see it.",
+"Look at an enemy with 'l' and at your knowledge about it with '~'."])
+sub('0.5','Playing with friends')
+p("StarNET is made for several players. One of you runs the server, the others start the client with the address: './starnet 192.168.1.20'. The server listens on port 18348. For people outside of your home, your router has to forward that port. SHIFT+P makes a party that shares experience.")
+sub('0.6','The Dungeonmaster')
+p("The account named 'Dungeonmaster' is the administrator. Create it first if you run a server for others, so nobody else gets it. It has commands like /help admin.")
+sub('0.7','Where this game comes from')
+p("StarNET is made out of TomeNET 4.9.3 (www.tomenet.eu), which was made by C. Blue, Mikael, Kurzel, the_sandman, Evileye, Jir, DarkGod and many others, and goes back to MAngband, PernAngband, Angband, Moria and Umoria. The old licence of those games still applies: you may copy and change it, but not make money with it. See the file COPYING.")
+p("This is a fan project. Star Wars belongs to Lucasfilm. Nobody involved is connected to them.")
+ch('1','The story')
+p("Tatooine is a desert with two suns, and everything on it belongs to Jabba the Hutt: the water, the shops, the races, the people who owe him, and the people who hunt those who owe him. You are nobody, you have a cheap weapon, and you have had enough.")
+sub('1.1','How to win')
+p("You win by killing Jabba the Hutt. He sits at the bottom of his palace, 100 levels below the Dune Sea. The way to him is guarded by Boba Fett on level 99, and Jabba's door stays shut as long as Fett is alive.")
+p("Whoever kills Jabba gets the title Crime Lord, because now everything on Tatooine belongs to you. Only his hammer and his crown are for Crime Lords alone. Everything else is for everybody.")
+sub('1.2',"Jabba's Palace and the people in it")
+p("The palace begins at dungeon level 40, so do not come here early. Each of Jabba's eight henchmen waits on a floor of his own. You do not have to beat all of them, but all of them are in your way.")
+R={m['i']:m for m in parse('lib/game/r_info.txt')}
+def lev(m): return int(m['W'].split(':')[0])
+for i in (946,947,948,949,951,952,953,954,860,862):
+    m=R[i]; G.append('  %-22s level %3d'%(clean(m['n']).split(',')[0],lev(m)))
+G.append('')
+sub('1.3','After the victory')
+p("SPOILER: Stop reading here if you want to be surprised.")
+p("When Jabba is dead, Docking Bay 94 in Mos Eisley is worth a visit. A ship stands there, and nobody else has a claim on it. With it you can fly to four planets: Endor, Kashyyyk, Mustafar and Coruscant. Each of them is a whole world of its own, with towns, stores, dungeons, bosses, enemies and items that exist nowhere else. The hardest place of all is the Death Star, and its shield is still up. The strongest enemy in the game is not Jabba. He lives on Coruscant, in a palace that is a lot bigger. Chapter 9 has everything about it.")
+D={d['i']:d for d in parse('lib/game/d_info.txt')}
+A={a['i']:a for a in parse('lib/game/a_info.txt')}
+def boss(d):
+    t=' '.join(v for k,v in d.items() if k=='F' )
+    return t
+draw=rd('lib/game/d_info.txt'); araw=rd('lib/game/a_info.txt')
+def field(i):
+    s=draw[re.search(r'^N:%d:'%i,draw,re.M).start():]; s=s[:s.index('\nN:')] if '\nN:' in s else s
+    g=re.search(r'FINAL_GUARDIAN_(\d+)',s); w=re.search(r'\nW:(\d+):(\d+)',s)
+    return clean(D[i]['n']),int(w[1]),int(w[2]),(R[int(g[1])]['n'] if g else '')
+def dtab(L):
+    for i in L:
+        n,a,b,g=field(i); G.append('  %-26s levels %3d - %3d   %s'%(n,a,b,clean(g).split(',')[0]))
+    G.append('')
+sub('1.4','Losing')
+p("When you die, you become a med drone: you can fly through walls but you cannot touch anything. Fly to a town and into the med clinic (4) and they put you back together, minus some experience. Your things stay where you died. You can come back five times, then it is over. If you have an extra-life item or a friend with a datachip of Life, that is much cheaper.")
+ch('2','Species')
+p("Your species decides your starting attributes and gives you a talent or two. Strong species need more experience for each level.")
+RT=diz('lib/scpt/races.lua','__races_diz = {')
+for n,L in RT: ent(n,L)
+ch('3','Classes')
+CT=diz('lib/scpt/classes.lua','__classes_diz = {')
+for n,L in CT: ent(n,L)
+sub('3.1','Jedi Masters and Sith Masters')
+p("A Jedi who kills a Sith before reaching level 20 becomes a Jedi Master at level 20. A Sith who kills a Jedi before level 20 becomes a Sith Master. If you reach level 20 without it, you stay what you are for the rest of your life. Masters are a bit stronger in the Force, and there are holocrons that only Masters can learn from.")
+p("Look for them on dungeon levels 12 to 20: the Sith acolyte (for a Jedi) and the fugitive Jedi (for a Sith). They only show up for those who need them. Both of them can fight, so do not go before level 14 or so.")
+ch('4','Skills')
+p("Every level gives you points to spend with 'G'. A skill can go up to 50, but never more than 1 or 2 above your own level. The factor behind a skill says how much one point is worth to you: a Jedi gets far less out of rifles than a Soldier. Some skills raise related skills a little.")
+S=parse('lib/game/s_info.txt'); seen=set(); SK=[]
+raw=rd('lib/game/s_info.txt')
+for s in S:
+    if s['i'] in seen or 'HIDDEN' in s.get('F','') or s['i'] in (13,32,33): continue
+    seen.add(s['i']); SK.append(s['n']); G.append('.'+s['n']); G.extend(textwrap.wrap(' '.join(s['D']),74,initial_indent='    ',subsequent_indent='    ')); G.append('')
+ch('5','The Force')
+p("Jedi, Sith and Jedi Temple Guards use the Force, and Adventurers a little. You learn its techniques from holocrons. What you have learned stays with you, and you do not have to carry the holocron around.")
+sub('5.1','Learning from a holocron')
+bl(["Press 'b' to look into a holocron. It shows what the technique does, what it would do for you, and what it costs.",
+"Press 'r' to learn from it. That takes skill points: 2 for the simplest techniques and up to 13 for the hardest. (It is 2 plus a quarter of the base level. A Temple Guard pays one and a half times as much, an Adventurer twice as much.) Afterwards the holocron is dark and gone.",
+"Every technique has a base level. It may be up to twice as high as your own level: at level 10 you can learn techniques of base level 20, at level 20 those of base level 40.",
+"Jedi cannot learn what is for Sith, and the other way around. Temple Guards learn what Jedi learn, but no mind tricks. Adventurers learn what is for everybody, and also Healing, Protection and Lightning."])
+sub('5.2','How strong is it?')
+p("You do not put points into a technique. It grows with you: its power is your level minus half of its base level, at least 1 and at most 50. A technique of base level 1 has power 20 when you are level 20, one of base level 40 has power 1 at level 20 and power 30 at level 50. The skill Potency makes everything stronger, up to 40 percent. The skill The Force gives you more energy.")
+p("Some techniques have a side benefit. You have it all the time as soon as you know the technique and have reached the level that is written there.")
+sub('5.3','Using the Force')
+bl(["Press 'm' and choose 'Use the Force'. Press the letter of a technique to use it, or its CAPITAL letter to read about it.",
+"F2 uses your basic attack on the nearest enemy: Shock for a Sith, Force Push for everybody else.",
+"/arf Force Push makes you use Force Push by yourself when an enemy is next to you, instead of your weapon. Every attack works. /arf - stops it. You can also press 'o' while you read about a technique.",
+"Thick gloves and heavy armour get in the way, and nobody can use the Force while training Force Resistance."])
+sub('5.4','Where to find holocrons')
+bl(["The Holocron Dealer (9) sells simple ones, up to base level 10. What he has changes all the time.",
+"Dungeons: they lie around or are dropped like other loot, but rarely.",
+"Temples: long ago the Jedi and the Sith built temples in many places. Now and then you find one on a dungeon floor from level 5 on. Statues stand in it, somebody or something guards it, and on the altar there is usually a holocron with a technique that no shop sells. In a Jedi temple it is mostly one for Jedi or for everybody, in a Sith temple one for Sith or for everybody.",
+"Great Holocrons hold two or three techniques. They are very rare. You can learn from one again and again until everything in it is learned."])
+sub('5.5','All techniques')
+p("In brackets: base level, the level you need to learn it, the skill points for a Jedi or a Sith, and the energy.")
+F=[('Telekinesis','f_telekinesis','everybody'),('Force Speed','f_speed','everybody'),('Mind Tricks','f_mind','everybody but Temple Guards'),('Force Sense','f_sense','everybody'),('Lightsaber','f_saber','everybody'),('Healing','f_healing','Jedi, Temple Guards, Adventurers'),('Protection','f_protection','Jedi, Temple Guards, Adventurers'),('Lightning','f_lightning','Sith, Adventurers'),('Choke','f_choke','Sith'),('Rage','f_rage','Sith'),('Jedi Mastery','f_jedimaster','Jedi Masters'),('Sith Mastery','f_sithmaster','Sith Masters')]
+SP=[]
+for n,f,who in F:
+    s=rd(f'lib/scpt/{f}.lua'); G.append(f'- {n}: for {who}'); G.append(''); LL=[]
+    for m in re.finditer(r'add_spell \{(.*?)\n\}',s,re.S):
+        b=m[1]; nm=re.search(r'\["name"\] = *\t*"([^"]*)"',b)[1]; lv=int(re.search(r'\["level"\] = *\t*(\d+)',b)[1]); mn=re.search(r'\["mana"\] = *\t*(\d+)',b); d=re.search(r'\["desc"\] = *\t*\{(.*?)\}',b,re.S)[1]; bo=re.search(r'\["bonus"\] = *\t*"([^"]*)"',b)
+        d=' '.join(x.strip() for x in re.findall(r'"([^"]*)"',d))
+        if bo: d+=' Side benefit: '+bo[1]
+        if nm=='Release Minds': continue
+        LL.append((lv,nm,mn[1] if mn else '?',d))
+    for lv,nm,mn,d in sorted(LL,key=lambda x:x[0]):
+        SP.append(nm); G.append(f'    {nm}  (base {lv}, from level {(lv+1)//2}, {2+lv//4} points, energy {mn})'); G.extend(textwrap.wrap(d,72,initial_indent='      ',subsequent_indent='      '))
+    G.append('')
+ch('6','Weapons')
+sub('6.1','Blasters')
+p("A blaster needs a power pack. Both are worn ('w'). Fire with 'f'. Everybody can use a blaster, and every blaster hurts, no matter who fires it. But hitting something is hard, and gets harder with every square between you and the enemy. The skill Marksmanship and the skill Pistols or Rifles make you hit, and so does every +1 to hit. That is what to look for first. A fast blaster is great, too, but only for somebody who hits.")
+p("There are only two kinds: pistols and rifles. Whatever is not a pistol is a rifle, from the carbine to the rocket launcher. Some rifles are special. Those marked 'heavy' slow you down until you are good with rifles. Those marked 'scope' are clumsy, but hardly care about distance, do twice the damage to somebody who sleeps, and half of it to somebody next to you. Bowcasters take a lot of strength to load.")
+p("The blaster multiplies the damage of the pack, and big weapons drain more charges per shot.")
+p("An ordinary blaster can be upgraded to +6 and no further. Only excellent ones, those with a name like 'of Accuracy', can get better than that.")
+p("The table shows the dungeon level where a blaster starts to show up, the damage multiplier, hit and damage bonus, the charges for one shot, and the rate of fire. The rate of fire multiplies the shots per turn that you have from training: 3 shots per turn with a x1.5 gun make 4.5. Handling is how hard it is to aim at all, spread is how much accuracy each square of distance costs. With both, less is better. 'Accuracy' further down in this chapter tells you more. Press 'I' to inspect a blaster and see how often you would hit with it.")
+K=parse('lib/game/k_info.txt')
+bl_=[k for k in K if k.get('I','').startswith('19:')]
+def pistol(k): sv=int(k['I'].split(':')[1]); return sv<20 or sv==84
+def note(sv): return 'heavy' if 40<=sv<60 or sv==83 else 'scope' if 60<=sv<80 else ''
+for t,w_ in (('Pistols',True),('Rifles',False)):
+    G.append('  '+t); G.append('   %-26s %5s %4s %3s %3s %5s %5s %5s %6s'%('','level','mult','hit','dam','drain','rate','handl','spread'))
+    for k in sorted([k for k in bl_ if pistol(k)==w_],key=lambda k:int(k['W'].split(':')[0])):
+        P=k['P'].split(':'); I=k['I'].split(':'); d=' '.join(k['D']); sv=int(I[1]); g=GUN[sv]
+        G.append(('   %-27s %4s %4s %3s %3s %5s %5s %5s %6s %s'%(clean(k['n']),k['W'].split(':')[0],'x%d'%g[0],('+' if int(P[2])>=0 else '')+P[2],('+' if int(P[3])>=0 else '')+P[3],g[1],'x%.1f'%(g[2]/10),g[4],g[5],note(sv))).rstrip())
+    G.append('')
+p("The blasters from level 90 up do not exist on Tatooine: "+', '.join(clean(k['n']) for k in sorted(bl_,key=lambda k:int(k['W'].split(':')[0])) if 90<=int(k['W'].split(':')[0])<127)+'.')
+sub('6.2','Power packs')
+for k in K:
+    if k.get('I','').startswith('16:'):
+        d=' '.join(k['D']); G.extend(textwrap.wrap(clean(k['n'])+' ('+k['P'].split(':')[1]+'): '+d,76,initial_indent='  * ',subsequent_indent='    '))
+G.append('')
+p("Packs show up about as often as arrows do in other games of this kind. An empty pack is gone.")
+sub('6.3','Making power packs')
+p("Smugglers and Gunslingers with Marksmanship 10 or more can make power packs out of rubble, and out of bones and skeletons. Press 'm' and choose the ability, then choose the material or a direction with rubble next to you. The better your skill, the better the packs.")
+sub('6.4','Demolition charges')
+p("A Demolitionist mixes two components into a charge, then chooses how big it is and how it goes off ('m'). Every pair of components makes something different: flash and plasma burn, radiation and smoke freeze, pulse and plasma make noise that stuns. Pure thermal is the strongest and the most expensive. Your lower skill of the two counts.")
+sub('6.5','Close combat')
+bl(["Vibroblades are light and fast and good for critical hits and backstabbing.","Polearms (gaffi sticks, force pikes, vibro-axes) hit hard but slowly.","Batons and clubs are in between, and some of them stun.","Lightsabers are the best weapons in the game in trained hands. Jedi, Sith and Temple Guards can bat blaster bolts away with them.","Unarmed Combat needs empty hands and no heavy armour, and gets better with your level."])
+ch('7','Items')
+names=[('Stims','you inject them. Bacta heals, others protect, speed you up or make you stronger.'),('Datachips','you read them. They map, teleport, identify, upgrade or explode.'),('Emitters','you point them at something.'),('Field generators','they work on everything around you.'),('Modules','like both of the above, but they recharge by themselves.'),('Cuffs and pendants','you wear two cuffs and one pendant.'),('Cactus fruit','you never know until you eat it.'),('Holocrons','you learn techniques of the Force from them, see 5.1.'),('Schematics','plans for custom droids that fight for you.'),('Glow rods and lamps','without light you cannot read, and you will not see it coming.')]
+for a,b in names: G.extend(textwrap.wrap(f'{a}: {b}',76,initial_indent='  * ',subsequent_indent='    '))
+G.append('')
+p("Unknown items show what they look like (a 'humming field generator') until you try them or identify them. Items have levels: if the level is higher than yours, you cannot use it yet. Items that you find are yours.")
+p("Better items have a name after them, for example a blaster 'of Accuracy'. Legendary items exist only once, and the best ones are guarded by bosses.")
+p("Sabotaged items are worse than they look. A datachip of Bug Removal can help.")
+ch('8','The world')
+sub('8.1','Towns')
+p("Five towns, from safe to dangerous. The more dangerous the surroundings, the better the shops.")
+for n,t in [("Anchorhead","Where you start. Quiet, dusty, friendly. The farm cellars are below it."),("Tosche Station","A repair station with bored people and good power converters. The Smugglers' Tunnels start here."),("Mos Eisley","A big port town full of people you should not trust. The sewers are below it."),("Jawa Trading Camp","The Jawas sell everything they found, and some of it before you lost it. A shipwreck is buried nearby."),("Mos Espa","Podraces, gamblers and a big arena, with tunnels below.")]: ent(n,[t])
+p("Datachips of Speeder Recall bring you between towns and dungeons that you have seen. You can also write where to go: /rec Mos Eisley, or /rec 14 10 with the numbers of a place on the map (~, then 0).")
+sub('8.2','Dungeons')
+p("Now and then a floor has an old temple of the Jedi or of the Sith on it, see 5.4.")
+p("Dungeons outside of the towns are found somewhere in the desert. Ask around, read signs, or walk. The names on the right are their masters; most of them guard something special.")
+dtab([4,27,24,16,1,19,29,26,18,22,17,7,10,25,2,23,20,9,3])
+sub('8.3','The desert')
+p("Leave a town by walking off the edge of the map. The desert gets more dangerous the farther you go. Nights are dark and there are more things around. Sandstorms make it hard to see and to shoot.")
+sub('8.4','Useful places')
+bl(["Med Clinic: heals, cures, repairs sabotage and brings back the dead.","Mayor's office: rewards for bounties. Type /xo for a contract.","Cantina: food, a bed, rumours, gambling.","Docking Bay 94 in Mos Eisley: an old hangar. Nothing to see."])
+# --- Chapter 9 is written once and kept in a file, because hardly anything in it changes
+_nine=(Path(__file__).resolve().parent / 'chapter9.txt').read_text().split('\n')
+for _a,_b in zip(_nine,_nine[1:]):
+    _m=re.match(r'^\((9(?:\.\d+)?)\) (.*)$',_a)
+    if _m and set(_b) in ({'='},{'-'}): C.append((_m[1],_m[2]))
+G.extend(_nine)
+head=["","                               S t a r N E T","                             The complete guide","",'  Press / to search for a word, c to jump to a topic, for example "c Wookiee"',"  or \"c 6.1\". ESC leaves the guide.","","Contents",""]
+con=['    (%s) %s'%(a,b) if len(a)>1 else '(%s) %s'%(a,b) for a,b in C]
+head=head[:-1]
+wr('StarNET-Guide.txt','\n'.join(head+con+['']+G)+'\n')
+for i,l in enumerate(G):
+    if len(l)>79: print('long',l)
+q=lambda x:'"'+x.replace('\\','\\\\').replace('"','\\"')+'"'
+def T(n,var,L): return f'{n} = {len(L)}\n{var} = {{\n'+''.join('    %s,\n'%q(x) for x in L)+'}\n\n'
+from collections import OrderedDict
+SP=list(OrderedDict.fromkeys(SP))
+wr('lib/scpt/guide.lua','-- Names that the guide search (? then c) knows. Made from the game data.\n\n'+T('guide_races','guide_race',[n for n,_ in RT])+T('guide_classes','guide_class',[n for n,_ in CT])+T('guide_skills','guide_skill',['.'+x for x in SK])+T('guide_schools','guide_school',[n for n,_,_ in F])+T('guide_spells','guide_spell',SP))
+print(len(G),len(SK),len(SP),len(RT),len(CT))

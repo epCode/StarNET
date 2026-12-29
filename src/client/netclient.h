@@ -132,3 +132,4 @@ int Receive_screenflash(void);
 int Receive_version(void);
 int Receive_sflags(void);
 int Receive_macro_failure(void);
+int Receive_force(void);

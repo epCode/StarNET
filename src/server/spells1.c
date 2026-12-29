@@ -8478,6 +8478,18 @@ static bool project_m(int Ind, int who, int y_origin, int x_origin, int r, struc
 		}
 		break;
 
+	/* Whoever needs no air doesn't mind */
+	case GF_DISP_LIVING:
+		if (seen) obvious = TRUE;
+		if (r_ptr->flags3 & (RF3_UNDEAD | RF3_NONLIVING)) {
+			note = " is unaffected";
+			no_dam = TRUE;
+		} else {
+			note = " chokes";
+			note_dies = " suffocates";
+		}
+		break;
+
 	/* Dispel monster */
 	case GF_DISP_ALL:
 		/* Obvious */
@@ -12313,6 +12325,12 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		break;
 
 	/* Dispel monster */
+	case GF_DISP_LIVING:
+		if (p_ptr->prace == RACE_DROID) {
+			dam = 0;
+			break;
+		}
+		__attribute__ ((fallthrough));
 	case GF_DISP_ALL:
 #if 0 /* well, since Maiar use it, let's make it work on all players (for PvP/BB) */
 		if (p_ptr->body_monster) {
@@ -14615,6 +14633,9 @@ int approx_damage(int m_idx, int dam, int typ) {
 	case GF_DISP_UNDEAD_DEMON:
 		if (!(r_ptr->flags3 & (RF3_UNDEAD | RF3_DEMON)))
 			dam = 0;
+		break;
+	case GF_DISP_LIVING:
+		if (r_ptr->flags3 & (RF3_UNDEAD | RF3_NONLIVING)) dam = 0;
 		break;
 	case GF_DISP_ALL:
 		break;

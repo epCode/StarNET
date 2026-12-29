@@ -660,15 +660,11 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		break;
 #endif
 
-	case SKILL_SNIPER:
-		if ((old_value < 250 && new_value >= 250) || (old_value < 500 && new_value >= 500))
-			msg_print(Ind, "\374\377GYou can line up shots with sniper rifles faster now!");
-		break;
 	case SKILL_SWORD: case SKILL_AXE: case SKILL_BLUNT: case SKILL_POLEARM:
 		if ((old_value < 250 && new_value >= 250) || (old_value < 500 && new_value >= 500))
 			msg_print(Ind, "\374\377GYour melee attack speed has become faster due to your training!");
 		break;
-	case SKILL_SLING:
+	case SKILL_PISTOL:
 		if (old_value < 150 && new_value >= 150)
 			msg_print(Ind, "\374\377GYour pistol skill allows you to bounce shots at more enemies!");
 		if (old_value < 250 && new_value >= 250)
@@ -677,14 +673,10 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		    (old_value < 300 && new_value >= 300) || (old_value < 400 && new_value >= 400) || (old_value < 500 && new_value >= 500))
 			msg_print(Ind, "\374\377GYour shooting speed with pistols has become faster due to your training!");
 		break;
-	case SKILL_BOW:
+	case SKILL_RIFLE:
 		if ((old_value < 125 && new_value >= 125) || (old_value < 250 && new_value >= 250) ||
 		    (old_value < 375 && new_value >= 375) || (old_value < 500 && new_value >= 500))
-			msg_print(Ind, "\374\377GYour shooting speed with blaster rifles has become faster due to your training!");
-		break;
-	case SKILL_XBOW:
-		if ((old_value < 250 && new_value >= 250) || (old_value < 500 && new_value >= 500))
-			msg_print(Ind, "\374\377GYour shooting speed with heavy blasters has become faster due to your training!");
+			msg_print(Ind, "\374\377GYour shooting speed with rifles has become faster due to your training!");
 		break;
 	case SKILL_BOOMERANG:
 		if (old_value < 200 && new_value >= 200)
@@ -1260,7 +1252,10 @@ void respec_skills(int Ind, bool update_skills) {
 
 	/* Calculate amount of skill points that should be
 	    available to the player depending on his level */
-	p_ptr->skill_points = (p_ptr->max_plv - 1) * SKILL_NB_BASE;
+	/* (what went into techniques of the Force stays there) */
+	p_ptr->skill_points = (p_ptr->max_plv - 1) * SKILL_NB_BASE - p_ptr->force_spent;
+	if (p_ptr->skill_points < 0) p_ptr->skill_points = 0;
+	force_refresh(Ind);
 
 	/* in case we changed mimicry skill */
 	do_mimic_change(Ind, 0, TRUE);
@@ -1325,8 +1320,7 @@ void fruit_bat_skills(player_type *p_ptr) {
 	p_ptr->s_info[SKILL_DUAL].value = p_ptr->s_info[SKILL_DUAL].mod = 0;
 
 	p_ptr->s_info[SKILL_ARCHERY].value = p_ptr->s_info[SKILL_ARCHERY].mod = 0;
-	p_ptr->s_info[SKILL_BOW].value = p_ptr->s_info[SKILL_BOW].mod = 0;
-	p_ptr->s_info[SKILL_XBOW].value = p_ptr->s_info[SKILL_XBOW].mod = 0;
-	p_ptr->s_info[SKILL_SLING].value = p_ptr->s_info[SKILL_SLING].mod = 0;
+	p_ptr->s_info[SKILL_RIFLE].value = p_ptr->s_info[SKILL_RIFLE].mod = 0;
+	p_ptr->s_info[SKILL_PISTOL].value = p_ptr->s_info[SKILL_PISTOL].mod = 0;
 	p_ptr->s_info[SKILL_BOOMERANG].value = p_ptr->s_info[SKILL_BOOMERANG].mod = 0;
 }

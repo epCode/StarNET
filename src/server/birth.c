@@ -860,7 +860,7 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 		},
 		{ /* Jedi */
 			{ 1, TV_AXE, 1, 0, 0 },
-			{ 1, TV_BOOK, 50, 0, 0 },
+			{ 1, TV_BOOK, SV_SPELLBOOK, 0, 39 },
 			{ 1, TV_SOFT_ARMOR, SV_ROBE, 0, 0 },
 			{ 1, TV_WAND, SV_WAND_MAGIC_MISSILE, 0, 0 },
 			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
@@ -910,7 +910,7 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 		},
 		{ /* Jedi Temple Guard */
 			{ 1, TV_AXE, 9, 0, 0 },
-			{ 1, TV_BOOK, 52, 0, 0 },
+			{ 1, TV_BOOK, SV_SPELLBOOK, 0, 33 },
 			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
 			{ 1, TV_SCROLL, SV_SCROLL_PROTECTION_FROM_EVIL, 0, 0 },
 			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
@@ -950,7 +950,7 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 		},
 		{ /* Sith */
 			{ 1, TV_AXE, 1, 0, 0 },
-			{ 1, TV_BOOK, 51, 0, 0 },
+			{ 1, TV_BOOK, SV_SPELLBOOK, 0, 64 },
 			{ 1, TV_SOFT_ARMOR, SV_ROBE, 0, 0 },
 			{ 1, TV_POTION, SV_POTION_BERSERK_STRENGTH, 0, 0 },
 			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
@@ -1021,7 +1021,7 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 		},
 		{ /* Jedi */
 			{ 1, TV_AXE, 1, 0, 0 },
-			{ 1, TV_BOOK, 50, 0, 0 },
+			{ 1, TV_BOOK, SV_SPELLBOOK, 0, 39 },
 			{ 1, TV_SOFT_ARMOR, SV_ROBE, 0, 0 },
 			{ 1, TV_WAND, SV_WAND_MAGIC_MISSILE, 0, 0 },
 			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
@@ -1071,7 +1071,7 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 		},
 		{ /* Jedi Temple Guard */
 			{ 1, TV_AXE, 9, 0, 0 },
-			{ 1, TV_BOOK, 52, 0, 0 },
+			{ 1, TV_BOOK, SV_SPELLBOOK, 0, 33 },
 			{ 1, TV_SOFT_ARMOR, SV_LEATHER_SCALE_MAIL, 0, 0 },
 			{ 1, TV_SCROLL, SV_SCROLL_PROTECTION_FROM_EVIL, 0, 0 },
 			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
@@ -1111,7 +1111,7 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
 		},
 		{ /* Sith */
 			{ 1, TV_AXE, 1, 0, 0 },
-			{ 1, TV_BOOK, 51, 0, 0 },
+			{ 1, TV_BOOK, SV_SPELLBOOK, 0, 64 },
 			{ 1, TV_SOFT_ARMOR, SV_ROBE, 0, 0 },
 			{ 1, TV_POTION, SV_POTION_BERSERK_STRENGTH, 0, 0 },
 			{ 2, TV_POTION, SV_POTION_CURE_LIGHT, 0, 0 },
@@ -1177,7 +1177,8 @@ static byte player_init[2][MAX_CLASS][STARTER_ITEMS][5] = {
    but since the array player_init is static, we
    just do it here. - C. Blue */
 void init_player_outfits(void) {
-	/* Nothing to fix up: beginners get whole holocrons instead of single powers */
+	/* Nothing to fix up: What beginners know is decided in force_birth(), and the holocron
+	   in their pack holds Soothe Wounds (39), Form I: Shii-Cho (33) or Instill Fear (64). */
 }
 
 #define do_admin_outfit()	\
@@ -1220,10 +1221,6 @@ void admin_outfit(int Ind, int realm) {
 		do_admin_outfit();
 	}
 #endif
-
-	invcopy(o_ptr, lookup_kind(TV_BOOK, 58));
-	o_ptr->number = 1;
-	do_admin_outfit();
 
 	//invcopy(o_ptr, lookup_kind(TV_LITE, SV_LITE_FEANORIAN));
 	invcopy(o_ptr, lookup_kind(TV_LITE, SV_LITE_DWARVEN)); /* more subtile ;) */
@@ -1587,8 +1584,7 @@ static void player_outfit(int Ind) {
 		do_player_outfit();
 		break;
 	case RACE_MAIA: /* Maiar all start with 1.000 in Astral, so maybe we just give them that Power Bolt I spell :| */
-		invcopy(o_ptr, lookup_kind(TV_BOOK, SV_SPELLBOOK));
-		o_ptr->pval = __lua_POWERBOLT;
+		invcopy(o_ptr, lookup_kind(TV_SCROLL, SV_SCROLL_PHASE_DOOR));
 		o_ptr->number = 1;
 		do_player_outfit();
 		break;
@@ -3373,6 +3369,9 @@ bool player_birth(int Ind, int conn, connection_t *connp) {
 	}
 	/* Hack -- outfit the player */
 	else player_outfit(Ind);
+
+	/* What Jedi and Sith have been taught already */
+	force_birth(p_ptr);
 
 	/* Give the player some resurrections */
 	p_ptr->lives = cfg.lifes + 1;

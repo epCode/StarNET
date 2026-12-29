@@ -1567,59 +1567,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 #endif
 					if (!find_inscription(o_ptr->note, "@R")) continue;
 
-					/* For spell books: Test if we can actually use this item at all,
-					   ie have learned the spell yet, otherwise skip it completely!
-					   This is because we might've picked up books from someone else. */
-					if (o_ptr->tval == TV_BOOK) {
-						if (o_ptr->sval == SV_SPELLBOOK) {
-							if (o_ptr->pval == spell_rec || o_ptr->pval == spell_rel) {
-								/* Have we learned this spell yet at all? */
-								if (!exec_lua(Ind, format("return is_ok_spell(%d, %d)", Ind, o_ptr->pval)))
-									/* Just continue&ignore instead of return, since we
-									   might just have picked up someone else's book! */
-									continue;
-								/* If so then use it */
-								spell = o_ptr->pval;
-							} else {
-								/* "No recall power found in this holocron!" */
-								//continue;
-								/* Be severe and point out the wrong inscription: */
-								msg_print(Ind, "\377oThe inscribed Force crystal isn't a recall power.");
-								return;
-							}
-						} else {
-							if (MY_VERSION < (4 << 12 | 4 << 8 | 1U << 4 | 8)) {
-							/* now <4.4.1.8 is no longer supported! to make s_aux.lua slimmer */
-								spell_rec_found = exec_lua(Ind, format("return spell_in_book(%d, %d)", o_ptr->sval, spell_rec));//NO LONGER SUPPORTED
-#ifdef ENABLE_MAIA
-								spell_rel_found = exec_lua(Ind, format("return spell_in_book(%d, %d)", o_ptr->sval, spell_rel));//NO LONGER SUPPORTED
-#endif
-								if (!spell_rec_found && !spell_rel_found) {
-									/* Be severe and point out the wrong inscription: */
-									msg_print(Ind, "\377oThe inscribed book doesn't contain a recall power.");
-									return;
-								}
-							} else {
-								spell_rec_found = exec_lua(Ind, format("return spell_in_book2(%d, %d, %d)", i, o_ptr->sval, spell_rec));
-#ifdef ENABLE_MAIA
-								spell_rel_found = exec_lua(Ind, format("return spell_in_book2(%d, %d, %d)", i, o_ptr->sval, spell_rel));
-#endif
-								if (!spell_rec_found && !spell_rel_found) {
-									/* Be severe and point out the wrong inscription: */
-									msg_print(Ind, "\377oThe inscribed book doesn't contain a recall power.");
-									return;
-								}
-							}
-							/* Have we learned this spell yet at all? */
-							if (spell_rec_found && exec_lua(Ind, format("return is_ok_spell(%d, %d)", Ind, spell_rec)))
-								spell = spell_rec;
-							if (spell_rel_found && exec_lua(Ind, format("return is_ok_spell(%d, %d)", Ind, spell_rel)))
-								spell = spell_rel;
-							/* Just continue&ignore instead of return, since we
-							   might just have picked up someone else's book! */
-							if (spell == -1) continue;
-						}
-					}
+					if (o_ptr->tval == TV_BOOK) continue; /* StarNET: no powers from books */
 
 					item = i;
 					break;
@@ -1689,6 +1637,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				k = 0; h = 0;
 				// k holds length of best match, h holds index of best match
 				for (i = 0; i < numtowns; ++i) {
+					/* only this world */
+					if (world_of(town[i].x, town[i].y) != world_at(&p_ptr->wpos)) continue;
 					j = 0;
 					candidate_destination = town_profile[town[i].type].name;
 					while (message4[j] && (message4[j] == tolower(candidate_destination[j]))) ++j;
@@ -1697,6 +1647,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						good_match_found = 2;
 						break;
 					}
+					/* StarNET: "Anchorhead" isn't meant to be the "AT-ST Yard" */
+					if (message4[j]) continue;
 					if (j == k) good_match_found = 0;
 					else if (j > k) {
 						k = j;
@@ -1711,6 +1663,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 						j = 0;
 						d_ptr = getdungeon(&((struct worldpos) {dungeon_x[i], dungeon_y[i], dungeon_tower[i] ? 1 : -1}));
 						if (!(d_ptr->known & 0x1) && !admin) continue;
+						/* only this world */
+						if (world_of(dungeon_x[i], dungeon_y[i]) != world_at(&p_ptr->wpos) || d_ptr->type == DI_NETHER_REALM) continue;
 						candidate_destination = get_dun_name(dungeon_x[i], dungeon_y[i], dungeon_tower[i], d_ptr, 0, TRUE);
 						if (!strncmp(candidate_destination, "The ", 4)) candidate_destination += 4;
 						while (message4[j] && (message4[j] == tolower(candidate_destination[j]))) ++j;
@@ -1719,6 +1673,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 							good_match_found = 4;
 							break;
 						}
+						if (message4[j]) continue;
 						if (j == k) good_match_found = 0;
 						else if (j > k) {
 							k = j;
@@ -1733,6 +1688,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					p_ptr->recall_pos.wy = (good_match_found > 2) ? dungeon_y[h] : town[h].y;
 					p_ptr->recall_pos.wz = 0;
 				} else {
+					msg_print(Ind, "\377yThe driver doesn't know that place. Is it on this world?");
 					p_ptr->recall_pos.wx = p_ptr->wpos.wx;
 					p_ptr->recall_pos.wy = p_ptr->wpos.wy;
 					p_ptr->recall_pos.wz = 0;
@@ -1748,12 +1704,12 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				p_ptr->recall_pos.wz = k / (p_ptr->depth_in_feet ? 50 : 1);
 				break;
 			case 2:
-				p_ptr->recall_pos.wx = k % MAX_WILD_X;
-				p_ptr->recall_pos.wy = atoi(token[2]) % MAX_WILD_Y;
+				/* the numbers on the map of this world */
+				i = world_at(&p_ptr->wpos);
+				p_ptr->recall_pos.wx = world_x0(i) + (k < 0 ? 0 : k % world_wid(i));
+				k = atoi(token[2]);
+				p_ptr->recall_pos.wy = world_y0(i) + (k < 0 ? 0 : k % world_hgt(i));
 				p_ptr->recall_pos.wz = 0;
-				/* fix negative modulo results, sigh */
-				if (p_ptr->recall_pos.wx < 0) p_ptr->recall_pos.wx = 0;
-				if (p_ptr->recall_pos.wy < 0) p_ptr->recall_pos.wy = 0;
 				break;
 			//default:	/* follow the inscription */
 				/* TODO: support tower */
@@ -5036,6 +4992,17 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 #endif
 
 #ifdef AUTO_RET_CMD
+		} else if (prefix(messagelc, "/arf")) { /* StarNET: a technique of the Force */
+			force_auto_command(Ind, tk ? message3 : "");
+			return;
+		} else if (admin && prefix(messagelc, "/holo")) {
+			if (tk) force_make(Ind, message3);
+			else msg_print(Ind, "Usage: /holo <technique>[, <technique>[, <technique>]]");
+			return;
+		} else if (admin && prefix(messagelc, "/forceall")) {
+			force_learn_all(Ind);
+			msg_print(Ind, "You know every technique that your class can learn.");
+			return;
 		} else if (prefix(messagelc, "/autoretm") || prefix(messagelc, "/arm")) {
 			char *p = token[1];
 			//bool nosleep = FALSE;

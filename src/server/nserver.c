@@ -6229,6 +6229,18 @@ int Send_skill_init(int Ind, u16b i) {
 
 }
 
+/* StarNET: Tell the client which techniques of the Force are known */
+int Send_force(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	connection_t *connp = Conn[p_ptr->conn];
+	char hex[FORCE_BYTES * 2 + 1];
+	int i;
+
+	if (!BIT(connp->state, CONN_PLAYING | CONN_READY)) return(0);
+	for (i = 0; i < FORCE_BYTES; i++) sprintf(hex + i * 2, "%02x", p_ptr->force_known[i]);
+	return Packet_printf(&connp->c, "%c%hd%s", PKT_FORCE, p_ptr->force_auto, hex);
+}
+
 int Send_skill_points(int Ind) {
 	connection_t *connp = Conn[Players[Ind]->conn];
 	player_type *p_ptr = Players[Ind];
@@ -6256,6 +6268,8 @@ int Send_skill_info(int Ind, int i, bool keep) {
 	}
 
 	mkey = s_info[i].action_mkey;
+	/* "Use a power" is only for those who can use the Force */
+	if (mkey == MKEY_SCHOOL && !force_user(p_ptr)) mkey = 0;
 	/* hack for fighting/shooting techniques */
 	if (mkey == MKEY_MELEE && Players[Ind]->melee_techniques == 0x0000) mkey = 0;
 	if (mkey == MKEY_RANGED && Players[Ind]->ranged_techniques == 0x0000) mkey = 0;
@@ -12061,8 +12075,9 @@ static int Receive_activate_skill(int ind) {
 		case MKEY_BREATH:
 		case MKEY_PICK_BREATH:
 			break;
-		case MKEY_TRAP:
 		case MKEY_SCHOOL:
+			break;
+		case MKEY_TRAP:
 			/* Sanity check - mikaelh */
 			if (!verify_inven_item(player, book)) return(1);
 			break;
@@ -12199,19 +12214,7 @@ static int Receive_activate_skill(int ind) {
 			do_cmd_set_trap(player, book, spell);
 			break;
 		case MKEY_SCHOOL:
-#ifdef ENABLE_SUBINVEN
-			/* Reject, as we cannot cast/etc. from within subinv, except for mix_chemicals */
-			if (book >= SUBINVEN_INVEN_MUL) {
-				msg_print(player, "You cannot use a holocron stowed in a bag.");
-				return(1);
-			}
-			/* Note: item >= SUBINVEN_INVEN_MUL is allowed, this is the telekinesis target item for example */
-#endif
-			book = replay_inven_changes(player, book);
-			if (book == 0x7FFF) {
-				msg_print(player, "Command failed because item is gone.");
-				return(1);
-			}
+			book = -1; /* StarNET: no book needed */
 			/* Note that item can be -1 if the spell doesn't use any inventory item (unlike eg Telekinesis) */
 			item = replay_inven_changes(player, item);
 			if (item == 0x7FFF) {

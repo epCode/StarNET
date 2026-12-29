@@ -5694,8 +5694,6 @@ void calc_boni(int Ind) {
 			switch (archery) {
 			case SKILL_PISTOL: untrained = 35; break;
 			case SKILL_RIFLE: untrained = 25; break;
-			case SKILL_HEAVY: untrained = 15; break;
-			case SKILL_SNIPER: untrained = 10; break;
 			}
 			untrained = ((p_ptr->lev > 50 ? 50 : p_ptr->lev) * 10 * untrained) / 100;
 			if (sk < untrained) sk = untrained;
@@ -5712,28 +5710,32 @@ void calc_boni(int Ind) {
 				csheet_boni[14].shot += sk / 100;
 				break;
 			case SKILL_RIFLE:
-				p_ptr->num_fire += sk / 125;
-				csheet_boni[14].shot += sk / 125;
-				break;
-			case SKILL_HEAVY:
-				if (sk >= 250) { p_ptr->num_fire++; csheet_boni[14].shot++; }
-				if (sk >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
-				/* These things are heavy. Training lets you carry them at a normal pace. */
-				if (o_ptr->sval != SV_GUN_BOWCASTER && o_ptr->sval != SV_P_HBOWCASTER && o_ptr->sval != SV_P_RBOWCASTER) {
-					int slow = 4 - sk / 100;
+				switch (gun_class(o_ptr->sval)) {
+				case GUN_SCOPE:
+					/* One shot, but what a shot. Nobody lines up the next one as fast as a Specialist. */
+					if (sk >= 250 && p_ptr->pclass == CLASS_SPECIALIST) { p_ptr->num_fire++; csheet_boni[14].shot++; }
+					if (sk >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
+					break;
+				case GUN_HEAVY:
+				case GUN_BOWCASTER:
+					if (sk >= 250) { p_ptr->num_fire++; csheet_boni[14].shot++; }
+					if (sk >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
+					/* These things are heavy. Training lets you carry them at a normal pace. */
+					if (gun_class(o_ptr->sval) == GUN_HEAVY) {
+						int slow = 4 - sk / 100;
 
-					if (slow > 0) { p_ptr->pspeed -= slow; csheet_boni[14].spd -= slow; }
+						if (slow > 0) { p_ptr->pspeed -= slow; csheet_boni[14].spd -= slow; }
+					}
+					/* A bowcaster takes a Wookiee's strength to load */
+					else if (p_ptr->stat_ind[A_STR] < 15) {
+						p_ptr->num_fire = 1;
+						p_ptr->to_h_ranged -= (15 - p_ptr->stat_ind[A_STR]) * 2;
+					}
+					break;
+				default:
+					p_ptr->num_fire += sk / 125;
+					csheet_boni[14].shot += sk / 125;
 				}
-				/* A bowcaster takes a Wookiee's strength to load */
-				else if (p_ptr->stat_ind[A_STR] < 15) {
-					p_ptr->num_fire = 1;
-					p_ptr->to_h_ranged -= (15 - p_ptr->stat_ind[A_STR]) * 2;
-				}
-				break;
-			case SKILL_SNIPER:
-				/* One shot, but what a shot */
-				if (sk >= 250) { p_ptr->num_fire++; csheet_boni[14].shot++; }
-				if (sk >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
 				break;
 			case SKILL_BOOMERANG:
 				if (get_skill_scale(p_ptr, archery, 500) >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
@@ -8003,6 +8005,8 @@ void update_stuff(int Ind) {
 		int i;
 
 		calc_techniques(Ind);
+		force_refresh(Ind);
+		Send_force(Ind);
 
 		p_ptr->update &= ~(PU_SKILL_INFO);
 		for (i = 0; i < MAX_SKILLS; i++) {
@@ -8029,6 +8033,7 @@ void update_stuff(int Ind) {
 		p_ptr->update &= ~(PU_BONUS);
 		/* Take off what is no more usable, BEFORE calculating boni */
 		do_takeoff_impossible(Ind);
+		force_refresh(Ind); /* (depends on the level too) */
 		calc_boni(Ind);
 	}
 
@@ -10821,66 +10826,12 @@ void handle_request_return_str(int Ind, int id, char *str) {
 
 		/* hack: allow ordering very specific spell scrolls */
 		strncpy(str2, str, 40);
-		if (!strncasecmp(str2, "Force crystals", 14)) {
-			/* extract spell name, error if not speficied */
-			if (strlen(str) > 18) {
-				strcpy(str2, str + 18);
-				strcpy(str, "Force crystals");
-			} else {
-				msg_print(Ind, "I need to know which power you want in the Force crystals.");
-				return;
-				//*str2 = 0;
-			}
-		} else if (!strncasecmp(str2, "datachips", 14)) {
-			/* extract spell name, error if not speficied */
-			if (strlen(str) > 18) {
-				strcpy(str2, str + 18);
-				strcpy(str, "Power Datachips");
-			} else {
-				msg_print(Ind, "I need to know which power you want in the power datachips.");
-				return;
-				//*str2 = 0;
-			}
-		} else if (!strncasecmp(str2, "datachips", 13)) {
-			/* extract spell name, error if not speficied */
-			if (strlen(str) > 17) {
-				strcpy(str2, str + 17);
-				strcpy(str, "Force crystals");
-			} else {
-				msg_print(Ind, "I need to know which power you want in the Force crystals.");
-				return;
-				//*str2 = 0;
-			}
-		} else if (!strncasecmp(str2, "Force crystal", 13)) {
-			/* extract spell name, error if not speficied */
-			if (strlen(str) > 17) {
-				strcpy(str2, str + 17);
-				strcpy(str, "Force crystal");
-			} else {
-				msg_print(Ind, "I need to know which power you want in the Force crystal.");
-				return;
-				//*str2 = 0;
-			}
-		} else if (!strncasecmp(str2, "datachip", 13)) {
-			/* extract spell name, error if not speficied */
-			if (strlen(str) > 17) {
-				strcpy(str2, str + 17);
-				strcpy(str, "Power Datachip");
-			} else {
-				msg_print(Ind, "I need to know which power you want in the power datachip.");
-				return;
-				//*str2 = 0;
-			}
-		} else if (!strncasecmp(str2, "datachip", 12)) {
-			/* extract spell name, error if not speficied */
-			if (strlen(str) > 16) {
-				strcpy(str2, str + 16);
-				strcpy(str, "Force crystal");
-			} else {
-				msg_print(Ind, "I need to know which power you want in the Force crystal.");
-				return;
-				//*str2 = 0;
-			}
+		if (!strncasecmp(str2, "holocrons of ", 13)) {
+			strcpy(str2, str + 13);
+			strcpy(str, "Holocrons");
+		} else if (!strncasecmp(str2, "holocron of ", 12)) {
+			strcpy(str2, str + 12);
+			strcpy(str, "Holocron");
 		} else *str2 = 0;
 		if (*str2) {
 			for (i = 0; i < max_spells; i++) {
@@ -10924,7 +10875,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			if (!strcmp(o_name, "(nothing)")) continue;
 			/* generated scrolls always have pval 0 (MANATHRUST), so special check is needed:
 			   Don't compare the actual spell for now, just the base item type (spell scroll/crystal). */
-			if (*str2 && strstr(o_name, " of Manathrust") && extra != -1) o_name[strlen(str)] = 0;
+			if (*str2 && strstr(o_name, " of Force Push") && extra != -1) o_name[strlen(str)] = 0;
 			/* Our item? */
 			if (!strcasecmp(o_name, str)) break;
 
@@ -10934,7 +10885,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			if (num == 1) {
 				forge.number = 2;
 				object_desc(0, o_name, &forge, FALSE, 256);
-				if (*str2 && strstr(o_name, " of Manathrust") && extra != -1) o_name[strlen(str)] = 0;
+				if (*str2 && strstr(o_name, " of Force Push") && extra != -1) o_name[strlen(str)] = 0;
 				if (!strcasecmp(o_name, str)) {
 					msg_print(Ind, "Well, so how many exactly do you want?");
 					return;
@@ -10945,7 +10896,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			if (num > 1) {
 				forge.number = 1;
 				object_desc(0, o_name2, &forge, FALSE, 256);
-				if (*str2 && strstr(o_name2, " of Manathrust") && extra != -1) o_name2[strlen(str)] = 0;
+				if (*str2 && strstr(o_name2, " of Force Push") && extra != -1) o_name2[strlen(str)] = 0;
 				if (!strcasecmp(o_name2, str)) {
 					msg_format(Ind, "Did you mean to say \"%s\" if you wanted more than one?", o_name);
 					return;
@@ -11057,6 +11008,13 @@ void handle_request_return_str(int Ind, int id, char *str) {
 		apply_magic(&p_ptr->wpos, &forge, 0, FALSE, FALSE, FALSE, FALSE, RESF_NO_ENCHANT);
 		Rand_quick = old_rand;
 		Rand_value = tmp_seed;
+
+		/* StarNET: The better techniques must be found */
+		if (forge.tval == TV_BOOK && (forge.sval != SV_SPELLBOOK || extra == -1 ||
+		    school_spells[extra].skill_level > FORCE_SHOP_MAX || extra == __lua_MTRELEASE)) {
+			msg_print(Ind, "'Nobody sells that one. You would have to find it. Look for old temples.'");
+			return;
+		}
 
 		if (extra != -1) {
 #if 0 /* just one spell of the same name? (Use when there are no duplicate spell names in the system */
@@ -11990,6 +11948,9 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 	}
 
 	switch (id) {
+	case RID_LEARN:
+		force_confirm(Ind, cfr);
+		return;
 	case RID_JOB_ACCEPT: case RID_JOB_QUIT: case RID_GANG_JOIN: case RID_GANG_LEAVE: case RID_BRIBE:
 		coruscant_confirm(Ind, id, cfr);
 		return;
@@ -12182,9 +12143,8 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 		case SKILL_BLUNT:
 		case SKILL_AXE:
 		case SKILL_POLEARM:
-		case SKILL_SLING:
-		case SKILL_BOW:
-		case SKILL_XBOW:
+		case SKILL_PISTOL:
+		case SKILL_RIFLE:
 		case SKILL_BOOMERANG:
 		//case SKILL_ANTIMAGIC:
 		case SKILL_DEVICE:

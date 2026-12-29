@@ -19,7 +19,7 @@ The first three show a small sign in the line at the bottom of the screen.
 
 # WHY A POWER FAILS
 
-The list of powers shows how likely a power is to fail. A higher skill and a higher
+The list of powers shows how likely a power is to fail. A higher level and a higher
 attribute make it better. At some point only the attribute still helps. 0% means that it
 always works, but not when something is wrong with you:
 

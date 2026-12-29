@@ -453,7 +453,7 @@
     -5% fail rate,
     +1 spell level (does not affect fail rate but does affect MP cost, but nowadays MP cost is fixed anyway, so no effect;
                    does not affect spells that were not yet castable, similar to how the Spell-power skill works). */
-#define WIELD_BOOKS
+//#define WIELD_BOOKS -- StarNET: holocrons teach techniques, nobody fights with them
 /* Allow wielding magic devices: Wands, Staves, Rods, in the manner of WIELD_BOOKS?
    Boni:
     30% reduced fail chance, flat on top,

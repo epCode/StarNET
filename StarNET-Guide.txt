@@ -57,7 +57,12 @@ Contents
     (4.7) Stances
     (4.8) Holo-disguise details
 (5) The Force
-    (5.1) Energy and failure
+    (5.1) Learning from a holocron
+    (5.2) How strong is it?
+    (5.3) Using the Force
+    (5.4) Where to find holocrons
+    (5.5) All techniques
+    (5.6) Energy and failure
 (6) Weapons
     (6.1) Blasters
     (6.2) Power packs
@@ -205,16 +210,16 @@ things up.
   i   e                 look at your backpack / your equipment
   w   t                 put something on / take it off
   F1                    fire your blaster at the nearest enemy
-  F2                    use your first Force power on the nearest enemy
+  F2                    use the Force on the nearest enemy (Jedi and Sith)
   F3                    use the stim marked @q1 (your first bacta)
   F6                    read the chip that is marked @r1 (your Short Hop)
   f                     fire: then a direction, or * and t to aim, or - for the
                         enemy you aimed at before
   v                     throw something
-  q   r   E             use a stim / read a datachip / eat
+  q   r   E             use a stim / read a datachip or a holocron / eat
   a   u   z   A         use an emitter / field generator / module / other
-  m                     use an ability (Force powers, charges, traps)
-  b                     browse a holocron
+  m                     use an ability (the Force, charges, traps)
+  b                     look into a holocron
   G                     spend skill points
   I                     look at an item closely
   l   *                 look around / aim at an enemy (* next one, t take it)
@@ -707,9 +712,10 @@ there, and anywhere else to the last town that you visited.
 To choose the place yourself, put the note @R on it and type where you want to
 go:
 
-  /rec -7     to floor 7 of the dungeon at whose entrance you stand
-  /rec 32 32  to the place 32,32 on the map, which is Anchorhead
-  /rec        just use it
+  /rec -7          to floor 7 of the dungeon at whose entrance you stand
+  /rec 32 32       to the place 32,32 on the map, which is Anchorhead
+  /rec mos eisley  to a town or dungeon that you know, by its name
+  /rec             just use it
 
 If you have switched on 'depth_in_feet', floors are counted in feet: floor 7 is
 -350. You can also write the place straight onto the chip: @R-350 or @RW32,32.
@@ -1398,7 +1404,7 @@ Strong species need more experience for each level.
 - Twi'lek
     Twi'leks are quick, charming and clever, with two long head-tails that
     make them hard to confuse. They dodge well, talk well, shoot pistols
-    well and have a talent for mind tricks. They are not very strong.
+    well and have a talent for the Force. They are not very strong.
 
 - Togruta
     Togruta feel the space around them with their hollow horns, so nothing
@@ -1420,14 +1426,14 @@ Strong species need more experience for each level.
 
 - Ugnaught
     Ugnaughts are small, tough mechanics and miners. They cannot be
-    blinded, they dig very well, are good with heavy blasters and blunt
-    weapons and learn to climb the mesas at level 30. They are loud, so do
-    not try to sneak.
+    blinded, they dig very well, are good with rifles and blunt weapons
+    and learn to climb the mesas at level 30. They are loud, so do not try
+    to sneak.
 
 - Weequay
     Weequay have skin like old leather. It works like armour and it does
     not mind heat. They are strong, reliable fighters who are good with
-    polearms and heavy blasters. They have little talent for the Force and
+    polearms and rifles. They have little talent for the Force and
     shopkeepers do not like them much.
 
 - Gamorrean
@@ -1461,8 +1467,8 @@ Strong species need more experience for each level.
     Wookiees are tall, furry and immensely strong. Their strength cannot
     be drained, their fur works like armour, they climb and pass through
     woods, nothing scares them from level 15 on and they heal quickly from
-    level 30 on. They are good with bowcasters and heavy blasters. They
-    are a bit slow, bad at sneaking and learn slowly.
+    level 30 on. They are good with rifles and bowcasters. They are a bit
+    slow, bad at sneaking and learn slowly.
 
 - Trandoshan
     Trandoshans are reptile hunters. They heal quickly, even lost limbs,
@@ -1480,7 +1486,7 @@ Strong species need more experience for each level.
 - Umbaran
     Umbarans come from a place without light. Darkness does not bother
     them but bright light hurts them. They are clever, quiet and cunning,
-    good at mind tricks and at stabbing people in the back. They see
+    strong in the Force and good at stabbing people in the back. They see
     invisible things from level 20 on.
 
 - Droid
@@ -1630,12 +1636,13 @@ several characters. Nothing expires, even if you do not play for years.
     fail around them. A very good first class.
 
 - Jedi
-    Jedi fight with a lightsaber and the Force. They train Telekinesis,
-    Force Speed, Mind Tricks, Force Sense, Healing, Protection and
-    Lightsaber Forms. Wisdom gives them energy. Whoever defeats a Sith
-    acolyte before level 20 becomes a Jedi Master and learns Jedi Mastery.
-    Everyone else stays a Jedi for life. Look for the Sith on dungeon
-    levels 12 to 20. Heavy armour and most blasters are not for them.
+    Jedi fight with a lightsaber and the Force. They learn its techniques
+    from holocrons: to push, to heal, to protect and to trick a mind.
+    Shops sell the simple ones, the best lie in old temples. Wisdom gives
+    them energy. Whoever defeats a Sith acolyte before level 20 becomes a
+    Jedi Master. Everyone else stays a Jedi for life. Look for the Sith on
+    dungeon levels 12 to 20. Heavy armour and most blasters are not for
+    them.
 
 - Smuggler
     Smugglers live by their wits. They are quick with pistols and light
@@ -1654,18 +1661,19 @@ several characters. Nothing expires, even if you do not play for years.
 
 - Gunslinger
     Nobody hits better with a blaster than a Gunslinger. They start with
-    pistols and can master rifles and heavy blasters too, fire faster than
-    anyone else and learn trick shots. They make their own power packs out
-    of rubble and bones. They are poor fighters up close. Dexterity is
-    what they need, and light armour keeps their hands free.
+    pistols and can master rifles too, fire faster than anyone else and
+    learn trick shots. They make their own power packs out of rubble and
+    bones. They are poor fighters up close. Dexterity is what they need,
+    and light armour keeps their hands free.
 
 - Jedi Temple Guard
     Jedi Temple Guards wear armour, carry a saber pike and stand in front
     of others. They are nearly as tough as a Soldier, the best with
-    shields, and hard to fool or frighten. They use the Force to protect
-    and to heal: Protection, Healing, Force Sense and Lightsaber Forms.
-    Wisdom gives them energy. They cannot become Masters, but they do not
-    have to pass a trial either.
+    shields, and hard to fool or frighten. They learn to protect and to
+    heal with the Force from holocrons, but need more skill points for it
+    than a Jedi, and tricking minds is not for them. Wisdom gives them
+    energy. They cannot become Masters, but they do not have to pass a
+    trial either.
 
 - Bounty Hunter
     Bounty Hunters have a tool for everything. They are good with rifles,
@@ -1684,25 +1692,25 @@ several characters. Nothing expires, even if you do not play for years.
 - Specialist
     The Specialist is a sniper. One shot from far away, best at a target
     that has not noticed you, does more damage than anything else in the
-    game. But they have little health, bad armour and weak hands, and
-    sniper rifles are slow and useless when somebody stands next to you.
-    Use distance, stealth, mines and transit chips. They are very hard to
-    level. Not for beginners.
+    game, and nobody lines up the next one as fast. But they have little
+    health, bad armour and weak hands, and a rifle with a scope is useless
+    when somebody stands next to you. Use distance, stealth, mines and
+    transit chips. They are very hard to level. Not for beginners.
 
 - Sith
-    Sith use anger. They train Lightning, Choke and Rage, and also
-    Telekinesis, Force Speed, Mind Tricks, Force Sense and Lightsaber
-    Forms. Intelligence gives them energy. They hit harder than Jedi but
-    cannot heal or shield themselves. Whoever defeats a fugitive Jedi
-    before level 20 becomes a Sith Master and learns Sith Mastery.
-    Everyone else misses out for life. Look for the Jedi on dungeon levels
-    12 to 20.
+    Sith use anger. They learn the techniques of the Force from holocrons:
+    lightning, choking and rage, and everything that is not only for Jedi.
+    Shops sell the simple ones, the best lie in old temples. Intelligence
+    gives them energy. They hit harder than Jedi but cannot heal or shield
+    themselves. Whoever defeats a fugitive Jedi before level 20 becomes a
+    Sith Master. Everyone else misses out for life. Look for the Jedi on
+    dungeon levels 12 to 20.
 
 - Demolitionist
     Demolitionists build charges out of components: flash, smoke, pulse,
     radiation, plasma and thermal, thrown as bolts, balls, waves or set as
     mines. Stronger mixes need more skill and sometimes blow up in your
-    face. They are fair with pistols and heavy blasters and like to dig.
+    face. They are fair with every kind of blaster and like to dig.
     Intelligence and dexterity help them. Powerful, but not simple. Not
     for beginners.
 
@@ -1713,7 +1721,8 @@ several characters. Nothing expires, even if you do not play for years.
 A Jedi who kills a Sith before reaching level 20 becomes a Jedi Master at
 level 20. A Sith who kills a Jedi before level 20 becomes a Sith Master. If
 you reach level 20 without it, you stay what you are for the rest of your
-life, and the Mastery skill stays closed.
+life. Masters are a bit stronger in the Force, and there are holocrons that
+only Masters can learn from.
 
 Look for them on dungeon levels 12 to 20: the Sith acolyte (for a Jedi) and
 the fugitive Jedi (for a Sith). They only show up for those who need them.
@@ -1776,27 +1785,16 @@ numbers a little. The skill builder on the website shows your exact ones.
  Melee Weapons        0.90 0.40 0.60 0.80 0.45 0.90 0.80 0.65 0.25 0.65 0.40
  Vibroblades          0.80    - 0.60 0.65 0.40    - 0.70 0.60 0.30    - 0.60
  Critical Strikes        -    - 0.90    -    -    -    -    -    -    -    -
- Lightsaber Forms     0.25 0.75 0.20 0.20 0.15 1.00 0.20 0.55    - 0.90    -
+ Lightsaber Combat    0.25 0.75 0.20 0.20 0.15 1.00 0.20 0.55    - 0.90    -
  Batons and Clubs     0.80    -    - 0.63 0.40 0.60 0.70 0.60    -    - 0.70
  Polearms             0.80    -    - 0.63 0.30 0.70 0.70 0.55    -    - 0.50
  Unarmed Combat       0.70    - 0.50 0.60    -    - 0.60 0.55    -    -    -
  Interception         0.80 0.60 0.80 0.70    - 0.95 0.80 0.70    - 0.50 0.70
  Marksmanship         0.65    - 0.70 0.50 1.00    - 0.80 0.50 0.95    - 0.40
- Blaster Pistols      0.60 0.35 0.95 0.60 1.15 0.35 0.75 0.65 0.55 0.30 0.65
- Blaster Rifles       0.90 0.25 0.50 0.55 0.70 0.30 0.95 0.60 0.60 0.25 0.40
- Heavy Blasters       0.95    - 0.30 0.35 0.60    - 0.65 0.45    -    - 0.70
- Sniper Rifles        0.40    - 0.35 0.35 0.55    - 0.60 0.40 1.15    -    -
+ Pistols              0.60 0.35 0.95 0.60 1.15 0.35 0.75 0.65 0.55 0.30 0.65
+ Rifles               0.95 0.25 0.50 0.55 0.70 0.30 0.95 0.60 1.15 0.25 0.70
  Throwing Discs       0.50    - 0.60 0.50 0.60    - 0.65 0.70    -    - 0.80
  The Force               - 1.00    - 0.70    - 0.60    - 0.60    - 0.90 0.80
- Telekinesis             - 1.50    -    -    - 0.70    - 0.65    - 1.10    -
- Force Speed             - 1.40    -    -    - 0.65    - 0.65    - 1.10    -
- Mind Tricks             - 1.40    -    -    -    -    - 0.60    - 0.90    -
- Force Sense             - 1.30    -    -    - 0.50    - 0.65    - 0.80    -
- Healing                 - 1.30    -    -    - 0.45    - 0.50    -    -    -
- Protection              - 1.40    -    -    - 0.85    - 0.50    -    -    -
- Lightning               -    -    -    -    -    -    - 0.50    - 1.50    -
- Choke                   -    -    -    -    -    -    -    -    - 1.40    -
- Rage                    -    -    -    -    -    -    -    -    - 1.40    -
  Flash Charges           -    -    -    -    -    -    - 0.50    -    - 1.00
  Smoke Charges           -    -    -    -    -    -    - 0.50    -    - 1.00
  Pulse Charges           -    -    -    -    -    -    - 0.50    -    - 1.00
@@ -1856,8 +1854,8 @@ Your title changes every five levels. You have the last one from level 50 on.
 
 Every level gives you points to spend with 'G'. A skill can go up to 50, but
 never more than 1 or 2 above your own level. The factor behind a skill says
-how much one point is worth to you: a Jedi gets far less out of heavy blasters
-than a Soldier. Some skills raise related skills a little.
+how much one point is worth to you: a Jedi gets far less out of rifles than a
+Soldier. Some skills raise related skills a little.
 
 .Combat
     Lets you wear heavier armour and makes you better at every kind of
@@ -1883,32 +1881,27 @@ than a Soldier. Some skills raise related skills a little.
 
 .Marksmanship
     Makes you more accurate with every kind of blaster and teaches special
-    shots. At 10+ Gunslingers and Smugglers can make power packs from bones
-    and rubble.
+    shots. At 10+ Gunslingers and Smugglers can make power packs from
+    bones and rubble.
 
-.Blaster Pistols
-    More accurate and faster with pistols. Shots can bounce to more
+.Pistols
+    More accurate and faster with every pistol. Shots can bounce to more
     enemies.
 
-.Blaster Rifles
-    More accurate and faster with blaster rifles and carbines.
-
-.Heavy Blasters
-    More accurate and faster with heavy repeaters. Their weight slows you
+.Rifles
+    More accurate and faster with every blaster that is not a pistol, from
+    the carbine to the sniper rifle. The weight of heavy ones slows you
     less.
-
-.Sniper Rifles
-    More accurate and faster with sniper rifles, which do huge damage,
-    above all to enemies who have not noticed you. Hard to use against
-    anything standing right next to you.
 
 .Backstabbing
     Extra damage against sleeping and fleeing enemies. Needs a blade or
     polearm of up to 10 lbs, or bare hands.
 
 .The Force
-    Gives you more energy to use your powers with. For Infiltrators and
-    Demolitionists it is skill with their equipment.
+    Gives you more energy to use the Force with. The techniques are
+    learned from holocrons, for skill points. They grow stronger with your
+    level. For Infiltrators and Demolitionists it is skill with their
+    equipment.
 
 .Holo-Disguise
     Lets you take on the form of enemies you have beaten. The disguise is
@@ -1962,54 +1955,12 @@ than a Soldier. Some skills raise related skills a little.
 .Traps
     Set traps for your enemies.
 
-.Lightsaber Forms
-    Better use of lightsabers, and the forms that go with them. At 25+ you
-    bat blaster bolts away.
-
-.Force Speed
-    Leaps, dashes and bursts of speed.
+.Lightsaber Combat
+    Better use of lightsabers. At 25+ you bat blaster bolts away. (The
+    forms, like Soresu and Ataru, are learned from holocrons.)
 
 .Potency
-    Your powers and charges act as if they were higher level.
-
-.Telekinesis
-    Push, pull and throw things with the Force.
-
-.Lightning
-    Force lightning. Sith only.
-
-.Force Sense
-    Feel creatures, traps and hidden things around you.
-
-.Sith Mastery
-    Powers that only a Sith Master can learn.
-
-.Rage
-    Turn hate and pain into strength. Sith only.
-
-.Mind Tricks
-    Confuse, calm and mislead weak minds.
-
-.Choke
-    Crush and hold enemies from a distance. Sith only.
-
-.Protection
-    Barriers and shields. Jedi only.
-
-.Healing
-    Heal yourself and others. Jedi only.
-
-.Jedi Mastery
-    Powers that only a Jedi Master can learn.
-
-.Force Powers
-    Powers that both Jedi and Sith can learn.
-
-.Light Side
-    Powers of the Jedi.
-
-.Dark Side
-    Powers of the Sith.
+    Your techniques and charges act as if your level was higher.
 
 .Climbing
     Lets you climb mountains and cliffs.
@@ -2133,6 +2084,8 @@ point in. ENTER opens and closes a group.
   * A skill can be at most 2 above your level, and never above 50.
   * Skills raise the skill above them a little. Swimming, Climbing and Digging
     help Health a lot.
+  * Jedi, Sith, Temple Guards and Adventurers also need skill points to learn
+    from holocrons, see 5.1. Those points do not come back.
   * If you made a mistake, type /undoskills. That works once per level, and
     only before you go into a dungeon again.
   * The Fence in the Jawa Trading Camp can take back skill points later, see
@@ -2160,7 +2113,7 @@ FIGHTING SKILLS
     better: up to 10% with one hand, 15% with a big weapon in both hands, 20%
     with a real two-handed one. A few more critical hits.
 
-- Vibroblades, Polearms, Batons and Clubs, Lightsaber Forms
+- Vibroblades, Polearms, Batons and Clubs, Lightsaber Combat
     Much better with that kind of weapon. One more blow at 25 and at 50.
 
 - Critical Strikes
@@ -2182,25 +2135,20 @@ FIGHTING SKILLS
     hit, and distance costs you less. It also teaches you tricks, see 4.6. It
     does not add damage.
 
-- Blaster Pistols
+- Pistols
     1 point is worth +1.5 to hit with pistols, and distance costs you less. One
     more shot at 10, 20, 30, 40 and 50. Bolts can bounce to other enemies. From
     15 on they bounce towards enemies, from 25 on they leave sleeping ones
     alone. The note !R on the blaster stops the bouncing.
 
-- Blaster Rifles
-    1 point is worth +1.5 to hit with rifles, and distance costs you less. One
-    more shot at 12.5, 25, 37.5 and 50.
-
-- Heavy Blasters
-    1 point is worth +1.5 to hit with heavy blasters, and distance costs you
-    less. One more shot at 25 and 50. The weight slows you by 4 at first and by
-    nothing from 40 on.
-
-- Sniper Rifles
-    1 point is worth +1.5 to hit with sniper rifles, and distance costs you
-    less. One more shot at 25 and 50. A bolt into somebody who sleeps does
-    twice the damage. Next to an enemy your damage is halved.
+- Rifles
+    For every blaster that is not a pistol. 1 point is worth +1.5 to hit with
+    them, and distance costs you less. One more shot at 12.5, 25, 37.5 and 50
+    with a plain rifle, at 25 and 50 with a heavy one or a bowcaster, and at 50
+    with one that has a scope (a Specialist gets one at 25 too). Heavy ones
+    slow you by 4 at first and by nothing from 40 on. With a scope, a bolt into
+    somebody who sleeps does twice the damage, and next to an enemy your damage
+    is halved.
 
 - Throwing Discs
     One more throw at 17, 34 and 50, and more damage. The disc comes back more
@@ -2243,6 +2191,12 @@ SNEAKY SKILLS
     From 10 on: the Steam Blast.
 
 OTHER SKILLS
+
+- The Force
+    More energy to use the Force with.
+
+- Potency
+    Every technique of the Force that you know gets stronger, up to 40% at 50.
 
 - Gadgets
     You use gadgets with less failure, they get stronger, and modules recharge
@@ -2526,266 +2480,318 @@ You can change back and forth in between, but each time costs a bit.
 (5) The Force
 ===============================================================================
 
-Jedi, Sith and Jedi Temple Guards use the Force. Powers are written in
-holocrons ('b' to browse), and you use them with 'm'. Each power costs energy.
-You need the right skill at the right level. The Force does not like thick
-gloves or heavy armour, and it cannot be used while you train Force
-Resistance.
+Jedi, Sith and Jedi Temple Guards use the Force, and Adventurers a little. You
+learn its techniques from holocrons. What you have learned stays with you, and
+you do not have to carry the holocron around.
 
-Force crystals hold a single power. You can put them into a blank holocron and
-make a book of your own.
 
-- Telekinesis
+(5.1) Learning from a holocron
+-------------------------------------------------------------------------------
 
-    Force Push  
-      Level 1, energy 3. Shoves an enemy with the Force.
-    Force Blast  
-      Level 20, energy 10. A much harder shove that can knock an enemy
-      senseless.
-    Force Hammer  
-      Level 40, energy 25. Slams an enemy with crushing force.
-    Force Unlock  
-      Level 5, energy 4. Breaks traps and pops locks open without
-      touching them.
-    Force Pull  
-      Level 8, energy 6. Yanks an enemy over to you.
-    Throw Debris  
-      Level 12, energy 8. Picks up loose rock and scrap and hurls it at
-      a group.
-    Force Toss  
-      Level 15, energy 10. Sends one of your items to another player.
-      Inscribe your holocron with @Pplayername first, then pick an item.
-    Repulse  
-      Level 26, energy 18. Throws back everything around you at once.
-    Ground Slam  
-      Level 35, energy 30. Shakes the ground hard enough to bring walls
-      down.
+  * Press 'b' to look into a holocron. It shows what the technique does, what
+    it would do for you, and what it costs.
+  * Press 'r' to learn from it. That takes skill points: 2 for the simplest
+    techniques and up to 13 for the hardest. (It is 2 plus a quarter of the
+    base level. A Temple Guard pays one and a half times as much, an
+    Adventurer twice as much.) Afterwards the holocron is dark and gone.
+  * Every technique has a base level. It may be up to twice as high as your
+    own level: at level 10 you can learn techniques of base level 20, at level
+    20 those of base level 40.
+  * Jedi cannot learn what is for Sith, and the other way around. Temple
+    Guards learn what Jedi learn, but no mind tricks. Adventurers learn what
+    is for everybody, and also Healing, Protection and Lightning.
 
-- Force Speed
 
-    Force Leap  
-      Level 2, energy 3. A quick jump out of harm's way.
-    Force Dash  
-      Level 10, energy 12. You blur, and are suddenly far away.
-    Force Jump  
-      Level 14, energy 10. Long, floating jumps carry you over water,
-      lava and rough ground.
-    Burst of Speed  
-      Level 16, energy 30. You move much faster for a while. ***Also
-      speeds up nearby party members***
-    Force Charge  
-      Level 20, energy 14. Rushes you right up to your target.
-    Slow Enemies  
-      Level 28, energy 20. Drags at everyone in sight until they can
-      barely keep up.
+(5.2) How strong is it?
+-------------------------------------------------------------------------------
 
-- Mind Tricks
+You do not put points into a technique. It grows with you: its power is your
+level minus half of its base level, at least 1 and at most 50. A technique of
+base level 1 has power 20 when you are level 20, one of base level 40 has
+power 1 at level 20 and power 30 at level 50. The skill Potency makes
+everything stronger, up to 40 percent. The skill The Force gives you more
+energy.
 
-    Confuse  
-      Level 1, energy 3. Clouds one enemy's mind so they stumble around.
-    Go Home and Rest  
-      Level 4, energy 5. Suggests to an enemy that they would like a
-      nap.
-    Mind Probe  
-      Level 7, energy 5. Pushes painfully into an enemy's mind. Has no
-      effect on droids and other mindless things.
-    Mind Spike  
-      Level 25, energy 14. Drives a spike of pain into an enemy's mind.
-      Has no effect on droids and other mindless things.
-    Break Concentration  
-      Level 12, energy 18. Stops an enemy from using their own powers
-      for a while.
-    Confuse the Crowd  
-      Level 18, energy 14. Clouds the mind of everyone you can see.
-    Force Cloak  
-      Level 22, energy 24. Makes others look right past you.
-    You Are Not Needed  
-      Level 33, energy 6. Convinces an enemy to ignore you completely.
-      Holding on to them slowly drains your energy.
-    Release Minds  
-      Level 33, energy 0. Lets go of every mind you are holding.
+Some techniques have a side benefit. You have it all the time as soon as you
+know the technique and have reached the level that is written there.
 
-- Force Sense
 
-    Sense Presence  
-      Level 1, energy 3. You feel every creature close to you, even
-      through walls.
-    Sense Danger  
-      Level 4, energy 3. Feels out traps nearby.
-    Sense Passages  
-      Level 7, energy 5. Finds doors, stairs and hidden ways nearby.
-    Study Object  
-      Level 10, energy 10. Tells you what an item does. At level 17 it
-      covers everything you carry.
-    Sense Surroundings  
-      Level 14, energy 14. Builds a picture of the area in your mind.
-    See the Hidden  
-      Level 18, energy 10. Cloaks and camouflage no longer fool you.
-    Battle Awareness  
-      Level 28, energy 30. For a while you constantly feel every mind
-      around you.
-    Know Object  
-      Level 36, energy 30. Reveals absolutely everything about one item.
+(5.3) Using the Force
+-------------------------------------------------------------------------------
 
-- Lightsaber
+  * Press 'm' and choose 'Use the Force'. Press the letter of a technique to
+    use it, or its CAPITAL letter to read about it.
+  * F2 uses your basic attack on the nearest enemy: Shock for a Sith, Force
+    Push for everybody else.
+  * /arf Force Push makes you use Force Push by yourself when an enemy is next
+    to you, instead of your weapon. Every attack works. /arf - stops it. You
+    can also press 'o' while you read about a technique.
+  * Thick gloves and heavy armour get in the way, and nobody can use the Force
+    while training Force Resistance.
 
-    Ignite  
-      Level 1, energy 2. Lights up the area with the glow of your blade.
-    Form I: Shii-Cho  
-      Level 3, energy 5. The basic form. You defend better and hit more
-      often.
-    Saber Throw  
-      Level 8, energy 7. Throws your spinning lightsaber at a target, or
-      in a direction. It flies on past the target and cuts everyone in its
-      way, until it hits a wall or reaches the end of its range (180 feet).
-      Then it curves back to you, slightly to your right if there is room,
-      and cuts everyone in its way again. The whole flight takes half a
-      second. Until it is back in your hand you can neither throw it again
-      nor fight with it.
-    Form III: Soresu  
-      Level 18, energy 16. Pure defense. Blaster bolts bounce off your
-      blade.
-    Form IV: Ataru  
-      Level 28, energy 28. Fast and acrobatic. You get one more attack
-      each turn.
-    Form V: Djem So  
-      Level 38, energy 40. Turns every block into an attack. Stops about
-      half of all blows and gives you two more attacks.
 
-- Healing
+(5.4) Where to find holocrons
+-------------------------------------------------------------------------------
 
-    Purge Toxins  
-      Level 1, energy 4. Cures poison, sickness and bleeding. ***Also
-      helps players next to you***
-    Soothe Wounds  
-      Level 3, energy 8. Heals part of your health, up to a limit that
-      grows with skill. ***Also heals players next to you for 3/4 of the
-      amount***
-    Heal Wounds  
-      Level 18, energy 25. Heals part of your health, up to a limit that
-      grows with skill. ***Also heals players next to you for 3/4 of the
-      amount***
-    Restore Health  
-      Level 39, energy 60. Heals part of your health, up to a limit that
-      grows with skill. ***Also heals players next to you for 3/4 of the
-      amount***
-    Clear the Mind  
-      Level 10, energy 12. Shakes off fear, confusion, blindness and
-      stun. Also heals some of your sanity.
-    Healing Trance  
-      Level 22, energy 20. Your wounds keep closing by themselves for a
-      while.
-    Restore the Body  
-      Level 28, energy 45. Repairs lost attributes and lost experience.
-    Revive Ally  
-      Level 30, energy 100. Revives a fallen player whose med drone is
-      right next to you. The higher your skill, the less experience they
-      lose.
+  * The Holocron Dealer (9) sells simple ones, up to base level 10. What he
+    has changes all the time.
+  * Dungeons: they lie around or are dropped like other loot, but rarely.
+  * Temples: long ago the Jedi and the Sith built temples in many places. Now
+    and then you find one on a dungeon floor from level 5 on. Statues stand in
+    it, somebody or something guards it, and on the altar there is usually a
+    holocron with a technique that no shop sells. In a Jedi temple it is
+    mostly one for Jedi or for everybody, in a Sith temple one for Sith or for
+    everybody.
+  * Great Holocrons hold two or three techniques. They are very rare. You can
+    learn from one again and again until everything in it is learned.
 
-- Protection
 
-    Force Barrier  
-      Level 1, energy 2. Wraps you in a barrier that softens blows.
-    Endure Elements  
-      Level 7, energy 6. Fire and cold hurt you much less. At level 10
-      also lightning and acid, at level 20 also poison. ***Also protects
-      players next to you***
-    Repel Aggression  
-      Level 14, energy 16. Villains struggle to get close enough to hit
-      you, and you shrug off their tricks.
-    Kinetic Shield  
-      Level 24, energy 24. Stops about half of all blows and shots.
-    Force Field  
-      Level 30, energy 40. Leaves a standing field where you are.
-      Enemies have to break it before they can step inside.
-    Energy Shield  
-      Level 36, energy 50. Damage drains your energy instead of your
-      health.
+(5.5) All techniques
+-------------------------------------------------------------------------------
 
-- Lightning
+In brackets: base level, the level you need to learn it, the skill points for
+a Jedi or a Sith, and the energy.
 
-    Shock  
-      Level 1, energy 3. A crackling jolt from your fingertips. It
-      sometimes arcs through everyone in line.
-    Force Lightning  
-      Level 18, energy 9. A steady stream of lightning. It sometimes
-      arcs through everyone in line.
-    Lightning Strike  
-      Level 38, energy 24. All your hate in a single, blinding bolt. It
-      sometimes arcs through everyone in line.
-    Chain Lightning  
-      Level 12, energy 8. Jumps from one enemy to the next.
-    Lightning Burst  
-      Level 24, energy 16. Lightning explodes over a whole group.
-    Living Storm  
-      Level 30, energy 22. Lightning crackles around you and strikes
-      enemies by itself.
+- Telekinesis: for everybody
 
-- Choke
+    Force Push  (base 1, from level 1, 2 points, energy 3)
+      Shoves an enemy with the Force.
+    Force Unlock  (base 5, from level 3, 3 points, energy 4)
+      Breaks traps and pops locks open without touching them.
+    Force Pull  (base 8, from level 4, 4 points, energy 6)
+      Yanks an enemy over to you.
+    Throw Debris  (base 12, from level 6, 5 points, energy 8)
+      Picks up loose rock and scrap and hurls it at a group.
+    Force Toss  (base 15, from level 8, 5 points, energy 10)
+      Sends one of your items to another player, wherever they are. Aim
+      at the player first. In a party of two it finds your friend by
+      itself.
+    Force Blast  (base 20, from level 10, 7 points, energy 10)
+      A much harder shove that can knock an enemy senseless.
+    Repulse  (base 26, from level 13, 8 points, energy 18)
+      Throws back everything around you at once.
+    Ground Slam  (base 35, from level 18, 10 points, energy 30)
+      Shakes the ground hard enough to bring walls down. Side benefit:
+      At level 40, raw energy barely burns you.
+    Force Hammer  (base 40, from level 20, 12 points, energy 25)
+      Slams an enemy with crushing force.
 
-    Force Choke  
-      Level 1, energy 4. Squeezes an enemy's throat from across the
-      room. Does nothing to droids or anything else that does not
-      breathe.
-    Force Strangle  
-      Level 22, energy 12. A much tighter grip. Does nothing to droids
-      or anything else that does not breathe.
-    Hold in Place  
-      Level 9, energy 8. Freezes one enemy in place until something
-      hurts them, and leaves them slow afterwards.
-    Force Crush  
-      Level 30, energy 20. Crumples an enemy like a ration tin. Works on
-      droids too.
-    Strangle the Room  
-      Level 38, energy 45. Chokes every living enemy you can see.
+- Force Speed: for everybody
 
-- Rage
+    Force Leap  (base 2, from level 1, 2 points, energy 3)
+      A quick jump out of harm's way.
+    Force Dash  (base 10, from level 5, 4 points, energy 12)
+      You blur, and are suddenly far away.
+    Force Jump  (base 14, from level 7, 5 points, energy 10)
+      Long, floating jumps carry you over water, lava and rough ground.
+      Side benefit: From level 20 on you always land on your feet.
+    Burst of Speed  (base 16, from level 8, 6 points, energy 30)
+      You move much faster for a while. Also speeds up nearby party
+      members.
+    Force Charge  (base 20, from level 10, 7 points, energy 14)
+      Rushes you right up to your target.
+    Slow Enemies  (base 28, from level 14, 9 points, energy 20)
+      Drags at everyone in sight until they can barely keep up. Side
+      benefit: At level 45 you glide over the ground. At 50 nobody
+      throws you around.
 
-    Fury  
-      Level 1, energy 4. Anger drives out fear and steadies your hand.
-    Instill Fear  
-      Level 4, energy 4. Sends enemies around you running.
-    Feed on Pain  
-      Level 10, energy 0. Hurts you, and turns the pain into energy.
-    Hateful Endurance  
-      Level 16, energy 16. Too angry to die. You heal over time and
-      resist mental attacks.
-    Unleash Rage  
-      Level 26, energy 28. Wild, reckless attacks. You hit harder and
-      more often, but leave yourself open.
-    Terrify the Room  
-      Level 32, energy 26. Everyone you can see panics.
+- Mind Tricks: for everybody but Temple Guards
 
-- Jedi Mastery
+    Confuse  (base 1, from level 1, 2 points, energy 3)
+      Clouds one enemy's mind so they stumble around.
+    Go Home and Rest  (base 4, from level 2, 3 points, energy 5)
+      Suggests to an enemy that they would like a nap.
+    Mind Probe  (base 7, from level 4, 3 points, energy 5)
+      Pushes painfully into an enemy's mind. Has no effect on droids and
+      other mindless things.
+    Break Concentration  (base 12, from level 6, 5 points, energy 18)
+      Stops an enemy from using their own powers for a while.
+    Confuse the Crowd  (base 18, from level 9, 6 points, energy 14)
+      Clouds the mind of everyone you can see. Side benefit: From level
+      30 on, confusion wears off sooner.
+    Force Cloak  (base 22, from level 11, 7 points, energy 24)
+      Makes others look right past you.
+    Mind Spike  (base 25, from level 13, 8 points, energy 14)
+      Drives a spike of pain into an enemy's mind. Has no effect on
+      droids and other mindless things. Side benefit: At level 40 it is
+      hard to drive you mad.
+    You Are Not Needed  (base 33, from level 17, 10 points, energy 6)
+      Convinces an enemy to ignore you completely. Holding on to them
+      slowly drains your energy. Side benefit: You also learn Release
+      Minds. At level 50 nearly nothing shakes you.
 
-    Tutaminis  
-      Level 1, energy 20. Catch energy with your bare hands. You resist
-      all the elements and raw energy.
-    Force Wave  
-      Level 10, energy 35. A huge wave of the Force rolls outward from
+- Force Sense: for everybody
+
+    Sense Presence  (base 1, from level 1, 2 points, energy 3)
+      You feel every creature close to you, even through walls.
+    Sense Danger  (base 4, from level 2, 3 points, energy 3)
+      Feels out traps nearby.
+    Sense Passages  (base 7, from level 4, 3 points, energy 5)
+      Finds doors, stairs and hidden ways nearby.
+    Study Object  (base 10, from level 5, 4 points, energy 10)
+      Tells you what an item does. At power 17 it covers everything you
+      carry.
+    Sense Surroundings  (base 14, from level 7, 5 points, energy 14)
+      Builds a picture of the area in your mind. Side benefit: From
+      level 30 on, nothing can hide from you.
+    See the Hidden  (base 18, from level 9, 6 points, energy 10)
+      Cloaks and camouflage no longer fool you.
+    Battle Awareness  (base 28, from level 14, 9 points, energy 30)
+      For a while you constantly feel every mind around you.
+    Know Object  (base 36, from level 18, 11 points, energy 30)
+      Reveals absolutely everything about one item. Side benefit: At
+      level 50 you know every trap at a glance.
+
+- Lightsaber: for everybody
+
+    Ignite  (base 1, from level 1, 2 points, energy 2)
+      Lights up the area with the glow of your blade.
+    Form I: Shii-Cho  (base 3, from level 2, 2 points, energy 5)
+      The basic form. You defend better and hit more often.
+    Saber Throw  (base 8, from level 4, 4 points, energy 7)
+      Throws your spinning lightsaber past your target, through everyone
+      in its way. At a wall or the end of its range it curves back to
+      you and cuts again. Until then you can't fight with it.
+    Form III: Soresu  (base 18, from level 9, 6 points, energy 16)
+      Pure defense. Blaster bolts bounce off your blade.
+    Form IV: Ataru  (base 28, from level 14, 9 points, energy 28)
+      Fast and acrobatic. You get one more attack each turn.
+    Form V: Djem So  (base 38, from level 19, 11 points, energy 40)
+      Turns every block into an attack. Stops about half of all blows
+      and gives you two more attacks.
+
+- Healing: for Jedi, Temple Guards, Adventurers
+
+    Purge Toxins  (base 1, from level 1, 2 points, energy 4)
+      Cures poison, sickness and bleeding. Also helps players next to
       you.
-    Inspire Allies  
-      Level 18, energy 40. You and everyone near you fight harder and
-      take less damage.
-    Serenity  
-      Level 28, energy 90. A great wash of calm that heals you and
-      everyone nearby.
+    Soothe Wounds  (base 3, from level 2, 2 points, energy 8)
+      Heals part of your health, up to a limit that grows with its
+      power. Also heals players next to you for 3/4 of the amount.
+    Clear the Mind  (base 10, from level 5, 4 points, energy 12)
+      Shakes off fear, confusion, blindness and stun. Also heals some of
+      your sanity.
+    Heal Wounds  (base 18, from level 9, 6 points, energy 25)
+      Heals part of your health, up to a limit that grows with its
+      power. Also heals players next to you for 3/4 of the amount.
+    Healing Trance  (base 22, from level 11, 7 points, energy 20)
+      Your wounds keep closing by themselves for a while. Side benefit:
+      From level 30 on you heal faster, and poison wears off sooner.
+    Restore the Body  (base 28, from level 14, 9 points, energy 45)
+      Repairs lost attributes and lost experience.
+    Revive Ally  (base 30, from level 15, 9 points, energy 100)
+      Revives a fallen player whose med drone is right next to you. The
+      higher its power, the less experience they lose. Side benefit: At
+      level 40, cuts and stuns wear off sooner.
+    Restore Health  (base 39, from level 20, 11 points, energy 60)
+      Heals part of your health, up to a limit that grows with its
+      power. Also heals players next to you for 3/4 of the amount. Side
+      benefit: At level 50 you lose less when a med drone brings you
+      back.
 
-- Sith Mastery
+- Protection: for Jedi, Temple Guards, Adventurers
 
-    Drain Life  
-      Level 1, energy 22. Rips the life out of an enemy and heals you
-      with it.
-    Mass Crush  
-      Level 10, energy 38. Crushes every enemy you can see.
-    Force Storm  
-      Level 18, energy 55. A raging storm that keeps tearing at an area.
-    Unlimited Power  
-      Level 28, energy 85. Everything around you burns. Then you go
-      berserk.
+    Force Barrier  (base 1, from level 1, 2 points, energy 2)
+      Wraps you in a barrier that softens blows.
+    Endure Elements  (base 7, from level 4, 3 points, energy 6)
+      Fire and cold hurt you much less. At power 10 also lightning and
+      acid, at power 20 also poison. Also protects players next to you.
+    Repel Aggression  (base 14, from level 7, 5 points, energy 16)
+      Villains struggle to get close enough to hit you, and you shrug
+      off their tricks.
+    Kinetic Shield  (base 24, from level 12, 8 points, energy 24)
+      Stops about half of all blows and shots. Side benefit: From level
+      30 on, droids often fail to touch you.
+    Force Field  (base 30, from level 15, 9 points, energy 40)
+      Leaves a standing field where you are. Enemies have to break it
+      before they can step inside. Side benefit: At level 40, Imperials
+      often fail to touch you.
+    Energy Shield  (base 36, from level 18, 11 points, energy 50)
+      Damage drains your energy instead of your health. Side benefit: At
+      level 50, all villains often fail to touch you.
+
+- Lightning: for Sith, Adventurers
+
+    Shock  (base 1, from level 1, 2 points, energy 3)
+      A crackling jolt from your fingertips. It sometimes arcs through
+      everyone in line.
+    Chain Lightning  (base 12, from level 6, 5 points, energy 8)
+      Jumps from one enemy to the next.
+    Force Lightning  (base 18, from level 9, 6 points, energy 9)
+      A steady stream of lightning. It sometimes arcs through everyone
+      in line.
+    Lightning Burst  (base 24, from level 12, 8 points, energy 16)
+      Lightning explodes over a whole group. Side benefit: From level 30
+      on, electricity barely bothers you.
+    Living Storm  (base 30, from level 15, 9 points, energy 22)
+      Lightning crackles around you and strikes enemies by itself.
+    Lightning Strike  (base 38, from level 19, 11 points, energy 24)
+      All your hate in a single, blinding bolt. It sometimes arcs
+      through everyone in line.
+
+- Choke: for Sith
+
+    Force Choke  (base 1, from level 1, 2 points, energy 4)
+      Squeezes an enemy's throat from across the room. Does nothing to
+      droids or anything else that does not breathe.
+    Hold in Place  (base 9, from level 5, 4 points, energy 8)
+      Freezes one enemy in place until something hurts them, and leaves
+      them slow afterwards.
+    Force Strangle  (base 22, from level 11, 7 points, energy 12)
+      A much tighter grip. Does nothing to droids or anything else that
+      does not breathe.
+    Force Crush  (base 30, from level 15, 9 points, energy 20)
+      Crumples an enemy like a ration tin. Works on droids too. Side
+      benefit: At level 40, nothing can drain your strength.
+    Strangle the Room  (base 38, from level 19, 11 points, energy 45)
+      Chokes every living enemy you can see.
+
+- Rage: for Sith
+
+    Fury  (base 1, from level 1, 2 points, energy 4)
+      Anger drives out fear and steadies your hand.
+    Instill Fear  (base 4, from level 2, 3 points, energy 4)
+      Sends enemies around you running. Side benefit: From level 10 on
+      you feel no fear.
+    Feed on Pain  (base 10, from level 5, 4 points, energy 0)
+      Hurts you, and turns the pain into energy.
+    Hateful Endurance  (base 16, from level 8, 6 points, energy 16)
+      Too angry to die. You heal over time and resist mental attacks.
+    Unleash Rage  (base 26, from level 13, 8 points, energy 28)
+      Wild, reckless attacks. You hit harder and more often, but leave
+      yourself open. Side benefit: At level 40 your wounds close by
+      themselves.
+    Terrify the Room  (base 32, from level 16, 10 points, energy 26)
+      Everyone you can see panics.
+
+- Jedi Mastery: for Jedi Masters
+
+    Tutaminis  (base 20, from level 10, 7 points, energy 20)
+      Catch energy with your bare hands. You resist all the elements and
+      raw energy.
+    Force Wave  (base 30, from level 15, 9 points, energy 35)
+      A huge wave of the Force rolls outward from you.
+    Inspire Allies  (base 36, from level 18, 11 points, energy 40)
+      You and everyone near you fight harder and take less damage.
+    Serenity  (base 46, from level 23, 13 points, energy 90)
+      A great wash of calm that heals you and everyone nearby. Side
+      benefit: At level 40 sabotaged gear cannot harm you. At 50 you
+      need no food.
+
+- Sith Mastery: for Sith Masters
+
+    Drain Life  (base 20, from level 10, 7 points, energy 22)
+      Rips the life out of an enemy and heals you with it.
+    Mass Crush  (base 30, from level 15, 9 points, energy 38)
+      Crushes every enemy you can see.
+    Force Storm  (base 36, from level 18, 11 points, energy 55)
+      A raging storm that keeps tearing at an area.
+    Unlimited Power  (base 46, from level 23, 13 points, energy 85)
+      Everything around you burns. Then you go berserk. Side benefit: At
+      level 50, time itself cannot hurt you.
 
 
-(5.1) Energy and failure
+(5.6) Energy and failure
 -------------------------------------------------------------------------------
 
 Energy (MP on the screen) is what powers cost. It comes back by itself, faster
@@ -2806,7 +2812,7 @@ The first three show a small sign in the line at the bottom of the screen.
 
 WHY A POWER FAILS
 
-The list of powers shows how likely a power is to fail. A higher skill and a
+The list of powers shows how likely a power is to fail. A higher level and a
 higher attribute make it better. At some point only the attribute still helps.
 0% means that it always works, but not when something is wrong with you:
 
@@ -2834,14 +2840,19 @@ and burning ground. Use them first, then throw in the direct ones. Both count.
 A blaster needs a power pack. Both are worn ('w'). Fire with 'f'. Everybody
 can use a blaster, and every blaster hurts, no matter who fires it. But
 hitting something is hard, and gets harder with every square between you and
-the enemy. The skills Marksmanship and Blaster Pistols, Blaster Rifles, Heavy
-Blasters or Sniper Rifles make you hit, and so does every +1 to hit. That is
-what to look for first. A fast blaster is great, too, but only for somebody
-who hits.
+the enemy. The skill Marksmanship and the skill Pistols or Rifles make you
+hit, and so does every +1 to hit. That is what to look for first. A fast
+blaster is great, too, but only for somebody who hits.
+
+There are only two kinds: pistols and rifles. Whatever is not a pistol is a
+rifle, from the carbine to the rocket launcher. Some rifles are special. Those
+marked 'heavy' slow you down until you are good with rifles. Those marked
+'scope' are clumsy, but hardly care about distance, do twice the damage to
+somebody who sleeps, and half of it to somebody next to you. Bowcasters take a
+lot of strength to load.
 
 The blaster multiplies the damage of the pack, and big weapons drain more
-charges per shot. Heavy and sniper blasters are hard to handle if you have no
-skill in them.
+charges per shot.
 
 An ordinary blaster can be upgraded to +6 and no further. Only excellent ones,
 those with a name like 'of Accuracy', can get better than that.
@@ -2856,83 +2867,74 @@ tells you more. Press 'I' to inspect a blaster and see how often you would hit
 with it.
 
   Pistols
-                               level mult hit dam drain  rate handl spread
-    DL-18 Blaster Pistol           0   x8  +0  +1     1  x1.0    10     30
-    RG-4D Blaster Pistol           3   x8  +1  +2     1  x1.1    10     32
-    DH-17 Blaster Pistol           6   x8  +3  +3     1  x1.2    10     33
-    SE-14C Blaster Pistol         10   x8  -2  +1     1  x1.5    10     38
-    S-5 Blaster Pistol            12   x8  +4  +5     1  x1.0    10     30
-    Defender Pistol               14   x8  +8  +4     1  x1.5    10     38
-    DT-12 Heavy Pistol            16  x12  +1  +3     2  x0.9    10     28
-    Blurrg-1120 Pistol            24  x12  +3  +5     2  x1.3    10     34
-    DC-17 Hand Blaster            28   x8  +5  +6     1  x1.6    10     39
-    SE-44 Pistol                  30  x12  +5  +5     2  x1.1    10     32
-    X-8 Night Sniper              32  x12 +12  +6     2  x1.2    10     22
-    Glie-44 Pistol                34  x12  +8  +7     2  x1.2    10     33
-    A180 Pistol                   36  x12  +5  +8     2  x1.2    10     33
-    SE-44C Pistol                 38  x12  +3  +5     2  x1.5    10     38
-    K-16 Bryar Pistol             42  x16  +0  +8     3  x0.9    10     28
-    DT-29 Heavy Pistol            45  x16  +4  +8     3  x1.0    10     30
-    DL-44 Heavy Pistol            50  x16  +5 +13     3  x0.9    10     28
-    LL-30 Blaster Pistol          94  x16 +18 +18     3  x1.3    10     34
-    WESTAR-35 Blaster Pistol      98  x16 +20 +16     3  x1.5    10     38
+                              level mult hit dam drain  rate handl spread
+   DL-18 Blaster Pistol           0   x8  +0  +1     1  x1.0    10     30
+   RG-4D Blaster Pistol           3   x8  +1  +2     1  x1.1    10     32
+   DH-17 Blaster Pistol           6   x8  +3  +3     1  x1.2    10     33
+   SE-14C Blaster Pistol         10   x8  -2  +1     1  x1.5    10     38
+   S-5 Blaster Pistol            12   x8  +4  +5     1  x1.0    10     30
+   Defender Pistol               14   x8  +8  +4     1  x1.5    10     38
+   DT-12 Heavy Pistol            16  x12  +1  +3     2  x0.9    10     28
+   Blurrg-1120 Pistol            24  x12  +3  +5     2  x1.3    10     34
+   DC-17 Hand Blaster            28   x8  +5  +6     1  x1.6    10     39
+   SE-44 Pistol                  30  x12  +5  +5     2  x1.1    10     32
+   X-8 Night Sniper              32  x12 +12  +6     2  x1.2    10     22
+   Glie-44 Pistol                34  x12  +8  +7     2  x1.2    10     33
+   DE-10 Disruptor Pistol        35  x24  +0 +12     8  x0.8    10     27
+   A180 Pistol                   36  x12  +5  +8     2  x1.2    10     33
+   SE-44C Pistol                 38  x12  +3  +5     2  x1.5    10     38
+   K-16 Bryar Pistol             42  x16  +0  +8     3  x0.9    10     28
+   DT-29 Heavy Pistol            45  x16  +4  +8     3  x1.0    10     30
+   DL-44 Heavy Pistol            50  x16  +5 +13     3  x0.9    10     28
+   LL-30 Blaster Pistol          94  x16 +18 +18     3  x1.3    10     34
+   WESTAR-35 Blaster Pistol      98  x16 +20 +16     3  x1.5    10     38
 
   Rifles
-                               level mult hit dam drain  rate handl spread
-    E-5 Blaster Rifle              4  x12  -3  +1     1  x1.1    30     21
-    A280C Blaster Rifle           10  x12  +2  +3     2  x1.2    30     22
-    E-11 Blaster Rifle            12  x12  +1  +4     2  x1.0    30     20
-    EE-4 Carbine                  16   x8  +0  +4     1  x1.4    30     24
-    CR-2 Carbine                  22   x8  -3  +3     1  x1.7    30     27
-    DC-15 Blaster Rifle           24  x12  +5  +6     2  x0.9    30     19
-    A280 Blaster Rifle            26  x12  +7  +6     2  x1.3    30     23
-    EL-16 Blaster Rifle           30  x12  +5  +8     2  x0.9    30     19
-    E-11D Carbine                 32  x16  +0  +8     3  x1.0    30     20
-    F-11D Blaster Rifle           34  x16  +3  +7     3  x1.2    30     22
-    EE-3 Carbine                  38  x12  +8  +8     2  x1.5    30     25
-    ST-W48 Blaster Rifle          40  x16  +2  +9     3  x1.1    30     21
-    DC-15A Blaster Rifle          44  x16  +8 +10     3  x1.1    30     17
-    EL-16HFE Blaster Rifle        50  x20  +6 +11     4  x0.9    30     15
-    A300 Blaster Rifle            90  x20 +14 +20     4  x1.3    30     23
-
-  Heavy blasters
-                               level mult hit dam drain  rate handl spread
-    RT-97C Heavy Blaster          18  x12  -4  +5     2  x1.4    40     31
-    T-21 Heavy Blaster            20  x16  -5  +6     3  x0.9    40     25
-    DLT-19 Heavy Blaster          26  x12  -4  +7     2  x1.5    40     32
-    E-5C Heavy Blaster            30  x12  -8  +5     2  x1.8    40     36
-    M-45 Repeating Blaster        34  x16  -3  +8     3  x1.1    40     27
-    T-21B Heavy Blaster           38  x20  +2  +9     4  x0.9    40     21
-    DC-15LE Repeating Blaster     42  x16  +0  +9     3  x1.5    40     32
-    FWMB-10 Repeating Blaster     46  x16  -4  +8     3  x1.7    40     35
-    TL-50 Heavy Repeater          52  x20  -5 +10     4  x1.4    40     31
-    FWMB-10K Repeating Blaster    58  x20  +0 +11     4  x1.6    40     34
-    Z-6 Rotary Blaster Cannon    100  x16  +8 +18     3  x2.0    40     39
-
-  Sniper rifles
-                               level mult hit dam drain  rate handl spread
-    Cycler Rifle                   1  x16  +5  +3     3  x0.8    80      7
-    Valken-38X Sniper Rifle       14  x20 +10  +6     4  x1.0    80      8
-    DLT-20A Sniper Rifle          20  x20  +8  +9     4  x1.0    80      8
-    E-5S Sniper Rifle             22  x20 +12  +9     4  x1.1    80      8
-    Relby-V10 Sniper Rifle        28  x24 +10 +10     5  x0.9    80      8
-    A280-CFE Sniper Rifle         34  x24 +13 +11     5  x1.2    80      9
-    DLT-19X Sniper Rifle          40  x28 +10 +12     6  x1.0    80      8
-    IQA-11 Sniper Rifle           44  x28 +14 +12     6  x1.0    80      8
-    DLT-19D Sniper Rifle          50  x32 +12 +14     7  x1.0    80      8
-    NT-242 Sniper Rifle           58  x36 +15 +17     8  x0.8    80      7
-    E-11s Sniper Rifle            92  x32 +22 +22     7  x1.1    80      8
-
-  Special
-                               level mult hit dam drain  rate handl spread
-    SX-21 Scatter Gun             12  x16  -2  +8     3  x0.9     5     14
-    Bowcaster                     20  x20  +2 +10     3  x0.8    40     23
-    CA-87 Shock Blaster           28  x20  -4  +9     4  x0.8     5     14
-    DE-10 Disruptor Pistol        35  x24  +0 +12     8  x0.8    10     27
-    Smart Rocket Launcher         40  x24  +0 +14    10  x0.7    40     22
-    DXR-6 Disruptor Rifle         52  x32  +2 +16    12  x0.8    30     14
-    Heavy Bowcaster               95  x32 +16 +28     6  x0.8    40     23
-    Repeating Bowcaster          100  x24 +14 +22     4  x1.4    40     31
+                              level mult hit dam drain  rate handl spread
+   Cycler Rifle                   1  x16  +5  +3     3  x0.8    80      7 scope
+   E-5 Blaster Rifle              4  x12  -3  +1     1  x1.1    30     21
+   A280C Blaster Rifle           10  x12  +2  +3     2  x1.2    30     22
+   E-11 Blaster Rifle            12  x12  +1  +4     2  x1.0    30     20
+   SX-21 Scatter Gun             12  x16  -2  +8     3  x0.9     5     14
+   Valken-38X Sniper Rifle       14  x20 +10  +6     4  x1.0    80      8 scope
+   EE-4 Carbine                  16   x8  +0  +4     1  x1.4    30     24
+   RT-97C Heavy Blaster          18  x12  -4  +5     2  x1.4    40     31 heavy
+   T-21 Heavy Blaster            20  x16  -5  +6     3  x0.9    40     25 heavy
+   DLT-20A Sniper Rifle          20  x20  +8  +9     4  x1.0    80      8 scope
+   Bowcaster                     20  x20  +2 +10     3  x0.8    40     23
+   CR-2 Carbine                  22   x8  -3  +3     1  x1.7    30     27
+   E-5S Sniper Rifle             22  x20 +12  +9     4  x1.1    80      8 scope
+   DC-15 Blaster Rifle           24  x12  +5  +6     2  x0.9    30     19
+   A280 Blaster Rifle            26  x12  +7  +6     2  x1.3    30     23
+   DLT-19 Heavy Blaster          26  x12  -4  +7     2  x1.5    40     32 heavy
+   Relby-V10 Sniper Rifle        28  x24 +10 +10     5  x0.9    80      8 scope
+   CA-87 Shock Blaster           28  x20  -4  +9     4  x0.8     5     14
+   EL-16 Blaster Rifle           30  x12  +5  +8     2  x0.9    30     19
+   E-5C Heavy Blaster            30  x12  -8  +5     2  x1.8    40     36 heavy
+   E-11D Carbine                 32  x16  +0  +8     3  x1.0    30     20
+   F-11D Blaster Rifle           34  x16  +3  +7     3  x1.2    30     22
+   M-45 Repeating Blaster        34  x16  -3  +8     3  x1.1    40     27 heavy
+   A280-CFE Sniper Rifle         34  x24 +13 +11     5  x1.2    80      9 scope
+   EE-3 Carbine                  38  x12  +8  +8     2  x1.5    30     25
+   T-21B Heavy Blaster           38  x20  +2  +9     4  x0.9    40     21 heavy
+   ST-W48 Blaster Rifle          40  x16  +2  +9     3  x1.1    30     21
+   DLT-19X Sniper Rifle          40  x28 +10 +12     6  x1.0    80      8 scope
+   Smart Rocket Launcher         40  x24  +0 +14    10  x0.7    40     22 heavy
+   DC-15LE Repeating Blaster     42  x16  +0  +9     3  x1.5    40     32 heavy
+   DC-15A Blaster Rifle          44  x16  +8 +10     3  x1.1    30     17
+   IQA-11 Sniper Rifle           44  x28 +14 +12     6  x1.0    80      8 scope
+   FWMB-10 Repeating Blaster     46  x16  -4  +8     3  x1.7    40     35 heavy
+   EL-16HFE Blaster Rifle        50  x20  +6 +11     4  x0.9    30     15
+   DLT-19D Sniper Rifle          50  x32 +12 +14     7  x1.0    80      8 scope
+   TL-50 Heavy Repeater          52  x20  -5 +10     4  x1.4    40     31 heavy
+   DXR-6 Disruptor Rifle         52  x32  +2 +16    12  x0.8    30     14
+   FWMB-10K Repeating Blaster    58  x20  +0 +11     4  x1.6    40     34 heavy
+   NT-242 Sniper Rifle           58  x36 +15 +17     8  x0.8    80      7 scope
+   A300 Blaster Rifle            90  x20 +14 +20     4  x1.3    30     23
+   E-11s Sniper Rifle            92  x32 +22 +22     7  x1.1    80      8 scope
+   Heavy Bowcaster               95  x32 +16 +28     6  x0.8    40     23
+   Repeating Bowcaster          100  x24 +14 +22     4  x1.4    40     31
+   Z-6 Rotary Blaster Cannon    100  x16  +8 +18     3  x2.0    40     39 heavy
 
 The blasters from level 90 up do not exist on Tatooine: A300 Blaster Rifle,
 E-11s Sniper Rifle, LL-30 Blaster Pistol, Heavy Bowcaster, WESTAR-35 Blaster
@@ -3121,11 +3123,11 @@ up to 100%, is good equipment.
 
 These help you, from the most to the least:
 
-  * Skill, and it helps twice. 1 point in Blaster Pistols, Blaster Rifles,
-    Heavy Blasters or Sniper Rifles is worth as much as +1.5 to hit with that
-    kind, and 1 point in Marksmanship as much as +1 with all of them. Both also
-    take away what handling and distance cost, up to nine tenths with 50 points
-    in each. Without training you still get a little better with each level.
+  * Skill, and it helps twice. 1 point in Pistols or in Rifles is worth as much
+    as +1.5 to hit with that kind, and 1 point in Marksmanship as much as +1
+    with both. Both also take away what handling and distance cost, up to nine
+    tenths with 50 points in each. Without training you still get a little
+    better with each level.
   * Equipment: every +1 to hit on the blaster, the pack, your cuffs, gloves and
     other gear. It helps you to aim, and then it turns a part of your misses
     into hits. If both skills are at 50, +30 in all takes away half of the
@@ -3244,17 +3246,16 @@ this auto-retaliation.
   * /ar switches it off and on. /ar t limits it to towns.
   * A note on an item changes what you fight back with. Press { to write it:
 
-  Note       On                What happens
-  -----------------------------------------
-  @Ox        weapon            You never hit back with it.
-  @O         blaster, pack     You shoot back.
-  @O         gadget            You use it to fight back.
-  @Oa        holocron          You use power a) of that holocron. b, c and so
-                               on for the others.
-  @Q, @Qa    gadget, holocron  The same, but when you have no energy or charge
-                               left, you hit with your weapon.
-  @Ot, @Ota  all               Only in and around towns.
+  Note  On             What happens
+  ---------------------------------
+  @Ox   weapon         You never hit back with it.
+  @O    blaster, pack  You shoot back.
+  @O    gadget         You use it to fight back.
+  @Q    gadget         The same, but when you have no energy or charge left,
+                       you hit with your weapon.
+  @Ot   all            Only in and around towns.
 
+  * /arf chooses a technique of the Force, see 5.3.
   * /arm chooses a power of your disguise, /arr a charge. /arm help and /arr
     help explain it.
   * Nothing that moves you, like Short Hop, can be used that way.
@@ -3488,7 +3489,7 @@ Press m to see your chance, if you have Combat.
     and Temple Guards are nearly as good. Soldiers and Temple Guards block
     best.
   * Being confused, blind, stunned or seeing things makes both worse.
-  * With 25 or more in Lightsaber Forms you bat blaster bolts away.
+  * With 25 or more in Lightsaber Combat you bat blaster bolts away.
 
 CRITICAL HITS OF ENEMIES
 
@@ -3679,7 +3680,7 @@ Heroism goes with either of the others. Rage and fury do not go together.
   * Modules: like both of the above, but they recharge by themselves.
   * Cuffs and pendants: you wear two cuffs and one pendant.
   * Cactus fruit: you never know until you eat it.
-  * Holocrons and Force crystals: powers for Jedi, Sith and Temple Guards.
+  * Holocrons: you learn techniques of the Force from them, see 5.1.
   * Schematics: plans for custom droids that fight for you.
   * Glow rods and lamps: without light you cannot read, and you will not see
     it coming.
@@ -5482,11 +5483,15 @@ better the shops.
     Podraces, gamblers and a big arena, with tunnels below.
 
 Datachips of Speeder Recall bring you between towns and dungeons that you have
-seen.
+seen. You can also write where to go: /rec Mos Eisley, or /rec 14 10 with the
+numbers of a place on the map (~, then 0).
 
 
 (8.2) Dungeons
 -------------------------------------------------------------------------------
+
+Now and then a floor has an old temple of the Jedi or of the Sith on it, see
+5.4.
 
 Dungeons outside of the towns are found somewhere in the desert. Ask around,
 read signs, or walk. The names on the right are their masters; most of them
@@ -5548,7 +5553,7 @@ These are in nearly every town:
   7  Black Market     all kinds of things, better ones too, for a lot. Pays
                       badly
   8  Cantina          you are safe inside. Go there when you leave the keyboard
-  9  Holocron Dealer  holocrons and Force crystals
+  9  Holocron Dealer  simple holocrons, see 5.4
 
 A 0 is the Explosives Depot, where there is one. The other doors, marked with
 +, are different in every town. The numbers behind the services are what they
@@ -6782,8 +6787,9 @@ the Hutt.
     number goes from west to east, the second one from south to north. Your
     own position is in the status line.
   * A datachip of Speeder Recall works on every planet, but only inside of
-    that planet: it brings you to its towns and into its dungeons. To leave
-    the planet you need a spaceport.
+    that planet: it brings you to its towns and into its dungeons. A speeder
+    cannot fly to another planet, not even to one where you have been before.
+    For that you need a ship, and ships only start at a spaceport.
   * To choose the place, write it onto the chip: press '{', choose the chip,
     and type @RW13,9 for the map position (13,9). Then read it. The place has
     to be on your map already: you have been there, or you bought the map on
@@ -7203,7 +7209,8 @@ of the rich 106, slums 108.
     * Med Clinic (4)
 
 - I: Jedi Temple Precinct (22,17)
-    * Hidden Holocron Dealer: Holocrons of all kinds.
+    * Hidden Holocron Dealer: Holocrons up to base level 20. Every
+      other shop stops at 10.
     * Secret Lightsaber Smith: Lightsabers, and one made just for you
       (see 9.11).
     * Relic Keeper: A job, and the place where the eight relics belong
@@ -7439,12 +7446,12 @@ Lightsaber of the Lost Jedi, one of the best weapons in the whole game.
   * To get rid of it, wait: it goes down by itself. Or let somebody clear your
     record, at the Customs Office, at the Slicer or at the Bounty Office. That
     costs more the higher the level is.
-  * Upgrade Workshop (The Works): a Cortosis Plate and 50,000 credits make
-    a weapon or a blaster better by 4 (hit and damage), up to +40, but an
-    ordinary blaster only up to +6. A Beskar Ingot and 50,000 credits make
-    a piece of armor better by 5, up to +45. This works on legendary items,
-    too. The Component Dealer next door sells the metal; so do the Klegger
-    on Mustafar and the Treetop Market on Kashyyyk.
+  * Upgrade Workshop (The Works): a Cortosis Plate and 50,000 credits make a
+    weapon or a blaster better by 4 (hit and damage), up to +40. A Beskar
+    Ingot and 50,000 credits make a piece of armor better by 5, up to +45.
+    This works on legendary items, too. The Component Dealer next door sells
+    the metal; so do the Klegger on Mustafar and the Treetop Market on
+    Kashyyyk.
   * Secret Lightsaber Smith (Jedi Temple Precinct): bring a Kyber Heart and
     150,000 credits. He makes a new lightsaber with special powers and at
     least +20 to hit and damage. Kyber Hearts are found on Mustafar and

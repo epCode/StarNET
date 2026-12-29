@@ -229,8 +229,9 @@ static void cmd_all_in_one(void) {
 	case TV_BOTTLE:
 		Send_activate(item); /* Hack: Activating bottles tries to /fill them */
 		break;
-	/* Presume it's sort of spellbook */
 	case TV_BOOK:
+		cmd_browse(item);
+		break;
 	default:
 		{
 			int i;
@@ -1777,6 +1778,7 @@ void cmd_quaff(void) {
 static bool item_tester_readable(object_type *o_ptr) {
 	if (o_ptr->tval == TV_SCROLL) return(TRUE);
 	if (o_ptr->tval == TV_PARCHMENT) return(TRUE);
+	if (o_ptr->tval == TV_BOOK) return(TRUE); /* StarNET: learn from a holocron */
 	if (o_ptr->tval == TV_SPECIAL && o_ptr->sval == SV_CUSTOM_OBJECT && (o_ptr->xtra3 & 0x0004)) return(TRUE);
 
 	return(FALSE);
@@ -1786,11 +1788,11 @@ void cmd_read_scroll(void) {
 	int item;
 
 	item_tester_hook = item_tester_readable;
-	get_item_hook_find_obj_what = "Datachip name? ";
+	get_item_hook_find_obj_what = "Name? ";
 	get_item_extra_hook = get_item_hook_find_obj;
 
-	if (!c_get_item(&item, "Read which datachip? ", (USE_INVEN | USE_EXTRA | NO_FAIL_MSG))) {
-		if (item == -2) c_msg_print("You don't have any datachips.");
+	if (!c_get_item(&item, "Read which datachip or holocron? ", (USE_INVEN | USE_EXTRA | NO_FAIL_MSG))) {
+		if (item == -2) c_msg_print("You don't have any datachips or holocrons.");
 		return;
 	}
 
@@ -2495,6 +2497,21 @@ static cptr guide_topic[][2] = {
 	{ "force", "The Force" },
 	{ "powers", "The Force" },
 	{ "power", "The Force" },
+	{ "holocron", "Learning from a holocron" },
+	{ "holocrons", "Learning from a holocron" },
+	{ "learn", "Learning from a holocron" },
+	{ "learning", "Learning from a holocron" },
+	{ "base level", "Learning from a holocron" },
+	{ "arf", "Using the Force" },
+	{ "/arf", "Using the Force" },
+	{ "great holocron", "Where to find holocrons" },
+	{ "great holocrons", "Where to find holocrons" },
+	{ "temple", "Where to find holocrons" },
+	{ "temples", "Where to find holocrons" },
+	{ "jedi temple", "Where to find holocrons" },
+	{ "sith temple", "Where to find holocrons" },
+	{ "technique", "All techniques" },
+	{ "techniques", "All techniques" },
 	{ "energy", "Energy and failure" },
 	{ "mp", "Energy and failure" },
 	{ "mp  ", "Energy and failure" },
@@ -2504,6 +2521,12 @@ static cptr guide_topic[][2] = {
 	{ "gun", "Blasters" },
 	{ "guns", "Blasters" },
 	{ "blaster", "Blasters" },
+	{ "heavy blaster", "Blasters" },
+	{ "heavy blasters", "Blasters" },
+	{ "sniper", "Blasters" },
+	{ "sniper rifle", "Blasters" },
+	{ "sniper rifles", "Blasters" },
+	{ "scope", "Blasters" },
 	{ "ammo", "Power packs" },
 	{ "pack", "Power packs" },
 	{ "packs", "Power packs" },
@@ -8485,27 +8508,27 @@ void cmd_browse(int item) {
 
 	if (item == -1) {
 #ifdef ENABLE_SUBINVEN
-		get_item_hook_find_obj_what = "Book/container name? ";
+		get_item_hook_find_obj_what = "Holocron/container name? ";
 		get_item_extra_hook = get_item_hook_find_obj;
 
 		item_tester_hook = item_tester_browsable;
 
-		if (!c_get_item(&item, "Browse which book/container? ", (USE_INVEN | EXCLUDE_SUBINVEN |
+		if (!c_get_item(&item, "Look into which holocron/container? ", (USE_INVEN | EXCLUDE_SUBINVEN |
 		    USE_EQUIP | /* for WIELD_BOOKS */
 		    USE_EXTRA | NO_FAIL_MSG))) {
-			if (item == -2) c_msg_print("You have no books that you can read, nor containers to peruse.");
+			if (item == -2) c_msg_print("You have no holocrons and no containers.");
 			return;
 		}
 #else
-		get_item_hook_find_obj_what = "Book name? ";
+		get_item_hook_find_obj_what = "Holocron name? ";
 		get_item_extra_hook = get_item_hook_find_obj;
 
 		item_tester_hook = item_tester_browsable;
 
-		if (!c_get_item(&item, "Browse which book? ", (USE_INVEN |
+		if (!c_get_item(&item, "Look into which holocron? ", (USE_INVEN |
 		    USE_EQUIP | /* for WIELD_BOOKS */
 		    USE_EXTRA | NO_FAIL_MSG))) {
-			if (item == -2) c_msg_print("You have no books that you can read.");
+			if (item == -2) c_msg_print("You have no holocrons.");
 			return;
 		}
 #endif
@@ -8519,9 +8542,9 @@ void cmd_browse(int item) {
 #endif
 	    ) {
 #ifdef ENABLE_SUBINVEN
-		c_msg_print("That is not a book to browse, nor a container to peruse.");
+		c_msg_print("That is not a holocron, nor a container.");
 #else
-		c_msg_print("That is not a book to browse.");
+		c_msg_print("That is not a holocron.");
 #endif
 		return;
 	}

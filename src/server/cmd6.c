@@ -3462,6 +3462,12 @@ void do_cmd_read_scroll(int Ind, int item) {
 		return;
 	};
 
+	/* Learn what the holocron teaches */
+	if (o_ptr->tval == TV_BOOK) {
+		force_read(Ind, item);
+		return;
+	}
+
 	if (!(o_ptr->tval == TV_SPECIAL && o_ptr->sval == SV_CUSTOM_OBJECT && (o_ptr->xtra3 & 0x0004))) {
 		if (o_ptr->tval != TV_SCROLL && o_ptr->tval != TV_PARCHMENT) {
 			//(may happen on death, from macro spam)		msg_print(Ind, "SERVER ERROR: Tried to read non-scroll!");
@@ -6100,6 +6106,12 @@ void do_cmd_activate(int Ind, int item, int dir) {
 		return;
 	}
 
+	/* Holocrons */
+	if (o_ptr->tval == TV_BOOK) {
+		do_cmd_read_scroll(Ind, item);
+		return;
+	}
+
 #ifdef ENABLE_SUBINVEN
 	if (item >= SUBINVEN_INVEN_MUL) {
 		/* For now, only allow demo-alch from here */
@@ -6240,8 +6252,7 @@ void do_cmd_activate(int Ind, int item, int dir) {
 	if (!is_magic_device(o_ptr->tval)) p_ptr->command_rep = 0;
 
 	/* Roll for usage */
-	if (o_ptr->tval == TV_BOOK /* hack: blank books can always be 'activated' */
-	    || ((o_ptr->tval == TV_JUNK || o_ptr->tval == TV_SPECIAL) && o_ptr->sval >= SV_GIFT_WRAPPING_START && o_ptr->sval <= SV_GIFT_WRAPPING_END)
+	if (((o_ptr->tval == TV_JUNK || o_ptr->tval == TV_SPECIAL) && o_ptr->sval >= SV_GIFT_WRAPPING_START && o_ptr->sval <= SV_GIFT_WRAPPING_END)
 #ifdef ENABLE_DEMOLITIONIST
 	    /* Alchemy has nothing to do with magic device skills, and especially shouldn't set command_rep or we may run into weirdness!: */
 	    || o_ptr->tval == TV_CHEMICAL
@@ -6314,7 +6325,6 @@ void do_cmd_activate(int Ind, int item, int dir) {
 	/* Custom or default activation messages... */
 	switch (o_ptr->tval) {
 	case TV_RUNE: msg_print(Ind, "The component glows with power!"); break;
-	case TV_BOOK: msg_print(Ind, "You open the holocron to add a new power.."); break;
 #ifdef MSTAFF_MDEV_COMBO
 	case TV_MSTAFF:
 		if (!o_ptr->xtra1 && !o_ptr->xtra2 && !o_ptr->xtra3) msg_print(Ind, "You activate the field generator to absorb a gadget...");
@@ -6480,42 +6490,6 @@ void do_cmd_activate(int Ind, int item, int dir) {
 	if (o_ptr->tval == TV_SPECIAL && o_ptr->sval >= SV_GIFT_WRAPPING_START && o_ptr->sval <= SV_GIFT_WRAPPING_END) {
 		clear_current(Ind);
 		unwrap_gift(Ind, item);
-		return;
-	}
-
-	/* add a single spell to the player's customizable tome */
-	if (o_ptr->tval == TV_BOOK && is_custom_tome(o_ptr->sval)) {
-		/* free space left? */
-		i = 0;
-		/* k_info-pval dependant */
-		switch (o_ptr->bpval) {
-		case 9: if (!o_ptr->xtra9) i = 1;
-		/* Fall through */
-		case 8: if (!o_ptr->xtra8) i = 1;
-		/* Fall through */
-		case 7: if (!o_ptr->xtra7) i = 1;
-		/* Fall through */
-		case 6: if (!o_ptr->xtra6) i = 1;
-		/* Fall through */
-		case 5: if (!o_ptr->xtra5) i = 1;
-		/* Fall through */
-		case 4: if (!o_ptr->xtra4) i = 1;
-		/* Fall through */
-		case 3: if (!o_ptr->xtra3) i = 1;
-		/* Fall through */
-		case 2: if (!o_ptr->xtra2) i = 1;
-		/* Fall through */
-		case 1: if (!o_ptr->xtra1) i = 1;
-		/* Fall through */
-		default: break;
-		}
-		if (!i) {
-			msg_print(Ind, "That holocron is full!");
-			return;
-		}
-
-		tome_creation(Ind);
-		p_ptr->using_up_item = item; /* hack - gets swapped later */
 		return;
 	}
 

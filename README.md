@@ -88,7 +88,7 @@ If you play with letters instead of pictures:
 
 | Letter | Item | Letter | Item |
 |---|---|---|---|
-| `7` | pistols | `L` | rifles and all other big guns |
+| `7` | pistols | `L` | rifles, from the carbine to the rocket launcher |
 | `=` | power packs | `%` | charges and flash bombs |
 | `\|` | lightsabers | `/` | two-handed lightsabers, pikes, spears |
 | `\` | vibroblades, batons, hammers, digging tools | `{` | throwing discs |
@@ -117,7 +117,7 @@ light blue. Lightsabers show their blade.
 - To start over with a new world, delete everything in `lib/save` except
   `delete.me`.
 - Most of the game is data: monsters, items, dungeons and towns are text files in
-  `lib/game`, Force powers are Lua files in `lib/scpt`.
+  `lib/game`, techniques of the Force are Lua files in `lib/scpt`.
 
 ## Licence and thanks
 

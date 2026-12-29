@@ -390,6 +390,8 @@ extern s16b new_spell(int i, cptr name);
 extern spell_type *grab_spell_type @ spell(s16b num);
 extern school_type *grab_school_type @ school(s16b num);
 extern s32b lua_get_level(int Ind, s32b s, s32b lvl, s32b max, s32b min, s32b bonus);
+extern s32b lua_force_knows(int Ind, int s);
+extern void force_toss(int Ind, int max_weight);
 extern s32b lua_spell_chance(int Ind, s32b chance, int level, int skill_level, int mana, int cur_mana, int stat);
 /* extern u32b get_school_spell(cptr do_what); */
 extern void lua_s_print(cptr logstr);
@@ -451,6 +453,8 @@ extern int __lua_P_FIRST;
 extern int __lua_P_LAST;
 extern int __lua_OFEAR;
 extern int __lua_FOCUS;
+extern int __lua_MTCHARM;
+extern int __lua_MTRELEASE;
 extern int __lua_POWERBOLT;
 extern int __lua_HEALING_I;
 

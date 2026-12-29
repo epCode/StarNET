@@ -6732,10 +6732,14 @@ int get_shooter_mult(object_type *o_ptr) {
 }
 /* Which skill does a blaster use? */
 int gun_skill(int sval) {
-	if (sval <= SV_GUN_PISTOL_END || sval == SV_GUN_DISRUPTOR_PISTOL) return(SKILL_PISTOL);
-	if (sval <= SV_GUN_RIFLE_END || sval == SV_GUN_SCATTER || sval == SV_GUN_SHOCK || sval == SV_GUN_DISRUPTOR_RIFLE) return(SKILL_RIFLE);
-	if (sval <= SV_GUN_HEAVY_END || sval == SV_GUN_BOWCASTER || sval == SV_P_HBOWCASTER || sval == SV_P_RBOWCASTER || sval == SV_GUN_ROCKET) return(SKILL_HEAVY);
-	return(SKILL_SNIPER);
+	return(sval <= SV_GUN_PISTOL_END || sval == SV_GUN_DISRUPTOR_PISTOL ? SKILL_PISTOL : SKILL_RIFLE);
+}
+/* Is there something special about it? */
+int gun_class(int sval) {
+	if (sval == SV_GUN_BOWCASTER || sval == SV_P_HBOWCASTER || sval == SV_P_RBOWCASTER) return(GUN_BOWCASTER);
+	if (sval == SV_GUN_ROCKET || (sval > SV_GUN_RIFLE_END && sval <= SV_GUN_HEAVY_END)) return(GUN_HEAVY);
+	if (sval > SV_GUN_HEAVY_END && sval <= SV_GUN_SNIPER_END) return(GUN_SCOPE);
+	return(GUN_PLAIN);
 }
 /* The chance to hit in percent, with this blaster and this power pack (or NULL).
    - Aim comes from training most of all (see calc_boni()), and from dexterity and equipment.
@@ -7325,14 +7329,14 @@ void do_cmd_fire(int Ind, int dir) {
 	if ((boomerang || !check_guard_inscription(o_ptr->note, 'R')) &&
 	    !check_guard_inscription(j_ptr->note, 'R')) {
 		/* Sling mastery yields bullet ricochets */
-		if (archery == SKILL_SLING && !magic && !ethereal && !p_ptr->ranged_barrage) {
-			num_ricochet = randint(get_skill_scale_fine(p_ptr, SKILL_SLING, 3));
+		if (archery == SKILL_PISTOL && !magic && !ethereal && !p_ptr->ranged_barrage) {
+			num_ricochet = randint(get_skill_scale_fine(p_ptr, SKILL_PISTOL, 3));
 			num_ricochet = (num_ricochet < 0) ? 0 : num_ricochet;
-			ricochet_chance = 33 + get_skill_scale(p_ptr, SKILL_SLING, 42);
+			ricochet_chance = 33 + get_skill_scale(p_ptr, SKILL_PISTOL, 42);
 			if (!check_guard_inscription(o_ptr->note, 'O') &&
 			    !check_guard_inscription(j_ptr->note, 'O') &&
 			    !p_ptr->image && !p_ptr->confused &&
-			    (i = get_skill(p_ptr, SKILL_SLING)) >= 15)
+			    (i = get_skill(p_ptr, SKILL_PISTOL)) >= 15)
 				aimed_ricochet = i - 14;
 		}
 		/* Boomerangs can leave a trail of decimation among weaker critters */
@@ -8057,7 +8061,7 @@ void do_cmd_fire(int Ind, int dir) {
 					if (p_ptr->ranged_barrage) tdam *= 2; // maybe 3 even
 
 					/* Snipers are deadly from hiding and helpless up close */
-					if (!boomerang && archery == SKILL_SNIPER) {
+					if (!boomerang && gun_class(j_ptr->sval) == GUN_SCOPE) {
 						if (m_ptr->csleep) tdam *= 2;
 						else if (cur_dis <= 1) tdam /= 2;
 					}

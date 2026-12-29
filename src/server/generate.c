@@ -1008,6 +1008,10 @@ static void place_secret_door(struct worldpos *wpos, int y, int x) {
 /*
  * Place a random type of door at the given location
  */
+/* (for temples.c) */
+void vault_secret_door(struct worldpos *wpos, int y, int x) {
+	place_secret_door(wpos, y, x);
+}
 static void place_random_door(struct worldpos *wpos, int y, int x) {
 	int tmp;
 	cave_type **zcave;
@@ -9136,6 +9140,9 @@ static void cave_gen(struct worldpos *wpos, player_type *p_ptr) {
 	dun->cent_n = 0;
 
 	if (!nr_bottom) {
+		/* StarNET: an old temple? */
+		if (!maze && !tiny_level && !(dflags1 & DF1_MAZE)) temple_place(wpos, dun->row_rooms, dun->col_rooms);
+
 		/* Build some rooms */
 		if (!maze || !(dflags1 & DF1_MAZE)) for (i = 0; i < DUN_ROOMS; i++) {
 			/* Pick a block for the room */

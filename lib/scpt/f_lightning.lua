@@ -1,12 +1,11 @@
 -- Lightning: Sith only
 
-function get_shock_dam(Ind, limit_lev)
-	local lev
+function get_shock_dam(Ind, s)
+	local lev = get_level(Ind, s, 50)
 
-	lev = get_level(Ind, FLSHOCK_I, 50)
-	if limit_lev ~= 0 and lev > limit_lev then lev = limit_lev + (lev - limit_lev) / 3 end
-
-	return 3 + lev, 5 + (lev * 3) / 5
+	if s == FLSHOCK_I then return 4 + lev / 3, 5 + lev / 5 end
+	if s == FLSHOCK_II then return 9 + lev / 2, 9 + (lev * 3) / 10 end
+	return 18 + (lev * 11) / 10, 14 + (lev * 2) / 3
 end
 
 FLSHOCK_I = add_spell {
@@ -20,12 +19,12 @@ FLSHOCK_I = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_bolt_or_beam(Ind, get_level(Ind, FLSHOCK_I, 50), GF_ELEC, args.dir, damroll(get_shock_dam(Ind, 1)), " blasts you with lightning for")
+			fire_bolt_or_beam(Ind, get_level(Ind, FLSHOCK_I, 50), GF_ELEC, args.dir, damroll(get_shock_dam(Ind, FLSHOCK_I)), " blasts you with lightning for")
 	end,
 	["info"] = 	function()
 			local x, y
 			
-			x, y = get_shock_dam(Ind, 1)
+			x, y = get_shock_dam(Ind, FLSHOCK_I)
 			return "dam "..x.."d"..y
 	end,
 	["desc"] = 	{
@@ -45,12 +44,12 @@ FLSHOCK_II = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_bolt_or_beam(Ind, get_level(Ind, FLSHOCK_I, 50), GF_ELEC, args.dir, damroll(get_shock_dam(Ind, 18)), " blasts you with lightning for")
+			fire_bolt_or_beam(Ind, get_level(Ind, FLSHOCK_II, 50), GF_ELEC, args.dir, damroll(get_shock_dam(Ind, FLSHOCK_II)), " blasts you with lightning for")
 	end,
 	["info"] = 	function()
 			local x, y
 			
-			x, y = get_shock_dam(Ind, 18)
+			x, y = get_shock_dam(Ind, FLSHOCK_II)
 			return "dam "..x.."d"..y
 	end,
 	["desc"] = 	{
@@ -70,12 +69,12 @@ FLSHOCK_III = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_bolt_or_beam(Ind, get_level(Ind, FLSHOCK_I, 50), GF_ELEC, args.dir, damroll(get_shock_dam(Ind, 0)), " blasts you with lightning for")
+			fire_bolt_or_beam(Ind, get_level(Ind, FLSHOCK_III, 50), GF_ELEC, args.dir, damroll(get_shock_dam(Ind, FLSHOCK_III)), " blasts you with lightning for")
 	end,
 	["info"] = 	function()
 			local x, y
 			
-			x, y = get_shock_dam(Ind, 0)
+			x, y = get_shock_dam(Ind, FLSHOCK_III)
 			return "dam "..x.."d"..y
 	end,
 	["desc"] = 	{
@@ -95,10 +94,10 @@ FLCHAIN = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_beam(Ind, GF_ELEC, args.dir, 25 + get_level(Ind, FLCHAIN, 320), " arcs lightning through you for")
+			fire_beam(Ind, GF_ELEC, args.dir, 25 + get_level(Ind, FLCHAIN, 285), " arcs lightning through you for")
 	end,
 	["info"] = 	function()
-			return "dam "..(25 + get_level(Ind, FLCHAIN, 320))
+			return "dam "..(25 + get_level(Ind, FLCHAIN, 285))
 	end,
 	["desc"] = 	{
 		"Jumps from one enemy to the next.",
@@ -116,11 +115,12 @@ FLBURST = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	2,
 	["spell"] = 	function(args)
-			fire_ball(Ind, GF_ELEC, args.dir, 110 + get_level(Ind, FLBURST, 480), 2 + get_level(Ind, FLBURST, 3), " bursts lightning over you for")
+			fire_ball(Ind, GF_ELEC, args.dir, 110 + get_level(Ind, FLBURST, 340), 2 + get_level(Ind, FLBURST, 3), " bursts lightning over you for")
 	end,
 	["info"] = 	function()
-			return "dam "..(110 + get_level(Ind, FLBURST, 480)).." rad "..(2 + get_level(Ind, FLBURST, 3))
+			return "dam "..(110 + get_level(Ind, FLBURST, 340)).." rad "..(2 + get_level(Ind, FLBURST, 3))
 	end,
+	["bonus"] = 	"From level 30 on, electricity barely bothers you.",
 	["desc"] = 	{
 		"Lightning explodes over a whole group.",
 	}

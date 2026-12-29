@@ -2,7 +2,7 @@ N:*:Default
 28
 Press Shift+p to form a party and share experience within 7 levels!
 Special techniques and abilities are available with the 'm' key!
-Press 'b' to look into a holocron, then press a power's key for details!
+Press 'b' to look into a holocron, and 'r' to learn from it!
 Dual-wielding, dodging and some other skills won't work with heavy armour!
 One datachip of Escape Route can save your life. Carry two.
 A power pack holds many shots. Inspect it (Shift+i) to see how many are left.

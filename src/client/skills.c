@@ -545,7 +545,7 @@ static int do_cmd_activate_skill_aux() {
 
 	for (i = 1; i < MAX_SKILLS; i++) {
 		/* At least gain one whole skill level to use it! - Kurzel */
-		if (s_info[i].action_mkey && p_ptr->s_info[i].value > 999) {
+		if (s_info[i].action_mkey && (p_ptr->s_info[i].value > 999 || s_info[i].action_mkey == MKEY_SCHOOL)) {
 			int j;
 			bool next = FALSE;
 
@@ -634,9 +634,9 @@ static int do_cmd_activate_skill_aux() {
 
 			/* Find the skill it is related to */
 			for (i = 1; i < MAX_SKILLS; i++) {
-				if (s_info[i].action_desc && (!strcmp(buf, (char*)s_info[i].action_desc) && get_skill(i)))
+				if (s_info[i].action_desc && (!strcmp(buf, (char*)s_info[i].action_desc) && (get_skill(i) || s_info[i].action_mkey == MKEY_SCHOOL)))
 					break;
-				if ((s_info[i].action_mkey == nb + 1) && (nb != -1) && get_skill(i))
+				if ((s_info[i].action_mkey == nb + 1) && (nb != -1) && (get_skill(i) || s_info[i].action_mkey == MKEY_SCHOOL))
 					break;
 			}
 			if ((i < MAX_SKILLS)) {
@@ -932,16 +932,9 @@ void do_activate_skill(int x_idx, int item) {
 	} else if (s_info[x_idx].action_mkey == MKEY_SCHOOL) {
 		int item_obj = -1, aux = 0;
 
-		/* Ask for a spell, allow cancel */
-		if ((spell = get_school_spell("cast", &item)) == -1) {
+		if ((spell = get_force_power()) == -1) {
 			if (parse_macro && c_cfg.safe_macros) flush_now();//Term_flush();
 			return;
-		}
-
-		/* LIMIT_SPELLS - unhack */
-		if (spell >= 1000) {
-			aux = spell / 1000;
-			spell = spell % 1000;
 		}
 
 		/* Ask for a direction? */
@@ -961,7 +954,7 @@ void do_activate_skill(int x_idx, int item) {
 			item_obj = exec_lua(0, "return __pre_exec_item");
 
 		/* Send it */
-		Send_activate_skill(MKEY_SCHOOL, item, spell, dir, item_obj, aux);
+		Send_activate_skill(MKEY_SCHOOL, 0, spell, dir, item_obj, aux);
 
 		return;
 	} else if (s_info[x_idx].flags1 & SKF1_MKEY_SPELL) {
