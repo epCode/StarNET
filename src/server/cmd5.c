@@ -1735,6 +1735,13 @@ void cast_school_spell(int Ind, int book, int spell, int dir, int item, int aux)
  #endif
 #endif
 
+	/* The lightsaber is still in the air: Powers that need it have to wait. This changes nothing about
+	   shooting till kill, so that it goes on by itself as soon as the lightsaber is back. */
+	if (saber_in_air(Ind) && exec_lua(Ind, format("return needs_saber(%d)", spell))) {
+		if (!p_ptr->shooting_till_kill && !p_ptr->auto_retaliaty) saber_in_air_msg(Ind);
+		return;
+	}
+
 	if (p_ptr->shooting_till_kill) { /* we were shooting till kill last turn? */
 		p_ptr->shooting_till_kill = FALSE; /* well, gotta re-test for another success now.. */
 		if (dir == 5) p_ptr->shooty_till_kill = TRUE; /* so for now we are just ATTEMPTING to shoot till kill (assumed we have a monster for target) */

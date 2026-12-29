@@ -8714,6 +8714,10 @@ void do_cmd_throw(int Ind, int dir, int item, char bashing) {
 		msg_print(Ind, "You must take off this item first to throw it.");
 		return;
 	}
+	if (saber_in_air(Ind) && item == p_ptr->saber.slot) {
+		saber_in_air_msg(Ind);
+		return;
+	}
 
 	/* New '+' feat in 4.4.6.2 */
 	if (dir == 11) {

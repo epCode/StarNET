@@ -782,6 +782,12 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 	   Notes: There is no inscription to prevent this (eg !w or !t).
 	          'item' is actually ignored for this function. */
 	if ((alt_slots & 0x8) != 0) {
+		if (saber_in_air(Ind)) {
+			saber_in_air_msg(Ind);
+			Send_confirm(Ind, PKT_WIELD3);
+			return(-1);
+		}
+
 		/* Prevent chaos for now >_< */
 		if (p_ptr->inventory[INVEN_WIELD].tval == TV_SPECIAL || p_ptr->inventory[INVEN_ARM].tval == TV_SPECIAL) {
 			msg_print(Ind, "Cannot quick-swap special objects. Please use wear/wield and take-off commands.");
@@ -1036,6 +1042,13 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 	if ((alt_slots & 0x4) && p_ptr->inventory[slot].k_idx) {
 		object_desc(Ind, o_name, &(p_ptr->inventory[slot]), FALSE, 0);
 		msg_format(Ind, "Take off your %s first.", o_name);
+		Send_confirm(Ind, (alt_slots & 0x2) ? PKT_WIELD2 : PKT_WIELD);
+		return(-1);
+	}
+
+	/* Hands are not free as long as the lightsaber has to come back to them */
+	if (saber_in_air(Ind) && (slot == INVEN_WIELD || slot == INVEN_ARM)) {
+		saber_in_air_msg(Ind);
 		Send_confirm(Ind, (alt_slots & 0x2) ? PKT_WIELD2 : PKT_WIELD);
 		return(-1);
 	}
@@ -1540,6 +1553,12 @@ void do_cmd_takeoff(int Ind, int item, int amt) {
 		return;
 	}
 
+	if (item == p_ptr->saber.slot) {
+		saber_in_air_msg(Ind);
+		Send_confirm(Ind, PKT_TAKE_OFF); //+PKT_TAKE_OFF_AMT
+		return;
+	}
+
 	/* Get the item (in the pack) */
 	if (item >= 0) o_ptr = &(p_ptr->inventory[item]);
 	/* Get the item (on the floor) */
@@ -1613,6 +1632,11 @@ void do_cmd_drop(int Ind, int item, int quantity) {
 	object_type *o_ptr;
 	u32b f1, f2, f3, f4, f5, f6, esp;
 	cave_type **zcave = getcave(&p_ptr->wpos);
+
+	if (saber_in_air(Ind) && item == p_ptr->saber.slot) {
+		saber_in_air_msg(Ind);
+		return;
+	}
 
 	/* Access the object from the item index */
 	if (!get_inven_item(Ind, item, &o_ptr)) return;
@@ -1911,6 +1935,11 @@ bool do_cmd_destroy(int Ind, int item, int quantity) {
 	object_type *o_ptr;
 	char o_name[ONAME_LEN];
 	u32b f1, f2, f3, f4, f5, f6, esp;
+
+	if (saber_in_air(Ind) && item == p_ptr->saber.slot) {
+		saber_in_air_msg(Ind);
+		return(FALSE);
+	}
 
 	/* Get the item (in the pack, or when called by /dis or /xdis on the floor!) */
 	if (!get_inven_item(Ind, item, &o_ptr)) return(FALSE);

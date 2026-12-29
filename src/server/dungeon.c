@@ -10699,6 +10699,9 @@ void dungeon(void) {
 	/* Process spell effects */
 	process_effects();
 
+	/* Process thrown lightsabers */
+	for (i = 1; i <= NumPlayers; i++) process_saber(i);
+
 	/* Process projections' teleportation effects on monsters */
 	if (scan_do_dist) { /* Optimization: Only check all monsters when needed */
 		for (i = 0; i < m_top; i++) {

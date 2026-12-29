@@ -9145,6 +9145,10 @@ void do_cmd_melee_technique(int Ind, int technique) {
 			return;
 		}
 		if (p_ptr->energy < level_speed(&p_ptr->wpos)) return; // ?
+		if (saber_cannot_hit(Ind)) {
+			saber_in_air_msg(Ind);
+			return;
+		}
 		use_stamina(p_ptr, 5);
 		un_afk_idle(Ind);
 		break_cloaking(Ind, 0);

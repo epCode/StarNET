@@ -3487,6 +3487,8 @@ static void py_attack_player(int Ind, int y, int x, byte old) {
 			/* Fall through */
 			case 3: dual_stab = 4; break; /* becomes 0 at end of attack, disabling further dual-stabs */
 			}
+			/* One of them is a lightsaber that has been thrown: Only use the other one */
+			if (p_ptr->saber.slot == slot) slot = (slot == INVEN_WIELD ? INVEN_ARM : INVEN_WIELD);
 		}
 
 		o_ptr = &p_ptr->inventory[slot];
@@ -4793,6 +4795,8 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 			/* Fall through */
 			case 3: dual_stab = 4; break; /* becomes 0 at end of attack, disabling further dual-stabs */
 			}
+			/* One of them is a lightsaber that has been thrown: Only use the other one */
+			if (p_ptr->saber.slot == slot) slot = (slot == INVEN_WIELD ? INVEN_ARM : INVEN_WIELD);
 		}
 
 		o_ptr = &p_ptr->inventory[slot];
@@ -6608,6 +6612,17 @@ void py_attack(int Ind, int y, int x, byte old) {
 	if (p_ptr->body_monster && (r_info[p_ptr->body_monster].flags2 & RF2_NEVER_BLOW)) return;
 	if (!p_ptr->num_blow) return; //prevent div/0 in py_attack_..() routines
 
+	/* The lightsaber has been thrown and isn't back yet */
+	if (saber_cannot_hit(Ind)) {
+		/* Walking into someone has already taken a full turn, give it back */
+		if (old) {
+			disturb(Ind, 0, 0); /* stop running */
+			p_ptr->energy += level_speed(&p_ptr->wpos);
+			saber_in_air_msg(Ind);
+		}
+		return;
+	}
+
 	if (!(zcave = getcave(wpos))) return;
 	c_ptr = &zcave[y][x];
 
@@ -6671,6 +6686,10 @@ void spin_attack(int Ind) {
 	/* In case we got here by weapon activation: */
 	if (p_ptr->prace == RACE_VAMPIRE && p_ptr->body_monster == RI_VAMPIRIC_MIST) {
 		msg_print(Ind, "You cannot spin while in mist form.");
+		return;
+	}
+	if (saber_cannot_hit(Ind)) {
+		saber_in_air_msg(Ind);
 		return;
 	}
 

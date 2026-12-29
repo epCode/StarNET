@@ -2635,8 +2635,13 @@ make a book of your own.
       Level 3, energy 5. The basic form. You defend better and hit more
       often.
     Saber Throw  
-      Level 8, energy 7. Throws your lightsaber through everyone in a
-      line. It comes back to your hand.
+      Level 8, energy 7. Throws your spinning lightsaber at a target, or
+      in a direction. It flies on past the target and cuts everyone in its
+      way, until it hits a wall or reaches the end of its range (180 feet).
+      Then it curves back to you, slightly to your right if there is room,
+      and cuts everyone in its way again. The whole flight takes half a
+      second. Until it is back in your hand you can neither throw it again
+      nor fight with it.
     Form III: Soresu  
       Level 18, energy 16. Pure defense. Blaster bolts bounce off your
       blade.

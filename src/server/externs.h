@@ -2956,6 +2956,13 @@ extern int gen_world;
 extern void planet_place_monster(struct worldpos *wpos, int y, int x);
 extern void planet_add_house(struct worldpos *wpos, int y1, int x1, int y2, int x2, int side);
 
+/* saber.c */
+extern bool throw_saber(int Ind, int dir, int dam, char *attacker);
+extern bool saber_in_air(int Ind);
+extern void saber_in_air_msg(int Ind);
+extern bool saber_cannot_hit(int Ind);
+extern void process_saber(int Ind);
+
 /* coruscant.c */
 extern bool gang_peace(player_type *p_ptr, int r_idx);
 extern int gang_price(player_type *p_ptr, int st);

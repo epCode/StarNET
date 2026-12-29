@@ -7,6 +7,12 @@ function has_saber(Ind)
 	return nil
 end
 
+-- Powers that have to wait while your lightsaber is still flying (Saber Throw)
+function needs_saber(s)
+	if s == SFSHIICHO or s == SFTHROW or s == SFSORESU or s == SFATARU or s == SFDJEMSO then return 1 end
+	return 0
+end
+
 SFLIGHT = add_spell {
 	["name"] = 	"Ignite",
 	["name2"] = 	"Ignite",
@@ -66,7 +72,8 @@ SFTHROW = add_spell {
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
 			if not has_saber(Ind) then return 1 end
-			fire_beam(Ind, GF_PLASMA, args.dir, damroll(get_sthrow_dam(Ind)), " throws a lightsaber for")
+			-- The flight itself is in saber.c
+			if throw_saber(Ind, args.dir, damroll(get_sthrow_dam(Ind)), " throws a lightsaber for") == FALSE then return 1 end
 	end,
 	["info"] = 	function()
 			local x, y
@@ -75,8 +82,9 @@ SFTHROW = add_spell {
 			return "dam "..x.."d"..y
 	end,
 	["desc"] = 	{
-		"Throws your lightsaber through everyone in a line.",
-		"It comes back to your hand.",
+		"Throws your spinning lightsaber past your target, through everyone",
+		"in its way. At a wall or the end of its range it curves back to you",
+		"and cuts again. Until then you can't fight with it.",
 	}
 }
 

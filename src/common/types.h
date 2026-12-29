@@ -3220,6 +3220,32 @@ struct u32b_char_dict_t {
  * whenever anything important changes.
  */
 
+/* A lightsaber that is flying through the air after a Saber Throw, see saber.c */
+#define SABER_MAX_HITS	32
+typedef struct saber_flight saber_flight;
+struct saber_flight {
+	s16b slot;			/* Equipment slot that it belongs to. 0 = it isn't flying */
+	struct worldpos wpos;
+	s16b frame;			/* Frames since it was thrown */
+	int dam;
+	byte attr;			/* Color of the blade */
+	char attacker[80];
+	bool told;			/* Player already knows that he has to wait for it */
+
+	s16b num, pos;			/* The way out: number of grids, and how many of them it has passed */
+	s16b way_y[MAX_RANGE], way_x[MAX_RANGE];
+	s32b way_item[MAX_RANGE];	/* What was lying there when it was thrown */
+
+	bool back, retrace;		/* On the way back; exactly along the way it came */
+	s16b turn_y, turn_x;		/* Where it turned around */
+	double curve_y, curve_x;	/* The point that bends the curve */
+	double fy, fx;			/* Where it is on the curve */
+	s16b y, x;			/* The grid of that */
+	s16b shown_y, shown_x;		/* Where it is shown to the players, 0 = nowhere */
+
+	int hits, hit[SABER_MAX_HITS];	/* Who has been hit in this direction */
+};
+
 typedef struct player_type player_type;
 struct player_type {
 	int conn;			/* Connection number */
@@ -4260,6 +4286,7 @@ struct player_type {
 	bool shoot_till_kill, shooty_till_kill, shooting_till_kill; /* Shoot a target until it's dead, like a ranged 'auto-retaliator' - C. Blue */
 	int shoot_till_kill_book, shoot_till_kill_spell, shoot_till_kill_mimic; //and there's shoot_till_kill_rcraft too
 	int shoot_till_kill_wand, shoot_till_kill_rod;
+	saber_flight saber;		/* Saber Throw */
 	bool dual_mode; /* for dual-wield: TRUE = dual-mode, FALSE = main-hand-mode */
 
 	/* Runecraft Info */
