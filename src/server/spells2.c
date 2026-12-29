@@ -3695,6 +3695,8 @@ static bool item_tester_hook_armour(object_type *o_ptr) {
  *
  * Note that this function can now be used on "piles" of items, and
  * the larger the pile, the lower the chance of success.
+ *
+ * Ordinary blasters stop at BLASTER_MAX_PLUS. Only excellent ones go on.
  */
 bool enchant(int Ind, object_type *o_ptr, int n, int eflag) {
 	player_type *p_ptr = Players[Ind];
@@ -3725,7 +3727,7 @@ bool enchant(int Ind, object_type *o_ptr, int n, int eflag) {
 		if (rand_int(prob) >= 100) continue;
 
 		/* Enchant to hit, but not that easily multiple times over 9 */
-		if ((eflag & ENCH_TOHIT) && (magik(30) || !(did_tohit && o_ptr->to_h > 9))) {
+		if ((eflag & ENCH_TOHIT) && !(ordinary_blaster(o_ptr) && o_ptr->to_h >= BLASTER_MAX_PLUS) && (magik(30) || !(did_tohit && o_ptr->to_h > 9))) {
 			if (o_ptr->to_h < 0) chance = 0;
 			else if (o_ptr->to_h > 14) chance = 1000;
 			else {
@@ -3769,7 +3771,7 @@ bool enchant(int Ind, object_type *o_ptr, int n, int eflag) {
 		}
 
 		/* Enchant to damage, but not that easily multiple times over 9 */
-		if ((eflag & ENCH_TODAM) && (magik(30) || !(did_todam && o_ptr->to_d > 9))) {
+		if ((eflag & ENCH_TODAM) && !(ordinary_blaster(o_ptr) && o_ptr->to_d >= BLASTER_MAX_PLUS) && (magik(30) || !(did_todam && o_ptr->to_d > 9))) {
 			if (o_ptr->to_d < 0) chance = 0;
 			else if (o_ptr->to_d > 14) chance = 1000;
 			else {
@@ -4126,6 +4128,14 @@ bool enchant_spell_aux(int Ind, int item, int num_hit, int num_dam, int num_ac, 
 #else
 		get_item(Ind, num_ac ? ITH_ENCH_AC_NO_SHIELD : ITH_ENCH_WEAP);
 #endif
+		return(FALSE);
+	}
+
+	/* Do not waste a datachip on a blaster that cannot get any better */
+	if (ordinary_blaster(o_ptr) && !num_ac &&
+	    (!num_hit || o_ptr->to_h >= BLASTER_MAX_PLUS) && (!num_dam || o_ptr->to_d >= BLASTER_MAX_PLUS)) {
+		msg_format(Ind, "An ordinary blaster cannot be upgraded beyond +%d.", BLASTER_MAX_PLUS);
+		get_item(Ind, ITH_ENCH_WEAP);
 		return(FALSE);
 	}
 

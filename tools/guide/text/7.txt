@@ -102,8 +102,8 @@ Charisma helps, and so does a storekeeper who likes your species.
 - Holds your experience | Often nothing is drained, or less.
 - Keeps strength (and so on) | That attribute is not drained. Stasis can still do it
   sometimes.
-- Extra shots, higher multiplier | For blasters. A trap kit with extra shots fires that
-  many more.
+- Extra shots, higher multiplier | For blasters. The multiplier gets 2 higher. A trap kit
+  with extra shots fires that many more.
 - More health, more energy | 10% for each point. No more than 30% health altogether.
 - Luck | Enemies drop good things more often, and you dig up better things. More of it
   helps less and less, 40 is the most. It does nothing for crates and for datachips of
@@ -332,10 +332,14 @@ and on the skill.
   several points.
 * Services in towns make it 5 + a fifth of your level, up to +20 at level 75. For packs +15
   is the end.
+* Ordinary blasters stop at +6, no matter who works on them, and you never find a better
+  one, unless that model is built with more. Only excellent blasters, those with a name
+  like 'of Accuracy', can go on like other weapons. So look for those.
 * A pile is harder. For packs it is twenty times easier than for anything else.
 * Legendary items cannot be improved, and neither can some very good ones.
 * Bonuses below 0 are easier to repair in a store (Repair weapon, Repair armour).
-* A damage bonus on a blaster is multiplied. +5 on a x3 blaster is 15 more for each shot.
+* A damage bonus on a blaster is multiplied. +5 on a x12 blaster is 60 more for each hit.
+  But a bolt that misses does nothing: see [[Accuracy]].
 
 ## Sabotaged items
 

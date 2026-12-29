@@ -3104,7 +3104,7 @@ void calc_boni(int Ind) {
 	int old_dis_to_h, old_to_h_melee;
 	int old_dis_to_d, old_to_d_melee;
 
-	int extra_blows_tmp, extra_shots;
+	int extra_blows_tmp, extra_shots, gear_dam = 0;
 	byte never_blow = 0x0;
 	bool never_blow_ranged = FALSE;
 
@@ -4902,6 +4902,7 @@ void calc_boni(int Ind) {
 		/* Apply the boni to hit/damage */
 		p_ptr->to_h += o_ptr->to_h;
 		p_ptr->to_d += o_ptr->to_d;
+		gear_dam += o_ptr->to_d;
 
 		/* Apply the mental boni tp hit/damage, if known */
 		if (object_known_p(Ind, o_ptr)) p_ptr->dis_to_h += o_ptr->to_h;
@@ -5690,7 +5691,9 @@ void calc_boni(int Ind) {
 		if (archery != -1) {
 			/* Anyone can use a blaster: even without training you handle one as if you
 			   had trained it a bit, and that grows with your level. Training takes over
-			   as soon as it is better. */
+			   as soon as it is better.
+			   Training makes blasters faster and above all more accurate. It never adds
+			   damage: that is in the blaster itself, see gun_info[]. */
 			int sk = get_skill_scale(p_ptr, archery, 500), untrained = 0;
 
 			switch (archery) {
@@ -5702,26 +5705,20 @@ void calc_boni(int Ind) {
 			untrained = ((p_ptr->lev > 50 ? 50 : p_ptr->lev) * 10 * untrained) / 100;
 			if (sk < untrained) sk = untrained;
 
-			p_ptr->to_h_ranged += sk / 20;
-			if (archery != SKILL_BOOMERANG) {
-				p_ptr->skill_thb += sk / 10;
-			}
+			if (archery == SKILL_BOOMERANG) p_ptr->to_h_ranged += sk / 20;
+			else p_ptr->skill_thb += (sk * BLASTER_AIM_GUN_SKILL) / 500;
 
 			switch (archery) {
 			case SKILL_PISTOL:
 				p_ptr->num_fire += sk / 100;
 				csheet_boni[14].shot += sk / 100;
-				p_ptr->to_d_ranged += sk / 100;
 				break;
 			case SKILL_RIFLE:
 				p_ptr->num_fire += sk / 125;
 				csheet_boni[14].shot += sk / 125;
-				p_ptr->to_d_ranged += sk / 70;
 				break;
 			case SKILL_HEAVY:
-				if (sk >= 125) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
 				if (sk >= 250) { p_ptr->num_fire++; csheet_boni[14].shot++; }
-				if (sk >= 375) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
 				if (sk >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
 				/* These things are heavy. Training lets you carry them at a normal pace. */
 				if (o_ptr->sval != SV_GUN_BOWCASTER && o_ptr->sval != SV_P_HBOWCASTER && o_ptr->sval != SV_P_RBOWCASTER) {
@@ -5737,13 +5734,8 @@ void calc_boni(int Ind) {
 				break;
 			case SKILL_SNIPER:
 				/* One shot, but what a shot */
-				if (sk >= 150) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
-				if (sk >= 300) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
-				if (sk >= 450) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
 				if (sk >= 250) { p_ptr->num_fire++; csheet_boni[14].shot++; }
 				if (sk >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
-				p_ptr->to_h_ranged += sk / 25;
-				p_ptr->to_d_ranged += sk / 40;
 				break;
 			case SKILL_BOOMERANG:
 				if (get_skill_scale(p_ptr, archery, 500) >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
@@ -5762,27 +5754,8 @@ void calc_boni(int Ind) {
 
 				break;
 			}
-			if (archery != SKILL_BOOMERANG) {
-#if 1//pfft, too disrupting vs slingers to disable this I guess.. need to think harder of a good way :|
-/* temporarily disabled, need to talk first if we
-   really want to boost the 50.000 skill this much,
-   especially considering xbows who gain TWO xmight with this at once,
-   but also with bows/slings which get ES _and_ EM at 50,
-   rendering the power-scale of training the mastery skill
-   very non-liner with this pull-up. */
- #if 1
-//Put less emphasis on ARCHERY (which only archers can get and more into the individual skill.
-//Make other archers more viable.
-				p_ptr->xtra_might += get_skill_scale(p_ptr, archery, 1);
-				csheet_boni[14].migh += get_skill_scale(p_ptr, archery, 1);
- #else
-				p_ptr->xtra_might += (get_skill(p_ptr, SKILL_ARCHERY) / 50);
-				csheet_boni[14].migh += (get_skill(p_ptr, SKILL_ARCHERY) / 50);
- #endif
-#endif
-
-				p_ptr->to_d_ranged += get_skill_scale(p_ptr, SKILL_ARCHERY, 10);
-			}
+			/* Cuffs, gloves and other gear add a little to every bolt */
+			if (archery != SKILL_BOOMERANG) p_ptr->to_d_ranged += gear_dam / BLASTER_GEAR_DAM;
 		}
 
 		/* Add in the "bonus shots" */
@@ -6653,7 +6626,8 @@ void calc_boni(int Ind) {
 	/* Affect Skill -- combat (shooting) (Level, by Class) */
 	//p_ptr->skill_thb += (p_ptr->cp_ptr->x_thb * (((2 * get_skill(p_ptr, SKILL_ARCHERY)) + (1 * get_skill(p_ptr, SKILL_COMBAT))) / 10) / 10);
 	//p_ptr->skill_thb += (p_ptr->cp_ptr->x_thb * (get_skill(p_ptr, SKILL_ARCHERY) + get_skill(p_ptr, get_archery_skill(p_ptr)) + get_skill_scale(p_ptr, SKILL_COMBAT, 25))) / 125;
-	p_ptr->skill_thb += (40 * (get_skill(p_ptr, SKILL_ARCHERY) + get_skill(p_ptr, get_archery_skill(p_ptr)) + get_skill_scale(p_ptr, SKILL_COMBAT, 25))) / 125;
+	/* The skill for the blaster itself is already in, see "Compute extra shots" */
+	p_ptr->skill_thb += get_skill_scale(p_ptr, SKILL_ARCHERY, BLASTER_AIM_MARKSMAN) + get_skill_scale(p_ptr, SKILL_COMBAT, 25);
 
 	/* Affect Skill -- combat (throwing) (Level, by Class) */
 	//p_ptr->skill_tht += (p_ptr->cp_ptr->x_thb * (get_skill_scale(p_ptr, SKILL_COMBAT, 10) + get_skill_scale(p_ptr, SKILL_BOOMERANG, 35))) / 30;

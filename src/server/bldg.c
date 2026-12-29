@@ -1417,6 +1417,13 @@ static bool fix_item(int Ind, int istart, int iend, int ispecific, bool iac, int
 		    )
 		    && (maxenchant_eff > 15))
 			maxenchant_eff = 15; /* CAP_ITEM_BONI */
+		if (ordinary_blaster(o_ptr) && maxenchant_eff > BLASTER_MAX_PLUS) {
+			maxenchant_eff = BLASTER_MAX_PLUS;
+			if (o_ptr->to_h >= maxenchant_eff && o_ptr->to_d >= maxenchant_eff) {
+				msg_format(Ind, "An ordinary blaster cannot be upgraded beyond +%d.", BLASTER_MAX_PLUS);
+				return(FALSE);
+			}
+		}
 
 		if (iac) {
 			if (!is_armour(o_ptr->tval)) continue;

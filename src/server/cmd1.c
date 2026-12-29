@@ -152,7 +152,8 @@ bool test_hit_melee(int chance, int ac, int vis) {
 /*
  * Critical hits (from objects thrown by player)
  * Factor in item weight, total plusses, and player level.
- * shot: TRUE for actual shooting, FALSE for throwing (boomerangs and items from inventory): It applies 'Archery' skill.
+ * shot: TRUE for actual shooting, FALSE for throwing (boomerangs and items from inventory).
+ * Training makes blasters more accurate, but has no part in their damage or their critical hits.
  */
 s16b critical_shot(int Ind, int weight, int plus, int dam, int o_crit, bool precision, bool shot) {
 	player_type *p_ptr = NULL;
@@ -164,7 +165,7 @@ s16b critical_shot(int Ind, int weight, int plus, int dam, int o_crit, bool prec
 	/* Extract "shot" power */
 	if (Ind > 0) {
 		p_ptr = Players[Ind];
-		i = weight + (p_ptr->to_h + p_ptr->to_h_ranged + plus) * 5 + (shot ? get_skill_scale(p_ptr, SKILL_ARCHERY, 150) : 0);
+		i = weight + (p_ptr->to_h + p_ptr->to_h_ranged + plus) * 5;
 		i += 50 * BOOST_CRIT(p_ptr->xtra_crit + o_crit); //0..2350; 10->1010, 20->1650, 35->2100, 50->2350
 	}
 	else i = weight + plus * 5;
@@ -172,7 +173,7 @@ s16b critical_shot(int Ind, int weight, int plus, int dam, int o_crit, bool prec
 	/* Critical hit */
 	if (precision || randint(3500) <= i) {
 		k = weight + randint(700);
-		if (Ind > 0) k += (shot ? get_skill_scale(p_ptr, SKILL_ARCHERY, 100) : 0) + randint(600 - (12000 / (BOOST_CRIT(p_ptr->xtra_crit + o_crit) + 20)));
+		if (Ind > 0) k += randint(600 - (12000 / (BOOST_CRIT(p_ptr->xtra_crit + o_crit) + 20)));
 
 		if (precision) {
 			if (k < 650) k = 650;

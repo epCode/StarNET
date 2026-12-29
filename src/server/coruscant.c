@@ -635,13 +635,15 @@ static void upgrade(int Ind, int item) {
 	metal = find_junk(p_ptr, armor ? SV_P_BESKARINGOT : SV_P_CORTOSISPLATE);
 	if (metal < 0) { text(Ind, 5, TERM_WHITE, armor ? "\"For armor I need a Beskar Ingot.\"" : "\"For a weapon I need a Cortosis Plate.\""); return; }
 	if (p_ptr->au < 50000) { text(Ind, 5, TERM_WHITE, "\"My work costs 50000 credits.\""); return; }
-	limit = armor ? 45 : 40;
-	now = armor ? o_ptr->to_a : o_ptr->to_d;
+	limit = armor ? 45 : (ordinary_blaster(o_ptr) ? BLASTER_MAX_PLUS : 40);
+	now = armor ? o_ptr->to_a : (ordinary_blaster(o_ptr) ? MIN(o_ptr->to_d, o_ptr->to_h) : o_ptr->to_d);
+	if (now >= limit && ordinary_blaster(o_ptr)) { text(Ind, 5, TERM_WHITE, "\"That is an ordinary blaster. Nobody can make it better than +6. Bring me an excellent one.\""); return; }
 	if (now >= limit) { text(Ind, 5, TERM_WHITE, "\"It cannot get any better than this.\""); return; }
 	if (armor) o_ptr->to_a = MIN(limit, now + 5);
 	else {
-		o_ptr->to_d = MIN(limit, now + 4);
-		o_ptr->to_h = MIN(limit, o_ptr->to_h + 4);
+		/* Never make anything worse that is already better than the limit */
+		o_ptr->to_d = MAX(o_ptr->to_d, MIN(limit, o_ptr->to_d + 4));
+		o_ptr->to_h = MAX(o_ptr->to_h, MIN(limit, o_ptr->to_h + 4));
 	}
 	o_ptr->ident |= ID_KNOWN;
 	p_ptr->au -= 50000;

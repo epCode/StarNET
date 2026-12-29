@@ -3713,8 +3713,14 @@ void display_player(int hist) {
 			c_put_str(likert_color, desc, y_row3, 15);
 
 			put_str("Blasters    :", y_row3 + 1, 1);
-			desc = likert(p_ptr->skill_thb, 120, 0);
-			c_put_str(likert_color, desc, y_row3 + 1, 15);
+			/* With a blaster in your hands the server sends the chance to hit in percent */
+			if (inventory[INVEN_BOW].tval == TV_BOW)
+				c_put_str(p_ptr->skill_thb >= 60 ? TERM_L_GREEN : (p_ptr->skill_thb >= 30 ? TERM_YELLOW : TERM_L_RED),
+				    format("%d%% at %dft", p_ptr->skill_thb, BLASTER_SHEET_DIST * 10), y_row3 + 1, 15);
+			else {
+				desc = likert(p_ptr->skill_thb, 120, 0);
+				c_put_str(likert_color, desc, y_row3 + 1, 15);
+			}
 
 			put_str("Saving Throw:", y_row3 + 2, 1);
 			desc = likert(p_ptr->skill_sav, 52, 95);	/*was 6.0 before x10 increase */

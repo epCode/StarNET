@@ -45,8 +45,8 @@ storekeeper.
 * Research item is an *Analysis*. Identify possessions tells you what everything is that you
   carry, but not the hidden powers.
 * Bacta treatment heals you. Restoration brings back attributes and experience.
-* Upgrade makes one thing that you wear better, up to 5 + a fifth of your level. See
-  [[Improving weapons and armour]].
+* Upgrade makes one thing that you wear better, up to 5 + a fifth of your level. An
+  ordinary blaster stops at +6. See [[Improving weapons and armour]].
 * Repair brings a damaged bonus back to 0. Cheaper than chips.
 * Undo mutation turns you back into yourself.
 * Cure wasting sickness: see [[Wasting sickness]].

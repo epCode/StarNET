@@ -3120,7 +3120,7 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 		power = get_shooter_mult(o_ptr);
 
 		/* Apply the "Extra Might" flag */
-		if (f3 & TR3_XTRA_MIGHT) power++;
+		if (f3 & TR3_XTRA_MIGHT) power += BLASTER_VOLT_BONUS;
 
 		/* Append a special "damage" string */
 		if (!(mode & 8)) t = object_desc_chr(t, ' ');
@@ -4320,7 +4320,7 @@ static void display_weapon_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f
 /*
  * Compute the expected damage value of a ranged critical hit,
  * given base damage and some other relevant parameters.
- * Bonus is equal to ammo weight + 2 * archery skill.
+ * Bonus is equal to ammo weight.
  * Crit die size follows a formula that has doubly diminishing returns with xtra_crit:
  * 600 - (12000 / (BOOST_CRIT(p_ptr->xtra_crit) + 20))
  * See also cmd1's critical_shot and cmd2's do_cmd_fire for more information.
@@ -4477,13 +4477,12 @@ static void output_ammo_dam(int Ind, FILE *fff, object_type *o_ptr, int mult, in
 	player_type *p_ptr = Players[Ind];
 	int dam;
 	object_type *b_ptr = &p_ptr->inventory[INVEN_BOW];
-	int tmul = get_shooter_mult(b_ptr) + p_ptr->xtra_might;
+	int tmul = get_shooter_mult(b_ptr) + p_ptr->xtra_might * BLASTER_VOLT_BONUS;
 
 	int critical_chance = o_ptr->weight + // Chance out of 3500.
 		5 * (p_ptr->to_h + p_ptr->to_h_ranged + o_ptr->to_h) +
-		get_skill_scale(p_ptr, SKILL_ARCHERY, 150) +
 		50 * BOOST_CRIT(p_ptr->xtra_crit);
-	int crit_flat_bonus = o_ptr->weight + get_skill_scale(p_ptr, SKILL_ARCHERY, 100);
+	int crit_flat_bonus = o_ptr->weight;
 	int crit_die_size = 600 - (12000 / (BOOST_CRIT(p_ptr->xtra_crit) + 20));
 	long critical_damage;
 
@@ -4492,8 +4491,8 @@ static void output_ammo_dam(int Ind, FILE *fff, object_type *o_ptr, int mult, in
 	dam /= FACTOR_MULT;
 	dam += (bonus / 2) * 10;
 	dam += (o_ptr->to_d + b_ptr->to_d) * 10;
-	dam += (p_ptr->to_d_ranged) * 10;
 	dam *= tmul;
+	dam += (p_ptr->to_d_ranged) * 10;
 
 #ifdef DEFENSIVE_STANCE_FIXED_RANGED_REDUCTION
 	if (p_ptr->combat_stance == 1) dam /= 2;
@@ -4517,8 +4516,8 @@ static void output_ammo_dam(int Ind, FILE *fff, object_type *o_ptr, int mult, in
 		dam /= FACTOR_MULT;
 		dam += (bonus2 / 2) * 10;
 		dam += (o_ptr->to_d + b_ptr->to_d) * 10;
-		dam += (p_ptr->to_d_ranged) * 10;
 		dam *= tmul;
+		dam += (p_ptr->to_d_ranged) * 10;
 
 #ifdef DEFENSIVE_STANCE_FIXED_RANGED_REDUCTION
 		if (p_ptr->combat_stance == 1) dam /= 2;
@@ -4590,7 +4589,7 @@ static void display_ammo_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f1,
 	/* combine slay flags of ammo and bow */
 	f1 |= bow_f1;
 
-	fprintf(fff, "\n\377sUsing it with your current shooter you would do an average damage per shot of:\n");
+	fprintf(fff, "\n\377sUsing it with your current blaster each hit would do an average damage of:\n");
 	if (f1 & TR1_SLAY_ANIMAL) output_ammo_dam(Ind, fff, o_ptr, FACTOR_HURT, 0, FLAT_HURT_BONUS, 0, "animals", NULL);
 	if (f1 & TR1_SLAY_EVIL) output_ammo_dam(Ind, fff, o_ptr, FACTOR_HURT, 0, FLAT_HURT_BONUS, 0, "evil creatures", NULL);
 	if (f1 & TR1_SLAY_ORC) output_ammo_dam(Ind, fff, o_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "Tuskens", NULL);
@@ -4636,6 +4635,24 @@ static void display_ammo_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f1,
 	suppress_boni = FALSE;
 }
 
+/* Accuracy is what matters most about a blaster, so show it: the chance to hit an
+   average enemy of the player's level from different distances */
+static void display_shooter_accuracy(int Ind, FILE *fff) {
+	player_type *p_ptr = Players[Ind];
+	object_type *b_ptr = &p_ptr->inventory[INVEN_BOW];
+	int i, aim = blaster_aim(p_ptr, b_ptr, &p_ptr->inventory[INVEN_AMMO]), range = blaster_range(p_ptr, b_ptr);
+	static const int dist[] = {1, 3, 6, 10, 14, 18, 0};
+
+	fprintf(fff, "\377sYour chance to hit an enemy of your level, by squares of distance:\n   ");
+	for (i = 0; dist[i] && dist[i] <= range; i++) {
+		int chance = blaster_hit_chance(b_ptr, aim, dist[i], blaster_typical_ac(p_ptr->lev), TRUE, FALSE);
+
+		fprintf(fff, "%s%d: \377%c%d%%\377s", i ? ", " : " ", dist[i],
+		    chance >= 60 ? 'G' : (chance >= 30 ? 'y' : 'o'), chance);
+	}
+	fprintf(fff, "\n");
+}
+
 /* Note: We assume that we're only called if o_ptr->tval is TV_BOW */
 static void display_shooter_damage(int Ind, object_type *o_ptr, FILE *fff, u32b f1, u32b ammo_f1) {
 	player_type *p_ptr = Players[Ind];
@@ -4671,7 +4688,8 @@ static void display_shooter_damage(int Ind, object_type *o_ptr, FILE *fff, u32b 
 
 	fprintf(fff, "\n\377sWith your training you would fire %d x %d.%d = \377G%d.%d\377s shots per turn.\n", p_ptr->num_fire,
 	    get_gun(o_ptr)->rate / 10, get_gun(o_ptr)->rate % 10, p_ptr->shots10 / 10, p_ptr->shots10 % 10);
-	fprintf(fff, "\377sWith your power pack each shot would do an average damage of:\n");
+	display_shooter_accuracy(Ind, fff);
+	fprintf(fff, "\377sWith your power pack each hit would do an average damage of:\n");
 	if (f1 & TR1_SLAY_ANIMAL) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_HURT, 0, FLAT_HURT_BONUS, 0, "animals", NULL);
 	if (f1 & TR1_SLAY_EVIL) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_HURT, 0, FLAT_HURT_BONUS, 0, "evil creatures", NULL);
 	if (f1 & TR1_SLAY_ORC) output_ammo_dam(Ind, fff, oa_ptr, FACTOR_SLAY, 0, FLAT_SLAY_BONUS, 0, "Tuskens", NULL);

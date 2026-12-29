@@ -10545,13 +10545,10 @@ int Send_skills(int Ind) {
 	/* Bows/Throw skill - separate into bows for TV_BOW and boomerangs for TV_BOOMERANG */
 	o_ptr = &p_ptr->inventory[INVEN_BOW];
 	if (o_ptr->tval == TV_BOW) {
-		tmp = p_ptr->to_h + p_ptr->to_h_ranged + o_ptr->to_h;
-		tmp = p_ptr->skill_thb + tmp * BTH_PLUS_ADJ;
-
+		/* With a blaster this is the real chance to hit somebody of your level, in percent */
 		o2_ptr = &p_ptr->inventory[INVEN_AMMO];
-#if 1 /* Add ammo +hit to this? */
-		if (o2_ptr->k_idx && o2_ptr->tval == TV_SHOT) tmp += o2_ptr->to_h;
-#endif
+		tmp = blaster_hit_chance(o_ptr, blaster_aim(p_ptr, o_ptr, o2_ptr->tval == TV_SHOT ? o2_ptr : NULL),
+		    BLASTER_SHEET_DIST, blaster_typical_ac(p_ptr->lev), TRUE, FALSE);
 	} else if (o_ptr->tval == TV_BOOMERANG) {
 		tmp = p_ptr->to_h + p_ptr->to_h_ranged + o_ptr->to_h;
 		tmp = p_ptr->skill_tht + tmp * BTH_PLUS_ADJ;

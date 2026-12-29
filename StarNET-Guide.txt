@@ -69,22 +69,23 @@ Contents
     (6.8) One hand, both hands
     (6.9) Two weapons
     (6.10) Shooting: range and damage
-    (6.11) Fire until it drops
-    (6.12) Fighting by itself
-    (6.13) Very fast characters
-    (6.14) Throwing things
-    (6.15) Brands and special damage
-    (6.16) Unarmed Combat in detail
-    (6.17) Weight
-    (6.18) Critical hits
-    (6.19) How enemies miss you
-    (6.20) Shield fields and burning armour
-    (6.21) Resistances
-    (6.22) Kinds of damage
-    (6.23) Life-draining weapons
-    (6.24) Cloaking and invisibility
-    (6.25) Phasing
-    (6.26) Heroism, fury and rage
+    (6.11) Accuracy
+    (6.12) Fire until it drops
+    (6.13) Fighting by itself
+    (6.14) Very fast characters
+    (6.15) Throwing things
+    (6.16) Brands and special damage
+    (6.17) Unarmed Combat in detail
+    (6.18) Weight
+    (6.19) Critical hits
+    (6.20) How enemies miss you
+    (6.21) Shield fields and burning armour
+    (6.22) Resistances
+    (6.23) Kinds of damage
+    (6.24) Life-draining weapons
+    (6.25) Cloaking and invisibility
+    (6.26) Phasing
+    (6.27) Heroism, fury and rage
 (7) Items
     (7.1) Owner, level and price
     (7.2) Bags
@@ -325,7 +326,7 @@ WALKING
   s          s            search the squares around you for traps and doors
   S          #            search all the time. You are slower. Traps are shown
                           on top of the items that lie on them.
-  V          V            cloak or uncloak, see 6.24
+  V          V            cloak or uncloak, see 6.25
   R          R            rest: health, energy and stamina come back faster.
                           Not while something still hurts you, like poison.
   _          _            drink from a water tap, or see what lies under your
@@ -495,9 +496,9 @@ YOUR CHARACTER
   /know                              the same as the key ~
   /ar [t]+                           hit enemies next to you by yourself. With
                                      t only in towns. /ar - switches it off,
-                                     see 6.12.
+                                     see 6.13.
   /ftkon /ftkoff                     keep firing at a target until it is dead,
-                                     see 6.11
+                                     see 6.12
   /undos                             take back the skill points of this level,
                                      once per level, as long as you have not
                                      entered a dungeon since
@@ -653,7 +654,7 @@ what macros need. If two items have the same note, the upper one is used. With
 
   @x0       for the key X, which swaps two items
   @R        for /rec, see 0.12
-  @O        for 6.12
+  @O        for 6.13
   @S        the price in 8.9
   @I<text>  on a recharging chip: always use it on the gadget with this text in
             its name
@@ -981,7 +982,7 @@ THE COLOR OF THE FLOOR
 THE LINE FOR BURDENS
 
 If one of these signs appears, something is too heavy or in the way. How much
-you can carry is in 6.17.
+you can carry is in 6.18.
 
   ( brown      your armour is too heavy. You hit less often and are louder.
   ( blue       your armour is too heavy for dodging, sneaking or two weapons
@@ -1320,7 +1321,7 @@ THE HENCHMEN
 
   * An ordinary weapon does nothing to them, and it falls apart when it hits.
     You need a weapon that is good against villains or against droids (see
-    6.15). Legendary weapons last: only one hit in a thousand breaks them.
+    6.16). Legendary weapons last: only one hit in a thousand breaks them.
   * The damage from your cuffs, gloves, strength and skills still counts, even
     when the weapon itself does nothing.
   * Unarmed Combat works, but you need something with you that is good against
@@ -1649,11 +1650,11 @@ several characters. Nothing expires, even if you do not play for years.
     animal you cannot hold a weapon.
 
 - Gunslinger
-    Nobody does more damage with a blaster than a Gunslinger. They start
-    with pistols and can master rifles and heavy blasters too, fire faster
-    than anyone else and learn trick shots. They make their own power
-    packs out of rubble and bones. They are poor fighters up close.
-    Dexterity is what they need, and light armour keeps their hands free.
+    Nobody hits better with a blaster than a Gunslinger. They start with
+    pistols and can master rifles and heavy blasters too, fire faster than
+    anyone else and learn trick shots. They make their own power packs out
+    of rubble and bones. They are poor fighters up close. Dexterity is
+    what they need, and light armour keeps their hands free.
 
 - Jedi Temple Guard
     Jedi Temple Guards wear armour, carry a saber pike and stand in front
@@ -1878,22 +1879,25 @@ than a Soldier. Some skills raise related skills a little.
     blunt.
 
 .Marksmanship
-    Improves every kind of blaster and teaches special shots. At 10+
-    Gunslingers and Smugglers can make power packs from bones and rubble.
+    Makes you more accurate with every kind of blaster and teaches special
+    shots. At 10+ Gunslingers and Smugglers can make power packs from bones
+    and rubble.
 
 .Blaster Pistols
-    Faster and more accurate with pistols. Shots can bounce to more
+    More accurate and faster with pistols. Shots can bounce to more
     enemies.
 
 .Blaster Rifles
-    Faster and more accurate with blaster rifles and carbines.
+    More accurate and faster with blaster rifles and carbines.
 
 .Heavy Blasters
-    Harder hits with heavy repeaters, and their weight slows you less.
+    More accurate and faster with heavy repeaters. Their weight slows you
+    less.
 
 .Sniper Rifles
-    Huge single shots, especially against enemies who have not noticed
-    you. Hard to use against anything standing right next to you.
+    More accurate and faster with sniper rifles, which do huge damage,
+    above all to enemies who have not noticed you. Hard to use against
+    anything standing right next to you.
 
 .Backstabbing
     Extra damage against sleeping and fleeing enemies. Needs a blade or
@@ -2143,7 +2147,7 @@ FIGHTING SKILLS
 - Combat
     More armour without trouble: 0.6 lb per point before you get slow and
     clumsy, 0.3 lb before you lose energy, 0.25 lb before you lose the tricks
-    of a Smuggler (see 6.17). You hit more often and get disarmed less. Fear,
+    of a Smuggler (see 6.18). You hit more often and get disarmed less. Fear,
     stun and confusion do not last as long on you, and last longer on others.
     With 1 point or more you can press m to see your chance to parry and block.
     You judge weapons and armour better, see 7.3.
@@ -2161,7 +2165,7 @@ FIGHTING SKILLS
     much as +1 critical hits on a cuff.
 
 - Unarmed Combat
-    See 6.16.
+    See 6.17.
 
 - Interception
     You stop enemies next to you from shooting, using powers, or running away.
@@ -2171,31 +2175,35 @@ FIGHTING SKILLS
     m to see your chance.
 
 - Marksmanship
-    1 more damage for 5 points with every blaster, more critical hits, and the
-    4.6.
+    You hit more often with every blaster: 1 point is worth as much as +1 to
+    hit. It also teaches you tricks, see 4.6. It does not add damage.
 
 - Blaster Pistols
-    One more shot at 10, 20, 30, 40 and 50. 1 more damage for each 10. Bolts
-    can bounce to other enemies. From 15 on they bounce towards enemies, from
-    25 on they leave sleeping ones alone. The note !R on the blaster stops the
-    bouncing.
+    1 point is worth +1.5 to hit with pistols. One more shot at 10, 20, 30, 40
+    and 50. Bolts can bounce to other enemies. From 15 on they bounce towards
+    enemies, from 25 on they leave sleeping ones alone. The note !R on the
+    blaster stops the bouncing.
 
 - Blaster Rifles
-    One more shot at 12.5, 25, 37.5 and 50. 1 more damage for each 7.
+    1 point is worth +1.5 to hit with rifles. One more shot at 12.5, 25, 37.5
+    and 50.
 
 - Heavy Blasters
-    A higher multiplier at 12.5 and 37.5, one more shot at 25 and 50. The
-    weight slows you by 4 at first and by nothing from 40 on.
+    1 point is worth +1.5 to hit with heavy blasters. One more shot at 25 and
+    50. The weight slows you by 4 at first and by nothing from 40 on.
 
 - Sniper Rifles
-    A bolt into somebody who sleeps does half as much more, and up to three
-    times the damage at 50. Next to an enemy your damage is halved.
+    1 point is worth +1.5 to hit with sniper rifles. One more shot at 25 and
+    50. A bolt into somebody who sleeps does twice the damage. Next to an enemy
+    your damage is halved.
 
 - Throwing Discs
     One more throw at 17, 34 and 50, and more damage. The disc comes back more
     often. Discs can bounce, and enemies who reflect shots cannot reflect them.
 
-The rate of fire of your blaster multiplies your shots, see 'Blasters'.
+No skill makes a bolt stronger. The damage is in the blaster, and training
+makes you hit with it: see 6.11. The rate of fire of your blaster multiplies
+your shots, see 'Blasters'.
 
 SNEAKY SKILLS
 
@@ -2272,8 +2280,9 @@ FIGHTING: how often you hit in close combat, and how hard it is to disarm you.
 
 BLASTERS/THROW
 
-BLASTERS/THROW: how often you hit with a blaster, or with things that you
-throw.
+BLASTERS/THROW: with a blaster in your hands you see your chance to hit an
+enemy of your level who is 6 squares (60 feet) away. See 6.11. Without a
+blaster it is a word, and tells how often you hit with things that you throw.
 
 SAVING THROW
 
@@ -2356,7 +2365,7 @@ faster with constitution and Health.
     Spin
       5 ST. Hits everybody around you and can stun them.
     Berserk
-      10 ST. Battle rage, see 6.26.
+      10 ST. Battle rage, see 6.27.
     Shadow Run
       10 ST. Only for a Crime Lord. You are very fast, hard to hit and cannot
       be stopped, until you do something that needs a steady hand.
@@ -2403,8 +2412,9 @@ Marksmanship teaches you these. They are on the m key.
       From Marksmanship 4 on. 2 ST. Your next shot burns. It lights up the
       place where it lands, or burns the enemy. Costs a fuel canister.
     Precision Shot
-      From 8 on. 7 ST. You aim for a turn. The next shot does much more damage,
-      most of all to somebody who runs away.
+      From 8 on. 7 ST. You aim for a turn. The next shot always hits whoever
+      you can see, from any distance, and does much more damage, most of all to
+      somebody who runs away.
     Craft Power Packs
       From 10 on. Only Smugglers and Gunslingers. Makes power packs out of
       bones or rubble. From 20 on they can be special ones.
@@ -2775,7 +2785,7 @@ depends on your class, your level, the skill The Force, and an attribute, see
 
 THINGS THAT TAKE ENERGY AWAY
 
-  * Armour that is too heavy, see 6.17.
+  * Armour that is too heavy, see 6.18.
   * Gloves, for those who really use the Force, unless the gloves give free
     movement, dexterity or energy.
   * Items that drain energy, and enemies who can do it from close by or from
@@ -2812,96 +2822,107 @@ and burning ground. Use them first, then throw in the direct ones. Both count.
 -------------------------------------------------------------------------------
 
 A blaster needs a power pack. Both are worn ('w'). Fire with 'f'. Everybody
-can use a blaster; the skills Marksmanship and Blaster Pistols, Blaster
-Rifles, Heavy Blasters or Sniper Rifles make the difference. The weapon
-multiplies the damage of the pack, and big weapons drain more charges per
-shot. Heavy and sniper blasters are hard to handle if you have no skill in
-them.
+can use a blaster, and every blaster hurts, no matter who fires it. But
+hitting something is hard, and gets harder with every square between you and
+the enemy. The skills Marksmanship and Blaster Pistols, Blaster Rifles, Heavy
+Blasters or Sniper Rifles make you hit, and so does every +1 to hit. That is
+what to look for first. A fast blaster is great, too, but only for somebody
+who hits.
+
+The blaster multiplies the damage of the pack, and big weapons drain more
+charges per shot. Heavy and sniper blasters are hard to handle if you have no
+skill in them.
+
+An ordinary blaster can be upgraded to +6 and no further. Only excellent ones,
+those with a name like 'of Accuracy', can get better than that.
 
 The table shows the dungeon level where a blaster starts to show up, the
 damage multiplier, hit and damage bonus, the charges for one shot, and the
 rate of fire. The rate of fire multiplies the shots per turn that you have
-from training: 3 shots per turn with a x1.5 gun make 4.5. Press 'I' to inspect
-a blaster and see what you would get with it.
+from training: 3 shots per turn with a x1.5 gun make 4.5. Handling is how hard
+it is to aim at all, spread is how much accuracy each square of distance
+costs. With both, less is better. 'Accuracy' further down in this chapter
+tells you more. Press 'I' to inspect a blaster and see how often you would hit
+with it.
 
   Pistols
-                                       level  mult    hit    dam  drain  rate
-    DL-18 Blaster Pistol                   0    x2     +0     +1      1  x1.0
-    RG-4D Blaster Pistol                   3    x2     +1     +2      1  x1.1
-    DH-17 Blaster Pistol                   6    x2     +3     +3      1  x1.2
-    SE-14C Blaster Pistol                 10    x2     -2     +1      1  x1.5
-    S-5 Blaster Pistol                    12    x2     +4     +5      1  x1.0
-    Defender Pistol                       14    x2     +8     +4      1  x1.5
-    DT-12 Heavy Pistol                    16    x3     +1     +3      2  x0.9
-    Blurrg-1120 Pistol                    24    x3     +3     +5      2  x1.3
-    DC-17 Hand Blaster                    28    x2     +5     +6      1  x1.6
-    SE-44 Pistol                          30    x3     +5     +5      2  x1.1
-    X-8 Night Sniper                      32    x3    +12     +6      2  x1.2
-    Glie-44 Pistol                        34    x3     +8     +7      2  x1.2
-    A180 Pistol                           36    x3     +5     +8      2  x1.2
-    SE-44C Pistol                         38    x3     +3     +5      2  x1.5
-    K-16 Bryar Pistol                     42    x4     +0     +8      3  x0.9
-    DT-29 Heavy Pistol                    45    x4     +4     +8      3  x1.0
-    DL-44 Heavy Pistol                    50    x4     +5    +13      3  x0.9
-    LL-30 Blaster Pistol                  94    x4    +18    +18      3  x1.3
-    WESTAR-35 Blaster Pistol              98    x4    +20    +16      3  x1.5
+                               level mult hit dam drain  rate handl spread
+    DL-18 Blaster Pistol           0   x8  +0  +1     1  x1.0    10     30
+    RG-4D Blaster Pistol           3   x8  +1  +2     1  x1.1    10     32
+    DH-17 Blaster Pistol           6   x8  +3  +3     1  x1.2    10     33
+    SE-14C Blaster Pistol         10   x8  -2  +1     1  x1.5    10     38
+    S-5 Blaster Pistol            12   x8  +4  +5     1  x1.0    10     30
+    Defender Pistol               14   x8  +8  +4     1  x1.5    10     38
+    DT-12 Heavy Pistol            16  x12  +1  +3     2  x0.9    10     28
+    Blurrg-1120 Pistol            24  x12  +3  +5     2  x1.3    10     34
+    DC-17 Hand Blaster            28   x8  +5  +6     1  x1.6    10     39
+    SE-44 Pistol                  30  x12  +5  +5     2  x1.1    10     32
+    X-8 Night Sniper              32  x12 +12  +6     2  x1.2    10     22
+    Glie-44 Pistol                34  x12  +8  +7     2  x1.2    10     33
+    A180 Pistol                   36  x12  +5  +8     2  x1.2    10     33
+    SE-44C Pistol                 38  x12  +3  +5     2  x1.5    10     38
+    K-16 Bryar Pistol             42  x16  +0  +8     3  x0.9    10     28
+    DT-29 Heavy Pistol            45  x16  +4  +8     3  x1.0    10     30
+    DL-44 Heavy Pistol            50  x16  +5 +13     3  x0.9    10     28
+    LL-30 Blaster Pistol          94  x16 +18 +18     3  x1.3    10     34
+    WESTAR-35 Blaster Pistol      98  x16 +20 +16     3  x1.5    10     38
 
   Rifles
-                                       level  mult    hit    dam  drain  rate
-    E-5 Blaster Rifle                      4    x3     -3     +1      1  x1.1
-    A280C Blaster Rifle                   10    x3     +2     +3      2  x1.2
-    E-11 Blaster Rifle                    12    x3     +1     +4      2  x1.0
-    EE-4 Carbine                          16    x2     +0     +4      1  x1.4
-    CR-2 Carbine                          22    x2     -3     +3      1  x1.7
-    DC-15 Blaster Rifle                   24    x3     +5     +6      2  x0.9
-    A280 Blaster Rifle                    26    x3     +7     +6      2  x1.3
-    EL-16 Blaster Rifle                   30    x3     +5     +8      2  x0.9
-    E-11D Carbine                         32    x4     +0     +8      3  x1.0
-    F-11D Blaster Rifle                   34    x4     +3     +7      3  x1.2
-    EE-3 Carbine                          38    x3     +8     +8      2  x1.5
-    ST-W48 Blaster Rifle                  40    x4     +2     +9      3  x1.1
-    DC-15A Blaster Rifle                  44    x4     +8    +10      3  x1.1
-    EL-16HFE Blaster Rifle                50    x5     +6    +11      4  x0.9
-    A300 Blaster Rifle                    90    x5    +14    +20      4  x1.3
+                               level mult hit dam drain  rate handl spread
+    E-5 Blaster Rifle              4  x12  -3  +1     1  x1.1    30     21
+    A280C Blaster Rifle           10  x12  +2  +3     2  x1.2    30     22
+    E-11 Blaster Rifle            12  x12  +1  +4     2  x1.0    30     20
+    EE-4 Carbine                  16   x8  +0  +4     1  x1.4    30     24
+    CR-2 Carbine                  22   x8  -3  +3     1  x1.7    30     27
+    DC-15 Blaster Rifle           24  x12  +5  +6     2  x0.9    30     19
+    A280 Blaster Rifle            26  x12  +7  +6     2  x1.3    30     23
+    EL-16 Blaster Rifle           30  x12  +5  +8     2  x0.9    30     19
+    E-11D Carbine                 32  x16  +0  +8     3  x1.0    30     20
+    F-11D Blaster Rifle           34  x16  +3  +7     3  x1.2    30     22
+    EE-3 Carbine                  38  x12  +8  +8     2  x1.5    30     25
+    ST-W48 Blaster Rifle          40  x16  +2  +9     3  x1.1    30     21
+    DC-15A Blaster Rifle          44  x16  +8 +10     3  x1.1    30     17
+    EL-16HFE Blaster Rifle        50  x20  +6 +11     4  x0.9    30     15
+    A300 Blaster Rifle            90  x20 +14 +20     4  x1.3    30     23
 
   Heavy blasters
-                                       level  mult    hit    dam  drain  rate
-    RT-97C Heavy Blaster                  18    x3     -4     +5      2  x1.4
-    T-21 Heavy Blaster                    20    x4     -5     +6      3  x0.9
-    DLT-19 Heavy Blaster                  26    x3     -4     +7      2  x1.5
-    E-5C Heavy Blaster                    30    x3     -8     +5      2  x1.8
-    M-45 Repeating Blaster                34    x4     -3     +8      3  x1.1
-    T-21B Heavy Blaster                   38    x5     +2     +9      4  x0.9
-    DC-15LE Repeating Blaster             42    x4     +0     +9      3  x1.5
-    FWMB-10 Repeating Blaster             46    x4     -4     +8      3  x1.7
-    TL-50 Heavy Repeater                  52    x5     -5    +10      4  x1.4
-    FWMB-10K Repeating Blaster            58    x5     +0    +11      4  x1.6
-    Z-6 Rotary Blaster Cannon            100    x4     +8    +18      3  x2.0
+                               level mult hit dam drain  rate handl spread
+    RT-97C Heavy Blaster          18  x12  -4  +5     2  x1.4    40     31
+    T-21 Heavy Blaster            20  x16  -5  +6     3  x0.9    40     25
+    DLT-19 Heavy Blaster          26  x12  -4  +7     2  x1.5    40     32
+    E-5C Heavy Blaster            30  x12  -8  +5     2  x1.8    40     36
+    M-45 Repeating Blaster        34  x16  -3  +8     3  x1.1    40     27
+    T-21B Heavy Blaster           38  x20  +2  +9     4  x0.9    40     21
+    DC-15LE Repeating Blaster     42  x16  +0  +9     3  x1.5    40     32
+    FWMB-10 Repeating Blaster     46  x16  -4  +8     3  x1.7    40     35
+    TL-50 Heavy Repeater          52  x20  -5 +10     4  x1.4    40     31
+    FWMB-10K Repeating Blaster    58  x20  +0 +11     4  x1.6    40     34
+    Z-6 Rotary Blaster Cannon    100  x16  +8 +18     3  x2.0    40     39
 
   Sniper rifles
-                                       level  mult    hit    dam  drain  rate
-    Cycler Rifle                           1    x4     +5     +3      3  x0.8
-    Valken-38X Sniper Rifle               14    x5    +10     +6      4  x1.0
-    DLT-20A Sniper Rifle                  20    x5     +8     +9      4  x1.0
-    E-5S Sniper Rifle                     22    x5    +12     +9      4  x1.1
-    Relby-V10 Sniper Rifle                28    x6    +10    +10      5  x0.9
-    A280-CFE Sniper Rifle                 34    x6    +13    +11      5  x1.2
-    DLT-19X Sniper Rifle                  40    x7    +10    +12      6  x1.0
-    IQA-11 Sniper Rifle                   44    x7    +14    +12      6  x1.0
-    DLT-19D Sniper Rifle                  50    x8    +12    +14      7  x1.0
-    NT-242 Sniper Rifle                   58    x9    +15    +17      8  x0.8
-    E-11s Sniper Rifle                    92    x8    +22    +22      7  x1.1
+                               level mult hit dam drain  rate handl spread
+    Cycler Rifle                   1  x16  +5  +3     3  x0.8    80      7
+    Valken-38X Sniper Rifle       14  x20 +10  +6     4  x1.0    80      8
+    DLT-20A Sniper Rifle          20  x20  +8  +9     4  x1.0    80      8
+    E-5S Sniper Rifle             22  x20 +12  +9     4  x1.1    80      8
+    Relby-V10 Sniper Rifle        28  x24 +10 +10     5  x0.9    80      8
+    A280-CFE Sniper Rifle         34  x24 +13 +11     5  x1.2    80      9
+    DLT-19X Sniper Rifle          40  x28 +10 +12     6  x1.0    80      8
+    IQA-11 Sniper Rifle           44  x28 +14 +12     6  x1.0    80      8
+    DLT-19D Sniper Rifle          50  x32 +12 +14     7  x1.0    80      8
+    NT-242 Sniper Rifle           58  x36 +15 +17     8  x0.8    80      7
+    E-11s Sniper Rifle            92  x32 +22 +22     7  x1.1    80      8
 
   Special
-                                       level  mult    hit    dam  drain  rate
-    SX-21 Scatter Gun                     12    x4     -2     +8      3  x0.9
-    Bowcaster                             20    x5     +2    +10      3  x0.8
-    CA-87 Shock Blaster                   28    x5     -4     +9      4  x0.8
-    DE-10 Disruptor Pistol                35    x6     +0    +12      8  x0.8
-    Smart Rocket Launcher                 40    x6     +0    +14     10  x0.7
-    DXR-6 Disruptor Rifle                 52    x8     +2    +16     12  x0.8
-    Heavy Bowcaster                       95    x8    +16    +28      6  x0.8
-    Repeating Bowcaster                  100    x6    +14    +22      4  x1.4
+                               level mult hit dam drain  rate handl spread
+    SX-21 Scatter Gun             12  x16  -2  +8     3  x0.9     5     14
+    Bowcaster                     20  x20  +2 +10     3  x0.8    40     23
+    CA-87 Shock Blaster           28  x20  -4  +9     4  x0.8     5     14
+    DE-10 Disruptor Pistol        35  x24  +0 +12     8  x0.8    10     27
+    Smart Rocket Launcher         40  x24  +0 +14    10  x0.7    40     22
+    DXR-6 Disruptor Rifle         52  x32  +2 +16    12  x0.8    30     14
+    Heavy Bowcaster               95  x32 +16 +28     6  x0.8    40     23
+    Repeating Bowcaster          100  x24 +14 +22     4  x1.4    40     31
 
 The blasters from level 90 up do not exist on Tatooine: A300 Blaster Rifle,
 E-11s Sniper Rifle, LL-30 Blaster Pistol, Heavy Bowcaster, WESTAR-35 Blaster
@@ -3056,14 +3077,19 @@ on the second one.
 -------------------------------------------------------------------------------
 
 A pack does (1d6 + its bonus + the bonus of the blaster), and the blaster
-multiplies all of that. That is why the second number of a blaster, its damage
-bonus, is worth so much. Raise it as soon as you can. Damage bonuses of cuffs
-and gloves do not count for shooting, but hit bonuses do.
+multiplies all of that. That is all: your skills and your level do not make a
+bolt stronger. Every blaster hurts, no matter who fires it. The question is
+whether it hits, see 6.11.
+
+A little more damage comes from what you wear. A quarter of the damage bonus of
+your cuffs, gloves and other gear is added to each bolt, after the multiplier.
+'Extra might' makes the multiplier 2 higher. Hit bonuses count in full, and are
+worth much more.
 
   * Bolts fly up to 18 squares. The type of the blaster can make it less.
   * You see 20 squares far. You can shoot into the dark and hit what stands
     there.
-  * A shield makes it harder to aim. So does every pound of armour.
+  * A shield makes it much harder to aim. So does every pound of armour.
   * An enemy next to you can disturb you. Calmness helps.
   * If a blaster is too heavy, your skills with it do not count.
   * Some enemies reflect shots. Throw something at those, or use a disc.
@@ -3075,7 +3101,83 @@ A key that shoots the nearest enemy is on F1. If you make your own, the keys
 are *tf- (find the nearest, choose, fire, at the chosen one).
 
 
-(6.11) Fire until it drops
+(6.11) Accuracy
+-------------------------------------------------------------------------------
+
+Accuracy is what matters most about a blaster. Blasters do a lot of damage, but
+far away most bolts miss, and a fast blaster only misses faster. With training
+and good gear you hit from everywhere.
+
+These help you, from the most to the least:
+
+  * Skill. 1 point in Blaster Pistols, Blaster Rifles, Heavy Blasters or Sniper
+    Rifles is worth as much as +1.5 to hit with that kind, and 1 point in
+    Marksmanship as much as +1 with all of them. Without training you still get
+    a little better with each level.
+  * Every +1 to hit on the blaster, the pack, your cuffs, gloves and other
+    gear.
+  * Dexterity, your class and your species.
+  * An enemy who sleeps: you aim twice as well.
+
+These are against you:
+
+  * Distance, more than anything else. Get close, or get good.
+  * The armour of the enemy.
+  * An enemy whom you cannot see: you aim half as well. Blind: a quarter.
+  * A shield on your arm costs at least 10 to hit, and then a third of your
+    aim.
+
+Each blaster has two numbers for this, press I to see them. Lower is better.
+
+- Handling
+    How hard it is to aim at all. Pistols are quick to aim, rifles need more
+    room, heavy blasters more still, and sniper rifles are clumsy.
+
+- Spread
+    How much each square of distance costs. Bad with pistols, better with
+    rifles, almost nothing with sniper rifles. A higher rate of fire makes it
+    worse. The X-8 and the big rifles that shoot 18 squares are better than
+    others of their kind. The Scatter Gun and the CA-87 hardly need to be
+    aimed, but do not reach far.
+
+Your chance is aim / (aim + handling + spread x squares + half the armour). Aim
+is 4 for each +1 to hit, 6 for a point in the skill of the blaster, 4 for a
+point in Marksmanship, and 20 to 110 for your class and species. It is never
+less than 5% and never more than 95%. The character sheet (C) shows your chance
+from 6 squares away, and I shows it for every distance.
+
+Some examples against an enemy of your own level. '+60 to hit' is everything
+together: blaster, pack, gear and dexterity.
+
+LEVEL 1, NO TRAINING
+
+  Squares away      1    3    6    10   15
+  ----------------------------------------
+  DL-44 (pistol)    57%  37%  24%  16%  12%
+  E-11 (rifle)      51%  38%  27%  20%  15%
+  DLT-19 (heavy)    43%  29%  20%  14%  10%
+  DLT-20A (sniper)  38%  35%  30%  26%  22%
+
+LEVEL 25, BOTH SKILLS AT 25, +10 TO HIT
+
+  Squares away      1    3    6    10   15
+  ----------------------------------------
+  DL-44 (pistol)    84%  74%  63%  52%  43%
+  E-11 (rifle)      81%  74%  66%  57%  49%
+  DLT-19 (heavy)    77%  68%  57%  47%  39%
+  DLT-20A (sniper)  75%  72%  69%  65%  60%
+
+LEVEL 50, BOTH SKILLS AT 50, +60 TO HIT
+
+  Squares away      1    3    6    10   15
+  ----------------------------------------
+  DL-44 (pistol)    90%  84%  77%  70%  62%
+  E-11 (rifle)      89%  85%  80%  74%  67%
+  DLT-19 (heavy)    86%  81%  74%  66%  58%
+  DLT-20A (sniper)  85%  84%  81%  79%  76%
+
+
+(6.12) Fire until it drops
 -------------------------------------------------------------------------------
 
 Press m and switch on 'fire till kill', or type /ftkon (and /ftkoff to stop).
@@ -3087,7 +3189,7 @@ This is also how you pick one enemy out of a group. It does not work with
 emitters, throwing or anything else.
 
 
-(6.12) Fighting by itself
+(6.13) Fighting by itself
 -------------------------------------------------------------------------------
 
 You hit whoever stands next to you without pressing anything. The game calls
@@ -3116,7 +3218,7 @@ this auto-retaliation.
     strike at once.
 
 
-(6.13) Very fast characters
+(6.14) Very fast characters
 -------------------------------------------------------------------------------
 
 The game counts in sixtieths of a second, and in each of them you can do one
@@ -3139,7 +3241,7 @@ Deep down, where it matters, nearly nobody gets there. But if you compare two
 weapons, do it without your speed items, or you see no difference between them.
 
 
-(6.14) Throwing things
+(6.15) Throwing things
 -------------------------------------------------------------------------------
 
 Press v. Anything can be thrown.
@@ -3159,7 +3261,7 @@ Press v. Anything can be thrown.
     water tap.
 
 
-(6.15) Brands and special damage
+(6.16) Brands and special damage
 -------------------------------------------------------------------------------
 
 A brand is damage of a kind, like fire. It multiplies the dice of your weapon,
@@ -3191,7 +3293,7 @@ Special weapons against one kind of enemy work the same way:
     That works only on things that can be cut.
 
 
-(6.16) Unarmed Combat in detail
+(6.17) Unarmed Combat in detail
 -------------------------------------------------------------------------------
 
   Skill  Blows
@@ -3238,7 +3340,7 @@ The game warns you with "You can't move freely due to your backpack weight" and
 backpack even makes you a bit faster. Throwing discs are fine.
 
 
-(6.17) Weight
+(6.18) Weight
 -------------------------------------------------------------------------------
 
 Things that are too heavy cost you more than speed. The line at the bottom of
@@ -3293,7 +3395,7 @@ A backpack that is too heavy for your strength makes you slower, 1 for each 10
 lb. Red numbers in the backpack tell you.
 
 
-(6.18) Critical hits
+(6.19) Critical hits
 -------------------------------------------------------------------------------
 
 Any blow and any shot can be a critical hit: a lot more damage, on top of
@@ -3307,7 +3409,7 @@ brands.
   * A stab in the back and a critical hit do not add up. The better one counts.
 
 
-(6.19) How enemies miss you
+(6.20) How enemies miss you
 -------------------------------------------------------------------------------
 
 When somebody hits at you, this happens in order:
@@ -3348,7 +3450,7 @@ A blow with nearly all of its possible damage can cut you or stun you. That
 only happens from 20 damage on, so good armour helps against it, too.
 
 
-(6.20) Shield fields and burning armour
+(6.21) Shield fields and burning armour
 -------------------------------------------------------------------------------
 
 Some items and enemies have a field that hurts whoever hits them: fire, cold or
@@ -3362,7 +3464,7 @@ If you reflect: 75% of shots and packs, 45% of bolts from powers and gadgets,
 60% of what traps shoot. It flies back to where it came from.
 
 
-(6.21) Resistances
+(6.22) Resistances
 -------------------------------------------------------------------------------
 
 Without resistance, one breath of a big enemy can kill you. This is how it
@@ -3394,7 +3496,7 @@ WHEN DO YOU NEED WHAT?
             your attributes, mind reading
 
 
-(6.22) Kinds of damage
+(6.23) Kinds of damage
 -------------------------------------------------------------------------------
 
 The second number is the most that a breath or blast can do. How hard it is
@@ -3447,7 +3549,7 @@ less.
     throw stops them.
 
 
-(6.23) Life-draining weapons
+(6.24) Life-draining weapons
 -------------------------------------------------------------------------------
 
 Some weapons and gloves drain life: a part of the damage heals you.
@@ -3460,7 +3562,7 @@ Some weapons and gloves drain life: a part of the damage heals you.
     whirlwinds.
 
 
-(6.24) Cloaking and invisibility
+(6.25) Cloaking and invisibility
 -------------------------------------------------------------------------------
 
 These are two different things.
@@ -3491,7 +3593,7 @@ It does not work with heavy armour, a shield, a big weapon or a disguise. Your
 party still sees you.
 
 
-(6.25) Phasing
+(6.26) Phasing
 -------------------------------------------------------------------------------
 
 A few weapons and one legendary item let you walk through walls for a while,
@@ -3503,7 +3605,7 @@ and one suit of armour always does. You see "You fade into a phase field!".
   * In vaults where jumping does not work, phasing stops. You can end up stuck.
 
 
-(6.26) Heroism, fury and rage
+(6.27) Heroism, fury and rage
 -------------------------------------------------------------------------------
 
 Many stims, items and techniques give one of these three. They last a short
@@ -3679,7 +3781,8 @@ Charisma helps, and so does a storekeeper who likes your species.
     That attribute is not drained. Stasis can still do it sometimes.
 
 - Extra shots, higher multiplier
-    For blasters. A trap kit with extra shots fires that many more.
+    For blasters. The multiplier gets 2 higher. A trap kit with extra shots
+    fires that many more.
 
 - More health, more energy
     10% for each point. No more than 30% health altogether.
@@ -3693,20 +3796,20 @@ Charisma helps, and so does a storekeeper who likes your species.
     Twice as fast. A second one does not help.
 
 - Reflects shots
-    See 6.20.
+    See 6.21.
 
 - Extra attacks
     More blows. It works only with real training in Unarmed Combat or with a
     weapon.
 
 - Critical hits
-    See 6.18.
+    See 6.19.
 
 - Very sharp
     Cuts deep now and then.
 
 - Drains life
-    See 6.23.
+    See 6.24.
 
 - Strange effects
     Half of the hits do something: mostly draining life or confusing, rarely an
@@ -3766,15 +3869,15 @@ do no harm to most of them. Many of these exist for throwing discs, too.
                        radiation, lightning, sabotaged, heavily sabotaged;
                        perhaps drains health, drains experience, wakes
                        everybody up
+  (Defender)           +stealth, free movement, shows the invisible, soft
+                       landing, quick healing, resists acid, lightning, fire
+                       and cold, keeps one attribute, one rare resistance;
+                       perhaps resists poison, quick energy
   (*Defender*)         +stealth, quick healing, soft landing, shows the
                        invisible, free movement, holds your experience,
                        +dexterity, +constitution, +wisdom, resists acid,
                        lightning, fire, cold and poison, keeps one attribute;
                        perhaps one rare resistance, quick energy, one immunity
-  (Defender)           +stealth, free movement, shows the invisible, soft
-                       landing, quick healing, resists acid, lightning, fire
-                       and cold, keeps one attribute, one rare resistance;
-                       perhaps resists poison, quick energy
   Acidic               acid, resists acid; perhaps immune to acid
   Chaotic              strange effects, resists plasma, one resistance
   Corrupted            sabotaged, heavily sabotaged, drains experience,
@@ -3803,30 +3906,30 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   Sharp                very sharp
   Shocking             lightning, resists lightning; perhaps immune to
                        lightning
-  of Slay Animal       against animals
   of *Slay Animal*     +intelligence, against animals, less hunger, +stealth,
                        senses animals
+  of Slay Animal       against animals
   of Slay Droid        against droids
   of *Slay Droid*      +wisdom, terrible against droids, shows the invisible,
                        senses droids, resists radiation
+  of Slay Gamorrean    against Gamorreans
   of *Slay Gamorrean*  +strength, against Gamorreans, senses Gamorreans, quick
                        healing
-  of Slay Gamorrean    against Gamorreans
+  of Slay Giant        against giants
   of *Slay Giant*      +strength, against giants, senses giants, resists
                        shrapnel
-  of Slay Giant        against giants
-  of Slay Imperial     against Imperials
   of *Slay Imperial*   +intelligence, quick energy, terrible against Imperials,
                        senses Imperials, resists fire and plasma
+  of Slay Imperial     against Imperials
   of Slay Krayt        against krayt dragons
   of *Slay Krayt*      +constitution, terrible against krayt dragons, senses
                        krayt dragons, no fear, one basic resistance; perhaps
                        resists poison
   of *Slay Tusken*     +dexterity, against Tuskens, senses Tuskens
   of Slay Tusken       against Tuskens
+  of Slay Villain      against villains
   of *Slay Villain*    +wisdom, against villains, senses villains, no fear, one
                        extra ability
-  of Slay Villain      against villains
   of Slaying           bigger damage dice
   of Spinning          +dexterity, +strength, very sharp, can be activated
   of the Admiral       +wisdom, against villains, against droids, against
@@ -3864,8 +3967,8 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   ------------------------------
   Automatic         rearms itself sometimes
   of Extra Shots    extra shots
-  of Extra Voltage  a higher multiplier
   of Extra Voltage  a higher multiplier, one resistance
+  of Extra Voltage  a higher multiplier
   of Flame          burns
   for Animals       +stealth, only animals set it off, extra shots
   for Droids        +stealth, only droids set it off, extra shots, hits phased
@@ -3920,13 +4023,13 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of Endurance            boots                 +constitution, +heat vision,
                                                 resists darkness; perhaps
                                                 +strength
-  of Free Action          boots                 free movement
   of Free Action          gloves                free movement
+  of Free Action          boots                 free movement
   Frostwoven              cloak                 freezes attackers, resists
                                                 cold, can be activated
   of Hovering             boots                 hovering
-  of Immunity             armour, special suit  one immunity
   of Immunity             armour                one immunity
+  of Immunity             armour, special suit  one immunity
   of Insulation           shield                resists lightning; perhaps
                                                 immune to lightning
   of Intelligence         helmet                +intelligence
@@ -3969,19 +4072,19 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of Protection           cloak                 resists shrapnel
   of Reflection           shield                bounces shots back
   of Regeneration         helmet, visor         quick healing, quick energy
-  of Resist Acid          shield                resists acid
   of Resist Acid          armour                resists acid
+  of Resist Acid          shield                resists acid
   of Resist Cold          armour                resists cold
   of Resist Cold          shield                resists cold
   of Resist Fire          shield                resists fire
   of Resist Fire          armour                resists fire
-  of Resist Lightning     armour                resists lightning
   of Resist Lightning     shield                resists lightning
-  of Resistance           shield                resists acid, lightning, fire
-                                                and cold
+  of Resist Lightning     armour                resists lightning
   of Resistance           armour                resists acid, lightning, fire
                                                 and cold; perhaps one rare
                                                 resistance
+  of Resistance           shield                resists acid, lightning, fire
+                                                and cold
   of Rust                 armour                -constitution, -strength, one
                                                 attribute, sabotaged
   Scorching               cloak                 burns attackers, resists fire,
@@ -4004,8 +4107,8 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of Speed                boots                 +speed
   of Stability            boots                 resists pulse and being moved,
                                                 soft landing
-  of Stealth              boots                 +stealth
   of Stealth              cloak                 +stealth
+  of Stealth              boots                 +stealth
   of Stupidity            helmet                -intelligence, sabotaged
   Sullustan               cloak, armour         free movement; perhaps
                                                 +intelligence
@@ -4031,17 +4134,17 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of the Rebel Commando   boots                 +stealth, +speed, soft landing,
                                                 one small ability; perhaps one
                                                 rare resistance, quick energy
-  of the Tactician        cloak                 +intelligence, +speed, free
-                                                movement; perhaps quick energy
-  of the Tactician        gloves                +energy, free movement, one
-                                                small ability; perhaps quick
-                                                energy
-  of the Tactician        armour                +intelligence
   of the Tactician        visor                 +intelligence, resists acid,
                                                 lightning, fire and cold, one
                                                 extra ability, one rare
                                                 resistance; perhaps +energy,
                                                 quick energy
+  of the Tactician        gloves                +energy, free movement, one
+                                                small ability; perhaps quick
+                                                energy
+  of the Tactician        armour                +intelligence
+  of the Tactician        cloak                 +intelligence, +speed, free
+                                                movement; perhaps quick energy
   of the Wanderers        shield                resists acid, lightning, fire
                                                 and cold, +constitution, one or
                                                 more resistances
@@ -4054,12 +4157,12 @@ do no harm to most of them. Many of these exist for throwing discs, too.
                                                 light, shows the invisible, no
                                                 blindness, clean light
   of Ugliness             helmet                -charisma
-  Ugnaught                helmet                +heat vision, +constitution,
-                                                resists fire, senses Gamorreans
-                                                and krayt dragons
   Ugnaught                armour                +strength, +constitution, +heat
                                                 vision, free movement, no fear,
                                                 resists darkness and fire
+  Ugnaught                helmet                +heat vision, +constitution,
+                                                resists fire, senses Gamorreans
+                                                and krayt dragons
   of Vulnerability        cloak                 wakes everybody up, sabotaged
   of Vulnerability        shield                wakes everybody up, sabotaged
   of Vulnerability        armour                wakes everybody up, sabotaged
@@ -4073,9 +4176,9 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   Name                    What it does
   ------------------------------------
   of Boldness             no fear
+  of Brightness           light, more light; perhaps resists darkness
   of *Brightness*         light, more light, resists darkness; perhaps resists
                           light
-  of Brightness           light, more light; perhaps resists darkness
   of Charging             recharges twice as fast
   of Digging              +digging
   of Earthquakes          shakes the ground, +strength, +digging
@@ -4665,13 +4768,13 @@ CUFFS, PENDANTS AND IMPROVED ITEMS
                                      while.
   Cuff of Random Transit    once     Takes you far away and explodes.
   Frostwoven                50-170   Protects you for a while from frost.
-  Pendant of Rage           150-250  Makes you furious, see 6.26.
+  Pendant of Rage           150-250  Makes you furious, see 6.27.
   Pendant of Serpents       40-100   Sprays venom (100 to 300 damage).
   Pendant of the Twin Suns  100-200  Puts enemies to sleep.
-  Phasing                   25-100   You are phased for a while, see 6.25.
+  Phasing                   25-100   You are phased for a while, see 6.26.
   Scorching                 50-170   Protects you for a while from fire.
   Sparkling                 50-170   Protects you for a while from lightning.
-  of Fury                   50-150   Makes you furious, see 6.26.
+  of Fury                   50-150   Makes you furious, see 6.27.
   of Jumping                4-16     Takes you a few steps away.
   of Lordly Resistance      50-170   Protects you for a while from fire, cold,
                                      lightning, acid and poison.
@@ -4984,13 +5087,17 @@ strength and on the skill.
     sometimes add several points.
   * Services in towns make it 5 + a fifth of your level, up to +20 at level 75.
     For packs +15 is the end.
+  * Ordinary blasters stop at +6, no matter who works on them, and you never
+    find a better one, unless that model is built with more. Only excellent
+    blasters, those with a name like 'of Accuracy', can go on like other
+    weapons. So look for those.
   * A pile is harder. For packs it is twenty times easier than for anything
     else.
   * Legendary items cannot be improved, and neither can some very good ones.
   * Bonuses below 0 are easier to repair in a store (Repair weapon, Repair
     armour).
-  * A damage bonus on a blaster is multiplied. +5 on a x3 blaster is 15 more
-    for each shot.
+  * A damage bonus on a blaster is multiplied. +5 on a x12 blaster is 60 more
+    for each hit. But a bolt that misses does nothing: see 6.11.
 
 
 (7.21) Sabotaged items
@@ -5484,7 +5591,7 @@ WHAT THE SERVICES MEAN
   * Bacta treatment heals you. Restoration brings back attributes and
     experience.
   * Upgrade makes one thing that you wear better, up to 5 + a fifth of your
-    level. See 7.20.
+    level. An ordinary blaster stops at +6. See 7.20.
   * Repair brings a damaged bonus back to 0. Cheaper than chips.
   * Undo mutation turns you back into yourself.
   * Cure wasting sickness: see 8.24.
@@ -7285,12 +7392,12 @@ Lightsaber of the Lost Jedi, one of the best weapons in the whole game.
   * To get rid of it, wait: it goes down by itself. Or let somebody clear your
     record, at the Customs Office, at the Slicer or at the Bounty Office. That
     costs more the higher the level is.
-  * Upgrade Workshop (The Works): a Cortosis Plate and 50,000 credits make a
-    weapon or a blaster better by 4 (hit and damage), up to +40. A Beskar
-    Ingot and 50,000 credits make a piece of armor better by 5, up to +45.
-    This works on legendary items, too. The Component Dealer next door sells
-    the metal; so do the Klegger on Mustafar and the Treetop Market on
-    Kashyyyk.
+  * Upgrade Workshop (The Works): a Cortosis Plate and 50,000 credits make
+    a weapon or a blaster better by 4 (hit and damage), up to +40, but an
+    ordinary blaster only up to +6. A Beskar Ingot and 50,000 credits make
+    a piece of armor better by 5, up to +45. This works on legendary items,
+    too. The Component Dealer next door sells the metal; so do the Klegger
+    on Mustafar and the Treetop Market on Kashyyyk.
   * Secret Lightsaber Smith (Jedi Temple Precinct): bring a Kyber Heart and
     150,000 credits. He makes a new lightsaber with special powers and at
     least +20 to hit and damage. Kyber Hearts are found on Mustafar and

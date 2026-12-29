@@ -5398,6 +5398,16 @@ static void a_m_aux_1(object_type *o_ptr, int level, int power, u32b resf) {
 			break;
 	}
 
+	/* Ordinary blasters are never better than +6, unless they are made that way */
+	if (ordinary_blaster(o_ptr)) {
+		int max_h = k_info[o_ptr->k_idx].to_h, max_d = k_info[o_ptr->k_idx].to_d;
+
+		if (max_h < BLASTER_MAX_PLUS) max_h = BLASTER_MAX_PLUS;
+		if (max_d < BLASTER_MAX_PLUS) max_d = BLASTER_MAX_PLUS;
+		if (o_ptr->to_h > max_h) o_ptr->to_h = max_h;
+		if (o_ptr->to_d > max_d) o_ptr->to_d = max_d;
+	}
+
 	/* CAP_ITEM_BONI */
 	switch (o_ptr->tval) {
 	case TV_BOLT:

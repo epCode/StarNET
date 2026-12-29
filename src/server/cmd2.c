@@ -6737,6 +6737,44 @@ int gun_skill(int sval) {
 	if (sval <= SV_GUN_HEAVY_END || sval == SV_GUN_BOWCASTER || sval == SV_P_HBOWCASTER || sval == SV_P_RBOWCASTER || sval == SV_GUN_ROCKET) return(SKILL_HEAVY);
 	return(SKILL_SNIPER);
 }
+/* How well a player aims this blaster with this power pack. Training counts most
+   (see calc_boni()), then the hit bonuses of the blaster, the pack and the gear. */
+int blaster_aim(player_type *p_ptr, object_type *g_ptr, object_type *o_ptr) {
+	int aim, plus = p_ptr->to_h + p_ptr->to_h_ranged * (p_ptr->ranged_precision ? 2 : 1) + g_ptr->to_h;
+
+	if (o_ptr && o_ptr->k_idx) plus += o_ptr->to_h;
+	aim = p_ptr->skill_thb + plus * BLASTER_AIM_PLUS;
+	/* A shield is in the way */
+	if (p_ptr->awkward_shoot) aim = (aim * 2) / 3;
+	if (p_ptr->blind) aim /= 4;
+	return(aim < 10 ? 10 : aim);
+}
+/* The chance to hit in percent. Aim competes with the handling of the weapon,
+   the distance and the armour of the target. */
+int blaster_hit_chance(object_type *g_ptr, int aim, int dis, int ac, bool visible, bool still) {
+	gun_type *gun = get_gun(g_ptr);
+	int chance;
+
+	if (!visible) aim = (aim + 1) / 2;
+	/* Somebody who sleeps does not move */
+	if (still) aim *= 2;
+	if (ac < 0) ac = 0;
+	chance = (aim * 100) / (aim + gun->handling + gun->spread * dis + ac / 2);
+	if (chance < BLASTER_MIN_HIT) return(BLASTER_MIN_HIT);
+	if (chance > BLASTER_MAX_HIT) return(BLASTER_MAX_HIT);
+	return(chance);
+}
+/* How far a blaster shoots */
+int blaster_range(player_type *p_ptr, object_type *g_ptr) {
+	gun_type *gun = get_gun(g_ptr);
+	int range = gun->range ? gun->range : 9 + 3 * (gun->mult / 4 + p_ptr->xtra_might);
+
+	return(range > MAX_RANGE ? MAX_RANGE : range);
+}
+/* The usual armour of enemies on this level, to tell players how well they shoot */
+int blaster_typical_ac(int lev) {
+	return(12 + (lev * 17) / 10);
+}
 /* Power packs: 'number' is how many packs there are, and 'pval2' how many
    charges are left in the one that is loaded. 0 means that one is still full. */
 int pack_capacity(object_type *o_ptr) {
@@ -6823,7 +6861,6 @@ void do_cmd_fire(int Ind, int dir) {
 	int item = INVEN_AMMO;
 	int archery = get_archery_skill(p_ptr);
 	int drain = 0;
-	gun_type *gun = NULL;
 
 	object_type throw_obj;
 	object_type *o_ptr;
@@ -6988,7 +7025,6 @@ void do_cmd_fire(int Ind, int dir) {
 			msg_print(Ind, "Your weapon is too heavy for you to use!");
 			return;
 		}
-		gun = get_gun(j_ptr);
 		drain = gun_drain(j_ptr, o_ptr) * (p_ptr->ranged_barrage ? 6 : 1);
 		if (pack_charges(o_ptr) < drain) {
 			msg_print(Ind, "There is not enough power left for a shot!");
@@ -7006,9 +7042,7 @@ void do_cmd_fire(int Ind, int dir) {
 
 	if (!boomerang) {
 		/* Actually "fire" the object */
-		bonus = (p_ptr->to_h + p_ptr->to_h_ranged * (p_ptr->ranged_precision ? 2 : 1)
-			+ o_ptr->to_h + j_ptr->to_h);
-		chance = (p_ptr->skill_thb + (bonus * BTH_PLUS_ADJ));
+		chance = blaster_aim(p_ptr, j_ptr, o_ptr);
 
 		//tmul = j_ptr->sval % 10;
 		tmul = get_shooter_mult(j_ptr);
@@ -7022,8 +7056,8 @@ void do_cmd_fire(int Ind, int dir) {
 
 		/* Hack -- sorta magic */
 		returning = TRUE;
+		if (p_ptr->blind) chance >>= 2;
 	}
-	if (p_ptr->blind) chance >>= 2;
 
 //s_printf("R chance %d, skill_thb %d, bonus %d\n", chance, p_ptr->skill_thb, bonus); //DEBUG hit chance
 
@@ -7036,11 +7070,9 @@ void do_cmd_fire(int Ind, int dir) {
 	if (artifact_p(o_ptr)) returning = TRUE; /* even if cursed */
 
 	/* Get extra "power" from "extra might" */
-	if (!boomerang) tmul += p_ptr->xtra_might;
+	if (!boomerang) tmul += p_ptr->xtra_might * BLASTER_VOLT_BONUS;
 	/* Base range */
-	tdis = 9 + 3 * tmul;
-	if (boomerang) tdis = 15;
-	else if (gun->range) tdis = gun->range;
+	tdis = boomerang ? 15 : blaster_range(p_ptr, j_ptr);
 	/* Boomerangs use hacked xmight to apply a global damage scaling by skill - but not affecting throwing range */
 	if (boomerang) tmul = 10 + p_ptr->xtra_might;
 
@@ -7593,14 +7625,17 @@ void do_cmd_fire(int Ind, int dir) {
 
 						/* Did we hit it (penalize range) */
 #ifndef PVP_AC_REDUCTION
-						if ((test_hit_fire(chance - cur_dis, q_ptr->ac + q_ptr->to_a, visible)
+						if (((boomerang ? test_hit_fire(chance - cur_dis, q_ptr->ac + q_ptr->to_a, visible)
+						    : magik(blaster_hit_chance(j_ptr, chance, cur_dis, q_ptr->ac + q_ptr->to_a, visible, FALSE)))
 						    || (p_ptr->ranged_precision && visible))
 						    && (!q_ptr->shadow_running || !rand_int(3))) {
 #else
 						//if (test_hit_fire(chance - cur_dis, ((q_ptr->ac + q_ptr->to_a) * 2) / 3, visible)) {
-						if ((test_hit_fire(chance - cur_dis,
-						    (q_ptr->ac + q_ptr->to_a > AC_CAP) ? AC_CAP : q_ptr->ac + q_ptr->to_a,
-						    visible) || (p_ptr->ranged_precision && visible))
+						int target_ac = (q_ptr->ac + q_ptr->to_a > AC_CAP) ? AC_CAP : q_ptr->ac + q_ptr->to_a;
+
+						if (((boomerang ? test_hit_fire(chance - cur_dis, target_ac, visible)
+						    : magik(blaster_hit_chance(j_ptr, chance, cur_dis, target_ac, visible, FALSE)))
+						    || (p_ptr->ranged_precision && visible))
 						    && (!q_ptr->shadow_running || !rand_int(3))) {
 #endif
 							bool dodged = FALSE;
@@ -7680,10 +7715,13 @@ void do_cmd_fire(int Ind, int dir) {
 									if (p_ptr->ranged_flare) tdam += damroll(2, 6); /* compare to dice in k_info for oil flask */
 									if (p_ptr->ammo_brand) tdam += p_ptr->ammo_brand_d;
 									tdam += o_ptr->to_d;
-									tdam += j_ptr->to_d + p_ptr->to_d_ranged;
+									tdam += j_ptr->to_d;
 
 									/* Boost the damage */
 									tdam *= tmul;
+
+									/* Gear helps a little */
+									tdam += p_ptr->to_d_ranged;
 
 #ifdef DEFENSIVE_STANCE_FIXED_RANGED_REDUCTION
 									if (p_ptr->combat_stance == 1) tdam /= 2;
@@ -7853,7 +7891,9 @@ void do_cmd_fire(int Ind, int dir) {
 				if (!(o_ptr->tval == TV_GAME && o_ptr->sval == SV_GAME_BALL)) hit_body = TRUE;
 
 				/* Did we hit it (penalize range) */
-				if (test_hit_fire(chance - cur_dis, m_ptr->ac, visible) || (p_ptr->ranged_precision && visible)) {
+				if ((boomerang ? test_hit_fire(chance - cur_dis, m_ptr->ac, visible)
+				    : magik(blaster_hit_chance(j_ptr, chance, cur_dis, m_ptr->ac, visible, m_ptr->csleep != 0)))
+				    || (p_ptr->ranged_precision && visible)) {
 					bool fear = FALSE;
 					char m_name[MNAME_LEN];
 
@@ -7929,10 +7969,13 @@ void do_cmd_fire(int Ind, int dir) {
 						if (p_ptr->ranged_flare) tdam += damroll(2, 6); /* compare to dice in k_info for oil flask */
 						if (p_ptr->ammo_brand) tdam += p_ptr->ammo_brand_d;
 						tdam += o_ptr->to_d;
-						tdam += j_ptr->to_d + p_ptr->to_d_ranged;
+						tdam += j_ptr->to_d;
 
 						/* Boost the damage */
 						tdam *= tmul;
+
+						/* Gear helps a little */
+						tdam += p_ptr->to_d_ranged;
 
 #ifdef DEFENSIVE_STANCE_FIXED_RANGED_REDUCTION
 						if (p_ptr->combat_stance == 1) tdam /= 2;
@@ -7998,9 +8041,8 @@ void do_cmd_fire(int Ind, int dir) {
 
 					/* Snipers are deadly from hiding and helpless up close */
 					if (!boomerang && archery == SKILL_SNIPER) {
-						if (m_ptr->csleep) tdam = (tdam * (150 + get_skill_scale(p_ptr, SKILL_SNIPER, 150))) / 100;
+						if (m_ptr->csleep) tdam *= 2;
 						else if (cur_dis <= 1) tdam /= 2;
-						else if (cur_dis >= 8) tdam = (tdam * (100 + get_skill_scale(p_ptr, SKILL_SNIPER, 30))) / 100;
 					}
 
 					if (m_ptr->r_idx == RI_MIRROR) tdam = (tdam * MIRROR_REDUCE_DAM_TAKEN_RANGED + 99) / 100;

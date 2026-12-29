@@ -2801,6 +2801,8 @@ struct gun_type {
 	byte drain;		/* Charges used up per shot */
 	byte rate;		/* Rate of fire x10: your trained shots per turn are multiplied by this */
 	byte range;		/* Range, or 0 for the usual one */
+	byte handling;		/* How hard it is to aim at all, whatever the distance. High = bad */
+	byte spread;		/* How much accuracy each square of distance costs. High = bad */
 };
 
 /* What a power pack holds */

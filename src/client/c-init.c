@@ -2475,17 +2475,17 @@ void artifact_stats_aux(int aidx, int alidx, char paste_lines[18][MSG_LEN], bool
 					empty = FALSE;
 					/* Same voltages as gun_info[] on the server */
 					{
-						static const byte volt[86] = {
-							2, 2,2,2,2,2,2,3,2,3,3, 3,3,3,3,4,4,4,0,0,
-							3,3,3,2,2,3,3,3,4,4, 4,3,4,5,0,0,0,0,0,0,
-							3,4,3,3,4,5,4,4,5,5, 0,0,0,0,0,0,0,0,0,0,
-							4,5,5,5,6,6,7,7,8,9, 0,0,0,0,0,0,0,0,0,0,
-							4,5,5,6,6,8
+						static const byte volt[88] = {
+							8,8,8,8,8,8,8,12,8,12, 12,12,12,12,12,16,16,16,16,16,
+							12,12,12,8,8,12,12,12,16,16, 16,12,16,20,20,0,0,0,0,0,
+							12,16,12,12,16,20,16,16,20,20, 16,0,0,0,0,0,0,0,0,0,
+							16,20,20,20,24,24,28,28,32,36, 32,0,0,0,0,0,0,0,0,0,
+							16,20,20,24,24,32,32,24
 						};
-						mult = (sval < 86 && volt[sval]) ? volt[sval] : 2;
+						mult = (sval < 88 && volt[sval]) ? volt[sval] : 8;
 					}
-					if (xtra_might) mult++;
-					sprintf(info_tmp, "Damage/range multiplier: \377%c(x%d)\377%c. To-hit/to-dam: \377%c(%s%d,%s%d)\377%c",
+					if (xtra_might) mult += BLASTER_VOLT_BONUS;
+					sprintf(info_tmp, "Damage multiplier: \377%c(x%d)\377%c. To-hit/to-dam: \377%c(%s%d,%s%d)\377%c",
 					    a_val, mult, a_key,
 					    a_val, v_hit < 0 ? "" : "+", v_hit, v_dam < 0 ? "" : "+", v_dam, a_key);
 					strcpy(info, info_tmp);
@@ -2553,7 +2553,13 @@ void artifact_stats_aux(int aidx, int alidx, char paste_lines[18][MSG_LEN], bool
 						char *c_mult = strstr(paste_lines[mult_line_pl], "(x");
 
 						if (c_mult) {
-							(*(c_mult + 2))++;
+							char rest[MAX_CHARS * 2];
+							int old_mult = atoi(c_mult + 2);
+
+							/* The number can have more than one digit */
+							strncpy(rest, strchr(c_mult, ')'), sizeof(rest) - 1);
+							rest[sizeof(rest) - 1] = 0;
+							sprintf(c_mult, "(x%d%s", old_mult + BLASTER_VOLT_BONUS, rest);
 							Term_putstr(1, 7 + mult_line_l, -1, ta_key, paste_lines[mult_line_pl] + 2);
 						}
 					}

@@ -2380,6 +2380,18 @@
 #define GROW_TREE	(cfg.fps * 800)	/* How often to grow a new tree in town */
 #define BREAK_GLYPH	350		/* Rune of protection resistance */
 #define BTH_PLUS_ADJ	3		/* Adjust BTH per plus-to-hit */
+
+/* Blasters: see blaster_aim() and blaster_hit_chance() */
+#define BLASTER_AIM_PLUS	4	/* Aim for each plus-to-hit of the blaster, the pack, your gear and your dexterity */
+#define BLASTER_AIM_GUN_SKILL	300	/* Aim from 50 points in Pistols, Rifles, Heavy Blasters or Sniper Rifles */
+#define BLASTER_AIM_MARKSMAN	200	/* Aim from 50 points in Marksmanship */
+#define BLASTER_VOLT_BONUS	2	/* Voltage (damage multiplier) from 'extra might' */
+#define BLASTER_GEAR_DAM	4	/* One n-th of the damage bonus of cuffs, gloves etc. is added to each bolt */
+#define BLASTER_MAX_PLUS	6	/* Ordinary blasters cannot be upgraded beyond this. Excellent and special ones can. */
+#define BLASTER_SHEET_DIST	6	/* The character sheet shows your chance to hit from this far away */
+#define BLASTER_MIN_HIT		5	/* The worst and the best chance to hit, in percent */
+#define BLASTER_MAX_HIT		95
+#define ordinary_blaster(o_ptr)	((o_ptr)->tval == TV_BOW && !(o_ptr)->name1 && !(o_ptr)->name2 && !(o_ptr)->name2b)
 #define MON_MULT_ADJ	8		/* High value slows multiplication */
 #define MON_SUMMON_ADJ	2		/* Adjust level of summoned creatures */
 #define MON_DRAIN_LIFE	2		/* Percent of player exp drained per hit */

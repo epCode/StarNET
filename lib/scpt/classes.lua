@@ -89,7 +89,7 @@ __classes_diz = {
     "",},
 
 "Gunslinger",
-    {"Nobody does more damage with a blaster than a",
+    {"Nobody hits better with a blaster than a",
     "\255uGunslinger\255U. They start with pistols and can",
     "master rifles and heavy blasters too, fire faster",
     "than anyone else and learn trick shots. They make",

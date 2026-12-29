@@ -83,20 +83,22 @@ ENTER opens and closes a group.
   Everybody who has this skill can do it a little from the start, and better with each
   level. It works best against shots. It does not stop shouts, breath or rockets, and not
   while you are blind, stunned or confused. Press m to see your chance.
-- Marksmanship | 1 more damage for 5 points with every blaster, more critical hits, and
-  the [[Special shots]].
-- Blaster Pistols | One more shot at 10, 20, 30, 40 and 50. 1 more damage for each 10. Bolts
+- Marksmanship | You hit more often with every blaster: 1 point is worth as much as +1 to
+  hit. It also teaches you tricks, see [[Special shots]]. It does not add damage.
+- Blaster Pistols | 1 point is worth +1.5 to hit with pistols. One more shot at 10, 20, 30, 40 and 50. Bolts
   can bounce to other enemies. From 15 on they bounce towards enemies, from 25 on they
   leave sleeping ones alone. The note !R on the blaster stops the bouncing.
-- Blaster Rifles | One more shot at 12.5, 25, 37.5 and 50. 1 more damage for each 7.
-- Heavy Blasters | A higher multiplier at 12.5 and 37.5, one more shot at 25 and 50. The
+- Blaster Rifles | 1 point is worth +1.5 to hit with rifles. One more shot at 12.5, 25, 37.5 and 50.
+- Heavy Blasters | 1 point is worth +1.5 to hit with heavy blasters. One more shot at 25 and 50. The
   weight slows you by 4 at first and by nothing from 40 on.
-- Sniper Rifles | A bolt into somebody who sleeps does half as much more, and up to three
-  times the damage at 50. Next to an enemy your damage is halved.
+- Sniper Rifles | 1 point is worth +1.5 to hit with sniper rifles. One more shot at 25 and 50. A bolt
+  into somebody who sleeps does twice the damage. Next to an enemy your damage is halved.
 - Throwing Discs | One more throw at 17, 34 and 50, and more damage. The disc comes back
   more often. Discs can bounce, and enemies who reflect shots cannot reflect them.
 
-The rate of fire of your blaster multiplies your shots, see 'Blasters'.
+No skill makes a bolt stronger. The damage is in the blaster, and training makes you hit
+with it: see [[Accuracy]]. The rate of fire of your blaster multiplies your shots, see
+'Blasters'.
 
 # SNEAKY SKILLS
 
@@ -144,7 +146,9 @@ FIGHTING: how often you hit in close combat, and how hard it is to disarm you.
 
 # BLASTERS/THROW
 
-BLASTERS/THROW: how often you hit with a blaster, or with things that you throw.
+BLASTERS/THROW: with a blaster in your hands you see your chance to hit an enemy of your
+level who is 6 squares (60 feet) away. See [[Accuracy]]. Without a blaster it is a word,
+and tells how often you hit with things that you throw.
 
 # SAVING THROW
 
@@ -228,7 +232,7 @@ seconds. A trap on the crate may go off, too.
 Marksmanship teaches you these. They are on the m key.
 
 + Flare Shot | From Marksmanship 4 on. 2 ST. Your next shot burns. It lights up the place where it lands, or burns the enemy. Costs a fuel canister.
-+ Precision Shot | From 8 on. 7 ST. You aim for a turn. The next shot does much more damage, most of all to somebody who runs away.
++ Precision Shot | From 8 on. 7 ST. You aim for a turn. The next shot always hits whoever you can see, from any distance, and does much more damage, most of all to somebody who runs away.
 + Craft Power Packs | From 10 on. Only Smugglers and Gunslingers. Makes power packs out of bones or rubble. From 20 on they can be special ones.
 + Double Shot | From 16 on. Switches double shots on and off. Two bolts at once, but each is weaker. Costs a little stamina.
 + Barrage | From 25 on. 9 ST. Six bolts at once at one enemy, in half a turn. It can stun. It costs the charge of six shots.

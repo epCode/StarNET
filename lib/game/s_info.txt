@@ -47,26 +47,27 @@ D:Better use of stun batons, electrostaffs and anything else that is blunt.
 I:1000:0
 
 N:7:Marksmanship
-D:Improves every kind of blaster and teaches special shots.
+D:Makes you more accurate with every kind of blaster and teaches special shots.
 D:At 10+ Gunslingers and Smugglers can make power packs from bones and rubble.
 A:6:Shooting techniques
 I:1000:0
 F:MKEY_HARDCODE
 
 N:8:Blaster Pistols
-D:Faster and more accurate with pistols. Shots can bounce to more enemies.
+D:More accurate and faster with pistols. Shots can bounce to more enemies.
 I:1000:0
 
 N:9:Blaster Rifles
-D:Faster and more accurate with blaster rifles and carbines.
+D:More accurate and faster with blaster rifles and carbines.
 I:1000:0
 
 N:10:Heavy Blasters
-D:Harder hits with heavy repeaters, and their weight slows you less.
+D:More accurate and faster with heavy repeaters. Their weight slows you less.
 I:1000:0
 
 N:38:Sniper Rifles
-D:Huge single shots, especially against enemies who have not noticed you.
+D:More accurate and faster with sniper rifles, which do huge damage,
+D:above all to enemies who have not noticed you.
 D:Hard to use against anything standing right next to you.
 I:1000:0
 

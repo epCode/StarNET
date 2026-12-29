@@ -661,8 +661,6 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 #endif
 
 	case SKILL_SNIPER:
-		if ((old_value < 150 && new_value >= 150) || (old_value < 300 && new_value >= 300) || (old_value < 450 && new_value >= 450))
-			msg_print(Ind, "\374\377GYour sniper rifle shots hit even harder due to your training!");
 		if ((old_value < 250 && new_value >= 250) || (old_value < 500 && new_value >= 500))
 			msg_print(Ind, "\374\377GYou can line up shots with sniper rifles faster now!");
 		break;
@@ -678,23 +676,15 @@ void msg_gained_abilities(int Ind, int old_value, int i, int old_value_fine) {
 		if ((old_value < 100 && new_value >= 100) || (old_value < 200 && new_value >= 200) ||
 		    (old_value < 300 && new_value >= 300) || (old_value < 400 && new_value >= 400) || (old_value < 500 && new_value >= 500))
 			msg_print(Ind, "\374\377GYour shooting speed with pistols has become faster due to your training!");
-		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYour shooting power with pistols grows due to your training!");
 		break;
 	case SKILL_BOW:
 		if ((old_value < 125 && new_value >= 125) || (old_value < 250 && new_value >= 250) ||
 		    (old_value < 375 && new_value >= 375) || (old_value < 500 && new_value >= 500))
 			msg_print(Ind, "\374\377GYour shooting speed with blaster rifles has become faster due to your training!");
-		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYour shooting power with blaster rifles grows due to your training!");
 		break;
 	case SKILL_XBOW:
-		if ((old_value < 125 && new_value >= 125) || (old_value < 375 && new_value >= 375))
-			msg_print(Ind, "\374\377GYour shooting power with heavy blasters grows due to your training!");
 		if ((old_value < 250 && new_value >= 250) || (old_value < 500 && new_value >= 500))
 			msg_print(Ind, "\374\377GYour shooting speed with heavy blasters has become faster due to your training!");
-		if (old_value < 500 && new_value >= 500)
-			msg_print(Ind, "\374\377GYour shooting power with heavy blasters grows due to your training!");
 		break;
 	case SKILL_BOOMERANG:
 		if (old_value < 200 && new_value >= 200)

@@ -70,13 +70,16 @@ others carry a shield. Both must be for one hand. Press W to put on the second o
 ## Shooting: range and damage
 
 A pack does (1d6 + its bonus + the bonus of the blaster), and the blaster multiplies all
-of that. That is why the second number of a blaster, its damage bonus, is worth so much.
-Raise it as soon as you can. Damage bonuses of cuffs and gloves do not count for
-shooting, but hit bonuses do.
+of that. That is all: your skills and your level do not make a bolt stronger. Every
+blaster hurts, no matter who fires it. The question is whether it hits, see [[Accuracy]].
+
+A little more damage comes from what you wear. A quarter of the damage bonus of your
+cuffs, gloves and other gear is added to each bolt, after the multiplier. 'Extra might'
+makes the multiplier 2 higher. Hit bonuses count in full, and are worth much more.
 
 * Bolts fly up to 18 squares. The type of the blaster can make it less.
 * You see 20 squares far. You can shoot into the dark and hit what stands there.
-* A shield makes it harder to aim. So does every pound of armour.
+* A shield makes it much harder to aim. So does every pound of armour.
 * An enemy next to you can disturb you. Calmness helps.
 * If a blaster is too heavy, your skills with it do not count.
 * Some enemies reflect shots. Throw something at those, or use a disc.
@@ -85,6 +88,48 @@ shooting, but hit bonuses do.
 
 A key that shoots the nearest enemy is on F1. If you make your own, the keys are *tf-
 (find the nearest, choose, fire, at the chosen one).
+
+## Accuracy
+
+Accuracy is what matters most about a blaster. Blasters do a lot of damage, but far away
+most bolts miss, and a fast blaster only misses faster. With training and good gear you
+hit from everywhere.
+
+These help you, from the most to the least:
+
+* Skill. 1 point in Blaster Pistols, Blaster Rifles, Heavy Blasters or Sniper Rifles is
+  worth as much as +1.5 to hit with that kind, and 1 point in Marksmanship as much as +1
+  with all of them. Without training you still get a little better with each level.
+* Every +1 to hit on the blaster, the pack, your cuffs, gloves and other gear.
+* Dexterity, your class and your species.
+* An enemy who sleeps: you aim twice as well.
+
+These are against you:
+
+* Distance, more than anything else. Get close, or get good.
+* The armour of the enemy.
+* An enemy whom you cannot see: you aim half as well. Blind: a quarter.
+* A shield on your arm costs at least 10 to hit, and then a third of your aim.
+
+Each blaster has two numbers for this, press I to see them. Lower is better.
+
+- Handling | How hard it is to aim at all. Pistols are quick to aim, rifles need more
+  room, heavy blasters more still, and sniper rifles are clumsy.
+- Spread | How much each square of distance costs. Bad with pistols, better with rifles,
+  almost nothing with sniper rifles. A higher rate of fire makes it worse. The X-8 and
+  the big rifles that shoot 18 squares are better than others of their kind. The Scatter
+  Gun and the CA-87 hardly need to be aimed, but do not reach far.
+
+Your chance is aim / (aim + handling + spread x squares + half the armour). Aim is 4 for
+each +1 to hit, 6 for a point in the skill of the blaster, 4 for a point in Marksmanship,
+and 20 to 110 for your class and species. It is never less than 5% and never more than
+95%. The character sheet (C) shows your chance from 6 squares away, and I shows it for
+every distance.
+
+Some examples against an enemy of your own level. '+60 to hit' is everything together:
+blaster, pack, gear and dexterity.
+
+{{accuracy}}
 
 ## Fire until it drops
 
