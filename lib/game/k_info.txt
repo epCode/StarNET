@@ -7365,3 +7365,500 @@ P:0:4d5:0:0:0
 F:EASY_KNOW
 D:A bolt of energy, already fading.
 
+# BEGIN PLANETS
+N:1214:Scout Trooper Armour~
+G:[:W
+I:37:50:3
+W:88:0:110:38000
+A:88/3
+P:34:1d1:0:0:18
+F:STEALTH | SEARCH | INFRA | RES_FIRE | RES_COLD | FEATHER
+F:IGNORE_FIRE | WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:Light armor for people who live in the forest and hide there.
+
+N:1215:& Ewok Spear~
+G:/:s
+I:22:40:3
+W:86:0:50:14000
+A:86/3
+P:0:9d6:14:14:0
+F:STEALTH | SLAY_ANIMAL | SLAY_GIANT | VORPAL | SHOW_MODS | WINNERS_ONLY
+D:A stone tip on a wooden stick. It has killed more stormtroopers than you
+D:would like to think.
+
+N:1216:& Ewok Hood~
+G:]:W
+I:32:20:3
+W:86:0:12:16000
+A:86/3
+P:6:0d0:0:0:14
+F:STEALTH | WIS | LUCK | RES_FEAR | WINNERS_ONLY | IGNORE_WATER
+F:IGNORE_ACID
+D:Soft leather with a hole for each ear.
+
+N:1217:& Ewok Hang Glider~
+G:(:D
+I:35:20:3
+W:90:0:90:45000
+A:90/5
+P:8:0d0:0:0:12
+F:LEVITATE | FEATHER | DEX | SPEED | SPEED | WINNERS_ONLY
+F:IGNORE_WATER | IGNORE_ACID
+D:Hide, sticks and a lot of trust. It carries you over water, lava and pits.
+
+N:1218:& Gorax Hide Coat~
+G:(:u
+I:36:40:4
+W:92:0:260:42000
+A:92/5
+P:48:0d0:-2:0:20
+F:STR | CON | RES_COLD | RES_SOUND | RES_SHARDS | WINNERS_ONLY
+F:IGNORE_WATER | IGNORE_ACID
+D:A whole family could live in the sleeves.
+
+N:1219:Rebel Commando Fatigues~
+G:(:u
+I:36:41:4
+W:90:0:45:30000
+A:90/3
+P:18:0d0:0:0:16
+F:STEALTH | DEX | SEARCH | RES_CONF | RES_BLIND | WINNERS_ONLY
+F:IGNORE_WATER | IGNORE_ACID
+D:Green, brown, and made for people who blow up bunkers.
+
+N:1220:& A300 Blaster Rifle~
+G:L:u
+I:19:34:0
+W:90:0:80:64000
+A:90/3
+P:0:0d0:14:20:0
+F:SHOW_MODS | WINNERS_ONLY
+D:This blaster rifle drains 4 charges per shot.
+D:Rate of fire: x1.3.
+
+N:1221:& E-11s Sniper Rifle~
+G:L:u
+I:19:70:0
+W:92:0:85:98000
+A:92/4
+P:0:0d0:22:22:0
+F:SHOW_MODS | WINNERS_ONLY
+D:This sniper rifle drains 7 charges per shot.
+D:Rate of fire: x1.1.
+
+N:1222:& Ryyk Blade~
+G:\:B
+I:23:40:2
+W:95:0:120:46000
+A:95/3
+P:0:8d8:14:18:0
+F:STR | SLAY_DEMON | VORPAL | SHOW_MODS | WINNERS_ONLY
+D:A Wookiee blade as long as your arm. Wookiees carry two.
+
+N:1223:& Wroshyr Shield~
+G:):B
+I:34:20:2
+W:95:0:110:24000
+A:95/3
+P:26:1d1:0:0:16
+F:CON | RES_FIRE | RES_SHARDS | RES_ELEC | IGNORE_FIRE | WINNERS_ONLY
+F:IGNORE_WATER | IGNORE_ACID
+D:Cut from a tree that is older than the Republic. It hardly burns.
+
+N:1224:Wroshyr Bark Armour~
+G:[:W
+I:37:51:3
+W:96:0:240:40000
+A:96/3
+P:56:1d1:-1:0:22
+F:STR | CON | RES_FIRE | RES_ELEC | RES_POIS | REGEN
+F:WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:Bark, sap and fur, and no blaster bolt gets through on the first try.
+
+N:1225:& Wookiee War Helm~
+G:]:W
+I:32:21:3
+W:96:0:40:26000
+A:96/3
+P:14:0d0:0:0:16
+F:STR | RES_FEAR | RES_BLIND | RES_CONF | WINNERS_ONLY | IGNORE_WATER
+F:IGNORE_ACID
+D:Leather, bronze and goggles, for a very large head.
+
+N:1226:& Wyyyschokk Silk Cloak~
+G:(:D
+I:35:21:4
+W:97:0:8:44000
+A:97/4
+P:10:0d0:0:0:18
+F:STEALTH | DEX | RES_POIS | RES_SHARDS | FREE_ACT | WINNERS_ONLY
+F:IGNORE_WATER | IGNORE_ACID
+D:Spider silk is lighter than cloth and stronger than durasteel.
+
+N:1227:& Set~ of Wookiee Climbing Claws
+G:]:s
+I:31:10:2
+W:96:0:20:32000
+A:96/4
+P:8:3d5:6:8:12
+F:STR | CLIMB | BLOWS | WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:Made for wroshyr trees. They also work on people.
+
+N:1228:& Pair~ of Katarn Hide Boots
+G:]:s
+I:30:10:4
+W:97:0:35:22000
+A:97/3
+P:10:0d0:0:0:16
+F:SPEED | STEALTH | WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:Trandoshan hunters love them. The katarn did not.
+
+N:1229:& Heavy Bowcaster~
+G:L:u
+I:19:86:0
+W:95:0:140:72000
+A:95/3
+P:0:0d0:16:28:0
+F:SHOW_MODS | MUST2H | WINNERS_ONLY
+D:This bowcaster drains 6 charges per shot.
+D:Rate of fire: x0.8.
+
+N:1230:& Repeating Bowcaster~
+G:L:u
+I:19:87:0
+W:100:0:150:110000
+A:100/5
+P:0:0d0:14:22:0
+F:SHOW_MODS | MUST2H | WINNERS_ONLY
+D:This bowcaster drains 4 charges per shot.
+D:Rate of fire: x1.4.
+
+N:1231:Mustafarian Lava Suit~
+G:[:W
+I:37:52:2
+W:104:0:160:60000
+A:104/3
+P:46:1d1:0:0:22
+F:IM_FIRE | RES_COLD | RES_POIS | RES_BLIND | CON | IGNORE_FIRE
+F:WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:The miners wear it on the job. The job is lava.
+
+N:1232:& Lava Flea Shell Shield~
+G:):B
+I:34:21:3
+W:104:0:90:38000
+A:104/3
+P:30:1d1:0:0:18
+F:CON | RES_FIRE | RES_SOUND | RES_CHAOS | REDUC_FIRE | IGNORE_FIRE
+F:WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:The shell of a lava flea, polished until it shines.
+
+N:1233:& Pair~ of Lava Boots
+G:]:s
+I:30:11:5
+W:104:0:50:40000
+A:104/3
+P:12:0d0:0:0:18
+F:SPEED | RES_FIRE | LEVITATE | IGNORE_FIRE | WINNERS_ONLY | IGNORE_WATER
+F:IGNORE_ACID
+D:The soles never get hot. You do not even touch the ground.
+
+N:1234:& Inquisitor's Lightsaber~
+G:\:R
+I:24:14:2
+W:108:0:30:190000
+A:108/5
+P:0:9d8:18:20:0
+F:BLOWS | SHOW_MODS | MUST2H | BRAND_FIRE | SLAY_EVIL | VORPAL
+F:IGNORE_FIRE | IGNORE_ACID | IGNORE_ELEC | IGNORE_WATER | WINNERS_ONLY
+D:Two red blades on a ring. Press a button and it spins by itself.
+
+N:1235:& Black Sun Vibroblade~
+G:\:B
+I:23:41:5
+W:107:0:70:58000
+A:107/3
+P:0:8d7:16:18:0
+F:STEALTH | CRIT | BRAND_POIS | VORPAL | SHOW_MODS | WINNERS_ONLY
+D:The sign of the black sun is on the grip. Nobody asks where it comes from.
+
+N:1236:Black Sun Stealth Suit~
+G:(:u
+I:36:42:5
+W:108:0:60:64000
+A:108/3
+P:30:0d0:0:0:24
+F:STEALTH | DEX | RES_POIS | RES_CONF | RES_DARK | INVIS
+F:WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:Falleen soldiers wear it at night, and it is always night somewhere.
+
+N:1237:& Sith Mask~
+G:]:W
+I:32:22:4
+W:110:0:30:120000
+A:110/5
+P:10:0d0:6:6:18
+F:INT | MANA | RES_DARK | RES_NETHER | RES_FEAR | SEE_INVIS
+F:REGEN_MANA | AGGRAVATE | WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:You look through eyes that saw the old wars. Something looks back.
+
+N:1238:& Set~ of Sith Gauntlets
+G:]:s
+I:31:12:3
+W:109:0:25:90000
+A:109/5
+P:8:0d0:6:10:16
+F:INT | CON | SH_ELEC | RES_ELEC | HOLD_LIFE | WINNERS_ONLY
+F:IGNORE_WATER | IGNORE_ACID
+D:Dug up below Fortress Vader. They still crackle.
+
+N:1239:Death Trooper Armour~
+G:[:B
+I:38:46:4
+W:110:0:190:260000
+A:110/4
+P:62:2d4:0:0:30
+F:STEALTH | INFRA | RES_CONF | RES_BLIND | RES_SOUND | FREE_ACT
+F:RES_FIRE | RES_COLD | SEE_INVIS | IGNORE_ACID | IGNORE_FIRE | WINNERS_ONLY
+F:IGNORE_WATER
+D:Black, light and very expensive. Imperial Intelligence wants it back.
+
+N:1240:Royal Guard Armour~
+G:[:W
+I:37:53:3
+W:116:0:170:240000
+A:116/4
+P:60:1d1:0:0:32
+F:CON | SPEED | REFLECT | RES_ELEC | RES_FEAR | HOLD_LIFE
+F:RES_SHARDS | WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:Red from the helmet to the boots, so nobody sees the blood.
+
+N:1241:& Royal Guard Force Pike~
+G:/:s
+I:22:41:2
+W:114:0:120:130000
+A:114/3
+P:0:10d9:16:20:0
+F:BLOWS | BRAND_ELEC | VORPAL | MUST2H | SHOW_MODS | WINNERS_ONLY
+D:One touch stuns a bantha. Nobody has ever tried a second one.
+
+N:1242:& Electrostaff~
+G:\:s
+I:21:51:2
+W:100:0:110:90000
+A:100/3
+P:0:9d8:16:16:10
+F:BLOWS | BRAND_ELEC | RES_ELEC | MUST2H | SHOW_MODS | WINNERS_ONLY
+D:Purple lightning on both ends. It stops lightsabers.
+
+N:1243:Senator's Robe~
+G:(:u
+I:36:44:6
+W:94:0:40:90000
+A:94/3
+P:10:0d0:0:0:20
+F:CHR | LUCK | RES_CONF | REFLECT | WINNERS_ONLY | IGNORE_WATER
+F:IGNORE_ACID
+D:Silk from Naboo with a small personal shield in the collar.
+
+N:1244:& Armourweave Cloak~
+G:(:D
+I:35:22:3
+W:98:0:20:80000
+A:98/3
+P:24:0d0:0:0:24
+F:SPEED | RES_FIRE | RES_ELEC | RES_SHARDS | RES_SOUND | WINNERS_ONLY
+F:IGNORE_WATER | IGNORE_ACID
+D:It looks like cloth, and it stops a blaster bolt.
+
+N:1245:& Temple Guard Mask~
+G:]:W
+I:32:23:4
+W:108:0:25:140000
+A:108/4
+P:16:0d0:0:0:26
+F:WIS | SPEED | RES_LITE | RES_BLIND | RES_FEAR | RES_CONF
+F:SEE_INVIS | WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:Whoever wears it has no name and no face, only a duty.
+
+N:1246:& Temple Guard's Lightsaber Pike~
+G:\:R
+I:24:15:2
+W:108:0:40:230000
+A:108/5
+P:0:10d8:18:18:0
+F:BLOWS | SHOW_MODS | MUST2H | BRAND_FIRE | RES_LITE | LITE1
+F:SLAY_DEMON | IGNORE_FIRE | IGNORE_ACID | IGNORE_ELEC | IGNORE_WATER | WINNERS_ONLY
+D:A yellow blade on each end. It guarded the Temple for a thousand years.
+
+N:1247:& Jedi Master's Lightsaber~
+G:\:R
+I:24:16:4
+W:110:0:20:280000
+A:110/6
+P:0:10d7:22:20:0
+F:WIS | MANA | SHOW_MODS | SHOULD2H | BRAND_FIRE | FREE_ACT
+F:REGEN_MANA | SLAY_DEMON | IGNORE_FIRE | IGNORE_ACID | IGNORE_ELEC | IGNORE_WATER
+F:WINNERS_ONLY
+D:It was hidden in the wall of the Temple on the last night.
+
+N:1248:& Pair~ of Rocket Boots
+G:]:s
+I:30:12:8
+W:100:0:80:150000
+A:100/4
+P:10:0d0:0:0:16
+F:SPEED | LEVITATE | RES_FIRE | WINNERS_ONLY | IGNORE_WATER | IGNORE_ACID
+D:Point your toes down. Never lean back.
+
+N:1249:& Set~ of Slicer's Gloves
+G:]:s
+I:31:11:5
+W:96:0:8:60000
+A:96/3
+P:4:0d0:8:4:12
+F:DEX | SEARCH | DISARM | RES_ELEC | FREE_ACT | WINNERS_ONLY
+F:IGNORE_WATER | IGNORE_ACID
+D:A hundred tiny tools, one for each finger joint and each lock.
+
+N:1250:& LL-30 Blaster Pistol~
+G:L:u
+I:19:18:0
+W:94:0:28:78000
+A:94/3
+P:0:0d0:18:18:0
+F:SHOW_MODS | WINNERS_ONLY
+D:This pistol drains 3 charges per shot.
+D:Rate of fire: x1.3.
+
+N:1251:& WESTAR-35 Blaster Pistol~
+G:L:u
+I:19:19:0
+W:98:0:22:92000
+A:98/4
+P:0:0d0:20:16:0
+F:SHOW_MODS | WINNERS_ONLY
+D:This pistol drains 3 charges per shot.
+D:Rate of fire: x1.5.
+
+N:1252:& Z-6 Rotary Blaster Cannon~
+G:L:u
+I:19:50:0
+W:100:0:210:125000
+A:100/4
+P:0:0d0:8:18:0
+F:SHOW_MODS | MUST2H | WINNERS_ONLY
+D:This heavy blaster drains 3 charges per shot.
+D:Rate of fire: x2.0.
+
+N:1253:& 74-Z Speeder Bike~
+G:~:y
+I:11:20:0
+W:1:0:100:60000
+P:0:0d0:0:0:0
+F:IGNORE_ACID | IGNORE_FIRE | IGNORE_WATER | IGNORE_ELEC
+D:Keep it in your pack. Outside of towns and dungeons you ride it, and you
+D:are 20 faster. It works on every planet.
+
+N:1254:& Tamed Mylaya~
+G:~:y
+I:11:21:0
+W:1:0:100:75000
+P:0:0d0:0:0:0
+F:IGNORE_ACID | IGNORE_FIRE | IGNORE_WATER | IGNORE_ELEC
+D:Keep it in your pack. Outside of towns and dungeons you ride it: you are
+D:15 faster, and trees do not stop you.
+
+N:1255:& Saddled Lava Flea~
+G:~:y
+I:11:22:0
+W:1:0:100:90000
+P:0:0d0:0:0:0
+F:IGNORE_ACID | IGNORE_FIRE | IGNORE_WATER | IGNORE_ELEC
+D:Keep it in your pack. Outside of towns and dungeons you ride it: you are
+D:15 faster, and you jump over lava, water and cliffs.
+
+N:1256:& Bowl~ of Ewok Stew
+G:,:u
+I:80:220:6000
+W:1:0:8:300
+P:0:0d0:0:0:0
+D:Better do not ask what is in it. It heals you and makes you brave.
+
+N:1257:& Dex's Special~
+G:,:u
+I:80:221:8000
+W:1:0:8:900
+P:0:0d0:0:0:0
+D:Two eggs, a nerf steak, and something blue. You feel strong and fast for a
+D:while.
+
+N:1258:& Wookiee-Ookiee~
+G:,:u
+I:80:222:7000
+W:1:0:8:700
+P:0:0d0:0:0:0
+D:Baked with wasaka berries. It gives you a lot of strength for a while.
+
+N:1259:& Glass~ of Mustafarian Firewater
+G:,:u
+I:80:223:1500
+W:1:0:8:800
+P:0:0d0:0:0:0
+D:It burns twice. Then fire does not hurt you much for a while.
+
+N:1260:& Bandolier~
+G:(:u
+I:36:45:0
+W:1:0:60:500
+P:20:0d0:0:0:0
+D:A belt full of ammunition, worn over the shoulder.
+
+N:1261:& Long Coat~
+G:(:D
+I:35:23:0
+W:1:0:20:200
+P:10:0d0:0:0:0
+D:A long coat with a hood.
+
+N:1262:& Walking Stick~
+G:\:s
+I:21:52:0
+W:1:0:40:50
+P:0:3d6:0:0:0
+D:Something to lean on.
+
+N:1263:& Grand Admiral's Uniform~
+G:(:u
+I:36:46:0
+W:1:0:40:5000
+P:20:0d0:0:0:0
+D:White, with golden shoulders.
+
+N:1264:& Kyber Heart~
+G:~:y
+I:11:23:0
+W:105:0:5:60000
+A:105/12
+P:0:0d0:0:0:0
+D:A flawless kyber crystal. The lightsaber smith on Coruscant pays a lot for
+D:it, or makes something with it.
+
+N:1265:& Cortosis Plate~
+G:~:y
+I:11:24:0
+W:95:0:60:25000
+A:95/8
+P:0:0d0:0:0:0
+D:Raw cortosis. The upgrade workshop in The Works needs it.
+
+N:1266:& Beskar Ingot~
+G:~:y
+I:11:25:0
+W:100:0:50:40000
+A:100/10
+P:0:0d0:0:0:0
+D:With the stamp of the Empire on it. The upgrade workshop in The Works
+D:needs it.
+
+# END PLANETS

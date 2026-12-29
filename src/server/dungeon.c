@@ -2053,6 +2053,7 @@ void world_surface_day(struct worldpos *wpos) {
 	if (sector000separation && 0 == WPOS_SECTOR000_Z &&
 	    wpos->wx == WPOS_SECTOR000_X && wpos->wy == WPOS_SECTOR000_Y) return;
 	if (l_ptr && (l_ptr->flags2 & LF2_INDOORS)) return;
+	if (planet_is_dark(wpos)) return;
 
 	/* Hack -- Scan the level */
 	for (y = 0; y < MAX_HGT; y++)
@@ -2079,6 +2080,7 @@ void world_surface_night(struct worldpos *wpos) {
 	if (sector000separation && 0 == WPOS_SECTOR000_Z &&
 	    wpos->wx == WPOS_SECTOR000_X && wpos->wy == WPOS_SECTOR000_Y) return;
 	if (l_ptr && (l_ptr->flags2 & LF2_INDOORS)) return;
+	if (planet_is_dark(wpos) || planet_is_lit(wpos)) return;
 
 	/* Hack -- Scan the level */
 	for (y = 0; y < MAX_HGT; y++)
@@ -4684,6 +4686,9 @@ static void do_recall(int Ind, bool bypass) {
 			p_ptr->recall_pos.wx = p_ptr->town_x;
 			p_ptr->recall_pos.wy = p_ptr->town_y;
 		}
+
+		/* The speeder can't fly to another world */
+		if (world_of(p_ptr->recall_pos.wx, p_ptr->recall_pos.wy) != world_at(&p_ptr->wpos) && !is_admin(p_ptr)) world_port(world_at(&p_ptr->wpos), &p_ptr->recall_pos);
 
 #ifdef RECALL_MAX_RANGE
 		dis = distance(p_ptr->recall_pos.wy, p_ptr->recall_pos.wx,
@@ -9569,6 +9574,24 @@ void process_player_change_wpos(int Ind) {
 		}
 		break;
 
+	case LEVEL_TO_PORT:
+		/* StarNET: The ships land next to the spaceport */
+		for (y = 1; y < MAX_HGT - 1 && !startx; y++)
+			for (x = 1; x < MAX_WID - 1; x++) {
+				struct c_special *cs_ptr;
+
+				if (zcave[y][x].feat != FEAT_SHOP || !(cs_ptr = GetCS(&zcave[y][x], CS_SHOP))) continue;
+				if (cs_ptr->sc.omni != STORE_DOCKING_BAY && cs_ptr->sc.omni != STORE_SPACEPORT && cs_ptr->sc.omni != STORE_TAXI) continue;
+				startx = x;
+				starty = y;
+				break;
+			}
+		if (!startx) {
+			starty = level_rand_y(wpos);
+			startx = level_rand_x(wpos);
+		}
+		break;
+
 	case LEVEL_TO_TEMPLE:
 		/* Try to find a temple's sickbay area */
 		for (y = 0; y < MAX_HGT; y++) {
@@ -9642,6 +9665,12 @@ void process_player_change_wpos(int Ind) {
 			startx = emergency_x;
 			starty = emergency_y;
 		}
+	}
+
+	/* StarNET: Never start outside of the map */
+	if (!startx || !starty) {
+		starty = level_rand_y(wpos);
+		startx = level_rand_x(wpos);
 	}
 
 	/* Did we take a staircase into/inside a one-way dungeon? */
@@ -10154,6 +10183,9 @@ void process_player_change_wpos(int Ind) {
 		p_ptr->warning_depth = 2;
 		p_ptr->warning_wor = p_ptr->warning_wor2 = 1;
 	}
+
+	/* StarNET: Things that happen on the other worlds */
+	planet_arrive(Ind);
 
 	if (in_deathfate_x(wpos)) wiz_lite_extra(Ind);
 
@@ -11303,6 +11335,9 @@ redo_world:
 		}
 	}
 
+	/* StarNET: Build the other worlds, or whatever is missing of them */
+	planets_setup();
+
 	/* Initialize wilderness 'level' */
 	init_wild_info_aux(0,0);
 
@@ -12231,7 +12266,7 @@ static void process_wild_weather() {
 			/* create cloud at random starting x, y world _grid_ coords (!) */
 			cloud_create(i,
 			    rand_int(MAX_WILD_X * MAX_WID),
-			    rand_int(MAX_WILD_Y * MAX_HGT),
+			    rand_int(MAIN_WILD_Y * MAX_HGT),
 			    FALSE);
  #endif
 		}

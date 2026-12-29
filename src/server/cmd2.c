@@ -6734,7 +6734,7 @@ int get_shooter_mult(object_type *o_ptr) {
 int gun_skill(int sval) {
 	if (sval <= SV_GUN_PISTOL_END || sval == SV_GUN_DISRUPTOR_PISTOL) return(SKILL_PISTOL);
 	if (sval <= SV_GUN_RIFLE_END || sval == SV_GUN_SCATTER || sval == SV_GUN_SHOCK || sval == SV_GUN_DISRUPTOR_RIFLE) return(SKILL_RIFLE);
-	if (sval <= SV_GUN_HEAVY_END || sval == SV_GUN_BOWCASTER || sval == SV_GUN_ROCKET) return(SKILL_HEAVY);
+	if (sval <= SV_GUN_HEAVY_END || sval == SV_GUN_BOWCASTER || sval == SV_P_HBOWCASTER || sval == SV_P_RBOWCASTER || sval == SV_GUN_ROCKET) return(SKILL_HEAVY);
 	return(SKILL_SNIPER);
 }
 /* Power packs: 'number' is how many packs there are, and 'pval2' how many

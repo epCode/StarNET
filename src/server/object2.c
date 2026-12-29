@@ -1069,6 +1069,10 @@ errr get_obj_num_prep(u32b resf) {
 		/* Access the index */
 		k_idx = entry->index;
 
+		/* StarNET: things that only exist on other worlds */
+		if (!planet_kind_ok(k_idx)) continue;
+		p *= planet_kind_bonus(k_idx);
+
 		if (!(resf & RESF_WINNER) && (k_info[k_idx].flags5 & TR5_WINNERS_ONLY)) continue;
 		if ((resf & RESF_FORCERANDART) && !randart_eligible(k_info[k_idx].tval)) continue;
 
@@ -1269,6 +1273,10 @@ errr get_obj_num_prep_tval(int tval, u32b resf) {
 
 		/* Access the index */
 		k_idx = entry->index;
+
+		/* StarNET: things that only exist on other worlds */
+		if (!planet_kind_ok(k_idx)) continue;
+		p *= planet_kind_bonus(k_idx);
 
 		/* Call the hook and adjust the probability */
 		if (hook) {
@@ -8143,7 +8151,7 @@ u32b place_object_restrictor = RESF_NONE;
  * This routine requires a clean floor grid destination.
  */
 //void place_object(struct worldpos *wpos, int y, int x, bool good, bool great)
-void place_object(int Ind, struct worldpos *wpos, int y, int x, bool good, bool great, bool verygreat, u32b resf, obj_theme theme, int luck, byte removal_marker, bool preown) {
+static void place_object_aux(int Ind, struct worldpos *wpos, int y, int x, bool good, bool great, bool verygreat, u32b resf, obj_theme theme, int luck, byte removal_marker, bool preown) {
 	int prob, base, tmp_luck, i, dlev;
 	int tries = 0, k_idx, debug_k_idx = 0;
 	object_type forge;
@@ -8482,6 +8490,15 @@ void place_object(int Ind, struct worldpos *wpos, int y, int x, bool good, bool 
 	//'axe_hack':
 	if (((resf & (RESF_COND_DARKSWORD | RESF_COND_BLUNT)) == (RESF_COND_DARKSWORD | RESF_COND_BLUNT))
 	    && forge.tval == TV_AXE) place_object_restrictor |= RESF_COND_DARKSWORD | RESF_COND_BLUNT;
+}
+
+/* StarNET: remembers on which world we are, for things that only exist there */
+void place_object(int Ind, struct worldpos *wpos, int y, int x, bool good, bool great, bool verygreat, u32b resf, obj_theme theme, int luck, byte removal_marker, bool preown) {
+	int old = gen_world;
+
+	gen_world = on_planet(wpos) ? (world_at(wpos) != WORLD_TATOOINE ? world_at(wpos) : WORLD_CORUSCANT) : 0;
+	place_object_aux(Ind, wpos, y, x, good, great, verygreat, resf, theme, luck, removal_marker, preown);
+	gen_world = old;
 }
 
 /* Like place_object(), but doesn't actually drop the object to the floor -  C. Blue */

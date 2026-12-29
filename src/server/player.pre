@@ -731,6 +731,9 @@ struct player_type {
 
 	s16b num_blow;		/* Number of blows */
 	s16b num_fire;		/* Number of shots */
+	s32b pdata[64];		/* StarNET: doings on other worlds */
+	s16b recall_x;
+	s16b recall_y;
 	s16b shots10;		/* Number of shots x rate of fire, in tenths */
 	s16b num_spell;		/* Number of spells */
 
@@ -989,6 +992,10 @@ extern bool telekinesis(int Ind, object_type *o_ptr, int max_weight);
 #endif
 extern void telekinesis_aux(int Ind, int item);
 extern void recall_player(int Ind, char *message);
+extern void planet_fly(int Ind, int num);
+extern void planet_arrive(int Ind);
+extern void planet_kill(int Ind, int r_idx);
+extern void coruscant_spot(int Ind);
 extern int apply_dodge_chance(int Ind, int attack_level);
 extern void respec_skill(int Ind, int i, bool update_skill, bool polymorph);
 extern void respec_skills(int Ind, bool update_skills);

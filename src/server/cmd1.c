@@ -7782,8 +7782,7 @@ void move_player(int Ind, int dir, int do_pickup, char *consume_full_energy) {
 			}
 
 			/* check to make sure he hasnt hit the edge of the world */
-			if (nwpos.wx < 0 || nwpos.wx >= MAX_WILD_X ||
-			    nwpos.wy < 0 || nwpos.wy >= MAX_WILD_Y) {
+			if (!in_bounds_wild(nwpos.wy, nwpos.wx) || world_of(nwpos.wx, nwpos.wy) != world_of(p_ptr->wpos.wx, p_ptr->wpos.wy)) {
 				p_ptr->px = oldx;
 				p_ptr->py = oldy;
 				return;
@@ -8416,6 +8415,9 @@ void move_player(int Ind, int dir, int do_pickup, char *consume_full_energy) {
 
 		/* Moved this down so it's after 'do_cmd_trad_house()' which sets store_num (used for ambient sfx in moved_player()->grid_affects_player()) */
 		moved_player(Ind, p_ptr, zcave, ox, oy);
+
+		/* StarNET: Is this the place you were looking for? */
+		if (c_ptr->feat == FEAT_JOBSPOT) coruscant_spot(Ind);
 
 		if (rnd) run_init(Ind, dir);
 	}

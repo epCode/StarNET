@@ -5119,6 +5119,9 @@ void calc_boni(int Ind) {
 		p_ptr->dis_to_a -= 20;
 	}
 
+	/* StarNET: Riding, but only under the open sky */
+	planet_mount(Ind);
+
 	/* Temporary "fast" */
 	if (p_ptr->fast) p_ptr->pspeed += p_ptr->fast_mod;
 
@@ -5721,7 +5724,7 @@ void calc_boni(int Ind) {
 				if (sk >= 375) { p_ptr->xtra_might++; csheet_boni[14].migh++; }
 				if (sk >= 500) { p_ptr->num_fire++; csheet_boni[14].shot++; }
 				/* These things are heavy. Training lets you carry them at a normal pace. */
-				if (o_ptr->sval != SV_GUN_BOWCASTER) {
+				if (o_ptr->sval != SV_GUN_BOWCASTER && o_ptr->sval != SV_P_HBOWCASTER && o_ptr->sval != SV_P_RBOWCASTER) {
 					int slow = 4 - sk / 100;
 
 					if (slow > 0) { p_ptr->pspeed -= slow; csheet_boni[14].spd -= slow; }
@@ -11734,6 +11737,9 @@ void handle_request_return_num(int Ind, int id, int num) {
 	case RID_PLANET:
 		planet_fly(Ind, num);
 		break;
+	case RID_TAXI: case RID_BET:
+		coruscant_number(Ind, id, num);
+		break;
 
 	case RID_SPIN_WHEEL: {
 		bool win = FALSE;
@@ -12024,6 +12030,9 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 	}
 
 	switch (id) {
+	case RID_JOB_ACCEPT: case RID_JOB_QUIT: case RID_GANG_JOIN: case RID_GANG_LEAVE: case RID_BRIBE:
+		coruscant_confirm(Ind, id, cfr);
+		return;
 #ifdef ENABLE_GO_GAME
 	case RID_GO:
 		if (p_ptr->store_num == -1) return; /* Discard if we left the building */

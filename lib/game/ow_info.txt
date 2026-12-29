@@ -472,3 +472,186 @@ I:5000:210:115:6:6
 C:120:100:80
 #L:Merchant
 #H:Rogue
+
+# BEGIN PLANETS
+N:72:The port officer(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:73:Romba(Ewok)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:74:Paploo(Ewok)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:75:The village cook(Ewok)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:76:Major Derlin(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:77:2-1B(Droid)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:78:General Madine(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:79:Attichitcuk(Wookiee)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:80:Wullffwarro(Wookiee)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:81:The beast tamer(Wookiee)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:82:Malla(Wookiee)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:83:Tarfful(Wookiee)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:84:Cradossk(Trandoshan)
+I:60000:160:105:6:12
+C:120:100:80
+
+N:85:The armorer(Weequay)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:86:The stable master(Weequay)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:87:The Klegger foreman(Human)
+I:60000:160:105:6:12
+C:120:100:80
+
+N:88:A man in black(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:89:The customs officer(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:90:The driver(Rodian)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:91:The merchant(Togruta)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:92:Dexter Jettster(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:93:The broker(Rodian)
+I:60000:160:105:6:12
+C:120:100:80
+
+N:94:The parts dealer(Ugnaught)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:95:The bartender(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:96:The dealer(Umbaran)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:97:An old clone(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:98:The tailor(Umbaran)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:99:The jeweler(Umbaran)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:100:The banker(Umbaran)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:101:The gun dealer(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:102:The Auctioneer(Umbaran)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:103:The mechanic(Ugnaught)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:104:The component dealer(Ugnaught)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:105:A nervous agent(Weequay)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:106:The officer(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:107:The slicer(Rodian)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:108:The ringmaster(Trandoshan)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:109:The curator(Miraluka)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:110:The landlord(Rodian)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:111:The man without a name(Miraluka)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:112:An old droid(Droid)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:113:The keeper(Miraluka)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:114:A captain with a mask(Rodian)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:115:A quiet man in black(Human)
+I:30000:160:105:6:12
+C:120:100:80
+
+N:116:Lady Margo(Umbaran)
+I:30000:160:105:6:12
+C:120:100:80
+
+# END PLANETS

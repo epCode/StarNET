@@ -1405,22 +1405,22 @@ void teleport_player_level(int Ind, bool force) {
 		do {
 			switch (rand_int(4)) {
 			case DIR_NORTH:
-				if (new_depth.wy < MAX_WILD_Y - 1)
+				if (world_step(&new_depth, 0, 1))
 					new_depth.wy++;
 				msg = "A gust of wind blows you north.";
 				break;
 			case DIR_EAST:
-				if (new_depth.wx < MAX_WILD_X - 1)
+				if (world_step(&new_depth, 1, 0))
 					new_depth.wx++;
 				msg = "A gust of wind blows you east.";
 				break;
 			case DIR_SOUTH:
-				if (new_depth.wy > 0)
+				if (world_step(&new_depth, 0, -1))
 					new_depth.wy--;
 				msg = "A gust of wind blows you south.";
 				break;
 			case DIR_WEST:
-				if (new_depth.wx > 0)
+				if (world_step(&new_depth, -1, 0))
 					new_depth.wx--;
 				msg = "A gust of wind blows you west.";
 				break;
@@ -1522,22 +1522,22 @@ void teleport_players_level(struct worldpos *wpos) {
 		do {
 			switch (rand_int(4)) {
 			case DIR_NORTH:
-				if (new_wpos.wy < MAX_WILD_Y - 1)
+				if (world_step(&new_wpos, 0, 1))
 					new_wpos.wy++;
 				msg = "A sudden strange gust of wind blows you north.";
 				break;
 			case DIR_EAST:
-				if (new_wpos.wx < MAX_WILD_X - 1)
+				if (world_step(&new_wpos, 1, 0))
 					new_wpos.wx++;
 				msg = "A sudden strange gust of wind blows you east.";
 				break;
 			case DIR_SOUTH:
-				if (new_wpos.wy > 0)
+				if (world_step(&new_wpos, 0, -1))
 					new_wpos.wy--;
 				msg = "A sudden strange gust of wind blows you south.";
 				break;
 			case DIR_WEST:
-				if (new_wpos.wx > 0)
+				if (world_step(&new_wpos, -1, 0))
 					new_wpos.wx--;
 				msg = "A sudden strange gust of wind blows you west.";
 				break;

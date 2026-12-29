@@ -949,6 +949,7 @@ int getlevel(struct worldpos *wpos) {
 
 	if (wpos->wz == 0) {
 		/* ground level */
+		if (world_of(wpos->wx, wpos->wy) != WORLD_TATOOINE && w_ptr->type != WILD_TOWN) return(planet_level(wpos));
 #ifdef WILD_LEVEL_DEPENDS_ON_TOWN
 		return(w_ptr->radius + w_ptr->town_lev / 3);
 #else
@@ -3827,8 +3828,8 @@ void map_info(int Ind, int y, int x, byte *ap, char32_t *cp, bool palanim) {
 				msg_format(Ind, "\374\377i***\377B You discovered the staircase to a new dungeon, '\377U%s\377B',", get_dun_name(tpos.wx, tpos.wy, d_ptr == wild->tower, d_ptr, 0, FALSE));
 				msg_print(Ind, "\374\377B    that nobody has found before! \377i***");
 				/* Announce it to publicly */
-				l_printf("%s \\{B%s discovered a dungeon: %s\n", showdate(), p_ptr->name, get_dun_name(tpos.wx, tpos.wy, d_ptr == wild->tower, d_ptr, 0, FALSE));
-				msg_broadcast_format(Ind, "\374\377i*** \377B%s discovered a dungeon: '%s'! \377i***", p_ptr->name, get_dun_name(tpos.wx, tpos.wy, d_ptr == wild->tower, d_ptr, 0, FALSE));
+				if (world_at(&tpos) == WORLD_TATOOINE) l_printf("%s \\{B%s discovered a dungeon: %s\n", showdate(), p_ptr->name, get_dun_name(tpos.wx, tpos.wy, d_ptr == wild->tower, d_ptr, 0, FALSE));
+				planet_news(Ind, &tpos, "\374\377i*** \377B%s discovered a dungeon: '%s'! \377i***", p_ptr->name, get_dun_name(tpos.wx, tpos.wy, d_ptr == wild->tower, d_ptr, 0, FALSE));
  #ifdef DUNFOUND_REWARDS_NORMAL
 				dunfound_reward(Ind, d_ptr);
  #endif
@@ -5397,16 +5398,19 @@ static void wild_display_mini_map(int Ind, char mode) {
 	bool admin = is_admin(p_ptr), sent_pos = FALSE;
 
 
-	if (CL_WINDOW_WID > MAX_WILD_X + 2) {//+ 2 for border
-		offset_x = (CL_WINDOW_WID - MAX_WILD_X) / 2 - 1;//-1 for border
-		max_wx = MAX_WILD_X + 2;
+	/* Each world has a map of its own */
+	int cw = world_at(&p_ptr->wpos), wx0 = world_x0(cw), wy0 = world_y0(cw), ww = world_wid(cw), wh = world_hgt(cw);
+
+	if (CL_WINDOW_WID > ww + 2) {//+ 2 for border
+		offset_x = (CL_WINDOW_WID - ww) / 2 - 1;//-1 for border
+		max_wx = ww + 2;
 	} else {
 		offset_x = 0;
 		max_wx = CL_WINDOW_WID;
 	}
-	if (CL_WINDOW_HGT > MAX_WILD_Y + 2) {//+ 2 for border
-		//offset_y = (CL_WINDOW_HGT - MAX_WILD_Y) / 2 - 1;//-1 for border
-		max_wy = MAX_WILD_Y + 2;
+	if (CL_WINDOW_HGT > wh + 2) {//+ 2 for border
+		//offset_y = (CL_WINDOW_HGT - wh) / 2 - 1;//-1 for border
+		max_wy = wh + 2;
 	} else {
 		//offset_y = 0;
 		max_wy = CL_WINDOW_HGT;
@@ -5429,8 +5433,8 @@ static void wild_display_mini_map(int Ind, char mode) {
 
 	/* Modify location */
 	if ((mode & ~0x1) == 0x0) {
-		p_ptr->tmp_x = p_ptr->wpos.wx;
-		p_ptr->tmp_y = p_ptr->wpos.wy;
+		p_ptr->tmp_x = p_ptr->wpos.wx - wx0;
+		p_ptr->tmp_y = p_ptr->wpos.wy - wy0;
 	}
 	if (mode & 0x2) p_ptr->tmp_y -= 9;//10..11*2
 	if (mode & 0x4) p_ptr->tmp_x += 9;//31..32*2
@@ -5440,15 +5444,15 @@ static void wild_display_mini_map(int Ind, char mode) {
 	/* limit */
 	if (p_ptr->tmp_x < 0) p_ptr->tmp_x = 0;
 	if (p_ptr->tmp_y < 0) p_ptr->tmp_y = 0;
-	if (p_ptr->tmp_x >= MAX_WILD_X) p_ptr->tmp_x = MAX_WILD_X - 1;
-	if (p_ptr->tmp_y >= MAX_WILD_Y) p_ptr->tmp_y = MAX_WILD_Y - 1;
+	if (p_ptr->tmp_x >= ww) p_ptr->tmp_x = ww - 1;
+	if (p_ptr->tmp_y >= wh) p_ptr->tmp_y = wh - 1;
 #else
 	/* limit, align so that the map fills out the screen,
 	   instead of always centering the '@-sector'. */
 	if (p_ptr->tmp_x < (max_wx + 0) / 2 - 1) p_ptr->tmp_x = (max_wx + 0) / 2 - 1;
 	if (p_ptr->tmp_y < (max_wy - 0) / 2 - 2) p_ptr->tmp_y = (max_wy - 0) / 2 - 2;
-	if (p_ptr->tmp_x > MAX_WILD_X - (max_wx - 0) / 2 + 1) p_ptr->tmp_x = MAX_WILD_X - (max_wx - 0) / 2 + 1;
-	if (p_ptr->tmp_y > MAX_WILD_Y - (max_wy + 0) / 2 - 0) p_ptr->tmp_y = MAX_WILD_Y - (max_wy + 0) / 2 - 0;
+	if (p_ptr->tmp_x > ww - (max_wx - 0) / 2 + 1) p_ptr->tmp_x = ww - (max_wx - 0) / 2 + 1;
+	if (p_ptr->tmp_y > wh - (max_wy + 0) / 2 - 0) p_ptr->tmp_y = wh - (max_wy + 0) / 2 - 0;
 #endif
 
 
@@ -5457,17 +5461,17 @@ static void wild_display_mini_map(int Ind, char mode) {
 		/* for each column */
 		for (x = 0; x < max_wx; x++) {
 			/* Location */
-			twpos.wy = p_ptr->tmp_y + (max_wy) / 2 - y;
-			twpos.wx = p_ptr->tmp_x - (max_wx) / 2 + x;
+			twpos.wy = p_ptr->tmp_y + (max_wy) / 2 - y + wy0;
+			twpos.wx = p_ptr->tmp_x - (max_wx) / 2 + x + wx0;
 
-			if (twpos.wy >= 0 && twpos.wy < MAX_WILD_Y && twpos.wx >= 0 && twpos.wx < MAX_WILD_X)
+			if (twpos.wy >= wy0 && twpos.wy < wy0 + wh && twpos.wx >= wx0 && twpos.wx < wx0 + ww)
 				type = determine_wilderness_type(&twpos);
 			/* if off the map, set to unknown type */
 			else type = -1;
 
 			/* if the player hasnt been here, dont show him the terrain */
 			/* Hack -- serverchez has knowledge of the full world */
-			if (!p_ptr->admin_dm && !(p_ptr->wild_map[wild_idx(&twpos) / 8] & (1U << (wild_idx(&twpos) % 8)))) type = -1;
+			if (type != -1 && !p_ptr->admin_dm && !(p_ptr->wild_map[wild_idx(&twpos) / 8] & (1U << (wild_idx(&twpos) % 8)))) type = -1;
 			/* hack --  the town is always known */
 
 			switch (type) {
@@ -5487,7 +5491,10 @@ static void wild_display_mini_map(int Ind, char mode) {
 				case WILD_DESERT: tc = '~'; ta = TERM_YELLOW; break;
 				case WILD_ICE: tc = '.'; ta = TERM_WHITE; break;
 				case -1: tc = ' '; ta = TERM_DARK; break;
-				default: tc = 'O'; ta = TERM_YELLOW; break;
+				default:
+					tc = 'O'; ta = TERM_YELLOW;
+					planet_map_symbol(type, &tc, &ta);
+					break;
 			}
 #ifdef WILDMAP_SHOWS_STAIRS
 			if (type != -1 && type != WILD_TOWN) {
@@ -5593,13 +5600,13 @@ static void wild_display_mini_map(int Ind, char mode) {
 		int yy = p_ptr->tmp_y + max_wy / 2;
 
 		/* On bottom border? */
-		if (p_ptr->wpos.wy < yy - (max_wy - 2)) Send_mini_map_pos(Ind, mmpx + offset_x, max_wy - 1, p_ptr->wpos.wy - p_ptr->tmp_y, ma[max_wy - 1][mmpx], '-');
+		if (p_ptr->wpos.wy - wy0 < yy - (max_wy - 2)) Send_mini_map_pos(Ind, mmpx + offset_x, max_wy - 1, p_ptr->wpos.wy - wy0 - p_ptr->tmp_y, ma[max_wy - 1][mmpx], '-');
 		/* On top border? */
-		else if (p_ptr->wpos.wy > yy) Send_mini_map_pos(Ind, mmpx + offset_x, 0, p_ptr->wpos.wy - p_ptr->tmp_y, ma[0][mmpx], '-');
+		else if (p_ptr->wpos.wy - wy0 > yy) Send_mini_map_pos(Ind, mmpx + offset_x, 0, p_ptr->wpos.wy - wy0 - p_ptr->tmp_y, ma[0][mmpx], '-');
 		/* On pfft? */
 		else Send_mini_map_pos(Ind, -1, 0, 0, 0, 0); /* paranoia */
 #endif
-	} else Send_mini_map_pos(Ind, mmpx + offset_x, mmpy, p_ptr->wpos.wy - p_ptr->tmp_y, ma[mmpy][mmpx], mc[mmpy][mmpx]);
+	} else Send_mini_map_pos(Ind, mmpx + offset_x, mmpy, p_ptr->wpos.wy - wy0 - p_ptr->tmp_y, ma[mmpy][mmpx], mc[mmpy][mmpx]);
 
 
 	/* Display each map line in order */

@@ -11,6 +11,9 @@ Contents
     (0.2) The most important keys
     (0.3) The first hour
     (0.4) Tips that keep you alive
+    (0.5) Playing with friends
+    (0.6) The Dungeonmaster
+    (0.7) Where this game comes from
 (1) The story
     (1.1) How to win
     (1.2) Jabba's Palace and the people in it
@@ -33,10 +36,23 @@ Contents
     (8.2) Dungeons
     (8.3) The desert
     (8.4) Useful places
-(9) Playing with friends, and credits
-    (9.1) Friends
-    (9.2) The Dungeonmaster
-    (9.3) Where this game comes from
+(9) The other worlds
+    (9.1) Flying, walking and riding
+    (9.2) Endor
+    (9.3) Kashyyyk
+    (9.4) Mustafar
+    (9.5) Coruscant
+    (9.6) Coruscant: twelve jobs
+    (9.7) Coruscant: the gang war
+    (9.8) Coruscant: the twelve criminals
+    (9.9) Coruscant: the Pit
+    (9.10) Coruscant: the eight relics
+    (9.11) Coruscant: police, workshops, casino, flats
+    (9.12) Hunts
+    (9.13) The Death Star
+    (9.14) Enemies of the other worlds
+    (9.15) Items of the other worlds
+    (9.16) Legendary items of the other worlds
 
 
 ===============================================================================
@@ -137,6 +153,36 @@ things up.
   * Look at an enemy with 'l' and at your knowledge about it with '~'.
 
 
+(0.5) Playing with friends
+-------------------------------------------------------------------------------
+
+StarNET is made for several players. One of you runs the server, the others
+start the client with the address: './starnet 192.168.1.20'. The server
+listens on port 18348. For people outside of your home, your router has to
+forward that port. SHIFT+P makes a party that shares experience.
+
+
+(0.6) The Dungeonmaster
+-------------------------------------------------------------------------------
+
+The account named 'Dungeonmaster' is the administrator. Create it first if you
+run a server for others, so nobody else gets it. It has commands like /help
+admin.
+
+
+(0.7) Where this game comes from
+-------------------------------------------------------------------------------
+
+StarNET is made out of TomeNET 4.9.3 (www.tomenet.eu), which was made by C.
+Blue, Mikael, Kurzel, the_sandman, Evileye, Jir, DarkGod and many others, and
+goes back to MAngband, PernAngband, Angband, Moria and Umoria. The old licence
+of those games still applies: you may copy and change it, but not make money
+with it. See the file COPYING.
+
+This is a fan project. Star Wars belongs to Lucasfilm. Nobody involved is
+connected to them.
+
+
 ===============================================================================
 (1) The story
 ===============================================================================
@@ -180,21 +226,13 @@ all of them, but all of them are in your way.
 SPOILER: Stop reading here if you want to be surprised.
 
 When Jabba is dead, Docking Bay 94 in Mos Eisley is worth a visit. A ship
-stands there, and nobody else has a claim on it. With it you can fly to ten
-other worlds. Each of them is a dangerous place with its own creatures and its
-own boss, and about half of all legendary items in the game exist only there.
-When you leave a planet you land in Mos Eisley again.
-
-  Hoth                       levels  90 - 101   General Veers
-  Endor                      levels  90 - 101   Commander Igar
-  Kashyyyk                   levels  95 - 107   The Webweaver Queen
-  Dagobah                    levels  95 - 107   The Great Dragonsnake
-  Geonosis                   levels 100 - 113   Karin the Great
-  Mustafar                   levels 105 - 117   The Grand Inquisitor
-  Coruscant                  levels 110 - 121   Grand Admiral Thrawn
-  Korriban                   levels 110 - 121   Darth Krayt
-  Bespin                     levels 122 - 135   The Living Lightning
-  The Death Star             levels 166 - 180   Darth Vader
+stands there, and nobody else has a claim on it. With it you can fly to four
+planets: Endor, Kashyyyk, Mustafar and Coruscant. Each of them is a whole
+world of its own, with towns, stores, dungeons, bosses, enemies and items that
+exist nowhere else. The hardest place of all is the Death Star, and its shield
+is still up. The strongest enemy in the game is not Jabba. He lives on
+Coruscant, in a palace that is a lot bigger. Chapter 9 has everything about
+it.
 
 
 (1.4) Losing
@@ -913,6 +951,8 @@ a blaster and see what you would get with it.
     K-16 Bryar Pistol                     42    x4     +0     +8      3  x0.9
     DT-29 Heavy Pistol                    45    x4     +4     +8      3  x1.0
     DL-44 Heavy Pistol                    50    x4     +5    +13      3  x0.9
+    LL-30 Blaster Pistol                  94    x4    +18    +18      3  x1.3
+    WESTAR-35 Blaster Pistol              98    x4    +20    +16      3  x1.5
 
   Rifles
                                        level  mult    hit    dam  drain  rate
@@ -930,6 +970,7 @@ a blaster and see what you would get with it.
     ST-W48 Blaster Rifle                  40    x4     +2     +9      3  x1.1
     DC-15A Blaster Rifle                  44    x4     +8    +10      3  x1.1
     EL-16HFE Blaster Rifle                50    x5     +6    +11      4  x0.9
+    A300 Blaster Rifle                    90    x5    +14    +20      4  x1.3
 
   Heavy blasters
                                        level  mult    hit    dam  drain  rate
@@ -943,6 +984,7 @@ a blaster and see what you would get with it.
     FWMB-10 Repeating Blaster             46    x4     -4     +8      3  x1.7
     TL-50 Heavy Repeater                  52    x5     -5    +10      4  x1.4
     FWMB-10K Repeating Blaster            58    x5     +0    +11      4  x1.6
+    Z-6 Rotary Blaster Cannon            100    x4     +8    +18      3  x2.0
 
   Sniper rifles
                                        level  mult    hit    dam  drain  rate
@@ -956,6 +998,7 @@ a blaster and see what you would get with it.
     IQA-11 Sniper Rifle                   44    x7    +14    +12      6  x1.0
     DLT-19D Sniper Rifle                  50    x8    +12    +14      7  x1.0
     NT-242 Sniper Rifle                   58    x9    +15    +17      8  x0.8
+    E-11s Sniper Rifle                    92    x8    +22    +22      7  x1.1
 
   Special
                                        level  mult    hit    dam  drain  rate
@@ -965,6 +1008,12 @@ a blaster and see what you would get with it.
     DE-10 Disruptor Pistol                35    x6     +0    +12      8  x0.8
     Smart Rocket Launcher                 40    x6     +0    +14     10  x0.7
     DXR-6 Disruptor Rifle                 52    x8     +2    +16     12  x0.8
+    Heavy Bowcaster                       95    x8    +16    +28      6  x0.8
+    Repeating Bowcaster                  100    x6    +14    +22      4  x1.4
+
+The blasters from level 90 up do not exist on Tatooine: A300 Blaster Rifle,
+E-11s Sniper Rifle, LL-30 Blaster Pistol, Heavy Bowcaster, WESTAR-35 Blaster
+Pistol, Repeating Bowcaster, Z-6 Rotary Blaster Cannon.
 
 
 (6.2) Power packs
@@ -1133,36 +1182,1307 @@ around. Sandstorms make it hard to see and to shoot.
 
 
 ===============================================================================
-(9) Playing with friends, and credits
+(9) The other worlds
 ===============================================================================
 
+SPOILER: Everything in this chapter is only for people who have beaten Jabba
+the Hutt.
 
-(9.1) Friends
+
+(9.1) Flying, walking and riding
 -------------------------------------------------------------------------------
 
-StarNET is made for several players. One of you runs the server, the others
-start the client with the address: './starnet 192.168.1.20'. The server
-listens on port 18348. For people outside of your home, your router has to
-forward that port. SHIFT+P makes a party that shares experience.
+  * Go to Docking Bay 94 in Mos Eisley and choose a destination: Endor,
+    Kashyyyk, Mustafar, Coruscant or the Death Star. You land at the spaceport
+    of the planet. Every spaceport can bring you to the other worlds and home.
+  * Every planet is a world of its own, 30 by 30 areas big. Walk off the edge
+    of a map to get to the next area, just like in the desert. At the end of a
+    world there is no way on.
+  * Press 'M' for the map of the planet that you are on. The numbers in
+    brackets in this chapter, for example (13,9), are map positions. The first
+    number goes from west to east, the second one from south to north. Your
+    own position is in the status line.
+  * A datachip of Speeder Recall works on every planet, but only inside of
+    that planet: it brings you to its towns and into its dungeons. To leave
+    the planet you need a spaceport.
+  * To choose the place, write it onto the chip: press '{', choose the chip,
+    and type @RW13,9 for the map position (13,9). Then read it. The place has
+    to be on your map already: you have been there, or you bought the map on
+    Coruscant. Without a note, the chip brings you to the last town that you
+    visited, and at the entrance of a dungeon it brings you as deep as you
+    have been before.
+  * From easy to hard: Endor, Kashyyyk, Mustafar, Coruscant, Death Star.
+  * The Death Star has a shield. It stays closed for you until you have beaten
+    Commander Igar in the Shield Generator Bunker on Endor.
+  * In every area a few things lie around, mostly in buildings and camps.
+    After some hours there are new ones. Look out for traps on Endor, on
+    Kashyyyk and in the slums of Coruscant.
+  * What the planets have, nobody finds on Tatooine: enemies, bosses, armor,
+    blasters, legendary items. But you can take everything home with you.
+
+There are three mounts. Buy one and keep it in your pack. You ride it by
+yourself as soon as you are outside of towns and dungeons.
+
+- 74-Z Speeder Bike
+    Keep it in your pack. Outside of towns and dungeons you ride it, and
+    you are 20 faster. It works on every planet. From about 60,000
+    credits. Sold here: Hunt Board, Rebel Landing Camp, Endor.
+
+- Tamed Mylaya
+    Keep it in your pack. Outside of towns and dungeons you ride it: you
+    are 15 faster, and trees do not stop you. From about 75,000 credits.
+    Sold here: Beast Tamer, Kachirho, Kashyyyk.
+
+- Saddled Lava Flea
+    Keep it in your pack. Outside of towns and dungeons you ride it: you
+    are 15 faster, and you jump over lava, water and cliffs. From about
+    90,000 credits. Sold here: Lava Flea Stables, Fralideja, Mustafar.
+
+Four kinds of food are more than food:
+
+- Ewok Stew
+    Better do not ask what is in it. It heals you and makes you brave.
+
+- Dex's Special
+    Two eggs, a nerf steak, and something blue. You feel strong and fast
+    for a while.
+
+- Wookiee-Ookiee
+    Baked with wasaka berries. It gives you a lot of strength for a while.
+
+- Mustafarian Firewater
+    It burns twice. Then fire does not hurt you much for a while.
 
 
-(9.2) The Dungeonmaster
+(9.2) Endor
 -------------------------------------------------------------------------------
 
-The account named 'Dungeonmaster' is the administrator. Create it first if you
-run a server for others, so nobody else gets it. It has commands like /help
-admin.
+Forest moon with streams, lakes and hills. Trees are close together, so a
+rifle sees less than you think. Enemies outside are around level 88 to 96; the
+farther north and east, the harder.
+
+  North is up. Letters are towns, numbers are dungeons.
+
+       . . : : : : : : : : : : : : ~ : : : : : : : : : : : : : . .
+       . . : : : : : : : : : : : : ~ : : : : : : : : : : : : : : :
+       . . : : : : : : : : : : : : ~ : : : : : : : : : : : : : : :
+       . : : : : : : : : : : : : : ~ ~ : : : : : : 2 : : : : : : :
+   25  . : : : : : : : : : : : : : : ~ ~ ~ ~ : : : : : : : : : : :
+       : : : : : : : : : : : : : : : : : : ~ ~ : : : : : : : : : :
+       : : : : : : : : : : : : : : : : : : : ~ ~ : : : : : : : : :
+       : : : : : : : : : : : : : : : : : : : : ~ ~ ~ ~ ~ : : : : :
+       : : : : : : : : : : : A : : : : : : ^ : : ~ ~ ~ ~ ~ : : : :
+   20  : : : : : : : : : : : : : : : : : ^ ^ ^ : : ~ ~ ~ : : : : :
+       : : : : : : : : : : : : : : : : : ^ ^ ^ : : : : ~ : : : . .
+       ~ ~ : : : : : : : : : : : : : . . ^ ^ ^ . : : : ~ : : . . .
+       : ~ ~ : : : : : : : : : : : : . . ^ ^ ^ . : : : ~ : : . . .
+       : : ~ ~ : : : : : : : : : : : . . B ^ ^ . : : : ~ : : . . .
+   15  : : : ~ ~ : ^ : : : : : : : : . ^ ^ ^ ^ ^ . : : ~ : : : . .
+       : : : : ~ ^ ^ ^ ^ : : : . . . . ^ ^ ^ ^ ^ ^ : ~ ~ : : : : :
+       ^ ^ ^ ^ ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ~ ~ ^ ^ ^ : : :
+       ^ ^ ^ ^ ^ ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ~ ~ ^ ^ ^ ^ ^ : :
+       ^ ^ ^ ^ ^ ^ ~ ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ~ ~ ^ ^ ^ ^ ^ ^ : :
+   10  ^ ^ ^ ^ ^ ~ ~ ~ ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ~ ^ ^ ^ ^ ^ 3 ^ : :
+       ^ ^ ^ ^ ^ ~ ~ ~ ~ ~ ^ ^ ^ 4 ^ ^ ^ ^ ^ ^ ~ ^ ^ ^ ^ ^ : : : :
+       : : : : : ~ ~ ~ ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ~ . . . . . : : : :
+       : : : : : : ~ ~ ~ ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ~ : : : : : : : : :
+       : : : : : : : : : : ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ~ : : : : : : . . .
+    5  . : : : : : : : : : : ~ ~ ^ ^ ^ ^ ^ ^ ~ ~ ~ ~ ~ : : . . . .
+       : : : : 1 : : : : : : : ~ ~ ~ ~ ~ ~ ~ ~ : : : ~ ~ : : . . .
+       : : : : : : : : : : : : : : ^ ^ ^ ^ ^ ^ : : : : ~ ~ : : . .
+       : : : : : : : : . : : : : : : ^ ^ ^ ^ ^ . : : : : ~ ~ ~ ~ ~
+       : : : : : : : : . . : : : : : : ^ ^ ^ ^ . : : : : : : : : :
+    0  : : : : : : : : . : : : : : : : ^ ^ ^ ^ . : : : : : : : : :
+       0         5         10        15        20        25        
+
+  : forest   . meadow   ~ stream   ^ hills   ~ lake
+
+  TOWNS
+
+- A: Rebel Landing Camp (11,21)
+    * Spaceport: Fly to the other worlds or back to Mos Eisley.
+    * Rebel Armory: A300 and E-11s, many other blasters, power packs,
+      commando fatigues, scout armor.
+    * Rebel Field Medic: All kinds of stims.
+    * Hunt Board: Hunts (see 9.12). Also sells the 74-Z speeder bike.
+    * Med Clinic (4)
+    * General Store (1)
+
+- B: Bright Tree Village (17,16)
+    * Ewok Trapper: Ewok spears, hang gliders, traps and slings.
+    * Hide Tailor: Ewok hoods, coats of Gorax hide, leather.
+    * Village Kitchen: Ewok stew and other things that were alive this
+      morning.
+    * Med Clinic (4)
+    * General Store (1)
+
+  DUNGEONS
+
+- 1: Gorax Cave (4,4)
+    Levels 90 to 93. Boss: Gorax. Guards: Ewok Spear of Wicket.
+
+- 2: Scout Trooper Outpost (22,26)
+    Levels 92 to 95. Boss: Colonel Dyer. Guards: E-11s Sniper Rifle of
+    Corporal Drelosyn.
+
+- 3: AT-ST Yard (26,10)
+    Levels 95 to 98. Boss: Tempest 1. Guards: Bandolier of Chewbacca.
+
+- 4: Shield Generator Bunker (13,9)
+    Levels 100 to 104. Boss: Commander Igar. Guards: Long Coat of Han
+    Solo.
 
 
-(9.3) Where this game comes from
+(9.3) Kashyyyk
 -------------------------------------------------------------------------------
 
-StarNET is made out of TomeNET 4.9.3 (www.tomenet.eu), which was made by C.
-Blue, Mikael, Kurzel, the_sandman, Evileye, Jir, DarkGod and many others, and
-goes back to MAngband, PernAngband, Angband, Moria and Umoria. The old licence
-of those games still applies: you may copy and change it, but not make money
-with it. See the file COPYING.
+Trees as thick as houses, wooden walkways between them, marshes, and a long
+beach in the south. In the middle of the forest lie the Shadowlands: it is
+always dark there, and everything in it is stronger. Outside: level 94 to 99,
+in the Shadowlands 101 to 106.
 
-This is a fan project. Star Wars belongs to Lucasfilm. Nobody involved is
-connected to them.
+  North is up. Letters are towns, numbers are dungeons.
+
+       " " " # # # # # # # # " " " " " " " # # # # # # # # # # # #
+       " " " # # # # # # # # " " " " " " " # # # # # # # # # # # #
+       " " # # # # # # # # # " " " # # # # # # # # # # # # # # # #
+       " # # # # # # # # # # " " " # # # # # # # # # # # # B # # #
+   25  # # # # . . . # # # # " " " # # % % % # # # # # # # # # # #
+       # # # . ~ ~ ~ . # # # " " # # % % % % % % % % % % # # # # #
+       " # # . ~ ~ ~ . # # # # # # 2 % % % % % % % % % % % # # # #
+       " " " . ~ ~ ~ . # # # # # # # # % % % % % % % % % " " " " #
+       " " " " . . . # # # # # # # # " % % % % % % % % % % " " " "
+   20  # # " " " # # # # # # # # # % % % % % % 1 % % % % % # " " "
+       # # # # " # # # # # # # # # % % % % % % % % % % % % % # # #
+       # # # # # # # # # # # # # # % % % % % % % % % % % % % % # #
+       # # # # # # # # # # # # # # # % % % % % % % % % % % % % # #
+       # # 3 # " # # # # # # # # # # # % % % % % % % % % % % # # #
+   15  # # # " " " " " " " # # # # # # # # # % % % % % % # # # # #
+       # # " " " " " " " " " " # # # # # # # # % # # # # # # # # #
+       # # " " " " " " " " " " # " " " " # # # # # # # # # # 4 # #
+       # # " " " " " " " " " # # # " " " # # # # # # # # # # # # #
+       # # # # # # # # # # # A # # " " " " # # # # # # # # # # # #
+   10  # # # # # # # # # # # # # # " " " " # # # # # # # # # # # #
+       # # # # # # # # # # # # # # " " " " # # # # # # " # # # # #
+       # # # # # # # # # # # # # # " . . " # # # # # # # . # # # #
+       # # # # # # # # # # # # # . . ~ ~ . . # # # # . . ~ . . # #
+       . . . " " " # # # # # # . ~ ~ ~ ~ ~ ~ . . . . ~ ~ ~ ~ . " "
+    5  ~ ~ . . . . . . . . . ~ ~ ~ ~ ~ ~ ~ ~ ~ . . ~ ~ ~ ~ ~ ~ . "
+       ~ ~ ~ ~ . . ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ . "
+       ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ .
+       ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+       ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+    0  ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+       0         5         10        15        20        25        
+
+  # giant trees   . beach   ~ sea   % Shadowlands   " marsh
+
+  TOWNS
+
+- A: Kachirho (11,11)
+    * Spaceport: Fly to the other worlds or back to Mos Eisley.
+    * Bowcaster Maker: Bowcasters, also the heavy and the repeating
+      one, and Ryyk blades.
+    * Wood and Bark Armorer: Armor, shields and helmets out of wroshyr
+      wood, climbing claws.
+    * Beast Tamer: The tamed mylaya that carries you through the
+      forest.
+    * Treetop Market: Food, stims, datachips, silk cloaks and now and
+      then a Cortosis Plate.
+    * Tarfful's War Room: Hunts against the Empire and the slavers
+      (see 9.12).
+    * Med Clinic (4)
+
+- B: Trandoshan Outpost (26,26)
+    * Trophy Trader: Hunts for trophies (see 9.12), boots of katarn
+      hide, and hunting gear.
+    * Med Clinic (4)
+    * General Store (1)
+
+  DUNGEONS
+
+- 1: The Shadowlands (20,20)
+    Levels 95 to 99. Boss: The Webweaver Queen. Guards: Wyyyschokk Silk
+    Cloak of Mari Kosan.
+
+- 2: The Origin Tree (14,23)
+    Levels 100 to 103 (goes up). Boss: The Ninth Sister. Guards:
+    Inquisitor's Lightsaber of the Ninth Sister.
+
+- 3: Imperial Refinery (2,16)
+    Levels 104 to 107. Boss: Grand Moff Tolruck. Guards: Walking Stick
+    of Saw Gerrera.
+
+- 4: Trandoshan Lodge (27,13)
+    Levels 107 to 110. Boss: Garnac. Guards: Relby-V10 Sniper Rifle of
+    Bossk.
+
+
+(9.4) Mustafar
+-------------------------------------------------------------------------------
+
+Black rock, ash and rivers of lava. The sky glows, so it is never dark. Stay
+on the rock, wear something against fire, or ride a lava flea. Outside: level
+103 to 112, and the volcanoes are the worst.
+
+  North is up. Letters are towns, numbers are dungeons.
+
+       % % ^ ^ ^ ^ ^ ^ ^ . . . . . . . . ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^
+       ~ ~ ^ ^ ^ ^ ^ ^ ^ . . . . . . . . ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^
+       % ~ ~ ~ ~ ^ ^ ^ ^ . . . . . . . . ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^
+       % % % % ~ ~ ^ ^ ^ % % % 4 . . . . ^ ^ ^ ^ ^ ^ . . ^ ^ ^ ^ ^
+   25  % % % % % ~ ~ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ . . . . . ^ ^ ^ ^
+       % % % % % % ~ % % ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ . . ! ~ . ^ ^ ^ ^
+       % % % % % % ! ! % ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ . . ! ~ ~ . ^ ^ ^
+       % % % % % % ~ % % ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ . . ~ ~ . ~ ~ ^ ^ ^
+       . . % % % % ~ ~ . . . . ^ . . . . . . . . ~ ~ . . . ~ ~ ^ ^
+   20  . . . % % % % ~ ~ . . . . . . . . . . . ~ ~ . % % % % ~ ^ ^
+       . . . % % 1 % . ~ ~ ~ ~ . . . . . . . ~ ~ . % % % % % ~ % ^
+       . . . % % % % . . . . ~ ~ . . . . . ~ ~ . . % % % % % ~ % ^
+       . . . % % % % . . . . . ~ ~ % % % ~ ~ B % % % % % % % ~ . ^
+       . . . . % % % . . . . . . ~ ~ ! ~ ~ . % % % % % % % % ! . ^
+   15  ^ . . ! % % % . . . . . . % ! ! ! % . % % % % % % % % . . ^
+       ^ ^ . ~ % % % . . . . . . ~ ~ % ~ ~ . % % % % % % % % . . ^
+       ^ ^ . ~ . % . . . . . . ~ ~ % % % ~ ~ % % % % % % 2 % . ^ ^
+       ^ ^ ^ ~ . . . . . . ^ ~ ~ ^ . . . . ~ ~ ~ % % % % % % % ^ ^
+       ^ ^ ^ ~ . . . . . . ~ ~ ^ ^ ^ . . . . . ~ ~ % % % % % % ^ ^
+   10  ^ ^ ^ ~ ~ . . . . ~ ~ ^ ^ ^ ^ . . . . . . ~ ~ % % % % % ^ ^
+       ^ ^ % . ~ ~ . . ~ ~ ^ ^ ^ ^ ^ . . . . . . . ~ ~ % % % % ^ ^
+       % % % . ^ ~ ~ ^ ~ ^ A ^ ^ ^ ^ . . . . . . . . ~ ~ % % % ^ ^
+       % % % ^ ^ ^ ~ ~ ~ ^ ^ ^ ^ ^ . . . . . . . . . . ! ! % % % ^
+       % % % ^ ^ ^ ^ ~ ! ^ ^ . . . . . ^ ^ ^ . . . . . ~ ~ . . . ^
+    5  % % % ^ ^ ^ ^ ^ ! ^ ^ . . . . . ^ ^ ^ ^ . . . . . ~ ~ . . ^
+       % % % ^ ^ ^ ^ ^ ^ ^ ^ . . . . ^ ^ ^ ^ ^ . . . . . . ~ ~ . ^
+       . % % ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ . 3 . . . . . ~ ~ ^
+       . . . ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ . . . . . . . ~ .
+       . . . ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ . . . . . . . ~ .
+    0  . . ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ . . . . . . . ~ ~
+       0         5         10        15        20        25        
+
+  % lava field   . ash plain   ! volcano   ^ canyon   ~ lava river
+
+  TOWNS
+
+- A: Fralideja (10,8)
+    * Fireproof Armorer: Lava suits, flea shell shields, lava boots.
+    * Lava Flea Stables: The saddled lava flea that jumps over lava.
+    * Med Clinic (4)
+    * General Store (1)
+
+- B: Mensix Mining Facility (19,17)
+    * Spaceport: Fly to the other worlds or back to Mos Eisley.
+    * Klegger Ore Exchange: Hunts (see 9.12), Cortosis Plates, Beskar
+      Ingots, and with much luck a Kyber Heart.
+    * Black Sun Market: Black Sun blades and stealth suits, sometimes
+      Sith masks or an Inquisitor's lightsaber.
+    * Med Clinic (4)
+    * General Store (1)
+
+  DUNGEONS
+
+- 1: The Lava Mines (5,19)
+    Levels 105 to 108. Boss: The Great Lava Eel. Guards: Focusing Staff
+    of Baradium Fire.
+
+- 2: Black Sun Fortress (25,13)
+    Levels 109 to 112. Boss: Ziton Moj. Guards: Black Sun Vibroblade of
+    Ziton Moj.
+
+- 3: Corvax Fortress (21,3)
+    Levels 112 to 115. Boss: The Black Bishop. Guards: Great Lightsaber
+    of Lord Corvax.
+
+- 4: Fortress Vader (12,26)
+    Levels 114 to 118 (goes up). Boss: Darth Momin. The Grand Inquisitor
+    waits on level 116. Guards: Sith Mask of Darth Momin.
+
+
+(9.5) Coruscant
+-------------------------------------------------------------------------------
+
+The whole planet is one city: streets, walls, roofs and neon signs. It is
+never dark. How dangerous it is depends on the quarter: landing fields 90,
+residential towers and parks 94, entertainment 98, factories 102, skyscrapers
+of the rich 106, slums 108.
+
+  North is up. Letters are towns, numbers are dungeons.
+
+       + + + + + + + + # # # # # # # # = = = = = = = = = = # # # #
+       + + + + + + + + # # # # # # # # = = = = = = = = = = # # # #
+       + + + + + + + + # # # # # # # = 5 = = = = = = = = = # # # #
+       + + + + + + + + # # # # # # = = = = = = = D = = = # # # # #
+   25  + + + A + + + + + # # # # # = = = = = = = = = = = # # # # #
+       + + + + + + # # # # # # # # = = = = = 0 " " " = = = # # # #
+       + + + + # # # # # # B # # = = = = = = " " " " = = = # # # #
+       + + + + # # # # # # # # = = = = = = = " " " " " " 4 " # # #
+       + + + + # # # # # # # # = = = = = # # # " " " " # # # # # #
+   20  + + + + # # # # # # # # = = = = = # # E # # " # # # # # # #
+       + + + + * * * # # = = = = = 6 = = # # # # # " # # # # # # #
+       + + * * * * * * = = = = = = = = # # # # # # # # # # # # 8 #
+       # # * * * * * * = = = " " = = = # # # # # # I # # # # # # #
+       # # # * * * * * * = " " " " = = " " # # # # # # # # # # & &
+   15  # # # # * * * * C * " " " " " " " " # # # # # 7 & & & & & &
+       # # # # * * * * * * * * " H " " " " # # # + + + & & & & & &
+       # # # # # * * * * * * * " " " " " # # # + + + + + & & & & &
+       # # # # # # * * * * * * " " " 3 " # # # # + + + + + + F & &
+       # # # # # # * * * * * = = = = = = # # # # # + + + & + & & &
+   10  # # # # # * * * * * * = = = = = = = # # # # + + + & & & & &
+       # # # # # * * * * * * = = = = = = = # # # # + + + & & & & &
+       % % % % % * * * * * * = = = = = = = # # # # + + + & & & & &
+       % % % % % % * * * * * = = = = = = = % % % % & & & & & & & &
+       % % % % % % % % % * % % % = % = = = % % % % & & & & & 1 & &
+    5  % % % % % % % % % % % % % % % % = % % % % % % & & & & & & &
+       % % % % % G % % % % % % % % % % % 9 % % % % % % & & & & & &
+       % % % % % % % % % % % % % % % % % % % % % % % % % & & & & &
+       % % % % % % % % % 2 % % % % % % % % % % % % % % % & & & & &
+       % % % % % % % % % % % % % % % % % % % % % % % % % & & & & &
+    0  % % % % % % % % % % % % % % % % % % % % % % % % & & & & & &
+       0         5         10        15        20        25        
+
+  # residential towers   = skyscrapers of the rich   & factories   % slums
+  + landing field   " park   * entertainment
+
+  TOWNS
+
+- A: Coruscant Spaceport (3,25)
+    * Spaceport: Fly to the other worlds or back to Mos Eisley.
+    * Customs Office: A job, and your police record (see 9.11).
+    * Speeder Taxi: Takes you to any district that you have visited
+      before, 2000 credits.
+    * Travel Supplies: Speeder Recall, maps, food, cloaks, power
+      packs.
+    * Med Clinic (4)
+
+- B: CoCo Town (10,23)
+    * Dex's Diner: A job, Dex's Special, and the best coffee in the
+      galaxy.
+    * Pawn Shop: A job, and all kinds of used goods.
+    * Droid Parts: A job, modules and emitters, now and then a
+      Cortosis Plate.
+    * Speeder Taxi: Takes you to any district that you have visited
+      before, 2000 credits.
+    * Med Clinic (4)
+    * General Store (1)
+
+- C: Uscru District (8,15)
+    * Outlander Club: A job, drinks, and rumors for a round (500
+      credits).
+    * Sabacc Casino: Four games to lose money with.
+    * 79's Clone Bar: A job, drinks, clone blasters, and rumors for a
+      round.
+    * Crimson Dawn Lounge: The gang Crimson Dawn (see 9.7).
+    * Speeder Taxi: Takes you to any district that you have visited
+      before, 2000 credits.
+    * Med Clinic (4)
+
+- D: Senate District (21,26)
+    * Senate Tailor: A job, senator's robes and armorweave cloaks.
+    * Jeweler: Cuffs and pendants.
+    * InterGalactic Banking Clan: A job, and your account: pay in,
+      take out, send money or things.
+    * Speeder Taxi: Takes you to any district that you have visited
+      before, 2000 credits.
+    * Med Clinic (4)
+
+- E: Financial District (19,20)
+    * Gun Boutique: A job, LL-30, WESTAR-35, Z-6 and other fine guns,
+      special power packs.
+    * Rare Gear Auction House: The best gear that money can buy. It is
+      expensive, and it changes slowly.
+    * Speeder Taxi: Takes you to any district that you have visited
+      before, 2000 credits.
+    * Med Clinic (4)
+
+- F: The Works (27,12)
+    * Upgrade Workshop: Makes your weapons and armor better (see
+      9.11).
+    * Component Dealer: Cortosis Plates, Beskar Ingots, Kyber Hearts,
+      parts for demolition charges.
+    * Black Sun Den: The gang Black Sun (see 9.7).
+    * Speeder Taxi: Takes you to any district that you have visited
+      before, 2000 credits.
+    * Med Clinic (4)
+
+- G: Level 1313 (5,4)
+    * Hutt Underworld Market: Rare things without questions.
+    * Bounty Office: The wanted list (see 9.8), hunts (9.12), and your
+      police record.
+    * Slicer: A job, your police record, slicer's gloves, and the map
+      of the whole planet for 40000 credits.
+    * Pyke Den: The gang of the Pykes (see 9.7).
+    * The Pit: The fight club and its bets (see 9.9).
+    * Speeder Taxi: Takes you to any district that you have visited
+      before, 2000 credits.
+    * Med Clinic (4)
+
+- H: Monument Plaza (13,14)
+    * Museum Office: A job, and stories about the lost relics (see
+      9.10).
+    * Apartment Office: Shows you the free flats (see 9.11).
+    * Speeder Taxi: Takes you to any district that you have visited
+      before, 2000 credits.
+    * Med Clinic (4)
+
+- I: Jedi Temple Precinct (22,17)
+    * Hidden Holocron Dealer: Holocrons of all kinds.
+    * Secret Lightsaber Smith: Lightsabers, and one made just for you
+      (see 9.11).
+    * Relic Keeper: A job, and the place where the eight relics belong
+      (see 9.10).
+    * Speeder Taxi: Takes you to any district that you have visited
+      before, 2000 credits.
+    * Med Clinic (4)
+
+  DUNGEONS
+
+- 1: The Works Factories (27,6)
+    Levels 92 to 95. Boss: The Rogue Foreman Droid. Guards: Armourweave
+    Cloak of General Grievous.
+
+- 2: Level 1313 Depths (9,2)
+    Levels 97 to 100. Boss: Lom Pyke. Guards: Durasteel Helmet of Marg
+    Krim.
+
+- 3: The Galactic Museum (15,12)
+    Levels 99 to 102. Boss: The Museum's Security Droid. Guards: Heavy
+    Ribbed Beskar Armour of Tarre Vizsla.
+
+- 4: Central Detention Center (25,22)
+    Levels 103 to 106. Boss: Moralo Eval. Guards: IQA-11 Sniper Rifle of
+    Rako Hardeen.
+
+- 5: The Imperial Academy (16,27)
+    Levels 105 to 108. Boss: General Veers. Guards: Heavy Trooper Armour
+    of General Veers.
+
+- 6: ISB Headquarters (14,19)
+    Levels 107 to 110. Boss: Major Partagaz. Guards: Leather Gloves of
+    Dedra Meero.
+
+- 7: Jedi Temple Ruins (23,15)
+    Levels 110 to 113. Boss: The Fifth Brother. Guards: Lightsaber of
+    the Skywalkers.
+
+- 8: The Grand Admiral's Command (28,18)
+    Levels 114 to 118 (goes up). Boss: Grand Admiral Thrawn. Guards:
+    Grand Admiral's Uniform of Thrawn.
+
+- 9: The Undercity (17,4)
+    Levels 116 to 120. Boss: The Cloned Zillo Beast. Guards: Heavy
+    Beskar Plate Armour of the Zillo Beast.
+
+- 0: The Imperial Palace (19,24)
+    Levels 120 to 126 (goes up). Boss: Emperor Palpatine. Mas Amedda
+    waits on level 122 and Sly Moore on level 124. Guards: Robe of the
+    Emperor.
+
+There is so much to do on Coruscant that the next chapters are only about
+that. Type /job at any time to see your job, your hunts, your gang, your
+wanted level and what you have already done.
+
+
+(9.6) Coruscant: twelve jobs
+-------------------------------------------------------------------------------
+
+Twelve people in the city have a job for you. Choose 'Ask for work' in their
+store. You can only have one job at a time, and each job can be done once.
+When a job sends you to a map position, go there and look for a yellow '!' on
+the ground. The game tells you in which direction it is. Walk onto it. It is
+usually guarded. When everything is done, go back to the person who gave you
+the job.
+
+- A crate without papers (Customs Office, Coruscant Spaceport)
+    Find the crate on the landing fields at (23,11). Bring the crate to
+    the slums at (8,6). Reward: 120,000 credits.
+
+- The missing waitress (Dex's Diner, CoCo Town)
+    Beat up 6 street thugs until one of them talks. Free FLO at (8,12).
+    Reward: 110,000 credits + Dex's Special.
+
+- The old lady's ring (Pawn Shop, CoCo Town)
+    Break into the collector's flat at (17,18). Reward: 115,000 credits.
+
+- Motivators (Droid Parts, CoCo Town)
+    Find the crate on level 93 of the Works Factories. Reward: 125,000
+    credits + Cortosis Plate.
+
+- The singer's debt (Outlander Club, Uscru District)
+    Get the earpiece from Crimson Dawn at (5,16). Reward: 130,000 credits.
+
+- One more clone (79's Clone Bar, Uscru District)
+    Free the old clone on level 104 of the Central Detention Center.
+    Reward: 190,000 credits + Z-6 Rotary Blaster Cannon.
+
+- A small button (Senate Tailor, Senate District)
+    Put the button on the robe at (18,27). Get the recording from the
+    receiver at (23,26). Reward: 160,000 credits.
+
+- The money transport (InterGalactic Banking Clan, Senate District)
+    Explain it to 5 swoop gang riders. Bring back the money from (2,21).
+    Reward: 200,000 credits.
+
+- The prototype (Gun Boutique, Financial District)
+    Steal the prototype from level 106 of the Imperial Academy. Reward:
+    210,000 credits + Royal Guard Force Pike.
+
+- The list of names (Slicer, Level 1313)
+    Plug in the data spike on level 108 of the ISB Headquarters. Reward:
+    230,000 credits + Slicer's Gloves.
+
+- The stolen mask (Museum Office, Monument Plaza)
+    Catch 3 art thieves in the Galactic Museum. Get the mask from the flat
+    at (25,19). Reward: 180,000 credits + Temple Guard Mask.
+
+- The child (Relic Keeper, Jedi Temple Precinct)
+    Find the child in the slums at (15,3). Bring the child to a ship at
+    (23,12). Reward: 250,000 credits + Kyber Heart.
+
+
+(9.7) Coruscant: the gang war
+-------------------------------------------------------------------------------
+
+Three gangs fight for the city: the Pykes (Level 1313), Black Sun (The Works)
+and Crimson Dawn (Uscru District). You can join one of them. Then its people
+leave you alone, its stores are 20% cheaper, and it has three jobs for you.
+The last one ends with a legendary item. The other two gangs will ambush you
+in the streets, and their stores ask 25% more.
+
+Leaving a gang costs 100,000 credits. If you kill people of your own gang in
+the streets, they throw you out for free.
+
+- The Pykes
+    * Red rings: Kill 8 Crimson Dawn enforcers. Reward: 120,000 credits.
+    * The spice kitchen: Spoil the spice in the kitchen at (26,8). Reward:
+      180,000 credits.
+    * A new boss: Kill Lom Pyke in the Level 1313 Depths. Reward: 300,000
+      credits + Lava Boots of the Pyke Boss.
+
+- Black Sun
+    * Long faces: Kill 8 Pyke enforcers. Reward: 120,000 credits.
+    * The ledger: Steal the ledger from the tower at (15,11). Reward:
+      180,000 credits.
+    * The hat: Kill Embo. The Bounty Office knows where he was seen.
+      Reward: 300,000 credits + Black Sun Stealth Suit of Xomit Grunseit.
+
+- Crimson Dawn
+    * Black suns go down: Kill 8 Black Sun soldiers. Reward: 120,000
+      credits.
+    * A private collection: Steal the Dathomir statue from level 101 of
+      the Galactic Museum. Reward: 200,000 credits.
+    * He knows too much: Kill Major Partagaz in the ISB Headquarters.
+      Reward: 300,000 credits + Double-Bladed Lightsaber of Darth Maul.
+
+
+(9.8) Coruscant: the twelve criminals
+-------------------------------------------------------------------------------
+
+The Bounty Office on Level 1313 has a list of the twelve most wanted people.
+It says in which kind of quarter they hide and roughly where. The witnesses
+are not quite sure, so look at the areas around that position, too. When you
+walk into the right area, the game tells you. Go back to the Bounty Office for
+the money. The hideouts are different in every new world.
+
+  Bannamu              level  91    149,000 credits  residential towers
+  Cassie Cryar         level  94    159,000 credits  skyscrapers of the rich
+  Ione Marcy           level  95    162,000 credits  entertainment
+  Cato Parasitti       level  98    172,000 credits  parks
+  Robonino             level  99    176,000 credits  landing fields
+  Shahan Alama         level 101    183,000 credits  factories
+  Rako Hardeen         level 103    190,000 credits  slums
+  Twazzi               level 104    194,000 credits  entertainment
+  Latts Razzi          level 107    206,000 credits  skyscrapers of the rich
+  Embo                 level 110    217,000 credits  parks
+  Aurra Sing           level 113    229,000 credits  slums
+  Cad Bane             level 116    242,000 credits  factories
+
+When you have caught all twelve you get a Death Trooper Armour and a million
+credits on top.
+
+
+(9.9) Coruscant: the Pit
+-------------------------------------------------------------------------------
+
+The Pit on Level 1313 is a fight club. Ten champions wait in ten cages, one
+after the other. The way in is on the map of Level 1313. Every time you go in,
+you stand in front of the next one that you have not beaten. Each win pays
+25,000 credits times the number of the fight.
+
+   1  The Besalisk Bruiser         level  95     25,000 credits
+   2  Fang, the Pit Nexu           level  97     50,000 credits
+   3  The Zygerrian Whipmaster     level  99     75,000 credits
+   4  Bonebreaker, the Pit Reek    level 101    100,000 credits
+   5  The MagnaGuard Duelist       level 103    125,000 credits
+   6  Scythe, the Pit Acklay       level 106    150,000 credits
+   7  Garwa, the Pit Gundark       level 108    175,000 credits
+   8  The Dowutin Champion         level 110    200,000 credits
+   9  Old Hunger, the Pit Rancor   level 113    225,000 credits
+  10  The Undefeated               level 117    250,000 credits
+
+After the tenth win, ask at the counter for your prize: Spiked Gauntlets of
+the Pit.
+
+You can also bet on fights between two others, from 100 to 250,000 credits.
+The weaker fighter pays more. The house always keeps 5%.
+
+
+(9.10) Coruscant: the eight relics
+-------------------------------------------------------------------------------
+
+When the Jedi Temple burned, eight small things were saved. They are hidden
+all over the city. The Museum Office at Monument Plaza and the Relic Keeper in
+the Jedi Temple Precinct tell you stories about them. Look for a yellow '!'
+again.
+
+  * A youngling's training remote: map position (11,27)
+  * A string of Padawan beads: map position (23,21)
+  * The bent hilt of a lightsaber: map position (2,2)
+  * A healer's crystal: map position (28,2)
+  * A half-melted holobook: The Works Factories, level 94
+  * A cracked holocron: The Galactic Museum, level 100
+  * The seal of the Jedi Council: Jedi Temple Ruins, level 111
+  * The lantern of a Temple Guard: The Undercity, level 118
+
+Bring all eight to the Relic Keeper. She gives you the Jedi Master's
+Lightsaber of the Lost Jedi, one of the best weapons in the whole game.
+
+
+(9.11) Coruscant: police, workshops, casino, flats
+-------------------------------------------------------------------------------
+
+  * Speeder taxis: the stop in every district brings you to every other
+    district that you have been to. A ride costs 2000 credits.
+  * Wanted level: the police count every trooper and police droid that you
+    kill in the streets (dungeons do not count). From level 1 to 5 they send
+    more and better people after you when you walk through the city: first the
+    Coruscant Guard, then riot troopers, death troopers, purge troopers, and
+    in the end Inquisitors. From level 4 on the spaceport of Coruscant is
+    closed for you.
+  * To get rid of it, wait: it goes down by itself. Or let somebody clear your
+    record, at the Customs Office, at the Slicer or at the Bounty Office. That
+    costs more the higher the level is.
+  * Upgrade Workshop (The Works): a Cortosis Plate and 50,000 credits make a
+    weapon or a blaster better by 4 (hit and damage), up to +40. A Beskar
+    Ingot and 50,000 credits make a piece of armor better by 5, up to +45.
+    This works on legendary items, too. The Component Dealer next door sells
+    the metal; so do the Klegger on Mustafar and the Treetop Market on
+    Kashyyyk.
+  * Secret Lightsaber Smith (Jedi Temple Precinct): bring a Kyber Heart and
+    150,000 credits. He makes a new lightsaber with special powers and at
+    least +20 to hit and damage. Kyber Hearts are found on Mustafar and
+    Coruscant, and the Component Dealer sometimes has one.
+  * Sabacc Casino (Uscru District): four games. The house wins in the long
+    run.
+  * Clubs: buy a round for 500 credits in the Outlander Club, in 79's or in
+    the Pit. You hear a rumor and feel brave for a while.
+  * Flats: you can buy a flat at Monument Plaza. The Apartment Office lists
+    the free ones and the way to their doors. Stand in front of a door, press
+    h and the direction, then 1, like for a house on Tatooine. A flat costs
+    about a million credits.
+  * The slicer on Level 1313 sells the map of the whole planet for 40,000
+    credits.
+  * The InterGalactic Banking Clan (Senate District) keeps your money safe,
+    and it works like the bank on Tatooine.
+  * Skyscraper streets can be long. A speeder bike helps a lot.
+
+
+(9.12) Hunts
+-------------------------------------------------------------------------------
+
+Five places always have a hunt for you: kill a number of one kind of enemy and
+come back. This never ends. The pay grows with every hunt you finish for the
+same place (up to twenty hunts), and every fifth hunt gives you a good item on
+top. You can have one hunt per place at the same time, next to your job.
+
+- Hunt Board, Rebel Landing Camp, Endor
+    10 Forest stormtrooper, 4 Speeder bike scout, 3 Forest AT-ST, 3 Condor
+    dragon, 8 Boar-wolf, 10 Dulok raider, 4 Forest probe droid, 4 Yuzzum
+    raider.
+
+- Tarfful's War Room, Kachirho, Kashyyyk
+    12 Occupation trooper, 4 Trandoshan slaver, 4 Forest flame trooper, 10
+    Trandoshan guild hunter, 3 KX security droid, 3 Electrostaff purge
+    trooper.
+
+- Trophy Trader, Trandoshan Outpost, Kashyyyk
+    5 Wyyyschokk, 3 Albino wyyyschokk, 4 Jotaz, 8 Katarn, 2 Shyyyo bird, 4
+    Slyyyg, 4 Mylaya, 4 Saava plant.
+
+- Bounty Office, Level 1313, Coruscant
+    12 Street thug, 4 Death stick dealer, 4 Zygerrian slaver, 5 Swoop gang
+    rider, 4 Duracrete slug, 4 Undercity pickpocket, 4 Trandoshan bouncer.
+
+- Klegger Ore Exchange, Mensix, Mustafar
+    8 Lava flea, 3 Lava eel, 8 Xandank, 4 Klegger mining droid, 4
+    Mustafarian lava rider, 3 Darkghast.
+
+
+(9.13) The Death Star
+-------------------------------------------------------------------------------
+
+Beat Commander Igar on Endor first, then the shield is down. The Death Star
+has no towns, no stores and no surface: the ship brings you right into its
+hangar.
+
+  The Death Star             levels 166 - 180   Darth Vader
+
+
+(9.14) Enemies of the other worlds
+-------------------------------------------------------------------------------
+
+Regular enemies by planet, with their dungeon level. 'Group' means that they
+come in groups.
+
+  ENDOR
+
+  * Forest scout trooper (88, group): He knows every tree in this forest.
+    The trees do not know him.
+  * Speeder bike scout (90): He comes through the trees at five hundred
+    kilometers an hour.
+  * Forest stormtrooper (89, group): White armor in a green forest. Somebody
+    in an office thought of that.
+  * Forest AT-ST (94): Two legs, two guns, and a weakness for rolling logs.
+  * Imperial combat engineer (91): He built half of what you want to blow
+    up.
+  * Forest probe droid (87): It hovers between the trees and reports.
+  * Death trooper scout (97): Black armor, green lights, and a voice nobody
+    can understand.
+  * Blurrg (86, group): Two legs, a mouth, and nothing in between.
+  * Boar-wolf (88, group): Big as a speeder. An Ewok with a glider got away
+    from one, once.
+  * Condor dragon (90): It nests in the cliffs and takes what it likes.
+  * Dulok raider (86, group): Thin, green, and the bad neighbor of every
+    Ewok village.
+  * Yuzzum raider (91): Long thin legs, a huge mouth, and a voice that could
+    fill a concert hall. He would rather eat you.
+  * Endorian giant spider (92): It sits in a web between two trees and
+    waits.
+  * Young Gorax (91): A child, five meters tall. It wants to play with you.
+  * Bunker technician (95): He is allowed to press exactly three buttons.
+  * Lake serpent of Endor (92): Fishermen speak of it. Ewoks do not go
+    fishing any more.
+
+  KASHYYYK
+
+  * Wyyyschokk (96): A spider as big as a landspeeder. It drops from above.
+  * Wyyyschokk hatchling (92, group): Hundreds of its brothers came out of
+    the same egg sac.
+  * Albino wyyyschokk (101): White, blind, and very good at listening.
+  * Slyyyg (94): A slug that spits. Do not step on it, it will step on you.
+  * Jotaz (97): Four meters of muscle that sleeps next to waterfalls and
+    hates being woken.
+  * Mykal (93, group): Leather wings in the dark.
+  * Saava plant (95): It looks like a flower bed. It has eaten a
+    stormtrooper.
+  * Shyyyo bird (102): A bird so large that moss grows on its back.
+  * Katarn (95, group): The Wookiees tell their children about it. Then the
+    children behave.
+  * Trandoshan guild hunter (97, group): He collects points for each kill.
+    You are worth quite a few.
+  * Trandoshan slaver (99): He sells Wookiees by the dozen.
+  * Trandoshan trophy hunter (104): His ship is full of heads, and there is
+    a gap on the wall.
+  * Occupation trooper (98, group): He was sent here to cut down trees that
+    are older than the Republic.
+  * Forest flame trooper (100): He is the reason why the forest has a hole
+    in it.
+  * Electrostaff purge trooper (103): Trained to fight Jedi, and good at it.
+  * Wookiee with an inhibitor chip (101): He does not want to fight you. The
+    thing in his neck does.
+  * KX security droid (102): Two meters tall. "Congratulations, you are
+    being rescued" is not in its program.
+  * Refinery sludge (100, group): What is left when the sap of a wroshyr
+    tree has been boiled.
+  * Mylaya (96): Half cat, half ape. The Wookiees ride them. Nobody has told
+    this one.
+  * Kashyyyk sea beast (98): The lagoon is deeper than it looks.
+
+  MUSTAFAR
+
+  * Mustafarian warrior (104, group): Tall, thin, and tired of visitors in
+    black cloaks.
+  * Mustafarian lava rider (106): He jumps over rivers of lava on the back
+    of a flea.
+  * Lava flea (103, group): As big as a bantha, and it can jump thirty
+    meters.
+  * Lava eel (107): It swims in lava, and it is always hungry.
+  * Darkghast (109): Nobody in the mines goes to the old fortress alone,
+    because of these.
+  * Alazmec cultist (106, group): He lives in the shadow of the fortress and
+    worships a dead helmet.
+  * Klegger mining droid (105): Made for four hundred degrees, and for not
+    asking questions.
+  * Lava skiff gunner (107): A flying raft, a big gun, and a very hot day.
+  * Black Sun soldier (108, group): A Falleen soldier of the oldest crime
+    syndicate in the galaxy.
+  * Black Sun assassin (111): You smell something sweet, and then nothing at
+    all.
+  * Black Sun bodyguard (112): He stands in front of somebody important.
+  * Falleen charmer (110): His skin changes color, and suddenly everything
+    he says makes sense.
+  * 501st Legion trooper (110, group): One of Vader's own soldiers. He does
+    not miss that often.
+  * Lava trooper sergeant (111): His armor glows a little at the edges.
+  * Inquisitor of the Red Blade (114): He throws his spinning lightsaber and
+    catches it again.
+  * Fortress guardian (115): He has not spoken since he was posted here.
+  * Sith hologram (113): A recording from the old wars. Only the lightsaber
+    in its hand is real.
+  * Spark-roach (105, group): Small, glowing, and many.
+  * Xandank (106, group): A big lizard that likes it hot. The Mustafarians
+    are afraid of it.
+
+  CORUSCANT
+
+  * Street thug (90, group): He wants your credits. He will also take the
+    boots.
+  * Death stick dealer (92): You do not want to buy death sticks. You want
+    to go home and rethink your life.
+  * Undercity pickpocket (91): You had more credits a second ago.
+  * Pyke enforcer (98, group): A long face under a long helmet. The spice
+    trade belongs to his people.
+  * Pyke spice captain (101): He counts spice by the ton and enemies by the
+    grave.
+  * Crimson Dawn enforcer (102, group): A red ring on the sleeve and a
+    vibroblade in each hand.
+  * Swoop gang rider (96): He is faster than the police, and he knows it.
+  * Police droid (95, group): "Citizen, stay where you are."
+  * Coruscant Guard trooper (99, group): Red armor. He keeps the peace, and
+    everybody else keeps quiet.
+  * Coruscant riot trooper (100): Shield, baton, and no sense of humor.
+  * Coruscant hawk-bat (91, group): It nests on the skyscrapers and dives
+    for anything that shines.
+  * Duracrete slug (97): Ten meters long, and it eats the houses from below.
+  * Armored rat (90, group): It was smaller before somebody poured the waste
+    down here.
+  * Trandoshan bouncer (100): He is paid by the tooth.
+  * Zygerrian slaver (103): A whip in one hand and a price list in the
+    other.
+  * Rogue labor droid (92): It was built to carry engines. Now it throws
+    them.
+  * Rogue welding droid (94): It still welds. Anything.
+  * Scrapped battle droid (91, group): "Roger roger." The war has been over
+    for years, but nobody told it.
+  * Rusty droideka (96): It rolls in, unfolds and does not stop shooting.
+  * Foundry smelter droid (95): Full of molten durasteel up to the neck.
+  * Museum guard droid (101): "Please do not touch the exhibits."
+  * Living statue droid (102): It has stood there for a hundred years, in
+    the pose of a hero.
+  * Art thief (101): He is not here for you. But you have seen his face.
+  * Clone Wars relic droid (100, group): Somebody forgot to take the
+    batteries out of this exhibit.
+  * Detention guard (103): "Where are you taking this thing?"
+  * Rioting inmate (102, group): Orange clothes, broken bench legs and
+    nothing to lose.
+  * Interrogation droid (105): A black ball with a needle. It hums.
+  * Imperial cadet (104, group): Top of the class in marching.
+  * Combat instructor (107): "Again!"
+  * AT-DP training walker (107): They practise with live ammunition here.
+  * ISB agent (108): White uniform. He already has a file about you.
+  * ISB loyalty officer (110): He asks the questions. All of them.
+  * Death trooper (112, group): He works for Imperial Intelligence, and he
+    never takes off the helmet.
+  * Purge trooper commander (112): He was here on the night when it burned.
+  * Fallen Temple Guard (111): He guards the Temple again, but not for the
+    Jedi.
+  * Jedi training droid (109): It thinks that this is still a lesson.
+  * Ruin scavenger (108, group): He sells what the Jedi left behind.
+  * Noghri bodyguard (116): The Grand Admiral never goes anywhere without
+    one of them. You never see him.
+  * Thrawn's sentry droid (115): He trains against these. With his bare
+    hands.
+  * Star Destroyer captain (115): He has a hat, and he wants a bigger ship.
+  * Undercity mutant (114, group): He went down to look for work. That was a
+    long time ago, and he has changed.
+  * Dianoga (113): One eye, seven arms, and it lives in the garbage.
+  * Pale stalker (115): White skin, no eyes, and it smells you.
+  * Glowing sewer beast (116): Part krayt, part garbage. All of it glows.
+  * Royal Guard (122): Red robes, a force pike, and no name.
+  * Imperial sentinel droid (121): A red robe, and behind the faceplate the
+    face of the Emperor.
+  * Umbaran court spy (121): Sly Moore's people. They listen at every door.
+  * Sovereign Protector (124): The best of the Royal Guards. Only the
+    Emperor knows how many there are.
+
+  BOSSES
+
+  * Gorax (92): Thirty meters of bad temper. He likes to keep Ewoks and lost
+    children in cages.
+  * Colonel Dyer (95): "You Rebel scum."
+  * Tempest 1 (98): The walker that Chewbacca stole. The Empire has built it
+    again, and painted the name on in bigger letters.
+  * The Ninth Sister (103): Masana Tide was a Jedi with a good heart. The
+    Inquisitor she became feels your fear and laughs about it.
+  * Grand Moff Tolruck (107): He calls this planet G5-623, and he hunts its
+    people in his spare time.
+  * Garnac (110): The leader of the hunting guild. He once lost his son in a
+    hunt, and he has made up for it ever since.
+  * The Great Lava Eel (108): The miners count the lost collectors, not the
+    lost miners. Both numbers are its work.
+  * Ziton Moj (112): Captain of the guard, until everybody above him died.
+    Now he is Black Sun.
+  * The Black Bishop (115): Lord Corvax fell in battle, and his wife used
+    the Bright Star to bring him back. It burned the whole planet and left
+    him between life and death.
+  * The Rogue Foreman Droid (95): It decided that the workers were the
+    weakest part of the factory.
+  * Lom Pyke (100): Head of the Pyke Syndicate. Every gram of spice on the
+    planet went through his hands.
+  * The Museum's Security Droid (102): "The museum is closed."
+  * Moralo Eval (106): He built a box full of deadly traps, just to see who
+    gets out. He is in prison because he is bored.
+  * Major Partagaz (110): He calls the ISB a health service. You are the
+    disease.
+  * The Fifth Brother (113): He never says much. The red blade does not
+    leave much to say.
+  * The Cloned Zillo Beast (120): The first one climbed up to the Senate and
+    looked for Palpatine. The second one was made in secret, and it got
+    away.
+  * Mas Amedda (122): Blue skin, big horns, and always one step behind the
+    throne.
+  * Sly Moore (124): The Emperor's administrative aide. She bends minds the
+    way other people bend paper.
+  * Emperor Palpatine (126): Darth Sidious. He was a friendly old senator
+    from Naboo once, and everything that went wrong after that was his plan.
+    "Unlimited power!"
+  * Commander Igar (104): He commands the walkers in the forest.
+  * The Webweaver Queen (99): The mother of all the giant spiders below the
+    great trees. She eats light.
+  * The Grand Inquisitor (117): He knows how Jedi fight, and how they break.
+  * Darth Momin (118): A Sith sculptor who was dead for centuries. His
+    spirit lived on in his mask, and the mask found a new body, and then it
+    built this fortress.
+  * General Veers (108): He took Hoth for the Empire. Now he teaches cadets
+    how to do that, and he does not like it when somebody disturbs his
+    class.
+  * Grand Admiral Thrawn (118): He has studied your art, your fights and
+    your mistakes. He is always three steps ahead.
+
+
+(9.15) Items of the other worlds
+-------------------------------------------------------------------------------
+
+These things only show up on the planets in brackets: in the dungeons, on dead
+enemies, and in the stores.
+
+- Scout Trooper Armour (Endor, from level 88)
+    Light armor for people who live in the forest and hide there. Stealth,
+    searching, night vision, soft landing, protects against fire and cold.
+
+- Ewok Spear (Endor, from level 86)
+    A stone tip on a wooden stick. It has killed more stormtroopers than
+    you would like to think. Stealth, good against animals, good against
+    giants, cuts deep.
+
+- Ewok Hood (Endor, from level 86)
+    Soft leather with a hole for each ear. Stealth, wisdom, luck, protects
+    against fear.
+
+- Ewok Hang Glider (Endor, from level 90)
+    Hide, sticks and a lot of trust. It carries you over water, lava and
+    pits. Levitation, soft landing, dexterity, speed.
+
+- Gorax Hide Coat (Endor, from level 92)
+    A whole family could live in the sleeves. Strength, constitution,
+    protects against cold, noise and shards.
+
+- Rebel Commando Fatigues (Endor, from level 90)
+    Green, brown, and made for people who blow up bunkers. Stealth,
+    dexterity, searching, protects against confusion and blindness.
+
+- A300 Blaster Rifle (Endor, from level 90)
+    The numbers are in the table in chapter 6.1.
+
+- E-11s Sniper Rifle (Endor, from level 92)
+    The numbers are in the table in chapter 6.1.
+
+- Ryyk Blade (Kashyyyk, from level 95)
+    A Wookiee blade as long as your arm. Wookiees carry two. Strength,
+    good against Imperials, cuts deep.
+
+- Wroshyr Shield (Kashyyyk, from level 95)
+    Cut from a tree that is older than the Republic. It hardly burns.
+    Constitution, protects against fire, shards and electricity.
+
+- Wroshyr Bark Armour (Kashyyyk, from level 96)
+    Bark, sap and fur, and no blaster bolt gets through on the first try.
+    Strength, constitution, fast healing, protects against fire,
+    electricity and poison.
+
+- Wookiee War Helm (Kashyyyk, from level 96)
+    Leather, bronze and goggles, for a very large head. Strength, protects
+    against fear, blindness and confusion.
+
+- Wyyyschokk Silk Cloak (Kashyyyk, from level 97)
+    Spider silk is lighter than cloth and stronger than durasteel.
+    Stealth, dexterity, free action, protects against poison and shards.
+
+- Wookiee Climbing Claws (Kashyyyk, from level 96)
+    Made for wroshyr trees. They also work on people. Strength, climbing,
+    extra attacks.
+
+- Katarn Hide Boots (Kashyyyk, from level 97)
+    Trandoshan hunters love them. The katarn did not. Speed, stealth.
+
+- Heavy Bowcaster (Kashyyyk, from level 95)
+    The numbers are in the table in chapter 6.1.
+
+- Repeating Bowcaster (Kashyyyk, from level 100)
+    The numbers are in the table in chapter 6.1.
+
+- Mustafarian Lava Suit (Mustafar, from level 104)
+    The miners wear it on the job. The job is lava. Immune to fire,
+    constitution, protects against cold, poison and blindness.
+
+- Lava Flea Shell Shield (Mustafar, from level 104)
+    The shell of a lava flea, polished until it shines. Constitution, less
+    fire damage, protects against fire, noise and chaos.
+
+- Lava Boots (Mustafar, from level 104)
+    The soles never get hot. You do not even touch the ground. Speed,
+    levitation, protects against fire.
+
+- Inquisitor's Lightsaber (Mustafar, Coruscant, from level 108)
+    Two red blades on a ring. Press a button and it spins by itself. Extra
+    attacks, two hands, burns, good against evil, cuts deep.
+
+- Black Sun Vibroblade (Mustafar, from level 107)
+    The sign of the black sun is on the grip. Nobody asks where it comes
+    from. Stealth, critical hits, poisoned, cuts deep.
+
+- Black Sun Stealth Suit (Mustafar, from level 108)
+    Falleen soldiers wear it at night, and it is always night somewhere.
+    Stealth, dexterity, makes you hard to see, protects against poison,
+    confusion and darkness.
+
+- Sith Mask (Mustafar, from level 110)
+    You look through eyes that saw the old wars. Something looks back.
+    Intelligence, more energy, see invisible, fast energy, wakes everybody
+    up, protects against darkness, nether and fear.
+
+- Sith Gauntlets (Mustafar, from level 109)
+    Dug up below Fortress Vader. They still crackle. Intelligence,
+    constitution, shocks attackers, hold life, protects against
+    electricity.
+
+- Death Trooper Armour (Coruscant, from level 110)
+    Black, light and very expensive. Imperial Intelligence wants it back.
+    Stealth, night vision, free action, see invisible, protects against
+    confusion, blindness, noise, fire and cold.
+
+- Royal Guard Armour (Coruscant, from level 116)
+    Red from the helmet to the boots, so nobody sees the blood.
+    Constitution, speed, reflects bolts, hold life, protects against
+    electricity, fear and shards.
+
+- Royal Guard Force Pike (Coruscant, from level 114)
+    One touch stuns a bantha. Nobody has ever tried a second one. Extra
+    attacks, shocks, cuts deep, two hands.
+
+- Electrostaff (Kashyyyk, Coruscant, from level 100)
+    Purple lightning on both ends. It stops lightsabers. Extra attacks,
+    shocks, two hands, protects against electricity.
+
+- Senator's Robe (Coruscant, from level 94)
+    Silk from Naboo with a small personal shield in the collar. Charisma,
+    luck, reflects bolts, protects against confusion.
+
+- Armourweave Cloak (Coruscant, from level 98)
+    It looks like cloth, and it stops a blaster bolt. Speed, protects
+    against fire, electricity, shards and noise.
+
+- Temple Guard Mask (Coruscant, from level 108)
+    Whoever wears it has no name and no face, only a duty. Wisdom, speed,
+    see invisible, protects against light, blindness, fear and confusion.
+
+- Temple Guard's Lightsaber Pike (Coruscant, from level 108)
+    A yellow blade on each end. It guarded the Temple for a thousand
+    years. Extra attacks, two hands, burns, light, good against Imperials,
+    protects against light.
+
+- Jedi Master's Lightsaber (Coruscant, from level 110)
+    It was hidden in the wall of the Temple on the last night. Wisdom,
+    more energy, better with two hands, burns, free action, fast energy,
+    good against Imperials.
+
+- Rocket Boots (Coruscant, from level 100)
+    Point your toes down. Never lean back. Speed, levitation, protects
+    against fire.
+
+- Slicer's Gloves (Coruscant, from level 96)
+    A hundred tiny tools, one for each finger joint and each lock.
+    Dexterity, searching, disarming, free action, protects against
+    electricity.
+
+- LL-30 Blaster Pistol (Coruscant, from level 94)
+    The numbers are in the table in chapter 6.1.
+
+- WESTAR-35 Blaster Pistol (Coruscant, from level 98)
+    The numbers are in the table in chapter 6.1.
+
+- Z-6 Rotary Blaster Cannon (Coruscant, from level 100)
+    The numbers are in the table in chapter 6.1.
+
+- Kyber Heart (Mustafar, Coruscant, from level 105)
+    A flawless kyber crystal. The lightsaber smith on Coruscant pays a lot
+    for it, or makes something with it.
+
+- Cortosis Plate (Kashyyyk, Mustafar, Coruscant, from level 95)
+    Raw cortosis. The upgrade workshop in The Works needs it.
+
+- Beskar Ingot (Mustafar, Coruscant, from level 100)
+    With the stamp of the Empire on it. The upgrade workshop in The Works
+    needs it.
+
+
+(9.16) Legendary items of the other worlds
+-------------------------------------------------------------------------------
+
+Each of them exists only once. The boss of a dungeon always guards the one
+that belongs to it; the others are prizes.
+
+- Ewok Spear of Wicket (Gorax Cave)
+    The spear of a small Ewok who found a princess in the woods. Stealth,
+    speed, luck, good against giants, good against Imperials, cuts deep,
+    free action, critical hits, protects against fear.
+
+- E-11s Sniper Rifle of Corporal Drelosyn (Scout Trooper Outpost)
+    The best shot of his unit. He lost his bike, his gun and his friends
+    on the same day. Extra might, extra shots, speed, stealth, night
+    vision, protects against blindness.
+
+- Bandolier of Chewbacca (AT-ST Yard)
+    His bandolier. It is always full, nobody knows how. Strength,
+    constitution, extra shots, fast healing, free action, protects against
+    fear and shards.
+
+- Long Coat of Han Solo (Shield Generator Bunker)
+    The coat he wore on Endor. Is it blue or brown? People still fight
+    about it. Luck, dexterity, charisma, stealth, speed, reflects bolts,
+    protects against cold, confusion and blindness.
+
+- Wyyyschokk Silk Cloak of Mari Kosan (The Shadowlands)
+    A Partisan of Saw Gerrera stayed on Kashyyyk to fight. She made this
+    from what she killed. Stealth, dexterity, speed, free action, see
+    invisible, protects against poison, darkness and nether.
+
+- Inquisitor's Lightsaber of the Ninth Sister (The Origin Tree)
+    She threw it at a Jedi in the top of the Origin Tree. It came back.
+    Extra attacks, strength, critical hits, good against evil, free
+    action, see invisible, burns attackers, protects against nether and
+    confusion.
+
+- Walking Stick of Saw Gerrera (Imperial Refinery)
+    "Save the Rebellion! Save the dream!" The stick of an old fighter with
+    bad lungs. Constitution, strength, extra attacks, good against
+    Imperials, deadly for Imperials, fast healing, hold life, protects
+    against poison and fear.
+
+- Relby-V10 Sniper Rifle of Bossk (Trandoshan Lodge)
+    It fires small grenades, too. The Trandoshan who carries it never
+    loses a trail. See invisible, free action, speed, dexterity,
+    constitution, levitation, luck, extra might, extra shots, immune to
+    electricity, reflects bolts, makes you hard to see, stealth, night
+    vision, protects against chaos, confusion and blindness.
+
+- Focusing Staff of Baradium Fire (The Lava Mines)
+    A staff that burns with baradium. More energy, immune to fire, fast
+    energy, see invisible, protects against electricity.
+
+- Black Sun Vibroblade of Ziton Moj (Black Sun Fortress)
+    He took it from a man who was more important than he was. That is how
+    Black Sun works. Stealth, critical hits, speed, extra attacks,
+    poisoned, acid, cuts deep, protects against poison and confusion.
+
+- Great Lightsaber of Lord Corvax (Corvax Fortress)
+    A light sword from before the time of the Republic. It is clumsy,
+    bright and very old. Strength, wisdom, extra attacks, good against
+    Imperials, deadly for the undead, hold life, light, free action,
+    protects against nether, light and fear.
+
+- Sith Mask of Darth Momin (Fortress Vader)
+    The mask of a mad sculptor. Do not listen to it. Intelligence, more
+    energy, more health, hold life, see invisible, fast energy, immune to
+    fire, protects against nether, chaos, darkness and fear.
+
+- Armourweave Cloak of General Grievous (The Works Factories)
+    There are pockets inside for the lightsabers of the Jedi he killed.
+    Strength, dexterity, speed, free action, critical hits, protects
+    against fire, electricity and shards.
+
+- Durasteel Helmet of Marg Krim (Level 1313 Depths)
+    The helmet of a Pyke boss who fought both Black Sun and Darth Maul,
+    and lived. Intelligence, charisma, luck, searching, see invisible,
+    protects against confusion, blindness and poison.
+
+- Heavy Ribbed Beskar Armour of Tarre Vizsla (The Galactic Museum)
+    The first Mandalorian who became a Jedi wore it. It stood in the
+    museum for a thousand years. Strength, wisdom, more health, reflects
+    bolts, hold life, protects against fire, cold, electricity, acid,
+    shards and fear.
+
+- IQA-11 Sniper Rifle of Rako Hardeen (Central Detention Center)
+    With this rifle he "killed" Obi-Wan Kenobi. The police kept it. Extra
+    might, extra shots, dexterity, stealth, protects against blindness.
+
+- Heavy Trooper Armour of General Veers (The Imperial Academy)
+    "Prepare to target the main generator." Constitution, strength, free
+    action, speed, protects against fire, cold, electricity, shards and
+    confusion.
+
+- Leather Gloves of Dedra Meero (ISB Headquarters)
+    Clean black gloves. She never takes them off when she asks questions.
+    Intelligence, wisdom, dexterity, searching, free action, critical
+    hits, protects against confusion and fear.
+
+- Lightsaber of the Skywalkers (Jedi Temple Ruins)
+    Anakin built it, Obi-Wan kept it on Tatooine, and Luke lost it on
+    Bespin. Speed, good against evil, deadly for Imperials, free action,
+    light, see invisible, fast healing, protects against fear, cold and
+    light.
+
+- Grand Admiral's Uniform of Thrawn (The Grand Admiral's Command)
+    A white uniform without a single crease. He knew that you would come
+    for it. Intelligence, wisdom, luck, speed, reflects bolts, see
+    invisible, hold life, protects against confusion, fear, blindness and
+    nether.
+
+- Heavy Beskar Plate Armour of the Zillo Beast (The Undercity)
+    Not even a lightsaber goes through its scales. The Emperor wanted that
+    armor so badly that he cloned the beast. Constitution, strength, less
+    fire damage, less electric damage, hold life, reflects bolts, protects
+    against fire, cold, electricity, acid, shards, noise and nexus.
+
+- Robe of the Emperor (The Imperial Palace)
+    A plain black robe. It is still warm, and it hums. Intelligence,
+    wisdom, more energy, more health, speed, immune to electricity, hold
+    life, fast energy, see invisible, shocks attackers, protects against
+    nether, chaos, time, pure energy and darkness.
+
+- Spiked Gauntlets of the Pit (the prize of the Pit)
+    The prize for ten fights. The names of all champions are scratched
+    into the metal. Yours is the last. Strength, dexterity, extra attacks,
+    speed, free action, critical hits, protects against fear and shards.
+
+- Jedi Master's Lightsaber of the Lost Jedi (for all eight relics)
+    Made from the relics of eight Jedi who never came home. It lights up
+    by itself when you take it. Wisdom, more energy, speed, extra attacks,
+    good against evil, deadly for Imperials, deadly for the undead, free
+    action, hold life, see invisible, light, fast healing, fast energy,
+    protects against light, fear and blindness.
+
+- Double-Bladed Lightsaber of Darth Maul (the last job of Crimson Dawn)
+    Two red blades and no mercy. Good against animals, good against evil,
+    free action, see invisible, wakes everybody up, extra attacks, cuts
+    deep, burns, poisoned, protects against acid, electricity, fire, cold
+    and chaos.
+
+- Lava Boots of the Pyke Boss (the last job of the Pykes)
+    Spice bought them, and spice paid for the diamonds on the heels.
+    Speed, luck, charisma, levitation, stealth, protects against fire and
+    poison.
+
+- Black Sun Stealth Suit of Xomit Grunseit (the last job of Black Sun)
+    Black Sun gives it to the people it cannot afford to lose. Dexterity,
+    charisma, stealth, speed, reflects bolts, makes you hard to see,
+    protects against poison, confusion, darkness and nether.
 

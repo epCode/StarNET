@@ -147,6 +147,25 @@ F:214:/147 # decorative green crystal
 F:215:/147 # decorative yellow crystal
 F:216:/147 # decorative orange crystal
 F:217:/147 # decorative red crystal
+F:276:/150 # giant tree trunk
+F:277:/14 # giant root
+F:278:/12 # wooden walkway
+F:279:/6 # glowing fungus
+F:280:/10 # skyscraper wall
+F:281:/4 # street
+F:282:/4 # street line
+F:283:/148 # neon sign
+F:284:/4 # cooled lava
+F:285:/14 # black rock
+F:286:/132 # machine
+F:287:/287 # crate
+F:288:/4 # red carpet
+F:289:/4 # polished floor
+F:290:/4 # landing pad
+F:291:/132 # statue
+F:292:/5 # fern
+F:293:/10 # hull of a ship
+F:295:/4 # dance floor
 
 ### Named creatures: every one gets a picture
 
@@ -361,7 +380,7 @@ R:840:/167 # Drau, Sire of All Anoobas
 R:830:/197 # Cantor, the Skeletal Commander
 R:832:/195 # The Zillo Beast
 R:838:/195 # The Terentatek
-R:833:/180 # Abhoth, Source of the Slime
+R:833:/180 # Obboth, Source of the Slime
 R:835:/162 # Lokk, the Trickster
 R:853:/167 # Hoan, the Faithful Massiff
 R:850:/167 # Carch, the Red Jaws
@@ -372,23 +391,64 @@ R:843:/160 # Orem, the Rocket Walker Lord
 R:766:/169 # Ankalgon the Black Krayt
 R:845:/180 # The All-in-One
 R:848:/195 # The Black Ronto of the Wastes
+R:1291:/176 # Bannamu
 R:844:/208 # Proxy, the Emperor's Droid
+R:1272:/162 # Gorax
 R:852:/172 # Azath, the Blind Storm
 R:855:/160 # The Destroyer
+R:1292:/164 # Cassie Cryar
 R:983:/158 # The Greater Static Monster
+R:1273:/188 # Colonel Dyer
+R:1281:/160 # The Rogue Foreman Droid
+R:1293:/164 # Ione Marcy
+R:1303:/161 # The Besalisk Bruiser
 R:1151:/188 # Grand Moff Zentch
 R:858:/170 # Sorka, Rider of the First Golden Krayt
+R:1304:/173 # Fang, the Pit Nexu
 R:1074:/178 # Mace Windu
-R:860:/189 # Boba Fett
-R:862:/180 # Jabba the Hutt
-R:839:/188 # Commander Igar
-R:856:/188 # General Veers
+R:1274:/160 # Tempest 1
+R:1294:/164 # Cato Parasitti
 R:808:/198 # The Webweaver Queen
+R:860:/189 # Boba Fett
+R:1295:/176 # Robonino
+R:1305:/188 # The Zygerrian Whipmaster
+R:862:/180 # Jabba the Hutt
+R:1282:/189 # Lom Pyke
+R:1296:/188 # Shahan Alama
+R:1306:/195 # Bonebreaker, the Pit Reek
+R:1283:/160 # The Museum's Security Droid
+R:1275:/204 # The Ninth Sister
+R:1297:/188 # Rako Hardeen
+R:1307:/208 # The MagnaGuard Duelist
+R:839:/188 # Commander Igar
+R:1298:/164 # Twazzi
+R:1284:/176 # Moralo Eval
+R:1308:/198 # Scythe, the Pit Acklay
 R:854:/181 # The Great Dragonsnake
+R:1276:/188 # Grand Moff Tolruck
+R:1299:/164 # Latts Razzi
+R:856:/188 # General Veers
+R:1278:/181 # The Great Lava Eel
+R:1309:/203 # Garwa, the Pit Gundark
+R:1277:/196 # Garnac
+R:1285:/188 # Major Partagaz
+R:1300:/187 # Embo
+R:1310:/162 # The Dowutin Champion
+R:1279:/187 # Ziton Moj
 R:817:/164 # Karin the Great
+R:1286:/204 # The Fifth Brother
+R:1301:/164 # Aurra Sing
+R:1311:/195 # Old Hunger, the Pit Rancor
+R:1280:/204 # The Black Bishop
+R:1302:/187 # Cad Bane
 R:831:/204 # The Grand Inquisitor
+R:1312:/177 # The Undefeated
 R:851:/188 # Grand Admiral Thrawn
-R:857:/204 # Darth Krayt
+R:857:/204 # Darth Momin
+R:1287:/195 # The Cloned Zillo Beast
+R:1288:/179 # Mas Amedda
+R:1289:/164 # Sly Moore
+R:1290:/204 # Emperor Palpatine
 R:861:/162 # The Mighty Coder
 R:982:/162 # Maryll the Heartbreaker
 R:1032:/171 # Tik'srv
@@ -410,6 +470,7 @@ R:437:/266 # , Corpse plant
 R:486:/266 # , Memory moss
 R:960:/266 # , Burning spore cloud
 R:1062:/266 # , Mandragora
+R:1191:/266 # , Saava plant
 R:1071:/152 # A Sky Knight
 R:1072:/152 # A Sun Knight
 R:1073:/152 # A Star Knight
@@ -452,10 +513,6 @@ R:746:/220 # H ISB supervisor
 R:778:/220 # H Whiffling jabberbeast
 R:1130:/222 # J Lake serpent
 R:1131:/222 # J Horned serpent
-R:694:/223 # L Lesser reaper droid
-R:742:/223 # L Command core droid
-R:776:/224 # L Arch tactical droid
-R:798:/224 # L Reaper droid
 R:634:/232 # P Lesser rancor
 R:702:/232 # P Greater rancor
 R:709:/232 # P Bull rancor
@@ -507,6 +564,10 @@ R:739:/253 # Z Phasing drone
 R:1003:/253 # Z Time-lost hound
 R:779:/251 # Z Chaos drone
 R:811:/254 # Z Shifting drone
+R:694:/223 # d Lesser reaper droid
+R:742:/223 # d Command core droid
+R:776:/224 # d Arch tactical droid
+R:798:/224 # d Reaper droid
 R:603:/214 # e Heavy sensor eye
 R:893:/214 # e Eye of the deep
 R:664:/214 # e Droid-brained sensor eye
@@ -662,6 +723,12 @@ K:659:/302 # Blue Gift Wrapping
 K:660:/302 # Purple Gift Wrapping
 K:726:/303 # Shard of Pottery
 K:727:/304 # Broken Stick
+K:1253:/818 # 74-Z Speeder Bike
+K:1254:/629 # Tamed Mylaya
+K:1255:/896 # Saddled Lava Flea
+K:1264:/284 # Kyber Heart
+K:1265:/744 # Cortosis Plate
+K:1266:/743 # Beskar Ingot
 K:448:/305 # Grinding Tool
 K:786:/306 # Climbing Gear
 K:903:/307 # Lockpick
@@ -765,6 +832,13 @@ K:1173:/393 # Bowcaster
 K:1174:/394 # Smart Rocket Launcher
 K:1175:/395 # DE-10 Disruptor Pistol
 K:1176:/396 # DXR-6 Disruptor Rifle
+K:1220:/363 # A300 Blaster Rifle
+K:1221:/386 # E-11s Sniper Rifle
+K:1229:/393 # Heavy Bowcaster
+K:1230:/393 # Repeating Bowcaster
+K:1250:/340 # LL-30 Blaster Pistol
+K:1251:/344 # WESTAR-35 Blaster Pistol
+K:1252:/372 # Z-6 Rotary Blaster Cannon
 K:28:/397 # Fusion Pick
 K:84:/398 # Shovel
 K:85:/399 # Powered Shovel
@@ -791,6 +865,9 @@ K:542:/419 # Club
 K:915:/420 # Shock Whip
 K:983:/421 # Rancor Hammer
 K:984:/422 # Scourge of Repentance
+K:1242:/411 # Electrostaff
+K:1262:/411 # Walking Stick
+K:59:/467 # Hooked Gaffi Stick
 K:60:/423 # Vibro-Glaive
 K:61:/424 # Vibro-Axe
 K:62:/425 # Force Pike
@@ -809,6 +886,8 @@ K:551:/437 # Vibro-Halberd
 K:552:/438 # Hooked Vibro-Axe
 K:553:/439 # Heavy Shock Lance
 K:985:/440 # Hunting Spear
+K:1215:/427 # Ewok Spear
+K:1241:/425 # Royal Guard Force Pike
 K:30:/441 # Broken Vibroknife
 K:31:/442 # Heavy Vibrosword
 K:32:/443 # Curved Vibroblade
@@ -836,7 +915,8 @@ K:554:/463 # Hunting Knife
 K:721:/464 # Cortosis Blade
 K:777:/465 # Shadow Blade
 K:778:/466 # Beskad
-K:59:/467 # Hooked Gaffi Stick
+K:1222:/461 # Ryyk Blade
+K:1235:/452 # Black Sun Vibroblade
 K:67:/468 # Great Lightsaber
 K:68:/469 # Battle Lightsaber
 K:69:/470 # Heavy War Lightsaber
@@ -855,15 +935,24 @@ K:1109:/482 # Lightsaber Pike
 K:1110:/483 # Electrum Lightsaber
 K:1111:/468 # Great Lightsaber
 K:1112:/484 # Black-Bladed Lightsaber
+K:1234:/479 # Inquisitor's Lightsaber
+K:1246:/481 # Temple Guard's Lightsaber Pike
+K:1247:/477 # Jedi Master's Lightsaber
 K:91:/485 # Pair of Wrapped Sandals
 K:92:/486 # Pair of Leather Boots
 K:93:/487 # Pair of Armoured Boots
 K:884:/488 # Pair of Magnetic Boots
 K:1030:/489 # Smokin' Boots
+K:1228:/486 # Pair of Katarn Hide Boots
+K:1233:/487 # Pair of Lava Boots
+K:1248:/488 # Pair of Rocket Boots
 K:125:/490 # Set of Leather Gloves
 K:126:/491 # Set of Gauntlets
 K:127:/492 # Set of Spiked Gauntlets
 K:886:/493 # Set of Pilot Gloves
+K:1227:/492 # Set of Wookiee Climbing Claws
+K:1238:/491 # Set of Sith Gauntlets
+K:1249:/493 # Set of Slicer's Gloves
 K:94:/494 # Leather Cap
 K:95:/495 # Pilot Helmet
 K:96:/496 # Trooper Helmet
@@ -873,6 +962,10 @@ K:967:/499 # Beskar Helmet
 K:972:/500 # Cloth Hat
 K:981:/501 # Goggles
 K:988:/502 # Cortosis Helmet
+K:1216:/494 # Ewok Hood
+K:1225:/501 # Wookiee War Helm
+K:1237:/502 # Sith Mask
+K:1245:/497 # Temple Guard Mask
 K:98:/503 # Command Visor
 K:99:/504 # Tactical Visor
 K:100:/505 # Targeting Visor
@@ -887,12 +980,18 @@ K:414:/513 # Krayt Scale Shield
 K:882:/514 # Tusken Shield
 K:986:/515 # Beskar Shield
 K:987:/516 # Cortosis Shield
+K:1223:/510 # Wroshyr Shield
+K:1232:/513 # Lava Flea Shell Shield
 K:90:/517 # Camouflage Cloak
 K:123:/258 # Cloak
 K:124:/518 # Shadow Cloak
 K:531:/519 # Bantha Wool Cloak
 K:883:/520 # Heavy Fur Cloak
 K:917:/521 # Party Cape
+K:1217:/520 # Ewok Hang Glider
+K:1226:/517 # Wyyyschokk Silk Cloak
+K:1244:/518 # Armourweave Cloak
+K:1261:/519 # Long Coat
 K:101:/522 # Robe
 K:102:/523 # Slave Rags
 K:103:/524 # Padded Vest
@@ -915,6 +1014,12 @@ K:970:/540 # Gown
 K:971:/541 # Leather Tunic
 K:973:/542 # Wire Mesh Vest
 K:1004:/543 # Costume
+K:1218:/529 # Gorax Hide Coat
+K:1219:/532 # Rebel Commando Fatigues
+K:1236:/535 # Black Sun Stealth Suit
+K:1243:/522 # Senator's Robe
+K:1260:/527 # Bandolier
+K:1263:/522 # Grand Admiral's Uniform
 K:108:/544 # Light Plastoid Armour
 K:109:/545 # Scout Armour
 K:110:/546 # Rusty Trooper Armour
@@ -939,6 +1044,10 @@ K:963:/564 # Heavy Ribbed Beskar Armour
 K:964:/565 # Heavy Cortosis Scale Armour
 K:965:/559 # Heavy Cortosis Plate Armour
 K:966:/566 # Heavy Ribbed Cortosis Armour
+K:1214:/545 # Scout Trooper Armour
+K:1224:/557 # Wroshyr Bark Armour
+K:1231:/548 # Mustafarian Lava Suit
+K:1240:/549 # Royal Guard Armour
 K:400:/567 # Hazard Trooper Armour
 K:401:/568 # Shock Trooper Armour
 K:402:/569 # Snowtrooper Armour
@@ -958,6 +1067,7 @@ K:930:/582 # Krayt Bone Armour
 K:931:/583 # Radiation Trooper Armour
 K:932:/584 # Jet Trooper Armour
 K:978:/585 # Cryo Commando Armour
+K:1239:/553 # Death Trooper Armour
 K:346:/586 # Glow Rod
 K:347:/587 # Fusion Lantern
 K:476:/588 # Holoprojector
@@ -1378,6 +1488,10 @@ K:843:/1002 # Carrot
 K:844:/1003 # Beet
 K:845:/1004 # Squash
 K:846:/1005 # Ear of Corn
+K:1256:/1004 # Bowl of Ewok Stew
+K:1257:/988 # Dex's Special
+K:1258:/998 # Wookiee-Ookiee
+K:1259:/994 # Glass of Mustafarian Firewater
 K:653:/1006 # 
 K:480:/267 # copper credit chips
 K:481:/1007 # silver credit chips

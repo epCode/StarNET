@@ -176,7 +176,7 @@ extern int skill_tree_init[MAX_SKILLS][2];
 
 extern int month_day[9];
 extern cptr month_name[9];
-extern town_extra town_profile[6];
+extern town_extra town_profile[TOWN_PLANET_LAST + 1];
 extern int p_tough_ac[51];
 
 extern monster_spell_type monster_spells4[32];
@@ -2919,7 +2919,56 @@ extern int custom_lua_timer_parm1[CUSTOM_LUA_TIMERS], custom_lua_timer_parm2[CUS
 extern u32b hack_sigil_f[7], hack_comboset_f[7]; //same as ego_granted_flags
 extern char recent_deaths[RECENT_DEATHS_ENTRIES][MAX_CHARS_WIDE];
 /* planets.c */
-extern bool planet_type(int type);
+extern bool planet_dungeon(int type);
+extern bool knows_planets(int Ind);
+extern void planet_news(int Ind, struct worldpos *wpos, cptr fmt, ...);
+extern int world_of(int wx, int wy);
+extern int world_at(struct worldpos *wpos);
+extern int world_x0(int w);
+extern int world_y0(int w);
+extern int world_wid(int w);
+extern int world_hgt(int w);
+extern cptr world_name(int w);
+extern bool world_step(struct worldpos *wpos, int dx, int dy);
+extern void world_port(int w, struct worldpos *wpos);
+extern void planet_map_symbol(int type, char32_t *c, byte *a);
+extern void planets_setup(void);
+extern bool planet_sector_gen(struct worldpos *wpos);
+extern void planet_town_gen(struct worldpos *wpos, int type);
+extern int world_lx(struct worldpos *wpos);
+extern int world_sx(int x, int y);
+extern int world_sy(int x, int y);
+extern cptr world_tag(cptr name, int x, int y);
+extern cptr world_prefix(struct worldpos *wpos);
+extern int world_ly(struct worldpos *wpos);
+extern int planet_level(struct worldpos *wpos);
+extern bool town_has_store(int type, int which);
+extern int planet_monster_percent(int r_idx, int dun_type);
+extern int planet_table(struct worldpos *wpos);
+extern bool planet_surface_okay(int r_idx);
+extern bool planet_kind_ok(int k_idx);
+extern int planet_kind_bonus(int k_idx);
+extern int gen_world;
+extern void planet_place_monster(struct worldpos *wpos, int y, int x);
+extern void planet_add_house(struct worldpos *wpos, int y1, int x1, int y2, int x2, int side);
+
+/* coruscant.c */
+extern bool gang_peace(player_type *p_ptr, int r_idx);
+extern int gang_price(player_type *p_ptr, int st);
+extern int wanted_level(player_type *p_ptr);
+extern int pit_floor(player_type *p_ptr);
+extern bool coruscant_action(int Ind, int act, int item, int gold);
+extern void coruscant_number(int Ind, int id, int num);
+extern void coruscant_confirm(int Ind, int id, bool yes);
+extern void planet_kill(int Ind, int r_idx);
+extern void coruscant_spot(int Ind);
+extern void planet_arrive(int Ind);
+extern void planet_journal(int Ind);
+extern void planet_mount(int Ind);
+
+extern bool boss_place(struct worldpos *wpos, int r_idx);
+extern bool planet_is_dark(struct worldpos *wpos);
+extern bool planet_is_lit(struct worldpos *wpos);
 extern bool on_planet(struct worldpos *wpos);
 extern bool in_palace(struct worldpos *wpos);
 extern void planet_menu(int Ind);

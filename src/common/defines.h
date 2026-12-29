@@ -105,7 +105,7 @@
 /* For savefile purpose only */
 #define SF_VERSION_MAJOR	4
 #define SF_VERSION_MINOR	9
-#define SF_VERSION_PATCH	22
+#define SF_VERSION_PATCH	23
 #define SF_VERSION_EXTRA	0 /* <- not used in version checks! */
 
 /* For quests savefile purpose only */
@@ -576,7 +576,7 @@
 #define MAX_K_IDX	1280	/* Max size for "k_info[]" */
 #define MAX_A_IDX	512	/* Max size for "a_info[]" */
 #define MAX_E_IDX	384	/* Max size for "e_info[]" */
-#define MAX_R_IDX	1280	/* Max size for "r_info[]" */
+#define MAX_R_IDX	1408	/* Max size for "r_info[]" */
 #define MAX_V_IDX 	256	/* Max size for "v_info[]" */
 #define MAX_RE_IDX	128	/* Max size for "re_info[]" */
 #define MAX_TR_IDX	256	/* Max size for "t_info[]" */
@@ -698,7 +698,44 @@
  * Setting it below 128 may prevent the creation of some objects.
  */
 #define MAX_WILD_X	64
-#define MAX_WILD_Y	64
+#define MAX_WILD_Y	128
+/* StarNET: Tatooine is the northern part of the array, at y = 0..63. The other
+   worlds are south of it, each 30x30 sectors, see planets.c. */
+#define MAIN_WILD_Y	64
+#define PLANET_SIZE	30
+
+#define WORLD_NONE	-1
+#define WORLD_TATOOINE	0
+#define WORLD_ENDOR	1
+#define WORLD_KASHYYYK	2
+#define WORLD_MUSTAFAR	3
+#define WORLD_CORUSCANT	4
+#define MAX_WORLDS	5
+
+/* Terrain of the other worlds (wild_info[][].type) */
+#define WILD_PLANET	32
+#define WILD_END_FOREST		32
+#define WILD_END_MEADOW		33
+#define WILD_END_RIVER		34
+#define WILD_END_HILLS		35
+#define WILD_END_LAKE		36
+#define WILD_KAS_WROSHYR	40
+#define WILD_KAS_BEACH		41
+#define WILD_KAS_SEA		42
+#define WILD_KAS_SHADOW		43
+#define WILD_KAS_MARSH		44
+#define WILD_MUS_LAVA		48
+#define WILD_MUS_ASH		49
+#define WILD_MUS_VOLCANO	50
+#define WILD_MUS_CANYON		51
+#define WILD_MUS_RIVER		52
+#define WILD_COR_HOMES		56
+#define WILD_COR_TOWERS		57
+#define WILD_COR_INDUSTRY	58
+#define WILD_COR_SLUMS		59
+#define WILD_COR_PARK		60
+#define WILD_COR_PADS		61
+#define WILD_COR_NIGHT		62
 #define MAX_WILD	(MAX_WILD_X*MAX_WILD_Y)
 #define MAX_WILD_8	((MAX_WILD_X*MAX_WILD_Y)/8)
 #define MAX_DEPTH_OBJ	128 /* must be <= 128 */
@@ -1529,6 +1566,364 @@
 
 
 /* Dungeon indices (d_ptr->type) hardcoded from d_info.txt file: */
+/* BEGIN PLANETS */
+/* StarNET: numbers of the other worlds. Written by a script. */
+#define TOWN_PLANET_FIRST	6
+#define TOWN_REBEL_CAMP	6
+#define TOWN_BRIGHT_TREE	7
+#define TOWN_KACHIRHO	8
+#define TOWN_TRANDOSHAN	9
+#define TOWN_FRALIDEJA	10
+#define TOWN_MENSIX	11
+#define TOWN_SPACEPORT	12
+#define TOWN_COCO	13
+#define TOWN_USCRU	14
+#define TOWN_SENATE	15
+#define TOWN_FINANCIAL	16
+#define TOWN_THE_WORKS	17
+#define TOWN_1313	18
+#define TOWN_MONUMENT	19
+#define TOWN_JEDI	20
+#define TOWN_PLANET_LAST	20
+#define DI_PLANET_FIRST	32
+#define DI_GORAX_CAVE	32
+#define DI_SCOUT_OUTPOST	33
+#define DI_ATST_YARD	34
+#define DI_SHIELD_BUNKER	35
+#define DI_SHADOWLANDS	36
+#define DI_ORIGIN_TREE	37
+#define DI_REFINERY	38
+#define DI_LODGE	39
+#define DI_LAVA_MINES	40
+#define DI_BLACK_SUN_FORT	41
+#define DI_CORVAX	42
+#define DI_FORTRESS_VADER	43
+#define DI_WORKS	44
+#define DI_L1313	45
+#define DI_MUSEUM	46
+#define DI_DETENTION	47
+#define DI_ACADEMY	48
+#define DI_ISB	49
+#define DI_JEDI_TEMPLE	50
+#define DI_COMMAND	51
+#define DI_UNDERCITY	52
+#define DI_IMPERIAL_PALACE	53
+#define DI_THE_PIT	54
+#define DI_PLANET_LAST	54
+#define STORE_DOCKING_BAY	81
+#define STORE_PLANET_FIRST	82
+#define STORE_SPACEPORT	82
+#define STORE_EWOK_TRAPPER	83
+#define STORE_HIDE_TAILOR	84
+#define STORE_KITCHEN	85
+#define STORE_REBEL_ARMORY	86
+#define STORE_REBEL_MEDIC	87
+#define STORE_HUNT_BOARD	88
+#define STORE_BOWCASTER	89
+#define STORE_WOOD_ARMOR	90
+#define STORE_BEAST_TAMER	91
+#define STORE_TREETOP_MARKET	92
+#define STORE_WAR_ROOM	93
+#define STORE_TROPHY	94
+#define STORE_FIREPROOF	95
+#define STORE_LAVA_FLEAS	96
+#define STORE_ORE_EXCHANGE	97
+#define STORE_BLACK_SUN	98
+#define STORE_CUSTOMS	99
+#define STORE_TAXI	100
+#define STORE_TRAVEL	101
+#define STORE_DEX	102
+#define STORE_PAWN	103
+#define STORE_DROID_PARTS	104
+#define STORE_OUTLANDER	105
+#define STORE_SABACC	106
+#define STORE_79S	107
+#define STORE_TAILOR	108
+#define STORE_JEWELER	109
+#define STORE_BANK	110
+#define STORE_GUN_BOUTIQUE	111
+#define STORE_RARE_GEAR	112
+#define STORE_UPGRADES	113
+#define STORE_COMPONENTS	114
+#define STORE_HUTT_MARKET	115
+#define STORE_BOUNTY	116
+#define STORE_SLICER	117
+#define STORE_PIT	118
+#define STORE_MUSEUM	119
+#define STORE_LANDLORD	120
+#define STORE_HOLOCRONS	121
+#define STORE_SABERSMITH	122
+#define STORE_RELICS	123
+#define STORE_PYKE	124
+#define STORE_BLACK_SUN_DEN	125
+#define STORE_DAWN	126
+#define FEAT_TRUNK	276
+#define FEAT_ROOT	277
+#define FEAT_WALKWAY	278
+#define FEAT_FUNGUS	279
+#define FEAT_SKYSCRAPER	280
+#define FEAT_STREET	281
+#define FEAT_LANE	282
+#define FEAT_NEON	283
+#define FEAT_CRUST	284
+#define FEAT_SPIRE	285
+#define FEAT_MACHINE	286
+#define FEAT_CRATE	287
+#define FEAT_CARPET	288
+#define FEAT_TILE	289
+#define FEAT_LAUNCHPAD	290
+#define FEAT_STATUE	291
+#define FEAT_FERN	292
+#define FEAT_SHIP	293
+#define FEAT_JOBSPOT	294
+#define FEAT_NEONFLOOR	295
+/* END PLANETS */
+
+/* BEGIN PLANET MONSTERS */
+#define RI_PLANET_FIRST	1169
+#define RI_PLANET_LAST	1312
+#define RI_CRIMINAL_FIRST	1291
+#define NUM_CRIMINALS	12
+#define RI_PIT_FIRST	1303
+#define NUM_PIT	10
+#define RI_IGAR	839
+#define RI_THRAWN	851
+#define RI_PALPATINE	1290
+/* END PLANET MONSTERS */
+
+/* BEGIN PLANET ITEMS */
+#define K_PLANET_FIRST	1214
+#define K_PLANET_LAST	1266
+#define SV_P_SCOUTARMOR	50	/* tval 37 */
+#define SV_P_EWOKSPEAR	40	/* tval 22 */
+#define SV_P_EWOKHOOD	20	/* tval 32 */
+#define SV_P_GLIDER	20	/* tval 35 */
+#define SV_P_GORAXCOAT	40	/* tval 36 */
+#define SV_P_FATIGUES	41	/* tval 36 */
+#define SV_P_A300	34	/* tval 19 */
+#define SV_P_E11S	70	/* tval 19 */
+#define SV_P_RYYK	40	/* tval 23 */
+#define SV_P_WROSHYRSHIELD	20	/* tval 34 */
+#define SV_P_BARKARMOR	51	/* tval 37 */
+#define SV_P_WARHELM	21	/* tval 32 */
+#define SV_P_SILKCLOAK	21	/* tval 35 */
+#define SV_P_CLAWS	10	/* tval 31 */
+#define SV_P_TROPHYBOOTS	10	/* tval 30 */
+#define SV_P_HBOWCASTER	86	/* tval 19 */
+#define SV_P_RBOWCASTER	87	/* tval 19 */
+#define SV_P_LAVASUIT	52	/* tval 37 */
+#define SV_P_FLEASHIELD	21	/* tval 34 */
+#define SV_P_LAVABOOTS	11	/* tval 30 */
+#define SV_P_INQSABER	14	/* tval 24 */
+#define SV_P_BSVIBRO	41	/* tval 23 */
+#define SV_P_BSARMOR	42	/* tval 36 */
+#define SV_P_SITHMASK	22	/* tval 32 */
+#define SV_P_SITHGLOVES	12	/* tval 31 */
+#define SV_P_DTARMOR	46	/* tval 38 */
+#define SV_P_GUARDROBE	53	/* tval 37 */
+#define SV_P_GUARDPIKE	41	/* tval 22 */
+#define SV_P_ELECTROSTAFF	51	/* tval 21 */
+#define SV_P_SENATEROBE	44	/* tval 36 */
+#define SV_P_ARMORWEAVE	22	/* tval 35 */
+#define SV_P_TGMASK	23	/* tval 32 */
+#define SV_P_TGPIKE	15	/* tval 24 */
+#define SV_P_JMSABER	16	/* tval 24 */
+#define SV_P_ROCKETBOOTS	12	/* tval 30 */
+#define SV_P_SLICERGLOVES	11	/* tval 31 */
+#define SV_P_LL30	18	/* tval 19 */
+#define SV_P_WESTAR	19	/* tval 19 */
+#define SV_P_Z6	50	/* tval 19 */
+#define SV_P_SPEEDERBIKE	20	/* tval 11 */
+#define SV_P_MYLAYA	21	/* tval 11 */
+#define SV_P_FLEA	22	/* tval 11 */
+#define SV_P_EWOKSTEW	220	/* tval 80 */
+#define SV_P_DEXSPECIAL	221	/* tval 80 */
+#define SV_P_WOOKIEECAKE	222	/* tval 80 */
+#define SV_P_FIRECIDER	223	/* tval 80 */
+#define SV_P_BANDOLIER	45	/* tval 36 */
+#define SV_P_LONGCOAT	23	/* tval 35 */
+#define SV_P_STICK	52	/* tval 21 */
+#define SV_P_UNIFORM	46	/* tval 36 */
+#define SV_P_KYBERHEART	23	/* tval 11 */
+#define SV_P_CORTOSISPLATE	24	/* tval 11 */
+#define SV_P_BESKARINGOT	25	/* tval 11 */
+#define ART_PLANET_PIT	307
+#define ART_PLANET_RELICS	308
+#define ART_PLANET_DAWN	91
+#define ART_PLANET_PYKE	309
+#define ART_PLANET_BLACK_SUN_DEN	310
+/* END PLANET ITEMS */
+
+/* BEGIN PLANET IDS */
+#define RI_P_FOREST_SCOUT_TROOPER	1169
+#define RI_P_SPEEDER_BIKE_SCOUT	1170
+#define RI_P_FOREST_STORMTROOPER	1171
+#define RI_P_FOREST_AT_ST	1172
+#define RI_P_IMPERIAL_COMBAT_ENGINEER	1173
+#define RI_P_FOREST_PROBE_DROID	1174
+#define RI_P_DEATH_TROOPER_SCOUT	1175
+#define RI_P_BLURRG	1176
+#define RI_P_BOAR_WOLF	1177
+#define RI_P_CONDOR_DRAGON	1178
+#define RI_P_DULOK_RAIDER	1179
+#define RI_P_YUZZUM_RAIDER	1180
+#define RI_P_ENDORIAN_GIANT_SPIDER	1181
+#define RI_P_YOUNG_GORAX	1182
+#define RI_P_BUNKER_TECHNICIAN	1183
+#define RI_P_LAKE_SERPENT_OF_ENDOR	1184
+#define RI_P_WYYYSCHOKK	1185
+#define RI_P_WYYYSCHOKK_HATCHLING	1186
+#define RI_P_ALBINO_WYYYSCHOKK	1187
+#define RI_P_SLYYYG	1188
+#define RI_P_JOTAZ	1189
+#define RI_P_MYKAL	1190
+#define RI_P_SAAVA_PLANT	1191
+#define RI_P_SHYYYO_BIRD	1192
+#define RI_P_KATARN	1193
+#define RI_P_TRANDOSHAN_GUILD_HUNTER	1194
+#define RI_P_TRANDOSHAN_SLAVER	1195
+#define RI_P_TRANDOSHAN_TROPHY_HUNTER	1196
+#define RI_P_OCCUPATION_TROOPER	1197
+#define RI_P_FOREST_FLAME_TROOPER	1198
+#define RI_P_ELECTROSTAFF_PURGE_TROOPER	1199
+#define RI_P_WOOKIEE_WITH_AN_INHIBITOR_CHIP	1200
+#define RI_P_KX_SECURITY_DROID	1201
+#define RI_P_REFINERY_SLUDGE	1202
+#define RI_P_MYLAYA	1203
+#define RI_P_KASHYYYK_SEA_BEAST	1204
+#define RI_P_MUSTAFARIAN_WARRIOR	1205
+#define RI_P_MUSTAFARIAN_LAVA_RIDER	1206
+#define RI_P_LAVA_FLEA	1207
+#define RI_P_LAVA_EEL	1208
+#define RI_P_DARKGHAST	1209
+#define RI_P_ALAZMEC_CULTIST	1210
+#define RI_P_KLEGGER_MINING_DROID	1211
+#define RI_P_LAVA_SKIFF_GUNNER	1212
+#define RI_P_BLACK_SUN_SOLDIER	1213
+#define RI_P_BLACK_SUN_ASSASSIN	1214
+#define RI_P_BLACK_SUN_BODYGUARD	1215
+#define RI_P_FALLEEN_CHARMER	1216
+#define RI_P_501ST_LEGION_TROOPER	1217
+#define RI_P_LAVA_TROOPER_SERGEANT	1218
+#define RI_P_INQUISITOR_OF_THE_RED_BLADE	1219
+#define RI_P_FORTRESS_GUARDIAN	1220
+#define RI_P_SITH_HOLOGRAM	1221
+#define RI_P_SPARK_ROACH	1222
+#define RI_P_XANDANK	1223
+#define RI_P_STREET_THUG	1224
+#define RI_P_DEATH_STICK_DEALER	1225
+#define RI_P_UNDERCITY_PICKPOCKET	1226
+#define RI_P_PYKE_ENFORCER	1227
+#define RI_P_PYKE_SPICE_CAPTAIN	1228
+#define RI_P_CRIMSON_DAWN_ENFORCER	1229
+#define RI_P_SWOOP_GANG_RIDER	1230
+#define RI_P_POLICE_DROID	1231
+#define RI_P_CORUSCANT_GUARD_TROOPER	1232
+#define RI_P_CORUSCANT_RIOT_TROOPER	1233
+#define RI_P_CORUSCANT_HAWK_BAT	1234
+#define RI_P_DURACRETE_SLUG	1235
+#define RI_P_ARMORED_RAT	1236
+#define RI_P_TRANDOSHAN_BOUNCER	1237
+#define RI_P_ZYGERRIAN_SLAVER	1238
+#define RI_P_ROGUE_LABOR_DROID	1239
+#define RI_P_ROGUE_WELDING_DROID	1240
+#define RI_P_SCRAPPED_BATTLE_DROID	1241
+#define RI_P_RUSTY_DROIDEKA	1242
+#define RI_P_FOUNDRY_SMELTER_DROID	1243
+#define RI_P_MUSEUM_GUARD_DROID	1244
+#define RI_P_LIVING_STATUE_DROID	1245
+#define RI_P_ART_THIEF	1246
+#define RI_P_CLONE_WARS_RELIC_DROID	1247
+#define RI_P_DETENTION_GUARD	1248
+#define RI_P_RIOTING_INMATE	1249
+#define RI_P_INTERROGATION_DROID	1250
+#define RI_P_IMPERIAL_CADET	1251
+#define RI_P_COMBAT_INSTRUCTOR	1252
+#define RI_P_AT_DP_TRAINING_WALKER	1253
+#define RI_P_ISB_AGENT	1254
+#define RI_P_ISB_LOYALTY_OFFICER	1255
+#define RI_P_DEATH_TROOPER	1256
+#define RI_P_PURGE_TROOPER_COMMANDER	1257
+#define RI_P_FALLEN_TEMPLE_GUARD	1258
+#define RI_P_JEDI_TRAINING_DROID	1259
+#define RI_P_RUIN_SCAVENGER	1260
+#define RI_P_NOGHRI_BODYGUARD	1261
+#define RI_P_THRAWN_S_SENTRY_DROID	1262
+#define RI_P_STAR_DESTROYER_CAPTAIN	1263
+#define RI_P_UNDERCITY_MUTANT	1264
+#define RI_P_DIANOGA	1265
+#define RI_P_PALE_STALKER	1266
+#define RI_P_GLOWING_SEWER_BEAST	1267
+#define RI_P_ROYAL_GUARD	1268
+#define RI_P_IMPERIAL_SENTINEL_DROID	1269
+#define RI_P_UMBARAN_COURT_SPY	1270
+#define RI_P_SOVEREIGN_PROTECTOR	1271
+#define RI_P_GORAX	1272
+#define RI_P_COLONEL_DYER	1273
+#define RI_P_TEMPEST_1	1274
+#define RI_P_NINTH_SISTER	1275
+#define RI_P_GRAND_MOFF_TOLRUCK	1276
+#define RI_P_GARNAC	1277
+#define RI_P_GREAT_LAVA_EEL	1278
+#define RI_P_ZITON_MOJ	1279
+#define RI_P_BLACK_BISHOP	1280
+#define RI_P_ROGUE_FOREMAN_DROID	1281
+#define RI_P_LOM_PYKE	1282
+#define RI_P_MUSEUM_S_SECURITY_DROID	1283
+#define RI_P_MORALO_EVAL	1284
+#define RI_P_MAJOR_PARTAGAZ	1285
+#define RI_P_FIFTH_BROTHER	1286
+#define RI_P_CLONED_ZILLO_BEAST	1287
+#define RI_P_MAS_AMEDDA	1288
+#define RI_P_SLY_MOORE	1289
+#define RI_P_EMPEROR_PALPATINE	1290
+#define RI_P_BANNAMU	1291
+#define RI_P_CASSIE_CRYAR	1292
+#define RI_P_IONE_MARCY	1293
+#define RI_P_CATO_PARASITTI	1294
+#define RI_P_ROBONINO	1295
+#define RI_P_SHAHAN_ALAMA	1296
+#define RI_P_RAKO_HARDEEN	1297
+#define RI_P_TWAZZI	1298
+#define RI_P_LATTS_RAZZI	1299
+#define RI_P_EMBO	1300
+#define RI_P_AURRA_SING	1301
+#define RI_P_CAD_BANE	1302
+#define RI_P_BESALISK_BRUISER	1303
+#define RI_P_FANG_THE_PIT_NEXU	1304
+#define RI_P_ZYGERRIAN_WHIPMASTER	1305
+#define RI_P_BONEBREAKER_THE_PIT_REEK	1306
+#define RI_P_MAGNAGUARD_DUELIST	1307
+#define RI_P_SCYTHE_THE_PIT_ACKLAY	1308
+#define RI_P_GARWA_THE_PIT_GUNDARK	1309
+#define RI_P_DOWUTIN_CHAMPION	1310
+#define RI_P_OLD_HUNGER_THE_PIT_RANCOR	1311
+#define RI_P_UNDEFEATED	1312
+#define BACT_TAXI	90
+#define BACT_JOB	91
+#define BACT_BOUNTIES	92
+#define BACT_HUNT	93
+#define BACT_GANG	94
+#define BACT_RECORD	95
+#define BACT_BET	96
+#define BACT_PIT	97
+#define BACT_RELICS	98
+#define BACT_STORIES	99
+#define BACT_FLATS	100
+#define BACT_UPGRADE	101
+#define BACT_SMITH	102
+#define BACT_ROUND	103
+#define BACT_CITY_MAP	104
+#define RID_TAXI	26
+#define RID_BET	27
+#define RID_JOB_ACCEPT	28
+#define RID_JOB_QUIT	29
+#define RID_GANG_JOIN	30
+#define RID_GANG_LEAVE	31
+#define RID_BRIBE	32
+#define PDATA_SIZE	64
+/* END PLANET IDS */
+
 #define DI_MIRKWOOD		1
 #define DI_MT_DOOM		5
 #define DI_NETHER_REALM		6
@@ -1542,7 +1937,7 @@
 #define DI_DEATH_FATE		28
 #define DI_HELCARAXE		29
 #define DI_VALINOR		31
-#define DI_CLOUD_PLANES		32
+#define DI_CLOUD_PLANES		63	/* not in the game any more */
 
 /* StarNET: how easy it is, compared to TomeNET, in percent */
 #define STARNET_EXP_RATE	130	/* experience gained */
@@ -1550,14 +1945,6 @@
 
 /* StarNET dungeons */
 #define DI_PALACE		3	/* Jabba's Palace */
-#define DI_HOTH			33
-#define DI_ENDOR		34
-#define DI_KASHYYYK		35
-#define DI_DAGOBAH		36
-#define DI_GEONOSIS		37
-#define DI_MUSTAFAR		38
-#define DI_CORUSCANT		39
-#define DI_KORRIBAN		40
 
 /* Monster race indices (r_idx) hardcoded from r_info.txt file.
    Note -- the following code parts still use hard-coded numbers:
@@ -1774,6 +2161,7 @@
 #define LEVEL_RECALL_DOWN	8
 #define LEVEL_PROB_TRAVEL	9
 #define LEVEL_TO_TEMPLE		10
+#define LEVEL_TO_PORT		12	/* StarNET: next to the spaceport */
 #define LEVEL_OUTSIDE_CENTER	11
 
 

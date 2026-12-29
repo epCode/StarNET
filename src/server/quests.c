@@ -584,7 +584,7 @@ static bool quest_special_spawn_location(struct worldpos *wpos, s16b *x_result, 
 			tries = 2000;
 			while (--tries) {
 				x = rand_int(MAX_WILD_X);
-				y = rand_int(MAX_WILD_Y);
+				y = rand_int(MAIN_WILD_Y);
 
 				/* specialty: avoid players, so we don't have to teleport
 				   them around in case we have to deallocate the sector */
@@ -609,7 +609,7 @@ static bool quest_special_spawn_location(struct worldpos *wpos, s16b *x_result, 
 				bool match = FALSE;
 
 				for (x = 0; x < MAX_WILD_X; x++) {
-					for (y = 0; y < MAX_WILD_Y; y++) {
+					for (y = 0; y < MAIN_WILD_Y; y++) {
 						switch (wild_info[y][x].type) {
 						case WILD_OCEAN: match = (choice == RF8_WILD_OCEAN); break;
 						case WILD_LAKE: match = (choice == RF8_WILD_LAKE); break;
@@ -627,10 +627,10 @@ static bool quest_special_spawn_location(struct worldpos *wpos, s16b *x_result, 
 				}
 			}
 			/* paranoia.. */
-			if (x == MAX_WILD_X && y == MAX_WILD_Y) {
+			if (x == MAX_WILD_X && y == MAIN_WILD_Y) {
 				/* back to test server :-p */
 				x = MAX_WILD_X - 1;
-				y = MAX_WILD_Y - 1;
+				y = MAIN_WILD_Y - 1;
 			}
 
 			wpos->wx = x;
@@ -727,7 +727,7 @@ static bool quest_special_spawn_location(struct worldpos *wpos, s16b *x_result, 
 			else {
 				choice = 0;//'found' marker
 				for (x = 0; x < MAX_WILD_X; x++) {
-					for (y = 0; y < MAX_WILD_Y; y++) {
+					for (y = 0; y < MAIN_WILD_Y; y++) {
 						if (wild_info[y][x].tower && wild_info[y][x].tower->type == i) {
 							wpos->wx = x;
 							wpos->wy = y;
@@ -779,7 +779,7 @@ static bool quest_special_spawn_location(struct worldpos *wpos, s16b *x_result, 
 					}
 					if (choice) break;
 				}
-				if (x == MAX_WILD_X && y == MAX_WILD_Y) {
+				if (x == MAX_WILD_X && y == MAIN_WILD_Y) {
 					s_printf("QUEST_SPECIAL_SPAWN_LOCATION: Couldn't get suitable dungeon location.\n");
 					return(FALSE);
 				}

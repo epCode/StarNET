@@ -402,6 +402,11 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 		} else msg_print(Ind, "\377oUsage: /rfe <message>");
 		return;
 	}
+	/* StarNET: jobs, hunts and so on, on the other worlds */
+	else if (!strcmp(messagelc, "/job") || !strcmp(messagelc, "/jobs")) {
+		planet_journal(Ind);
+		return;
+	}
 	else if (prefix(messagelc, "/bug")) {
 		if (colon) {
 			rfe_printf("BUG %s [%s]%s\n", compacttime(), p_ptr->accountname, colon_u);

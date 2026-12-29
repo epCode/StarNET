@@ -1080,6 +1080,10 @@ int restrict_monster_to_dungeon(int r_idx, int dun_type) {
 	monster_race *r_ptr = &r_info[r_idx];
 	int i, percents = 0, factor = 10000;
 
+	/* StarNET: The other worlds have lists of their own */
+	i = planet_monster_percent(r_idx, dun_type);
+	if (i != -1) return(i);
+
 	/* Process all rules */
 	for (i = 0; i < 10; i++) {
 		rule_type *rule = &d_ptr->rules[i];
@@ -3925,6 +3929,9 @@ static bool place_monster_group(struct worldpos *wpos, int y, int x, int r_idx, 
 	/* Modify the group size */
 	total += extra;
 
+	/* StarNET: The people of the other worlds are strong enough in small groups */
+	if (r_idx >= RI_PLANET_FIRST && r_idx <= RI_PLANET_LAST) total = r_ptr->hdice < 12 ? 4 + randint(4) : 2 + randint(3);
+
 	/* fewer friends.. */
 	if (little) total >>= 2;
 
@@ -4081,6 +4088,7 @@ int place_monster_aux(struct worldpos *wpos, int y, int x, int r_idx, bool slp, 
 			if (dt_ptr->theme) dun_type = dt_ptr->theme;
 			else dun_type = dt_ptr->type;
 		}
+		if (!wpos->wz) dun_type = planet_table(wpos);
 
 		/* Try to place several "escorts" */
 		for (i = 0; i < 50; i++) {
@@ -4296,6 +4304,7 @@ bool place_monster(struct worldpos *wpos, int y, int x, bool slp, bool grp) {
 			if (dt_ptr->theme) dun_type = dt_ptr->theme;
 			else dun_type = dt_ptr->type;
 		}
+		if (!wpos->wz) dun_type = planet_table(wpos);
 
 		set_mon_num_hook(wpos);
 
@@ -4862,7 +4871,7 @@ bool summon_specific(struct worldpos *wpos, int y1, int x1, int lev, int s_clone
 	get_mon_num_hook = summon_specific_okay;
 
 	/* Prepare allocation table */
-	get_mon_num_prep(0, l_ptr ? l_ptr->uniques_killed : NULL);
+	get_mon_num_prep(world_at(wpos) != WORLD_TATOOINE ? planet_table(wpos) : 0, l_ptr ? l_ptr->uniques_killed : NULL);
 
 
 	/* Pick a monster, using the level calculation */

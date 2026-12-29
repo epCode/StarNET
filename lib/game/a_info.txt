@@ -731,6 +731,7 @@ F:WINNERS_ONLY | SPEED | RES_FEAR | BLESSED |
 F:SLAY_EVIL | SLAY_UNDEAD | KILL_DEMON | SLAY_TROLL |
 F:FREE_ACT | RES_COLD | RES_LITE | LITE1 | SEE_INVIS | SLOW_DIGEST | REGEN |
 F:ACTIVATE | SHOW_MODS | WHITE_LIGHT
+F:SPECIAL_GENE
 D:Anakin built it, Obi-Wan kept it on Tatooine, and Luke lost it on Bespin.
 
 N:83:'Sword of Khashyun'
@@ -1069,7 +1070,7 @@ P:0:3d8:20:20:15
 F:WINNERS_ONLY | INT | WIS | CHR | MANA | SEARCH | ACTIVATE | SEE_INVIS | ESP_EVIL
 F:SLAY_EVIL | SLAY_TROLL | SLAY_ORC | SLAY_DRAGON | SLAY_UNDEAD | SLAY_DEMON
 F:HOLD_LIFE | RES_SHARDS | RES_FIRE | RES_COLD | RES_ELEC | BRAND_FIRE
-F:SHOW_MODS | HIDE_TYPE | SPECIAL_GENE
+F:SHOW_MODS | HIDE_TYPE
 D:A staff in three parts that extends when you ask it to.
 
 N:121:'Deathwreaker'
@@ -1797,6 +1798,7 @@ W:70:60:90:150000
 P:0:1d5:0:0:0
 F:WINNERS_ONLY | MANA | IM_FIRE | RES_DISEN | AUTO_ID | REGEN_MANA |
 F:RES_ELEC | SEE_INVIS | ESP_EVIL
+F:SPECIAL_GENE
 D:A staff that burns with baradium.
 
 N:237:'Cobalt Focus'
@@ -2188,3 +2190,210 @@ P:0:2d4:30:10:10
 F:WINNERS_ONLY | HIDE_TYPE | SPEED | LIFE
 F:RES_POIS | RES_DISEN | RES_NETHER | RES_FEAR | FREE_ACT
 D:The shorter one of her two white blades.
+
+# BEGIN PLANETS
+N:288:of Wicket
+I:22:40:5
+W:90:40:50:250000
+P:0:12d7:22:24:10
+F:STEALTH | SPEED | LUCK | SLAY_GIANT | SLAY_DEMON | VORPAL
+F:FREE_ACT | RES_FEAR | CRIT | WINNERS_ONLY | SPECIAL_GENE | SHOW_MODS
+D:The spear of a small Ewok who found a princess in the woods.
+
+N:289:of Corporal Drelosyn
+I:19:70:4
+W:92:40:80:280000
+P:0:0d0:30:34:0
+F:XTRA_MIGHT | XTRA_SHOTS | SPEED | STEALTH | INFRA | RES_BLIND
+F:WINNERS_ONLY | SPECIAL_GENE | SHOW_MODS | HIDE_TYPE
+D:The best shot of his unit. He lost his bike, his gun and his friends on
+D:the same day.
+
+N:290:of Chewbacca
+I:36:45:4
+W:95:40:60:320000
+P:20:0d0:8:14:30
+F:STR | CON | XTRA_SHOTS | RES_FEAR | RES_SHARDS | REGEN
+F:FREE_ACT | WINNERS_ONLY | SPECIAL_GENE
+D:His bandolier. It is always full, nobody knows how.
+
+N:291:of Han Solo
+I:35:23:4
+W:101:40:20:400000
+P:16:0d0:0:0:34
+F:LUCK | DEX | CHR | STEALTH | SPEED | RES_COLD
+F:RES_CONF | RES_BLIND | REFLECT | WINNERS_ONLY | SPECIAL_GENE
+D:The coat he wore on Endor. Is it blue or brown? People still fight about
+D:it.
+
+N:292:of Mari Kosan
+I:35:21:6
+W:97:40:8:320000
+P:14:0d0:0:0:36
+F:STEALTH | DEX | SPEED | RES_POIS | RES_DARK | FREE_ACT
+F:RES_NETHER | SEE_INVIS | WINNERS_ONLY | SPECIAL_GENE
+D:A Partisan of Saw Gerrera stayed on Kashyyyk to fight. She made this from
+D:what she killed.
+
+N:293:of the Ninth Sister
+I:24:14:3
+W:101:40:30:520000
+P:0:12d8:24:26:0
+F:BLOWS | STR | CRIT | SLAY_EVIL | FREE_ACT | RES_NETHER
+F:RES_CONF | SEE_INVIS | SH_FIRE | WINNERS_ONLY | SPECIAL_GENE | SHOW_MODS
+D:She threw it at a Jedi in the top of the Origin Tree. It came back.
+
+N:294:of Saw Gerrera
+I:21:52:4
+W:105:40:80:380000
+P:0:11d8:22:24:16
+F:CON | STR | BLOWS | SLAY_DEMON | KILL_DEMON | RES_POIS
+F:REGEN | HOLD_LIFE | RES_FEAR | WINNERS_ONLY | SPECIAL_GENE | SHOW_MODS
+D:"Save the Rebellion! Save the dream!" The stick of an old fighter with bad
+D:lungs.
+
+N:295:of Ziton Moj
+I:23:41:5
+W:110:40:70:450000
+P:0:12d8:24:26:0
+F:STEALTH | CRIT | SPEED | BLOWS | BRAND_POIS | BRAND_ACID
+F:VORPAL | RES_POIS | RES_CONF | WINNERS_ONLY | SPECIAL_GENE | SHOW_MODS
+D:He took it from a man who was more important than he was. That is how
+D:Black Sun works.
+
+N:296:of Lord Corvax
+I:24:12:4
+W:113:40:50:600000
+P:0:13d8:24:26:0
+F:STR | WIS | BLOWS | SLAY_DEMON | KILL_UNDEAD | HOLD_LIFE
+F:RES_NETHER | RES_LITE | LITE3 | RES_FEAR | FREE_ACT | WINNERS_ONLY
+F:SPECIAL_GENE | SHOW_MODS
+D:A light sword from before the time of the Republic. It is clumsy, bright
+D:and very old.
+
+N:297:of Darth Momin
+I:32:22:7
+W:116:40:30:900000
+P:16:0d0:10:14:40
+F:INT | MANA | LIFE | RES_NETHER | RES_CHAOS | RES_DARK
+F:RES_FEAR | HOLD_LIFE | SEE_INVIS | REGEN_MANA | IM_FIRE | WINNERS_ONLY
+F:SPECIAL_GENE
+D:The mask of a mad sculptor. Do not listen to it.
+
+N:298:of General Grievous
+I:35:22:5
+W:94:40:24:420000
+P:26:0d0:10:14:32
+F:STR | DEX | SPEED | RES_FIRE | RES_ELEC | RES_SHARDS
+F:FREE_ACT | CRIT | WINNERS_ONLY | SPECIAL_GENE
+D:There are pockets inside for the lightsabers of the Jedi he killed.
+
+N:299:of Marg Krim
+I:32:6:6
+W:99:40:40:330000
+P:20:0d0:0:0:34
+F:INT | CHR | LUCK | RES_CONF | RES_BLIND | RES_POIS
+F:SEARCH | SEE_INVIS | WINNERS_ONLY | SPECIAL_GENE
+D:The helmet of a Pyke boss who fought both Black Sun and Darth Maul, and
+D:lived.
+
+N:300:of Tarre Vizsla
+I:37:28:3
+W:101:40:300:1200000
+P:90:1d1:0:0:48
+F:STR | WIS | LIFE | REFLECT | RES_FIRE | RES_COLD
+F:RES_ELEC | RES_ACID | RES_SHARDS | RES_FEAR | HOLD_LIFE | WINNERS_ONLY
+F:SPECIAL_GENE
+D:The first Mandalorian who became a Jedi wore it. It stood in the museum
+D:for a thousand years.
+
+N:301:of Rako Hardeen
+I:19:67:4
+W:105:40:110:480000
+P:0:0d0:34:36:0
+F:XTRA_MIGHT | XTRA_SHOTS | DEX | STEALTH | RES_BLIND | WINNERS_ONLY
+F:SPECIAL_GENE | SHOW_MODS | HIDE_TYPE
+D:With this rifle he "killed" Obi-Wan Kenobi. The police kept it.
+
+N:302:of General Veers
+I:37:18:4
+W:107:40:220:560000
+P:70:1d1:4:4:40
+F:CON | STR | RES_FIRE | RES_COLD | RES_ELEC | RES_SHARDS
+F:FREE_ACT | RES_CONF | SPEED | WINNERS_ONLY | SPECIAL_GENE
+D:"Prepare to target the main generator."
+
+N:303:of Dedra Meero
+I:31:1:6
+W:109:40:10:480000
+P:10:0d0:16:10:32
+F:INT | WIS | DEX | SEARCH | RES_CONF | RES_FEAR
+F:FREE_ACT | CRIT | WINNERS_ONLY | SPECIAL_GENE
+D:Clean black gloves. She never takes them off when she asks questions.
+
+N:304:of Thrawn
+I:36:46:6
+W:117:40:40:1000000
+P:40:0d0:14:14:50
+F:INT | WIS | LUCK | SPEED | REFLECT | RES_CONF
+F:RES_FEAR | RES_BLIND | RES_NETHER | SEE_INVIS | HOLD_LIFE | WINNERS_ONLY
+F:SPECIAL_GENE
+D:A white uniform without a single crease. He knew that you would come for
+D:it.
+
+N:305:of the Zillo Beast
+I:37:27:5
+W:119:40:260:1500000
+P:110:1d1:0:0:55
+F:CON | STR | RES_FIRE | RES_COLD | RES_ELEC | RES_ACID
+F:RES_SHARDS | RES_SOUND | RES_NEXUS | REDUC_FIRE | REDUC_ELEC | HOLD_LIFE
+F:REFLECT | WINNERS_ONLY | SPECIAL_GENE
+D:Not even a lightsaber goes through its scales. The Emperor wanted that
+D:armor so badly that he cloned the beast.
+
+N:306:of the Emperor
+I:36:2:7
+W:125:40:30:3000000
+P:50:0d0:12:20:60
+F:INT | WIS | MANA | LIFE | SPEED | IM_ELEC
+F:RES_NETHER | RES_CHAOS | RES_TIME | RES_MANA | RES_DARK | HOLD_LIFE
+F:REGEN_MANA | SEE_INVIS | SH_ELEC | WINNERS_ONLY | SPECIAL_GENE
+D:A plain black robe. It is still warm, and it hums.
+
+N:307:of the Pit
+I:31:5:3
+W:104:40:30:900000
+P:14:3d5:16:20:40
+F:STR | DEX | BLOWS | SPEED | FREE_ACT | RES_FEAR
+F:RES_SHARDS | CRIT | WINNERS_ONLY | SPECIAL_GENE
+D:The prize for ten fights. The names of all champions are scratched into
+D:the metal. Yours is the last.
+
+N:308:of the Lost Jedi
+I:24:16:5
+W:110:40:20:2000000
+P:0:14d8:30:30:0
+F:WIS | MANA | SPEED | BLOWS | SLAY_EVIL | KILL_DEMON
+F:KILL_UNDEAD | FREE_ACT | HOLD_LIFE | RES_LITE | RES_FEAR | RES_BLIND
+F:SEE_INVIS | LITE2 | REGEN | REGEN_MANA | WINNERS_ONLY | SPECIAL_GENE
+F:SHOW_MODS
+D:Made from the relics of eight Jedi who never came home. It lights up by
+D:itself when you take it.
+
+N:309:of the Pyke Boss
+I:30:11:9
+W:105:40:40:900000
+P:16:0d0:0:0:34
+F:SPEED | LUCK | CHR | LEVITATE | RES_FIRE | RES_POIS
+F:STEALTH | WINNERS_ONLY | SPECIAL_GENE
+D:Spice bought them, and spice paid for the diamonds on the heels.
+
+N:310:of Xomit Grunseit
+I:36:42:6
+W:110:40:60:900000
+P:50:0d0:10:10:44
+F:DEX | CHR | STEALTH | SPEED | RES_POIS | RES_CONF
+F:RES_DARK | RES_NETHER | REFLECT | INVIS | WINNERS_ONLY | SPECIAL_GENE
+D:Black Sun gives it to the people it cannot afford to lose.
+
+# END PLANETS

@@ -222,7 +222,7 @@ void alloc_stores(int townval) {
 		st_ptr->town = townval;
 
 		/* Assume full stock */
-		st_ptr->stock_size = sti_ptr->max_obj;
+		st_ptr->stock_size = town_has_store(town[townval].type, i) ? sti_ptr->max_obj : 1;
 
 		/* Allocate the stock */
 		C_MAKE(st_ptr->stock, st_ptr->stock_size, object_type);
@@ -296,6 +296,9 @@ s64b price_item(int Ind, object_type *o_ptr, int greed, bool flip) {
 
 	/* Worthless items */
 	if (price <= 0) return(0L);
+
+	/* StarNET: gangs look after their own people */
+	if (!flip) price = price * gang_price(p_ptr, st_ptr->st_idx) / 100;
 
 	/* Compute the racial factor */
 	if (is_state(Ind, st_ptr, STORE_LIKED))
@@ -2541,6 +2544,18 @@ static void store_create(store_type *st_ptr) {
 			o_ptr->pval *= o_ptr->number;
 
 		if (st_info[st_ptr->st_idx].flags1 & SF1_ZEROLEVEL) o_ptr->level = 0;
+
+		/* StarNET: no mountains of the same thing in the small stores of the other worlds */
+		if (st_ptr->st_idx >= STORE_PLANET_FIRST) {
+			int s, have = 0;
+
+			for (s = 0; s < st_ptr->stock_num; s++) if (st_ptr->stock[s].k_idx == o_ptr->k_idx) have += st_ptr->stock[s].number;
+			if (o_ptr->tval == TV_JUNK) {
+				if (have >= 2) break;
+				o_ptr->number = 1;
+				o_ptr->discount = 0;
+			} else if (have >= 25) break;
+		}
 
 		/* Attempt to carry the (known) item */
 		store_carry(st_ptr, o_ptr);
@@ -5489,7 +5504,7 @@ void store_shuffle(store_type *st_ptr) {
 /*
  * Maintain the inventory at the stores.
  */
-void store_maint(store_type *st_ptr) {
+static void store_maint_aux(store_type *st_ptr) {
 	int j;
 	int tries;
 
@@ -5623,6 +5638,16 @@ void store_maint(store_type *st_ptr) {
 		tries--;
 		if (!tries) break;
 	}
+}
+
+/* StarNET: a store sells what can be found on its planet */
+void store_maint(store_type *st_ptr) {
+	int old = gen_world, w;
+
+	w = st_ptr->town >= 0 && st_ptr->town < numtowns ? world_of(town[st_ptr->town].x, town[st_ptr->town].y) : 0;
+	gen_world = w > 0 ? w : 0;
+	store_maint_aux(st_ptr);
+	gen_world = old;
 }
 
 
@@ -7296,6 +7321,8 @@ void view_exploration_records(int Ind) {
 
 		/* Not to be listed dungeon? */
 		if (d_ptr->flags1 & DF1_UNLISTED) continue;
+		/* Other worlds are a secret */
+		if (planet_dungeon(d_ptr->type) && !knows_planets(Ind)) continue;
 		/* exclude IDDC */
 		if (dungeon_x[i] == WPOS_IRONDEEPDIVE_X &&
 		    dungeon_y[i] == WPOS_IRONDEEPDIVE_Y &&
@@ -7358,8 +7385,8 @@ void view_exploration_history(int Ind) {
 	for (i = 0; i < numtowns; i++) {
 		if (!(town[i].flags & TF_KNOWN)) continue;
 		fprintf(fff, " \377u%-31s  (%2d,%2d) Level %2d (equivalent %4d ft)\n",
-		    town_profile[town[i].type].name,
-		    town[i].x, town[i].y,
+		    world_tag(town_profile[town[i].type].name, town[i].x, town[i].y),
+		    world_sx(town[i].x, town[i].y), world_sy(town[i].x, town[i].y),
 		    town[i].baselevel, town[i].baselevel * 50);
 	}
 	fprintf(fff, "\n");
@@ -7374,6 +7401,8 @@ void view_exploration_history(int Ind) {
 
 		/* Not to be listed dungeon? */
 		if (d_ptr->flags1 & DF1_UNLISTED) continue;
+		/* Other worlds are a secret */
+		if (planet_dungeon(d_ptr->type) && !knows_planets(Ind)) continue;
  #if 0
 		/* exclude IDDC */
 		if (dungeon_x[i] == WPOS_IRONDEEPDIVE_X &&
@@ -7445,9 +7474,9 @@ void view_exploration_history(int Ind) {
 		}
 
 		fprintf(fff, " \377u%-31s  (%2d,%2d) %s%s  %s\n",
-		    get_dun_name(dungeon_x[i], dungeon_y[i], dungeon_tower[i],
-		    getdungeon(&((struct worldpos) {dungeon_x[i], dungeon_y[i], dungeon_tower[i] ? 1 : -1})), 0, TRUE),
-		    dungeon_x[i], dungeon_y[i],
+		    world_tag(get_dun_name(dungeon_x[i], dungeon_y[i], dungeon_tower[i],
+		    getdungeon(&((struct worldpos) {dungeon_x[i], dungeon_y[i], dungeon_tower[i] ? 1 : -1})), 0, TRUE), dungeon_x[i], dungeon_y[i]),
+		    world_sx(dungeon_x[i], dungeon_y[i]), world_sy(dungeon_x[i], dungeon_y[i]),
 		    (known & 0x2) ? format("%4dft", d_ptr->baselevel * 50) : "      ",
 		    (known & 0x4) ? format("-%4dft", (d_ptr->baselevel + d_ptr->maxdepth - 1) * 50) : "       ",
 		    (known & 0x8) ? bn : ""); /* We assume that the boss can only be known if the max depth is known, otherwise formatting might suck a bit */

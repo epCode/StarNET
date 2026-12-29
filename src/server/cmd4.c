@@ -2265,10 +2265,10 @@ void do_cmd_knowledge_dungeons(int Ind) {
 				i = d_ptr->type;
 
 #ifdef GLOBAL_DUNGEON_KNOWLEDGE
-				if (admin && !d_ptr->known) fprintf(fff, " \377D(%2d,%2d)  \377w%-31s", x, y, get_dun_name(x, y, TRUE, d_ptr, 0, FALSE));
+				if (admin && !d_ptr->known) fprintf(fff, " \377D(%2d,%2d)  \377w%-31s", world_sx(x, y), world_sy(x, y), world_tag(get_dun_name(x, y, TRUE, d_ptr, 0, FALSE), x, y));
 				else
 #endif
-				fprintf(fff, " \377u(%2d,%2d)  \377w%-31s", x, y, get_dun_name(x, y, TRUE, d_ptr, 0, FALSE));
+				fprintf(fff, " \377u(%2d,%2d)  \377w%-31s", world_sx(x, y), world_sy(x, y), world_tag(get_dun_name(x, y, TRUE, d_ptr, 0, FALSE), x, y));
 #ifndef SEPARATE_RECALL_DEPTHS
 				if (admin) {
 					fprintf(fff, "  Lev: %3d-%3d  Req: %3d  type: %3d",
@@ -2386,10 +2386,10 @@ void do_cmd_knowledge_dungeons(int Ind) {
 				i = d_ptr->type;
 
 #ifdef GLOBAL_DUNGEON_KNOWLEDGE
-				if (admin && !d_ptr->known) fprintf(fff, " \377D(%2d,%2d)  \377w%-31s", x, y, get_dun_name(x, y, FALSE, d_ptr, 0, FALSE));
+				if (admin && !d_ptr->known) fprintf(fff, " \377D(%2d,%2d)  \377w%-31s", world_sx(x, y), world_sy(x, y), world_tag(get_dun_name(x, y, FALSE, d_ptr, 0, FALSE), x, y));
 				else
 #endif
-				fprintf(fff, " \377u(%2d,%2d)  \377w%-31s", x, y, get_dun_name(x, y, FALSE, d_ptr, 0, FALSE));
+				fprintf(fff, " \377u(%2d,%2d)  \377w%-31s", world_sx(x, y), world_sy(x, y), world_tag(get_dun_name(x, y, FALSE, d_ptr, 0, FALSE), x, y));
 #ifndef SEPARATE_RECALL_DEPTHS
 				if (admin) {
 					fprintf(fff, "  Lev: %3d-%3d  Req: %3d  type: %3d",
@@ -2526,10 +2526,10 @@ void do_cmd_knowledge_dungeons(int Ind) {
 			if (admin)
 				fprintf(fff, " \377%c(%2d,%2d)\377w %-31s  Lev: %3d",
 				    (town[i].flags & TF_KNOWN) ? 'u' : 'D',
-				    x, y, town_profile[town[i].type].name, town[i].baselevel);
+				    world_sx(x, y), world_sy(x, y), world_tag(town_profile[town[i].type].name, x, y), town[i].baselevel);
 			else
-				fprintf(fff, " \377u(%2d,%2d)\377w %-31s", x, y,
-				    town_profile[town[i].type].name);
+				fprintf(fff, " \377u(%2d,%2d)\377w %-31s", world_sx(x, y), world_sy(x, y),
+				    world_tag(town_profile[town[i].type].name, x, y));
 
 			if (p_ptr->town_x == x && p_ptr->town_y == y)
 				fprintf(fff, "  \377U(default recall point)");

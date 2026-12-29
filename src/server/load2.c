@@ -3497,6 +3497,17 @@ static errr rd_savefile_new_aux(int Ind) {
 			rd_s16b(&p_ptr->powers[i]);
 	} else p_ptr->power_num = 0;
 
+	/* StarNET: jobs, hunts, gangs and so on */
+	if (!older_than(4, 9, 23)) {
+		s32b tmp32s;
+
+		rd_u16b(&tmp16u);
+		for (i = 0; i < tmp16u; i++) {
+			rd_s32b(&tmp32s);
+			if (i < PDATA_SIZE) p_ptr->pdata[i] = tmp32s;
+		}
+	}
+
 #ifdef VERIFY_CHECKSUMS
 	/* Save the checksum */
 	n_v_check = v_check;
@@ -4177,7 +4188,7 @@ errr rd_server_savefile() {
 }
 
 void new_rd_wild() {
-	int x, y;
+	int x, y, old_y;
 #ifndef UNIQUES_KILLED_ARRAY
 	int i;
 #endif
@@ -4189,8 +4200,9 @@ void new_rd_wild() {
 	u32b tmp;
 
 	rd_u32b(&tmp);	/* MAX_WILD_Y */
+	old_y = tmp;	/* worlds from before the other planets are smaller */
 	rd_u32b(&tmp);	/* MAX_WILD_X */
-	for (y = 0; y < MAX_WILD_Y; y++) {
+	for (y = 0; y < old_y; y++) {
 		for (x = 0; x < MAX_WILD_X; x++) {
 			w_ptr = &wild_info[y][x];
 			rd_wild(w_ptr);

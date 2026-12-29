@@ -6810,6 +6810,9 @@ bool monster_death(int Ind, int m_idx) {
 		}
 	}
 
+	/* StarNET: jobs, hunts, criminals.. */
+	planet_kill(Ind, r_idx);
+
 	/* Get credit for unique monster kills */
 	if (r_ptr->flags1 & RF1_UNIQUE) {
 		/* Set unique monster to 'killed' for this player */
@@ -14478,16 +14481,16 @@ void set_recall_depth(player_type * p_ptr, object_type * o_ptr) {
 			unsigned char * next;
 
 			inscription++;
-			p_ptr->recall_pos.wx = atoi((char *)inscription) % MAX_WILD_X;
+			p_ptr->recall_pos.wx = world_x0(world_at(&p_ptr->wpos)) + atoi((char *)inscription) % world_wid(world_at(&p_ptr->wpos));
 			p_ptr->recall_pos.wz = 0;
 			next = (unsigned char *)strchr((char *)inscription,',');
 			if (next) {
-				if (++next) p_ptr->recall_pos.wy = atoi((char*)next) % MAX_WILD_Y;
+				if (++next) p_ptr->recall_pos.wy = world_y0(world_at(&p_ptr->wpos)) + atoi((char*)next) % world_hgt(world_at(&p_ptr->wpos));
 			}
 		}
 		else if (*inscription == 'Y') {
 			inscription++;
-			p_ptr->recall_pos.wy = atoi((char*)inscription) % MAX_WILD_Y;
+			p_ptr->recall_pos.wy = world_y0(world_at(&p_ptr->wpos)) + atoi((char*)inscription) % world_hgt(world_at(&p_ptr->wpos));
 			p_ptr->recall_pos.wz = 0;
 		}
 #if 1

@@ -3060,11 +3060,10 @@ static errr init_alloc(void) {
 	/*** Initialize monster allocation info ***/
 
 	/* Allocate allocation tables for all dungeon types */
-	C_MAKE(alloc_race_table_dun, MAX_D_IDX, alloc_entry *);
-	for (i = 0; i < MAX_D_IDX; i++) {
-		dungeon_info_type *d_ptr = &d_info[i];
-
-		if (d_ptr->name)
+	C_MAKE(alloc_race_table_dun, MAX_D_IDX + MAX_WORLDS, alloc_entry *);
+	for (i = 0; i < MAX_D_IDX + MAX_WORLDS; i++) {
+		/* StarNET: after the dungeons come the surfaces of the other worlds */
+		if (i >= MAX_D_IDX ? i > MAX_D_IDX : d_info[i].name)
 			C_MAKE(alloc_race_table_dun[i], alloc_race_size, alloc_entry);
 	}
 
@@ -3102,12 +3101,12 @@ static errr init_alloc(void) {
 			z = y + aux[x];
 
 			/* Generate entries for each dungeon */
-			for (j = 0; j < MAX_D_IDX; j++) {
+			for (j = 0; j < MAX_D_IDX + MAX_WORLDS; j++) {
 				table = alloc_race_table_dun[j];
 
 				if (table) {
 					/* hack: make all monsters' base probability 'most common'? */
-					if ((d_info[j].flags3 & DF3_DERARE_MONSTERS)) q = 10000;
+					if (j < MAX_D_IDX && (d_info[j].flags3 & DF3_DERARE_MONSTERS)) q = 10000;
 
 					/* Adjust the base probability */
 					q = p * restrict_monster_to_dungeon(i, j) / 100;
@@ -4100,7 +4099,7 @@ void init_firework_dungeon(void) {
 			if (i == 4 || i == 26 || i == 24 || i == 17 || i == 18 || i == DI_PALACE)
 				continue;
 			/* other planets are a secret */
-			if (i == 6 || (i >= 28 && i <= 40))
+			if (i == DI_NETHER_REALM || (i >= 28 && i <= 31) || planet_dungeon(i))
 				continue;
 
 			d_ok_num++;

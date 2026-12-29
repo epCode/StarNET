@@ -1726,6 +1726,10 @@ static bool wr_savefile_new(int Ind) {
 	for (i = 0; i < MAX_POWERS; i++)
 		wr_s16b(p_ptr->powers[i]);
 
+	/* StarNET: jobs, hunts, gangs and so on */
+	wr_u16b(PDATA_SIZE);
+	for (i = 0; i < PDATA_SIZE; i++) wr_s32b(p_ptr->pdata[i]);
+
 	/* Write the "value check-sum" */
 	wr_u32b(v_stamp);
 

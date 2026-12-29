@@ -3985,6 +3985,7 @@ struct player_type {
 
 	s16b num_blow;			/* Number of blows */
 	s16b num_fire;			/* Number of shots, from training and equipment */
+	s32b pdata[PDATA_SIZE];		/* StarNET: what you have done on the other worlds, see coruscant.c */
 	s16b shots10;			/* What you really get with your blaster: num_fire x its rate of fire. In tenths. */
 	s16b num_spell;			/* Number of spells */
 

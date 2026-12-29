@@ -8501,8 +8501,12 @@ int Send_client_setup(void) {
 	for (i = 768; i < 1024; i++)
 		Packet_printf(&wbuf, "%c%c", Client_setup.r_attr[i], Client_setup.r_char[i]);
 	SEND_CLIENT_SETUP_FINISH
-	if ((n = Packet_printf(&wbuf, "%c%d%d", PKT_CLIENT_SETUP_R, 1024, 1280)) <= 0) return(n);//MAX_R_IDX
+	if ((n = Packet_printf(&wbuf, "%c%d%d", PKT_CLIENT_SETUP_R, 1024, 1280)) <= 0) return(n);
 	for (i = 1024; i < 1280; i++)
+		Packet_printf(&wbuf, "%c%c", Client_setup.r_attr[i], Client_setup.r_char[i]);
+	SEND_CLIENT_SETUP_FINISH
+	if ((n = Packet_printf(&wbuf, "%c%d%d", PKT_CLIENT_SETUP_R, 1280, MAX_R_IDX)) <= 0) return(n);
+	for (i = 1280; i < MAX_R_IDX; i++)
 		Packet_printf(&wbuf, "%c%c", Client_setup.r_attr[i], Client_setup.r_char[i]);
 	SEND_CLIENT_SETUP_FINISH
 #endif

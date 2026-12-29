@@ -2658,7 +2658,7 @@ cptr gun_kind_sound(int sval) {
 	case SV_GUN_CYCLER: return("gun_cycler");
 	case SV_GUN_SCATTER: return("gun_scatter");
 	case SV_GUN_SHOCK: return("gun_shock");
-	case SV_GUN_BOWCASTER: return("gun_bowcaster");
+	case SV_GUN_BOWCASTER: case SV_P_HBOWCASTER: case SV_P_RBOWCASTER: return("gun_bowcaster");
 	case SV_GUN_ROCKET: return("gun_rocket");
 	case SV_GUN_DISRUPTOR_PISTOL:
 	case SV_GUN_DISRUPTOR_RIFLE: return("gun_disruptor");
@@ -6945,7 +6945,7 @@ char *wpos_format(int Ind, worldpos *wpos) {
 
 	if (!i || Players[i]->depth_in_feet) {
 		if (Ind >= 0 || (!d && !ville)) {
-			return(format("%dft of (%d,%d)", wpos->wz * 50, wpos->wx, wpos->wy));
+			return(format("%dft of %s(%d,%d)", wpos->wz * 50, world_prefix(wpos), world_lx(wpos), world_ly(wpos)));
 		} else
 			if (!ville)
 				return(format("%dft %s", wpos->wz * 50, get_dun_name(wpos->wx, wpos->wy, (wpos->wz > 0), d_ptr, 0, FALSE)));
@@ -6953,7 +6953,7 @@ char *wpos_format(int Ind, worldpos *wpos) {
 				return(format("%s", desc));
 	} else {
 		if (Ind >= 0 || (!d && !ville)) {
-			return(format("Lv %d of (%d,%d)", wpos->wz, wpos->wx, wpos->wy));
+			return(format("Lv %d of %s(%d,%d)", wpos->wz, world_prefix(wpos), world_lx(wpos), world_ly(wpos)));
 		} else
 			if (!ville)
 				return(format("Lv %d %s", wpos->wz, get_dun_name(wpos->wx, wpos->wy, (wpos->wz > 0), d_ptr, 0, FALSE)));
@@ -6977,9 +6977,9 @@ char *wpos_format_compact(int Ind, worldpos *wpos) {
 	if (ville) return(format("%s", desc));
 	else {
 		if (Players[Ind]->depth_in_feet)
-			return(format("%dft (%d,%d)", wpos->wz * 50, wpos->wx, wpos->wy));
+			return(format("%dft %s(%d,%d)", wpos->wz * 50, world_prefix(wpos), world_lx(wpos), world_ly(wpos)));
 		else
-			return(format("Lv %d (%d,%d)", wpos->wz, wpos->wx, wpos->wy));
+			return(format("Lv %d %s(%d,%d)", wpos->wz, world_prefix(wpos), world_lx(wpos), world_ly(wpos)));
 	}
 }
 

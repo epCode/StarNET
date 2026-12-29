@@ -3742,7 +3742,7 @@ cptr month_name[9] = {
 /* FIXME: Dungeons don't match the Tolkien themes;
  * they're simply used to match the necessity
  */
-town_extra town_profile[6]= {
+town_extra town_profile[TOWN_PLANET_LAST + 1] = {
 	{
 		"Town",
 		FEAT_SAND,
@@ -3845,6 +3845,113 @@ town_extra town_profile[6]= {
 		0L,
 		0L,
 	},
+/* BEGIN PLANETS */
+	{
+		"Rebel Landing Camp",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Bright Tree Village",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Kachirho",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Trandoshan Outpost",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Fralideja",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Mensix Mining Facility",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Coruscant Spaceport",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"CoCo Town",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Uscru District",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Senate District",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Financial District",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"The Works",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Level 1313",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Monument Plaza",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+	{
+		"Jedi Temple Precinct",
+		FEAT_GRASS, FEAT_GRASS, 90,
+		WILD_GRASSLAND,
+		{0, 0},
+		1, 127, FALSE, 0L, 0L,
+	},
+/* END PLANETS */
 };
 
 
@@ -3941,6 +4048,13 @@ gun_type gun_info[] = {
 	{83, 6, 10, 7, 18},	/* Smart Rocket Launcher */
 	{84, 6, 8, 8, 0},	/* DE-10 Disruptor Pistol */
 	{85, 8, 12, 8, 18},	/* DXR-6 Disruptor Rifle */
+	{34, 5, 4, 13, 0},	/* planet */
+	{70, 8, 7, 11, 18},	/* planet */
+	{86, 8, 6, 8, 0},	/* planet */
+	{87, 6, 4, 14, 0},	/* planet */
+	{18, 4, 3, 13, 0},	/* planet */
+	{19, 4, 3, 15, 0},	/* planet */
+	{50, 4, 3, 20, 0},	/* planet */
 	{0, 2, 1, 10, 0}	/* end marker, also the fallback for anything unknown */
 };
 

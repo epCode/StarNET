@@ -1839,3 +1839,95 @@ F:WALL | NO_WALK | NO_VISION | PERMANENT | DONT_NOTICE_RUNNING | NOTICE
 # D:0:<descriptive text for looking at it>
 # D:1:<descriptive text for tunneling xor bashing>
 # D:2:<descriptive text for getting one's movement blocked by it>
+
+# BEGIN PLANETS
+N:276:giant tree trunk
+G:#:u
+F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT | COVER | DONT_NOTICE_RUNNING
+D:2:a giant tree trunk blocking your way
+
+N:277:giant root
+G:%:u
+F:WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a giant root blocking your way
+
+N:278:wooden walkway
+G:=:U
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:279:glowing fungus
+G:;:G
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | GLOW
+
+N:280:skyscraper wall
+G:#:s
+F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT | COVER | DONT_NOTICE_RUNNING
+D:2:a skyscraper wall blocking your way
+
+N:281:street
+G:.:s
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:282:street line
+G:.:y
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:283:neon sign
+G:*:v
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING | GLOW
+D:2:a neon sign blocking your way
+
+N:284:cooled lava
+G:.:u
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:285:black rock
+G:^:D
+F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:black rock blocking your way
+
+N:286:machine
+G:&:s
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a machine blocking your way
+
+N:287:crate
+G:0:u
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a crate blocking your way
+
+N:288:red carpet
+G:.:r
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:289:polished floor
+G:.:w
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:290:landing pad
+G:.:B
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:291:statue
+G:&:W
+F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a statue blocking your way
+
+N:292:fern
+G:":g
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+N:293:hull of a ship
+G:#:W
+F:WALL | NO_WALK | NO_VISION | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:the hull of a ship blocking your way
+
+N:294:the place you are looking for
+G:!:y
+F:FLOOR | NOTICE | REMEMBER | SUPPORT_LIGHT | GLOW
+
+N:295:dance floor
+G:.:v
+F:FLOOR | DONT_NOTICE_RUNNING | CAN_RUN | SUPPORT_LIGHT | LAMP_LITE
+
+# END PLANETS

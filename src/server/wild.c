@@ -214,6 +214,7 @@ void addtown(int y, int x, int base, u16b flags, int type) {
 		//int i;
 		/* Initialize */
 		store_init(&town[numtowns].townstore[n]);
+		if (!town_has_store(type, n)) continue;
 
 		/* Ignore home and auction house */
 		//if ((n == MAX_BASE_STORES - 2) || (n == MAX_BASE_STORES - 1)) continue;
@@ -269,7 +270,7 @@ void wild_bulldoze() {
 	int x, y;
 
 	/* inefficient? thats an understatement */
-	for (y = 0; y < MAX_WILD_Y; y++) {
+	for (y = 0; y < MAIN_WILD_Y; y++) {
 		for (x = 0; x < MAX_WILD_X; x++) {
 			struct wilderness_type *w_ptr = &wild_info[y][x];
 
@@ -306,7 +307,7 @@ bool wild_spawn_towns(bool lowdun_near_Bree) {
 		retry = FALSE;
 
 		/* avoid towns at the border of the world map (also: no housing space there!) */
-		y = 2 + rand_int(MAX_WILD_Y - 4);
+		y = 2 + rand_int(MAIN_WILD_Y - 4);
 		x = 2 + rand_int(MAX_WILD_X - 4);
 
 		/* check wilderness type so that Bree is in forest and
@@ -341,6 +342,12 @@ bool wild_spawn_towns(bool lowdun_near_Bree) {
 			continue;
 		}
 
+		/* StarNET: the dungeons of the other worlds are placed by planets_setup() */
+		if (planet_dungeon(i)) {
+			i++;
+			continue;
+		}
+
 		/* Hack -- omit dungeons associated with towns */
 		for (j = 1; j < TOWNS; j++) {
 			for (k = 0; k < 2; k++)
@@ -367,7 +374,7 @@ bool wild_spawn_towns(bool lowdun_near_Bree) {
 		try++;
 		s_printf("  Dungeon %d of %d, attempt %d...\n", i, max_d_idx, try);
 
-		y = rand_int(MAX_WILD_Y);
+		y = rand_int(MAIN_WILD_Y);
 		x = rand_int(MAX_WILD_X);
 
 		wpos.wy = y;
@@ -722,6 +729,12 @@ static bool wild_monst_aux_mountain(int r_idx) {
 }
 
 void set_mon_num_hook_wild(struct worldpos *wpos) {
+	/* The other worlds have tables of their own */
+	if (world_at(wpos) != WORLD_TATOOINE) {
+		get_mon_num_hook = planet_surface_okay;
+		return;
+	}
+
 	switch (wild_info[wpos->wy][wpos->wx].type) {
 	case WILD_OCEANBED1: case WILD_OCEANBED2: get_mon_num_hook = wild_monst_aux_oceanbed; break;
 	case WILD_OCEAN: get_mon_num_hook = wild_monst_aux_ocean; break;
@@ -757,6 +770,12 @@ void wild_add_monster(struct worldpos *wpos) {
 	/* reset the monster sorting function */
 	set_mon_num_hook_wild(wpos);
 
+	/* The towns of the other worlds are safe */
+	if (world_at(wpos) != WORLD_TATOOINE) {
+		if (istown(wpos)) return;
+		monster_level = planet_level(wpos);
+	}
+
 	/* find a legal, unoccupied space */
 	do {
 		monst_x = rand_int(MAX_WID);
@@ -774,7 +793,7 @@ void wild_add_monster(struct worldpos *wpos) {
 	/* Set the second hook according to the terrain type */
 	set_mon_num2_hook(zcave[monst_y][monst_x].feat);
 
-	get_mon_num_prep(0, l_ptr ? l_ptr->uniques_killed : NULL);
+	get_mon_num_prep(planet_table(wpos), l_ptr ? l_ptr->uniques_killed : NULL);
 
 	/* get the monster */
 	r_idx = get_mon_num(monster_level, monster_level);
@@ -1227,7 +1246,7 @@ static void wild_furnish_dwelling(struct worldpos *wpos, int x1, int y1, int x2,
 			/* Set the second hook according to the floor type */
 			set_mon_num2_hook(zcave[y1][x1].feat);
 
-			get_mon_num_prep(0, l_ptr ? l_ptr->uniques_killed : NULL);
+			get_mon_num_prep(planet_table(wpos), l_ptr ? l_ptr->uniques_killed : NULL);
 
 			/* homeowners can be tough */
 			r_idx = get_mon_num(w_ptr->radius, w_ptr->radius);
@@ -1259,7 +1278,7 @@ static void wild_furnish_dwelling(struct worldpos *wpos, int x1, int y1, int x2,
 			/* Set the second hook according to the floor type */
 			set_mon_num2_hook(zcave[y1][x1].feat);
 
-			get_mon_num_prep(0, l_ptr ? l_ptr->uniques_killed : NULL);
+			get_mon_num_prep(planet_table(wpos), l_ptr ? l_ptr->uniques_killed : NULL);
 			r_idx = get_mon_num((w_ptr->radius / 2) + 1, w_ptr->radius / 2);
 
 			/* add the monsters */
@@ -2124,7 +2143,7 @@ static int wild_clone_closed_loop_total(struct worldpos *wpos) {
 			case 3:
 				neigh.wy--;
 			}
-		} while ((neigh.wx < 0 || neigh.wy < 0 || neigh.wx >= MAX_WILD_X || neigh.wy >= MAX_WILD_Y));
+		} while ((neigh.wx < 0 || neigh.wy < 0 || neigh.wx >= MAX_WILD_X || neigh.wy >= MAIN_WILD_Y));
 		/* move to this new location */
 		wpcopy(&curr, &neigh);
 
@@ -2163,6 +2182,9 @@ int determine_wilderness_type(struct worldpos *wpos) {
 
 	bool rand_old = Rand_quick;
 	u32b old_seed = Rand_value;
+
+	/* The other worlds are complete from the beginning */
+	if (world_of(wpos->wx, wpos->wy) != WORLD_TATOOINE) return(w_ptr->type);
 
 	/* check if the town */
 	if (istown(wpos)) return(WILD_TOWN);
@@ -2216,7 +2238,7 @@ int determine_wilderness_type(struct worldpos *wpos) {
 		/* get a legal neighbor index */
 		/* illegal locations -- the town and off the edge */
 
-		while ((istown(&neighbor) || (neighbor.wx < 0 || neighbor.wy < 0 || neighbor.wx >= MAX_WILD_X || neighbor.wy >= MAX_WILD_Y))) {
+		while ((istown(&neighbor) || (neighbor.wx < 0 || neighbor.wy < 0 || neighbor.wx >= MAX_WILD_X || neighbor.wy >= MAIN_WILD_Y))) {
 			switch (rand_int(4)) {
 			case 0:
 				neighbor.wx++;
@@ -3944,6 +3966,52 @@ static void decorate_dungeon_entrance(struct worldpos *wpos, struct dungeon_type
 	Rand_value = tmp_seed;
 }
 
+/* StarNET: A house (or flat) for sale in a town on another world. side: where the door is */
+void planet_add_house(struct worldpos *wpos, int y1, int x1, int y2, int x2, int side) {
+	cave_type **zcave = getcave(wpos), *c_ptr;
+	struct c_special *cs_ptr;
+	house_type *h_ptr;
+	int x, y, dy = (y1 + y2) / 2, dx = (x1 + x2) / 2, h;
+
+	if (!zcave) return;
+	if (side == 2) dy = y2; else if (side == 8) dy = y1; else if (side == 4) dx = x1; else dx = x2;
+
+	for (y = y1; y <= y2; y++)
+	for (x = x1; x <= x2; x++) {
+		c_ptr = &zcave[y][x];
+		if (y == y1 || y == y2 || x == x1 || x == x2) c_ptr->feat = FEAT_WALL_HOUSE;
+		else {
+			c_ptr->feat = FEAT_FLOOR;
+			c_ptr->info |= CAVE_ICKY | CAVE_ROOM | CAVE_GLOW;
+		}
+	}
+	c_ptr = &zcave[dy][dx];
+	c_ptr->feat = FEAT_HOME;
+
+	h = pick_house(wpos, dy, dx);
+	if (h == -1) {
+		h = num_houses++;
+		h_ptr = &houses[h];
+		WIPE(h_ptr, house_type);
+		MAKE(h_ptr->dna, struct dna_type);
+		h_ptr->x = x1;
+		h_ptr->y = y1;
+		h_ptr->dx = dx;
+		h_ptr->dy = dy;
+		h_ptr->flags = HF_RECT;
+		h_ptr->coords.rect.width = x2 - x1 + 1;
+		h_ptr->coords.rect.height = y2 - y1 + 1;
+		wpcopy(&h_ptr->wpos, wpos);
+		h_ptr->dna->price = initial_house_price(h_ptr) / 2;	/* flats are cheaper than houses */
+		if ((house_alloc - num_houses) < 32) {
+			GROW(houses, house_alloc, house_alloc + 512, house_type);
+			GROW(houses_bak, house_alloc, house_alloc + 512, house_type);
+			house_alloc += 512;
+		}
+	}
+	if ((cs_ptr = AddCS(c_ptr, CS_DNADOOR))) cs_ptr->sc.ptr = houses[h].dna;
+}
+
 /* Generates a wilderness level. */
 void wilderness_gen(struct worldpos *wpos) {
 	int i, y, x;
@@ -3998,6 +4066,10 @@ void wilderness_gen(struct worldpos *wpos) {
 	}
 
 	/* Hack -- Build some wilderness (from memory) */
+	if (planet_sector_gen(wpos)) {
+		w_ptr->flags |= WILD_F_GENERATED | WILD_F_INHABITED | WILD_F_INVADERS | WILD_F_HOME_OWNERS | WILD_F_BONES | WILD_F_FOOD | WILD_F_OBJECTS | WILD_F_CASH | WILD_F_GARDENS;
+		return;
+	}
 	wilderness_gen_hack(wpos);
 
 	/* Day Light */
@@ -4127,7 +4199,7 @@ static bool island_aux(int y, int x, unsigned char type, unsigned char fill, int
 	bool added_decently = TRUE;
 	int ranval;
 
-	if (y < 0 || x < 0 || y >= MAX_WILD_Y || x >= MAX_WILD_Y) return(size_org - size >= 2);
+	if (y < 0 || x < 0 || y >= MAIN_WILD_Y || x >= MAIN_WILD_Y) return(size_org - size >= 2);
 	if (wild_info[y][x].type != fill) return(size_org - size >= 2);
 	ranval = rand_int(15);
 	if (size) {
@@ -4166,11 +4238,11 @@ static void makeland() {
 	int x, y;
 	int density = MAXISLAND;
 
-	p = (MAX_WILD_Y * MAX_WILD_X) / SEADENSITY;
+	p = (MAIN_WILD_Y * MAX_WILD_X) / SEADENSITY;
 	for (i = 0; i < p; i++) {
 		do {
 			x = rand_int(MAX_WILD_X - 1);
-			y = rand_int(MAX_WILD_Y - 1);
+			y = rand_int(MAIN_WILD_Y - 1);
 		} while (wild_info[y][x].type != WILD_UNDEFINED);
 		island(y, x, WILD_GRASSLAND, WILD_UNDEFINED, rand_int(1 << density));
 	}
@@ -4179,7 +4251,7 @@ static void makeland() {
 static unsigned short makecoast(unsigned char edge, unsigned char new, unsigned char type, unsigned char fill, int y, int x) {
 	unsigned short r = 0;
 
-	if (y < 0 || x < 0 || y >= MAX_WILD_Y || x >= MAX_WILD_X) return(0);
+	if (y < 0 || x < 0 || y >= MAIN_WILD_Y || x >= MAX_WILD_X) return(0);
 	if (wild_info[y][x].type != fill) {
 		return((wild_info[y][x].type == type));
 	}
@@ -4197,11 +4269,11 @@ static bool addhills() {
 	int i, p;
 	int x, y;
 
-	p = (MAX_WILD_Y * MAX_WILD_X) / ROCKY;
+	p = (MAIN_WILD_Y * MAX_WILD_X) / ROCKY;
 	for (i = 0; i < p; i++) {
 		do {
 			x = rand_int(MAX_WILD_X - 1);
-			y = rand_int(MAX_WILD_Y - 1);
+			y = rand_int(MAIN_WILD_Y - 1);
 		} while (wild_info[y][x].type != WILD_GRASSLAND);
 		if (island(y, x, WILD_MOUNTAIN, WILD_GRASSLAND, rand_int((1 << MAXMOUNT) - 1))) added = TRUE;
 	}
@@ -4213,11 +4285,11 @@ static bool addlakes() {
 	int i, p;
 	int x, y;
 
-	p = (MAX_WILD_Y * MAX_WILD_X) / LAKES;
+	p = (MAIN_WILD_Y * MAX_WILD_X) / LAKES;
 	for (i = 0; i < p; i++) {
 		do {
 			x = rand_int(MAX_WILD_X - 1);
-			y = rand_int(MAX_WILD_Y - 1);
+			y = rand_int(MAIN_WILD_Y - 1);
 		} while (wild_info[y][x].type != WILD_GRASSLAND);
 		if (island(y, x, WILD_LAKE, WILD_GRASSLAND, rand_int((1 << MAXLAKE) - 1))) added = TRUE;
 	}
@@ -4229,11 +4301,11 @@ static bool addwaste() {
 	int i, p;
 	int x, y;
 
-	p = (MAX_WILD_Y * MAX_WILD_X) / WASTE;
+	p = (MAIN_WILD_Y * MAX_WILD_X) / WASTE;
 	for (i = 0; i < p; i++) {
 		do {
 			x = rand_int(MAX_WILD_X - 1);
-			y = rand_int(MAX_WILD_Y - 1);
+			y = rand_int(MAIN_WILD_Y - 1);
 		} while (wild_info[y][x].type != WILD_GRASSLAND);
 		if (island(y, x, WILD_WASTELAND, WILD_GRASSLAND, rand_int((1 << MAXWASTE) - 1))) added = TRUE;
 	}
@@ -4245,11 +4317,11 @@ static bool adddesert() {
 	int i, p;
 	int x, y;
 
-	p = (MAX_WILD_Y * MAX_WILD_X) / DESERT;
+	p = (MAIN_WILD_Y * MAX_WILD_X) / DESERT;
 	for (i = 0; i < p; i++) {
 		do {
 			x = rand_int(MAX_WILD_X - 1);
-			y = rand_int(MAX_WILD_Y - 1);
+			y = rand_int(MAIN_WILD_Y - 1);
 		} while (wild_info[y][x].type != WILD_GRASSLAND);
 		if (island(y, x, WILD_DESERT, WILD_GRASSLAND, (1 << (MAXDESERT - 1)) + rand_int((1 << (MAXDESERT - 1))) - 1)) added = TRUE;
 		//if (island(y, x, WILD_DESERT, WILD_GRASSLAND, rand_int((1 << MAXDESERT) - 1))) added = TRUE;
@@ -4262,11 +4334,11 @@ static bool addice() {
 	int i, p;
 	int x, y;
 
-	p = (MAX_WILD_Y * MAX_WILD_X) / ICE;
+	p = (MAIN_WILD_Y * MAX_WILD_X) / ICE;
 	for (i = 0; i < p; i++) {
 		do {
 			x = rand_int(MAX_WILD_X - 1);
-			y = rand_int(MAX_WILD_Y - 1);
+			y = rand_int(MAIN_WILD_Y - 1);
 		} while (wild_info[y][x].type != WILD_GRASSLAND);
 		if (island(y, x, WILD_ICE, WILD_GRASSLAND, (1 << (MAXICE - 1)) + rand_int((1 << (MAXICE - 1))) - 1)) added = TRUE;
 		//if (island(y, x, WILD_ICE, WILD_GRASSLAND, rand_int((1 << MAXICE) - 1))) added = TRUE;
@@ -4279,11 +4351,11 @@ static bool addislands() {
 	int i, p;
 	int x, y;
 
-	p = (MAX_WILD_Y * MAX_WILD_X) / ISLANDS;
+	p = (MAIN_WILD_Y * MAX_WILD_X) / ISLANDS;
 	for (i = 0; i < p; i++) {
 		do {
 			x = rand_int(MAX_WILD_X - 1);
-			y = rand_int(MAX_WILD_Y - 1);
+			y = rand_int(MAIN_WILD_Y - 1);
 		} while (wild_info[y][x].type != WILD_OCEANBED1);
 		if (island(y, x, WILD_GRASSLAND, WILD_OCEANBED1, rand_int((1U << MAXISLANDS) - 1))) added = TRUE;
 	}
@@ -4296,11 +4368,11 @@ static bool addforest() {
 	int x, y;
 	int size;
 
-	p = (MAX_WILD_Y * MAX_WILD_X) / WOODY;
+	p = (MAIN_WILD_Y * MAX_WILD_X) / WOODY;
 	for (i = 0; i < p; i++) {
 		do {
 			x = rand_int(MAX_WILD_X - 1);
-			y = rand_int(MAX_WILD_Y - 1);
+			y = rand_int(MAIN_WILD_Y - 1);
 		} while (wild_info[y][x].type != WILD_GRASSLAND);
 		size = rand_int((1U << MAXWOOD) - 1);
 		if (island(y, x, WILD_FOREST, WILD_GRASSLAND, size)) added = TRUE;
@@ -4320,7 +4392,7 @@ static void river(int y, int x) {
 	dir = rand_int(7);
 	while (wild_info[y][x].type != WILD_OCEAN) {
 		cdir = dir;
-		if (y < 0 || x < 0 || y >= MAX_WILD_Y || x >= MAX_WILD_X) break;
+		if (y < 0 || x < 0 || y >= MAIN_WILD_Y || x >= MAX_WILD_X) break;
 		wild_info[y][x].type = WILD_RIVER;
 		t = rand_int(31);
 		switch (t) {
@@ -4349,7 +4421,7 @@ static void river(int y, int x) {
 		if (cdir > 7) cdir -= 8;
 		mx = x + mvx[cdir];
 		my = y + mvy[cdir];
-		if (mx < 0 || my < 0 || mx >= MAX_WILD_X || my >= MAX_WILD_Y) continue;
+		if (mx < 0 || my < 0 || mx >= MAX_WILD_X || my >= MAIN_WILD_Y) continue;
 		if (wild_info[my][mx].type == WILD_TOWN) continue;
 		x = mx;
 		y = my;
@@ -4361,11 +4433,11 @@ static bool addrivers() {
 	int i, p;
 	int x, y;
 
-	p = (MAX_WILD_Y * MAX_WILD_X) / RIVERS;
+	p = (MAIN_WILD_Y * MAX_WILD_X) / RIVERS;
 	for (i = 0; i < p; i++) {
 		do {
 			x = rand_int(MAX_WILD_X - 1);
-			y = rand_int(MAX_WILD_Y - 1);
+			y = rand_int(MAIN_WILD_Y - 1);
 		} while (wild_info[y][x].type != WILD_MOUNTAIN);
 		river(y, x);
 		added = TRUE;
@@ -4379,7 +4451,7 @@ static void fix_coasts() {
 	bool sea;
 
 	for (x = 0; x < MAX_WILD_X; x++)
-	for (y = 0; y < MAX_WILD_Y; y++) {
+	for (y = 0; y < MAIN_WILD_Y; y++) {
 		if (wild_info[y][x].type != WILD_COAST) continue;
 
 		sea = FALSE;
@@ -4418,21 +4490,21 @@ void genwild(bool all_terrains, bool dry_Bree) {
 		island(cfg.town_y, cfg.town_x,WILD_GRASSLAND, WILD_UNDEFINED, 5);
 		wild_info[cfg.town_y][cfg.town_x].type = WILD_TOWN;
 		makeland();
-		for (j = 0; j < MAX_WILD_Y; j++) {
+		for (j = 0; j < MAIN_WILD_Y; j++) {
 			for (i = 0; i < MAX_WILD_X; i++) {
 				if (wild_info[j][i].type == WILD_UNDEFINED) {
 					makecoast(WILD_SHORE1, WILD_OCEANBED1, WILD_GRASSLAND, WILD_UNDEFINED, j, i);
 				}
 			}
 		}
-		for (j = 0 ; j < MAX_WILD_Y; j++) {
+		for (j = 0 ; j < MAIN_WILD_Y; j++) {
 			for (i = 0 ;i < MAX_WILD_X; i++) {
 				if (wild_info[j][i].type == WILD_OCEANBED1) {
 					makecoast(WILD_SHORE2, WILD_OCEANBED2, WILD_SHORE1, WILD_OCEANBED1, j, i);
 				}
 			}
 		}
-		for (j = 0; j < MAX_WILD_Y; j++) {
+		for (j = 0; j < MAIN_WILD_Y; j++) {
 			for (i = 0; i < MAX_WILD_X; i++) {
 				if (wild_info[j][i].type == WILD_OCEANBED2) {
 					makecoast(WILD_SHORE1, WILD_OCEANBED1, WILD_SHORE2, WILD_OCEANBED2, j, i);
@@ -4440,14 +4512,14 @@ void genwild(bool all_terrains, bool dry_Bree) {
 			}
 		}
 		addislands();
-		for (j = 0; j < MAX_WILD_Y; j++) {
+		for (j = 0; j < MAIN_WILD_Y; j++) {
 			for (i = 0; i < MAX_WILD_X; i++) {
 				if (wild_info[j][i].type == WILD_SHORE1 || wild_info[j][i].type == WILD_SHORE2) {
 					wild_info[j][i].type = WILD_OCEANBED1;
 				}
 			}
 		}
-		for (j = 0; j < MAX_WILD_Y;j++) {
+		for (j = 0; j < MAIN_WILD_Y;j++) {
 			for (i = 0; i < MAX_WILD_X; i++) {
 				if (wild_info[j][i].type == WILD_OCEANBED1) {
 					makecoast(WILD_COAST, WILD_OCEAN, WILD_GRASSLAND, WILD_OCEANBED1, j, i);
@@ -4533,7 +4605,7 @@ void genwild(bool all_terrains, bool dry_Bree) {
 
 
 	/* This is Tatooine: no seas, no rivers, no ice, no real forests */
-	for (j = 0; j < MAX_WILD_Y; j++)
+	for (j = 0; j < MAIN_WILD_Y; j++)
 	for (i = 0; i < MAX_WILD_X; i++) {
 		switch (wild_info[j][i].type) {
 		/* The Dune Sea */
@@ -4567,7 +4639,7 @@ bool reveal_wilderness_around_player(int Ind, int y, int x, int h, int w) {
 		for (i = x - w; i < x + w; i++) {
 			for (j = y - w; j < y + w; j++) {
 				/* Bound checking */
-				if (!in_bounds_wild(j, i)) continue;
+				if (!in_bounds_wild(j, i) || world_of(i, j) != world_of(p_ptr->wpos.wx, p_ptr->wpos.wy)) continue;
 
 				/* We want a radius, not a "squarus" :) */
 				if (distance(y, x, j, i) >= w) continue;
@@ -4599,7 +4671,7 @@ bool reveal_wilderness_around_player(int Ind, int y, int x, int h, int w) {
 		for (i = x; i < x + w; i++) {
 			for (j = y; j < y + h; j++) {
 				/* Bound checking */
-				if (!in_bounds_wild(j, i)) continue;
+				if (!in_bounds_wild(j, i) || world_of(i, j) != world_of(p_ptr->wpos.wx, p_ptr->wpos.wy)) continue;
 
 				/* New we know here */
 				if (!(p_ptr->wild_map[(i + j * MAX_WILD_X) / 8] &
@@ -4646,6 +4718,12 @@ void wild_add_new_dungeons(int Ind, bool lowdun_near_Bree) {
 			continue;
 		}
 
+		/* StarNET: the dungeons of the other worlds are placed by planets_setup() */
+		if (planet_dungeon(i)) {
+			i++;
+			continue;
+		}
+
 		/* Hack -- omit dungeons associated with towns */
 		for (j = 1; j < TOWNS; j++) {
 			for (k = 0; k < 2; k++)
@@ -4658,14 +4736,14 @@ void wild_add_new_dungeons(int Ind, bool lowdun_near_Bree) {
 		}
 
 		/* Does this dungeon exist already? Skip then. */
-		for (y = 0; y < MAX_WILD_Y; y++) {
+		for (y = 0; y < MAIN_WILD_Y; y++) {
 			for (x = 0; x < MAX_WILD_X; x++) {
 				if ((d_ptr = wild_info[y][x].tower) && d_ptr->type == i) break;
 				if ((d_ptr = wild_info[y][x].dungeon) && d_ptr->type == i) break;
 			}
 			if (x != MAX_WILD_X) break;
 		}
-		if (y != MAX_WILD_Y) {
+		if (y != MAIN_WILD_Y) {
 			i++;
 			continue;
 		}
@@ -4701,7 +4779,7 @@ void wild_add_new_dungeons(int Ind, bool lowdun_near_Bree) {
 		s_printf("  Dungeon %d of %d, attempt %d...\n", i, max_d_idx, try);
 
 		if (!Ind) {
-			y = rand_int(MAX_WILD_Y);
+			y = rand_int(MAIN_WILD_Y);
 			x = rand_int(MAX_WILD_X);
 		} else {
 			y = Players[Ind]->wpos.wy;

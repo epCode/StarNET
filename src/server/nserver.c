@@ -5078,6 +5078,8 @@ static int Receive_login(int ind) {
 				//sprintf(loc, "On lv %d in (%d,%d)", wpos.wz, wpos.wx, wpos.wy);
 				//sprintf(loc, "on %dft in (%d,%d)", wpos.wz * 50, wpos.wx, wpos.wy);//..so we just assume 'ft' notation
 				//sprintf(loc, "in (%d,%d) on %dft", wpos.wx, wpos.wy, wpos.wz * 50);//..so we just assume 'ft' notation
+				if (world_of(wpos.wx, wpos.wy) > WORLD_TATOOINE) sprintf(loc, "%s (%d,%d), %dft", world_name(world_of(wpos.wx, wpos.wy)), world_sx(wpos.wx, wpos.wy), world_sy(wpos.wx, wpos.wy), wpos.wz * 50);
+				else
 				sprintf(loc, "at (%d,%d), %dft", wpos.wx, wpos.wy, wpos.wz * 50);//..so we just assume 'ft' notation
 
 				if (is_newer_than(&connp->version, 4, 5, 7, 0, 0, 0))
@@ -7306,26 +7308,26 @@ int Send_depth(int Ind, struct worldpos *wpos) {
 		connp2 = Conn[p_ptr2->conn];
 		if (is_newer_than(&p_ptr2->version, 4, 6, 1, 2, 0, 0)) {
 			if (no_tele) Send_cut(Ind2, 0); /* hack: clear the field shared between cut and depth */
-			Packet_printf(&connp2->c, "%c%hu%hu%hu%c%c%c%s%s%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, colour_sector, desc, loc_name, loc_pre);
+			Packet_printf(&connp2->c, "%c%hu%hu%hu%c%c%c%s%s%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, colour_sector, desc, loc_name, loc_pre);
 		} else if (is_newer_than(&p_ptr2->version, 4, 5, 9, 0, 0, 0)) {
 			if (no_tele) Send_cut(Ind2, 0); /* hack: clear the field shared between cut and depth */
-			Packet_printf(&connp2->c, "%c%hu%hu%hu%c%c%c%s%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, colour_sector, desc, loc_name);
+			Packet_printf(&connp2->c, "%c%hu%hu%hu%c%c%c%s%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, colour_sector, desc, loc_name);
 		} else if (is_newer_than(&p_ptr2->version, 4, 4, 1, 6, 0, 0)) {
 			if (no_tele) Send_cut(Ind2, 0); /* hack: clear the field shared between cut and depth */
-			Packet_printf(&connp2->c, "%c%hu%hu%hu%c%c%c%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, colour_sector, desc);
+			Packet_printf(&connp2->c, "%c%hu%hu%hu%c%c%c%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, colour_sector, desc);
 		} else {
-			Packet_printf(&connp2->c, "%c%hu%hu%hu%c%hu%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, desc);
+			Packet_printf(&connp2->c, "%c%hu%hu%hu%c%hu%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, desc);
 		}
 	}
 
 	if (is_newer_than(&p_ptr->version, 4, 6, 1, 2, 0, 0)) {
-		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s%s%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, colour_sector, desc, loc_name, loc_pre);
+		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s%s%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, colour_sector, desc, loc_name, loc_pre);
 	} else if (is_newer_than(&p_ptr->version, 4, 5, 9, 0, 0, 0)) {
-		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, colour_sector, desc, loc_name);
+		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, colour_sector, desc, loc_name);
 	} else if (is_newer_than(&p_ptr->version, 4, 4, 1, 6, 0, 0)) {
-		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, colour_sector, desc);
+		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, colour_sector, desc);
 	} else {
-		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%hu%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, desc);
+		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%hu%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, desc);
 	}
 }
 
@@ -7354,13 +7356,13 @@ int Send_depth_hack(int Ind, struct worldpos *wpos, bool ville, cptr desc) {
 	if (desc[0]) loc_name = desc;
 
 	if (is_newer_than(&p_ptr->version, 4, 6, 1, 2, 0, 0)) {
-		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s%s%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, colour_sector, desc, loc_name, "testing");
+		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s%s%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, colour_sector, desc, loc_name, "testing");
 	} else if (is_newer_than(&p_ptr->version, 4, 5, 9, 0, 0, 0)) {
-		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, colour_sector, desc, loc_name);
+		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, colour_sector, desc, loc_name);
 	} else if (is_newer_than(&p_ptr->version, 4, 4, 1, 6, 0, 0)) {
-		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, colour_sector, desc);
+		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%c%c%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, colour_sector, desc);
 	} else {
-		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%hu%s", PKT_DEPTH, wpos->wx, wpos->wy, wpos->wz, ville, colour, desc);
+		return Packet_printf(&connp->c, "%c%hu%hu%hu%c%hu%s", PKT_DEPTH, world_lx(wpos), world_ly(wpos), wpos->wz, ville, colour, desc);
 	}
 }
 

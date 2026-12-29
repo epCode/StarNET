@@ -366,6 +366,33 @@ bool eat_food(int Ind, int sval, object_type *o_ptr, bool *keep) {
 		ident = TRUE;
 		break;
 
+	/* StarNET: food from other worlds */
+	case SV_P_EWOKSTEW:
+		msg_print(Ind, "Hot, salty, and something in it looks back at you. You feel much better.");
+		hp_player(Ind, 400, FALSE, FALSE);
+		set_hero(Ind, p_ptr->hero + 300);
+		set_afraid(Ind, 0);
+		ident = TRUE;
+		break;
+	case SV_P_DEXSPECIAL:
+		msg_print(Ind, "\"Eat, old buddy, eat!\" You could run around the whole planet now.");
+		hp_player(Ind, 300, FALSE, FALSE);
+		(void)set_fast(Ind, p_ptr->fast + 120, 10);
+		(void)do_xtra_stats(Ind, 0, 3, 300, FALSE);
+		ident = TRUE;
+		break;
+	case SV_P_WOOKIEECAKE:
+		msg_print(Ind, "It is as hard as wood and tastes wonderful.");
+		(void)do_xtra_stats(Ind, 1, 5, 500, FALSE);
+		set_hero(Ind, p_ptr->hero + 200);
+		ident = TRUE;
+		break;
+	case SV_P_FIRECIDER:
+		msg_print(Ind, "You breathe a small flame. After that, nothing feels hot any more.");
+		set_oppose_fire(Ind, p_ptr->oppose_fire + 300);
+		ident = TRUE;
+		break;
+
 	case SV_FOOD_WAYBREAD:
 		/* http://www.thetolkienwiki.org/wiki.cgi?Lembas
 		   One will keep a traveller on his feet for a day of long labour;
@@ -3255,14 +3282,14 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 
 #else /* new scrolls */
 			/* Reveal a random 3x3 patch of the world map, and give a message if it means we discovered a dungeon - C. Blue */
-			int x = rand_int(MAX_WILD_X), y = rand_int(MAX_WILD_Y);
-			int xs = (x >= 1) ? x - 1 : x, xe = (x < MAX_WILD_X - 1) ? x + 1 : x;
-			int ys = (y >= 1) ? y - 1 : y, ye = (y < MAX_WILD_Y - 1) ? y + 1 : y;
+			int w = world_at(&p_ptr->wpos), x = world_x0(w) + rand_int(world_wid(w)), y = world_y0(w) + rand_int(world_hgt(w));
+			int xs = (x > world_x0(w)) ? x - 1 : x, xe = (x < world_x0(w) + world_wid(w) - 1) ? x + 1 : x;
+			int ys = (y > world_y0(w)) ? y - 1 : y, ye = (y < world_y0(w) + world_hgt(w) - 1) ? y + 1 : y;
 
 			wilderness_type *wild;
 			dungeon_type *d_ptr;
 
-			msg_format(Ind, "\376\377sThis wilderness map piece depicts terrain around sector \377u(%d,%d)\377s.", (xs + xe) / 2, (ys + ye) / 2); //for patch area revelation
+			msg_format(Ind, "\376\377sThis wilderness map piece depicts terrain around sector \377u(%d,%d)\377s.", (xs + xe) / 2 - world_x0(w), (ys + ye) / 2 - world_y0(w)); //for patch area revelation
 
 			for (x = xs; x <= xe; x++) for (y = ys; y <= ye; y++) {
 				wild = &wild_info[y][x];

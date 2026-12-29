@@ -11262,6 +11262,8 @@ static void town_gen(struct worldpos *wpos) {
 		default:
 			town_gen_hack(wpos);
 		}
+	} else if (type >= TOWN_PLANET_FIRST) {
+		planet_town_gen(wpos, type);
 	} else {
 		town_gen_hack(wpos);
 	}

@@ -2751,6 +2751,10 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 			if (p_ptr->total_winner || p_ptr->once_winner) msg_print(Ind, "Jabba's old freighter stands in the bay. A droid is loading fuel.");
 			else msg_print(Ind, "The bay is empty. Sand blows in through a hole in the roof.");
 			break;
+		case BACT_TAXI: case BACT_JOB: case BACT_BOUNTIES: case BACT_HUNT: case BACT_GANG: case BACT_RECORD: case BACT_BET: case BACT_PIT:
+		case BACT_RELICS: case BACT_STORIES: case BACT_FLATS: case BACT_UPGRADE: case BACT_SMITH: case BACT_ROUND: case BACT_CITY_MAP:
+			coruscant_action(Ind, bact, item, gold);
+			break;
 		case BACT_FLY:
 			planet_menu(Ind);
 			break;

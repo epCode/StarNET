@@ -418,3 +418,66 @@ I:79:0:l:0
 N:87:Choose a destination
 C:0:0:0
 I:80:0:d:0
+
+# BEGIN PLANETS
+N:88:Take a taxi
+C:0:0:0
+I:90:0:t:0
+
+N:89:Ask for work
+C:0:0:0
+I:91:0:j:0
+
+N:90:Read the wanted list
+C:0:0:0
+I:92:0:w:0
+
+N:91:Ask for a hunt
+C:0:0:0
+I:93:0:h:0
+
+N:92:Talk about the gang
+C:0:0:0
+I:94:0:g:0
+
+N:93:Clear your record
+C:0:0:0
+I:95:0:c:0
+
+N:94:Bet on a fight
+C:0:0:0
+I:96:0:b:4
+
+N:95:Ask about the fights
+C:0:0:0
+I:97:0:f:0
+
+N:96:Show the relics
+C:0:0:0
+I:98:0:r:0
+
+N:97:Listen to old stories
+C:0:0:0
+I:99:0:o:0
+
+N:98:See the free flats
+C:0:0:0
+I:100:0:f:0
+
+N:99:Improve gear (50000 cr)
+C:0:0:0
+I:101:0:i:2
+
+N:100:Make a lightsaber (150000 cr)
+C:0:0:0
+I:102:0:m:0
+
+N:101:Buy a round (500 cr)
+C:0:0:0
+I:103:0:r:0
+
+N:102:Buy the map (40000 cr)
+C:0:0:0
+I:104:0:m:0
+
+# END PLANETS
