@@ -21299,6 +21299,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:A grey suit, a grey face, and a caf that went cold an hour ago.
 
 N:1314:Senate aide
@@ -21310,6 +21312,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:She carries three datapads and knows which one is not to be read.
 
 N:1315:Senate page
@@ -21332,6 +21336,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He smiles with exactly as many teeth as the occasion requires.
 
 N:1317:Muun banker
@@ -21343,6 +21349,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Tall, thin, and slower to blink than you would like.
 
 N:1318:Neimoidian trader
@@ -21354,6 +21362,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He wears a hat that costs more than your blaster.
 
 N:1319:Chagrian politician
@@ -21365,6 +21375,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Blue skin, long horns, and an opinion about everything.
 
 N:1320:Pantoran heiress
@@ -21376,6 +21388,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Golden marks on blue cheeks, and two shopping droids behind her.
 
 N:1321:Theelin singer
@@ -21387,6 +21401,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Purple hair, small horns, and a voice that stops traffic.
 
 N:1322:Twi'lek dancer
@@ -21398,6 +21414,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:She never misses a beat, not even when a glass breaks next to her.
 
 N:1323:Bith musician
@@ -21409,6 +21427,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:A big smooth head, no nose, and perfect hearing.
 
 N:1324:Ortolan musician
@@ -21420,6 +21440,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Round, blue, with a trunk, and always looking for the buffet.
 
 N:1325:Holonews reporter
@@ -21431,6 +21453,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:She talks to a droid that films everything except what the Empire
 D:dislikes.
 
@@ -21455,6 +21479,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Dressed for the Galaxies Opera House, and already late.
 
 N:1328:Mon Calamari diplomat
@@ -21466,6 +21492,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Big round eyes that look at you one at a time.
 
 N:1329:Gungan tourist
@@ -21477,6 +21505,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He walks backwards to see the tops of the towers, and bumps into
 D:everybody.
 
@@ -21489,6 +21519,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Big ears, striped fur, and a map that he holds upside down.
 
 N:1331:Ithorian gardener
@@ -21500,6 +21532,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Two mouths, one long neck, and more patience than the plants.
 
 N:1332:Cerean scholar
@@ -21511,6 +21545,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:His head is so tall because he has two hearts and twice the thoughts.
 
 N:1333:Togruta student
@@ -21522,6 +21558,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:White marks on her face, blue stripes on her montrals, ink on her hands.
 
 N:1334:University student
@@ -21533,6 +21571,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Tired eyes and a bag full of unreturned datapads.
 
 N:1335:Nautolan bartender
@@ -21544,6 +21584,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:His head tentacles smell what you feel, so he always knows who will not
 D:pay.
 
@@ -21556,6 +21598,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Two and a half metres of polite disapproval.
 
 N:1337:Medcenter doctor
@@ -21567,6 +21611,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:She has not slept since the last shift, or the one before.
 
 N:1338:Surgical droid
@@ -21601,6 +21647,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Goggles, a scarf, and eleven unpaid tickets.
 
 N:1341:Dockworker
@@ -21612,6 +21660,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Arms like landing struts and a voice like a cargo horn.
 
 N:1342:Wookiee dockworker
@@ -21638,6 +21688,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Blue skin, red eyes, and a cup of something that smokes.
 
 N:1344:Sullustan navigator
@@ -21649,6 +21701,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Big ears, big eyes, and he never gets lost. On the ground he always
 D:does.
 
@@ -21756,6 +21810,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He has a bowl, a blanket, and a very straight back.
 
 N:1354:Factory worker
@@ -21767,6 +21823,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Twelve hours on the line, and twelve to dream about it.
 
 N:1355:Ugnaught welder
@@ -21778,6 +21836,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Knee-high to a loader droid, and he yells at it all day.
 
 N:1356:Talz janitor
@@ -21789,6 +21849,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:White fur, four eyes, and a mop.
 
 N:1357:Xexto juggler
@@ -21800,6 +21862,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Six arms, eleven balls, and a hat on the ground.
 
 N:1358:Elderly Coruscanti
@@ -21811,6 +21875,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:She has lived on this level for eighty years, and it was better before.
 
 N:1359:Museum guide
@@ -21822,6 +21888,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He knows the date of everything and the meaning of nothing.
 
 N:1360:Iktotchi pilot
@@ -21833,6 +21901,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Thick horns that point down. He says that he feels turbulence before it
 D:comes.
 
@@ -21845,6 +21915,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:A mask over his mouth, goggles over his eyes. Your air is poison to him.
 
 N:1362:Dug street racer
@@ -21856,6 +21928,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He walks on his hands and steers with his feet.
 
 N:1363:Swoop bike racer
@@ -21867,6 +21941,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Leather, chrome, and a scar for every curve.
 
 N:1364:Anzellan droidsmith
@@ -21878,6 +21954,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He is as tall as your hand and repairs droids from the inside.
 
 N:1365:Mirialan weaver
@@ -21889,6 +21967,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Each mark on her face stands for something that she has done.
 
 N:1366:Phindian gambler
@@ -21900,6 +21980,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Very long arms. Watch his sleeves.
 
 N:1367:Umbaran clerk
@@ -21911,6 +21993,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Pale, thin, and he seems to know your name already.
 
 N:1368:Abednedo courier
@@ -21922,6 +22006,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Always running, always late, always with somebody else's package.
 
 N:1369:Selkath water engineer
@@ -21933,6 +22019,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He keeps the fountains running and the sewers where they belong.
 
 N:1370:Alley tooka
@@ -22139,6 +22227,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Baskets with leaves from a hundred worlds, and a stereo voice.
 
 N:1384:Toydarian parts dealer
@@ -22150,6 +22240,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He hovers behind a heap of parts and names a price for all of them.
 
 N:1385:Sullustan gadget peddler
@@ -22161,6 +22253,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:His coat has more pockets than the city has levels.
 
 N:1386:Rodian noodle cook
@@ -22172,6 +22266,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:A steaming pot on wheels. Do not ask what swims in it.
 
 N:1387:Besalisk grill cook
@@ -22183,6 +22279,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Four arms, four grills, one apron.
 
 N:1388:Ugnaught tool seller
@@ -22194,6 +22292,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He bangs a wrench against his stall until somebody buys something.
 
 N:1389:Duros chip seller
@@ -22205,6 +22305,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:A folding table full of datachips, all of them "found".
 
 N:1390:Gran fruit seller
@@ -22216,6 +22318,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Three eyes on the fruit, none on the change.
 
 N:1391:Chadra-Fan tinkerer
@@ -22227,6 +22331,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:A small bat face behind magnifying glasses.
 
 N:1392:Quarren fishmonger
@@ -22238,6 +22344,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Tentacles in front of his mouth, and fish in front of everything else.
 
 N:1393:Power pack seller
@@ -22249,6 +22357,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:A belt full of packs, all of them charged. He tested them on the wall
 D:behind him.
 
@@ -22261,6 +22371,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:Glittering things on black cloth. Some of them are real.
 
 N:1395:Vending droid
@@ -22284,6 +22396,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:She lost her licence and kept the stims.
 
 N:1397:Tooka-eyed fence
@@ -22295,6 +22409,8 @@ O:30:30:20:20
 B:HIT:HURT:4d8
 F:ALLOW_RUNNING | NO_CREDIT | FORCE_MAXHP | OPEN_DOOR | BASEANGBAND |
 F:NO_BLOCK | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_7
+S:ARROW_2
 D:He buys what you found and sells what others lost.
 
 N:1398:Coruscant Security officer
@@ -23433,6 +23549,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Sun-burnt hands and a tool belt. He talks to his vaporators, and to you
 D:if he has to.
 
@@ -23445,6 +23563,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Young, dusty, and dreaming of something else.
 
 N:1476:Settler woman
@@ -23456,6 +23576,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:She carries two canisters of water and knows what each drop costs.
 
 N:1477:Settler child
@@ -23478,6 +23600,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:He came here for the mining, fifty years ago. The mining lasted three.
 
 N:1479:Speeder mechanic
@@ -23489,6 +23613,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Only his boots stick out from below the speeder.
 
 N:1480:Station regular
@@ -23500,6 +23626,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:He has been sitting at this table since school.
 
 N:1481:Cantina regular
@@ -23511,6 +23639,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Every town between here and the dune sea wants to hang him. He says.
 
 N:1482:Cantina dancer
@@ -23522,6 +23652,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:She used to dance in the palace. She does not talk about it.
 
 N:1483:Modal band player
@@ -23533,6 +23665,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:A Bith with a kloo horn. He knows one song that everybody likes, and he
 D:is sick of it.
 
@@ -23545,6 +23679,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Two yellow eyes below a brown hood, and a smell that arrives first.
 
 N:1485:Jawa youngling
@@ -23567,6 +23703,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:It wears more bolts around its neck than the others, and it sits in the
 D:best shade.
 
@@ -23627,6 +23765,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Painted face, painted scarf, no voice left.
 
 N:1492:Podracer mechanic
@@ -23638,6 +23778,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Half of his eyebrows burned off last year, the other half this morning.
 
 N:1493:Podracer pilot
@@ -23649,6 +23791,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Six races, four crashes, and still all of his fingers. Almost.
 
 N:1494:Gran bookmaker
@@ -23660,6 +23804,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Three eyes, three datapads, and a door that opens from the inside only.
 
 N:1495:Quarter resident
@@ -23671,6 +23817,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:He lives in the old slave quarters. The chip is gone, the scar is not.
 
 N:1496:Bantha herder
@@ -23682,6 +23830,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:He whistles, and a hill with horns starts to walk.
 
 N:1497:Eopie rider
@@ -23693,6 +23843,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:The eopie has a long nose and bad gas. The rider sits upwind.
 
 N:1498:Dewback handler
@@ -23704,6 +23856,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:He rents out big slow lizards to people who are in no hurry.
 
 N:1499:Rodian card player
@@ -23715,6 +23869,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:One card in his hand, one in his sleeve, one that he forgot.
 
 N:1500:Dune sea wanderer
@@ -23726,6 +23882,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:He walks from well to well and counts his steps.
 
 N:1501:Farm militiaman
@@ -23807,6 +23965,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Four canisters on a yoke. They get lighter, and his purse gets heavier.
 
 N:1507:Pallie seller
@@ -23818,6 +23978,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:An old woman with a basket of fruit and a smile for every child.
 
 N:1508:Jawa scrap trader
@@ -23829,6 +23991,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:It spreads a blanket full of things that were bolted to something
 D:yesterday.
 
@@ -23841,6 +24005,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:It built the packs itself. It sits very far away from them.
 
 N:1510:Junk dealer
@@ -23852,6 +24018,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:A Toydarian with a round belly and quick wings.
 
 N:1511:Market cook
@@ -23863,6 +24031,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Skewers over a fire. It was a dewback, or it knew one.
 
 N:1512:Converter salesman
@@ -23874,6 +24044,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:Power converters, fuel, lamps. He has heard the joke.
 
 N:1513:Pack and holster man
@@ -23885,6 +24057,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:He sells to both sides, at different ends of the street.
 
 N:1514:Desert medic
@@ -23896,6 +24070,8 @@ O:30:30:20:20
 B:HIT:HURT:1d6
 F:ALLOW_RUNNING | NO_CREDIT | OPEN_DOOR | BASEANGBAND | NO_BLOCK |
 F:MORTAL | ONLY_GOLD | DROP_60 | HAS_LITE | DROP_CORPSE
+S:1_IN_6
+S:ARROW_1
 D:A bag full of stims and a hat with a hole in it.
 
 N:1515:Militia guard

@@ -716,7 +716,8 @@ Lightsaber of the Lost Jedi, one of the best weapons in the whole game.
     troopers attack them on sight, everybody else does not care.
   * To get rid of it, wait: it goes down by itself. Or let somebody clear your
     record, at the Customs Office, at the Slicer or at the Bounty Office. That
-    costs more the higher the level is.
+    costs more the higher the level is. If you have killed a citizen, neither
+    helps: see [[People who are not enemies]].
   * Upgrade Workshop (The Works): a Cortosis Plate and 50,000 credits make a
     weapon or a blaster better by 4 (hit and damage), up to +40. A Beskar
     Ingot and 50,000 credits make a piece of armor better by 5, up to +45.

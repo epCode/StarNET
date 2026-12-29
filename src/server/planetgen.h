@@ -24,6 +24,7 @@
 #define PD_HUNT	32	/* 5 x 3 */
 #define PD_TOWN_HEAT	48	/* the militia on Tatooine is after you, in seconds */
 #define PD_TOWN_TURN	49
+#define PD_MURDER	50	/* one bit for each world where you have killed a citizen, until you die */
 
 #define PG_MAX_SPOTS	32
 

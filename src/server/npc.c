@@ -20,6 +20,7 @@
  *   npc_bump(Ind, m_idx)	a player walks into him
  *   npc_provoke(Ind, m_idx)	a player wants to attack him
  *   npc_hurt(Ind, m_idx, dead)	a player has hurt or killed him
+ *   npc_forgive(Ind)	the player has died: everything is forgotten
  *   npc_populate(wpos)	fill a town of Tatooine or its surroundings with people
  *
  * Only what is in the status flags and in extra, extra2 and extra3 is saved.
@@ -57,6 +58,7 @@ struct npc_kind {
 	s16b first, lines;		/* own sentences */
 	byte sets, set[NPC_SETS];
 	byte wares, offers;		/* what a vendor sells, and how many things */
+	bool unarmed;			/* children, droids, patients: does not even fight against a murderer */
 };
 
 typedef struct npc_set npc_set;
@@ -277,6 +279,9 @@ void npc_init(void) {
 				n_ptr->group = i; n_ptr->group_min = n; n_ptr->group_max = where;
 			} else npc_error(line, "bad group", s);
 			where = 3;
+			break;
+		case 'U': /* unarmed */
+			if (n_ptr) n_ptr->unarmed = TRUE;
 			break;
 		case 'W': /* a vendor's wares: set, how many of them */
 			if (!n_ptr) break;
@@ -604,9 +609,18 @@ static bool is_jedi(player_type *p_ptr) {
 }
 
 /* Is the police after this player, where he is now? */
+/* Has he killed a citizen of this world? Then everybody who owns a weapon attacks him, the
+   guards never give up, and nobody talks to him or sells him anything. Until he dies. */
+bool npc_murderer(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	int w = world_at(&p_ptr->wpos);
+
+	return(w >= 0 && !p_ptr->ghost && (PD(PD_MURDER) & (1 << w)));
+}
 bool npc_wanted(int Ind) {
 	player_type *p_ptr = Players[Ind];
 
+	if (npc_murderer(Ind)) return(TRUE);
 	switch (world_at(&p_ptr->wpos)) {
 	case WORLD_CORUSCANT: return(is_jedi(p_ptr) || wanted_level(p_ptr) > 0);
 	case WORLD_TATOOINE: return(town_heat(Ind) > 0);
@@ -621,6 +635,8 @@ bool npc_friend(int Ind, int m_idx) {
 	if (role <= NPC_ENEMY) return(FALSE);
 	if (m_ptr->wpos.wz || m_ptr->special || m_ptr->questor || m_ptr->pet || m_ptr->owner) return(FALSE);
 	if (role == NPC_POLICE) return(!npc_wanted(Ind));
+	/* Whoever has a weapon hunts a murderer */
+	if (npc_murderer(Ind) && !kinds[kind_of[m_ptr->r_idx] - 1].unarmed) return(FALSE);
 	/* Citizens only run away */
 	if (role == NPC_FIGHTER) return(m_ptr->npc_angry != Players[Ind]->id);
 	return(TRUE);
@@ -670,6 +686,7 @@ void npc_hurt(int Ind, int m_idx, bool dead) {
 	player_type *p_ptr = Players[Ind];
 	monster_type *m_ptr = &m_list[m_idx];
 	bool coruscant = world_at(&p_ptr->wpos) == WORLD_CORUSCANT, first;
+	int w = world_at(&p_ptr->wpos);
 	char m_name[MNAME_LEN];
 
 	/* Enemies remember who shot at them, see npc_damage() */
@@ -677,8 +694,8 @@ void npc_hurt(int Ind, int m_idx, bool dead) {
 		m_ptr->npc_hunter = p_ptr->id;
 		return;
 	}
-	/* Somebody who attacked first */
-	if (!npc_friend(Ind, m_idx) && m_ptr->npc_angry != p_ptr->id) return;
+	/* Somebody who attacked first: that is self-defence */
+	if (!npc_friend(Ind, m_idx) && !(m_ptr->npc_angry == p_ptr->id && m_ptr->npc_victim)) return;
 
 	first = m_ptr->npc_angry != p_ptr->id || !m_ptr->npc_victim;
 	if (!first && !dead) { m_ptr->npc_fear = MAX(m_ptr->npc_fear, 12); return; }
@@ -692,6 +709,11 @@ void npc_hurt(int Ind, int m_idx, bool dead) {
 	if (dead) msg_format(Ind, "\377rYou have murdered %s. People scream.", m_name);
 	else msg_format(Ind, "\377rPeople scream: \"Guards! Somebody attacks %s!\"", m_name);
 
+	if (dead && npc_role(m_ptr->r_idx) != NPC_POLICE && w >= 0 && !(PD(PD_MURDER) & (1 << w))) {
+		PD(PD_MURDER) |= 1 << w;
+		msg_format(Ind, "\374\377rNobody on %s will forget that as long as you live. Whoever has a weapon hunts you now.", coruscant ? "Coruscant" : "Tatooine");
+		s_printf("NPC: %s has murdered a %s.\n", p_ptr->name, r_name_get(m_ptr));
+	}
 	if (coruscant) planet_heat(Ind, dead ? 20 : 12);
 	else {
 		if (!town_heat(Ind)) msg_print(Ind, "\377rThe militia is looking for you now.");
@@ -701,14 +723,38 @@ void npc_hurt(int Ind, int m_idx, bool dead) {
 }
 
 /* Once per second or so for each player */
+/* He is dead. Then they are even. */
+void npc_forgive(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	int i;
+
+	for (i = 1; i < m_max; i++) {
+		if (m_list[i].npc_angry == p_ptr->id) { m_list[i].npc_angry = 0; m_list[i].npc_victim = FALSE; m_list[i].npc_fear = 0; }
+		if (m_list[i].npc_mark == p_ptr->id) m_list[i].npc_mark = 0;
+	}
+	PD(PD_TOWN_HEAT) = 0;
+	if (!PD(PD_MURDER)) return;
+	if (PD(PD_MURDER) & (1 << WORLD_CORUSCANT)) PD(PD_HEAT) = 0;
+	PD(PD_MURDER) = 0;
+	msg_print(Ind, "\374\377GYou have paid for the murder with your life. The people are at peace with you again.");
+}
+
+static struct worldpos hated_at[MAX_PLAYERS + 1];
 void npc_process_player(int Ind) {
 	player_type *p_ptr = Players[Ind];
 	int i, n = 0, y, x, place;
 
 	/* Dead people have paid for everything */
-	if (p_ptr->ghost) { PD(PD_TOWN_HEAT) = 0; return; }
-	if (!PD(PD_TOWN_HEAT) || !town_heat(Ind) || p_ptr->wpos.wz) return;
+	if (p_ptr->ghost) { if (PD(PD_TOWN_HEAT) || PD(PD_MURDER)) npc_forgive(Ind); return; }
+	if (p_ptr->wpos.wz) return;
 	place = npc_place(&p_ptr->wpos);
+	if (npc_murderer(Ind) && place >= 0) {
+		if (!inarea(&p_ptr->wpos, &hated_at[Ind]) && place != NPC_AT_DESERT) msg_print(Ind, "\377rThe people here know what you have done.");
+		wpcopy(&hated_at[Ind], &p_ptr->wpos);
+	} else {
+		hated_at[Ind].wz = 99;
+		if (!PD(PD_TOWN_HEAT) || !town_heat(Ind)) return;
+	}
 	if (place < NPC_AT_ANCHORHEAD || place == NPC_AT_DESERT || !magik(4)) return;
 
 	/* More guards come running */
@@ -1208,6 +1254,13 @@ void npc_sell(int Ind, bool yes) {
 /* -------------------------------- Meeting people -------------------------------- */
 
 /* A player walks into somebody. TRUE: nothing else happens. */
+/* One sentence of a certain set */
+static cptr npc_from_set(cptr name) {
+	int i = find_set(name, talk_sets, num_talk_sets);
+
+	if (i < 0 || !talk_sets[i].num) return(NULL);
+	return(says[talk_sets[i].first + rand_int(talk_sets[i].num)]);
+}
 bool npc_bump(int Ind, int m_idx) {
 	player_type *p_ptr = Players[Ind];
 	monster_type *m_ptr = &m_list[m_idx];
@@ -1243,6 +1296,7 @@ bool npc_bump(int Ind, int m_idx) {
 
 	m_ptr->npc_talk = turn;
 	m_ptr->npc_talker = p_ptr->id;
+	if (npc_murderer(Ind)) { npc_say(Ind, m_idx, npc_from_set(n_ptr->role == NPC_VENDOR || (r_info[m_ptr->r_idx].flags3 & RF3_NONLIVING) ? "murderdroid" : "murderflee")); return(TRUE); }
 	if (m_ptr->npc_fear) { npc_say(Ind, m_idx, "Please, don't hurt me!"); return(TRUE); }
 	m_ptr->extra2 = 6; /* he stands still for a moment */
 
@@ -1284,7 +1338,14 @@ bool npc_act(int m_idx) {
 		p_ptr = Players[i];
 		if (p_ptr->conn == NOT_CONNECTED || !inarea(&p_ptr->wpos, &m_ptr->wpos) || p_ptr->ghost) continue;
 		d = distance(p_ptr->py, p_ptr->px, m_ptr->fy, m_ptr->fx);
-		if (!npc_friend(i, m_idx) && !p_ptr->admin_dm && d <= 30) return(FALSE);
+		if (!npc_friend(i, m_idx) && !p_ptr->admin_dm && d <= 30) {
+			m_ptr->csleep = 0;
+			if (npc_murderer(i) && n_ptr->role != NPC_POLICE && d <= 12 && p_ptr->mon_vis[m_idx] && turn - last_bark[i] > cfg.fps * 8 && !rand_int(6)) {
+				last_bark[i] = turn;
+				npc_say(i, m_idx, npc_from_set("murderer"));
+			}
+			return(FALSE);
+		}
 		if (d < best) { best = d; near = i; }
 	}
 
@@ -1300,6 +1361,8 @@ bool npc_act(int m_idx) {
 
 	/* Frightened people run: from the player who did it, or from the criminals */
 	if (n_ptr->role == NPC_CITIZEN || n_ptr->role == NPC_VENDOR) {
+		/* Those without a weapon run when they see a murderer */
+		if (near && best <= 9 && npc_murderer(near) && Players[near]->mon_los[m_idx]) { m_ptr->npc_angry = Players[near]->id; m_ptr->npc_fear = MAX(m_ptr->npc_fear, 5); }
 		if (m_ptr->npc_fear) {
 			m_ptr->npc_fear--;
 			if (near && m_ptr->npc_angry == Players[near]->id) npc_step(m_idx, Players[near]->py, Players[near]->px, TRUE);

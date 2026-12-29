@@ -483,9 +483,22 @@ You never hit a friendly person by accident. If you want to, there are two ways:
 
 * He can die, and everybody sees it. Guards nearby come after you, and friendly fighters
   who see it join them.
-* On Tatooine the militia of the towns looks for you for some minutes, and calls for more
-  guards as long as you stay in a town. Leave, or wait until they stop.
+* If you only hurt somebody on Tatooine, the militia of the towns looks for you for some
+  minutes, and calls for more guards as long as you stay in a town. Leave, or wait until
+  they stop.
 * On Coruscant your wanted level goes up.
+
+# WHEN YOU KILL ONE
+
+Kill one of them, and that whole planet hunts you until you die:
+
+* Nearly everybody pulls a weapon and attacks you on sight, vendors and dancers too. Only
+  children, droids, patients and prisoners run away instead.
+* Guards never give up. Waiting does not help, and nobody on Coruscant takes your bribe.
+* Nobody talks to you, and street vendors sell you nothing. The stores stay open.
+* Whoever attacks you may be killed. That is self-defence, and makes nothing worse.
+* When you die, wherever that is, you have paid for it, and they are at peace with you again.
+  /job tells you if somebody still hunts you.
 
 ## Enemies
 

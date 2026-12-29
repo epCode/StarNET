@@ -6235,10 +6235,26 @@ ways:
 
   * He can die, and everybody sees it. Guards nearby come after you, and
     friendly fighters who see it join them.
-  * On Tatooine the militia of the towns looks for you for some minutes, and
-    calls for more guards as long as you stay in a town. Leave, or wait until
-    they stop.
+  * If you only hurt somebody on Tatooine, the militia of the towns looks for
+    you for some minutes, and calls for more guards as long as you stay in a
+    town. Leave, or wait until they stop.
   * On Coruscant your wanted level goes up.
+
+WHEN YOU KILL ONE
+
+Kill one of them, and that whole planet hunts you until you die:
+
+  * Nearly everybody pulls a weapon and attacks you on sight, vendors and
+    dancers too. Only children, droids, patients and prisoners run away
+    instead.
+  * Guards never give up. Waiting does not help, and nobody on Coruscant takes
+    your bribe.
+  * Nobody talks to you, and street vendors sell you nothing. The stores stay
+    open.
+  * Whoever attacks you may be killed. That is self-defence, and makes nothing
+    worse.
+  * When you die, wherever that is, you have paid for it, and they are at peace
+    with you again. /job tells you if somebody still hunts you.
 
 
 (8.18) Enemies
@@ -7592,7 +7608,8 @@ Lightsaber of the Lost Jedi, one of the best weapons in the whole game.
     troopers attack them on sight, everybody else does not care.
   * To get rid of it, wait: it goes down by itself. Or let somebody clear your
     record, at the Customs Office, at the Slicer or at the Bounty Office. That
-    costs more the higher the level is.
+    costs more the higher the level is. If you have killed a citizen, neither
+    helps: see [[People who are not enemies]].
   * Upgrade Workshop (The Works): a Cortosis Plate and 50,000 credits make a
     weapon or a blaster better by 4 (hit and damage), up to +40. A Beskar
     Ingot and 50,000 credits make a piece of armor better by 5, up to +45.

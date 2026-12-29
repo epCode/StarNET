@@ -35,6 +35,33 @@
 # S:sets            sentences that he uses besides his own
 # T:sentence        his own sentences, twice as common
 # W:goods:number    a vendor's goods, and how many different things he has
+# U:                unarmed: does not even attack a murderer. Citizens and vendors
+#                   without this line do. Give them a gun in r_info.txt (S:ARROW_1).
+#
+# The sets murderer, murderflee and murderdroid are what they say to somebody who
+# has killed a citizen: those with a weapon, those without one, and droids.
+
+L:murderer
+T:Murderer!
+T:There! That is the one!
+T:You killed somebody who never hurt you!
+T:This is for the one you killed!
+T:Do not let that one get away!
+T:I am no fighter. For you I make an exception.
+T:Shoot! Shoot!
+T:You do not walk out of here.
+
+L:murderflee
+T:*screams.
+T:*backs away from you.
+T:Please, not me!
+T:Help! Help! Over here!
+T:Take what you want. Just let me live.
+
+L:murderdroid
+T:*beeps in alarm.
+T:*turns off its lights and hopes that you go away.
+T:Service refused.
 
 L:city
 T:The shuttle is late. The shuttle is always late.
@@ -428,6 +455,7 @@ P:senate=10 monument=3
 S:empire
 T:Out of my way, please! Message for the rotunda!
 T:Did you know that the pods in the rotunda can fly? I am not allowed to fly them.
+U:
 
 # Lobbyist
 N:1316:citizen
@@ -515,6 +543,7 @@ P:senate=4 monument=4 coco=2 uscru=3
 C:droid
 T:*circles around you and clicks.
 T:*zooms in on your face.
+U:
 
 # Opera guest
 N:1327:citizen
@@ -611,6 +640,7 @@ P:homes=3 towers=2 coco=2 port=2
 C:medic droid
 T:Please remain calm. Most of you will still be there afterwards.
 T:*holds up a bone saw, looks at you, and puts it away again.
+U:
 
 # Waiting patient
 N:1339:citizen
@@ -619,6 +649,7 @@ C:patient
 S:city
 T:Number four thousand and twelve. They are at sixty.
 T:It only hurts when I breathe.
+U:
 
 # Air taxi pilot
 N:1340:citizen
@@ -671,6 +702,7 @@ C:droid
 T:I beg your pardon! Was I in your way? I usually am.
 T:The odds that you leave this street alive are.. never mind.
 T:I am fluent in over six million forms of communication. Nobody listens in any of them.
+U:
 
 # Astromech droid
 N:1346:citizen
@@ -679,6 +711,7 @@ C:droid worker
 T:*whistles at you.
 T:*beeps and rolls around you twice.
 T:*makes a sound that would be rude in Basic.
+U:
 
 # Mouse droid
 N:1347:citizen
@@ -686,6 +719,7 @@ P:towers=4 financial=4 senate=4 port=3 homes=2
 C:droid
 T:*squeals and turns around.
 T:*stops, thinks, and drives on.
+U:
 
 # Gonk droid
 N:1348:citizen
@@ -693,6 +727,7 @@ P:port=4 pads=4 coco=3 homes=2 industry=2 works=2 slums=1
 C:droid
 T:Gonk.
 T:Gonk. Gonk.
+U:
 
 # Street sweeper droid
 N:1349:citizen
@@ -700,6 +735,7 @@ P:homes=5 towers=4 senate=4 financial=4 monument=4 park=3 coco=3
 C:droid
 T:*sweeps dust over your boots.
 T:*looks at your boots and sighs. Droids should not be able to sigh.
+U:
 
 # Waitress droid
 N:1350:citizen
@@ -708,6 +744,7 @@ C:cook droid
 T:Hey honey, sit down, I will be right with you.
 T:You want a cup of ardees?
 T:Someone to see you, honey! Oh. My mistake.
+U:
 
 # Cooking droid
 N:1351:citizen
@@ -715,6 +752,7 @@ P:coco=3 homes=2 uscru=2
 C:cook droid
 T:*waves a ladle at you.
 T:You call that hungry? Come back when you mean it.
+U:
 
 # Street child
 N:1352:citizen
@@ -724,6 +762,7 @@ S:city
 T:Want to see a dead speeder? Costs one credit.
 T:My dad was a pilot. My mum says so.
 T:You talk funny.
+U:
 
 # Old beggar
 N:1353:citizen
@@ -867,12 +906,14 @@ P:homes=4 coco=5 slums=3 1313=3 night=3
 T:*rubs against your leg.
 T:*looks at you as if you owe it a fish.
 T:*yawns and shows all of its teeth.
+U:
 
 # Handcuffed prisoner
 N:1371:citizen
 C:prisoner
 T:It was my twin brother! Ask my twin brother!
 T:Tell my wife that I will be late. About nine years.
+U:
 
 ############ Coruscant: friendly fighters ############
 
@@ -1078,6 +1119,7 @@ C:vendor
 W:drinks:4
 T:INSERT CREDITS.
 T:THIRSTY? TIRED? WOUNDED? INSERT CREDITS.
+U:
 
 # Back-alley medic
 N:1396:vendor
@@ -1558,6 +1600,7 @@ C:guest
 T:Vroooom! I am in front!
 T:I am Sebulba and you are the wall!
 T:Are you a bounty hunter? A real one?
+U:
 
 # Old settler
 N:1478:citizen
@@ -1621,6 +1664,7 @@ P:jawas=8
 C:guest
 T:*giggles and hides behind a wheel.
 T:Utinni! Utinni!
+U:
 
 # Jawa clan elder
 N:1486:citizen
@@ -1636,6 +1680,7 @@ P:anchorhead=3 tosche=6 eisley=4 jawas=6 espa=4
 C:droid
 T:Gonk.
 T:*walks into a wall, turns, and walks into you.
+U:
 
 # Treadwell droid
 N:1488:citizen
@@ -1643,6 +1688,7 @@ P:anchorhead=5 tosche=5 jawas=5 espa=2
 C:droid
 T:*checks a vaporator that is not there.
 T:*blinks at you.
+U:
 
 # Sandblasted protocol droid
 N:1489:citizen
@@ -1650,6 +1696,7 @@ P:eisley=4 espa=4 jawas=4 anchorhead=1
 C:droid
 T:Sand! In every joint! I was made for embassies!
 T:I speak Bocce. It is like a second language to me. Nobody here says anything nice in it.
+U:
 
 # Pit crew droid
 N:1490:citizen
@@ -1657,6 +1704,7 @@ P:espa=7 tosche=3 jawas=3
 C:droid worker
 T:*salutes and drops a wrench.
 T:*juggles three bolts and swallows one.
+U:
 
 # Podrace fan
 N:1491:citizen

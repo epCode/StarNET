@@ -184,7 +184,8 @@ static void cool_down(int Ind) {
 	player_type *p_ptr = Players[Ind];
 	int n;
 
-	if (!PD(PD_HEAT)) { PD(PD_HEAT_TURN) = turn; return; }
+	/* A murder is never forgotten, see npc_murderer() */
+	if (!PD(PD_HEAT) || (PD(PD_MURDER) & (1 << WORLD_CORUSCANT))) { PD(PD_HEAT_TURN) = turn; return; }
 	if (turn < PD(PD_HEAT_TURN)) PD(PD_HEAT_TURN) = turn;
 	n = (turn - PD(PD_HEAT_TURN)) / (cfg.fps * 45);
 	if (n > 0) {
@@ -791,6 +792,7 @@ static void record_talk(int Ind) {
 	page(Ind);
 	text(Ind, 5, l ? TERM_L_RED : TERM_L_GREEN, format("Your wanted level is %d of 5.", l));
 	if (!PD(PD_HEAT)) { text(Ind, 7, TERM_WHITE, "\"You are a model citizen. I would like to have more of your kind here.\""); return; }
+	if (PD(PD_MURDER) & (1 << WORLD_CORUSCANT)) { text(Ind, 7, TERM_WHITE, "\"Computers forget, people do not. You have killed somebody. No money helps you with that.\""); return; }
 	text(Ind, 7, TERM_WHITE, format("\"Computers make mistakes, you know? For %d credits this one could forget your name.\"", price));
 	Send_request_cfr(Ind, RID_BRIBE, format("Do you pay %d credits?", price), 0);
 }
@@ -920,6 +922,7 @@ void coruscant_confirm(int Ind, int id, bool yes) {
 		Send_gold(Ind, p_ptr->au, p_ptr->balance);
 		break;
 	case RID_BRIBE:
+		if (PD(PD_MURDER) & (1 << WORLD_CORUSCANT)) return;
 		g = PD(PD_HEAT) * 1500;
 		if (p_ptr->au < g) { msg_print(Ind, "\"That is not enough. Not even close.\""); return; }
 		p_ptr->au -= g;
@@ -1190,6 +1193,8 @@ void planet_journal(int Ind) {
 	player_type *p_ptr = Players[Ind];
 	int i, n = 0, j = PD(PD_JOB) - 1;
 
+	for (i = 0; i < MAX_WORLDS; i++)
+		if (PD(PD_MURDER) & (1 << i)) msg_format(Ind, "\377rYou have murdered somebody on %s. They will hunt you there until you die.", world_name(i));
 	if (!p_ptr->total_winner && !p_ptr->once_winner && !is_admin(p_ptr)) {
 		msg_print(Ind, "You have no job at the moment.");
 		return;

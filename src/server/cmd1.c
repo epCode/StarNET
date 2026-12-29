@@ -8108,7 +8108,12 @@ void move_player(int Ind, int dir, int do_pickup, char *consume_full_energy) {
 			   This happens when someone is keeping the directional key pressed down, sending
 			   consecutive bump-into orders here, while the delayed input prompt has not yet
 			   shown up for him. */
-			if (!p_ptr->delay_str && !p_ptr->delay_cfr
+			if (npc_murderer(Ind)) {
+				char m_name[MNAME_LEN];
+
+				monster_desc(Ind, m_name, c_ptr->m_idx, 0);
+				msg_format(Ind, "\377U%^s does not talk to murderers.", m_name);
+			} else if (!p_ptr->delay_str && !p_ptr->delay_cfr
 			    /* ..also account for the small latency moment between clearing delay_str
 			       and the prompt actually popping up on player's client-side: */
 			    && !p_ptr->request_id)

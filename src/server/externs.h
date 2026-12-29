@@ -3046,6 +3046,8 @@ extern bool npc_respawn(struct worldpos *wpos);
 extern bool npc_wanted(int Ind);
 extern bool npc_friend(int Ind, int m_idx);
 extern bool npc_peace(int Ind, int m_idx);
+extern bool npc_murderer(int Ind);
+extern void npc_forgive(int Ind);
 extern bool planet_sought(int Ind, int r_idx);
 extern bool npc_spared(int Ind, int m_idx);
 extern void npc_provoke(int Ind, int m_idx);
