@@ -1,0 +1,44 @@
+// Chapter 3: the numbers of the classes.
+
+## Classes: the numbers
+
+The first six columns are added to your attributes. HP is added for each level. The last
+column is added to the Exp number of your species. A Zabrak who becomes a Jedi needs the
+sum of both.
+
+{{class_table}}
+
+Easy to begin with: Soldier, Smuggler, Jedi Temple Guard. Good when you know a little:
+Gunslinger, Bounty Hunter, Infiltrator, Sith. Hard: Jedi (weak at first), Specialist
+(helpless up close), Demolitionist (many things to learn), Adventurer (a bit of
+everything, and nothing really well).
+
+# WHO CAN DO WHAT
+
+|= | Two weapons | Stances | Energy from
+| Soldier | yes | yes | -
+| Jedi | - | - | wisdom
+| Smuggler | yes | - | -
+| Infiltrator | - | yes | intelligence
+| Gunslinger | - | - | -
+| Jedi Temple Guard | - | yes | wisdom
+| Bounty Hunter | yes | yes | -
+| Adventurer | yes | - | both
+| Specialist | - | - | -
+| Sith | yes | rank 1 only | intelligence
+| Demolitionist | - | - | intelligence, some dexterity
+
+See [[Two weapons]] and [[Stances]].
+
+## What a skill point is worth
+
+You get 5 points for each level. One point raises a skill by the number in this table.
+A dash means that the class cannot learn it. Your species changes the numbers a little. The skill builder on the website shows your exact ones.
+
+{{skill_table}}
+
+## Titles
+
+Your title changes every five levels. You have the last one from level 50 on.
+
+{{titles}}

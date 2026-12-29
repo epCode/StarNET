@@ -1,0 +1,84 @@
+// Chapter 2: the numbers of a character.
+
+## Species: the numbers
+
+The first six columns are added to your attributes. HP is what you get for each level
+before your class and constitution count. A higher number under Exp means that you learn
+more slowly: 100 is normal. Heat is how far you see warm things in the dark.
+
+{{species_table}}
+
+## Attributes
+
+You have six of them. They start between 3 and 18. Above 18 they are written as
+18/10, 18/20 and so on up to 18/220: each 10 after the slash is one more point. With
+the option 'linear_stats' (=3) you see plain numbers from 3 to 40 instead.
+
+At the start you have 30 free points. High attributes cost more points each. Points
+that you do not spend become credits.
+
+An attribute can be raised with stims up to 18/100, plus or minus what your species
+and class add. When it is as high as it can get, it is brown. Equipment goes on top of
+that, up to 18/220.
+
+A yellow attribute is drained. The matching stim brings it back, see
+[[What can be drained]].
+
+# STRENGTH (STR)
+
+Strength (STR) decides how heavy your weapon, your blaster, your shield and your armour
+may be, and how much you can carry before you get slow. More damage and more blows with
+a melee weapon. It also helps to throw far, to dig, to force doors and to stay above
+water.
+
+# INTELLIGENCE (INT)
+
+Intelligence (INT) helps with gadgets, traps and locks, and with noticing thieves.
+Sith, Infiltrators and Demolitionists get most of their energy from it.
+
+# WISDOM (WIS)
+
+Wisdom (WIS) protects you from bad effects and makes your mind stronger (sanity). Jedi
+and Temple Guards get most of their energy from it. Take care: if your sanity is almost gone, do not take off
+something that gives wisdom.
+
+# DEXTERITY (DEX)
+
+Dexterity (DEX) makes you hit more often, in close combat and with blasters. More blows
+with a melee weapon. You are harder to hit, harder to rob, and better at stealing,
+traps and locks.
+
+# CONSTITUTION (CON)
+
+Constitution (CON) gives health. How much of it counts depends on your level: at level
+20 it counts up to 18/60, at 30 up to 18/130, at 40 up to 18/190, from 45 on all of it.
+Poison, disease and stun pass faster, and stamina comes back faster.
+
+# CHARISMA (CHR)
+
+Charisma (CHR) means better prices for things and houses. It does not change what the
+services in stores cost. It also helps against enemies who try to seduce you.
+
+## Character modes
+
+You choose the mode when you make a character, and you can never change it.
+
+| Normal | five lives. The usual way.
+| One life | dead is dead: no drone, no second chance. The high score is 25% higher.
+| Soloist | one life, and you cannot take anything from other players or give them anything. Only what you kill yourself drops things for you, and nobody can strengthen you.
+| Everlasting | you can come back as often as you like. You cannot get into the high scores, and if a Crime Lord of this kind dies, the title is gone.
+| Hellish | one life, and everything is harder. See below. The high score is 50% higher.
+
+# HELLISH
+
+All attributes are 1 lower. Healing helps a quarter less. Armour counts half. You sense
+minds only close by. Speed from things and stims counts half. You have a quarter less
+energy and one blow less.
+
+All characters of all modes can play and trade with each other, except Soloists.
+
+## Names
+
+A name can have letters, digits and spaces. It belongs to your account for a day after
+the character is gone, so you can make him again. An account can have several
+characters. Nothing expires, even if you do not play for years.

@@ -2394,6 +2394,493 @@ static char *fgets_inverse(char *buf, int max, FILE *f) {
 	return(ress);
 }
 
+/* What people type -> title in StarNET-Guide.txt. The game itself asks for some of
+   these too, for example when you press ? while you make a character.
+   (tools/guide/build.py checks that all of these titles exist.) */
+static cptr guide_topic[][2] = {
+	{ "about", "The story" },
+	{ "story", "The story" },
+	{ "win", "How to win" },
+	{ "winning", "How to win" },
+	{ "winner", "How to win" },
+	{ "winners", "How to win" },
+	{ "goal", "How to win" },
+	{ "crime lord", "How to win" },
+	{ "crime lords", "How to win" },
+	{ "king", "How to win" },
+	{ "queen", "How to win" },
+	{ "kings", "How to win" },
+	{ "queens", "How to win" },
+	{ "jabba", "Jabba's Palace and the people in it" },
+	{ "palace", "Jabba's Palace and the people in it" },
+	{ "boss", "Jabba's Palace and the people in it" },
+	{ "lieutenant", "Jabba's Palace and the people in it" },
+	{ "henchmen", "Jabba's Palace and the people in it" },
+	{ "fett", "Jabba's Palace and the people in it" },
+	{ "bosses", "Jabba, Fett and the henchmen: the rules" },
+	{ "henchman", "Jabba, Fett and the henchmen: the rules" },
+	{ "cuff of power", "Jabba, Fett and the henchmen: the rules" },
+	{ "cuffs of power", "Jabba, Fett and the henchmen: the rules" },
+	{ "death", "What happens when you die" },
+	{ "dead", "What happens when you die" },
+	{ "die", "What happens when you die" },
+	{ "dying", "What happens when you die" },
+	{ "lives", "What happens when you die" },
+	{ "life", "What happens when you die" },
+	{ "drone", "What happens when you die" },
+	{ "med drone", "What happens when you die" },
+	{ "ghost", "What happens when you die" },
+	{ "revive", "What happens when you die" },
+	{ "revival", "What happens when you die" },
+	{ "score", "High scores" },
+	{ "scores", "High scores" },
+	{ "high score", "High scores" },
+	{ "highscore", "High scores" },
+	{ "ladder", "High scores" },
+	{ "race", "Species" },
+	{ "races", "Species" },
+	{ "traits", "Species" },
+	{ "trait", "Species" },
+	{ "table", "Species: the numbers" },
+	{ "race table", "Species: the numbers" },
+	{ "races table", "Species: the numbers" },
+	{ "race bonus", "Species: the numbers" },
+	{ "species table", "Species: the numbers" },
+	{ "attribute", "Attributes" },
+	{ "stat", "Attributes" },
+	{ "stats", "Attributes" },
+	{ "mode", "Character modes" },
+	{ "modes", "Character modes" },
+	{ "body mod", "Character modes" },
+	{ "body", "Character modes" },
+	{ "everlasting", "Character modes" },
+	{ "hellish", "Character modes" },
+	{ "soloist", "Character modes" },
+	{ "class", "Classes" },
+	{ "class table", "Classes: the numbers" },
+	{ "classes table", "Classes: the numbers" },
+	{ "class bonus", "Classes: the numbers" },
+	{ "title", "Titles" },
+	{ "master", "Jedi Masters and Sith Masters" },
+	{ "skill", "Skills" },
+	{ "skill point", "Skill points" },
+	{ "points", "Skill points" },
+	{ "respec", "Skill points" },
+	{ "reset", "Skill points" },
+	{ "undo", "Skill points" },
+	{ "xp", "Experience" },
+	{ "exp", "Experience" },
+	{ "level", "Experience" },
+	{ "levels", "Experience" },
+	{ "depth", "Experience" },
+	{ "technique", "Techniques" },
+	{ "st", "Techniques" },
+	{ "stamina", "Techniques" },
+	{ "st  ", "Techniques" },
+	{ "fighting techniques", "Techniques" },
+	{ "melee techniques", "Techniques" },
+	{ "shooting techniques", "Special shots" },
+	{ "ranged techniques", "Special shots" },
+	{ "shots", "Special shots" },
+	{ "stance", "Stances" },
+	{ "bl", "Stances" },
+	{ "df", "Stances" },
+	{ "of", "Stances" },
+	{ "-combat stance", "Stances" },
+	{ "combat stance", "Stances" },
+	{ "disguise", "Holo-disguise details" },
+	{ "disguises", "Holo-disguise details" },
+	{ "form", "Holo-disguise details" },
+	{ "forms", "Holo-disguise details" },
+	{ "force", "The Force" },
+	{ "powers", "The Force" },
+	{ "power", "The Force" },
+	{ "energy", "Energy and failure" },
+	{ "mp", "Energy and failure" },
+	{ "mp  ", "Energy and failure" },
+	{ "mana", "Energy and failure" },
+	{ "fail", "Energy and failure" },
+	{ "failure", "Energy and failure" },
+	{ "gun", "Blasters" },
+	{ "guns", "Blasters" },
+	{ "blaster", "Blasters" },
+	{ "ammo", "Power packs" },
+	{ "pack", "Power packs" },
+	{ "packs", "Power packs" },
+	{ "ammunition", "Power packs" },
+	{ "crafting", "Making power packs" },
+	{ "craft", "Making power packs" },
+	{ "charge", "Demolition charges" },
+	{ "charges", "Demolition charges" },
+	{ "blow", "Blows per turn" },
+	{ "blows", "Blows per turn" },
+	{ "bpr", "Blows per turn" },
+	{ "dual", "Two weapons" },
+	{ "dual wield", "Two weapons" },
+	{ "dual-wield", "Two weapons" },
+	{ "dual wielding", "Two weapons" },
+	{ "dual-wielding", "Two weapons" },
+	{ "dh", "Two weapons" },
+	{ "mh", "Two weapons" },
+	{ "-dual-wield mode", "Two weapons" },
+	{ "two-handed", "One hand, both hands" },
+	{ "one-handed", "One hand, both hands" },
+	{ "both hands", "One hand, both hands" },
+	{ "shoot", "Shooting: range and damage" },
+	{ "range", "Shooting: range and damage" },
+	{ "multiplier", "Shooting: range and damage" },
+	{ "ftk", "Fire until it drops" },
+	{ "fk", "Fire until it drops" },
+	{ "fire-till-kill", "Fire until it drops" },
+	{ "fire till kill", "Fire until it drops" },
+	{ "-fire-till-kill toggle", "Fire until it drops" },
+	{ "auto-retaliation", "Fighting by itself" },
+	{ "auto-retaliator", "Fighting by itself" },
+	{ "auto-ret", "Fighting by itself" },
+	{ "retaliate", "Fighting by itself" },
+	{ "retaliator", "Fighting by itself" },
+	{ "retaliation", "Fighting by itself" },
+	{ "engine", "Very fast characters" },
+	{ "engine limits", "Very fast characters" },
+	{ "limits", "Very fast characters" },
+	{ "boomerang", "Throwing things" },
+	{ "throw", "Throwing things" },
+	{ "throwing", "Throwing things" },
+	{ "brand", "Brands and special damage" },
+	{ "brands", "Brands and special damage" },
+	{ "slay", "Brands and special damage" },
+	{ "slays", "Brands and special damage" },
+	{ "slaying", "Brands and special damage" },
+	{ "martial arts", "Unarmed Combat in detail" },
+	{ "fists", "Unarmed Combat in detail" },
+	{ "unarmed", "Unarmed Combat in detail" },
+	{ "burden", "Weight" },
+	{ "burdens", "Weight" },
+	{ "encumbrance", "Weight" },
+	{ "encumberment", "Weight" },
+	{ "heavy", "Weight" },
+	{ "crit", "Critical hits" },
+	{ "crits", "Critical hits" },
+	{ "critical", "Critical hits" },
+	{ "critical hit", "Critical hits" },
+	{ "ac", "How enemies miss you" },
+	{ "armour class", "How enemies miss you" },
+	{ "armor class", "How enemies miss you" },
+	{ "parry", "How enemies miss you" },
+	{ "parrying", "How enemies miss you" },
+	{ "block", "How enemies miss you" },
+	{ "blocking", "How enemies miss you" },
+	{ "aura", "Shield fields and burning armour" },
+	{ "auras", "Shield fields and burning armour" },
+	{ "shield field", "Shield fields and burning armour" },
+	{ "res", "Resistances" },
+	{ "resist", "Resistances" },
+	{ "resists", "Resistances" },
+	{ "resistance", "Resistances" },
+	{ "immunity", "Resistances" },
+	{ "immunities", "Resistances" },
+	{ "damage", "Kinds of damage" },
+	{ "element", "Kinds of damage" },
+	{ "elements", "Kinds of damage" },
+	{ "life drain", "Life-draining weapons" },
+	{ "life draining", "Life-draining weapons" },
+	{ "vampiric", "Life-draining weapons" },
+	{ "invisible", "Cloaking and invisibility" },
+	{ "invisibility", "Cloaking and invisibility" },
+	{ "invis", "Cloaking and invisibility" },
+	{ "cloaked", "Cloaking and invisibility" },
+	{ "phase", "Phasing" },
+	{ "phased", "Phasing" },
+	{ "fury", "Heroism, fury and rage" },
+	{ "rage", "Heroism, fury and rage" },
+	{ "berserk", "Heroism, fury and rage" },
+	{ "heroism", "Heroism, fury and rage" },
+	{ "owner", "Owner, level and price" },
+	{ "price", "Owner, level and price" },
+	{ "prices", "Owner, level and price" },
+	{ "bag", "Bags" },
+	{ "identify", "Unknown items" },
+	{ "id", "Unknown items" },
+	{ "analyze", "Unknown items" },
+	{ "analysis", "Unknown items" },
+	{ "unknown", "Unknown items" },
+	{ "au", "What stores pay" },
+	{ "money", "What stores pay" },
+	{ "sell", "What stores pay" },
+	{ "selling", "What stores pay" },
+	{ "ego", "Improved weapons" },
+	{ "egos", "Improved weapons" },
+	{ "improved", "Improved weapons" },
+	{ "armour", "Improved armour" },
+	{ "armor", "Improved armour" },
+	{ "stim", "Stims" },
+	{ "datachip", "Datachips" },
+	{ "chip", "Datachips" },
+	{ "chips", "Datachips" },
+	{ "emitter", "Emitters, field generators and modules" },
+	{ "emitters", "Emitters, field generators and modules" },
+	{ "field generator", "Emitters, field generators and modules" },
+	{ "field generators", "Emitters, field generators and modules" },
+	{ "generator", "Emitters, field generators and modules" },
+	{ "module", "Emitters, field generators and modules" },
+	{ "modules", "Emitters, field generators and modules" },
+	{ "gadget", "Gadgets in detail" },
+	{ "recharge", "Gadgets in detail" },
+	{ "recharging", "Gadgets in detail" },
+	{ "activate", "Things you can activate" },
+	{ "activation", "Things you can activate" },
+	{ "cuff", "Cuffs and pendants" },
+	{ "cuffs", "Cuffs and pendants" },
+	{ "pendant", "Cuffs and pendants" },
+	{ "pendants", "Cuffs and pendants" },
+	{ "jewelry", "Cuffs and pendants" },
+	{ "eat", "Food" },
+	{ "hunger", "Food" },
+	{ "hungry", "Food" },
+	{ "tool", "Tools and other things" },
+	{ "tools", "Tools and other things" },
+	{ "dig", "Digging" },
+	{ "tunnel", "Digging" },
+	{ "improve", "Improving weapons and armour" },
+	{ "enchant", "Improving weapons and armour" },
+	{ "enchanting", "Improving weapons and armour" },
+	{ "sabotage", "Sabotaged items" },
+	{ "sabotaged", "Sabotaged items" },
+	{ "curse", "Sabotaged items" },
+	{ "curses", "Sabotaged items" },
+	{ "cursed", "Sabotaged items" },
+	{ "break", "When things break" },
+	{ "destroy", "When things break" },
+	{ "destroyed", "When things break" },
+	{ "earthquake", "When the ground shakes" },
+	{ "earthquakes", "When the ground shakes" },
+	{ "quake", "When the ground shakes" },
+	{ "legendary", "Legendary items" },
+	{ "artifact", "Legendary items" },
+	{ "artifacts", "Legendary items" },
+	{ "randart", "Making legendary items" },
+	{ "randarts", "Making legendary items" },
+	{ "custom droid", "Custom droids" },
+	{ "golem", "Custom droids" },
+	{ "droid chip", "Custom droids" },
+	{ "chassis", "Custom droids" },
+	{ "mix", "Mixing your own explosives" },
+	{ "mixing", "Mixing your own explosives" },
+	{ "chemistry", "Mixing your own explosives" },
+	{ "chemical", "Mixing your own explosives" },
+	{ "chemicals", "Mixing your own explosives" },
+	{ "recipe", "Mixing your own explosives" },
+	{ "recipes", "Mixing your own explosives" },
+	{ "explosives", "Mixing your own explosives" },
+	{ "reward", "Rewards at the Governor's Office" },
+	{ "rewards", "Rewards at the Governor's Office" },
+	{ "governor", "Rewards at the Governor's Office" },
+	{ "town", "Towns" },
+	{ "city", "Towns" },
+	{ "cities", "Towns" },
+	{ "dungeon", "Dungeons" },
+	{ "desert", "The desert" },
+	{ "wilderness", "The desert" },
+	{ "shop", "Stores and what they do" },
+	{ "shops", "Stores and what they do" },
+	{ "store", "Stores and what they do" },
+	{ "stores", "Stores and what they do" },
+	{ "services", "Stores and what they do" },
+	{ "steal", "Stealing from stores" },
+	{ "stealing", "Stealing from stores" },
+	{ "sabacc", "The Sabacc Den" },
+	{ "casino", "The Sabacc Den" },
+	{ "gamble", "The Sabacc Den" },
+	{ "gambling", "The Sabacc Den" },
+	{ "games", "The Sabacc Den" },
+	{ "house", "Houses" },
+	{ "housing", "Houses" },
+	{ "flat", "Houses" },
+	{ "player store", "Your own store" },
+	{ "player stores", "Your own store" },
+	{ "own store", "Your own store" },
+	{ "map", "Finding your way" },
+	{ "maps", "Finding your way" },
+	{ "way", "Finding your way" },
+	{ "navigation", "Finding your way" },
+	{ "terrain", "The ground under your feet" },
+	{ "ground", "The ground under your feet" },
+	{ "sand", "The ground under your feet" },
+	{ "dungeon types", "Kinds of dungeons" },
+	{ "dungeon type", "Kinds of dungeons" },
+	{ "dungeon colours", "Kinds of dungeons" },
+	{ "dungeon colors", "Kinds of dungeons" },
+	{ "stairs", "Kinds of dungeons" },
+	{ "stair", "Kinds of dungeons" },
+	{ "staircase", "Kinds of dungeons" },
+	{ "staircases", "Kinds of dungeons" },
+	{ "feeling", "What your feelings tell you" },
+	{ "feelings", "What your feelings tell you" },
+	{ "vault", "Vaults, pits and nests" },
+	{ "vaults", "Vaults, pits and nests" },
+	{ "nest", "Vaults, pits and nests" },
+	{ "nests", "Vaults, pits and nests" },
+	{ "pits", "Vaults, pits and nests" },
+	{ "trap", "Traps" },
+	{ "trap kit", "Setting traps" },
+	{ "trap kits", "Setting traps" },
+	{ "enemy", "Enemies" },
+	{ "monster", "Enemies" },
+	{ "monsters", "Enemies" },
+	{ "loot", "What enemies carry" },
+	{ "drops", "What enemies carry" },
+	{ "drop", "What enemies carry" },
+	{ "status", "What can go wrong with you" },
+	{ "effects", "What can go wrong with you" },
+	{ "status effects", "What can go wrong with you" },
+	{ "sick", "What can go wrong with you" },
+	{ "poisoned", "What can go wrong with you" },
+	{ "drain", "What can be drained" },
+	{ "drained", "What can be drained" },
+	{ "draining", "What can be drained" },
+	{ "wasting", "Wasting sickness" },
+	{ "disease", "Wasting sickness" },
+	{ "sn", "Losing your mind" },
+	{ "sanity", "Losing your mind" },
+	{ "insanity", "Losing your mind" },
+	{ "mind", "Losing your mind" },
+	{ "teleport", "Being moved" },
+	{ "teleportation", "Being moved" },
+	{ "transit", "Being moved" },
+	{ "time", "Time and speed" },
+	{ "speed", "Time and speed" },
+	{ "day", "Time and speed" },
+	{ "night", "Time and speed" },
+	{ "swim", "Water and swimming" },
+	{ "swimming", "Water and swimming" },
+	{ "water", "Water and swimming" },
+	{ "event", "Contracts and events" },
+	{ "events", "Contracts and events" },
+	{ "contract", "Contracts and events" },
+	{ "contracts", "Contracts and events" },
+	{ "quest", "Contracts and events" },
+	{ "quests", "Contracts and events" },
+	{ "party", "Parties and guilds" },
+	{ "parties", "Parties and guilds" },
+	{ "guild", "Parties and guilds" },
+	{ "guilds", "Parties and guilds" },
+	{ "team", "Parties and guilds" },
+	{ "teams", "Parties and guilds" },
+	{ "prison", "Jail" },
+	{ "inventory", "What to take with you" },
+	{ "gear", "What to take with you" },
+	{ "equipment", "What to take with you" },
+	{ "hp", "Staying alive" },
+	{ "hp  ", "Staying alive" },
+	{ "health", "Staying alive" },
+	{ "danger", "Staying alive" },
+	{ "emergency", "Staying alive" },
+	{ "stuck", "When you are stuck" },
+	{ "planet", "The other worlds" },
+	{ "planets", "The other worlds" },
+	{ "worlds", "The other worlds" },
+	{ "job", "Coruscant: twelve jobs" },
+	{ "jobs", "Coruscant: twelve jobs" },
+	{ "gang", "Coruscant: the gang war" },
+	{ "gangs", "Coruscant: the gang war" },
+	{ "criminals", "Coruscant: the twelve criminals" },
+	{ "pit", "Coruscant: the Pit" },
+	{ "relics", "Coruscant: the eight relics" },
+	{ "police", "Coruscant: police, workshops, casino, flats" },
+	{ "wanted", "Coruscant: police, workshops, casino, flats" },
+	{ "taxi", "Coruscant: police, workshops, casino, flats" },
+	{ "hunt", "Hunts" },
+	{ "mount", "Flying, walking and riding" },
+	{ "mounts", "Flying, walking and riding" },
+	{ "key", "All keys" },
+	{ "keys", "All keys" },
+	{ "key set", "All keys" },
+	{ "keyset", "All keys" },
+	{ "command", "Commands" },
+	{ "slash commands", "Commands" },
+	{ "chat", "Typing and chatting" },
+	{ "chatting", "Typing and chatting" },
+	{ "note", "Notes on items" },
+	{ "notes", "Notes on items" },
+	{ "inscription", "Notes on items" },
+	{ "inscriptions", "Notes on items" },
+	{ "inscribe", "Notes on items" },
+	{ "auto-inscription", "Automatic notes, picking up and destroying" },
+	{ "auto-inscriptions", "Automatic notes, picking up and destroying" },
+	{ "auto-pickup", "Automatic notes, picking up and destroying" },
+	{ "auto-destroy", "Automatic notes, picking up and destroying" },
+	{ "pickup", "Automatic notes, picking up and destroying" },
+	{ "recall", "Speeder Recall" },
+	{ "wor", "Speeder Recall" },
+	{ "macro", "Macros: one key for everything" },
+	{ "macros", "Macros: one key for everything" },
+	{ "@", "Macros: one key for everything" },
+	{ "@@", "Notes on items" },
+	{ "@@@", "Notes on items" },
+	{ "target", "Targets and directions" },
+	{ "targets", "Targets and directions" },
+	{ "direction", "Targets and directions" },
+	{ "directions", "Targets and directions" },
+	{ "option", "Options" },
+	{ "client options", "Options" },
+	{ "color", "Colors, fonts, windows and sound" },
+	{ "colors", "Colors, fonts, windows and sound" },
+	{ "colour", "Colors, fonts, windows and sound" },
+	{ "colours", "Colors, fonts, windows and sound" },
+	{ "font", "Colors, fonts, windows and sound" },
+	{ "fonts", "Colors, fonts, windows and sound" },
+	{ "window", "Colors, fonts, windows and sound" },
+	{ "windows", "Colors, fonts, windows and sound" },
+	{ "sound", "Colors, fonts, windows and sound" },
+	{ "sounds", "Colors, fonts, windows and sound" },
+	{ "music", "Colors, fonts, windows and sound" },
+	{ "screen", "What the screen tells you" },
+	{ "ui", "What the screen tells you" },
+	{ "gui", "What the screen tells you" },
+	{ "user interface", "What the screen tells you" },
+	{ "slang", "Words that players use" },
+	{ "word", "Words that players use" },
+	{ "words", "Words that players use" },
+	{ "abbreviations", "Words that players use" },
+	{ "start", "Starting from a terminal" },
+	{ "terminal", "Starting from a terminal" },
+	{ "command line", "Starting from a terminal" },
+	{ "command-line", "Starting from a terminal" },
+	{ "prob", "When something does not work" },
+	{ "problem", "When something does not work" },
+	{ "problems", "When something does not work" },
+	{ "trouble", "When something does not work" },
+	{ "troubleshooting", "When something does not work" },
+	{ "lag", "When something does not work" },
+	{ "error", "When something does not work" },
+	{ "tips", "Tips that keep you alive" },
+	{ "tip", "Tips that keep you alive" },
+	{ "friends", "Playing with friends" },
+	{ "credits", "Where this game comes from" },
+	{ NULL, NULL }
+};
+static cptr find_guide_topic(cptr word) {
+	int i;
+
+	for (i = 0; guide_topic[i][0]; i++)
+		if (!strcasecmp(word, guide_topic[i][0])) return(guide_topic[i][1]);
+	/* or the title itself */
+	for (i = 0; i < guide_chapters; i++)
+		if (!strcasecmp(word, guide_chapter[i])) return(guide_chapter[i]);
+	return(NULL);
+}
+
+/* '(8.3)' for 'The desert' */
+static void find_guide_chapter(char *chapter, cptr title) {
+	int i;
+
+	for (i = 0; i < guide_chapters; i++) {
+		if (strcasecmp(guide_chapter[i], title)) continue;
+		sprintf(chapter, "(%s)", guide_chapter_no[i]);
+		return;
+	}
+}
+
 /* Local Guide invocation -
    search_type: 1 = search, 2 = strict search (all upper-case), 3 = chapter search, 4 = line number,
                 0 = no pre-defined search, we're browsing it normally. */
@@ -2495,32 +2982,18 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 	}
 #endif
 
+	/* A word that has a chapter of its own */
+	if ((init_search_type == 2 || init_search_type == 3) && init_search_string && find_guide_topic(init_search_string)) {
+		init_search_type = 3;
+		/* the search for chapters below wants a letter at the start */
+		if (!isalpha(init_search_string[0])) init_search_string = (char*)find_guide_topic(init_search_string);
+	}
 	/* Hack: Translate specific searches from all-uppercase to chapter: */
-	if ((init_search_type == 2 || init_search_type == 3) && init_search_string) {
+	else if ((init_search_type == 2 || init_search_type == 3) && init_search_string) {
 		strcpy(buf, init_search_string);
 
-		/* 'Troubleshooting' section, directly access it */
-		if (!strncasecmp(buf, "prob", 4) || !strncasecmp(buf, "prb", 3)) {
-			char *x = buf;
-			int p;
-
-			while (*x && !((*x < 'a' || *x > 'z') && (*x < 'A' || *x > 'Z'))) x++;
-			p = atoi(x);
-			*x = 0;
-
-			if (my_strcasestr("problem", buf) || my_strcasestr("prblem", buf)) {
-				if (!p) {
-					init_search_type = 3;
-					strcpy(init_search_string, "Troubleshooting");
-				} else {
-					init_search_type = 2;
-					strcpy(init_search_string, "PROBLEM ");
-					strcat(init_search_string, format("%d", p));
-				}
-			}
-		}
 		/* Guild setting[s]/config/cfg/opt[s]/options -> /guild_cfg */
-		else if ((my_strcasestr(buf, "setting") || my_strcasestr(buf, "config") || my_strcasestr(buf, "cfg") || my_strcasestr(buf, "opt")) && my_strcasestr(buf, "guild")) {
+		if ((my_strcasestr(buf, "setting") || my_strcasestr(buf, "config") || my_strcasestr(buf, "cfg") || my_strcasestr(buf, "opt")) && my_strcasestr(buf, "guild")) {
 			init_search_type = 2;
 			strcpy(init_search_string, "/GUILD_CFG");
 		}
@@ -2529,43 +3002,6 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 		    !strcasecmp("undo", buf) || !strcasecmp("reset", buf) || !strcasecmp(buf, "respec") || !strcasecmp(buf, "respecc") || !strcasecmp(buf, "reskill") || !strcasecmp(buf, "reskil")) {
 			init_search_type = 2;
 			strcpy(init_search_string, "/UNDOSKILLS");
-		}
-		/* Timeout/delet(e|ion)/eras(e|ure) -> character/account timeout */
-		else if (my_strcasestr(buf, "timeout") || my_strcasestr(buf, "time out") ||
-		    ((my_strcasestr(buf, "delet") || my_strcasestr(buf, "eras")) && (my_strcasestr(buf, "char") || my_strcasestr(buf, "acc")))) {
-			init_search_type = 3;
-			strcpy(init_search_string, "timeout");
-		}
-		/* 'form[s]' becomes "Druid Forms" chapter if we're a druid */
-		else if (((!strcasecmp(buf, "form") || !strcasecmp(buf, "forms")) && p_ptr->pclass == CLASS_DRUID)||
-		    (my_strcasestr(buf, "form") && my_strcasestr(buf, "druid"))) {
-			init_search_type = 3;
-			strcpy(init_search_string, "Beast forms");
-		}
-		/* race / class stats tables */
-		else if (my_strcasestr(buf, "race") && my_strcasestr(buf, "tab")) {
-			init_search_type = 2;
-			strcpy(init_search_string, "Race        STR");
-		}
-		else if (my_strcasestr(buf, "clas") && my_strcasestr(buf, "tab")) {
-			init_search_type = 2;
-			strcpy(init_search_string, "Class         STR");
-		}
-		/* Cloned from chapter search shortcuts */
-		else if ((my_strcasestr(buf, "race") || my_strcasestr(buf, "racial"))
-		    && (my_strcasestr(buf, "bonus") || my_strcasestr(buf, "boni") || my_strcasestr(buf, "malus") || my_strcasestr(buf, "mali") || my_strcasestr(buf, "tab"))) {//(table)
-			init_search_type = 2;
-			strcpy(init_search_string, "Race        STR");
-		}
-		/* Since there is nothing significant starting on 'table', actually accept this shortcut too */
-		else if (init_search_type == 3 && my_strcasestr("table", buf) && strlen(buf) >= 3) {
-			init_search_type = 2;
-			strcpy(init_search_string, "Race        STR");
-		}
-		else if (my_strcasestr(buf, "class")
-		    && (my_strcasestr(buf, "bonus") || my_strcasestr(buf, "boni") || my_strcasestr(buf, "malus") || my_strcasestr(buf, "mali") || my_strcasestr(buf, "tab"))) {//(table)
-			init_search_type = 2;
-			strcpy(init_search_string, "Class         STR");
 		}
 		/* Also allow directly jumping to any attribute */
 		else if (!strcmp(buf, "STR")) {
@@ -2587,90 +3023,12 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 			init_search_type = 2;
 			strcpy(init_search_string,  "Charisma (CHR)");
 		}
-		else if (my_strcasestr(buf, "auto") && my_strcasestr(buf, "reincar")) strcpy(init_search_string, "reincarnation");
-		else if (!strcasecmp(buf, "go")) strcpy(init_search_string, "Go challenge");
-		/* Pft, inconsistency - basically, data uses 'color' while text uses 'colour'.. */
-		else if (init_search_type == 3 && !strcasecmp("color", init_search_string)) strcpy(init_search_string, "colour");
-		/* "(7.9) Parties, Iron Teams, Guilds" */
-		else if (!strcasecmp(buf, "team") || !strcasecmp(buf, "iron team") || !strcasecmp(buf, "ironteam")) strcpy(init_search_string, "teams");
-		else if (!strcasecmp(buf, "guild")) strcpy(init_search_string, "guilds");
-		else if (!strcasecmp(buf, "party")) strcpy(init_search_string, "parties");
-		else if (my_strcasestr(buf, "magical") && my_strcasestr(buf, "dev")) strcpy(init_search_string, "gadgets"); //NOT -> magic device (skill name)
-		else if ((my_strcasestr(buf, "die") || my_strcasestr(buf, "dice")) && my_strcasestr(buf, "hp")) strcpy(init_search_string, "hp die");
-		else if (!strcasecmp(buf, "death") || !strcasecmp(buf, "dead")) strcpy(init_search_string, "Death, Med drones"); //chapter (3.11) about when you died
-		else if (!strcasecmp("rescue", buf)) strcpy(init_search_string, "Getting Help");
-		else if (!strcasecmp("mirror", buf)) strcpy(init_search_string, "The Mirror");
-		else if (!strcasecmp("change fate", buf)) strcpy(init_search_string, "The Mirror");
-		else if (my_strcasestr(buf, "shop") && my_strcasestr(buf, "serv")) strcpy(init_search_string, "services");
-		else if (!strcasecmp(buf, "stor") || !strcasecmp(buf, "store") || !strcasecmp(buf, "stores")) strcpy(init_search_string, "Shops");
-		else if (my_strcasestr(buf, "shop") && my_strcasestr(buf, "player")) strcpy(init_search_string, "Player stores");
-		else if (my_strcasestr(buf, "store") && my_strcasestr(buf, "player")) strcpy(init_search_string, "Player stores");
-		else if (!strcasecmp("rw", buf)) strcpy(init_search_string, "Nazgul");
-		else if (!strcasecmp(buf, "win") || !strcasecmp(buf, "winning") || !strcasecmp(buf, "winner")|| !strcasecmp(buf, "winners")) strcpy(init_search_string, "goal");
-		else if (!strcasecmp(buf, "king") || !strcasecmp(buf, "queen") || !strcasecmp(buf, "emperor")|| !strcasecmp(buf, "empress") ||
-		    !strcasecmp(buf, "kings") || !strcasecmp(buf, "queens") || !strcasecmp(buf, "emperors")|| !strcasecmp(buf, "empresses"))
-			strcpy(init_search_string, "goal");
-		else if (!strcasecmp("OoD", buf)) strcpy(init_search_string, "OOD  "); //uh hacky: avoid overlap with OOD_xx flag
-		else if ((cp = my_strcasestr(buf, "town")) && (cp2 = my_strcasestr(buf, "dun")) && cp < cp2) strcpy(init_search_string, "town dungeons");
-		else if ((cp = my_strcasestr(buf, "town")) && (cp2 = my_strcasestr(buf, "dun")) && cp > cp2) strcpy(init_search_string, "Descent");// dungeon towns
-		else if (my_strcasestr(buf, "dun") && my_strcasestr(buf, "list")) strcpy(init_search_string, "Dungeon"); //which in turn gets expanded to "Dungeon         " sth. instead of chapter "Dungeons"
-		else if (my_strcasestr(buf, "death") && my_strcasestr(buf, "msg")) strcpy(init_search_string, "death messages");
-		else if (!strcasecmp("speed", buf)) strcpy(init_search_string, "time"); //for now redirect 'speed' to chapter about in-game time systems
-		else if (!strcasecmp("city", buf)) strcpy(init_search_string, "town");
-		else if (!strcasecmp("cities", buf)) strcpy(init_search_string, "towns");
-		else if (!strcasecmp("dual wield", buf) || !strcasecmp("dual wielding", buf) || !strcasecmp("dual-wielding", buf)) strcpy(init_search_string, "dual-wield");
-		else if (!strcasecmp("spell power", buf) || !strcasecmp("spell pow", buf)) strcpy(init_search_string, "spell-power");
-		else if (!strcasecmp("crit", buf) || !strcasecmp("crits", buf) || !strcasecmp("critical", buf) ||
-		    (my_strcasestr(buf, "crit") && (my_strcasestr(buf, "hit") || my_strcasestr(buf, "strike") || my_strcasestr(buf, "mon")))) {
-			if (my_strcasestr(buf, "mon")) strcpy(init_search_string, "Critical hits by monsters"); //monster crits
-			else strcpy(init_search_string, "critical-strike"); //player crits
-		}
-		else if (my_strcasestr(buf, "tech")) {
-			int old = init_search_type;
-
-			init_search_type = 2;
-			 if (my_strcasestr(buf, "lev")) strcpy(init_search_string, "Technique levels");
-			 else if (my_strcasestr(buf, "fight") || my_strcasestr(buf, "melee")) strcpy(init_search_string, "Fighting techniques");
-			 else if (my_strcasestr(buf, "shoot") || my_strcasestr(buf, "range") || my_strcasestr(buf, "firing")) strcpy(init_search_string, "Shooting techniques");
-			 else if (my_strcasestr(buf, "rogue")) strcpy(init_search_string, "Smuggler-specific fighting techniques");
-			 else if (my_strcasestr(buf, "other")) strcpy(init_search_string, "Other fighting techniques");
-			 else init_search_type = old;
-		}
-		else if (!strcasecmp("encumbrance", buf)) strcpy(init_search_string, "encumberment");
-		else if (my_strcasestr(buf, "auto") && my_strcasestr(buf, "des") && !my_strcasestr(buf, "auto_des")) strcpy(init_search_string, "auto-destr"); //auto-destroy
-		else if (my_strcasestr(buf, "auto") && my_strcasestr(buf, "pick") && !my_strcasestr(buf, "auto_pick")) strcpy(init_search_string, "auto-pick"); //auto-pickup
-		else if (my_strcasestr(buf, "auto") && my_strcasestr(buf, "ins") && !my_strcasestr(buf, "auto_ins")) strcpy(init_search_string, "auto-inscri"); //auto-inscription
-		else if (my_strcasestr(buf, "forc") && my_strcasestr(buf, "stack")) strcpy(init_search_string, "force-stack");
-		else if (!strcasecmp("keys", buf) || (my_strcasestr(buf, "key") && (my_strcasestr(buf, "set")))) strcpy(init_search_string, "key");
-		else if (!strcasecmp("command", buf) || !strcasecmp("commands", buf)) strcpy(init_search_string, "Slash commands");
-		else if (!strcasecmp("macro", buf) || !strcasecmp("macros", buf)) strcpy(init_search_string, "basic macros"); //3.6
-		else if (!strcasecmp("UI", buf) || !strcasecmp("GUI", buf)) strcpy(init_search_string, "user interface");
 		else if (!strcasecmp("fight", buf) || !strcasecmp("fighting", buf)) { //note: just search for 'melee' for chapter about melee combat/weapons
 			init_search_type = 2;
 			strcpy(init_search_string, "FIGHTING");
-		} else if (!strcasecmp("shoot", buf) || !strcasecmp("shooting", buf)) strcpy(init_search_string, "Ranged");
-		else if (!strcasecmp(buf, "bl")) strcpy(init_search_string, "blacklist");
-		else if (!strcasecmp(buf, "!")) strcpy(init_search_string, "! inscription");
-		else if (!strcasecmp(buf, "@")) strcpy(init_search_string, "macro");
-		else if (!strcasecmp(buf, "slays") || !strcasecmp(buf, "brands") || !strcasecmp(buf, "brand")) strcpy(init_search_string, "slay"); //will actually invoke "Slaying vs brands"
-		else if ((my_strcasestr(buf, "wield") && my_strcasestr(buf, "book")) || (my_strcasestr(buf, "quirk") && my_strcasestr(buf, "book"))
-		    || (my_strcasestr(buf, "wield") && my_strcasestr(buf, "spell")) || (my_strcasestr(buf, "quirk") && my_strcasestr(buf, "spell")))
-			strcpy(init_search_string, "Wielding a holocron");
-		else if ((my_strcasestr(buf, "wield") && my_strcasestr(buf, "dev")) || (my_strcasestr(buf, "quirk") && my_strcasestr(buf, "dev")))
-			strcpy(init_search_string, "Wielding a gadget");
-		else if (my_strcasestr(buf, "wield") && my_strcasestr(buf, "quirk")) strcpy(init_search_string, "Quirk: Wield");
-		else if (!strcasecmp("autostow", buf)) strcpy(init_search_string, "auto-stow");
-		else if (!strcasecmp("stow", buf)) strcpy(init_search_string, " stow");//'hack': prevent matching 'auto-stow', which comes first in text -_-
-		else if (!strcasecmp("fill", buf)
-		    || (my_strcasestr(buf, "fill") && my_strcasestr(buf, "foun")) || (my_strcasestr(buf, "fill") && my_strcasestr(buf, "bott")))
-			strcpy(init_search_string, "/fill");
-		else if (!strcasecmp("tea", buf)) strcpy(init_search_string, "Herbal Tea"); //prevent 'Stealth' skill result
-		else if (!strcasecmp("esp", buf)) {
+		} else if (!strcasecmp("esp", buf)) {
 			strcpy(init_search_string, "ESP");
 			init_search_type = 2;
-		} else if (my_strcasestr(buf, "modu")) {
-			init_search_type = 2;
-			strcpy(init_search_string, "Adventure modules");
 		}
 
 		/* clean up */
@@ -3538,102 +3896,14 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 
 			/* abuse chapter searching for extra functionality: search for chapter about a specific main term? */
 			if (isalpha(buf[0])) {
-				int find;
-				char tmpbuf[MAX_CHARS], temp_priority[MAX_CHARS] = { 0 }, *s;
+				char tmpbuf[MAX_CHARS], temp_priority[MAX_CHARS] = { 0 };
 
 				chapter[0] = 0;
 
-				/* 'Troubleshooting' section, directly access it */
-				if (!strncasecmp(buf, "prob", 4) || !strncasecmp(buf, "prb", 3)) {
-					char *x = tmpbuf;
-					int p;
-
-					strcpy(tmpbuf, buf);
-					while (*x && !((*x < 'a' || *x > 'z') && (*x < 'A' || *x > 'Z'))) x++;
-					p = atoi(x);
-					*x = 0;
-
-					if (my_strcasestr("problem", tmpbuf) || my_strcasestr("prblem", tmpbuf)) {
-						if (!p) strcpy(buf, "Troubleshooting");
-						else {
-							strcpy(buf, "PROBLEM ");
-							strcat(buf, format("%d", p));
-							fallback = TRUE;
-							fallback_uppercase = 4;
-							continue;
-						}
-					}
-
-					/* clean up */
-					tmpbuf[0] = 0;
-				}
-
 				/* Shortcuts for the StarNET guide: what people type -> chapter title */
-				{
-					static const char *shortcut[][2] = {
-						{ "about", "The story" },
-						{ "ac", "Items" },
-						{ "win", "How to win" },
-						{ "crime lord", "How to win" },
-						{ "crime lords", "How to win" },
-						{ "jabba", "Jabba's Palace and the people in it" },
-						{ "palace", "Jabba's Palace and the people in it" },
-						{ "boss", "Jabba's Palace and the people in it" },
-						{ "lieutenant", "Jabba's Palace and the people in it" },
-						{ "henchmen", "Jabba's Palace and the people in it" },
-						{ "fett", "Jabba's Palace and the people in it" },
-						{ "planet", "The other worlds" },
-						{ "planets", "The other worlds" },
-						{ "worlds", "The other worlds" },
-						{ "job", "Coruscant: twelve jobs" },
-						{ "jobs", "Coruscant: twelve jobs" },
-						{ "gang", "Coruscant: the gang war" },
-						{ "gangs", "Coruscant: the gang war" },
-						{ "criminals", "Coruscant: the twelve criminals" },
-						{ "pit", "Coruscant: the Pit" },
-						{ "relics", "Coruscant: the eight relics" },
-						{ "police", "Coruscant: police, workshops, casino, flats" },
-						{ "wanted", "Coruscant: police, workshops, casino, flats" },
-						{ "taxi", "Coruscant: police, workshops, casino, flats" },
-						{ "hunt", "Hunts" },
-						{ "mount", "Flying, walking and riding" },
-						{ "mounts", "Flying, walking and riding" },
-						{ "race", "Species" },
-						{ "races", "Species" },
-						{ "class", "Classes" },
-						{ "skill", "Skills" },
-						{ "force", "The Force" },
-						{ "powers", "The Force" },
-						{ "gun", "Blasters" },
-						{ "guns", "Blasters" },
-						{ "ammo", "Power packs" },
-						{ "pack", "Power packs" },
-						{ "crafting", "Making power packs" },
-						{ "craft", "Making power packs" },
-						{ "charge", "Demolition charges" },
-						{ "charges", "Demolition charges" },
-						{ "town", "Towns" },
-						{ "dungeon", "Dungeons" },
-						{ "shop", "Towns" },
-						{ "shops", "Towns" },
-						{ "death", "Losing" },
-						{ "lives", "Losing" },
-						{ "key", "The most important keys" },
-						{ "keys", "The most important keys" },
-						{ "commands", "The most important keys" },
-						{ "tips", "Tips that keep you alive" },
-						{ "master", "Jedi Masters and Sith Masters" },
-						{ "party", "Playing with friends" },
-						{ "friends", "Playing with friends" },
-						{ "credits", "Where this game comes from" },
-						{ NULL, NULL }
-					};
-
-					for (i = 0; shortcut[i][0]; i++) {
-						if (strcasecmp(buf, shortcut[i][0])) continue;
-						strcpy(buf, shortcut[i][1]);
-						break;
-					}
+				if (find_guide_topic(buf) && strcasecmp(find_guide_topic(buf), buf)) {
+					find_guide_chapter(chapter, find_guide_topic(buf));
+					if (chapter[0]) continue;
 				}
 
 				/* -- Lua-defined chapters -- */
@@ -3797,10 +4067,6 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 				} /* <temp_priority[] overrode these.> */
 
 				/* Additions -- can override temp_priority[] (guide chapter prefix match) again. */
-				if (my_strcasestr(buf, "Line") && !(my_strcasestr(buf, "command") || my_strcasestr(buf, "cmd") || my_strcasestr(buf, "oline"))) { //draconian lineages, not holiness/commandline
-					strcpy(chapter, "    Lineage");
-					continue;
-				}
 				if (my_strcasestr(buf, "Line") && (my_strcasestr(buf, "command") || my_strcasestr(buf, "cmd"))) { //not holiness/lineage
 #ifdef WINDOWS
 					strcpy(buf, "WINDOWS COMMAND-LINE OPTIONS");
@@ -3811,39 +4077,29 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 					fallback_uppercase = 4;
 					continue;
 				}
-				if (!strcasecmp(buf, "option") || !strcasecmp(buf, "options")) strcpy(buf, "Client options");
 				if (my_strcasestr(buf, "Depth")) { //min depth for exp in relation to char lv
-					strcpy(chapter, "    Character level");
-					continue;
+					find_guide_chapter(chapter, "Experience");
+					if (chapter[0]) continue;
 				}
 				if (my_strcasestr(buf, "Dun") && (my_strcasestr(buf, "typ") || my_strcasestr(buf, "Col"))) { //dungeon types/colours, same as staircases below
-					strcpy(chapter, "Dungeon types");
-					continue;
+					find_guide_chapter(chapter, "Kinds of dungeons");
+					if (chapter[0]) continue;
 				}
 				if (my_strcasestr(buf, "Stair") && !my_strcasestr(buf, "goi")) { //staircase types, same as 'Dungeon types'
-					strcpy(chapter, "Dungeon types");
-					continue;
+					find_guide_chapter(chapter, "Kinds of dungeons");
+					if (chapter[0]) continue;
 				}
 				if (my_strcasestr(buf, "Boss")) { //dungeon bosses
-					strcpy(chapter, "Dungeon, sorted by depth");
-					continue;
+					find_guide_chapter(chapter, "Dungeons");
+					if (chapter[0]) continue;
 				} else if (my_strcasestr("Dungeons", buf) && strlen(buf) >= 3) { //dungeons
-					strcpy(chapter, "Dungeon                 ");
-					continue;
-				}
-				if (!strcasecmp(buf, "goi")) { //staircase types, same as 'Dungeon types'
-					strcpy(buf, "GOI ");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					continue;
+					find_guide_chapter(chapter, "Dungeons");
+					if (chapter[0]) continue;
 				}
 				if (my_strcasestr(buf, "pow") && my_strcasestr(buf, "ins")) {
-					strcpy(buf, "ITEM POWER INSCRIPTION");
-					fallback = TRUE;
-					fallback_uppercase = 4;
-					continue;
+					find_guide_chapter(chapter, "Notes on items");
+					if (chapter[0]) continue;
 				}
-
 
 				/* Handle temp_priority[] at this point: */
 				if (temp_priority[0]) {
@@ -3882,12 +4138,8 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 
 			/* Search terms that don' start on alphanum char, but are not chapter numbers either: */
 
-			/* 'Item power inscription' */
 			if (!strcmp(buf, "@@") || !strcmp(buf, "@@@")) {
-				strcpy(buf, "ITEM POWER INSCRIPTION");
-				fallback = TRUE;
-				fallback_uppercase = 4;
-				line = 0; /* (just clean, not required) */
+				find_guide_chapter(chapter, "Notes on items");
 				continue;
 			}
 

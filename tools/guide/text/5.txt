@@ -1,0 +1,34 @@
+// Chapter 5: energy. How the Force is learned is written by the other script.
+
+## Energy and failure
+
+Energy (MP on the screen) is what powers cost. It comes back by itself, faster while you rest and
+faster with items that give quick energy. How much you have depends on your class, your
+level, the skill The Force, and an attribute, see [[Classes: the numbers]]. Items that
+give more energy add 10% for each point.
+
+# THINGS THAT TAKE ENERGY AWAY
+
+* Armour that is too heavy, see [[Weight]].
+* Gloves, for those who really use the Force, unless the gloves give free movement,
+  dexterity or energy.
+* Items that drain energy, and enemies who can do it from close by or from afar.
+* Force Resistance, yours or that of somebody else near you.
+
+The first three show a small sign in the line at the bottom of the screen.
+
+# WHY A POWER FAILS
+
+The list of powers shows how likely a power is to fail. A higher skill and a higher
+attribute make it better. At some point only the attribute still helps. 0% means that it
+always works, but not when something is wrong with you:
+
+| Stunned | fails 15% more often, 25% when it is bad. When you are knocked out you can do nothing.
+| Confused | most powers do not work.
+| Blind | most powers do not work.
+| Force Resistance | someone near you, or your own Cortosis Blade, can stop it.
+
+# DAMAGE OVER TIME
+
+Some powers and charges go on for a while after you have used them, like clouds and
+burning ground. Use them first, then throw in the direct ones. Both count.

@@ -1,0 +1,112 @@
+// Chapter 1: winning, dying and coming back.
+
+## What happens when you die
+
+Death costs you things, but it is seldom the end.
+
+* You float as a med drone over the place where you died. A drone flies through walls,
+  sees the invisible, cannot be poisoned or go mad, and cannot pick anything up.
+* Up to four things from your backpack are lost, and sometimes one thing that you wore.
+  Everything else lies on the floor below you.
+* Coming back costs 35% of your experience, so you lose a few levels. You keep your
+  skill points, but skills above your new level do not count fully until you are back.
+* Under level 3 nobody drops things, so you do not have to look for yours.
+
+# GETTING YOUR THINGS BACK
+
+The game forgets a dungeon floor when nobody is on it. So the floor where you died is
+kept for you: two minutes for each of your levels, from level 9 on. When somebody else
+is on it, it stays as long as he does. Things in the desert stay for a day.
+
+That is why it matters who goes where. As a drone, stay on the floor and call for help
+with ':' if other people are online. A friend can bring your things to town, or read a
+datachip of Life right next to you. If you are alone and strong enough to come back
+down in time, fly up, visit the clinic, and hurry. If the floor was deep and you were
+weak, let it go. Going back into the same trouble without armour is how people die
+twice.
+
+# WAYS TO COME BACK
+
+| Med clinic | fly into the 4 of any town. Costs experience, no credits.
+| Datachip of Life | read by another player who stands right next to you. Not in vaults and not over water. It is also the only way to stay where your things are.
+| Jedi Healing | the power Revive Ally does the same. It costs 41% of your experience at first and 30% if the Jedi is good at it.
+| Instant revival | only for Everlasting characters, see below.
+
+A drone goes up and down with < and >, also where there are no stairs. If enemies that
+can hit a drone are around, do not wait. A drone that is killed is gone for good.
+
+# INSTANT REVIVAL
+
+An Everlasting character can switch this on in a med clinic (Instant revival). Then you
+stand in the clinic right after dying, with everything you carried. It costs half of
+your experience. It also costs credits: the level of the floor x itself x 10, plus 10.
+On level 30 that is 9,010. The credits can be in your purse or in the bank.
+
+# DEATHS THAT COUNT DOUBLE
+
+* Losing your mind is final, for everybody, even for Everlasting characters. See
+  [[Losing your mind]].
+* If you die on Jabba's floor, it is final for everybody, Everlasting characters
+  included. That stays so even after he has left.
+* When a normal character has no lives left, the character is gone, and so are his
+  houses with everything in them. Give things to a friend in time.
+* A Crime Lord who dies loses the title.
+
+## Jabba, Fett and the henchmen: the rules
+
+# THE HENCHMEN
+
+* An ordinary weapon does nothing to them, and it falls apart when it hits. You need a
+  weapon that is good against villains or against droids (see [[Brands and special
+  damage]]). Legendary weapons last: only one hit in a thousand breaks them.
+* The damage from your cuffs, gloves, strength and skills still counts, even when the
+  weapon itself does nothing.
+* Unarmed Combat works, but you need something with you that is good against villains or
+  droids.
+* Shooting and the Force work as always. Put the note @Ox on your weapon, so that you do
+  not hit a henchman by accident with something that you like.
+* Their touch can give you the [[Wasting sickness]]. Have a Kolto Leaf at home.
+* Each of them leaves a Cuff of Power, see [[Sabotaged items]].
+
+# BOBA FETT
+
+He has to die by your own hand: the last hit counts. If several of you still need him,
+you have to meet him several times. If you have not beaten him, you cannot stay on
+Jabba's floor.
+
+# JABBA
+
+* You need level 40 to become Crime Lord.
+* If you are in a party and all of you are on the floor when Jabba falls, all of you get
+  the title. For him it does not matter how far your levels are apart.
+* He gets stronger for every player who comes to his floor. He leaves more behind, too.
+* He calls strong bosses for help. Those who are dead already cannot come. So beat as
+  many bosses as you can before you go.
+* On his floor every vault is a place where you cannot jump out.
+* Dying there is final.
+* A Crime Lord cannot stay on his floor. If you lost the title, you can go again: with a
+  friend who still needs the win, or by paying The Fence, see [[Stores and what they do]].
+* He leaves his hammer and his crown. Never put on the crown without the title: it kills
+  you.
+
+# AFTER YOU HAVE WON
+
+* Your name is violet, and you can wear and wield things that say 'Only for Crime
+  Lords'.
+* You can go over level 50. Before the win, 50 is the end.
+* Legendary items that you already carry run out twice as fast.
+* You share experience with other Crime Lords up to 11 levels away, and with nobody
+  else. From level 80 on the distance does not matter.
+* You learn the best version of each stance, if your class has stances.
+* If you die, you lose the title. You can win it back, see The Fence in
+  [[Stores and what they do]].
+
+## High scores
+
+The list of high scores is on the # key. It counts your experience and what your
+species and class cost. One-life characters get more, Hellish ones most of all.
+Everlasting characters see where they would be, but they do not get in.
+
+Press C and then f to write everything about your character into a file. The game does
+that by itself when you die and when you win. The files are in your 'lib/user' folder.
+CTRL+T saves a picture of the screen.

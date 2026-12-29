@@ -1,0 +1,564 @@
+// Chapter 7: items.
+
+## Owner, level and price
+
+You see a Vibrosword {?} on the ground. The question mark means that nobody has looked at
+it closely. You pick it up, and it becomes {+,?}: the + says that you are the owner.
+After you analyzed it, it may say {+,6}.
+
+* The owner can always use an item, whatever its level is.
+* Another player needs that level. As soon as he picks it up with enough level, he
+  becomes the owner, and you may not be able to use it any more.
+* A 0 means that nobody but the owner can ever use it. Things that you make yourself, and
+  things that you get at the start, are like that. So are some stolen things.
+* So if you die, it is better that a friend revives you next to your things than that he
+  carries them home for you.
+* If you raise the bonus of an item, its level becomes at least as high as the bonus.
+
+# CREDITS
+
+You find them, you get them for things that you sell, and you can start with some if you
+do not use all points for attributes. Credits on the ground belong to whoever takes them.
+$ drops some. A bank in the Merchants' Guild keeps them safe and sends them to others.
+When you die, a part of what is in your purse can be lost, so bring big sums to the bank.
+
+## Bags
+
+A bag holds many things of one kind and needs only one place in your backpack. You can
+have one of each. Look into it with b, put things in with s, and new things go in by
+themselves.
+
+| Food Bag | food
+| Stim Belt | stims
+| Chemistry Satchel | chemicals
+| Trap Kit Bag | trap kits
+| Antistatic Wrapping | field generators, modules and everything that you do not have to aim. You need 10 in Gadgets or Traps.
+| Crate, strongbox | an empty crate that you have opened holds anything. Small ones hold less.
+
+You can sell straight out of a bag in a store. The General Store has bags for trap kits
+and food, the pharmacy the satchel and the belt, the Gadget Shop the wrapping.
+
+## Unknown items
+
+An item can be plain, or have a bonus, or have special abilities with a name (like 'of
+Accuracy' or 'Acidic', sometimes both), or it can be legendary.
+
+# FEELINGS
+
+If you carry something for a while, you get a feeling about it. If you wear it, sooner.
+The feeling is written behind it:
+
+| average | nothing special
+| good | it has a bonus
+| excellent | it has special abilities
+| special | legendary
+| cursed | sabotaged
+| terrible | legendary, but sabotaged. Can still be strong
+| bad | a stim, chip or fruit that hurts. Throw it
+| worthless | not worth anything
+
+At first you only feel 'good' and 'cursed'. With 10 points in the right skill you feel
+all of it:
+
+| Combat | weapons, armour, discs, digging tools. From 30 on blasters and packs as well. From 40 on you notice sabotage on everything
+| Marksmanship | blasters and packs
+| Gadgets, The Force | gadgets, cuffs, pendants, stims, datachips
+| Traps | trap kits and packs
+| Health | food
+
+Things with special abilities show {+,?} until you analyze them. Lamps and shields without
+any show their level right away. So if a lamp has a question mark, take it!
+
+# ANALYSIS AND *ANALYSIS*
+
+* Analysis tells you what it is: the name, the bonus, how many charges.
+* *Analysis* tells you every ability. Many things have abilities that differ from one to
+  the next. If I says 'It may have hidden powers', it is worth it.
+* If you use an unknown stim, chip or gadget and something happens, you know that kind
+  from then on. You even get a little experience.
+* What a kind of stim looks like is something that you know for yourself. Your friends
+  have to find it out, too.
+* Some attacks make you forget what your items are. You do not forget the kinds.
+
+## What stores pay
+
+* Not analyzed: the price of a plain one. A bad feeling: nobody wants it.
+* Analyzed: for all that everybody can see.
+* *Analyzed*: for the hidden abilities as well. That can be a lot more.
+* Legendary items with random powers: 10,000 to 15,000 as long as you do not *analyze* them.
+  Always do it before you sell.
+* Known legendary items: always the same price. The closer they are to running out, the
+  less.
+* Sabotaged things: nothing. Break the sabotage first, then many are worth good money.
+
+Charisma helps, and so does a storekeeper who likes your species.
+
+## What the abilities of items mean
+
+- Soft landing | You float into pits and trap doors without harm, and nothing in your
+  backpack breaks. No slipping on ice. Less damage from gravity.
+- Hovering | Soft landing, and you cross water, lava pits, rubble, trees.
+- Free movement | Nothing can hold you. Glue slows you for a shorter time.
+- Holds your experience | Often nothing is drained, or less.
+- Keeps strength (and so on) | That attribute is not drained. Stasis can still do it
+  sometimes.
+- Extra shots, higher multiplier | For blasters. A trap kit with extra shots fires that
+  many more.
+- More health, more energy | 10% for each point. No more than 30% health altogether.
+- Luck | Enemies drop good things more often, and you dig up better things. More of it
+  helps less and less, 40 is the most. It does nothing for crates and for datachips of
+  Supply Drop.
+- Quick healing, quick energy | Twice as fast. A second one does not help.
+- Reflects shots | See [[Shield fields and burning armour]].
+- Extra attacks | More blows. It works only with real training in Unarmed Combat or with
+  a weapon.
+- Critical hits | See [[Critical hits]].
+- Very sharp | Cuts deep now and then.
+- Drains life | See [[Life-draining weapons]].
+- Strange effects | Half of the hits do something: mostly draining life or confusing,
+  rarely an earthquake, moving, changing or even doubling the enemy.
+- Shakes the ground | The harder you hit, the more often. See [[When the ground shakes]].
+- Well-tuned | It is hard to sabotage. Droids and Sith Masters do not like it.
+- Senses ... | You feel creatures of that kind through walls, if they have a mind.
+- Wakes everybody up | Everybody within 50 squares notices you.
+- Moves you at random | Now and then you are somewhere else.
+- Drains health, energy, experience | See [[What can be drained]].
+- Force resistance | Your saving throw is 95%, but you cannot use powers or gadgets.
+- Returns when thrown | It comes back to your hand.
+- Easy to use, recharges twice as fast | For gadgets.
+- Only for Crime Lords | Kill Jabba first.
+
+# DO THEY ADD UP?
+
+Numbers add up: +2 strength and +1 strength are +3. Speed, luck, extra attacks, stealth
+and light, too. A thing that you have or do not have, like a resistance or quick healing,
+counts only once. Things that drain you do add up.
+
+Similar legendary items like each other: two that carry the same name give you luck, +3
+for two, +6 for three, +10 for four, +15 for five, and so on.
+
+## Improved weapons
+
+Names in front of a weapon or behind it tell what it can do. A + is a bonus, a - is a
+malus. 'Perhaps' means: some have it, some do not. Fire, water and so on do no harm to
+most of them. Many of these exist for throwing discs, too.
+
+{{egos:melee}}
+
+## Improved blasters, packs and trap kits
+
+{{egos:blaster,pack,kit}}
+
+## Improved armour
+
+{{egos:armour}}
+
+## Improved lamps, gadgets, tools and jewelry
+
+{{egos:light,gadget,digger,jewelry,tool,other}}
+
+## Weapons and armour with something special
+
+These have abilities even when they are plain.
+
+{{special_gear}}
+
+The suits for commandos and specialists of all kinds (Shock Trooper Armour and so on) can
+also be activated with A. Then they do once what they protect you from. The Elite Commando
+Armour has two immunities that differ from one to the next.
+
+A Cortosis Blade stops powers around you: 30% minus some for its bonus. It also stops
+yours, and your gadgets.
+
+## Stims
+
+The level says how deep you find them. Bad ones are for throwing.
+
+{{items:71}}
+
+Life-saving order for your belt: Light Bacta at first, then Bacta, later Strong Bacta, and
+Bacta Infusion for the hard fights. All but the first also clear your head, so they help
+against confusion and being stunned.
+
+## Datachips
+
+{{items:70}}
+
+A blind or confused person cannot read. In the dark you cannot read either.
+
+## Emitters, field generators and modules
+
+You aim an emitter (a). A field generator works around you (u). A module recharges by
+itself (z). The damage goes from no skill to 50 points in Gadgets.
+
+# EMITTERS
+
+{{items:65}}
+
+# FIELD GENERATORS
+
+{{items:55}}
+
+# MODULES
+
+{{items:66}}
+
+## Gadgets in detail
+
+* How likely it is to work is shown when you look at it with I. It depends on the item, on
+  your Gadgets ability and on intelligence. Modules are the hardest.
+* Emitters and field generators have charges. Modules, armour and jewelry load up again
+  by themselves. Things that you wear load up only while you wear them.
+* You can wield a gadget like a two-handed weapon (w). Then it works 20% more often, and
+  one time in five it costs your energy instead of a charge.
+* You cannot use gadgets with Force Resistance.
+* A gadget in a trap does not care about your skill.
+
+# RECHARGING
+
+Read a datachip of Recharging, or pay a workshop. The workshop does it much better, and
+only the workshop is good enough for modules.
+
+* It can go wrong. "There is a static discharge": empty. "There is a bright flash of
+  light": broken. Modules never break.
+* Recharge emitters and field generators only when they are completely empty. Each charge
+  that is left makes it riskier. The note !D empties them for you before.
+* A whole pile costs one chip. The risk is the same, but then it is the whole pile.
+* Gadgets 'of Plenty' take twice as much. Low ones are easier.
+* Afterwards you do not know how many charges it has. Analyze it.
+
+## Things you can activate
+
+Some things that you wear can do something when you press A. Afterwards they have to load
+up, and they do that only while you wear them. It works better the more Gadgets ability
+you have: the turns below go from very skilled to unskilled, and the damage goes the other
+way around.
+
+# TROOPER ARMOUR
+
+{{activated:armour}}
+
+# CUFFS, PENDANTS AND IMPROVED ITEMS
+
+{{activated:other}}
+
+Many legendary items can do something too. Look at them with I to read what it is, and how long
+it takes. Droid chips, charges and chemicals are used with A as well: see [[Custom droids]] and
+[[Mixing your own explosives]].
+
+
+## Cuffs and pendants
+
+You wear two cuffs and one pendant. A + is a bonus, a - is a malus. "Cannot be drained"
+means the attributes that it raises.
+
+{{items:45,40}}
+
+## Food
+
+You get hungry all the time, except in towns and while you are away (/afk). When you are
+fast, big, invisible, healing quickly or phased, you are hungry sooner. Slow Metabolism
+saves a quarter. Droids need nothing at all.
+
+* Hungry is nothing to worry about. Weak is: you may faint. In the end you starve.
+* If you eat too much, you are gorged and 10 slower, until you have used it up.
+* Stims of Bacta fill you a little.
+* A datachip of Ration Drop makes you exactly full.
+
+{{items:80}}
+
+Bad fruit is good to throw.
+
+## Tools and other things
+
+- Glow Rod, Fusion Lantern | Light 1 or 2 squares far. They burn out. F puts in fuel, or a
+  second one. Fuel canisters are for the lantern.
+- Everglow Rod, Miner's Headlamp, Kyber Lantern | Never burn out. The headlamp takes away
+  fear, the kyber lantern even shows the invisible.
+- Flint | Refills your lamp just before it goes out, if you have something for it.
+- Climbing Gear | You climb mountains.
+- Lockpick | Helps with locks and traps.
+- Money Belt, Backpack Safety Lock | Keep thieves out.
+- Tarpaulin | Water and acid do not hurt what is in your backpack.
+- Desert Wrapping | Hides what you wear from others. You look awful.
+- Shovels and picks | See [[Digging]].
+- Grinding Tool | Grinds things into wood chips or metal powder, see [[Mixing your own
+  explosives]].
+- Iron spike | Jams a door (CTRL+S).
+- Crate | Search it for traps first (s next to it), disarm (D), then open it (o). Big ones
+  have more things, small ones more credits. Only the level of the crate counts, not
+  where you open it, and not your luck.
+- Bones, skeletons, rubble | For power packs, if you can make them. You do not pick up
+  rubble, you stand next to it.
+- Empty stim case | /fill it at a water tap. /empty pours something out.
+- Kolto Crystal | Trandoshans, and those who are in the disguise of a krayt, can eat it. It
+  does something different every time: speed, rage, heroism, protection, strength.
+  Several in a short time can kill you.
+- Fortune biscuit | It says something wise.
+- Notes and deeds | r reads them. A deed can be handed in at the Governor's Office in
+  Anchorhead.
+- Party Cape, holos, trinkets | Only nice to look at, or for selling.
+- Ale and Spotchka | May make you brave, fast, sick, blind, or see things.
+
+## Digging
+
+T and a direction (SHIFT+T or CTRL and the direction with the second set of keys). You
+have a chance each turn. If it says "You cannot seem to make a dent", stop.
+
+How well you dig depends on the tool (its +number, its weight, its bonus), on strength
+and on the skill.
+
+|= What | How hard
+| cobweb, rubble | easy, also with bare hands
+| bush, dead tree, tree | easy. A lightsaber or a blade helps
+| sand | easy with a shovel
+| dark rock with veins | 400. Bare hands only with 18/60 strength
+| light rock with veins | 800. Bare hands only with 18/100 strength
+| granite | 1,600. You need a good tool, or a lot of strength
+
+* A shovel or pick with +2 gets through everything in the end.
+* Veins with a * have credits or gems in them. The more skill and the deeper, the more.
+* Sometimes there is more in the rock: items, crates, a water tap, stairs, droid parts.
+  Skill helps. That works only when you dig by hand, not with emitters or explosives.
+* If you dig into a hidden door, you find it. Stuck doors you force with B.
+* You can wield a digging tool as a weapon (W). You still dig with it.
+
+## Improving weapons and armour
+
+* Chips of Weapon Calibration (to hit), Weapon Overclocking (damage) and Armour Plating add
+  1 point. The higher it is already, the less often it works. +9 is easy to get, +15 is
+  the end.
+* *Weapon Tuning* and *Armour Tuning* always work, also up to +15, and sometimes add
+  several points.
+* Services in towns make it 5 + a fifth of your level, up to +20 at level 75. For packs +15
+  is the end.
+* A pile is harder. For packs it is twenty times easier than for anything else.
+* Legendary items cannot be improved, and neither can some very good ones.
+* Bonuses below 0 are easier to repair in a store (Repair weapon, Repair armour).
+* A damage bonus on a blaster is multiplied. +5 on a x3 blaster is 15 more for each shot.
+
+## Sabotaged items
+
+Some things are sabotaged. You cannot take them off once you wear them, and they have bad
+sides. "Oops, it feels deadly cold!" is a bad sign.
+
+| lightly | Any Bug Removal breaks it: a datachip, a field generator, a store.
+| heavily | Only *Bug Removal* does it.
+| by itself again | Some sabotage themselves again when you pick them up, put them on or take them off. After you broke it, drop it straight from where you wear it (d, then /).
+| cannot be dropped | You have to break the sabotage first.
+| for ever | There is no way. Jabba's hammer is like that.
+
+Another way: raise a bonus of the item above 0 with chips. Each step may break the
+sabotage, a heavy one too. That is often cheaper. Take the bonus that is closer to 0.
+Stores cannot do it for you.
+
+* "It carries an ancient foul curse": it drains an attribute now and then, also after the
+  sabotage is broken.
+* "It carries an ancient ... curse" that calls things: a single enemy appears now and then,
+  and gives you nothing.
+
+Both sleep while you are in a town.
+
+# THE CUFFS OF POWER
+
+Each of the eight henchmen carries one. They have many strong abilities, but they are
+heavily sabotaged, make you invisible whether you like it or not, and drain your
+experience for good. If you do not want one, use *Bug Removal* and drop it.
+
+## When things break
+
+Fire, cold, acid, lightning and water can break what is in your backpack, and damage what
+you wear.
+
+|= What | Breaks from
+| stims, fuel | cold, falling, shrapnel
+| datachips | fire, acid, water
+| field generators | fire, acid
+| emitters, cuffs | lightning
+| modules | nothing, but lightning empties them
+| holocrons | fire, acid, a few of them water
+| bones, lamps, crates | fire, acid
+| clothes, leather, soft armour | fire, acid
+| metal | acid
+| power packs | acid, some of them fire
+
+* Weak attacks never get into your backpack.
+* A resistance helps a little. Double resistance and immunity save everything.
+* What you wear is never destroyed by it. It loses a point of its bonus, armour down to
+  half of its worth, weapons down to -10.
+* Items that resist something, or are named after it, do not suffer from it. Legendary
+  items never suffer from any of it.
+* Disruptors take away bonuses, also from legendary items sometimes.
+* A fall into a pit breaks stims, unless you land softly. So do rockets, if you do not
+  resist noise and shrapnel.
+* Things on the ground are less safe than in your backpack. Thermal detonators and
+  rockets clean the floor, only legendary items remain.
+
+## When the ground shakes
+
+Earthquakes move walls. They bury things and people. You can lose up to 300 health. If
+there is free floor next to you, you may jump aside. Dodging helps, and being phased does.
+Your own earthquakes do not hurt you. Whatever dies in one gives you nothing, and the
+things that lay there are gone. Stairs stay.
+
+## Legendary items
+
+They have a name of their own. There are two kinds.
+
+# KNOWN ONES
+
+* There is only one of each. Press ~ and then 6 for the list. 'Named' ones like a blaster of
+  Han Solo are of this kind.
+* As long as somebody has it, nobody else can find it.
+* It stays for 5 weeks after somebody found it, then it disappears, and can be found again.
+  Those that only Crime Lords can use stay for 10 weeks. I shows how much time is left. The
+  time runs while you are away, too.
+* When you become Crime Lord, the time of what you carry runs twice as fast.
+* In a dungeon or in the desert they are gone if you leave them on the ground and go away.
+  If you want to give one to somebody, do it in town.
+* You cannot send them by mail.
+
+# RANDOM ONES
+
+* They get their abilities by chance. Two with the same name can be completely different.
+* They do not run out, you can keep them in a house and give them away.
+* More health on them works only for Crime Lords.
+* 'Aggravating' ones wake everybody up. The stronger an item, the more often it does that.
+
+Both kinds cannot be improved, and nothing burns or melts them. They break only when an
+enemy smashes or steals them, or, rarely, on a henchman of Jabba. Legendary power packs
+never run empty.
+
+## Making legendary items
+
+A datachip of Legendary Modification turns a plain item into a legendary one with random
+powers. They are very rare. The Black Markets sometimes have one, for a lot.
+
+* It works on things that you wear or wield: weapons, blasters, packs, armour, lamps,
+  jewelry. Not on tools, not on holo-disguise cuffs, not on pendants of Mind Reading.
+* Never use it on something that has a special name already. The chip is gone, and
+  nothing happens.
+* Use it on a single item. Of a pile only one is left.
+* Bonuses are thrown away and made new. So use the cheapest one of its kind, even a
+  sabotaged one. A Cuff of Speed (+9) would be a waste.
+* The exception is jewelry: hit, damage and armour bonuses on cuffs and pendants stay.
+* What the plain item can do, the legendary one can do as well. That counts against its new
+  powers. So a suit that can do a lot already gets little on top.
+* Cheap cuffs and pendants with a resistance have a good chance to become immune.
+* The Elite Commando Armour keeps its two immunities. The Dark Trooper Armour cannot get
+  better.
+* One in ten is sabotaged and weak.
+* Your level, your luck and the place do not matter.
+* A Crime Lord can get more health on it. If you do not want that, put the note !L on the
+  chip.
+
+# WHAT CAN IT GET?
+
+| Weapons, discs | brands, good against some enemies, more dice, extra attacks, critical hits, life-draining, sharp (blades only), lighter, hits and damage up to a lot
+| Blasters | extra shots, a higher multiplier, hits, damage
+| Power packs | brands, bolts that explode in one of many ways
+| Gloves | free movement, energy, strength, dexterity, extra attacks (2), critical hits, a brand
+| Helmets, visors | no blindness, no confusion, no fear, mind reading, shows the invisible, intelligence, wisdom, heat vision
+| Boots | speed, stealth, soft landing, hovering, climbing
+| Shields | resistances, reflecting, lighter
+| Cloaks | stealth, resistances, invisible, burning or shocking attackers, soft landing
+| Armour | constitution, stealth, resistances, holds your experience, lighter
+| Lamps | more light, never burns out
+| All | attributes, resistances, immunities, speed, stealth, searching, mind reading, quick healing
+
+# LIMITS
+
+Attributes 5 (pendants 3), speed 7 (boots more), two immunities, 3 extra attacks, 5
+stealth (cloaks 6), 6 luck, 3 more health, 11 critical hits or energy. If one item has two
+or three of speed, critical hits and energy, 6 or 4 is the most.
+
+## Custom droids
+
+You can build a droid that fights for you. It is fun, but do not expect too much: you get
+nothing for what it kills. You need:
+
+* a datachip of Droid Assembly
+* one droid chassis. It decides how tough the droid is
+* exactly two droid legs. Their number makes it faster
+* one to four droid arms. Without arms it cannot hit
+* droid chips of Attack, Guard and Following. It only knows the chips that you carried when
+  you built it
+
+|= Chassis | Armour | Health | One hit with an arm (+8)
+| Scrap | 20 | 100 | 2d8
+| Copper | 40 | 200 | 4d8
+| Iron | 70 | 400 | 6d8
+| Aluminium | 90 | 600 | 8d8
+| Silver | 100 | 700 | 10d8
+| Gold | 130 | 800 | 12d8
+| Beskar | 160 | 1,000 | 14d8
+| Cortosis | 210 | 1,500 | 16d8
+
+Things with the note @G are built in and are gone afterwards: fire or acid resistance makes
+it immune, resistance to radiation, pulse or disruptors gives it that, a digging tool lets
+it walk through rock, more health gives it more health.
+
+Then activate (A) the chips to give orders. The same chip again takes the order back.
+
+| Attack | It attacks your target.
+| Guard | It attacks whoever comes next to it.
+| Following | It comes along.
+
+It takes the stairs and the speeder with you, but it does not jump with you. You have one
+at a time. It never attacks other players, unless you are hostile.
+
+## Mixing your own explosives
+
+Everybody with 5 in Digging can do this. It has nothing to do with the charges of a
+Demolitionist, and the skill does not make them stronger. All of it is only for yourself.
+
+# INGREDIENTS
+
+|= What | Where from
+| Charcoal | burn wood chips: mix them with a burning lamp
+| Wood chips | trees and bushes, or grind something of wood
+| Sulfur | dark rock with veins, big enemies that breathe fire
+| Saltpetre | sand walls, bats and birds
+| Ammonia salt | four-legged animals, enemies with poison. Needs 10
+| Metal powder | light rock with veins (needs 10), or grind something of metal
+| Vitriol | dark rock with veins, enemies with acid. Needs 15
+| Caustic ash | metal powder + brine or ammonia salt
+| Caustic salt | metal powder + acid or vitriol
+| Acid | sulfur + saltpetre + water, or vitriol + water
+| Fuel | the General Store
+
+/ing switches the finding of ingredients on and off, /chem picking them up by itself.
+
+# RECIPES
+
+{{recipes}}
+
+# HOW TO MIX
+
+Your ingredients get notes like @C1 by themselves. Type:
+
+> /mix 1233*       1, 2 and two times 3, and make a charge of it
+> /mix accD*       the letters of the satchel, big letters: of the backpack
+> /mix x5 bc7E*    the same five times
+
+The * at the end finishes it. Without it you have a mixture that you can go on with. You
+can also do it by hand: activate (A) one thing and choose the next. A mixture together
+with itself finishes it. A wrong mixture is garbage.
+
+# HOW TO USE THEM
+
+Activate the charge (A) to put it down. Then run. The last column says how many seconds
+you have. The note !F9 on it makes it 9 seconds, 15 at most. You can disarm it (D) if you
+change your mind. You can also throw it (v), but then it does less.
+
+## Rewards at the Governor's Office
+
+Some things give you a deed, for example a tournament that the administrator started.
+You can hand it in at the Governor's Office in Anchorhead, for an item or for luck.
+
+* The item fits you. So before you hand in the deed, spend your skill points (3 or more in
+  what you want to use) and wear what you like to wear: light or heavy armour, a weapon
+  for one hand or two.
+* It can be a weapon, a blaster, a trap kit or a piece of armour. You cannot choose.
+* Luck lasts for an hour. It waits while you are above ground.
+* You can give a winner's deed to somebody else, but he only gets a little luck for it.

@@ -1,0 +1,899 @@
+// Chapter 8: the world and what is in it.
+
+## Stores and what they do
+
+# THE NUMBERS
+
+These are in nearly every town:
+
+| 1 | General Store | food, light, fuel, cloaks, power packs, bags. Repairs cloaks
+| 2 | Armour Shop | armour. Repairs armour
+| 3 | Weapon Shop | weapons and blasters. Repairs weapons
+| 4 | Med Clinic | brings back the dead. Bug Removal, stims. Heals you a bit when you come in hurt
+| 5 | Pharmacy | datachips and stims, chips to improve things, chemistry
+| 6 | Gadget Shop | emitters, field generators, modules, cuffs, pendants
+| 7 | Black Market | all kinds of things, better ones too, for a lot. Pays badly
+| 8 | Cantina | you are safe inside. Go there when you leave the keyboard
+| 9 | Holocron Dealer | holocrons and Force crystals
+
+A 0 is the Explosives Depot, where there is one. The other doors, marked with +, are
+different in every town. The numbers behind the services are what they cost at a normal
+storekeeper.
+
+# ANCHORHEAD
+
+{{town:Anchorhead}}
+
+# TOSCHE STATION
+
+{{town:Tosche Station}}
+
+# MOS EISLEY
+
+{{town:Mos Eisley}}
+
+# JAWA TRADING CAMP
+
+{{town:Jawa Trading Camp}}
+
+# MOS ESPA
+
+{{town:Mos Espa}}
+
+# WHAT THE SERVICES MEAN
+
+* Research item is an *Analysis*. Identify possessions tells you what everything is that you
+  carry, but not the hidden powers.
+* Bacta treatment heals you. Restoration brings back attributes and experience.
+* Upgrade makes one thing that you wear better, up to 5 + a fifth of your level. See
+  [[Improving weapons and armour]].
+* Repair brings a damaged bonus back to 0. Cheaper than chips.
+* Undo mutation turns you back into yourself.
+* Cure wasting sickness: see [[Wasting sickness]].
+* Speeder to a dungeon brings you there right away, or even to a certain level.
+* Bounty contract: see [[Contracts and events]].
+* Noteworthy occurrences tells what happened in this world: who won, who died.
+* The museum in Anchorhead takes gifts, which you cannot get back. It also knows every
+  dungeon that somebody found, how deep it is and who rules it. You get credits if you
+  are the first to find one. The exploration reports show which dungeons nobody has
+  visited for a while. Those give more experience, up to 20%.
+
+# BANK AND MAIL
+
+The Merchants' Guild keeps your credits. You can take them out in every town that has one.
+It also sends credits or an item to another player, for a small fee. You can ask him to
+pay the fee, or to pay for the item. It arrives after about a minute. If he does not fetch
+it within a week, it comes back to you, and you have a week. Then it is gone. An item
+must be analyzed before you can send it.
+
+# ORDERING
+
+In the stores with a number you can press o and type what you want: '20 datachips of
+analysis'. You pay now, and come back when it is ready. It is always a plain one. Things
+that the store seldom has cost much more. You have one order at a time. If you cancel it
+(o, then 'cancel'), your credits are gone.
+
+# PRICES
+
+* A storekeeper pays 50,000 to 300,000 at most for one thing. If he says that this is all
+  he has, try another town, or come back when somebody else runs the store.
+* About every 33 seconds a store may change what it has. That adds up while nobody is
+  there, but only for some minutes. So looking in every five minutes is enough.
+* Black Markets have nearly everything. They never have parts for custom droids, talismans,
+  and stims of Experience, Learning and those for the mind.
+
+# THE FENCE
+
+The Fence in the Jawa Trading Camp has two unusual services.
+
+- Tip the droid | If you were Crime Lord and lost the title, you can make Jabba's people
+  forget that you ever beat him, and fight him again. You need at least 5 million credits
+  for it. On top of that, another 5 million, or two weeks of waiting, or 5 million
+  experience from your own kills, or a mix of these. The droid tells you how much is
+  missing.
+- Memory wipe | Takes the points out of one skill, so that you can spend them again. It works
+  only when the highest level that you ever had is exactly 35, and only once. Memory wipe
+  I costs you five levels of experience. Memory wipe II costs 1.5 million credits
+  instead. It does not work for weapon and blaster skills, Unarmed Combat and Gadgets.
+
+## Stealing from stores
+
+Everybody can try, with Z in a store, from level 5 on. Real valuables need level 10. The
+skill Stealing makes the difference, then dexterity. Being quiet or invisible helps a
+bit. Heavy armour spoils it.
+
+* Small and cheap things are easy. Everything that costs up to 10 credits for each point of
+  Stealing is very easy.
+* The price counts that the thing is worth, not what the store asks. In the Black Market it is
+  the same.
+* There is always a chance of 5% that you get caught.
+* Things that players sold to the store are watched closely.
+* Special stores, and stores inside dungeons, are harder. From the best Black Markets
+  nobody can steal.
+* An expensive stolen thing may get level 0. Then only you can use it.
+
+# WHEN THEY CATCH YOU
+
+You are on the blacklist, for up to 76 minutes, depending on what it was worth. Prices are
+four times as high in all stores, nobody does anything for you, and your order waits. Then
+you are watched for some minutes more, and cannot steal. The time only runs while you
+play. The look on his face tells you how long:
+
+| cold glance | less than 5 minutes
+| disapproving look | less than 10
+| suspicious look | less than 20
+| angry gaze | less than 40
+| murderous look | up to 76
+
+Buying things makes it shorter: one second for each 200 credits.
+
+## The Sabacc Den
+
+In Mos Eisley. You can bet 1,000 credits for each of your levels, but 100 for each while
+you are below level 10. r shows the rules.
+
+- In-Between | The dealer rolls two dice from 0 to 9, you roll one. If yours is between
+  them, you get three times your bet.
+- Craps | You roll two dice. 7 or 11 wins, 2, 3 or 12 loses. With anything else you go on
+  rolling until you get the same number again (you win) or a 7 (you lose). Pays your bet
+  once.
+- Spin the wheel | Choose a number from 1 to 9. If the wheel stops there, you get nine times
+  your bet.
+- Dice slots | Three pictures. Three equal ones pay 4 for lemons, 6 for oranges, 9 for
+  swords, 16 for shields, 25 for plums, 36 for cherries. Two cherries at the beginning pay
+  the third picture (1 to 6 in that order) plus 2, two plums plus 1. Two equal fruits at the
+  end: you get your bet back.
+- Go | The old board game, on a small board, against the computer. You pay once for each of 8
+  levels and may try until you win. Then you get twice as much. /kifu sends you the game.
+
+## Houses
+
+In towns and around them you can buy a house. Stand next to the door and press h. A house
+is the only safe place for things that you want to keep. You may own one for every 8 of
+your levels, so the first at level 8, and an account 30. A mansion is only for Crime
+Lords.
+
+* If you sell it, you get less than half of the price, and everything inside is gone.
+* Things in a house do not lie on top of each other. If there is no room left, what you
+  drop may disappear.
+* If a character dies for the last time, his houses are gone.
+* ~9 or /houses lists them. With h you can give them names, and with /paint a color.
+* The buildings with grey or brown walls belong to everybody. You cannot buy them.
+
+# WHO MAY COME IN
+
+You can let in your party or your guild, and only those of your species or class, or only
+Crime Lords, or people from a certain level on. The color of the door tells what it means
+for you:
+
+| light brown | free, you can buy it
+| light green | yours
+| dark green | belongs to another character of yours. You can go in
+| grey | belongs to somebody else
+| light blue | your party may come in
+| violet | your guild may come in
+| yellow | you may, as soon as your level is high enough
+| white, orange | only for a species or class: you may, you may not
+| light red, red | only for Crime Lords: you may, you may not
+| dark grey | only for characters with one life
+
+## Your own store
+
+A house can be a store that sells while you are away. Just drop a thing in it with the
+note @S. Whoever does not have a key now sees a store when he walks against the door.
+
+|= Note | Price
+| @S | the normal price: twice what a store asks. It cannot be less
+| @S20000 | 20,000, if that is more. @S20k and @S2M work as well
+| @S+5000 | the normal price plus 5,000
+| @S%150 | one and a half times the normal price
+| @S- | only to look at
+| @SB, @SB5; | keep the last one, or the last five
+| @S:Welcome! | on a scrap droid chassis: a sign with this text
+
+Cuffs of Speed, random legendary items and chips of Legendary Modification can be sold for
+the normal price once instead of twice.
+
+* If you want more text in a note, put a dot or a space behind the price.
+* For each sale you find a cheque in the house. Read it (r) to get the credits. 10% are kept
+  back.
+* Leave some room for cheques, or nobody can buy a part of a pile.
+* I shows the price of a thing while you stand in the house. /pstore shows your store as
+  others see it.
+
+## Finding your way
+
+* L moves the view around the map. The top line shows which part you see. A map has up to 5 x
+  5 screens. ESC brings you back.
+* M shows the whole map. In a dungeon or town it is that place, outside it is the world, with
+  you in the middle. ~ has the world map too.
+* The numbers at the bottom left, like (32,32), are the area where you are. At the bottom
+  right you see the town, or how deep you are.
+* Tatooine is 64 x 64 areas big. Enemies cannot follow you from one area to the next.
+* A Desert Mapping chip shows the areas around you. A map lamp or an Area Scan shows the
+  floor.
+* 50 ft are one level. A square is 10 ft wide.
+* Going diagonally is as fast as going straight. So a zigzag costs nothing.
+
+## The ground under your feet
+
+# ON THE MAP OF A PLACE
+
+| . | floor. Red dots are shallow lava, and it burns
+| # | walls. Dark ones are rock that you can dig. White ones stay for ever. Roofs are red or yellow
+| # green | a tree. Wookiees, Ewoks and those who hover pass it. You can cut it down
+| % # with * | veins in the rock, those with * have something in them
+| : | rubble. Dig through it, or make power packs from it
+| + brown, ' | a door, closed and open. A + can also be a datachip
+| + violet | a shortcut hatch. > takes you to the other end
+| + others | a store
+| < > | stairs
+| ^ grey | a dark pit. Only those who land softly get across
+| ^ brown | a mountain. Climb it, or walk around it
+| ^ other | a trap, see [[Traps]]
+| ~ blue | water, see [[Water and swimming]]
+| ~ red | deep lava. Much worse than the shallow one
+| _ | a water tap. _ or /sip drinks from it, /fill fills an empty case
+
+Lava also burns what is in your backpack. Double fire resistance or immunity helps.
+Sandstorms in the desert make you see less.
+
+# ON THE WORLD MAP
+
+A yellow T is a town. Dots are desert, dry land and grass, * are woods, ^ mountains, ~ and
+% water. If you land in the middle of mountains or woods without being able to climb or
+dig, Speeder Recall gets you out.
+
+## Kinds of dungeons
+
+The color of the stairs tells you what kind it is. Some give more experience, because they
+are harder to leave.
+
+|= Stairs | More exp. | What it means
+| white | - | normal
+| yellow | 5% | no speeder into it
+| orange | 5% | no way up
+| red | 10% | no speeder at all
+| light red | 10% | no way up, speeder only at the bottom
+| dark grey | 15% | no way up, speeder only at the bottom, and death is final
+| red and yellow | 10% | death is final
+| green | -50% | nobody dies here, but you lose 20% of experience and credits
+
+Dungeons on Tatooine are nearly all normal. In dungeons where the speeder is blocked, a
+green message tells you on which floors it works after all.
+
+* When you take stairs or a speeder, you are protected for a short moment: more armour and
+  half the damage of much that comes in. Use it to look around and to leave again.
+* When a dungeon has not been visited for a while, you get more experience in it, see
+  [[What your feelings tell you]].
+* If you like to dive, 1/3 to 3/4 of your own level is a good depth.
+
+# THE DUNGEONS OF TATOOINE
+
+{{dungeon_table}}
+
+# THE MASTERS
+
+Each dungeon has a master. He waits on the last floor, and only there.
+
+* If he is not there, go up, wait a little, and come back. He is only made together with the
+  floor.
+* He has much more health than others, and gives a lot of experience.
+* One time in three he leaves his special item, if nobody else has it at the moment.
+  Otherwise he leaves a stim that raises an attribute.
+* He is dead for good. Friends who still need him can make him appear again.
+* Look him up first: ~ and 3, or ~ and 7.
+
+## What your feelings tell you
+
+When you come to a new floor, your character may notice something.
+
+# ORANGE: THE RULES OF THIS FLOOR
+
+|= You see | More exp. | It means
+| a suppressive air | 10% | no phasing
+| the air seems distorted | 5% | no Purge, no Extermination
+| lose all sense of direction | 15% | the map does not stay
+| like a stranger | 10% | no scans
+| walls seem very solid | 5% | no *Demolition*, no earthquakes
+| a strong field | - | no speeder
+
+"You feel an imminent danger!" in red: this floor is much too deep for you.
+"You feel that your life hangs in the balance!": Jabba is here, or was. Death is final.
+
+# YELLOW: WHO IS HERE
+
+You only get these after you have spent some minutes on the floor before. A small blue star
+next to the depth shows that you are ready. The first one that fits is shown:
+
+| What a terrifying place | somebody far too strong runs around, or a big vault with strong enemies
+| An air of danger | a vault, and somebody rather strong outside of it
+| Somewhat dangerous | a vault, or a pit
+| A sensation of challenge | somebody a bit too strong
+| A special feeling | a boss
+| What a boring place | nothing of that
+
+It is about the moment when the floor was made. If somebody comes later, the feeling does
+not change. /feel tells it again.
+
+# BROWN: NOBODY HAS BEEN HERE
+
+| not explored recently | 7% more experience
+| not in a long time | 13%
+| not in ages | 20%
+
+# GREY: YOU CANNOT JUMP
+
+"The air in here feels very still": you are in a vault that nobody can jump out of. No
+Short Hop, no Escape Route, no speeder, no phasing. Your position and your speed turn grey,
+and the music changes. "Fresh air greets you" means that you are out.
+
+## Vaults, pits and nests
+
+- Pit | A big room full of enemies of one kind, with a corridor around it. Tusken pits are
+  good for experience, Gamorrean pits later. They do not sleep. Never open the door from
+  the front: stand diagonally to it, so that only one can see you. If you are not sure
+  what is inside, close it and leave.
+- Nest | The same, but a wild mix.
+- Vault | A building with thick walls, traps, enemies that are too strong for this floor, and
+  very good things. Some can only be entered by digging at the right place.
+
+For vaults you need a way to see traps, a way to take them out, and mind reading. Look at
+everybody before you go in. If you do not know somebody inside, look him up. In vaults
+where nobody can jump, walk out in time. Enemies who dig can come out, too.
+
+There are rooms that only look like something.
+
+If you know that an animal pit or a hole full of slime is there, leave it alone. It gives
+little.
+
+## Traps
+
+You see them only after you found them: by searching (s, or S to search all the time), with
+a Trap Scan, or by stepping on them. They are on floors, doors and crates. Practically
+every crate has one.
+
+* D and a direction disarms. You get experience for it, and sometimes the kit. If you fail
+  badly, it goes off. Emitters of Disarming do it from afar, without experience.
+* W walks onto a trap on purpose.
+* Things can lie on top of a trap. Look at them: ^ in front of the name means that there is a
+  trap below. With S you see the trap instead of the thing.
+
+The color tells what kind it is:
+
+| blue | an attribute. Easy ones heal by themselves, middle ones need a stim, the worst ones are for good
+| bright white | takes you somewhere else
+| orange | changes the floor, or makes more traps
+| violet | calls enemies
+| yellow | your things or your credits
+| red | does something to you: poison, sleep, hunger
+| green | a bolt of fire, acid and so on
+| light blue | the same as an explosion
+| light red | shoots at you
+| white | everything else
+
+Some of the odd ones:
+
+- Bowel Cramps | You are starving at once. Without free movement or Slow Metabolism you
+  cannot move.
+- Calling Out | The strongest enemy of the floor comes.
+- Ale Vendor | You get a drink, and pay for it.
+- Despair | All attributes go down. You find two stims in your pack: Augmentation, which makes
+  everything good again, and Death. Look before you inject.
+- Lost Labour | From now on nobody on this floor gives anything, except bosses.
+- Cleaning | Everything around that belongs to nobody is gone.
+- Animate Coins | The credits that attack you are your own.
+- A few | are nice and give you something.
+
+## Setting traps
+
+With the Traps skill you set traps yourself. You need a kit and something to load it with.
+Press m, or let the macro wizard make a key.
+
+|= Kit | Load
+| Dart Launcher | power packs. x3
+| Bolt Launcher | power packs. x4
+| Auto-Blaster | power packs. x3.5
+| Gas Vent | stims. Much stronger than throwing them
+| Datachip Trigger | datachips
+| Gadget Trigger | emitters, field generators, modules
+
+* A trap goes off once. Then you take the kit and load it again. Kits that rearm
+  themselves go off many times, if there is enough in them.
+* Walk onto your own trap and disarm it (D) to get kit and load back.
+* Enemies next to you can stop you while you set it. Calmness helps.
+* Enemies can notice a trap and disarm it. Clever ones often, animals never. In the dark
+  they hardly ever do. So put traps where there is no light. 'Well-hidden' and
+  'Complicated' kits are harder for them.
+* Kits that shoot can be improved like weapons.
+* Kits for one kind of enemy ('for Droids') let everybody else pass, and shoot more often.
+  Those for droids and villains also hit phased enemies.
+
+Notes make it easy: != on kits and loads picks them up again by itself, @m1 on loads lets one
+key take them. {-@m1\\r is a macro that puts that note on whatever you choose.
+
+# WHAT SOME LOADS DO
+
+| Fuel | burns
+| Acid | burns and blinds
+| Brine | blinds
+| Weakness, Clumsiness, Sickliness | weaker blows, less armour, less health
+| Ruination | all three
+| Lost Memories | confuses
+| Bug Removal | hurts droids, with * a lot
+| Battle Tactics (all three) | white fire
+| Villain Deterrent | hurts villains
+| Shield Barrier | holds somebody in place
+| Life | hurts droids, heals everybody else
+
+## Enemies
+
+Every letter that moves by itself is an enemy, apart from other players and a few people
+who want to talk. Even in Anchorhead some are out for your credits.
+
+# KINDS
+
+* Ordinary ones.
+* Better ones: somebody who learned something more, like 'a Tusken archer'. He flickers
+  between his own color and that of what he learned. They can be much worse than the
+  others of their kind. Fast fighters, chiefs and those who use many kinds of charges kill
+  the most beginners.
+* Bosses: they flicker in all colors, have a name, and exist only once. If you beat one, he
+  is gone for you. For a Crime Lord they come back after a while, except Fett, the
+  henchmen and the masters.
+
+# WHO IS WHERE
+
+* On a floor of level 20 you meet enemies of level 1 to 20, and now and then somebody
+  stronger. Deep down, weak kinds get stronger than usual.
+* To look for a certain kind, go to its own level.
+* New ones come in while you are there. They are never as bad as Jabba or a master, and they
+  need a moment before they act.
+* Some kinds have their favourite dungeon.
+* Enemies who were called by others give less and less. You cannot live off that.
+
+# LOOK THEM UP
+
+| l | look at somebody. Shows his name, his level and how he feels
+| ~ 2 | everybody whom you have beaten
+| ~ 3 | the bosses, and who is dead
+| ~ 7 | everything about every kind: health, blows, tricks, what it leaves behind
+
+## What enemies can do
+
+Words that you find when you look somebody up, and what they mean:
+
+- comes in packs | Never fight them in the open.
+- never moves | Shoot it, or walk away.
+- moves erratically | Hard to catch, hard to predict.
+- invisible, cold-blooded, has no mind | See the invisible, heat vision and mind reading each
+  fail with one of these.
+- reflects | Half of your bolts are wasted. Discs, knives and close combat work.
+- passes walls, digs | Nowhere is safe from it.
+- never sleeps, cannot be confused, frightened, stunned | Do not waste your gadgets.
+- resists Force | It smothers powers around itself.
+- pushes past | It can change places with you. Do not count on standing on stairs.
+- picks up, destroys things | Your loot is in danger. If it only picks up, you get it back.
+- jumps | If it stands next to you when you jump away, it can come with you.
+
+# WAYS TO HIT YOU
+
+|= Blow | Can cut | Can stun | Armour helps, you can dodge
+| hits | yes | yes | yes
+| claws, bites | yes | - | yes
+| punches, kicks, crushes | - | yes | yes
+| touches, stings, spits | - | - | yes
+| gazes, wails, insults, spores | - | - | no
+
+# WHAT A BLOW CAN DO BESIDES HURTING
+
+|= What | What helps
+| fire, cold, acid, lightning, poison | the resistance
+| disease | nothing
+| blind, confuse, frighten | no blindness, no confusion, no fear
+| hold you | free movement
+| drain experience | holding your experience, a good saving throw
+| lower an attribute | keeping that attribute
+| steal an item or credits | dexterity, Stealing, Money Belt, Backpack Safety Lock
+| eat your food or your light | nothing. Carry more
+| drain charges | the skill Gadgets
+| lower bonuses | disruptor resistance
+| hurt your mind | nothing much. Keep away
+| disarm you | Combat, a weapon for two hands, a legendary one
+| take off your clothes | charisma, or not being alone
+| shake the ground | see [[When the ground shakes]]
+
+# TRICKS FROM AFAR
+
+- shouts | Wakes everybody up and makes those who see you faster, for good. On deep floors
+  leave at once. You can slow them down again.
+- traps | A ring of traps appears around you. Look where you step.
+- Force dulling | All good effects on you end at once.
+- mind attacks | Hurt your sanity, confuse and hold you.
+- forget | You do not know your items and the map any more.
+- hold | From afar. Have free movement before level 20.
+- calls for help | Leave as soon as somebody arrives. Do not wait to see who it is.
+- moves you to him | Then he hits.
+
+## What enemies carry
+
+Everybody has favourites. ~ 7 shows how much of each:
+
+| Treasure | cuffs, pendants, visors, crates, special armour
+| Combat | weapons, armour, blasters, packs
+| Gadgets | emitters, field generators, modules, stims, datachips, holocrons
+| Tools | boots, cloaks, lamps, shovels, food, trap kits, tools
+| Junk | the rest: bones, empty cases, droid parts
+
+* The level of a thing is about the middle between the level of the floor and that of the
+  enemy, and up to 13 more by luck.
+* Now and then something is far better than it should be.
+* Bosses, and some others, always have something good or very good.
+* People have what fits them: a swordsman a sword, somebody in light clothes light clothes.
+* Crates have good things more often. Small ones have more credits, big ones more items.
+
+# SPECIAL ONES
+
+| Nub, the Sneaking Jawa | level 3 | a Cuff of Stealth
+| Jodo Kast, the False Mandalorian | level 10 | often a DC-15A Blaster Rifle
+| krayt riders | level 30 and up | Kolto Crystals
+| Eoll, the Umbaran Smith | level 49 | often a legendary item
+| the eight henchmen | level 40 and up | a Cuff of Power each
+| Jabba | level 100 | his hammer and his crown
+
+# NOT SO STRONG, BUT WORTH IT
+
+These always leave an enhanced or legendary item. If you see one early, it is worth the fight:
+
+{{good_loot:40}}
+
+## How enemies behave
+
+* Simple ones walk straight at you. Clever ones stop when they see that you only want to
+  shoot them, and run when they are hurt.
+* Packs of animals wait outside of a corridor. They come when you step into a room, or when
+  you are down to half of your health.
+* Those who shoot keep away from you. Hide behind a corner, and they have to come.
+* If several of you stand around one, he picks whoever looks weakest. Taunt and Distract
+  change that.
+* Hurt ones try to flee or to heal. Stunned ones fail at that more often.
+* They can aim at the square next to you. An explosion reaches around a corner.
+
+## What you can do to enemies
+
+| Fear | he runs. He comes back
+| Confusion, blindness | he stumbles around and cannot shoot. From level 45 on hardly anybody goes blind
+| Sleep | works on groups. Wears off sooner if you are loud. Most strong ones are immune
+| Slowing | lasts for ever! Try again if it does not work the first time
+| Stun | he hits less often, fails with his tricks, and cannot stop you. Enough of it knocks him out
+
+Bosses are immune to emitters that do only this. They can still be stunned by blows, if
+nothing protects them. Everybody else may resist, and strong ones often do.
+
+Damage that says it 'suppresses' or 'shuts down' a kind of enemy cannot be resisted.
+
+## What can go wrong with you
+
+The words at the bottom of the screen, and what to do:
+
+- Afraid | You cannot hit in close combat. Shoot, use powers. A stim of Boldness, Heroism or
+  Battle Rage helps.
+- Blind | You see nothing and cannot read. Every bacta helps.
+- Confused | You stumble, cannot read and cannot aim well. Bacta and better.
+- Paralyzed | You can do nothing at all. Only free movement protects you.
+- Slowed | Wait, or a stim of Speed.
+- Stunned | You hit less often and less hard, and powers fail. It gets worse with every blow,
+  until you are knocked out, and that is mostly death. Strong Bacta at once!
+- Cut | You bleed, and do not heal meanwhile. From a graze to a mortal wound. Bacta helps a
+  bit, Strong Bacta a lot, Full Cleansing completely.
+- Poisoned | You lose health and do not heal. Antitoxin, Emergency Ration, Full Cleansing.
+  Slow Poison makes it slower.
+- Diseased | Like poison, but nothing protects you. Emergency Ration, Kolto Leaf, Full
+  Cleansing.
+- Hallucinating | You see wrong things, and cannot aim. Cure Paranoia, Full Cleansing, or
+  something for the mind.
+- Hungry, Weak | Eat. When it is red, you lose health and cannot move.
+- Gorged | You ate too much. 10 slower, for a while.
+- Drained | Yellow numbers, see below.
+
+Resting does not work while something still hurts you.
+
+## What can be drained
+
+# ATTRIBUTES
+
+* For a while: easy traps, and swimming with too much weight. The number is yellow. Wait.
+* Until you do something: most enemies, middle traps, the wasting sickness. Yellow as well.
+  The matching stim from the pharmacy brings it back, or Restoration in a clinic.
+* For good: the worst traps. The number stays green. Only a stim that raises the attribute
+  helps. So keep one, even when you are at the maximum.
+
+Drained strength or dexterity can cost you a blow. Then go home and get it back. Things
+that keep an attribute protect it from all three kinds. A stim that raises an attribute
+also brings back what was drained.
+
+# EXPERIENCE
+
+Radiation, plasma, stasis, and some blows drain it. "You keep hold of your life force"
+means that nothing happened, "slipping away" that it was less than it could have been.
+Get it back soon, see [[Experience]].
+
+Items that drain experience, and the wasting sickness, take it for good. Items stop at the
+border of your level, and in towns. Two of them do not take twice as much.
+
+# HEALTH AND ENERGY
+
+Some items eat one of them all the time. If you heal faster than that, you do not notice.
+Items cannot kill you: they stop at 0. But then any scratch can.
+
+# SANITY
+
+See [[Losing your mind]].
+
+## Wasting sickness
+
+You flicker darkly, and now and then you see "The Wasting sickness saps your mind!". It takes your
+attributes, bit by bit, and your experience for good. It never stops by itself.
+
+You get it from the touch of one of Jabba's henchmen, sometimes from very strong droids,
+from a sick player who bumps into you, and from one kind of heavily sabotaged weapon as
+long as you hold it. If you fight without a weapon, you get it more easily.
+
+What helps:
+
+* A Kolto Leaf
+* The Healing Dome in Tosche Station
+* A stim of Life
+
+It is slow. You have time to finish what you are doing. Keep away from others until then.
+You cannot pass it on in Anchorhead, to people below level 25, or to somebody who is away
+in a town.
+
+## Losing your mind
+
+SN at the bottom is your sanity. Some enemies, traps and too much ale take it away. When it
+is gone, you are gone, and nothing brings you back.
+
+| Sound, Sane | all is well
+| Weird | below 75%. Now and then you see things that are not there
+| Crazy | below 50%. "You feel insanity creep into your mind"
+| Insane | below 25%. "Severely disturbed and paranoid"
+| Mad | below 10%. Leave. Now
+
+* Wisdom and levels give you more of it.
+* Stims called Soothe Mind, Clear Mind, Heal Mind and Restore Mind bring it back. No store
+  sells them. Keep every one that you find at home.
+* Droids suffer less.
+* Points in Health show it to you more exactly. /snbar changes how it is shown.
+
+## Being moved
+
+- Short Hop | Up to 10 squares or so, somewhere. Read a second one if you land badly.
+- Escape Route | Far away.
+- Repulsion | Moves somebody else far away. Enemies do that to you as well.
+- Tractor Beam | Moves somebody next to you. Enemies do that, too.
+- Speeder Recall | Takes 15 to 35 turns to arrive. Read it early, and live until then. A second
+  one cancels it.
+
+It fails when:
+
+* you are in a vault where the air is still, or in jail
+* you wear a pendant of Anti-Transit
+* there is no free place
+* the other one resists
+
+Nobody can jump into a vault, a house or a store. Enemies cannot land on a Shield Barrier.
+Blind or confused people cannot read chips: have a field generator of Escape Routes, too.
+
+## Time and speed
+
+* A day on Tatooine takes a bit more than an hour. The suns rise at 5 and go down at 21. /time
+  tells you. An hour is about 160 seconds.
+* When a storekeeper says 'a few hours', he means those.
+* The seasons change every few months of real time.
+* In the dungeon time goes slower, the deeper the slower, so that you can keep up with what is
+  going on. On the surface a turn is about half a second, at the bottom two.
+* +10 speed is about twice as fast as normal, +20 three times. More and more of it helps less
+  and less. /ex shows how many moves you have in a turn.
+* Your lamp burns one unit each turn.
+
+## Water and swimming
+
+* Light people with little luggage swim well. Heavy ones lose health now and then. Gungans
+  never do.
+* Strength and dexterity help, and one point of Swimming solves it.
+* Swimming with too much weight tires you: strength goes down for a while.
+* Water damages what you carry. A tarpaulin keeps the backpack dry.
+* Who hovers does not even get wet.
+* Tatooine is dry, except for the Underground Lake and the sewers.
+
+## Contracts and events
+
+# BOUNTY CONTRACTS
+
+Go to the Governor's Office in Anchorhead, or to the matching house in the other towns, and
+ask for a contract. /xo works too. You get a kind of enemy and a number.
+
+* You have two days, which is about two and a half hours. The time also runs while you are
+  away. /xo shows what is left.
+* When the last one is dead, you get a good or very good item, now and then a pile of stims.
+  The harder the contract, the better.
+* If you do not make it, nothing happens. Get a new one.
+* You have one at a time. Something that senses that kind of enemy helps a lot.
+
+# TOURNAMENTS
+
+StarNET does not start tournaments by itself, because most servers are small. The
+administrator can start them. Then /evinfo tells what is going on, /evsign and the number
+puts you on the list, /evunsign takes you off it.
+
+- Arena Tournament | Everybody fights everybody. Only for new characters without any
+  experience. You get ten minutes in a dungeon to get stronger, then the last one who
+  stands wins. If you lose, the character is gone.
+- Arena Challenge | You can fight any enemy you like. Nobody gets hurt for real.
+- Dungeon Keeper | A maze that fills with lava. Find one of four green exits in time. A
+  monster hunts you. Up to level 14. If you lose, the character is gone.
+
+Whoever wins gets a deed, see [[Rewards at the Governor's Office]]. Be somewhere from where
+a speeder can fetch you when it begins.
+
+## Parties and guilds
+
+# PARTIES
+
+P opens the menu. Give your party a name, then add others by name.
+
+* You share experience on the same floor, if your levels are not more than 7 apart. Crime
+  Lords share with Crime Lords, up to 11 apart.
+* Together you get a bit more than alone.
+* An enemy who has seen somebody more than 8 levels above you gives you nothing. So a strong
+  friend who watches over you ruins it. The same goes for his powers on you, for a while.
+* The floor should be right for the strongest of you.
+* If the leader leaves or dies, the party ends. His houses can be open for the party.
+* ; and ! in front of a line talk only to the party.
+* Your own Force Resistance does not hurt the party.
+
+An iron team is a stricter party: only new characters, you only get experience when all are
+on the same floor, and you trade only with each other. You can close it. Then nobody can
+join any more.
+
+# GUILDS
+
+From level 30 on you can found one, for 2,000,000 credits. It has a chat of its own and lasts
+longer than you.
+
+* The guild key makes you the guild master. Keep it in your house. If the master dies, whoever
+  takes the key is the new one. If nobody does for a week, the guild ends.
+* /guild_adder and a name lets somebody else add members. /guild_cfg shows and changes the
+  rules.
+* A guild hall is a house that you give to the guild: h, change owner, guild. It does not
+  count for your own houses.
+* The Governor's Office in Anchorhead can change the name, for the price of a new guild.
+
+# PLAYING TOGETHER
+
+* Somebody tough in front, somebody who shoots behind him, and a Jedi who heals. That works
+  best.
+* Stay together. Most people die right after they went off alone.
+* Do not jump out while your friend still needs you.
+* Do not give a beginner your old armour, and do not clear the floor for him. It takes the fun
+  away, and he does not learn what kills him. Start a new character and go with him.
+
+## Jail
+
+If you swear or flood the chat, you may end up in a cell for a while. It happens as soon as
+you are near a town. You cannot jump out, and dying in there is final. Some cells have a way
+out below them, for those who dare.
+
+## What to take with you
+
+# LEVEL 1
+
+* Rations and a fuel canister. Traps can empty your stomach or your lamp.
+* Light Bacta and Short Hop, as many as you can pay for.
+* A stim of Heroism. It gives you 10 health, and you do not have many.
+* A blaster and a pack.
+* A Fusion Lantern as soon as you can.
+* Speeder Recall, to come home with your loot.
+
+# UP TO LEVEL 15
+
+* Bacta instead of Light Bacta. Several Short Hops. Analysis.
+* Resistance against fire, then acid.
+* Overclock your weapon. Buy armour, but check with x if it is too heavy.
+
+# UP TO LEVEL 25
+
+* Strong Bacta. Escape Route, best as a field generator, because you can use it while blind.
+  Try it in town first.
+* Speed. One stim makes you twice as fast. That wins fights and saves lives.
+* Restore Life Levels, if something drained you.
+* Free movement. Something that takes away fear. All four basic resistances.
+* +8 or more damage on your weapons.
+* A small house for what you do not need every day.
+
+# UP TO LEVEL 35
+
+* 20 or more Strong Bacta, some Bacta Infusions, stims of Resistance.
+* A module of Speeder Recall, and modules that find traps and exits.
+* Poison resistance, no confusion, no blindness. Something that shows the invisible.
+* A Kolto Leaf, *Bug Removal* and everything for the mind: at home.
+
+# LATER
+
+* As many of the rare resistances as you can get. Noise comes first, so that nobody knocks you
+  out.
+* Mind reading, best for everybody.
+* Speed on what you wear.
+* A legendary weapon for Jabba's henchmen.
+
+## Staying alive
+
+# BEFORE
+
+* Look at every new kind of enemy before you fight it: l, then ~ 7.
+* A flickering letter is somebody special.
+* Put bacta, Short Hop and Escape Route on keys. Most people die with everything in their
+  pack that would have saved them.
+* Read the feeling of the floor. If it is terrifying, take the next stairs.
+
+# IN A FIGHT
+
+* Fight in a corridor. In the open they surround you.
+
+>      #########
+>      #ooooo..#
+>      #oooooo.#########
+>      #ooooo.ooo......@     Stand here, not in the room.
+>      #ooooo..#########
+>      #########
+
+* Even better: around a corner, so that those behind cannot shoot over the others.
+* Open doors from the side:
+
+>      #######
+>      #o.oo.#
+>      #oo.oo#
+>      #.ooo.+     Not here. Everybody would see you.
+>      #######@    But here.
+
+* Leave at half of your health, not at a tenth. The way out can fail once or twice.
+* If somebody calls for help and it comes, leave. Do not look who it is.
+* Stunned? Strong Bacta, at once.
+* If you cannot win, read Speeder Recall early and stay alive until it comes.
+* You can shoot into the dark, farther than you see.
+* Animals do not follow you into corridors. Shoot them.
+* Do not wear a weapon out on a henchman by accident: note @Ox.
+
+# AFTER
+
+* Count what is left. Did something burn your chips? Go home.
+* Do not drop your Short Hops to make room for loot.
+* Do not go away from the keyboard in a dungeon.
+
+# WHO KILLS THE MOST
+
+* Packs that shoot: Tusken riflemen, stormtroopers. Corner!
+* Anybody who is a little faster than you.
+* Kinds that flicker: chiefs, unarmed fighters, those who throw charges.
+* Hounds that breathe something you do not resist.
+* Krayt dragons. The big ones look like the small ones. Look first.
+* Everything that holds you, if you lack free movement.
+* What you cannot see.
+* Strong droids: radiation, drained experience.
+* Thieves do not kill you. They just leave you poor.
+
+## When you are stuck
+
+* Ask with ':'. Somebody may answer later, so wait a little. People are often away or busy.
+* /page and a name makes his computer beep. Only when it is urgent.
+* If you gain nothing any more, your floor may be too easy or too hard. See [[Experience]].
+* If a boss is too strong, come back five levels later.
+* Search this guide: ~ and g, or ; and a word.
+
+# LOOKING THINGS UP
+
+~ opens a list of everything that you know: items, bosses, enemies, legendary items,
+dungeons, houses, settings of the server. If you want to know everything, the files in
+'lib/game' have all of it: r_info.txt enemies, k_info.txt items, e_info.txt special
+abilities, a_info.txt legendary items, d_info.txt dungeons. They contain spoilers.

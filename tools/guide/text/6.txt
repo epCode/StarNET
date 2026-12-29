@@ -1,0 +1,416 @@
+// Chapter 6: fighting.
+
+## The numbers on a weapon
+
+A Broad Vibrosword {+,6} (2d5) (+3,+4) means:
+
+| + | you are the owner
+| 6 | another player needs level 6 to use it
+| (2d5) | the damage: two dice with five sides each, so 2 to 10
+| +3 | you hit a bit more often
+| +4 | 4 damage more with every hit
+
+So this sword does 6 to 14 for each blow, 10 on average. A number like [+10%] at the end
+means that you parry better with it.
+
+Because the +4 counts for every single blow, a light weapon that hits three times is
+often better than a heavy one that hits once. Look at the weapon with I. The game tells
+you how often you would hit and how much damage you would do with it. In a store the key
+is x. In a fight, /tym shows how much damage you really did.
+
+# HOW TO SEE WHAT KIND IT IS
+
+I also says which skill counts. There are blades, lightsabers, blunt weapons and
+polearms.
+
+* There are many light blades. Sharp ones cut deeper. They suffer from acid only.
+* Polearms are mostly for two hands. All but the blades suffer from fire and acid.
+* The heaviest hits come from blunt weapons and the big lightsabers.
+* Metal gets damaged when it hits something that burns or drips with acid. Repair it in a
+  store.
+
+## Blows per turn
+
+How often you hit depends on your class, on strength and dexterity, and on the weight of
+the weapon. These are the limits without any help:
+
+{{blows}}
+
+On top of that come the skill for the weapon (one at 25, one at 50), two weapons (one),
+and items with extra attacks. At the start make sure that you have at least two blows.
+If you do not, buy a lighter weapon. The screen where you choose your attributes shows
+your blows already.
+
+A weapon that is too heavy gives you one blow, and you see "You have trouble wielding
+such a heavy weapon".
+
+## One hand, both hands
+
+Look at a weapon with I:
+
+| It must be wielded two-handed | No shield, no second weapon.
+| It should be wielded two-handed | With a shield it is clumsy: less to hit, less damage.
+| It may be wielded two-handed | Fine in one hand. Without a shield you may get more blows and you parry better.
+| nothing | A weapon for one hand.
+
+## Two weapons
+
+Soldiers, Smugglers, Bounty Hunters, Adventurers and Sith can carry a second weapon where
+others carry a shield. Both must be for one hand. Press W to put on the second one.
+
+* One more blow each turn, up to 25 more damage (half your level), and you parry better.
+* You get the abilities of both weapons.
+* For every blow, chance decides which weapon hits.
+* If your armour is too heavy, the second weapon does nothing at all, not even its
+  abilities count. You see "The weight of your armour strains your flexibility and
+  awareness".
+* Press m to use only the main weapon for a while. That is good if it is much better than
+  the other one.
+
+## Shooting: range and damage
+
+A pack does (1d6 + its bonus + the bonus of the blaster), and the blaster multiplies all
+of that. That is why the second number of a blaster, its damage bonus, is worth so much.
+Raise it as soon as you can. Damage bonuses of cuffs and gloves do not count for
+shooting, but hit bonuses do.
+
+* Bolts fly up to 18 squares. The type of the blaster can make it less.
+* You see 20 squares far. You can shoot into the dark and hit what stands there.
+* A shield makes it harder to aim. So does every pound of armour.
+* An enemy next to you can disturb you. Calmness helps.
+* If a blaster is too heavy, your skills with it do not count.
+* Some enemies reflect shots. Throw something at those, or use a disc.
+* Throwing discs fly 15 squares and come back, most of the time. Discs with names or
+  special abilities always do. You can use a disc and still fight with Unarmed Combat.
+
+A key that shoots the nearest enemy is on F1. If you make your own, the keys are *tf-
+(find the nearest, choose, fire, at the chosen one).
+
+## Fire until it drops
+
+Press m and switch on 'fire till kill', or type /ftkon (and /ftkoff to stop). Now one shot is enough to begin: you
+go on firing at the same enemy until he is dead, out of sight, or something is in the
+way. It works with powers and charges too, as long as you have energy. SPACE stops it.
+
+This is also how you pick one enemy out of a group. It does not work with emitters,
+throwing or anything else.
+
+## Fighting by itself
+
+You hit whoever stands next to you without pressing anything. The game calls this
+auto-retaliation.
+
+* /ar switches it off and on. /ar t limits it to towns.
+* A note on an item changes what you fight back with. Press { to write it:
+
+|= Note | On | What happens
+| @Ox | weapon | You never hit back with it.
+| @O | blaster, pack | You shoot back.
+| @O | gadget | You use it to fight back.
+| @Oa | holocron | You use power a) of that holocron. b, c and so on for the others.
+| @Q, @Qa | gadget, holocron | The same, but when you have no energy or charge left, you hit with your weapon.
+| @Ot, @Ota | all | Only in and around towns.
+
+* /arm chooses a power of your disguise, /arr a charge. /arm help and /arr help explain
+  it.
+* Nothing that moves you, like Short Hop, can be used that way.
+* The option 'instant_retaliator' (=1) decides how eager you are. When it is off, you
+  keep a little time back. You can always run in time, and you can walk past somebody
+  who sleeps without hitting him. When it is on, you strike at once.
+
+## Very fast characters
+
+The game counts in sixtieths of a second, and in each of them you can do one blow or one shot. Time
+runs faster in towns and outside than deep in a dungeon (see [[Time and speed]]). So if you
+are very fast, there is not always enough time for all of your blows. This is how many of
+them you can really use per turn when your character fights by itself or keeps firing:
+
+{{blow_limit}}
+
+Deep down, where it matters, nearly nobody gets there. But if you compare two weapons, do it
+without your speed items, or you see no difference between them.
+
+
+## Throwing things
+
+Press v. Anything can be thrown.
+
+* Knives, lightsabers and spears are made for it: they fly up to 15 squares and hit hard.
+  A heavy one hits harder. Everything else flies 10 squares at most.
+* A stim breaks and does to the enemies around what it would do to you. So keep the bad
+  ones: Sleep, Slowness, Weakness, Brine (it blinds). Death and Detonations are bombs.
+* A fuel canister burns.
+* Battle rage makes you throw farther.
+* The macro wizard (% and then z) can throw 'bad': then the key takes whatever bad stim
+  you have. The game marks bad things with the note 'bad' when you sense it.
+* You can also pour bad stims away with /empty and fill the case again at a water tap.
+
+## Brands and special damage
+
+A brand is damage of a kind, like fire. It multiplies the dice of your weapon, not its
+bonus.
+
+|= The enemy | Weapon | Blaster | Unarmed
+| cannot be hurt by it | x1 | x1 | x1
+| resists it | x1.5 | x1.2 | x1.25
+| is normal | x2 | x1.4 | x1.5
+| is weak against it | x4 | x2.2 | x2.5
+
+Special weapons against one kind of enemy work the same way:
+
+|= The weapon says | Weapon | Blaster | Unarmed
+| 'fights against evil', 'natural creatures' | x1.5 | x1.2 | x1.17
+| 'especially deadly', 'strikes hard' | x2 | x1.4 | x1.33
+| 'a terror for' | x3 | x1.8 | x1.67
+
+* Only the best one counts, they do not add up.
+* Fire and cold do not mix. If you have both, every hit takes one of them.
+* Tuskens, Gamorreans, giants, droids, Imperials and krayts all count as villains, too.
+* A brand from a cuff works with everything that you fight with. A brand on a weapon works
+  only with that weapon. The same goes for hit bonus, extra attacks and critical hits.
+* 'Very sharp' weapons sometimes cut deep and multiply the dice once more. That works only
+  on things that can be cut.
+
+## Unarmed Combat in detail
+
+{{unarmed}}
+
+You pick your moves by yourself. The stronger ones come with the skill, and some stun or
+slow the enemy. While you are stunned or confused you only have plain blows.
+
+|= Skill | What you get
+| 10 | you land softly
+| 15 | no fear
+| 20 | no confusion
+| 25 | free movement: nothing holds you
+| 30 | you swim
+| 40 | you climb
+| 50 | you hover
+
+* 1 faster and 1 step quieter for each 10 points.
+* Armour for every place where you do not wear any.
+* You stop enemies next to you more often, and dodge a little better.
+
+# WHAT GETS IN THE WAY
+
+|= You carry | You lose
+| a full backpack | speed, stealth and the abilities. Limit: 10 lb and more with strength and skill
+| heavy armour | half of your blows, hits, damage, speed. Limit: 5 lb + 0.44 lb per point
+| any weapon or blaster | your moves and most of your blows
+| a shield | your moves
+
+The game warns you with "You can't move freely due to your backpack weight" and "The
+weight of your armour strains your martial arts performance". A very light backpack even
+makes you a bit faster. Throwing discs are fine.
+
+## Weight
+
+Things that are too heavy cost you more than speed. The line at the bottom of the screen
+shows a small sign for each problem, and you see a message when it begins.
+
+|= Message | What you lose
+| trouble wielding such a heavy weapon | all but one blow, Melee Weapons, two thirds of parrying. You are disarmed more easily.
+| trouble wielding such a heavy shield | two thirds of blocking, bashing, reflecting. Its other abilities still work.
+| trouble wielding such a heavy blaster | all help from your blaster skills
+| strains your using powers | energy
+| encumbers your movement | speed from Sneakiness, hits from dexterity and weapon skill
+| strains your flexibility and awareness | dodging, stealing, critical strikes, backstabbing, cloaking, the second weapon
+| hard to aim while carrying your shield | hits with a blaster. Not with discs
+
+# HOW HEAVY CAN IT BE?
+
+How heavy a weapon you can hold depends on strength alone:
+
+{{hold}}
+
+# HOW MUCH ARMOUR?
+
+Helmet, armour, gloves, boots and cloak count together, and for the third line the shield
+too.
+
+| For moving | 10 lb + 0.6 x what you can hold + 0.6 per point of Combat
+| For energy | Jedi and Sith 23 lb, Adventurer 21 lb, Temple Guard 30 lb, Infiltrator 28 lb, Demolitionist 23 lb, each + 0.3 per point of Combat
+| For dodging and tricks | 20 lb + 0.25 per point of Combat
+
+A backpack that is too heavy for your strength makes you slower, 1 for each 10 lb. Red
+numbers in the backpack tell you.
+
+## Critical hits
+
+Any blow and any shot can be a critical hit: a lot more damage, on top of brands.
+
+* Light weapons (up to 10 lb) do it more often, heavy ones do it harder.
+* The skill Critical Strikes helps only blades and polearms up to 10 lb.
+* A bonus on a weapon counts only for that weapon. A bonus on gloves or cuffs counts for
+  everything, also for shooting and throwing. More and more of it helps less and less.
+* A stab in the back and a critical hit do not add up. The better one counts.
+
+## How enemies miss you
+
+When somebody hits at you, this happens in order:
+
+> 1. A shield field around you may stop it.
+> 2. You may dodge.
+> 3. You may parry with your weapon or block with your shield.
+> 4. Your armour may stop it.
+> 5. It hits. Your armour takes away a part of the damage.
+
+Shots and bolts: you may dodge, the shield field, then you may reflect it if you have an
+item for that, then you may block it. Armour does nothing against shots, breath, grenades
+and powers. A shield can also cover you a little against breath and explosions.
+
+# ARMOUR
+
+More armour class (AC) makes enemies miss, and strong enemies miss less. It also takes
+away damage, up to 200 AC. Aim for about 40 at level 15, 60 at level 25, 90 at level 35.
+
+# PARRYING AND BLOCKING
+
+Press m to see your chance, if you have Combat.
+
+* Big weapons parry better than small ones, and Melee Weapons helps a lot.
+* The number in brackets on a shield, like [17%], is how often it blocks. Bigger is better.
+* Soldiers, Jedi, Sith, Smugglers and Bounty Hunters parry best. Infiltrators and Temple
+  Guards are nearly as good. Soldiers and Temple Guards block best.
+* Being confused, blind, stunned or seeing things makes both worse.
+* With 25 or more in Lightsaber Forms you bat blaster bolts away.
+
+# CRITICAL HITS OF ENEMIES
+
+A blow with nearly all of its possible damage can cut you or stun you. That only happens
+from 20 damage on, so good armour helps against it, too.
+
+## Shield fields and burning armour
+
+Some items and enemies have a field that hurts whoever hits them: fire, cold or
+lightning. It hurts for each blow. So if you hit very fast, a burning enemy hurts you
+very often. Resist it, or shoot.
+
+A few enemies reflect bolts. Half of what you shoot at them is wasted. It does not come
+back at you.
+
+If you reflect: 75% of shots and packs, 45% of bolts from powers and gadgets, 60% of
+what traps shoot. It flies back to where it came from.
+
+## Resistances
+
+Without resistance, one breath of a big enemy can kill you. This is how it works:
+
+* A resistance from something that you wear, or from your species, cuts the damage to a
+  third (for fire, cold, acid, lightning, poison). It never adds up. One item is enough.
+* A resistance for a while, from a stim or from activating something, cuts it to a third
+  again. Together only a ninth is left. This is called double resistance. It exists only
+  for these five.
+* The rare kinds cut damage a little less, to about a half or two thirds, but they stop the
+  nasty effects.
+* Immunity: nothing at all, not to you and not to your things.
+* Weakness: twice the damage. Any resistance against the same thing cancels it. Droids are
+  weak against lightning, Umbarans against light.
+
+A single attack does not do more than 1,600 before resistance.
+
+# WHEN DO YOU NEED WHAT?
+
+| level 10 | fire, then acid
+| level 15 | cold, lightning, no fear
+| level 20 | free movement. Without it you can be held until you are dead.
+| level 25 | all of the first four, poison, something that shows the invisible
+| level 30 | no confusion, no blindness, so that you can always read a chip. Pulse, holding your experience.
+| level 36 | radiation, plasma, disruptors, noise, shrapnel, items that keep your attributes, mind reading
+
+## Kinds of damage
+
+The second number is the most that a breath or blast can do. How hard it is depends on
+the health of the enemy at that moment. So a wounded enemy blasts less.
+
+|= Kind | Most | What it does if you do not resist
+| Fire | 1,200 | burns chips, field generators, clothes. Lowers strength
+| Cold | 1,200 | breaks stims. Lowers strength
+| Acid | 1,200 | eats clothes, packs, chips, metal. Lowers charisma. A tarpaulin saves your backpack
+| Lightning | 1,200 | breaks cuffs, empties gadgets, weakens pendants. Lowers dexterity
+| Poison | 800 | poisons you
+| Toxic waste | 800 | poison that eats your things like acid
+| Light | 400 | blinds. No blindness helps too
+| Darkness | 400 | blinds. No blindness helps too
+| Noise | 400 | stuns, up to a knockout
+| Shrapnel | 400 | cuts
+| Stun gas | 400 | confuses
+| Pulse | 250 | moves you, up or down a floor too, and can swap two of your attributes for good
+| Radiation | 550 | drains experience
+| Plasma | 600 | confuses, makes you see things, drains experience
+| Disruptor | 500 | lowers the bonuses of your gear
+| Water | 300 | stuns and confuses. Very strong as a grenade
+| Shockwave | 200 | stuns. Noise resistance stops that. Nothing stops the damage
+| Glue | 200 | slows you a lot. Free movement helps a little
+| Gravity | 150 | moves you, slows you, stuns you. Soft landing takes away some of it
+| Pure energy | 350 | only damage, but thermal detonators do much more. Hardly anything resists it
+| Stasis | 150 | drains experience and attributes
+| Disintegration | 300 | nothing helps
+| Rocket | 800 | fire, shrapnel and noise in one. Each resistance takes away a part
+| Ice | 500 | cold and shrapnel
+| Hot plasma | 150 | fire, lightning and a blow that stuns
+
+* Plasma resistance includes 'no confusion'. Hovering includes soft landing.
+* If a pulse has swapped two attributes, another pulse may swap them back. When all of your
+  attributes are at their best, a swap changes nothing any more.
+* Attacks on your mind hurt your sanity, see [[Losing your mind]]. Only a good saving throw
+  helps.
+* Needles that enemies shoot at you are a kind of their own. A good saving throw stops
+  them.
+
+## Life-draining weapons
+
+Some weapons and gloves drain life: a part of the damage heals you.
+
+* In close combat up to 50 health each turn, with a blaster up to 10 for each shot.
+* A weapon does it with every hit, gloves and other things with half of them. It does not
+  add up, the best one counts.
+* It does not work on droids, on things that were never alive, and on whirlwinds.
+
+## Cloaking and invisibility
+
+These are two different things.
+
+# INVISIBLE
+
+Some items and stims make you invisible. Enemies then see you only now and then. They
+stumble around and shoot less.
+
+* It works better the higher your level is and the farther away they are. A lamp in your
+  hand makes it twice as easy to see you, an item that wakes everybody up three times.
+* It does not work on bosses at the end of dungeons, on enemies who are invisible
+  themselves, and on some very sharp eyes.
+* It makes you hungry.
+* Other players see you only with something that shows the invisible.
+
+Enemies can be invisible, too. Something that shows the invisible helps, or heat vision if
+the enemy is warm, or mind reading if it has a mind. If something hits you and you see
+nothing, leave.
+
+# CLOAKED
+
+Smugglers learn this at level 15. Press V. After a moment nobody sees you, except for a few
+who always do. You are slow while you do it. You cannot do much without ending it: when
+you attack, the first blow is a stab in the back. It does not work with heavy armour, a
+shield, a big weapon or a disguise. Your party still sees you.
+
+## Phasing
+
+A few weapons and one legendary item let you walk through walls for a while, and one suit
+of armour always does. You see "You fade into a phase field!".
+
+* You can walk out of every fight, and take things out of closed rooms.
+* You cannot hit anybody who is not phased as well, and nobody will be hit by you by
+  itself. Your powers do half the damage.
+* In vaults where jumping does not work, phasing stops. You can end up stuck.
+
+## Heroism, fury and rage
+
+Many stims, items and techniques give one of these three. They last a short time. The same
+one twice does not add up.
+
+| Heroism | no fear, 10 more health, 12 more to hit
+| Battle rage | no fear, heals 30, 20 more health, 10 more strength, 10 less armour. You throw farther
+| Fury | no fear, 5 faster, 10 more damage in close combat, but 10 less to hit and 20 less armour
+
+Heroism goes with either of the others. Rage and fury do not go together.

@@ -1,0 +1,304 @@
+// Chapter 4: getting better.
+
+## Experience
+
+You get experience for each enemy that you beat. Strong ones give more, and your own
+level divides it, so weak enemies soon give nearly nothing. You also get a little for
+disarming traps, opening locks, and using something unknown for the first time.
+
+In StarNET everybody learns 30% faster than in TomeNET.
+
+{{experience}}
+
+The table is the same for everybody. A species or class that learns slowly gets less for
+each enemy: with 150% you get two thirds.
+
+# TOO EASY FLOORS
+
+From level 20 on, floors that are too easy for you give less. The table says which
+dungeon level you need for full experience. If you are a little above it, you still get
+a part. More than 5 levels above it, you get nothing. The number of your floor is yellow
+or grey then.
+
+{{depths}}
+
+In a party the highest character counts for everybody.
+
+# LOST EXPERIENCE
+
+If something drained your experience, it is shown in yellow. Until you have it back,
+only 10% of what you earn counts for your real total. So get it back quickly: a stim of
+Restore Life Levels, a datachip of Life, or a stim of Life.
+
+# GOOD TO KNOW
+
+* Level 50 is the end until Jabba is dead.
+* Some floors give more: those that you cannot leave easily, see [[Kinds of dungeons]].
+* A med drone still gets half the experience when friends fight.
+* If you fall back some levels and rise again, you do not get new skill points for them.
+  You still have the old ones.
+
+## Skill points
+
+You get 5 for each level. Press G. Up and down choose a skill, right puts a point in.
+ENTER opens and closes a group.
+
+| orange | you could learn it, it is still at 0
+| white | you have learned some of it
+| light blue | as high as it can be now
+| dark grey | your class cannot learn it
+| light grey | only a headline
+
+* The first number behind a skill is what you have, the second one, in brackets, is what
+  one point adds.
+* A skill can be at most 2 above your level, and never above 50.
+* Skills raise the skill above them a little. Swimming, Climbing and Digging help Health a
+  lot.
+* If you made a mistake, type /undoskills. That works once per level, and only before you
+  go into a dungeon again.
+* The Fence in the Jawa Trading Camp can take back skill points later, see
+  [[Stores and what they do]].
+* Force Resistance and the Force do not go together. As soon as you put a point into
+  Force Resistance, you cannot use powers, gadgets or disguises any more.
+
+## What the skills do exactly
+
+# FIGHTING SKILLS
+
+- Combat | More armour without trouble: 0.6 lb per point before you get slow and clumsy,
+  0.3 lb before you lose energy, 0.25 lb before you lose the tricks of a Smuggler (see
+  [[Weight]]). You hit more often and get disarmed less. Fear, stun and confusion do not
+  last as long on you, and last longer on others. With 1 point or more you can press m to
+  see your chance to parry and block. You judge weapons and armour better, see
+  [[Unknown items]].
+- Melee Weapons | 1 more to hit for 3 points and 1 more damage for 10 points. You parry
+  better: up to 10% with one hand, 15% with a big weapon in both hands, 20% with a real
+  two-handed one. A few more critical hits.
+- Vibroblades, Polearms, Batons and Clubs, Lightsaber Forms | Much better with that kind
+  of weapon. One more blow at 25 and at 50.
+- Critical Strikes | Only for blades and polearms up to 10 lb. 2.5 points are worth about
+  as much as +1 critical hits on a cuff.
+- Unarmed Combat | See [[Unarmed Combat in detail]].
+- Interception | You stop enemies next to you from shooting, using powers, or running away.
+  Everybody who has this skill can do it a little from the start, and better with each
+  level. It works best against shots. It does not stop shouts, breath or rockets, and not
+  while you are blind, stunned or confused. Press m to see your chance.
+- Marksmanship | 1 more damage for 5 points with every blaster, more critical hits, and
+  the [[Special shots]].
+- Blaster Pistols | One more shot at 10, 20, 30, 40 and 50. 1 more damage for each 10. Bolts
+  can bounce to other enemies. From 15 on they bounce towards enemies, from 25 on they
+  leave sleeping ones alone. The note !R on the blaster stops the bouncing.
+- Blaster Rifles | One more shot at 12.5, 25, 37.5 and 50. 1 more damage for each 7.
+- Heavy Blasters | A higher multiplier at 12.5 and 37.5, one more shot at 25 and 50. The
+  weight slows you by 4 at first and by nothing from 40 on.
+- Sniper Rifles | A bolt into somebody who sleeps does half as much more, and up to three
+  times the damage at 50. Next to an enemy your damage is halved.
+- Throwing Discs | One more throw at 17, 34 and 50, and more damage. The disc comes back
+  more often. Discs can bounce, and enemies who reflect shots cannot reflect them.
+
+The rate of fire of your blaster multiplies your shots, see 'Blasters'.
+
+# SNEAKY SKILLS
+
+- Sneakiness | Up to 7 faster. You notice more traps and doors.
+- Stealth | 2 points are 1 step. Sleeping enemies stay asleep longer.
+- Stealing | See [[Stealing from stores]].
+- Backstabbing | More damage against enemies who sleep, run away, or cannot see you
+  because you are cloaked. Blades and polearms up to 10 lb, or bare hands against somebody
+  with a neck. With two weapons you stab twice. It can stun.
+- Dodging | You step aside. Works against blows, shots, single bolts and traps. Not with a
+  shield, not with heavy armour, and less with everything that you carry. If the skill is
+  as high as your level, you dodge up to two thirds of the blows of an enemy of your
+  level, and half of those of an enemy twice as strong. Press m to see it.
+- Calmness | Enemies next to you cannot stop you so easily when you shoot, take a hatch,
+  or set a trap.
+- Traps | See [[Setting traps]]. You also spot and disarm traps better, and avoid their
+  effect more often. Sometimes you get a trap kit out of a trap that you disarm. From 10
+  on: the Steam Blast.
+
+# OTHER SKILLS
+
+- Gadgets | You use gadgets with less failure, they get stronger, and modules recharge
+  faster. From 10 on you can use an antistatic wrapping. See [[Gadgets in detail]].
+- Force Resistance | Each point gives 1% to stop powers near you, those of enemies and those
+  of others. A Cortosis Blade adds up to 30%. 75% is the most. The field reaches one
+  square for each 9%. Your party is not affected. Gadgets of enemies and breath still
+  work. Good and bad effects on you end sooner.
+- Holo-Disguise | See [[Holo-disguise details]].
+- Health | 2 health for each point. You heal faster, and stamina comes back faster. Sickness
+  goes away sooner. At 10 your sanity is shown as a bar, at 20 in percent, at 40 as a
+  number.
+- Swimming | 1 is all you need. From 0.7 on you can run through water.
+- Climbing | 1 is all you need. Below 1 it does nothing.
+- Digging | See [[Digging]]. From 5 on you find chemicals, see [[Mixing your own
+  explosives]].
+
+## Your abilities on the character sheet
+
+Press C. These words go from Bad and Poor over Fair, Good, Very Good, Excellent, Superb
+and Heroic to Legendary. When Legendary is golden, it cannot get better.
+
+# FIGHTING
+
+FIGHTING: how often you hit in close combat, and how hard it is to disarm you.
+
+# BLASTERS/THROW
+
+BLASTERS/THROW: how often you hit with a blaster, or with things that you throw.
+
+# SAVING THROW
+
+SAVING THROW: how well you resist everything that is not plain damage: fear, confusion,
+blindness, being slowed or held, being moved, attacks on your mind. Wisdom and your
+level help.
+
+# STEALTH
+
+STEALTH: how quietly you move. Heavy disguises are loud.
+
+# PERCEPTION
+
+PERCEPTION: how often you look around for traps and doors by yourself while you walk.
+
+# SEARCHING
+
+SEARCHING: how much you find when you do look.
+
+# DISARMING
+
+DISARMING: traps and locks. Intelligence, dexterity and the Traps skill help.
+
+# GADGET
+
+GADGET: how well you use emitters, field generators, modules and things that you
+activate.
+
+# BLOWS/ROUND
+
+BLOWS/ROUND: how often you hit in one turn, see [[Blows per turn]].
+
+# SHOTS/ROUND
+
+SHOTS/ROUND: how often you shoot in one turn.
+
+# INFRA-VISION
+
+INFRA-VISION: how far you see warm creatures in the dark. 10 ft are one square. Not all
+enemies are warm.
+
+The second page (press h) lists everything that you wear and what each thing gives you. A
+plus is a resistance, a * is an immunity, s keeps an attribute, a red - is something bad. A
+yellow column belongs to an item that still hides something.
+
+Age, height, weight and social class do nothing.
+
+## Techniques
+
+Some tricks cost stamina (ST) instead of energy. Press m to use them, and put the good
+ones onto a key. Stamina comes back slowly, faster while you rest, and faster with
+constitution and Health.
+
++ Sprint | 6 ST. You walk twice as fast for a while. Not for running.
++ Taunt | 2 ST. An enemy who keeps his distance comes to you. Or he leaves your friend alone and takes you.
++ Throw Dirt | 3 ST. Blinds an enemy next to you.
++ Bash | 6 ST. Hits with your shield and can stun. Also on the B key.
++ Distract | 1 ST. You look harmless, so the enemy picks the friend next to you.
++ Apply Poison | Poison from a stim of Poison or a poisonous fruit on your weapon, for a short time. Fruit and stims with the note !k are not used.
++ Track Animals | 3 ST. Shows the animals around you.
++ Perceive Noise | 2 ST. You hear where creatures are. Some are too quiet.
++ Flash Bomb | 4 ST. Blinds everybody around you.
++ Steam Blast | Opens a locked door or a crate with a bang. See below.
++ Spin | 5 ST. Hits everybody around you and can stun them.
++ Berserk | 10 ST. Battle rage, see [[Heroism, fury and rage]].
++ Shadow Run | 10 ST. Only for a Crime Lord. You are very fast, hard to hit and cannot be stopped, until you do something that needs a steady hand.
+
+The numbers are the levels at which each class learns them:
+
+{{techniques}}
+
+# STEAM BLAST
+
+You need a Gas Vent trap kit or a blast charge, and a stim of any kind. Put the note !B on
+both. Use the technique, then walk against the door, or stand on the crate. Do not walk
+anywhere else in between. It goes off after 8 seconds. !B10 on one of them makes it 10
+seconds. A trap on the crate may go off, too.
+
+## Special shots
+
+Marksmanship teaches you these. They are on the m key.
+
++ Flare Shot | From Marksmanship 4 on. 2 ST. Your next shot burns. It lights up the place where it lands, or burns the enemy. Costs a fuel canister.
++ Precision Shot | From 8 on. 7 ST. You aim for a turn. The next shot does much more damage, most of all to somebody who runs away.
++ Craft Power Packs | From 10 on. Only Smugglers and Gunslingers. Makes power packs out of bones or rubble. From 20 on they can be special ones.
++ Double Shot | From 16 on. Switches double shots on and off. Two bolts at once, but each is weaker. Costs a little stamina.
++ Barrage | From 25 on. 9 ST. Six bolts at once at one enemy, in half a turn. It can stun. It costs the charge of six shots.
+
+## Stances
+
+Soldiers, Temple Guards, Infiltrators, Bounty Hunters and Sith can stand in three ways.
+Press m. Changing takes half a turn.
+
+| Balanced | normal.
+| Defensive | You block much more with a shield. Without a shield you parry more. You are stunned less, and robbed less. You do less damage in close combat, and half of it with a blaster.
+| Offensive | Your blows can stun. You stop enemies more often. You hardly parry or dodge, and your armour is 30 lower. You need a weapon that is big enough for two hands.
+
+|= Rank | Block, damage | Parry without a shield, damage
+| Defensive 1 | +9%, 70% | +30%, 60%
+| Defensive 2 | +11%, 70% | +30%, 70%
+| Defensive 3 | +13%, 70% | +40%, 70%
+| Crime Lord | +15%, 70% | +50%, 70%
+
+You learn better ranks with your level:
+
+{{stances}}
+
+The Sith can use both from the start, but only rank 1.
+
+## Holo-disguise details
+
+Infiltrators and Adventurers can look like enemies, and fight like them.
+
+* Beat as many of a kind as its level: 16 of a level 16 enemy. Your Holo-Disguise skill must
+  be at least half of its level at that time. /forms lists what you have learned.
+* Press m to change. It takes a turn, less with more than 35 points.
+* Your things come along. What the new body cannot wear goes into your pack. Without hands
+  no weapon, without a head no helmet.
+* A mind that you do not have, you do not get. But nearly everything else:
+
+|= From it | You get
+| speed | a third of what it is faster than normal. Slow ones slow you a little
+| health | a part, if it has more than you
+| armour | a part
+| damage | a part, if it hits harder than you
+| resistances | the same. Of several immunities you get one, and choose it in the m menu
+| breath | the resistance, and you can use it
+| blows with poison, fire and so on | your blows do that, too
+| blows that drain an attribute | you keep that attribute
+| flying, swimming, digging, climbing | you can do it
+| invisible, reflecting, burning | you are
+| its tricks | in the m menu. Intelligence makes them work better
+| its weakness | also yours!
+| its weight | heavy ones are loud and hungry, small ones quiet
+
+* If it is better than you in something, you meet in the middle. If it is worse, you stay about
+  as you are.
+* Those who shoot give you one more shot, very good ones two.
+* Those who use many tricks give you more energy and intelligence.
+* Gamorreans, giants and heavy ones give strength, cats and sneaky ones dexterity. Droids and
+  Imperials cost charisma.
+* Fish out of water cannot breathe.
+* What comes from your own body, like the claws of a Trandoshan, is gone meanwhile.
+* From 30 points on you get 5 more energy for each.
+
+First ones that are easy to get and can wear everything: thugs and mercenaries from town,
+Jawas, small Tuskens. If you fight without weapons, take animals.
+
+# CUFFS OF HOLO-DISGUISE
+
+An empty cuff can store a disguise. Wear the cuff, change into the disguise, activate it (A).
+You forget that disguise, and the cuff has it.
+
+A full cuff lets somebody take that form for a while: wear it and activate it. The cuff is
+used up. You need the skill and the kills as if you had learned it. The time does not run
+in towns. Shortly before the end you begin to flicker. You can change back and forth in
+between, but each time costs a bit.

@@ -1,0 +1,727 @@
+// Chapter 0: how to operate the game. See build.py for how this file works.
+
+## All keys
+
+The game has two sets of keys. The normal one is listed first. If your keyboard has
+no number pad, switch on 'rogue_like_commands' (press = and then 1): you walk with
+the letters around H then. Where the second set differs, its key is in the second
+column.
+
+# WALKING
+
+| 1-9 | hjkl yubn | walk, and hit what stands in the way. Arrow keys work too, but not diagonally.
+| SHIFT+way | HJKL YUBN | run. NumLock has to be off. You cannot run while an enemy that is awake can be seen, except in Anchorhead.
+| . | . | run: then a direction
+| ; | - | the walk command. The key opens a guide search instead, which is more useful.
+| < > | < > | take a staircase, or a shortcut hatch (a violet +)
+| T or + | T, CTRL+way | dig through rock, rubble and trees
+| o c | o c | open and close
+| B | f | force a stuck door. This wakes up enemies nearby a little. With another player, you push past them.
+| D | D | disarm a trap. Gives experience.
+| CTRL+S | CTRL+S | jam a door with a iron spike
+| s | s | search the squares around you for traps and doors
+| S | # | search all the time. You are slower. Traps are shown on top of the items that lie on them.
+| V | V | cloak or uncloak, see [[Cloaking and invisibility]]
+| R | R | rest: health, energy and stamina come back faster. Not while something still hurts you, like poison.
+| _ | _ | drink from a water tap, or see what lies under your feet
+
+# ITEMS
+
+| i e | i e | your backpack and your equipment. SHIFT and the letter of an item puts its name into the chat.
+| I | I | look at an item closely. Only an item that is fully analyzed, or bought, shows everything.
+| w | w | wear or wield
+| W | W | the same, but into the second free place: second weapon, second cuff. A digging tool can become a weapon with it.
+| t | T | take off
+| x | S | swap: puts on what carries the note @x0, or takes it off again
+| X | X | swaps the two items with the note @x0
+| g | g | pick up. CTRL+G takes only one of a pile. Credits are always picked up.
+| d | d | drop
+| $ | $ | drop credits. 3k is 3,000, 2m is 2 million, 2m43 is 2.43 million, k6 is 600.
+| k | CTRL+D | destroy an item. Legendary items cannot be destroyed this way.
+| K | CTRL+C | join two piles that do not join by themselves. The level of the pile becomes 0, so nobody else can use it then. SHIFT and the letter of the item splits a pile instead.
+| q | q | use a stim
+| r | r | read a datachip
+| a | z | aim an emitter
+| u | Z | use a field generator
+| z | a | use a module
+| A | A | activate an item that you wear
+| / | / | use anything, whatever it is
+| E | E | eat
+| F | F | put fuel into your lamp, or join two glow rods
+| f | t | fire your blaster
+| v | v | throw something
+| b | P | look into a holocron or a bag
+| { } | { } | put a note on an item, or remove it, see [[Notes on items]]
+| & | & | automatic notes, see [[Automatic notes, picking up and destroying]]
+| H | CTRL+G | apply your automatic notes to an item now
+| h | CTRL+E | buy or sell a house, and its settings, see [[Houses]]
+
+# YOU, OTHERS AND THE WORLD
+
+| m | m | use an ability
+| G | G | spend skill points
+| C | C | your character. Press h there for more pages.
+| L | CTRL+W | look around on the map of the place where you are. ESC leaves it.
+| M | M | the map: outside of towns the whole planet, inside a dungeon a small map of the floor
+| l | x | look at things. With p you move the cursor freely, l looks at that square.
+| * | * | choose a target, see [[Targets and directions]]
+| ( | ( | choose another player as the target, the most wounded one first
+| ' | ' | look at the equipment of someone in your party, or in sight
+| ~ | ~ | everything you know: enemies, items, places, dungeons, players, server settings
+| \| | \| | the named enemies you know of
+| @ | @ | who is playing
+| # | # | the high scores
+| P | O | parties and guilds, see [[Parties and guilds]]
+| : | : | chat, or type a command like /ex
+| ! | ! | the notice board. You write on it with /bbs.
+| p | p | open your mind, so that another player can send you items with the Force
+| j | CTRL+A | steal from somebody. Better not.
+| Q | Q | delete your character for good
+
+# THE PROGRAM
+
+| = | = | options, see [[Options]]
+| % | % | macros, see [[Macros: one key for everything]]
+| ? | ? | help. Press it twice for this guide.
+| CTRL+P | CTRL+P | all messages so far
+| CTRL+O | CTRL+O | only the chat and important messages
+| CTRL+U | CTRL+F | volume of sounds and music
+| CTRL+N | CTRL+V | all sound on or off
+| CTRL+C | - | music on or off
+| CTRL+T | CTRL+T | take a picture of the screen (.xhtml, for a web browser). With SHIFT also as .png.
+| CTRL+R | CTRL+R | draw the screen again
+| TAB | TAB | how fast your connection is
+| SPACE | SPACE | stop digging, searching, or firing by itself
+| ) | ) | forget all keys that are still waiting
+| ^ \\ | ^ \\ | type a CTRL key, or a key without its macro
+| [ | [ | repeat your last chat line or command
+| , | , | answer the last person who wrote to you
+| CTRL+Q | CTRL+Q | save and leave. Do this in a town: elsewhere your character stays in the game for a while.
+
+If you close the window with the mouse, changes to the windows and the volume are not
+saved.
+
+
+## Typing and chatting
+
+Press ':' and type. Everybody reads it. To write to one person, put the name and a
+colon in front. The first letters of the name are enough, and the name of the account
+works too: 'Joh:hello'. If your text has a colon that is not meant like that, type it
+twice.
+
+# WHO READS IT
+
+Press TAB while you type to switch between everybody, your party, your floor and your
+guild. For one line only, start it like this:
+
+| !: | your party
+| $: | your guild
+| #: | everybody on your floor (in a town: everybody close to you)
+| +: | the last person who wrote to you
+| %: | only yourself. Useful in macros.
+
+/s says something to the people around you, /wh whispers to whoever stands next to
+you, and /me is for describing: '/me sits down' shows 'Joh sits down'.
+
+# KEYS WHILE YOU TYPE
+
+| CTRL+P N | your earlier lines, back and forth
+| CTRL+B V | to the start or the end of the line
+| CTRL+A S | one letter back or forth
+| CTRL+Q W | one word back or forth
+| CTRL+E | delete the word in front. As the very first key it lets you edit the text that the game suggests.
+| CTRL+D | delete the letter under the cursor
+| CTRL+C | search your earlier lines. * stands for anything. CTRL+C again for the next one, CTRL+F for the one before.
+| CTRL+K L | copy or paste. On Linux this needs the program 'xclip'. CTRL+K twice copies only the web address.
+
+# COLORS
+
+A { and a letter change the color of the rest of the line, {- goes back to the color
+before, and {{ is a normal {.
+
+| w W | white, light gray | r R | red, light red
+| s D | gray, dark gray | g G | green, light green
+| b B | blue, light blue | y o | yellow, orange
+| u U | brown, light brown | v m | violet, all colors
+
+/col and /acol show all of them. Names have colors too: white is a normal character,
+light blue an everlasting one, dark gray one with a single life, light gray a soloist,
+violet a Crime Lord, red a med drone that needs help, and dark blue an administrator.
+
+# PUTTING ITEMS INTO THE CHAT
+
+| \\\\a | the item in place a of your backpack
+| \\\\A | the item in place a of your equipment
+| \\\\\\Ab | the item in place b of your bag a
+| \\\\\\a | the item in place a of the store that you are in
+| \\\\_ | the item under your feet
+
+
+## Commands
+
+These are typed like a chat line and start with a /. Many have a short form. Words in
+< > are for you to fill in, and what stands in [ ] can be left out.
+
+# YOUR CHARACTER
+
+| /ex | your state in detail: turns per game turn, lives left, chance to block, houses, time of day, how deep you have been
+| /know | the same as the key ~
+| /ar [t]+ | hit enemies next to you by yourself. With t only in towns. /ar - switches it off, see [[Fighting by itself]].
+| /ftkon /ftkoff | keep firing at a target until it is dead, see [[Fire until it drops]]
+| /undos | take back the skill points of this level, once per level, as long as you have not entered a dungeon since
+| /testyourmight rsw | short /tym. Measures your damage from your next attack on. /tym show shows it.
+| /snbar | change how your sanity is shown. More ways open up with the skill Health at 10, 20 and 40.
+| /rest | rest
+| /job | what you are doing on Coruscant, see [[Coruscant: twelve jobs]]
+| /quest /xo | your quest, and a bounty contract, see [[Contracts and events]]
+| /evinfo /evsign <n> /evunsign <n> | events: what there is, take part, step back
+
+# ITEMS
+
+| /dress [text] /bed [text] | put on everything that fits into an empty place, or take it off. With a text only items that carry it.
+| /dis | destroy everything in your backpack that is noted as average, good, sabotaged, broken or worthless
+| /dis a | also everything without a note
+| /dis b | like a, but keeps enhanced items that are not sabotaged
+| /dis f, F | the item, or the whole pile, that you stand on. Works with a and b too: /dis Fa.
+| /tag [slot or *] [text] | put a note on everything that has none. Without a text it is !k, which protects from /dis.
+| /ut [text] | remove those notes again. /ut * removes all of them.
+| /at | apply your automatic notes to everything
+| /split <slot> [n] | split a pile
+| /stow /unstow <slot> | put everything into the bags where it belongs, or empty a bag
+| /apickup /adestroy /daunmatched | switch automatic picking up and destroying
+| /rec <place> | read your Speeder Recall, see [[Speeder Recall]]
+| /sip /fill /empty <slot> | drink from a tap, fill an empty stim case there, empty a stim
+| /mix <numbers> | mix chemicals, see [[Mixing your own explosives]]
+| /ing /chem | switch chemicals off as loot, or pick them up by themselves
+| /lite <slot> | refill your lamp from that place
+
+# PLACES
+
+| /fe | the feeling of this floor again, see [[What your feelings tell you]]
+| /dun | the name of the dungeon
+| /hou [o][l] | your houses. o: only your own. l: only here.
+| /paint /pstore | paint your house, or look into a store of a player, see [[Your own store]]
+| /time /stime /ctime | the time in the game, of the server, of your computer
+| /cough /shout /scream | wake enemies up a little, properly, or make them angry too
+| /tar <x> <y> | target a square, counted from where you stand
+
+# OTHER PLAYERS
+
+| /afk [why] | you are away. Hunger stops, and nobody can swap places with you. Poison goes on.
+| /info <text> | a line about you in the list of players
+| /page <name> /seen <name> /who <name> | ring somebody, when were they here, whose character is it
+| /note <name>:<text> | a message for somebody who is not here. /notes shows yours.
+| /ig <name> /ic /dnd | ignore somebody, the normal chat, or everything but your party
+| /tip <name> | give somebody next to you credits: your level times your level
+| /pbbs /gbbs /pnote /gnote | notice boards and notes for your party and your guild
+| /dice 3d6 /coin /shuffle /deal | dice, a coin, and a deck of cards that everybody around you can see
+| /bbs <text> /rfe <text> /bug <text> | notice board, and messages for the administrator
+
+# THE PROGRAM
+
+| /opty /optn /optt <name> | switch an option on, off, or over
+| /? <word> | look something up in this guide. /?r is your species and /?c your class.
+| /shot [name] /shotpng [name] | a picture of the screen
+| /ver x | the settings of the server. The same as ~ and then i.
+| /exit | save and leave
+
+There are also /hug, /pat, /poke, /slap, /wave, /applaud and /knock. They do nothing
+useful.
+
+
+## Notes on items
+
+Press { to write a note on an item and } to remove it. Some notes do something. You can
+write several, one after another.
+
+# NOTES THAT PROTECT
+
+A ! and the letter of a command stop you from doing that by accident. !k means that the
+item cannot be destroyed, !kds that it can also not be dropped or sold. This works for
+k, d, s, v, w, t, q, r, u, a, z, A, E, f and F.
+
+| !* | the short form of !k !d !s !v !=
+| !+ | the short form of !k !s !=
+| !% | nobody will ever pay anything for the item. The note itself is not kept.
+
+Put !w on everything sabotaged that you carry.
+
+# NOTES THAT HELP
+
+| != | pick it up when you walk over it
+| !g | pick up only one of a pile
+| !G[n] | do not join this with other piles, or only up to n
+| !K[n] | keep only n of these, and destroy the rest. Without a number 15.
+| !W[n] | warn you when there are n or fewer left. Without a number 10.
+| !L | load this into your blaster, or wield it, when what you use is gone. For power packs, throwing discs and thrown weapons. !L= also picks it up.
+| !M | join power packs of the same kind that have different bonuses. The bonuses are averaged.
+| !X[n] | a datachip or gadget for analysis: use it on every unknown item that you pick up. !X0 only for things like stims, !X1 only for all the rest.
+| !Q | do not tell how many are left. On a weapon that causes earthquakes: do not cause any.
+| !C | a module: tell you when it is charged again
+| !B | a gadget: beep if it did not work
+| !D | an emitter or field generator: empty it before you recharge it, so that it does not explode
+| !F | an emitter or module: may be used again and again with 'fire until it drops'. On a charge, !F5 is a fuse of 5 seconds.
+| !R | a pistol or throwing disc: shots do not bounce
+| !O | a pistol or throwing disc: shots may also bounce to enemies that sleep
+| !U | show the item in dark gray
+| !S | do not put this into a bag
+| !A !O !S | on a bag: put nothing into it by itself, nothing that you find, or only what you buy. With a 0 at the end it still takes what can join a pile in it.
+| !$100 | on gift wrapping: wrap 100 credits
+| # | the text behind it is shown right after the name of the item
+
+# NOTES FOR KEYS
+
+An @, the letter of a command and a number let you use an item without knowing where it
+is: with the note @q1 the keys q and 1 always use that stim. That is what macros need.
+If two items have the same note, the upper one is used. With @F% on your glow rods, F
+does not even ask.
+
+| @x0 | for the key X, which swaps two items
+| @R | for /rec, see [[Speeder Recall]]
+| @O | for [[Fighting by itself]]
+| @S | the price in [[Your own store]]
+| @I<text> | on a recharging chip: always use it on the gadget with this text in its name
+
+# NOTES THAT WRITE THEMSELVES
+
+If you write @@ as a note on an analyzed item, the game replaces it by a list of what
+the item can do. @@@ is shorter and leaves out what is obvious.
+
+| +S ^S -S _S | more of an attribute, more and kept, less, kept (S I W D C, and H for charisma)
+| HP MP Spd Att Crt Stl | health, energy, speed, extra attacks, critical hits, stealth
+| Src IV Dsr Dig Lu | searching, night vision, disarming, digging, luck
+| Xm Xs | more damage, more shots with a blaster
+| f c e a | protects against fire, cold, electricity, acid. 'Base' means all four.
+| *F *C *E *A *P | the same things do nothing to you at all
+| Po Wa Nt Nx Ca Di | poison, water, radiation, pulse, plasma, disruptor fire
+| So Sh Lt Dk Ti Ma | noise, shrapnel, light, darkness, stasis, pure energy
+| Bl Cf Fe HL FA RT | blindness, confusion, fear, life draining, free action, being moved
+| SI Lv FF SD | see invisible, hovering, soft landing, slow metabolism
+| Rg Rgm Refl Inv AM | heals faster, energy faster, reflects bolts, cloaks you, Force dulling
+| BF BC BE BA BP | your blows burn, freeze, shock, corrode, poison
+| +oTPaWUD | good against Tuskens (o), Gamorreans (T), giants (P), animals (a), Imperials (U), droids (W), krayts (D). A * means deadly.
+| ~oTPaWUD | you feel where they are. ESP means everybody.
+| Tele NT | moves you around by itself, or never lets you be moved
+| Dr Drm Drx Aggr | costs health, energy, experience, or wakes everybody up
+
+// Order of W and U: TomeNET says animal/undead/demon/dragon for aWUD.
+
+
+## Speeder Recall
+
+A datachip or module of Speeder Recall takes you a long way: down into a dungeon, up
+again, or from town to town. It takes a while until you leave (15 to 35 turns). Until
+then the number of your floor is orange. If you use a second one while you wait, you
+stay where you are.
+
+Without a note it does what makes sense: inside a dungeon it brings you out, at the
+entrance of a dungeon it brings you to the deepest floor that you have seen there, and
+anywhere else to the last town that you visited.
+
+To choose the place yourself, put the note @R on it and type where you want to go:
+
+| /rec -7 | to floor 7 of the dungeon at whose entrance you stand
+| /rec 32 32 | to the place 32,32 on the map, which is Anchorhead
+| /rec | just use it
+
+If you have switched on 'depth_in_feet', floors are counted in feet: floor 7 is -350.
+You can also write the place straight onto the chip: @R-350 or @RW32,32.
+
+* You have to have been at that place or that deep before, and alive. What you see as a
+  med drone does not count.
+* It either crosses the map or goes into a dungeon, not both. From Anchorhead into a
+  dungeon somewhere else you need two chips.
+* It flies at most 24 places far. For more you need another one.
+* It never leaves the planet that you are on, see [[Flying, walking and riding]].
+* When you arrive, and also when you take a staircase, you are protected for a few
+  turns: 40 out of 100 attacks bounce off, and the others do half damage.
+* Some places block it. Then you feel a static discharge and nothing happens. It also
+  does not work out of a jail.
+
+
+## Automatic notes, picking up and destroying
+
+You do not want to write @q1 on every new stim. Press & for a list of automatic notes.
+Press ENTER on a line, type a part of the name of the item ('of Bacta'), press ENTER, and
+type the note. From now on every item that comes into your backpack and has this text in
+its name gets the note. The first line in the list that fits is used, and capital
+letters matter.
+
+* A # in the middle stands for any text: 'Module#Healing'.
+* A $ in front makes it a regular expression. Capital letters do not matter then.
+* f makes a line write over notes that are already there.
+* a switches a line to picking up (a green a), then to destroying (a red A), then back.
+  A line with only a # means everything. This works only while the options
+  'auto_pickup' and 'auto_destroy' are on, and never inside houses.
+* 'destroy_all_unmatched' destroys everything that no line fits. Think twice.
+* s saves the list. If the file has the name of your character, your species or your
+  class, it is loaded by itself.
+
+The game has notes of its own, if the option 'auto_inscr_server' is on:
+
+| @r1 @r2 | Short Hop, Escape Route | @q1 | Bacta Infusion
+| @r3@R | Speeder Recall | @q2 | Speed
+| @r4 @r5 | Flare, Analysis | @q3 | Resistance
+| @r6 @r7 | Credit Scan, Confusing Strikes | @q4 | Restore Life Levels
+| @r8 | Trap and Door Demolition | @z3@R | module of Speeder Recall
+| @r9 @r0 | Area Scan, Ration Drop | @C1 to @C0 | chemicals
+
+
+## Macros: one key for everything
+
+The game does not wait while you look for a stim. So put everything that may save your
+life on a single key. That is a macro: a key that types other keys for you.
+
+# THE EASY WAY
+
+Press % and then z. The macro wizard asks you what the key should do and which one it
+is. Then press s to save, and just confirm the name that it suggests: a file with the
+name of your character is loaded every time you play it. Wherever the wizard asks for
+the name of an item, you can also type a note like @q1.
+
+# KEYS THAT WORK FROM THE START
+
+F1 fires at the nearest enemy, F3 uses the stim with the note @q1, F6 reads the chip with
+@r1, X swaps two items with @x0, a comma answers the last private message, and ;
+searches this guide.
+
+# BY HAND
+
+Press % and then a, and type what the key should do. Then press h ('hybrid macro') and
+the key. Do not forget to save with s.
+
+| \\e)q1 | use the stim with the note @q1
+| \\e)r@Short Hop\\r | read a Short Hop, no matter which note it has
+| \\e)*tf- | fire at the nearest enemy
+| \\e)*ta1- | aim the emitter with the note @a1 at the nearest enemy
+| \\e)*tv1- | throw the item with the note @v1 at the nearest enemy
+| \\e)m@10\\r12 | set the trap kit with the note @m1 and load it with the item @m2
+| :!: | start a chat line to your party
+
+What the signs mean:
+
+| \\e | ESC. Leaves whatever you were just doing.
+| ) | forgets all keys that are still waiting. Without it, hitting the key ten times makes you fire ten times, while you should be running away.
+| *t | choose the nearest enemy as the target
+| - | use the target that was chosen. If there is none, nothing happens and nothing is used up.
+| @name\\r | in place of an item: the first item with this text in its name. Capital letters matter.
+| \\r | ENTER
+| \\s | SPACE
+| ^q | CTRL+Q. ^ works with every letter.
+| \\w05 | wait for half a second (always two digits). Useful after changing clothes.
+| \\W0100 | wait up to ten seconds. SPACE goes on, ESC stops everything.
+
+# ABILITIES HAVE NUMBERS
+
+The list behind the key m grows with your character, so its letters change. Its numbers do
+not. Type @ and the number:
+
+| 1 | fight with both weapons, or only with the first
+| 3 | holo-disguise and its powers | 9 | your chance to interrupt
+| 4 | fire until it drops, on or off | 10 | set a trap
+| 5 | fighting techniques | 11 | the Force
+| 6 | shooting techniques, making packs | 12 | mix a demolition charge
+| 8 | your chance to dodge | 13 | combat stance
+|  |  | 14 | your chance to parry and block
+
+# THREE KINDS OF MACROS
+
+A normal macro always works, even while you type a chat line. A hybrid macro works
+everywhere except while you type text. A command macro works only while the game is not
+asking you anything. Hybrid is right nearly always. d in the menu deletes the macro of a
+key, for example if you have put one on a key that you need.
+
+# SHORTCUTS
+
+The menu also has 'quick and dirty': it adds the \\e) by itself and knows the short forms
+P (disguise power), I (disguise as), F (fighting technique), S (shooting technique),
+M (the Force), R (charge), T (trap) and s (stance). A macro recorder is there too: it
+writes down what you type until you open the menu again.
+
+# FILES
+
+Macros are kept in 'lib/user'. These are loaded one after another, and a later one wins:
+global.prf, the file of your species, of your class, and of your character. Capital
+letters matter. If you use disguises, 'Name^Womp rat.prf' is loaded while Name looks like
+a womp rat. linux_fighter.prf and linux_caster.prf are examples to start from: load one
+with % and l.
+
+
+## Targets and directions
+
+Whenever the game asks for a direction, you can answer with:
+
+| 1-9 | that direction. 5 is your target, or yourself if you have none.
+| * | choose a target now
+| - | the target that you had. Without one, nothing happens.
+| + | the same, but without a target it asks you
+
+And when it asks for a target:
+
+| t or 5 | the nearest enemy. If two are equally near, one that is awake.
+| SPACE | the next one
+| p | move the cursor freely, then t
+| q | no target at all
+
+( does the same for friends: first whoever is hurt most, then whoever is nearest. With the
+option 'use_old_target' you keep a target as long as it can be hit, and with
+'auto_target' the nearest enemy is chosen without asking.
+
+
+## Options
+
+Press =. The numbers are pages with options, and the other letters are for windows, fonts,
+colors and sound. A change counts until you leave. To keep it, save it to a file (s): a
+file called global.opt is for all characters, and one with the name of a character only for
+that one.
+
+These are worth knowing. The word in front is also what /opty and /optn want.
+
+| big_map | the map is twice as high. Try it. The key b in the options does the same.
+| font_map_solid_walls | walls are solid blocks. Switch it off if walls look strange with your font.
+| ascii_items | items are letters instead of pictures, with the picture fonts
+| wide_scroll_margin | the map moves early, so that nobody shoots at you from outside of the picture. Keep it on.
+| exp_bar | your experience as a bar instead of a number
+| exp_need | how much experience you still need, instead of how much you have
+| depth_in_feet | floors in feet. One floor is 50 feet.
+| colourize_bignum | large numbers are easier to read
+| hide_unusable_skills | leaves out skills that you can never learn
+| short_item_names | 'Stim of Speed' instead of 'Hazy Stim of Speed'
+| overview_startup | your character sheet starts with what protects you
+| alert_hitpoint | beep when your health or sanity is low
+| alert_offpanel_dam | beep when you are hurt while you look at another part of the map
+| warn_unique_credit | beep when you hit a named enemy that you have killed already
+| safe_macros | a macro stops if a part of it fails
+| safe_float | right after you died, you cannot leave the floor by accident. Your things would be gone.
+| easy_open easy_disarm easy_tunnel | open doors, disarm traps and dig by walking into them
+| always_pickup | pick up everything you walk over
+| auto_afk | you are 'away' after a few minutes
+| idle_starve_kick | leave the game when you starve and do nothing. Saves lives.
+| clear_inscr | notes for keys are removed from items of other players, so that your keys do not use the wrong stim
+| autooff_retaliator | do not hit back while you are protected after a staircase
+| use_old_target auto_target | see [[Targets and directions]]
+| disable_flush | leaves out small pauses. Helps with a slow connection, but shots look worse.
+| taciturn_messages | fewer messages
+| limit_chat | only chat from people on your floor
+
+# IF FLICKERING LIGHT IS A PROBLEM FOR YOU
+
+Switch these on: no_weather, disable_lightning, no_flicker. And switch these off:
+view_animated_light, recall_flicker, flash_player, flash_insane.
+
+
+## Colors, fonts, windows and sound
+
+* Fonts: = and then f. + and - change the font of a window, and F makes all windows bigger or
+  smaller. Fonts with 'tg' in their name have pictures, the others show letters. Your own
+  fonts belong into ~/.fonts together with a file fonts.dir. A font that has no size like
+  12x24 in its name has to be written into lib/xtra/fonts-x11-menuscan.txt.
+* Windows: = and then w. You choose what each window shows. One for the chat is a good
+  idea, and one can show the inside of your bags. v in the font menu shows or hides a
+  window.
+* Colors: = and then C. There are also sets of colors for people who cannot tell red
+  from green or blue from yellow. If you use one, switch off 'palette_animation'. Dark blue is
+  hard to read on many screens, so there is an extra switch to make it lighter.
+* Sounds: = and then n is a list of all sounds, = and then N of all music. t switches one off,
+  + and - change its volume, and that is remembered. = and then X chooses between several
+  sound packs: folders in lib/xtra whose names begin with 'sound' or 'music'.
+* What fits which font is in lib/user/font-custom-<font>.prf. If you want other
+  pictures for something, change it there.
+
+
+## What the screen tells you
+
+On the left, from the top: your species, class and title, level, experience, credits, a
+line for burdens, the speed of your connection, your six attributes, sanity, armour class,
+health (HP), energy (MP), stamina (ST), and a line for how you fight. Yellow numbers mean
+that something is drained and can be restored.
+
+| Bl Df Of | balanced, defensive or offensive stance
+| DH MH | you use both weapons, or only the one in your main hand
+| FK | fire until it drops is on
+
+At the bottom you see your place on the map, whether you are hungry, and what is wrong
+with you. On the right are your speed, your blows or shots per turn, and the floor.
+
+# THE COLOR OF THE FLOOR
+
+| white | you get full experience here
+| yellow | you are a bit too good for this floor and get less experience
+| gray | you are much too good and get nothing
+| orange | Speeder Recall is on its way
+| * | light blue, behind the number: on the next floor you will get a feeling, see [[What your feelings tell you]]
+
+# THE LINE FOR BURDENS
+
+If one of these signs appears, something is too heavy or in the way. How much you can carry
+is in [[Weight]].
+
+| ( brown | your armour is too heavy. You hit less often and are louder.
+| ( blue | your armour is too heavy for dodging, sneaking or two weapons
+| ( yellow | your armour is too heavy for unarmed combat
+| ( violet | your armour is so heavy that you have less energy
+| ] violet | your gloves disturb the Force, so you have less energy
+| / red | your weapon is far too heavy for you. You hit almost nothing.
+| \\ red | your digging tool is far too heavy
+| \\ orange | the weapon does not suit your class
+| / yellow | a weapon that wants both hands, and a shield. You hit less often and do less damage.
+| \| green | you use a one-handed weapon with both hands. That is a small bonus.
+| [ red | your shield is far too heavy
+| } red | your blaster is far too heavy
+| } yellow | you have a shield on your arm, so you shoot worse
+| F light red | your backpack is too heavy for the free action of unarmed combat
+
+
+## Words that players use
+
+| AC | armour class
+| AFK | away from the keyboard
+| BpR, SpR | blows and shots per round
+| BM | the Black Market
+| cheeze | not quite cheating. Like giving a beginner the gear of a level 40 character.
+| dive | going much deeper than your level allows
+| EA | extra attacks, from an item
+| ego | an enhanced item, like a blaster 'of Accuracy'. 'Double ego' if it has two names.
+| EL | everlasting, a character with endless lives
+| ESP | you feel where creatures are. It does not work on those without a mind.
+| FA | free action: nothing can hold or paralyze you
+| FF | soft landing (feather falling)
+| ID, *ID* | analysis, and full analysis
+| loot | what the dead leave behind
+| mob | an enemy
+| OoD | out of depth: an enemy or item that you would expect much deeper
+| pit, nest | a room full of enemies of one kind, see [[Vaults, pits and nests]]
+| pseudo-ID | you feel after a while whether an item is any good
+| randart | a legendary item that was made by chance and is not in the list
+| res | protection against something. Or bringing back the dead.
+| RL | real life
+| scumming | taking the same stairs again and again until you like the floor
+| SI | seeing the invisible
+| static | a floor that stays as it is after you left
+| true art | a legendary item from the list, which exists only once
+| unique | an enemy with a name of its own
+
+Levels of things: an item has the level from which it is found ('klevel'), and the level that you
+see on it ('olevel'), which rises the deeper it was found. An enemy has the level from which it
+appears ('rlevel') and its real level ('mlevel'). If you meet it 8 floors deeper than that, it is
+one level higher, and one more for every 3 floors. With each level it becomes tougher, faster,
+better protected, or hits harder.
+
+
+## Good to know
+
+* Characters are never deleted for being old, and neither are accounts. The server can change
+  that.
+* Do not leave the game in a dungeon. Your character stays there for half a minute after you are
+  gone, and the floor may be a different one when you come back.
+* Things on the ground disappear: after about 20 minutes in towns and outside, after 45 minutes in
+  dungeons. If somebody died there, it takes a day. Keep your things in a house.
+* A dropped legendary item is lost as soon as you leave a place outside of the towns.
+* Inside a house, things do not form piles. When the floor is full, the next one is gone.
+* New enemies come in over time, and those are always awake. They can be up to 40 levels stronger
+  than the floor, and your feelings do not warn you.
+* What you find depends on the enemy, the floor and luck, not on your species or class.
+* An enemy that picks something up keeps it for good in 3 out of 10 cases.
+* Below character level 3 your things are gone when you die.
+* A save file belongs to the server. Copy lib/save if you want a backup.
+
+
+## Starting from a terminal
+
+play.sh does everything for you: it builds the game, starts a server and opens the window.
+
+| ./play.sh | play on this computer
+| ./play.sh text | the same, but inside the terminal, without a window
+| ./play.sh 192.168.1.20 | join a server that somebody else runs
+| ./play.sh server | only run a server, until you press CTRL+C
+| ./play.sh build | build the game again
+
+Your settings are in the file .starnetrc in your home folder. There you can write down your
+account and password (nick and pass), so that you do not have to type them. Leave with CTRL+Q,
+or the game cannot save its window places.
+
+# POSIX COMMAND-LINE OPTIONS
+
+If you start the game itself (./starnet), you can add these. A name or number follows
+directly behind the letter, for example: ./starnet -p18348 -lPerry password localhost
+
+| -h | shows this list
+| -c | inside the terminal instead of in windows
+| -l<name> <password> | log in with this account
+| -N<name> | take this character
+| -R<name> | take this character, and make a new one like it if it is dead
+| -p<number> | the port of the server
+| -P<path> | where the lib folder is
+| -f<file> | read this settings file too, and save the settings into it
+| -i | do not read .starnetrc. It has to stand in front of -f.
+| -F<number> | how many pictures per second the game draws
+| -m | skip the news at the start
+| -q | no sound
+| -w | no rain, snow and sand
+| -u | do not take newer scripts from the server. Better leave this one alone.
+| -e | write errors into a file instead of into the terminal
+| -v -V -x | when you leave: save the chat, save all messages, or save nothing, without asking
+| -a -g -G | letters, pictures, or pictures with two masks
+| -C | for very old servers
+
+
+## When something does not work
+
+# YOU CANNOT GET IN
+
+* The server has to run, and nothing may block port 18348 (TCP). If the server is at somebody's
+  home, that person's router has to pass this port on.
+* "A too similar name is already in use, or you made a typo": the account exists and the
+  password is another one, or somebody has a name that looks almost like yours.
+* "Multiple logins on the same account": your last character is still in the game. If you leave
+  in a dungeon or outside of the towns, it stays for about half a minute. During that time you
+  can only come back with the same one.
+* "resume connection": you logged in a second time, so the first window was closed. That is also
+  the way out if the game hangs: start it again and log in.
+* "Your client is outdated": get the newest version (git pull) and start again.
+* A name may be 15 characters long and has to begin with a letter.
+
+# IT IS SLOW OR IT HANGS
+
+* A cable is better than wireless. Stop downloads in the background.
+* The options 'thin_down_flush' and 'disable_flush' leave out the small pauses that make shots look
+  nice. See [[Options]].
+* A lot of work for your processor and sound that crackles: write the rate of your sound card
+  (often 48000 or 96000) behind audioSampleRate in .starnetrc.
+
+# IT LOOKS WRONG
+
+* "Font not found": your system has no basic X fonts. On Arch and Manjaro the package is called
+  xorg-fonts-misc. The picture fonts of StarNET come with the game.
+* Walls look like letters or strange signs: switch off 'font_map_solid_walls'.
+* A window is gone: = and then f, choose it and press v. It comes back at the next start.
+* A window that you made larger is only drawn right after you left with CTRL+Q and came back.
+* Inside a terminal, the window has to be at least 80 columns wide and 24 lines high. If the
+  colors are wrong, start it with TERM=xterm-256color in front.
+
+# KEYS DO STRANGE THINGS
+
+* You cannot run any more: Num Lock is on. Switch it off.
+* A key does not do what it did: press % and then d, and press the key. That removes its macro.
+* Macros or options come back that you have deleted: several files are loaded one after
+  another, and the last one wins. Look into lib/user for files with the name of your
+  character, species, class or account.
+* CTRL+M is the same as Enter, and CTRL+Z turns into \W in a macro. Write \^z if you mean
+  the key.
+
+# YOU HEAR NOTHING
+
+* CTRL+U opens the mixer. All boxes have to have a mark, the first one too.
+* If everything sounds distorted, turn the first slider down a little.
+* If the terminal says that the sound device cannot be opened, start the game with
+  SDL_AUDIODRIVER=pulse in front of the command.
+
+# OTHER THINGS
+
+* "Error in ... parsing ...": a settings file is older than the game. Save your options again
+  (= and then s), or your macros (% and then s).
+* The floor is a different one all of a sudden: the server had to start again. Leave the
+  game, log in and get out of there with a Speeder Recall.
+* A key search in this guide finds only titles and important words. To search every line, open the
+  guide and press s.
+
