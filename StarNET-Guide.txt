@@ -344,7 +344,7 @@ ITEMS
   I    I       look at an item closely. Only an item that is fully analyzed, or
                bought, shows everything.
   w    w       wear or wield
-  W    W       the same, but into the second free place: second weapon, second
+  W    W       the same, but into the other place: the other hand, the other
                cuff. A digging tool can become a weapon with it.
   t    T       take off
   x    S       swap: puts on what carries the note @x0, or takes it off again
@@ -1767,7 +1767,7 @@ WHO CAN DO WHAT
   Jedi Temple Guard  -            yes      wisdom
   Bounty Hunter      yes          yes      -
   Adventurer         yes          -        both
-  Specialist         -            -        -
+  Specialist         yes          -        -
   Sith               yes          yes      intelligence
   Demolitionist      -            -        intelligence, some dexterity
 
@@ -2333,6 +2333,11 @@ faster with constitution and Health.
       Opens a locked door or a crate with a bang. See below.
     Spin
       5 ST. Hits everybody around you and can stun them.
+    Assassinate
+      9 ST. You need a weapon in each hand. Prepare it, then attack: in your
+      next full round every blow hits, no matter how good the armour of the
+      enemy is. He can still block or parry it. The stamina is only used when
+      you attack. Use it again to call it off.
     Berserk
       10 ST. Battle rage, see 6.27.
     Shadow Run
@@ -2354,15 +2359,15 @@ The numbers are the levels at which each class learns them:
  Sith                     4       6       -       -       -       -       -
  Demolitionist            4       6       8       -       -       -       -
 
-                      Noise   Flash    Spin  Bersrk   ShRun
- Soldier                  -       -       6      20       -
- Smuggler                 8      11       -       -      50
- Infiltrator              -       -      20       -       -
- Jedi Temple Guard        -       -      15       -       -
- Bounty Hunter           12       -      17       -       -
- Specialist               6       9       -       -       -
- Sith                     -       -      16      25       -
- Demolitionist            -       7       -       -       -
+                      Noise   Flash    Spin  Assass  Bersrk   ShRun
+ Soldier                  -       -       6       -      20       -
+ Smuggler                 8      11       -      35       -      50
+ Infiltrator              -       -      20       -       -       -
+ Jedi Temple Guard        -       -      15       -       -       -
+ Bounty Hunter           12       -      17       -       -       -
+ Specialist               6       9       -      30       -       -
+ Sith                     -       -      16       -      25       -
+ Demolitionist            -       7       -       -       -       -
 
 STEAM BLAST
 
@@ -3084,9 +3089,10 @@ Look at a weapon with I:
 (6.9) Two weapons
 -------------------------------------------------------------------------------
 
-Soldiers, Smugglers, Bounty Hunters, Adventurers and Sith can carry a second
-weapon where others carry a shield. Both must be for one hand. Press W to put
-on the second one.
+Soldiers, Smugglers, Bounty Hunters, Adventurers, Specialists and Sith can
+carry a second weapon where others carry a shield. Both must be for one hand.
+Put on the first one with w, and then the second one with w, too. If you hold
+two, w changes the first one and W the second.
 
   * One more blow each turn, up to 25 more damage (half your level), and you
     parry better.

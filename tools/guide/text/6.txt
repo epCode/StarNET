@@ -55,8 +55,9 @@ Look at a weapon with I:
 
 ## Two weapons
 
-Soldiers, Smugglers, Bounty Hunters, Adventurers and Sith can carry a second weapon where
-others carry a shield. Both must be for one hand. Press W to put on the second one.
+Soldiers, Smugglers, Bounty Hunters, Adventurers, Specialists and Sith can carry a second
+weapon where others carry a shield. Both must be for one hand. Put on the first one with w, and then
+the second one with w, too. If you hold two, w changes the first one and W the second.
 
 * One more blow each turn, up to 25 more damage (half your level), and you parry better.
 * You get the abilities of both weapons.

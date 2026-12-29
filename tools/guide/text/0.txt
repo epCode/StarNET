@@ -30,7 +30,7 @@ column.
 | i e | i e | your backpack and your equipment. SHIFT and the letter of an item puts its name into the chat.
 | I | I | look at an item closely. Only an item that is fully analyzed, or bought, shows everything.
 | w | w | wear or wield
-| W | W | the same, but into the second free place: second weapon, second cuff. A digging tool can become a weapon with it.
+| W | W | the same, but into the other place: the other hand, the other cuff. A digging tool can become a weapon with it.
 | t | T | take off
 | x | S | swap: puts on what carries the note @x0, or takes it off again
 | X | X | swaps the two items with the note @x0

@@ -645,7 +645,7 @@ cptr melee_techniques[16] = {
   "Flash Bomb",
   "Steam Blast",
   "Spin",
-  "Assassinate", /*"Charge",*/ //ENABLE_ASSASSINATE (TEST_SERVER only)
+  "Assassinate", /*"Charge",*/
 
   "Berserk",
   "Jump", //UNUSED

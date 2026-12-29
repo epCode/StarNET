@@ -24,7 +24,7 @@ everything, and nothing really well).
 | Jedi Temple Guard | - | yes | wisdom
 | Bounty Hunter | yes | yes | -
 | Adventurer | yes | - | both
-| Specialist | - | - | -
+| Specialist | yes | - | -
 | Sith | yes | yes | intelligence
 | Demolitionist | - | - | intelligence, some dexterity
 

@@ -220,6 +220,7 @@ constitution and Health.
 + Flash Bomb | 4 ST. Blinds everybody around you.
 + Steam Blast | Opens a locked door or a crate with a bang. See below.
 + Spin | 5 ST. Hits everybody around you and can stun them.
++ Assassinate | 9 ST. You need a weapon in each hand. Prepare it, then attack: in your next full round every blow hits, no matter how good the armour of the enemy is. He can still block or parry it. The stamina is only used when you attack. Use it again to call it off.
 + Berserk | 10 ST. Battle rage, see [[Heroism, fury and rage]].
 + Shadow Run | 10 ST. Only for a Crime Lord. You are very fast, hard to hit and cannot be stopped, until you do something that needs a steady hand.
 

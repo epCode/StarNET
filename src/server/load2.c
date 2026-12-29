@@ -3539,6 +3539,17 @@ static errr rd_savefile_new_aux(int Ind) {
 		rd_s16b(&p_ptr->force_auto);
 	} else force_old_character(p_ptr);
 
+	/* StarNET: Specialists can use techniques and hold two weapons now */
+	if (p_ptr->pclass == CLASS_SPECIALIST) {
+		static const int gift[2] = { SKILL_TECHNIQUE, SKILL_DUAL };
+
+		for (i = 0; i < 2; i++) {
+			if (p_ptr->s_info[gift[i]].value) continue;
+			p_ptr->s_info[gift[i]].value = p_ptr->s_info[gift[i]].base_value = 1000;
+			p_ptr->s_info_old[gift[i]] = p_ptr->s_info[gift[i]];
+		}
+	}
+
 #ifdef VERIFY_CHECKSUMS
 	/* Save the checksum */
 	n_v_check = v_check;

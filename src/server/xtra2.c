@@ -5318,7 +5318,7 @@ void check_experience(int Ind) {
 		msg_print(Ind, "\374\377GYou learn the fighting technique 'Spin'!");
 #ifdef ENABLE_ASSASSINATE
 	if (old_lev < mtech_lev[p_ptr->pclass][11] && p_ptr->lev >= mtech_lev[p_ptr->pclass][11])
-		msg_print(Ind, "\374\377GYou learn the fighting technique 'Assasinate'!");
+		msg_print(Ind, "\374\377GYou learn the fighting technique 'Assassinate'!");
 #endif
 	if (old_lev < mtech_lev[p_ptr->pclass][12] && p_ptr->lev >= mtech_lev[p_ptr->pclass][12])
 		msg_print(Ind, "\374\377GYou learn the fighting technique 'Berserk'!");

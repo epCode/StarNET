@@ -672,6 +672,9 @@
  #define DICE_HUGE_Y	4
 #endif
 
+/* Fighting technique for Smugglers and Specialists: a whole round of blows that can only be blocked or parried */
+#define ENABLE_ASSASSINATE
+
 /* Traumaturgy + Dual-Wield + 2x Axe equipped -> Blood frenzy possibility. (Khorne Berserkers - C. Blue) */
 #define ENABLE_BLOOD_FRENZY
 
@@ -717,8 +720,6 @@
  #define ENABLE_SUBCLASS_COLOR // alternate color in cave.c but not in @ screen (where title is seen)
 
  #define NEW_REMOVE_CURSE	/* rc has fail chance; allow projecting rc spell on others */
-
- #define ENABLE_ASSASSINATE	/* experimental fighting technique for rogues - devalues Backstabbing too much probably */
 
  #ifdef MAX_CLOUDS
   #undef MAX_CLOUDS

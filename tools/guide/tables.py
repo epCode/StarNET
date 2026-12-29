@@ -373,7 +373,7 @@ def techniques():
     text = read("src/server/tables.c")
     body = text[text.index("mtech_lev[MAX_CLASS]"):]
     names = [("Sprint", 0), ("Taunt", 1), ("Dirt", 2), ("Bash", 3), ("Distr", 4), ("Poison", 5), ("Track", 6),
-             ("Noise", 7), ("Flash", 8), ("Spin", 10), ("Bersrk", 12), ("ShRun", 15)]
+             ("Noise", 7), ("Flash", 8), ("Spin", 10), ("Assass", 11), ("Bersrk", 12), ("ShRun", 15)]
     rows = [[int(n) for n in re.findall(r"\d+", row)] for row in re.findall(r"^\s*\{([\d,\s]+)\},", body, re.M)[:16]]
     parts = []
     for part in (names[:7], names[7:]):
