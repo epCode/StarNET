@@ -39,6 +39,10 @@ s16b inven_takeoff(int Ind, int item, int amt, bool called_from_wield, bool forc
 
 	/* Get the item to take off */
 	o_ptr = &(p_ptr->inventory[item]);
+#ifdef USE_SOUND_2010
+	/* It must have its voice before it is copied */
+	if (o_ptr->tval == TV_AXE) (void)saber_voice(o_ptr);
+#endif
 
 	/* Paranoia */
 	if (amt <= 0) return(-1);
@@ -114,7 +118,7 @@ s16b inven_takeoff(int Ind, int item, int amt, bool called_from_wield, bool forc
 		act = "You were wearing";
 
 #ifdef USE_SOUND_2010
-	sound_item(Ind, o_ptr->tval, o_ptr->sval, "takeoff_");
+	if (!sfx_equip(Ind, o_ptr, FALSE)) sound_item(Ind, o_ptr->tval, o_ptr->sval, "takeoff_");
 #endif
 
 #if POLY_RING_METHOD == 0
@@ -236,7 +240,7 @@ void equip_thrown(int Ind, int slot, object_type *o_ptr, int original_number) {
 	}
 
 #ifdef USE_SOUND_2010
-	sound_item(Ind, o_ptr->tval, o_ptr->sval, "takeoff_"); //hm
+	if (!sfx_equip(Ind, o_ptr, FALSE)) sound_item(Ind, o_ptr->tval, o_ptr->sval, "takeoff_"); //hm
 #endif
 
 	/* What are we "doing" with the object */
@@ -1232,7 +1236,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 #endif
 
 #ifdef USE_SOUND_2010
-	sound_item(Ind, o_ptr->tval, o_ptr->sval, "wearwield_");
+	if (!sfx_equip(Ind, o_ptr, TRUE)) sound_item(Ind, o_ptr->tval, o_ptr->sval, "wearwield_");
 #endif
 
 	/* Mega-hack -- prevent anyone but total winners from wielding the Massive Iron

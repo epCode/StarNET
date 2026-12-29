@@ -38,6 +38,9 @@ extern char color_attr_to_char(byte a);
 extern int color_char_ext_to_attr(char c);
 extern void version_build(void);
 extern byte mh_attr(int max);
+#ifdef USE_SOUND_2010
+extern int sound_set(cptr name);
+#endif
 extern char *my_strcasestr(const char *big, const char *little);
 extern char *my_strcasestr_skipcol(const char *big, const char *little, byte strict);
 #ifdef REGEX_SEARCH
@@ -2131,8 +2134,6 @@ extern void handle_ambient_sfx(int Ind, cave_type *cptr, struct worldpos *wpos, 
 extern void process_ambient_sfx(void);
 #endif
 extern void sound_item(int Ind, int tval, int sval, cptr action);
-extern cptr gun_sound(int sval);
-extern cptr gun_kind_sound(int sval);
 extern bool is_droid(monster_race *r_ptr);
 extern byte gun_bolt_color(int sval);
 extern char bolt_char(int y, int x, int ny, int nx);
@@ -2963,6 +2964,34 @@ extern int planet_kind_bonus(int k_idx);
 extern int gen_world;
 extern void planet_place_monster(struct worldpos *wpos, int y, int x);
 extern void planet_add_house(struct worldpos *wpos, int y1, int x1, int y2, int x2, int side);
+
+/* sfx.c */
+#ifdef USE_SOUND_2010
+extern cptr gun_sound(int sval);
+extern cptr gun_kind_sound(int sval);
+extern void sfx_shot(int Ind, object_type *g_ptr, int pack, bool at_target, bool precise);
+extern void sfx_impact(struct worldpos *wpos, int y, int x, bool thrown);
+extern void sfx_impact_monster(int Ind, int m_idx, bool thrown);
+extern bool sfx_was_put_away(int Ind, int tval);
+extern bool sfx_equip(int Ind, object_type *o_ptr, bool on);
+extern cptr monster_gun_sound(int m_idx, int sfx_typ);
+extern cptr monster_gun_kind(int m_idx, int sfx_typ);
+extern void sfx_monster_echo(int m_idx, cptr gun);
+extern cptr monster_rocket_sound(int m_idx);
+extern cptr monster_breath_sound(int m_idx, int typ);
+extern void sfx_passby(int Ind, int who, int typ);
+extern void sfx_hurt(int Ind, int who, int typ, int dam);
+extern int saber_voice(object_type *o_ptr);
+extern cptr saber_sfx(object_type *o_ptr, cptr what);
+extern object_type *wielded_saber(int Ind);
+extern int monster_saber_voice(int m_idx);
+extern void sfx_monster_saber(int m_idx, bool on);
+extern void sfx_monster_melee(int Ind, int m_idx, int method, int effect, bool hit);
+extern bool sfx_break(object_type *o_ptr, struct worldpos *wpos, int y, int x);
+extern bool sfx_walker_die(int m_idx);
+extern void sfx_dug(int Ind, int feat);
+extern void sfx_scan(int Ind, object_type *o_ptr);
+#endif
 
 /* saber.c */
 extern bool throw_saber(int Ind, int dir, int range, char *attacker);

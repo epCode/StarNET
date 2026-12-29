@@ -840,6 +840,9 @@ bool make_attack_melee(int Ind, int m_idx) {
 			disturb(Ind, 1, 0);
 			/* Assume no cut or stun */
 			do_cut = do_stun = 0;
+#ifdef USE_SOUND_2010
+			sfx_monster_melee(Ind, m_idx, method, effect, TRUE);
+#endif
 
 			/* Describe the attack method */
 			switch (method) {
@@ -1085,7 +1088,7 @@ bool make_attack_melee(int Ind, int m_idx) {
 				msg_format(Ind, "\377%cYou parry %s attack.", COLOUR_PARRY_GOOD, m_name_gen);
 #ifdef USE_SOUND_2010
 				if (p_ptr->sfx_defense && p_ptr->inventory[slot].tval == TV_AXE)
-					sound(Ind, "saber_clash", "parry_weapon", SFX_TYPE_ATTACK, FALSE);
+					sound(Ind, saber_sfx(&p_ptr->inventory[slot], "clash"), "parry_weapon", SFX_TYPE_ATTACK, FALSE);
 #endif
 				if (mon_acid + mon_fire) {
 					if (randint(mon_acid + mon_fire) > mon_acid) {
@@ -3418,6 +3421,9 @@ bool make_attack_melee(int Ind, int m_idx) {
 			case RBM_ENGULF:
 			//case RBM_XXX2:
 			case RBM_CHARGE:
+#ifdef USE_SOUND_2010
+				sfx_monster_melee(Ind, m_idx, method, effect, FALSE);
+#endif
 
 				/* Visible monsters */
 				if (p_ptr->mon_vis[m_idx]) {

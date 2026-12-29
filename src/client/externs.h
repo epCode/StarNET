@@ -1059,6 +1059,9 @@ extern char color_attr_to_char(byte a);
 extern int color_char_to_attr(char c);
 extern int color_char_ext_to_attr(char c);
 extern byte mh_attr(int max);
+#ifdef USE_SOUND_2010
+extern int sound_set(cptr name);
+#endif
 extern char *my_strcasestr(const char *big, const char *little);
 extern char *my_strcasestr_skipcol(const char *big, const char *little, byte strict);
 extern char *my_strstr_skipcol(const char *big, const char *little, byte strict);

@@ -1017,6 +1017,25 @@ void sound(int Ind, int val) {
 	Send_sound(Ind, val, 0, 0, 100, 0, 0, 0);
 }
 #else
+/* Index of a sound event for Send_sound(), or -1 if there is no such event.
+   The name can have a set of samples behind it, for example "saber_swing.17", see sound_set().
+   If the client has no such set it plays the normal samples of the event. */
+static int sound_index(cptr name) {
+	int i, set = 0;
+	size_t len = strlen(name);
+	cptr c = strchr(name, '.');
+
+	if (c) {
+		len = c - name;
+		set = sound_set(c + 1);
+	}
+	for (i = 0; i < SOUND_MAX_2010; i++) {
+		if (!audio_sfx[i][0]) break;
+		if (!strncmp(audio_sfx[i], name, len) && !audio_sfx[i][len]) return(i | (set << SOUND_SET_SHIFT));
+	}
+	return(-1);
+}
+
 /* The sound of the Force power that is being used right now, and who uses it.
    Set by force_sound_begin(), cleared as soon as it has been played. */
 static char force_sfx[30] = { 0 };
@@ -1059,21 +1078,8 @@ void sound(int Ind, cptr name, cptr alternative, int type, bool nearby) {
 	/* backward compatibility */
 	if (type == SFX_TYPE_STOP && !is_newer_than(&p_ptr->version, 4, 6, 1, 1, 0, 0)) return;
 
-	if (name) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], name)) {
-			val = i;
-			break;
-		}
-	}
-
-	if (alternative) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], alternative)) {
-			val2 = i;
-			break;
-		}
-	}
+	if (name) val = sound_index(name);
+	if (alternative) val2 = sound_index(alternative);
 
 #endif
 
@@ -1130,21 +1136,8 @@ void sound_vol(int Ind, cptr name, cptr alternative, int type, bool nearby, int 
 	int val = -1, val2 = -1, i, d;
 	bool dm = p_ptr->admin_dm;
 
-	if (name) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], name)) {
-			val = i;
-			break;
-		}
-	}
-
-	if (alternative) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], alternative)) {
-			val2 = i;
-			break;
-		}
-	}
+	if (name) val = sound_index(name);
+	if (alternative) val2 = sound_index(alternative);
 
 
 	//if (is_admin(Players[Ind])) s_printf("USE_SOUND_2010: looking up sound %s -> %d.\n", name, val);
@@ -1193,21 +1186,8 @@ void sound_vol(int Ind, cptr name, cptr alternative, int type, bool nearby, int 
 void sound_pair(int Ind_org, int Ind_dest, cptr name, cptr alternative, int type) {
 	int val = -1, val2 = -1, i, d;
 
-	if (name) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], name)) {
-			val = i;
-			break;
-		}
-	}
-
-	if (alternative) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], alternative)) {
-			val2 = i;
-			break;
-		}
-	}
+	if (name) val = sound_index(name);
+	if (alternative) val2 = sound_index(alternative);
 
 	if (val == -1) {
 		if (val2 != -1) {
@@ -1240,21 +1220,8 @@ void sound_pair(int Ind_org, int Ind_dest, cptr name, cptr alternative, int type
 void sound_floor_vol(struct worldpos *wpos, cptr name, cptr alternative, int type, int vol) {
 	int val = -1, val2 = -1, i;
 
-	if (name) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], name)) {
-			val = i;
-			break;
-		}
-	}
-
-	if (alternative) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], alternative)) {
-			val2 = i;
-			break;
-		}
-	}
+	if (name) val = sound_index(name);
+	if (alternative) val2 = sound_index(alternative);
 
 	if (val == -1) {
 		if (val2 != -1) {
@@ -1300,21 +1267,8 @@ void sound_near_site(int y, int x, worldpos *wpos, int Ind, cptr name, cptr alte
 	player_type *p_ptr;
 	int val = -1, val2 = -1;
 
-	if (name) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], name)) {
-			val = i;
-			break;
-		}
-	}
-
-	if (alternative) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], alternative)) {
-			val2 = i;
-			break;
-		}
-	}
+	if (name) val = sound_index(name);
+	if (alternative) val2 = sound_index(alternative);
 
 	if (val == -1) {
 		if (val2 != -1) {
@@ -1368,21 +1322,8 @@ void sound_near_site_vol(int y, int x, worldpos *wpos, int Ind, cptr name, cptr 
 	player_type *p_ptr;
 	int val = -1, val2 = -1;
 
-	if (name) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], name)) {
-			val = i;
-			break;
-		}
-	}
-
-	if (alternative) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], alternative)) {
-			val2 = i;
-			break;
-		}
-	}
+	if (name) val = sound_index(name);
+	if (alternative) val2 = sound_index(alternative);
 
 	if (val == -1) {
 		if (val2 != -1) {
@@ -1435,21 +1376,8 @@ void sound_near_area(int y, int x, int rad, worldpos *wpos, cptr name, cptr alte
 	player_type *p_ptr;
 	int val = -1, val2 = -1;
 
-	if (name) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], name)) {
-			val = i;
-			break;
-		}
-	}
-
-	if (alternative) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], alternative)) {
-			val2 = i;
-			break;
-		}
-	}
+	if (name) val = sound_index(name);
+	if (alternative) val2 = sound_index(alternative);
 
 	if (val == -1) {
 		if (val2 != -1) {
@@ -1510,21 +1438,8 @@ void sound_house_knock(int h_idx, int dx, int dy) {
 	const char *alternative = "block_shield_projectile";
 	cave_type **zcave;
 
-	if (name) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], name)) {
-			val = i;
-			break;
-		}
-	}
-
-	if (alternative) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], alternative)) {
-			val2 = i;
-			break;
-		}
-	}
+	if (name) val = sound_index(name);
+	if (alternative) val2 = sound_index(alternative);
 
 	if (val == -1) {
 		if (val2 != -1) {
@@ -1590,21 +1505,8 @@ void sound_near_monster(int m_idx, cptr name, cptr alternative, int type) {
 
 	if (!(zcave = getcave(wpos))) return;
 
-	if (name) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], name)) {
-			val = i;
-			break;
-		}
-	}
-
-	if (alternative) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], alternative)) {
-			val2 = i;
-			break;
-		}
-	}
+	if (name) val = sound_index(name);
+	if (alternative) val2 = sound_index(alternative);
 
 	if (val == -1) {
 		if (val2 != -1) {
@@ -1666,21 +1568,8 @@ void sound_near_monster_atk(int m_idx, int Ind, cptr name, cptr alternative, int
 
 	if (!(zcave = getcave(wpos))) return;
 
-	if (name) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], name)) {
-			val = i;
-			break;
-		}
-	}
-
-	if (alternative) for (i = 0; i < SOUND_MAX_2010; i++) {
-		if (!audio_sfx[i][0]) break;
-		if (!strcmp(audio_sfx[i], alternative)) {
-			val2 = i;
-			break;
-		}
-	}
+	if (name) val = sound_index(name);
+	if (alternative) val2 = sound_index(alternative);
 
 	if (val == -1) {
 		if (val2 != -1) {
@@ -2593,82 +2482,6 @@ void process_ambient_sfx(void) {
 		wild_info[Players[i]->wpos.wy][Players[i]->wpos.wx].ambient_sfx_counteddown = FALSE;
 	}
 }
-/* Every gun can have its own sound. Clients that have none for it play the one of its kind instead. */
-cptr gun_sound(int sval) {
-	switch (sval) {
-	case 1: return("gun_dl18");
-	case 2: return("gun_rg4d");
-	case 3: return("gun_se14c");
-	case 4: return("gun_dh17");
-	case 5: return("gun_s5");
-	case 6: return("gun_defender");
-	case 7: return("gun_dt12");
-	case 8: return("gun_dc17");
-	case 9: return("gun_blurrg1120");
-	case 10: return("gun_se44");
-	case 11: return("gun_se44c");
-	case 12: return("gun_glie44");
-	case 13: return("gun_a180");
-	case 14: return("gun_x8");
-	case 15: return("gun_k16");
-	case 16: return("gun_dt29");
-	case 17: return("gun_dl44");
-	case 20: return("gun_e5");
-	case 21: return("gun_a280c");
-	case 22: return("gun_e11");
-	case 23: return("gun_ee4");
-	case 24: return("gun_cr2");
-	case 25: return("gun_dc15");
-	case 26: return("gun_a280");
-	case 27: return("gun_el16");
-	case 28: return("gun_e11d");
-	case 29: return("gun_f11d");
-	case 30: return("gun_stw48");
-	case 31: return("gun_ee3");
-	case 32: return("gun_dc15a");
-	case 33: return("gun_el16hfe");
-	case 40: return("gun_rt97c");
-	case 41: return("gun_t21");
-	case 42: return("gun_dlt19");
-	case 43: return("gun_e5c");
-	case 44: return("gun_m45");
-	case 45: return("gun_t21b");
-	case 46: return("gun_dc15le");
-	case 47: return("gun_fwmb10");
-	case 48: return("gun_tl50");
-	case 49: return("gun_fwmb10k");
-	case 61: return("gun_valken38x");
-	case 62: return("gun_dlt20a");
-	case 63: return("gun_e5s");
-	case 64: return("gun_relbyv10");
-	case 65: return("gun_a280cfe");
-	case 66: return("gun_dlt19x");
-	case 67: return("gun_iqa11");
-	case 68: return("gun_dlt19d");
-	case 69: return("gun_nt242");
-	case 84: return("gun_de10");
-	case 85: return("gun_dxr6");
-	}
-	return(gun_kind_sound(sval));
-}
-
-/* Every kind of blaster has its own sound */
-cptr gun_kind_sound(int sval) {
-	switch (sval) {
-	case SV_GUN_CYCLER: return("gun_cycler");
-	case SV_GUN_SCATTER: return("gun_scatter");
-	case SV_GUN_SHOCK: return("gun_shock");
-	case SV_GUN_BOWCASTER: case SV_P_HBOWCASTER: case SV_P_RBOWCASTER: return("gun_bowcaster");
-	case SV_GUN_ROCKET: return("gun_rocket");
-	case SV_GUN_DISRUPTOR_PISTOL:
-	case SV_GUN_DISRUPTOR_RIFLE: return("gun_disruptor");
-	}
-	if (sval <= SV_GUN_PISTOL_END) return("gun_pistol");
-	if (sval <= SV_GUN_RIFLE_END) return("gun_rifle");
-	if (sval <= SV_GUN_HEAVY_END) return("gun_heavy");
-	return("gun_sniper");
-}
-
 bool is_droid(monster_race *r_ptr) {
 	cptr mname = r_name + r_ptr->name;
 
@@ -2689,6 +2502,7 @@ void droid_noise(int m_idx, bool dying) {
 	static s32b last = 0;
 	monster_race *r_ptr = race_inf(&m_list[m_idx]);
 
+	if (dying && sfx_walker_die(m_idx)) return;
 	if (!is_droid(r_ptr)) return;
 
 	if (dying) {
@@ -2712,7 +2526,11 @@ void droid_noise(int m_idx, bool dying) {
 /* Called from LUA around each Force power: The first generic spell sound the power causes
    is replaced by the sound of the power. If it doesn't cause any, it is played at the end. */
 void force_sound_begin(int Ind, char *name) {
-	strncpy(force_sfx, name, sizeof(force_sfx) - 1);
+	object_type *o_ptr = (Ind && !strncmp(name, "saber_", 6)) ? wielded_saber(Ind) : NULL;
+
+	/* What he does with his lightsaber sounds like his lightsaber */
+	if (o_ptr) strncpy(force_sfx, saber_sfx(o_ptr, name + 6), sizeof(force_sfx) - 1);
+	else strncpy(force_sfx, name, sizeof(force_sfx) - 1);
 	force_sfx_ind = Ind;
 }
 void force_sound_end(int Ind) {
@@ -2728,17 +2546,8 @@ void sound_item(int Ind, int tval, int sval, cptr action) {
 	char sound_name[30];
 	cptr item = NULL;
 
-	/* Lightsabers are switched on and off */
-	if (tval == TV_AXE) {
-		if (!strcmp(action, "wearwield_")) {
-			sound(Ind, "saber_on", "item_axe", SFX_TYPE_COMMAND, FALSE);
-			return;
-		}
-		if (!strcmp(action, "takeoff_")) {
-			sound(Ind, "saber_off", "item_axe", SFX_TYPE_COMMAND, FALSE);
-			return;
-		}
-	}
+	/* Guns and lightsabers that are put away have been heard already */
+	if (!strcmp(action, "pickup_") && sfx_was_put_away(Ind, tval)) return;
 
 	/* action hack: re-use sounds! */
 	action = "item_";

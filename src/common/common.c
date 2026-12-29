@@ -1022,3 +1022,47 @@ int distance(int y1, int x1, int y2, int x2) { /* Note: This is currently only u
 	/* Return the distance */
 	return(d);
 }
+
+#ifdef USE_SOUND_2010
+/* StarNET: The sets that have a name. "gun_e11.far" in sound.cfg are the samples for shots from far away.
+   All others are just numbers: "saber_swing.17" is how lightsaber voice 17 sounds.
+   The order doesn't matter, but server and client must have the same. */
+static cptr sound_set_name[] = {
+	"far",		/* a shot that is fired far away from you. The client chooses this one by itself. */
+	"alt",		/* charged shots */
+	"on", "off",	/* get a gun ready, put it away */
+	"droid", "hard", "fire", "light",
+
+	/* guns that belong to somebody */
+	"trooper", "luke", "leia", "han", "boba", "bossk", "chewbacca", "phasma", "iden", "dengar", "cassian", "rex", "rako", "dune",
+
+	/* what something is made of */
+	"rock", "sand", "plant", "metal", "wood", "ice", "snow", "water", "glass", "soft",
+	/* and how big it is */
+	"small", "medium", "large",
+
+	/* what flies past */
+	"rifle", "heavy", "sniper", "bowcaster", "disruptor", "arrow", "rocket", "wrist", "missile", "torpedo", "cannon", "ion",
+
+	/* the echo of a shot: where, and what kind of gun */
+	"indoor", "hall", "canyon", "field", "forest", "town",
+	"indoor_sniper", "hall_sniper", "canyon_sniper", "field_sniper", "forest_sniper", "town_sniper",
+	"indoor_heavy", "hall_heavy", "canyon_heavy", "field_heavy", "forest_heavy", "town_heavy",
+	"indoor_pistol", "hall_pistol", "canyon_pistol", "field_pistol", "forest_pistol", "town_pistol",
+	"indoor_far", "hall_far", "canyon_far", "field_far", "forest_far", "town_far",
+	NULL
+};
+
+/* Number of a set of samples, from its name or number. 0 if there is no such set. */
+int sound_set(cptr name) {
+	int i;
+
+	if (*name >= '0' && *name <= '9') {
+		i = atoi(name);
+		return(i > 0 && i < SOUND_SET_NAMED ? i : 0);
+	}
+	for (i = 0; sound_set_name[i]; i++)
+		if (!strcmp(sound_set_name[i], name)) return(SOUND_SET_NAMED + i);
+	return(0);
+}
+#endif

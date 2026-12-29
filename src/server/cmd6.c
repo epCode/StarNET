@@ -3572,6 +3572,7 @@ s_printf("PLAYER_STORE_CASH: %s +%d (%s).\n", p_ptr->name, value, o_ptr->note ? 
 #ifdef USE_SOUND_2010
 	if (o_ptr->tval != TV_SCROLL || o_ptr->sval != SV_SCROLL_FIREWORK) /* these just combust and cause 'launch' sfx instead */
 	sound(Ind, "read_scroll", NULL, SFX_TYPE_COMMAND, FALSE);
+	sfx_scan(Ind, o_ptr);
 #endif
 
 	if (o_ptr->tval != TV_SPECIAL)
@@ -4154,6 +4155,9 @@ void do_cmd_use_staff(int Ind, int item) {
 
 	if (o_ptr->custom_lua_usage) exec_lua(0, format("custom_object_usage(%d,%d,%d,%d,%d)", Ind, 0, item, 5, o_ptr->custom_lua_usage));
 
+#ifdef USE_SOUND_2010
+	sfx_scan(Ind, o_ptr);
+#endif
 #ifdef MSTAFF_MDEV_COMBO
 	if (mstaff) ident = use_staff(Ind, o_ptr->xtra1 - 1, rad, TRUE, &use_charge);
 	else
@@ -5164,6 +5168,9 @@ void do_cmd_zap_rod(int Ind, int item, int dir) {
 
 #ifdef NEW_MDEV_STACKING
 	pval_old = o_ptr->pval;
+#endif
+#ifdef USE_SOUND_2010
+	sfx_scan(Ind, o_ptr);
 #endif
 #ifdef MSTAFF_MDEV_COMBO
 	if (mstaff) ident = zap_rod(Ind, o_ptr->xtra3 - 1, rad, o_ptr, &use_charge);
@@ -8489,6 +8496,9 @@ static void craft_power_packs(int Ind, int materials) {
 	q_ptr->iron_trade = p_ptr->iron_trade;
 	q_ptr->iron_turn = turn;
 	msg_format(Ind, "You put together %s.", q_ptr->number == 1 ? "a power pack" : "some power packs");
+#ifdef USE_SOUND_2010
+	sound(Ind, "gadget_ok", NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
 	(void)inven_carry(Ind, q_ptr);
 }
 

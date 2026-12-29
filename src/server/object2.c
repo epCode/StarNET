@@ -3934,6 +3934,8 @@ int object_similar(int Ind, object_type *o_ptr, object_type *j_ptr, s16b toleran
 
 	/* Lightsabers with different blades */
 	if (o_ptr->tval == TV_AXE && o_ptr->xtra8 && j_ptr->xtra8 && o_ptr->xtra8 != j_ptr->xtra8) return(FALSE);
+	/* .. or with different sounds */
+	if (o_ptr->tval == TV_AXE && o_ptr->xtra7 && j_ptr->xtra7 && o_ptr->xtra7 != j_ptr->xtra7) return(FALSE);
 
 	/* In general, incompatible modes never stack.
 	   Also takes care of unowned everlasting items in shops after a now-dead
@@ -11840,6 +11842,11 @@ s16b inven_carry(int Ind, object_type *o_ptr) {
 	object_type *j_ptr;
 	u32b f1 = 0, f2 = 0, f3 = 0, f4 = 0, f5, f6 = 0, esp = 0;
 	bool newest;
+
+#ifdef USE_SOUND_2010
+	/* From now on it keeps its voice */
+	if (o_ptr->tval == TV_AXE) (void)saber_voice(o_ptr);
+#endif
 
 	/* Evaluate and remove temporary flag for 'newest' change */
 	if (o_ptr->mode & MODE_NOT_NEWEST_ITEM) {

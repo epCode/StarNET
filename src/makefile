@@ -77,7 +77,7 @@ SERV_SRCS = \
   server/cmd6.c server/store.c server/birth.c server/load2.c server/randart.c \
   server/sched.c server/generate.c server/wild.c server/dungeon.c \
   server/init1.c server/init2.c server/nserver.c server/printout.c \
-  server/main.c server/traps.c server/csfunc.c server/skills.c server/bldg.c server/planets.c server/planetgen.c server/planet_data.c server/coruscant.c server/force.c server/temples.c server/saber.c \
+  server/main.c server/traps.c server/csfunc.c server/skills.c server/bldg.c server/planets.c server/planetgen.c server/planet_data.c server/coruscant.c server/force.c server/temples.c server/saber.c server/sfx.c \
   common/files.c common/w_z_pack.c server/world.c server/slash.c \
   server/runecraft.c server/auction.c server/quests.c common/SFMT.c \
   server/go.c server/metaclient.c common/tables.c common/md5.c
@@ -94,7 +94,7 @@ SERV_OBJS = \
   server/cmd6.o server/store.o server/birth.o server/load2.o server/randart.o \
   server/sched.o server/generate.o server/wild.o server/dungeon.o \
   server/init1.o server/init2.o server/nserver.o server/printout.o \
-  server/main.o server/traps.o server/csfunc.o server/skills.o server/bldg.o server/planets.o server/planetgen.o server/planet_data.o server/coruscant.o server/force.o server/temples.o server/saber.o \
+  server/main.o server/traps.o server/csfunc.o server/skills.o server/bldg.o server/planets.o server/planetgen.o server/planet_data.o server/coruscant.o server/force.o server/temples.o server/saber.o server/sfx.o \
   common/files.o common/w_z_pack.o server/world.o server/slash.o \
   server/runecraft.o server/auction.o server/quests.o common/SFMT.o \
   server/go.o server/metaclient.o common/tables.o common/md5.o

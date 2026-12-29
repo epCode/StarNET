@@ -120,7 +120,7 @@ static bool play_music_instantly(int event);
 
 
 /* Arbitrary limit of mixer channels */
-#define MAX_CHANNELS	32
+#define MAX_CHANNELS	64
 
 /* Arbitary limit on number of samples per event [8] */
 #define MAX_SAMPLES	100
@@ -438,6 +438,99 @@ static sample_list samples[SOUND_MAX_2010];
 /* Music array */
 static song_list songs[MUSIC_MAX];
 
+/* StarNET: More sets of samples for an event, for example the sounds of one certain lightsaber.
+   In the config files they are written as "event.set = file [file ...]", see sound_set().
+   There are a lot of them, so each file is loaded when it is heard for the first time. */
+#define SET_SAMPLES	16
+typedef struct {
+	int event, set, num;
+	Mix_Chunk *wavs[SET_SAMPLES];
+	const char *paths[SET_SAMPLES];
+} sample_set;
+static sample_set *sample_sets = NULL;
+static int sample_sets_num = 0, sample_sets_max = 0;
+
+/* From this distance on a shot sounds far away */
+#define SOUND_FAR	7
+
+/* Find a set of samples, or make a new one. Returns NULL if there is none. */
+static sample_set *get_sample_set(int event, int set, bool create) {
+	int i;
+
+	for (i = 0; i < sample_sets_num; i++)
+		if (sample_sets[i].event == event && sample_sets[i].set == set) return(&sample_sets[i]);
+	if (!create) return(NULL);
+
+	if (sample_sets_num == sample_sets_max) {
+		sample_set *tmp = realloc(sample_sets, (sample_sets_max + 256) * sizeof(sample_set));
+
+		if (!tmp) return(NULL);
+		sample_sets = tmp;
+		sample_sets_max += 256;
+	}
+	memset(&sample_sets[sample_sets_num], 0, sizeof(sample_set));
+	sample_sets[sample_sets_num].event = event;
+	sample_sets[sample_sets_num].set = set;
+	return(&sample_sets[sample_sets_num++]);
+}
+
+/* Any of its samples, loaded if it wasn't yet. NULL if that fails. */
+static Mix_Chunk *any_set_sample(sample_set *ss) {
+	int s;
+
+	if (!ss || !ss->num) return(NULL);
+	s = rand_int(ss->num);
+	if (!ss->wavs[s]) ss->wavs[s] = Mix_LoadWAV(ss->paths[s]);
+	return(ss->wavs[s]);
+}
+
+/* How many samples does an event have together with all of its sets? (For the list of sounds in the options) */
+static int count_samples(int event) {
+	int i, n = samples[event].num;
+
+	for (i = 0; i < sample_sets_num; i++) if (sample_sets[i].event == event) n += sample_sets[i].num;
+	return(n);
+}
+/* One of all these samples */
+static cptr nth_sample_path(int event, int n) {
+	int i;
+
+	if (n < 0) return(NULL);
+	if (n < samples[event].num) return(samples[event].paths[n]);
+	n -= samples[event].num;
+	for (i = 0; i < sample_sets_num; i++) {
+		if (sample_sets[i].event != event) continue;
+		if (n < sample_sets[i].num) return(sample_sets[i].paths[n]);
+		n -= sample_sets[i].num;
+	}
+	return(NULL);
+}
+static Mix_Chunk *nth_set_sample(int event, int n) {
+	int i;
+
+	n -= samples[event].num;
+	for (i = 0; i < sample_sets_num; i++) {
+		if (sample_sets[i].event != event) continue;
+		if (n < sample_sets[i].num) {
+			if (!sample_sets[i].wavs[n]) sample_sets[i].wavs[n] = Mix_LoadWAV(sample_sets[i].paths[n]);
+			return(sample_sets[i].wavs[n]);
+		}
+		n -= sample_sets[i].num;
+	}
+	return(NULL);
+}
+
+static void free_sample_sets(void) {
+	int i, j;
+
+	for (i = 0; i < sample_sets_num; i++)
+		for (j = 0; j < sample_sets[i].num; j++) {
+			if (sample_sets[i].wavs[j]) Mix_FreeChunk(sample_sets[i].wavs[j]);
+			string_free(sample_sets[i].paths[j]);
+		}
+	sample_sets_num = 0;
+}
+
 /* Array of potential channels, for managing that only one
    sound of a kind is played simultaneously, for efficiency - C. Blue */
 static int channel_sample[MAX_CHANNELS];
@@ -489,6 +582,7 @@ static void close_audio(void) {
 		   or we'd get a double-free crash on a subsequent close_audio() call. */
 		smp->num = 0;
 	}
+	free_sample_sets();
 
 	/* Free all the music data*/
 	for (i = 0; i < MUSIC_MAX; i++) {
@@ -601,6 +695,8 @@ static bool sound_sdl_init(bool no_cache) {
 	/* StarNET's own sounds, in their own folder */
 	bool starnet_sounds = FALSE, my_sounds = FALSE;
 	char path_starnet[2048];
+	/* The names of all events. Asking LUA for them again for each line takes too long. */
+	static char event_name[SOUND_MAX_2010][40];
 
 	/* Note: referencef-feature is for music only (music.cfg), not available for sounds (in sound.cfg). */
 	int references = 0;
@@ -728,13 +824,17 @@ static bool sound_sdl_init(bool no_cache) {
 	puts("sound_sdl_init() reading sound.cfg:");
 #endif
 
+	for (i = 0; i < SOUND_MAX_2010; i++) {
+		sprintf(out_val, "return get_sound_name(%d)", i);
+		strncpy(event_name[i], string_exec_lua(0, out_val), sizeof(event_name[i]) - 1);
+	}
+
 	/* Parse the file */
 	/* Lines are always of the form "name = sample [sample ...]" */
 	cur_line = 0;
  read_cfg:
 	while (my_fgets(fff, buffer0, sizeof(buffer0)) == 0) {
 		char *cfg_name;
-		cptr lua_name;
 		char *sample_list;
 		char *search;
 		char *cur_token;
@@ -742,6 +842,7 @@ static bool sound_sdl_init(bool no_cache) {
 		int event;
 		char *c;
 		bool replace;
+		sample_set *set = NULL;
 
 		cur_line++;
 
@@ -834,16 +935,23 @@ static bool sound_sdl_init(bool no_cache) {
 		/* Set the event name */
 		cfg_name = buffer;
 
+		/* A set of an event? */
+		if ((c = strchr(cfg_name, '.'))) *c++ = 0;
+
 		/* Make sure this is a valid event name */
-		for (event = SOUND_MAX_2010 - 1; event >= 0; event--) {
-			sprintf(out_val, "return get_sound_name(%d)", event);
-			lua_name = string_exec_lua(0, out_val);
-			if (!strlen(lua_name)) continue;
-			if (strcmp(cfg_name, lua_name) == 0) break;
-		}
+		for (event = SOUND_MAX_2010 - 1; event >= 0; event--)
+			if (event_name[event][0] && strcmp(cfg_name, event_name[event]) == 0) break;
 		if (event < 0) {
 			fprintf(stderr, "Sound effect '%s' not in audio.lua\n", cfg_name);
 			continue;
+		}
+		if (c) {
+			if (!sound_set(c)) {
+				fprintf(stderr, "Sound effect '%s' has no set '%s'\n", cfg_name, c);
+				continue;
+			}
+			set = get_sample_set(event, sound_set(c), TRUE);
+			if (!set) continue;
 		}
 
 		/* Songs: Trim spaces/tabs */
@@ -885,15 +993,29 @@ static bool sound_sdl_init(bool no_cache) {
 		   as soon as we know that at least one of its files is really there */
 		replace = starnet_sounds;
 		while (cur_token) {
-			int num = replace ? 0 : samples[event].num;
+			int num = replace ? 0 : (set ? set->num : samples[event].num);
 
 			/* Don't allow too many samples */
-			if (num >= MAX_SAMPLES) break;
+			if (num >= (set ? SET_SAMPLES : MAX_SAMPLES)) break;
 
 			/* Build the path to the sample */
 			path_build(path, sizeof(path), starnet_sounds ? path_starnet : ANGBAND_DIR_XTRA_SOUND, cur_token);
 			if (!my_fexists(path)) {
 				fprintf(stderr, "Can't find sample '%s' (line %d)\n", cur_token, cur_line);
+				goto next_token_snd;
+			}
+
+			/* The files of a set are loaded when they are needed */
+			if (set) {
+				if (replace) {
+					while (set->num) string_free(set->paths[--set->num]);
+					replace = FALSE;
+				}
+				set->paths[set->num++] = string_make(path);
+				if (!samples[event].config) {
+					samples[event].config = TRUE;
+					audio_sfx++;
+				}
 				goto next_token_snd;
 			}
 
@@ -911,7 +1033,6 @@ static bool sound_sdl_init(bool no_cache) {
 				}
 			}
 			if (replace) {
-				if (samples[event].num) audio_sfx--;
 				samples[event].num = 0;
 				replace = FALSE;
 			}
@@ -923,7 +1044,7 @@ static bool sound_sdl_init(bool no_cache) {
 			samples[event].num++;
 			if (!events_loaded_semaphore) {
 				events_loaded_semaphore = TRUE;
-				audio_sfx++;
+				if (!samples[event].config) audio_sfx++;
 				/* for do_cmd_options_...(): remember that this sample was mentioned in our config file */
 				samples[event].config = TRUE;
 			}
@@ -960,7 +1081,7 @@ static bool sound_sdl_init(bool no_cache) {
 		}
 
 		/* disable this sfx? */
-		if (disabled) samples[event].disabled = TRUE;
+		if (disabled && !set) samples[event].disabled = TRUE;
 	}
 	my_fclose(fff);
 
@@ -1498,8 +1619,16 @@ static bool sound_sdl_init(bool no_cache) {
  */
 static bool play_sound(int event, int type, int vol, s32b player_id, int dist_x, int dist_y) {
 	Mix_Chunk *wave = NULL;
-	int s, vols = 100;
-	bool test = FALSE, real_event = (event >= 0 && event < SOUND_MAX_2010), allow_overlap = FALSE;
+	int s, vols = 100, set = 0;
+	bool test = FALSE, real_event, allow_overlap = FALSE;
+	sample_set *ss = NULL;
+
+	/* StarNET: The event can come with the number of a set of samples */
+	if (event >= (1 << SOUND_SET_SHIFT)) {
+		set = event >> SOUND_SET_SHIFT;
+		event &= (1 << SOUND_SET_SHIFT) - 1;
+	}
+	real_event = (event >= 0 && event < SOUND_MAX_2010);
 
 #ifdef DISABLE_MUTED_AUDIO
 	if (!cfg_audio_master || !cfg_audio_sound) return(TRUE); /* claim that it 'succeeded' */
@@ -1545,8 +1674,15 @@ static bool play_sound(int event, int type, int vol, s32b player_id, int dist_x,
 
 	if (samples[event].disabled) return(TRUE); /* claim that it 'succeeded' */
 
+	/* The set for sounds from far away, or else a certain set, or else the normal samples */
+	if (dist_x * dist_x + dist_y * dist_y >= SOUND_FAR * SOUND_FAR) ss = get_sample_set(event, sound_set("far"), FALSE);
+	if (!ss && set) ss = get_sample_set(event, set, FALSE);
+	if (ss && !ss->num) ss = NULL;
+	/* A gun that has no sound for getting ready doesn't fire a shot instead */
+	if (!ss && set && (set == sound_set("on") || set == sound_set("off"))) return(FALSE);
+
 	/* Check there are samples for this event */
-	if (!samples[event].num) return(FALSE);
+	if (!ss && !samples[event].num && !(jukebox_sfx_screen && count_samples(event))) return(FALSE);
 
 	/* already playing? allow to prevent multiple sounds of the same kind
 	   from being mixed simultaneously, for preventing silliness */
@@ -1593,14 +1729,24 @@ static bool play_sound(int event, int type, int vol, s32b player_id, int dist_x,
 	   together in time, after one each other? (efficiency) */
 	if (c_cfg.no_ovl_close_sfx && ticks == samples[event].started_timer_tick && !allow_overlap) return(TRUE);
 
+	if (ss) wave = any_set_sample(ss);
+
 	/* Choose a random event (normal gameplay), except when in the jukebox screen where we play everything sequentially  */
-	if (jukebox_sfx_screen) {
-		if (sound_cur != event) s = 0;
-		else s = (sound_cur_wav + 1) % samples[event].num;
-	} else s = rand_int(samples[event].num);
-	wave = samples[event].wavs[s];
-	sound_cur_wav = s; //just for jukebox wav index display
-	sound_cur = event;
+	if (!wave) {
+		if (jukebox_sfx_screen) {
+			if (sound_cur != event) s = 0;
+			else s = (sound_cur_wav + 1) % count_samples(event);
+			if (s >= samples[event].num) {
+				if (!(wave = nth_set_sample(event, s))) return(FALSE);
+			} else wave = samples[event].wavs[s];
+		} else {
+			if (!samples[event].num) return(FALSE);
+			s = rand_int(samples[event].num);
+			wave = samples[event].wavs[s];
+		}
+		sound_cur_wav = s; //just for jukebox wav index display
+		sound_cur = event;
+	}
 
 	/* Try loading it, if it's not cached */
 	if (!wave) {
@@ -3727,8 +3873,8 @@ void do_cmd_options_sfx_sdl(void) {
 				a2 = TERM_YELLOW;
 			}
 
-			Term_putstr(horiz_offset + 5, vertikal_offset + i + list_size - y, -1, a2, format("  %3d [   %2d]", i + 1, samples[j].num));
-			if (sound_cur == j && sound_cur_wav != -1) Term_putstr(horiz_offset + 5 + 7, vertikal_offset + i + list_size - y, -1, TERM_YELLOW, format("%2d/", sound_cur_wav + 1));
+			Term_putstr(horiz_offset + 5, vertikal_offset + i + list_size - y, -1, a2, format("  %3d [   %3d]", i + 1, count_samples(j)));
+			if (sound_cur == j && sound_cur_wav != -1) Term_putstr(horiz_offset + 5 + 7, vertikal_offset + i + list_size - y, -1, TERM_YELLOW, format("%3d/", sound_cur_wav + 1));
 			Term_putstr(horiz_offset + 12 + 8, vertikal_offset + i + list_size - y, -1, a, "                                            ");
 			Term_putstr(horiz_offset + 12 + 8, vertikal_offset + i + list_size - y, -1, a, (char*)lua_name);
 			if (j == weather_current || j == ambient_current) {
@@ -4113,13 +4259,13 @@ void do_cmd_options_sfx_sdl(void) {
 			samples[j_sel].disabled = dis;
 
 			Term_putstr(0, 2, -1, TERM_WHITE, " File:                                                                          ");
-			path_p = samples[j_sel].paths[sound_cur_wav];
+			path_p = sound_cur == j_sel ? nth_sample_path(j_sel, sound_cur_wav) : NULL;
 			if (path_p) {
 #if 0 /* crop full path? */
 				path_p = path_p + strlen(path_p) - 1;
 				while (path_p > samples[j_sel].paths[sound_cur_wav] && *(path_p - 1) != '/') path_p--;
-#else /* crop only the lib-sound path? */
-				path_p += strlen(ANGBAND_DIR_XTRA_SOUND) + 1;
+#else /* crop only the lib path? (StarNET has sounds in more than one folder) */
+				path_p += strlen(ANGBAND_DIR_XTRA) + 1;
 #endif
 				Term_putstr(7, 2, -1, TERM_YELLOW, format("%s", path_p));
 			} else Term_putstr(7, 2, -1, TERM_L_DARK, "%"); //paranoia
@@ -4171,9 +4317,10 @@ void do_cmd_options_sfx_sdl(void) {
 				if (!samples[j].config) continue;
 				i2++;
 				/* get file name */
-				for (d = 0; d < samples[j].num; d++)
-					if (my_strcasestr(samples[j].paths[d], searchstr)) break;
-				if (d == samples[j].num) continue;
+				k = count_samples(j);
+				for (d = 0; d < k; d++)
+					if (my_strcasestr(nth_sample_path(j, d), searchstr)) break;
+				if (d == k) continue;
 				/* match */
 				y = i2;
 				searchoffset = y;
@@ -4197,9 +4344,10 @@ void do_cmd_options_sfx_sdl(void) {
 
 				if (searchforfilename) {
 					/* get file name */
-					for (k = 0; k < samples[j].num; k++)
-						if (my_strcasestr(samples[j].paths[k], searchstr)) break;
-					if (k == samples[j].num) continue;
+					i = count_samples(j);
+					for (k = 0; k < i; k++)
+						if (my_strcasestr(nth_sample_path(j, k), searchstr)) break;
+					if (k == i) continue;
 				} else {
 					/* get event name */
 					sprintf(out_val, "return get_sound_name(%d)", j);

@@ -61,6 +61,9 @@ own sounds. They come with the game, in `lib/xtra/starnet-sounds`:
   your own choices: it wins over `sound.cfg`, and updates of the game never touch it.
 - Every gun has a sound slot of its own (`gun_dl44`, `gun_e11` ...). A gun without one
   uses the sound of its kind.
+- Every lightsaber keeps a number forever, and each number can have its own set of sounds
+  (`saber_swing.17`). Shots can also sound different from far away (`gun_e11.far`), and
+  echo differently in caves, forests and canyons. The top of `sound.cfg` explains all sets.
 - `credits.txt` says who made them. All of them are public domain (CC0).
 
 The other sounds and the music are not part of StarNET, because they are too big.

@@ -220,14 +220,6 @@
 //#define		STUPID_Q
 
 //#ifdef USE_SOUND_2010 -- actually always define these because they are now a parameter of the bolt() function
- /* For bolt() sfx */
- #define SFX_BOLT_MAGIC 0
- #define SFX_BOLT_SHOT 1
- #define SFX_BOLT_ARROW 2
- #define SFX_BOLT_BOLT 3
- #define SFX_BOLT_MISSILE 4
- #define SFX_BOLT_BOULDER 5
-
  /* The way monster attack sfx are played:
     0: Play it for the targetted player only, at max volume
     1: Play it for everyone nearby, decreasing volume with distance to monster */
@@ -557,25 +549,6 @@ static void remove_bad_spells(int m_idx, u32b *f4p, u32b *f5p, u32b *f6p, u32b *
 #endif /* DRS_SMART_OPTIONS */
 
 
-#ifdef USE_SOUND_2010
-/* What does this monster shoot with? Ewoks have slings and bows. */
-static cptr monster_gun_sound(int m_idx, int sfx_typ) {
-	monster_race *r_ptr = race_inf(&m_list[m_idx]);
-	bool ewok = my_strcasestr(r_name + r_ptr->name, "ewok") != NULL;
-
-	if (sfx_typ != SFX_BOLT_MISSILE && is_droid(r_ptr)) return("gun_droid");
-
-	switch (sfx_typ) {
-	case SFX_BOLT_SHOT: return(ewok ? "fire_shot" : "gun_pistol");
-	case SFX_BOLT_ARROW: return(ewok ? "fire_arrow" : "gun_rifle");
-	case SFX_BOLT_BOLT: return("gun_sniper");
-	/* Beasts throw spikes, everybody else has rockets */
-	case SFX_BOLT_MISSILE: return((r_ptr->flags3 & RF3_ANIMAL) || r_ptr->d_char == 'H' ? "fire_missile" : "gun_rocket");
-	}
-	return("cast_bolt");
-}
-#endif
-
 /*
  * Cast a bolt at the player
  * Stop if we hit a monster
@@ -592,19 +565,19 @@ static void bolt(int Ind, int m_idx, int typ, int dam_hp, int sfx_typ) {
 	if (p_ptr->sfx_monsterattack)
 		switch (sfx_typ) {
 		case SFX_BOLT_MAGIC:
-			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), "cast_bolt", SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), monster_gun_kind(m_idx, SFX_BOLT_MAGIC), SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_SHOT:
-			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_SHOT), "fire_shot", SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_SHOT), monster_gun_kind(m_idx, SFX_BOLT_SHOT), SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_ARROW:
-			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_ARROW), "fire_arrow", SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_ARROW), monster_gun_kind(m_idx, SFX_BOLT_ARROW), SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_BOLT:
-			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_BOLT), "fire_bolt", SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_BOLT), monster_gun_kind(m_idx, SFX_BOLT_BOLT), SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_MISSILE:
-			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_MISSILE), "fire_missile", SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_MISSILE), monster_gun_kind(m_idx, SFX_BOLT_MISSILE), SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_BOULDER:
 			sound(Ind, "throw_boulder", NULL, SFX_TYPE_MON_SPELL, TRUE);
@@ -613,24 +586,25 @@ static void bolt(int Ind, int m_idx, int typ, int dam_hp, int sfx_typ) {
  #else
 	switch (sfx_typ) {
 	case SFX_BOLT_MAGIC:
-		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), "cast_bolt", SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), monster_gun_kind(m_idx, SFX_BOLT_MAGIC), SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_SHOT:
-		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_SHOT), "fire_shot", SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_SHOT), monster_gun_kind(m_idx, SFX_BOLT_SHOT), SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_ARROW:
-		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_ARROW), "fire_arrow", SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_ARROW), monster_gun_kind(m_idx, SFX_BOLT_ARROW), SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_BOLT:
-		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_BOLT), "fire_bolt", SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_BOLT), monster_gun_kind(m_idx, SFX_BOLT_BOLT), SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_MISSILE:
-		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_MISSILE), "fire_missile", SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_MISSILE), monster_gun_kind(m_idx, SFX_BOLT_MISSILE), SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_BOULDER:
 		sound_near_monster_atk(m_idx, 0, "throw_boulder", NULL, SFX_TYPE_MON_SPELL);
 		break;
 	}
+	if (sfx_typ != SFX_BOLT_BOULDER) sfx_monster_echo(m_idx, monster_gun_sound(m_idx, sfx_typ));
  #endif
 #endif
 
@@ -647,19 +621,19 @@ static void grid_bolt(int Ind, int m_idx, int typ, int dam_hp, int sfx_typ) {
 	if (p_ptr->sfx_monsterattack)
 		switch (sfx_typ) {
 		case SFX_BOLT_MAGIC:
-			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), "cast_bolt", SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), monster_gun_kind(m_idx, SFX_BOLT_MAGIC), SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_SHOT:
-			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_SHOT), "fire_shot", SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_SHOT), monster_gun_kind(m_idx, SFX_BOLT_SHOT), SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_ARROW:
-			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_ARROW), "fire_arrow", SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_ARROW), monster_gun_kind(m_idx, SFX_BOLT_ARROW), SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_BOLT:
-			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_BOLT), "fire_bolt", SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_BOLT), monster_gun_kind(m_idx, SFX_BOLT_BOLT), SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_MISSILE:
-			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_MISSILE), "fire_missile", SFX_TYPE_MON_SPELL, TRUE);
+			sound(Ind, monster_gun_sound(m_idx, SFX_BOLT_MISSILE), monster_gun_kind(m_idx, SFX_BOLT_MISSILE), SFX_TYPE_MON_SPELL, TRUE);
 			break;
 		case SFX_BOLT_BOULDER:
 			sound(Ind, "throw_boulder", NULL, SFX_TYPE_MON_SPELL, TRUE);
@@ -668,24 +642,25 @@ static void grid_bolt(int Ind, int m_idx, int typ, int dam_hp, int sfx_typ) {
  #else
 	switch (sfx_typ) {
 	case SFX_BOLT_MAGIC:
-		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), "cast_bolt", SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_MAGIC), monster_gun_kind(m_idx, SFX_BOLT_MAGIC), SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_SHOT:
-		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_SHOT), "fire_shot", SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_SHOT), monster_gun_kind(m_idx, SFX_BOLT_SHOT), SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_ARROW:
-		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_ARROW), "fire_arrow", SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_ARROW), monster_gun_kind(m_idx, SFX_BOLT_ARROW), SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_BOLT:
-		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_BOLT), "fire_bolt", SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_BOLT), monster_gun_kind(m_idx, SFX_BOLT_BOLT), SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_MISSILE:
-		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_MISSILE), "fire_missile", SFX_TYPE_MON_SPELL);
+		sound_near_monster_atk(m_idx, 0, monster_gun_sound(m_idx, SFX_BOLT_MISSILE), monster_gun_kind(m_idx, SFX_BOLT_MISSILE), SFX_TYPE_MON_SPELL);
 		break;
 	case SFX_BOLT_BOULDER:
 		sound_near_monster_atk(m_idx, 0, "throw_boulder", NULL, SFX_TYPE_MON_SPELL);
 		break;
 	}
+	if (sfx_typ != SFX_BOLT_BOULDER) sfx_monster_echo(m_idx, monster_gun_sound(m_idx, sfx_typ));
  #endif
 #endif
 
@@ -705,12 +680,12 @@ static void breath(int Ind, int m_idx, int typ, int dam_hp, int y, int x, int ra
 
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
-	if (p_ptr->sfx_monsterattack) sound(Ind, "breath", NULL, SFX_TYPE_MON_SPELL, TRUE);
+	if (p_ptr->sfx_monsterattack) sound(Ind, monster_breath_sound(m_idx, typ), "breath", SFX_TYPE_MON_SPELL, TRUE);
  #else
 	/* hack: we play it at lower volume for non-targetted players but at full volume
 	   for the one targetted, since he's in the breath's "air stream" :) - C. Blue */
-	if (p_ptr->sfx_monsterattack) sound(Ind, "breath", NULL, SFX_TYPE_MON_SPELL, TRUE);
-	sound_near_monster_atk(m_idx, Ind, "breath", NULL, SFX_TYPE_MON_SPELL);
+	if (p_ptr->sfx_monsterattack) sound(Ind, monster_breath_sound(m_idx, typ), "breath", SFX_TYPE_MON_SPELL, TRUE);
+	sound_near_monster_atk(m_idx, Ind, monster_breath_sound(m_idx, typ), "breath", SFX_TYPE_MON_SPELL);
  #endif
 #endif
 
@@ -733,10 +708,10 @@ static void breath(int Ind, int m_idx, int typ, int dam_hp, int rad) {
 
  #ifdef USE_SOUND_2010
   #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
-	if (p_ptr->sfx_monsterattack) sound(Ind, "breath", NULL, SFX_TYPE_MON_SPELL, TRUE);
+	if (p_ptr->sfx_monsterattack) sound(Ind, monster_breath_sound(m_idx, typ), "breath", SFX_TYPE_MON_SPELL, TRUE);
   #else
-	if (p_ptr->sfx_monsterattack) sound(Ind, "breath", NULL, SFX_TYPE_MON_SPELL, TRUE);
-	sound_near_monster_atk(m_idx, Ind, "breath", NULL, SFX_TYPE_MON_SPELL);
+	if (p_ptr->sfx_monsterattack) sound(Ind, monster_breath_sound(m_idx, typ), "breath", SFX_TYPE_MON_SPELL, TRUE);
+	sound_near_monster_atk(m_idx, Ind, monster_breath_sound(m_idx, typ), "breath", SFX_TYPE_MON_SPELL);
   #endif
  #endif
 
@@ -749,12 +724,12 @@ static void breath_ff(int Ind, int m_idx, int typ, int dam_hp, int y, int x, int
 
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
-	if (p_ptr->sfx_monsterattack) sound(Ind, "breath", NULL, SFX_TYPE_MON_SPELL, TRUE);
+	if (p_ptr->sfx_monsterattack) sound(Ind, monster_breath_sound(m_idx, typ), "breath", SFX_TYPE_MON_SPELL, TRUE);
  #else
 	/* hack: we play it at lower volume for non-targetted players but at full volume
 	   for the one targetted, since he's in the breath's "air stream" :) - C. Blue */
-	if (p_ptr->sfx_monsterattack) sound(Ind, "breath", NULL, SFX_TYPE_MON_SPELL, TRUE);
-	sound_near_monster_atk(m_idx, Ind, "breath", NULL, SFX_TYPE_MON_SPELL);
+	if (p_ptr->sfx_monsterattack) sound(Ind, monster_breath_sound(m_idx, typ), "breath", SFX_TYPE_MON_SPELL, TRUE);
+	sound_near_monster_atk(m_idx, Ind, monster_breath_sound(m_idx, typ), "breath", SFX_TYPE_MON_SPELL);
  #endif
 #endif
 
@@ -771,10 +746,10 @@ void ball(int Ind, int m_idx, int typ, int dam_hp, int y, int x, int rad) {
 #ifdef USE_SOUND_2010
  #if !defined(MONSTER_SFX_WAY) || (MONSTER_SFX_WAY < 1)
 	if (typ == GF_ROCKET) {
-		sound(Ind, "rocket", NULL, SFX_TYPE_MON_SPELL, TRUE);
+		sound(Ind, monster_rocket_sound(m_idx), "rocket", SFX_TYPE_MON_SPELL, TRUE);
 		/* everyone nearby the monster can hear it too, even if no LOS */
-		if (m_idx > 0) sound_near_monster_atk(m_idx, Ind, "rocket", NULL, SFX_TYPE_MON_SPELL);
-		else sound_near_site(y, x, &p_ptr->wpos, Ind, "rocket", NULL, SFX_TYPE_MON_SPELL, FALSE);
+		if (m_idx > 0) sound_near_monster_atk(m_idx, Ind, monster_rocket_sound(m_idx), "rocket", SFX_TYPE_MON_SPELL);
+		else sound_near_site(y, x, &p_ptr->wpos, Ind, monster_rocket_sound(m_idx), "rocket", SFX_TYPE_MON_SPELL, FALSE);
 	}
 	else if (typ == GF_DETONATION) {
 		sound(Ind, "detonation", NULL, SFX_TYPE_MON_SPELL, TRUE);
@@ -786,10 +761,10 @@ void ball(int Ind, int m_idx, int typ, int dam_hp, int y, int x, int rad) {
 	else if (p_ptr->sfx_monsterattack) sound(Ind, "cast_ball", NULL, SFX_TYPE_MON_SPELL, TRUE);
  #else
 	if (typ == GF_ROCKET) {
-		sound(Ind, "rocket", NULL, SFX_TYPE_MON_SPELL, TRUE);
+		sound(Ind, monster_rocket_sound(m_idx), "rocket", SFX_TYPE_MON_SPELL, TRUE);
 		/* everyone nearby the monster can hear it too, even if no LOS */
-		if (m_idx > 0) sound_near_monster_atk(m_idx, Ind, "rocket", NULL, SFX_TYPE_MON_SPELL);
-		else sound_near_site(y, x, &p_ptr->wpos, Ind, "rocket", NULL, SFX_TYPE_MON_SPELL, FALSE);
+		if (m_idx > 0) sound_near_monster_atk(m_idx, Ind, monster_rocket_sound(m_idx), "rocket", SFX_TYPE_MON_SPELL);
+		else sound_near_site(y, x, &p_ptr->wpos, Ind, monster_rocket_sound(m_idx), "rocket", SFX_TYPE_MON_SPELL, FALSE);
 	}
 	else if (typ == GF_DETONATION) {
 		sound(Ind, "detonation", NULL, SFX_TYPE_MON_SPELL, TRUE);
@@ -817,10 +792,12 @@ void ball(int Ind, int m_idx, int typ, int dam_hp, int y, int x, int rad) {
 
 	}
 	else if (p_ptr->sfx_monsterattack) {
-		sound(Ind, "cast_ball", NULL, SFX_TYPE_MON_SPELL, TRUE);
+		cptr s = (typ == GF_FIRE || typ == GF_INFERNO || typ == GF_HELLFIRE) ? "flame_ball" : "cast_ball";
+
+		sound(Ind, s, "cast_ball", SFX_TYPE_MON_SPELL, TRUE);
 		/* everyone nearby the monster can hear it too, even if no LOS */
-		if (m_idx > 0) sound_near_monster_atk(m_idx, Ind, "cast_ball", NULL, SFX_TYPE_MON_SPELL);
-		else sound_near_site(y, x, &p_ptr->wpos, Ind, "cast_ball", NULL, SFX_TYPE_MON_SPELL, FALSE);
+		if (m_idx > 0) sound_near_monster_atk(m_idx, Ind, s, "cast_ball", SFX_TYPE_MON_SPELL);
+		else sound_near_site(y, x, &p_ptr->wpos, Ind, s, "cast_ball", SFX_TYPE_MON_SPELL, FALSE);
 	}
  #endif
 #endif
@@ -9973,6 +9950,7 @@ static void process_monster(int Ind, int m_idx, bool force_random_movement) {
 				if (m_ptr->custom_lua_awoke) exec_lua(0, format("custom_monster_awoke(%d,%d,%d)", Ind, m_idx, m_ptr->custom_lua_awoke));
 #ifdef USE_SOUND_2010
 				droid_noise(m_idx, FALSE);
+				sfx_monster_saber(m_idx, TRUE);
 #endif
 
 				/* Notice the "waking up" */

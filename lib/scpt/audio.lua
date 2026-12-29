@@ -6,6 +6,8 @@
 ]]
 
 -- Sound FX
+-- StarNET: In sound.cfg an event can have more sets of files, for example "gun_e11.far" for shots
+-- from far away or "saber_swing.17" for one certain lightsaber. See lib/xtra/starnet-sounds/sound.cfg.
 audio_sfx = {
     --[player/alert]
     "bell", --0
@@ -424,6 +426,84 @@ audio_sfx = {
     --[StarNET: more lightsaber sounds: the killing blow, and hitting the ground]
     "saber_kill",
     "saber_sparks",
+
+    --[StarNET: more guns that players can have]
+    "gun_a300",
+    "gun_e11s",
+    "gun_ll30",
+    "gun_westar35",
+    "gun_z6",
+    "gun_hbowcaster",
+    "gun_rbowcaster",
+
+    --[StarNET: guns that only enemies have: super battle droids, droidekas, commando droids, scout troopers, officers, thugs, walkers..]
+    "gun_b2",
+    "gun_droideka",
+    "gun_e5bx",
+    "gun_scout",
+    "gun_rk3",
+    "gun_k23",
+    "gun_uwing",
+    "gun_f11aba",
+    "gun_walker",
+    "gun_dc17m",
+
+    --[StarNET: special shots: stun packs, ion packs (together with the shot), Precision Shot]
+    "gun_stun",
+    "gun_ion",
+    "gun_deadeye",
+
+    --[StarNET: around a shot: its echo, one that misses you, bounces off, hits a wall, hits an enemy, hits you]
+    "gun_echo",
+    "gun_passby",
+    "gun_ricochet",
+    "gun_wall",
+    "gun_hit",
+    "gun_hurt",
+
+    --[StarNET: power packs: a new one, not enough power, the last one is empty, it jams]
+    "gun_reload",
+    "gun_empty",
+    "gun_overheat",
+    "gun_jam",
+
+    --[StarNET: bows of the Ewoks, and thrown blades and discs]
+    "ewok_bow",
+    "arrow_hit",
+
+    --[StarNET: flamethrowers and fire]
+    "flamethrower",
+    "flame_ball",
+    "flame_punch",
+
+    --[StarNET: close combat of enemies (together with "bash"), a weapon hits a droid]
+    "bash_miss",
+    "hit_metal",
+
+    --[StarNET: a thrown lightsaber comes back]
+    "saber_return",
+
+    --[StarNET: things that break]
+    "break_glass",
+    "break_metal",
+    "break_wood",
+    "break_ceramic",
+    "break_rock",
+    "break_tree",
+    "break_water",
+    "break_sparks",
+
+    --[StarNET: gadgets: scanning, setting a charge, something works, something burns out]
+    "scan",
+    "charge_set",
+    "gadget_ok",
+    "gadget_fail",
+
+    --[StarNET: a walker breaks down]
+    "walker_die",
+
+    --[StarNET: the ground-shaking charge]
+    "seismic",
 }
 function get_sound_name(idx)
     if audio_sfx[idx + 1] == nil then return "" end

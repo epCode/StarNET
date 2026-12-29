@@ -7440,7 +7440,7 @@ byte saber_color(object_type *o_ptr) {
 		return(TERM_L_BLUE);
 	case 101: case 102: case 104: case 131: case 219: case 235: case 243:
 		return(TERM_L_GREEN);
-	case 81: case 84: case 91: case 145: case 150: case 157: case 158: case 246: case 279:
+	case 81: case 84: case 91: case 145: case 150: case 157: case 158: case 246: case 279: case 293:
 		return(TERM_L_RED);
 	case 92:
 		return(TERM_VIOLET);
@@ -7452,7 +7452,14 @@ byte saber_color(object_type *o_ptr) {
 		return(TERM_ORANGE);
 	}
 
-	if (o_ptr->xtra8 < 1 || o_ptr->xtra8 > 5) o_ptr->xtra8 = randint(5);
+	if (o_ptr->xtra8 < 1 || o_ptr->xtra8 > 5) {
+		static int last = 0;
+
+		/* Not the same color twice in a row */
+		do o_ptr->xtra8 = randint(5);
+		while (o_ptr->xtra8 == last);
+		last = o_ptr->xtra8;
+	}
 	return(blade[o_ptr->xtra8 - 1]);
 }
 

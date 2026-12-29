@@ -139,6 +139,10 @@ static bool saber_cut(int Ind, int y, int x, bool items) {
 	/* Thrown without a target: The first one in its way is the target */
 	if (!s->target) s->target = m_idx;
 
+#ifdef USE_SOUND_2010
+	if (p_ptr->sfx_combat) sound(Ind, saber_sfx(&p_ptr->inventory[s->slot], "hit"), NULL, SFX_TYPE_ATTACK, FALSE);
+#endif
+
 	dam = (normal_strike_dam(Ind, s->slot, m_idx) * (m_idx == s->target ? SABER_DAM_TARGET : SABER_DAM_OTHERS)) / 100;
 
 	/* WRAITHFORM reduces damage/effect */
@@ -180,6 +184,10 @@ static void saber_turn(int Ind, cave_type **zcave) {
 	player_type *p_ptr = Players[Ind];
 	saber_flight *s = &p_ptr->saber;
 	double dy, dx, len, bend, side;
+
+#ifdef USE_SOUND_2010
+	sound(Ind, saber_sfx(&p_ptr->inventory[s->slot], "return"), NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
 
 	s->back = TRUE;
 	s->t = 0.0;

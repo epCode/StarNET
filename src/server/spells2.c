@@ -4797,6 +4797,9 @@ bool recharge_aux(int Ind, int item, int pow) {
 
 				/* Dangerous Hack -- Destroy the item */
 				msg_print(Ind, "There is a bright flash of light.");
+#ifdef USE_SOUND_2010
+				sound(Ind, "gadget_fail", NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
 #ifdef MSTAFF_MDEV_COMBO
 				if (o_ptr->tval == TV_MSTAFF)
 					/* Keep the mage staff, just clear out the absorbed device power */
@@ -4841,6 +4844,9 @@ bool recharge_aux(int Ind, int item, int pow) {
 
 		/* Recharge */
 		else {
+#ifdef USE_SOUND_2010
+			sound(Ind, "gadget_ok", NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
 #ifndef NEW_RECHARGE_CALC /* old way, without using charge_wand()/charge_staff() values */
 			/* Calculate a base charges amount - (wand levels are 2..75, staff levels are 5..80; pow is 60..140) */
 			t = (pow / (lev + 2)) + 1; // -> 16..36 (lv2), 1..2 (lv75) for wands; 9..21 (lv5), 1..2 (lv80) for staves
@@ -7324,7 +7330,7 @@ bool fire_ball(int Ind, int typ, int dir, int dam, int rad, char *attacker) {
 		    (typ != GF_MINDBOOST_PLAYER) && (typ != GF_IDENTIFY) &&
 		    (typ != GF_SLOWPOISON_PLAYER) && (typ != GF_CURING) &&
 		    (typ != GF_OLD_POLY) && (typ != GF_EXTRA_TOHIT)) /* Non-hostile players may polymorph each other */
-			if (p_ptr->sfx_magicattack) sound(Ind, "cast_ball", NULL, SFX_TYPE_COMMAND, TRUE);
+			if (p_ptr->sfx_magicattack) sound(Ind, typ == GF_FIRE ? "flame_ball" : "cast_ball", "cast_ball", SFX_TYPE_COMMAND, TRUE);
 	}
 #endif
 #endif
@@ -7393,7 +7399,7 @@ bool fire_burst(int Ind, int typ, int dir, int dam, int rad, char *attacker) {
 		    (typ != GF_MINDBOOST_PLAYER) && (typ != GF_IDENTIFY) &&
 		    (typ != GF_SLOWPOISON_PLAYER) && (typ != GF_CURING) &&
 		    (typ != GF_OLD_POLY) && (typ != GF_EXTRA_TOHIT)) /* Non-hostile players may polymorph each other */
-			if (p_ptr->sfx_magicattack) sound(Ind, "cast_ball", NULL, SFX_TYPE_COMMAND, TRUE);
+			if (p_ptr->sfx_magicattack) sound(Ind, typ == GF_FIRE ? "flame_ball" : "cast_ball", "cast_ball", SFX_TYPE_COMMAND, TRUE);
 	}
 #endif
 #endif
@@ -7481,7 +7487,7 @@ bool fire_swarm(int Ind, int typ, int dir, int dam, int num, char *attacker) {
 			    (typ != GF_MINDBOOST_PLAYER) && (typ != GF_IDENTIFY) &&
 			    (typ != GF_SLOWPOISON_PLAYER) && (typ != GF_CURING) &&
 			    (typ != GF_OLD_POLY) && (typ != GF_EXTRA_TOHIT)) /* Non-hostile players may polymorph each other */
-				if (p_ptr->sfx_magicattack) sound(Ind, "cast_ball", NULL, SFX_TYPE_COMMAND, TRUE);
+				if (p_ptr->sfx_magicattack) sound(Ind, typ == GF_FIRE ? "flame_ball" : "cast_ball", "cast_ball", SFX_TYPE_COMMAND, TRUE);
 		}
 	#endif
 	#endif
@@ -11057,6 +11063,9 @@ void detonate_charge(int o_idx) {
 		}
 		break;
 	case SV_CHARGE_QUAKE:
+ #ifdef USE_SOUND_2010
+		sound_near_site(y, x, wpos, 0, "seismic", NULL, SFX_TYPE_MISC, FALSE);
+ #endif
 		earthquake(wpos, y, x, was_thrown ? 3 : 10);
 		break;
 	case SV_CHARGE_DESTRUCTION:

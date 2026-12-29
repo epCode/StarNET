@@ -3261,6 +3261,10 @@ int inven_damage(int Ind, inven_func typ, int perc) {
 						   o_name, index_to_label(i),
 						   ((amt > 1) ? "were" : "was"));
 
+#ifdef USE_SOUND_2010
+				sfx_break(o_ptr, &p_ptr->wpos, p_ptr->py, p_ptr->px);
+#endif
+
 				/* Potions smash open */
 				if (typ != set_water_destroy)	/* MEGAHACK */ //&& typ != set_cold_destroy)
 					switch (o_ptr->tval) {
@@ -6008,6 +6012,10 @@ static bool project_i(int Ind, int who, int r, struct worldpos *wpos, int y, int
 				//if (!quiet && p_ptr->obj_vis[c_ptr->o_idx] && note_kill)
 				if (!quiet && p_ptr->obj_vis[this_o_idx] && note_kill)
 					msg_format(Ind, "\377oThe %s%s", o_name, note_kill);
+#ifdef USE_SOUND_2010
+				/* Stims are done above */
+				if (!is_potion) sfx_break(o_ptr, wpos, y, x);
+#endif
 
 				/* Hack: Launch firework from scrolls */
 				if (o_ptr->tval == TV_SCROLL && o_ptr->sval == SV_SCROLL_FIREWORK
@@ -10226,6 +10234,9 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 	    !p_ptr->blind && !(flg & (PROJECT_HIDE | PROJECT_JUMP | PROJECT_STAY | PROJECT_NODO)) && magik(apply_dodge_chance(Ind, getlevel(wpos)))) {
 		if (!rad && who >= PROJECTOR_TRAP) {
 			msg_format(Ind, "\377%cYou dodge %s projectile!", COLOUR_DODGE_GOOD, m_name_gen);
+#ifdef USE_SOUND_2010
+			sfx_passby(Ind, who, typ);
+#endif
 			return(TRUE);
 		}
 		/* MEGAHACK -- allow to dodge 'bolt' traps */
@@ -10271,8 +10282,8 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		}
 #ifdef USE_SOUND_2010
 		if (p_ptr->sfx_defense) {
-			if (p_ptr->inventory[INVEN_WIELD].tval == TV_AXE || p_ptr->inventory[INVEN_ARM].tval == TV_AXE)
-				sound(Ind, "saber_deflect", "block_shield_projectile", SFX_TYPE_ATTACK, FALSE);
+			if (wielded_saber(Ind))
+				sound(Ind, saber_sfx(wielded_saber(Ind), "deflect"), "block_shield_projectile", SFX_TYPE_ATTACK, FALSE);
 			else
 				sound(Ind, "block_shield_projectile", NULL, SFX_TYPE_ATTACK, FALSE);
 		}
@@ -10384,6 +10395,10 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		p_ptr->invuln_applied = TRUE;
 	}
 
+
+#ifdef USE_SOUND_2010
+	if (!friendly_player) sfx_hurt(Ind, who, typ, dam);
+#endif
 
 	/* Analyze the damage */
 	switch (typ) {

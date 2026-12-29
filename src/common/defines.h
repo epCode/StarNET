@@ -8745,7 +8745,22 @@ extern int PlayerUID;
  /* Volume sliders all go from 0 to 100, with [70] being default */
  #define AUDIO_VOLUME_DEFAULT 70
 
- #define SOUND_MAX_2010	500 /*for experimenting purpose - C. Blue*/
+ #define SOUND_MAX_2010	600 /*for experimenting purpose - C. Blue*/
+ /* StarNET: One event can have several sets of samples, for example the sounds of one certain lightsaber.
+    The set is sent together with the index of the event. See sound_set() in common/common.c. */
+ #define SOUND_SET_SHIFT	12
+ #define SOUND_SET_NAMED	1000 /* sets with a name instead of a number start here */
+#endif
+
+/* What a monster shoots, for the sound of it. See bolt() */
+#define SFX_BOLT_MAGIC		0
+#define SFX_BOLT_SHOT		1
+#define SFX_BOLT_ARROW		2
+#define SFX_BOLT_BOLT		3
+#define SFX_BOLT_MISSILE	4
+#define SFX_BOLT_BOULDER	5
+
+#ifdef USE_SOUND_2010
  #define MUSIC_MAX	350 /*for experimenting purpose - C. Blue*/
  #define REFERENCES_MAX	MUSIC_MAX
 

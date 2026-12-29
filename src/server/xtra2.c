@@ -11974,6 +11974,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 
 #ifdef USE_SOUND_2010
 		droid_noise(m_idx, TRUE);
+		sfx_monster_saber(m_idx, FALSE);
 #endif
 
 #ifdef ARCADE_SERVER
@@ -12546,6 +12547,7 @@ bool mon_take_hit_mon(int am_idx, int m_idx, int dam, bool *fear, cptr note) {
 	if (m_ptr->hp < 0) {
 #ifdef USE_SOUND_2010
 		droid_noise(m_idx, TRUE);
+		sfx_monster_saber(m_idx, FALSE);
 #endif
 		/* Give some experience */
 		//new_exp = ((long)r_ptr->mexp * r_ptr->level) / am_ptr->level;

@@ -3802,6 +3802,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				msg_print(Ind, "You have removed the rubble.");
 #ifdef USE_SOUND_2010
 				if (!quiet_borer) sound(Ind, "tunnel_rubble", NULL, SFX_TYPE_NO_OVERLAP, TRUE);
+				if (!quiet_borer) sfx_dug(Ind, cfeat);
 #endif
 			}
 
@@ -3892,6 +3893,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				if (p_ptr->prace == RACE_ENT) msg_print(Ind, "You have a bad feeling about it.");
 #ifdef USE_SOUND_2010
 				if (!quiet_borer) sound(Ind, "tunnel_tree", NULL, SFX_TYPE_NO_OVERLAP, TRUE);
+				if (!quiet_borer) sfx_dug(Ind, cfeat);
 #endif
 			}
 
@@ -3975,6 +3977,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				if (p_ptr->prace == RACE_ENT) msg_print(Ind, "You have a bad feeling about it.");
 #ifdef USE_SOUND_2010
 				if (!quiet_borer) sound(Ind, "tunnel_tree", NULL, SFX_TYPE_NO_OVERLAP, TRUE);
+				if (!quiet_borer) sfx_dug(Ind, cfeat);
 #endif
 			}
 
@@ -4034,6 +4037,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				msg_print(Ind, "You hack your way through the vegetation.");
 #ifdef USE_SOUND_2010
 				if (!quiet_borer) sound(Ind, "tunnel_tree", NULL, SFX_TYPE_NO_OVERLAP, TRUE);
+				if (!quiet_borer) sfx_dug(Ind, cfeat);
 #endif
 			}
 
@@ -4062,6 +4066,7 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				msg_print(Ind, "You hack your way through the vegetation.");
 #ifdef USE_SOUND_2010
 				if (!quiet_borer) sound(Ind, "tunnel_tree", NULL, SFX_TYPE_NO_OVERLAP, TRUE);
+				if (!quiet_borer) sfx_dug(Ind, cfeat);
 #endif
 			}
 
@@ -4219,6 +4224,9 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 				if (!quiet_borer) sound(Ind, "tunnel_rock", NULL, SFX_TYPE_NO_OVERLAP, TRUE);
 #endif
 				msg_format(Ind, "You have finished the tunnel in the %s.", soft ? "sandwall" : (hard ? "quartz vein" : "magma intrusion"));
+#ifdef USE_SOUND_2010
+				if (!quiet_borer) sfx_dug(Ind, cfeat);
+#endif
 			}
 
 			/* Found treasure */
@@ -4585,6 +4593,9 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 			if (Ind && !quiet_full) {
 				msg_format(Ind, "You have finished the tunnel in the %s.", f_name + f_info[cfeat].name);
 #ifdef USE_SOUND_2010
+				if (!quiet_borer) sfx_dug(Ind, cfeat);
+#endif
+#ifdef USE_SOUND_2010
 				if (!quiet_borer) sound(Ind, "tunnel_rock", NULL, SFX_TYPE_NO_OVERLAP, TRUE);
 #endif
 			}
@@ -4677,6 +4688,9 @@ void do_cmd_tunnel_aux(int Ind, struct worldpos *wpos, int x, int y, int power, 
 		if ((power > 30 + rand_int(1200)) && twall(Ind, wpos, y, x, FEAT_FLOOR)) { /* some random, arbitrary hardness between granite and next-softer materials.. unused anyway */
 			if (Ind && !quiet_full) {
 				msg_format(Ind, "You have finished the tunnel in the %s.", f_name + f_info[cfeat].name);
+#ifdef USE_SOUND_2010
+				if (!quiet_borer) sfx_dug(Ind, cfeat);
+#endif
 #ifdef USE_SOUND_2010
 				if (!quiet_borer) sound(Ind, "tunnel_rubble", NULL, SFX_TYPE_NO_OVERLAP, TRUE);
 #endif
@@ -5000,7 +5014,7 @@ void do_cmd_tunnel(int Ind, int dir, bool quiet_borer) {
 				case TV_BLUNT:	if (o_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 						else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 						break;
-				case TV_AXE: sound(Ind, "saber_sparks", "saber_hit", SFX_TYPE_NO_OVERLAP, TRUE); break;
+				case TV_AXE: sound(Ind, saber_sfx(o23_ptr, "sparks"), "saber_hit", SFX_TYPE_NO_OVERLAP, TRUE); break;
 				case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 				case TV_MSTAFF: sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 				}
@@ -5024,7 +5038,7 @@ void do_cmd_tunnel(int Ind, int dir, bool quiet_borer) {
 					case TV_BLUNT:	if (o2_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 							else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 							break;
-					case TV_AXE: sound(Ind, "saber_sparks", "saber_hit", SFX_TYPE_NO_OVERLAP, TRUE); break;
+					case TV_AXE: sound(Ind, saber_sfx(o2_ptr, "sparks"), "saber_hit", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					case TV_MSTAFF: sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					}
@@ -5038,7 +5052,7 @@ void do_cmd_tunnel(int Ind, int dir, bool quiet_borer) {
 					case TV_BLUNT:	if (o3_ptr->sval == SV_WHIP) sound(Ind, "hit_whip", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 							else sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE);
 							break;
-					case TV_AXE: sound(Ind, "saber_sparks", "saber_hit", SFX_TYPE_NO_OVERLAP, TRUE); break;
+					case TV_AXE: sound(Ind, saber_sfx(o3_ptr, "sparks"), "saber_hit", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					case TV_POLEARM: sound(Ind, "hit_polearm", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					case TV_MSTAFF: sound(Ind, "hit_blunt", "hit_weapon", SFX_TYPE_NO_OVERLAP, TRUE); break;
 					}
@@ -7086,6 +7100,9 @@ void do_cmd_fire(int Ind, int dir) {
 
 	if (!o_ptr->tval || !o_ptr->number) {
 		msg_print(Ind, "You have no power pack loaded!");
+#ifdef USE_SOUND_2010
+		sound(Ind, "gun_empty", NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
 		return;
 	}
 
@@ -7101,6 +7118,9 @@ void do_cmd_fire(int Ind, int dir) {
 		drain = gun_drain(j_ptr, o_ptr) * (p_ptr->ranged_barrage ? 6 : 1);
 		if (pack_charges(o_ptr) < drain) {
 			msg_print(Ind, "There is not enough power left for a shot!");
+#ifdef USE_SOUND_2010
+			sound(Ind, "gun_empty", NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
 			return;
 		}
 		/* A blaster bolt is gone once it is fired */
@@ -7335,17 +7355,26 @@ void do_cmd_fire(int Ind, int dir) {
 
 	if (!boomerang && cursed_p(o_ptr) && magik(50)) {
 		msg_print(Ind, "Your blaster jams!");
+#ifdef USE_SOUND_2010
+		sound(Ind, "gun_jam", NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
 		return;
 	}
 	/* Junk packs fizzle now and then */
 	if (!boomerang && o_ptr->sval == SV_PACK_SCRAP && magik(8)) {
 		msg_print(Ind, "Your power pack sputters and nothing happens.");
+#ifdef USE_SOUND_2010
+		sound(Ind, "gun_jam", NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
 		return;
 	}
 	/* Disruptors are banned for a reason */
 	if (!boomerang && (j_ptr->sval == SV_GUN_DISRUPTOR_PISTOL || j_ptr->sval == SV_GUN_DISRUPTOR_RIFLE)
 	    && magik(5 - get_skill_scale(p_ptr, archery, 4))) {
 		msg_print(Ind, "\377oYour disruptor overloads and burns you!");
+#ifdef USE_SOUND_2010
+		sound(Ind, "gadget_fail", "gun_jam", SFX_TYPE_COMMAND, FALSE);
+#endif
 		take_hit(Ind, damroll(4, 6 + p_ptr->lev / 3), "an overloading disruptor", 0);
 		if (p_ptr->death) return;
 	}
@@ -7469,6 +7498,9 @@ void do_cmd_fire(int Ind, int dir) {
 				p_ptr->total_weight += (i_ptr->number - before) * i_ptr->weight;
 				if (i_ptr->number) msg_format(Ind, "\377wYou load a fresh power pack. (%d left)", i_ptr->number);
 				else msg_print(Ind, "\377oYour last power pack is empty!");
+#ifdef USE_SOUND_2010
+				sound(Ind, i_ptr->number ? "gun_reload" : "gun_overheat", NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
 				p_ptr->update |= (PU_BONUS | PU_MANA);
 			}
 			inven_item_optimize(Ind, item);
@@ -7501,7 +7533,7 @@ void do_cmd_fire(int Ind, int dir) {
  #else
 		switch (o_ptr->tval) {
  #endif
-		case TV_SHOT: sound(Ind, gun_sound(j_ptr->sval), gun_kind_sound(j_ptr->sval), SFX_TYPE_ATTACK, FALSE); break;
+		case TV_SHOT: sfx_shot(Ind, j_ptr, o_ptr->sval, dir == 5 && target_ok, p_ptr->ranged_precision); break;
 		case TV_ARROW: sound(Ind, "fire_arrow", NULL, SFX_TYPE_ATTACK, FALSE); break;
 		case TV_BOLT: sound(Ind, "fire_bolt", NULL, SFX_TYPE_ATTACK, FALSE); break;
 		case TV_BOOMERANG: sound(Ind, "fire_boomerang", NULL, SFX_TYPE_ATTACK, FALSE); break;
@@ -7990,6 +8022,9 @@ void do_cmd_fire(int Ind, int dir) {
 					/* Experimental: Boomerangs can't be deflected - C. Blue */
 					if (!boomerang && (r_ptr->flags2 & RF2_REFLECTING) && magik(50)) {
 						if (visible) msg_format(Ind, "The %s was deflected.", o_name);
+#ifdef USE_SOUND_2010
+						if (sfx == 0 && p_ptr->sfx_combat) sound(Ind, "gun_ricochet", NULL, SFX_TYPE_ATTACK, FALSE);
+#endif
 						bolt_wakes_monster(Ind, c_ptr->m_idx);
 						if (!num_ricochet) { /* Gain ricochet (for bows and xbows, who don't have it natively) */
 							num_ricochet = 1;
@@ -8182,6 +8217,10 @@ void do_cmd_fire(int Ind, int dir) {
 					if (m_ptr->r_idx == RI_MIRROR) tdam = (tdam + RI_MIRROR_REDUCED_RANGED - 1) / RI_MIRROR_REDUCED_RANGED;
 #endif
 
+#ifdef USE_SOUND_2010
+					if (sfx == 0 && p_ptr->sfx_combat) sfx_impact_monster(Ind, c_ptr->m_idx, boomerang);
+#endif
+
 					/* Hit the monster, check for death */
 					if (mon_take_hit(Ind, c_ptr->m_idx, tdam, &fear, note_dies)) {
 						/* note: if the monster we hit wasn't the one targetted, then continue shooting.
@@ -8197,7 +8236,7 @@ void do_cmd_fire(int Ind, int dir) {
 						   so if we didn't play it already (we did so if sfx==0) then play it now instead. */
 						if (sfx && p_ptr->sfx_combat)
 							switch (o_ptr->tval) {
-							case TV_SHOT: sound(Ind, gun_sound(j_ptr->sval), gun_kind_sound(j_ptr->sval), SFX_TYPE_ATTACK, FALSE); break;
+							case TV_SHOT: sfx_shot(Ind, j_ptr, o_ptr->sval, dir == 5 && target_ok, p_ptr->ranged_precision); break;
 							case TV_ARROW: sound(Ind, "fire_arrow", NULL, SFX_TYPE_ATTACK, FALSE); break;
 							case TV_BOLT: sound(Ind, "fire_bolt", NULL, SFX_TYPE_ATTACK, FALSE); break;
 							case TV_BOOMERANG: sound(Ind, "fire_boomerang", NULL, SFX_TYPE_ATTACK, FALSE); break;
@@ -8347,6 +8386,14 @@ void do_cmd_fire(int Ind, int dir) {
 		}
 #endif
 
+#ifdef USE_SOUND_2010
+		/* It hits a wall, or the ground at the end of its range */
+		if (!hit_body && sfx == 0 && p_ptr->sfx_combat && (boomerang || !o_ptr->pval)) {
+			if (in_bounds_array(ny, nx) && !cave_contact(zcave, ny, nx)) sfx_impact(wpos, ny, nx, boomerang);
+			else if (!boomerang) sfx_impact(wpos, y, x, FALSE);
+		}
+#endif
+
 		/*todo: even if not hit_body, boomerangs should have chance to drop to the ground.. */
 
 		/* Chance of breakage (during attacks). (Note: break_chance for boomerangs at this point in code is breakage_chance(), which was 2.) */
@@ -8430,6 +8477,9 @@ void do_cmd_fire(int Ind, int dir) {
 				random_ricochetting = !get_outward_target(Ind, &tx, &ty, tdis, avoid_dir, TRUE, FALSE, FALSE);
 
 			msg_format(Ind, "The %s ricochets!", o_name);
+#ifdef USE_SOUND_2010
+			if (sfx == 0 && p_ptr->sfx_combat && !boomerang) sound(Ind, "gun_ricochet", NULL, SFX_TYPE_ATTACK, FALSE);
+#endif
 			hit_body = FALSE;
 			num_ricochet--;
 			continue;
@@ -9752,6 +9802,11 @@ void do_cmd_throw(int Ind, int dir, int item, char bashing) {
 	wall_x = nx;
 	wall_y = ny;
 
+#ifdef USE_SOUND_2010
+	/* Blades, discs and spears that miss */
+	if (!hit_body && !bashing && is_melee_weapon(o_ptr->tval) && o_ptr->tval != TV_AXE) sfx_impact(wpos, hit_wall ? wall_y : y, hit_wall ? wall_x : x, TRUE);
+#endif
+
 #ifdef OPTIMIZED_ANIMATIONS
 	if (path_num) {
 		/* Pick a random spot along the path */
@@ -9882,6 +9937,9 @@ void do_cmd_throw(int Ind, int dir, int item, char bashing) {
 	/* Hack: If we're throwing a demolition charge, auto-arm it if allowed! */
 	if (!bashing && o_ptr->tval == TV_CHARGE) {
 		if (arm_charge_conditions(Ind, o_ptr, TRUE)) {
+#ifdef USE_SOUND_2010
+			sound(Ind, "charge_set", NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
 			/* If in cold environment, sometimes extinguish */
 			o_ptr->xtra8 = cold_place(wpos);
 
