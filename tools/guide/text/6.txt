@@ -97,9 +97,11 @@ hit from everywhere.
 
 These help you, from the most to the least:
 
-* Skill. 1 point in Blaster Pistols, Blaster Rifles, Heavy Blasters or Sniper Rifles is
-  worth as much as +1.5 to hit with that kind, and 1 point in Marksmanship as much as +1
-  with all of them. Without training you still get a little better with each level.
+* Skill, and it helps twice. 1 point in Blaster Pistols, Blaster Rifles, Heavy Blasters or
+  Sniper Rifles is worth as much as +1.5 to hit with that kind, and 1 point in Marksmanship
+  as much as +1 with all of them. Both also take away what handling and distance cost, up to
+  nine tenths with 50 points in each. A master hits from everywhere. Without training you
+  still get a little better with each level.
 * Every +1 to hit on the blaster, the pack, your cuffs, gloves and other gear.
 * Dexterity, your class and your species.
 * An enemy who sleeps: you aim twice as well.
@@ -120,13 +122,15 @@ Each blaster has two numbers for this, press I to see them. Lower is better.
   the big rifles that shoot 18 squares are better than others of their kind. The Scatter
   Gun and the CA-87 hardly need to be aimed, but do not reach far.
 
-Your chance is aim / (aim + handling + spread x squares + half the armour). Aim is 4 for
+Your chance is aim / (aim + trouble + half the armour). Trouble is handling + spread x
+squares. Each point in the skill of the blaster takes away 1.08% of the trouble, and each
+point in Marksmanship 0.72%. Aim is 4 for
 each +1 to hit, 6 for a point in the skill of the blaster, 4 for a point in Marksmanship,
 and 20 to 110 for your class and species. It is never less than 5% and never more than
 95%. The character sheet (C) shows your chance from 6 squares away, and I shows it for
 every distance.
 
-Some examples against an enemy of your own level. '+60 to hit' is everything together:
+Some examples against an enemy of your own level. The bonus to hit is everything together:
 blaster, pack, gear and dexterity.
 
 {{accuracy}}

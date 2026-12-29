@@ -84,14 +84,14 @@ ENTER opens and closes a group.
   level. It works best against shots. It does not stop shouts, breath or rockets, and not
   while you are blind, stunned or confused. Press m to see your chance.
 - Marksmanship | You hit more often with every blaster: 1 point is worth as much as +1 to
-  hit. It also teaches you tricks, see [[Special shots]]. It does not add damage.
-- Blaster Pistols | 1 point is worth +1.5 to hit with pistols. One more shot at 10, 20, 30, 40 and 50. Bolts
+  hit, and distance costs you less. It also teaches you tricks, see [[Special shots]]. It does not add damage.
+- Blaster Pistols | 1 point is worth +1.5 to hit with pistols, and distance costs you less. One more shot at 10, 20, 30, 40 and 50. Bolts
   can bounce to other enemies. From 15 on they bounce towards enemies, from 25 on they
   leave sleeping ones alone. The note !R on the blaster stops the bouncing.
-- Blaster Rifles | 1 point is worth +1.5 to hit with rifles. One more shot at 12.5, 25, 37.5 and 50.
-- Heavy Blasters | 1 point is worth +1.5 to hit with heavy blasters. One more shot at 25 and 50. The
+- Blaster Rifles | 1 point is worth +1.5 to hit with rifles, and distance costs you less. One more shot at 12.5, 25, 37.5 and 50.
+- Heavy Blasters | 1 point is worth +1.5 to hit with heavy blasters, and distance costs you less. One more shot at 25 and 50. The
   weight slows you by 4 at first and by nothing from 40 on.
-- Sniper Rifles | 1 point is worth +1.5 to hit with sniper rifles. One more shot at 25 and 50. A bolt
+- Sniper Rifles | 1 point is worth +1.5 to hit with sniper rifles, and distance costs you less. One more shot at 25 and 50. A bolt
   into somebody who sleeps does twice the damage. Next to an enemy your damage is halved.
 - Throwing Discs | One more throw at 17, 34 and 50, and more damage. The disc comes back
   more often. Discs can bounce, and enemies who reflect shots cannot reflect them.

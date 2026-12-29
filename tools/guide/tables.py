@@ -533,19 +533,22 @@ def accuracy():
         return int(re.search(r"#define %s\s+(\d+)" % name, source).group(1))
     plus, skill, marks = number("BLASTER_AIM_PLUS"), number("BLASTER_AIM_GUN_SKILL"), number("BLASTER_AIM_MARKSMAN")
     low, high = number("BLASTER_MIN_HIT"), number("BLASTER_MAX_HIT")
+    calm_gun, calm_marks = number("BLASTER_STEADY_GUN"), number("BLASTER_STEADY_MARKSMAN")
     guns = (("DL-44 (pistol)", 17), ("E-11 (rifle)", 22), ("DLT-19 (heavy)", 42), ("DLT-20A (sniper)", 62))
     people = (("Level 1, no training", 1, 0, 0, 0),
               ("Level 25, both skills at 25, +10 to hit", 25, 25, 25, 10),
+              ("Level 50, both skills at 50, +10 to hit", 50, 50, 50, 10),
               ("Level 50, both skills at 50, +60 to hit", 50, 50, 50, 60))
     squares = (1, 3, 6, 10, 15)
     out = []
     for who, level, gun_skill, marksmanship, hits in people:
         aim = 60 + skill * gun_skill // 50 + marks * marksmanship // 50 + plus * hits
+        left = 100 - calm_gun * gun_skill // 50 - calm_marks * marksmanship // 50
         armour = 12 + level * 17 // 10
         out += ["# " + who, "", "|= Squares away | " + " | ".join(map(str, squares))]
         for name, sval in guns:
             gun = blasters()[sval]
-            chances = [aim * 100 // (aim + gun["handling"] + gun["spread"] * far + armour // 2) for far in squares]
+            chances = [aim * 100 // (aim + (gun["handling"] + gun["spread"] * far) * left // 100 + armour // 2) for far in squares]
             out.append("| %s | " % name + " | ".join("%d%%" % min(high, max(low, c)) for c in chances))
         out.append("")
     return out

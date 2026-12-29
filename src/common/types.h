@@ -3979,6 +3979,7 @@ struct player_type {
 	s16b skill_fos;			/* Skill: Searching frequency */
 	s16b skill_thn;			/* Skill: To hit (normal) */
 	s16b skill_thb;			/* Skill: To hit (shooting) */
+	byte blaster_steady;		/* Percentage of handling and spread of a blaster that training takes away */
 	s16b skill_tht;			/* Skill: To hit (throwing) */
 	s16b skill_dig;			/* Skill: Digging */
 #ifdef EQUIPPABLE_DIGGERS

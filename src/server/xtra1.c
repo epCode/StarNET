@@ -3439,6 +3439,7 @@ void calc_boni(int Ind) {
 	p_ptr->skill_thn = p_ptr->rp_ptr->r_thn + p_ptr->cp_ptr->c_thn;
 	/* Base skill -- combat (shooting) */
 	p_ptr->skill_thb = p_ptr->rp_ptr->r_thb + p_ptr->cp_ptr->c_thb;
+	p_ptr->blaster_steady = 0;
 	/* Base skill -- combat (throwing) */
 	p_ptr->skill_tht = p_ptr->rp_ptr->r_thb + p_ptr->cp_ptr->c_thb;
 
@@ -5706,7 +5707,10 @@ void calc_boni(int Ind) {
 			if (sk < untrained) sk = untrained;
 
 			if (archery == SKILL_BOOMERANG) p_ptr->to_h_ranged += sk / 20;
-			else p_ptr->skill_thb += (sk * BLASTER_AIM_GUN_SKILL) / 500;
+			else {
+				p_ptr->skill_thb += (sk * BLASTER_AIM_GUN_SKILL) / 500;
+				p_ptr->blaster_steady += (sk * BLASTER_STEADY_GUN) / 500;
+			}
 
 			switch (archery) {
 			case SKILL_PISTOL:
@@ -6628,6 +6632,7 @@ void calc_boni(int Ind) {
 	//p_ptr->skill_thb += (p_ptr->cp_ptr->x_thb * (get_skill(p_ptr, SKILL_ARCHERY) + get_skill(p_ptr, get_archery_skill(p_ptr)) + get_skill_scale(p_ptr, SKILL_COMBAT, 25))) / 125;
 	/* The skill for the blaster itself is already in, see "Compute extra shots" */
 	p_ptr->skill_thb += get_skill_scale(p_ptr, SKILL_ARCHERY, BLASTER_AIM_MARKSMAN) + get_skill_scale(p_ptr, SKILL_COMBAT, 25);
+	p_ptr->blaster_steady += get_skill_scale(p_ptr, SKILL_ARCHERY, BLASTER_STEADY_MARKSMAN);
 
 	/* Affect Skill -- combat (throwing) (Level, by Class) */
 	//p_ptr->skill_tht += (p_ptr->cp_ptr->x_thb * (get_skill_scale(p_ptr, SKILL_COMBAT, 10) + get_skill_scale(p_ptr, SKILL_BOOMERANG, 35))) / 30;

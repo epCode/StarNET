@@ -158,7 +158,7 @@ extern pack_type pack_info[SV_PACK_MAX + 1];
 extern gun_type *get_gun(object_type *o_ptr);
 extern int gun_skill(int sval);
 extern int blaster_aim(player_type *p_ptr, object_type *g_ptr, object_type *o_ptr);
-extern int blaster_hit_chance(object_type *g_ptr, int aim, int dis, int ac, bool visible, bool still);
+extern int blaster_hit_chance(player_type *p_ptr, object_type *g_ptr, int aim, int dis, int ac, bool visible, bool still);
 extern int blaster_range(player_type *p_ptr, object_type *g_ptr);
 extern int blaster_typical_ac(int lev);
 extern int pack_capacity(object_type *o_ptr);

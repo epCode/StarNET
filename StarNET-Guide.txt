@@ -2180,26 +2180,28 @@ FIGHTING SKILLS
 
 - Marksmanship
     You hit more often with every blaster: 1 point is worth as much as +1 to
-    hit. It also teaches you tricks, see 4.6. It does not add damage.
+    hit, and distance costs you less. It also teaches you tricks, see 4.6. It
+    does not add damage.
 
 - Blaster Pistols
-    1 point is worth +1.5 to hit with pistols. One more shot at 10, 20, 30, 40
-    and 50. Bolts can bounce to other enemies. From 15 on they bounce towards
-    enemies, from 25 on they leave sleeping ones alone. The note !R on the
-    blaster stops the bouncing.
+    1 point is worth +1.5 to hit with pistols, and distance costs you less. One
+    more shot at 10, 20, 30, 40 and 50. Bolts can bounce to other enemies. From
+    15 on they bounce towards enemies, from 25 on they leave sleeping ones
+    alone. The note !R on the blaster stops the bouncing.
 
 - Blaster Rifles
-    1 point is worth +1.5 to hit with rifles. One more shot at 12.5, 25, 37.5
-    and 50.
+    1 point is worth +1.5 to hit with rifles, and distance costs you less. One
+    more shot at 12.5, 25, 37.5 and 50.
 
 - Heavy Blasters
-    1 point is worth +1.5 to hit with heavy blasters. One more shot at 25 and
-    50. The weight slows you by 4 at first and by nothing from 40 on.
+    1 point is worth +1.5 to hit with heavy blasters, and distance costs you
+    less. One more shot at 25 and 50. The weight slows you by 4 at first and by
+    nothing from 40 on.
 
 - Sniper Rifles
-    1 point is worth +1.5 to hit with sniper rifles. One more shot at 25 and
-    50. A bolt into somebody who sleeps does twice the damage. Next to an enemy
-    your damage is halved.
+    1 point is worth +1.5 to hit with sniper rifles, and distance costs you
+    less. One more shot at 25 and 50. A bolt into somebody who sleeps does
+    twice the damage. Next to an enemy your damage is halved.
 
 - Throwing Discs
     One more throw at 17, 34 and 50, and more damage. The disc comes back more
@@ -3114,10 +3116,12 @@ and good gear you hit from everywhere.
 
 These help you, from the most to the least:
 
-  * Skill. 1 point in Blaster Pistols, Blaster Rifles, Heavy Blasters or Sniper
-    Rifles is worth as much as +1.5 to hit with that kind, and 1 point in
-    Marksmanship as much as +1 with all of them. Without training you still get
-    a little better with each level.
+  * Skill, and it helps twice. 1 point in Blaster Pistols, Blaster Rifles,
+    Heavy Blasters or Sniper Rifles is worth as much as +1.5 to hit with that
+    kind, and 1 point in Marksmanship as much as +1 with all of them. Both also
+    take away what handling and distance cost, up to nine tenths with 50 points
+    in each. A master hits from everywhere. Without training you still get a
+    little better with each level.
   * Every +1 to hit on the blaster, the pack, your cuffs, gloves and other
     gear.
   * Dexterity, your class and your species.
@@ -3144,14 +3148,16 @@ Each blaster has two numbers for this, press I to see them. Lower is better.
     others of their kind. The Scatter Gun and the CA-87 hardly need to be
     aimed, but do not reach far.
 
-Your chance is aim / (aim + handling + spread x squares + half the armour). Aim
-is 4 for each +1 to hit, 6 for a point in the skill of the blaster, 4 for a
-point in Marksmanship, and 20 to 110 for your class and species. It is never
-less than 5% and never more than 95%. The character sheet (C) shows your chance
-from 6 squares away, and I shows it for every distance.
+Your chance is aim / (aim + trouble + half the armour). Trouble is handling +
+spread x squares. Each point in the skill of the blaster takes away 1.08% of
+the trouble, and each point in Marksmanship 0.72%. Aim is 4 for each +1 to hit,
+6 for a point in the skill of the blaster, 4 for a point in Marksmanship, and
+20 to 110 for your class and species. It is never less than 5% and never more
+than 95%. The character sheet (C) shows your chance from 6 squares away, and I
+shows it for every distance.
 
-Some examples against an enemy of your own level. '+60 to hit' is everything
-together: blaster, pack, gear and dexterity.
+Some examples against an enemy of your own level. The bonus to hit is
+everything together: blaster, pack, gear and dexterity.
 
 LEVEL 1, NO TRAINING
 
@@ -3166,19 +3172,28 @@ LEVEL 25, BOTH SKILLS AT 25, +10 TO HIT
 
   Squares away      1    3    6    10   15
   ----------------------------------------
-  DL-44 (pistol)    84%  74%  63%  52%  43%
-  E-11 (rifle)      81%  74%  66%  57%  49%
-  DLT-19 (heavy)    77%  68%  57%  47%  39%
-  DLT-20A (sniper)  75%  72%  69%  65%  60%
+  DL-44 (pistol)    88%  81%  73%  65%  57%
+  E-11 (rifle)      86%  82%  76%  69%  62%
+  DLT-19 (heavy)    84%  77%  69%  60%  52%
+  DLT-20A (sniper)  82%  80%  78%  75%  71%
+
+LEVEL 50, BOTH SKILLS AT 50, +10 TO HIT
+
+  Squares away      1    3    6    10   15
+  ----------------------------------------
+  DL-44 (pistol)    92%  91%  90%  88%  86%
+  E-11 (rifle)      91%  91%  90%  89%  88%
+  DLT-19 (heavy)    91%  90%  89%  87%  85%
+  DLT-20A (sniper)  91%  91%  90%  90%  89%
 
 LEVEL 50, BOTH SKILLS AT 50, +60 TO HIT
 
   Squares away      1    3    6    10   15
   ----------------------------------------
-  DL-44 (pistol)    90%  84%  77%  70%  62%
-  E-11 (rifle)      89%  85%  80%  74%  67%
-  DLT-19 (heavy)    86%  81%  74%  66%  58%
-  DLT-20A (sniper)  85%  84%  81%  79%  76%
+  DL-44 (pistol)    94%  93%  92%  91%  89%
+  E-11 (rifle)      93%  93%  92%  91%  90%
+  DLT-19 (heavy)    93%  92%  91%  90%  88%
+  DLT-20A (sniper)  93%  93%  93%  92%  92%
 
 
 (6.12) Fire until it drops
@@ -3873,15 +3888,15 @@ do no harm to most of them. Many of these exist for throwing discs, too.
                        radiation, lightning, sabotaged, heavily sabotaged;
                        perhaps drains health, drains experience, wakes
                        everybody up
-  (Defender)           +stealth, free movement, shows the invisible, soft
-                       landing, quick healing, resists acid, lightning, fire
-                       and cold, keeps one attribute, one rare resistance;
-                       perhaps resists poison, quick energy
   (*Defender*)         +stealth, quick healing, soft landing, shows the
                        invisible, free movement, holds your experience,
                        +dexterity, +constitution, +wisdom, resists acid,
                        lightning, fire, cold and poison, keeps one attribute;
                        perhaps one rare resistance, quick energy, one immunity
+  (Defender)           +stealth, free movement, shows the invisible, soft
+                       landing, quick healing, resists acid, lightning, fire
+                       and cold, keeps one attribute, one rare resistance;
+                       perhaps resists poison, quick energy
   Acidic               acid, resists acid; perhaps immune to acid
   Chaotic              strange effects, resists plasma, one resistance
   Corrupted            sabotaged, heavily sabotaged, drains experience,
@@ -3910,21 +3925,21 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   Sharp                very sharp
   Shocking             lightning, resists lightning; perhaps immune to
                        lightning
+  of Slay Animal       against animals
   of *Slay Animal*     +intelligence, against animals, less hunger, +stealth,
                        senses animals
-  of Slay Animal       against animals
-  of Slay Droid        against droids
   of *Slay Droid*      +wisdom, terrible against droids, shows the invisible,
                        senses droids, resists radiation
-  of Slay Gamorrean    against Gamorreans
+  of Slay Droid        against droids
   of *Slay Gamorrean*  +strength, against Gamorreans, senses Gamorreans, quick
                        healing
-  of Slay Giant        against giants
+  of Slay Gamorrean    against Gamorreans
   of *Slay Giant*      +strength, against giants, senses giants, resists
                        shrapnel
+  of Slay Giant        against giants
+  of Slay Imperial     against Imperials
   of *Slay Imperial*   +intelligence, quick energy, terrible against Imperials,
                        senses Imperials, resists fire and plasma
-  of Slay Imperial     against Imperials
   of Slay Krayt        against krayt dragons
   of *Slay Krayt*      +constitution, terrible against krayt dragons, senses
                        krayt dragons, no fear, one basic resistance; perhaps
@@ -3971,8 +3986,8 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   ------------------------------
   Automatic         rearms itself sometimes
   of Extra Shots    extra shots
-  of Extra Voltage  a higher multiplier, one resistance
   of Extra Voltage  a higher multiplier
+  of Extra Voltage  a higher multiplier, one resistance
   of Flame          burns
   for Animals       +stealth, only animals set it off, extra shots
   for Droids        +stealth, only droids set it off, extra shots, hits phased
@@ -4032,8 +4047,8 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   Frostwoven              cloak                 freezes attackers, resists
                                                 cold, can be activated
   of Hovering             boots                 hovering
-  of Immunity             armour                one immunity
   of Immunity             armour, special suit  one immunity
+  of Immunity             armour                one immunity
   of Insulation           shield                resists lightning; perhaps
                                                 immune to lightning
   of Intelligence         helmet                +intelligence
@@ -4051,8 +4066,8 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of Might                visor                 +strength, +dexterity,
                                                 +constitution, free movement,
                                                 one rare resistance
-  of Mind Reading         visor                 senses everybody
   of Mind Reading         armour                senses everybody
+  of Mind Reading         visor                 senses everybody
   of Naivety              helmet                -wisdom
   of Night Vision         helmet                +heat vision
   of Noise                boots                 wakes everybody up
@@ -4065,10 +4080,10 @@ do no harm to most of them. Many of these exist for throwing discs, too.
                                                 one or more resistances, keeps
                                                 all attributes; perhaps quick
                                                 energy, one immunity
+  of Power                gloves                +strength, one rare resistance
   of Power                armour                +strength, quick healing, quick
                                                 energy, free movement, one
                                                 extra ability
-  of Power                gloves                +strength, one rare resistance
   of Preservance          armour                +health, holds your experience,
                                                 keeps constitution, no
                                                 blindness
@@ -4078,12 +4093,12 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of Regeneration         helmet, visor         quick healing, quick energy
   of Resist Acid          armour                resists acid
   of Resist Acid          shield                resists acid
-  of Resist Cold          armour                resists cold
   of Resist Cold          shield                resists cold
-  of Resist Fire          shield                resists fire
+  of Resist Cold          armour                resists cold
   of Resist Fire          armour                resists fire
-  of Resist Lightning     shield                resists lightning
+  of Resist Fire          shield                resists fire
   of Resist Lightning     armour                resists lightning
+  of Resist Lightning     shield                resists lightning
   of Resistance           armour                resists acid, lightning, fire
                                                 and cold; perhaps one rare
                                                 resistance
@@ -4111,8 +4126,8 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of Speed                boots                 +speed
   of Stability            boots                 resists pulse and being moved,
                                                 soft landing
-  of Stealth              cloak                 +stealth
   of Stealth              boots                 +stealth
+  of Stealth              cloak                 +stealth
   of Stupidity            helmet                -intelligence, sabotaged
   Sullustan               cloak, armour         free movement; perhaps
                                                 +intelligence
@@ -4138,6 +4153,7 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of the Rebel Commando   boots                 +stealth, +speed, soft landing,
                                                 one small ability; perhaps one
                                                 rare resistance, quick energy
+  of the Tactician        armour                +intelligence
   of the Tactician        visor                 +intelligence, resists acid,
                                                 lightning, fire and cold, one
                                                 extra ability, one rare
@@ -4146,7 +4162,6 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   of the Tactician        gloves                +energy, free movement, one
                                                 small ability; perhaps quick
                                                 energy
-  of the Tactician        armour                +intelligence
   of the Tactician        cloak                 +intelligence, +speed, free
                                                 movement; perhaps quick energy
   of the Wanderers        shield                resists acid, lightning, fire
@@ -4161,15 +4176,15 @@ do no harm to most of them. Many of these exist for throwing discs, too.
                                                 light, shows the invisible, no
                                                 blindness, clean light
   of Ugliness             helmet                -charisma
-  Ugnaught                armour                +strength, +constitution, +heat
-                                                vision, free movement, no fear,
-                                                resists darkness and fire
   Ugnaught                helmet                +heat vision, +constitution,
                                                 resists fire, senses Gamorreans
                                                 and krayt dragons
-  of Vulnerability        cloak                 wakes everybody up, sabotaged
+  Ugnaught                armour                +strength, +constitution, +heat
+                                                vision, free movement, no fear,
+                                                resists darkness and fire
   of Vulnerability        shield                wakes everybody up, sabotaged
   of Vulnerability        armour                wakes everybody up, sabotaged
+  of Vulnerability        cloak                 wakes everybody up, sabotaged
   of Weakness             gloves                -strength
   of Wisdom               helmet                +wisdom
 
@@ -4180,9 +4195,9 @@ do no harm to most of them. Many of these exist for throwing discs, too.
   Name                    What it does
   ------------------------------------
   of Boldness             no fear
-  of Brightness           light, more light; perhaps resists darkness
   of *Brightness*         light, more light, resists darkness; perhaps resists
                           light
+  of Brightness           light, more light; perhaps resists darkness
   of Charging             recharges twice as fast
   of Digging              +digging
   of Earthquakes          shakes the ground, +strength, +digging

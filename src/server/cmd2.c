@@ -6750,16 +6750,17 @@ int blaster_aim(player_type *p_ptr, object_type *g_ptr, object_type *o_ptr) {
 	return(aim < 10 ? 10 : aim);
 }
 /* The chance to hit in percent. Aim competes with the handling of the weapon,
-   the distance and the armour of the target. */
-int blaster_hit_chance(object_type *g_ptr, int aim, int dis, int ac, bool visible, bool still) {
+   the distance and the armour of the target. Training also takes away most of what
+   handling and distance cost. */
+int blaster_hit_chance(player_type *p_ptr, object_type *g_ptr, int aim, int dis, int ac, bool visible, bool still) {
 	gun_type *gun = get_gun(g_ptr);
-	int chance;
+	int chance, trouble = ((gun->handling + gun->spread * dis) * (100 - p_ptr->blaster_steady)) / 100;
 
 	if (!visible) aim = (aim + 1) / 2;
 	/* Somebody who sleeps does not move */
 	if (still) aim *= 2;
 	if (ac < 0) ac = 0;
-	chance = (aim * 100) / (aim + gun->handling + gun->spread * dis + ac / 2);
+	chance = (aim * 100) / (aim + trouble + ac / 2);
 	if (chance < BLASTER_MIN_HIT) return(BLASTER_MIN_HIT);
 	if (chance > BLASTER_MAX_HIT) return(BLASTER_MAX_HIT);
 	return(chance);
@@ -7626,7 +7627,7 @@ void do_cmd_fire(int Ind, int dir) {
 						/* Did we hit it (penalize range) */
 #ifndef PVP_AC_REDUCTION
 						if (((boomerang ? test_hit_fire(chance - cur_dis, q_ptr->ac + q_ptr->to_a, visible)
-						    : magik(blaster_hit_chance(j_ptr, chance, cur_dis, q_ptr->ac + q_ptr->to_a, visible, FALSE)))
+						    : magik(blaster_hit_chance(p_ptr, j_ptr, chance, cur_dis, q_ptr->ac + q_ptr->to_a, visible, FALSE)))
 						    || (p_ptr->ranged_precision && visible))
 						    && (!q_ptr->shadow_running || !rand_int(3))) {
 #else
@@ -7634,7 +7635,7 @@ void do_cmd_fire(int Ind, int dir) {
 						int target_ac = (q_ptr->ac + q_ptr->to_a > AC_CAP) ? AC_CAP : q_ptr->ac + q_ptr->to_a;
 
 						if (((boomerang ? test_hit_fire(chance - cur_dis, target_ac, visible)
-						    : magik(blaster_hit_chance(j_ptr, chance, cur_dis, target_ac, visible, FALSE)))
+						    : magik(blaster_hit_chance(p_ptr, j_ptr, chance, cur_dis, target_ac, visible, FALSE)))
 						    || (p_ptr->ranged_precision && visible))
 						    && (!q_ptr->shadow_running || !rand_int(3))) {
 #endif
@@ -7892,7 +7893,7 @@ void do_cmd_fire(int Ind, int dir) {
 
 				/* Did we hit it (penalize range) */
 				if ((boomerang ? test_hit_fire(chance - cur_dis, m_ptr->ac, visible)
-				    : magik(blaster_hit_chance(j_ptr, chance, cur_dis, m_ptr->ac, visible, m_ptr->csleep != 0)))
+				    : magik(blaster_hit_chance(p_ptr, j_ptr, chance, cur_dis, m_ptr->ac, visible, m_ptr->csleep != 0)))
 				    || (p_ptr->ranged_precision && visible)) {
 					bool fear = FALSE;
 					char m_name[MNAME_LEN];

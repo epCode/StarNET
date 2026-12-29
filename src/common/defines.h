@@ -2385,6 +2385,8 @@
 #define BLASTER_AIM_PLUS	4	/* Aim for each plus-to-hit of the blaster, the pack, your gear and your dexterity */
 #define BLASTER_AIM_GUN_SKILL	300	/* Aim from 50 points in Pistols, Rifles, Heavy Blasters or Sniper Rifles */
 #define BLASTER_AIM_MARKSMAN	200	/* Aim from 50 points in Marksmanship */
+#define BLASTER_STEADY_GUN	54	/* Percentage of handling and spread that 50 points in the skill of the blaster take away... */
+#define BLASTER_STEADY_MARKSMAN	36	/* ...and 50 points in Marksmanship. Masters hardly care about distance. */
 #define BLASTER_VOLT_BONUS	2	/* Voltage (damage multiplier) from 'extra might' */
 #define BLASTER_GEAR_DAM	4	/* One n-th of the damage bonus of cuffs, gloves etc. is added to each bolt */
 #define BLASTER_MAX_PLUS	6	/* Ordinary blasters cannot be upgraded beyond this. Excellent and special ones can. */

@@ -4645,7 +4645,7 @@ static void display_shooter_accuracy(int Ind, FILE *fff) {
 
 	fprintf(fff, "\377sYour chance to hit an enemy of your level, by squares of distance:\n   ");
 	for (i = 0; dist[i] && dist[i] <= range; i++) {
-		int chance = blaster_hit_chance(b_ptr, aim, dist[i], blaster_typical_ac(p_ptr->lev), TRUE, FALSE);
+		int chance = blaster_hit_chance(p_ptr, b_ptr, aim, dist[i], blaster_typical_ac(p_ptr->lev), TRUE, FALSE);
 
 		fprintf(fff, "%s%d: \377%c%d%%\377s", i ? ", " : " ", dist[i],
 		    chance >= 60 ? 'G' : (chance >= 30 ? 'y' : 'o'), chance);
