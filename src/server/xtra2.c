@@ -7406,6 +7406,21 @@ bool monster_death(int Ind, int m_idx) {
 	if (r_ptr->flags1 & (RF1_DROP_CHOSEN)) {
 		/* --- Drop some special item(s) -- not *specific* true arts, those are handled further down. --- */
 
+		/* The krayt riders give some kolto crystals. This stands on its own, or
+		   Maddra would never get to drop her coat further down. */
+		if (r_ptr->flags3 & RF3_DRAGONRIDER) {
+			/* Get local object */
+			qq_ptr = &forge;
+
+			/* Prepare to make some Firestone */
+			if (magik(70)) invcopy(qq_ptr, lookup_kind(TV_FIRESTONE, SV_FIRESTONE));
+			else invcopy(qq_ptr, lookup_kind(TV_FIRESTONE, SV_FIRE_SMALL));
+			qq_ptr->number = (byte)rand_range(1,12);
+
+			/* Drop it in the dungeon */
+			drop_near(TRUE, 0, qq_ptr, -1, wpos, y, x);
+		}
+
 		/* Mega-Hack -- drop "winner" treasures */
 		if (is_Morgoth && !pvp) {
 			/* Hack -- an "object holder" */
@@ -7661,19 +7676,6 @@ bool monster_death(int Ind, int m_idx) {
 			qq_ptr->iron_trade = p_ptr->iron_trade; //not sure if Nazgul rings should really be tradeable in IDDC..
 			qq_ptr->iron_turn = -1;
 #endif
-			drop_near(TRUE, 0, qq_ptr, -1, wpos, y, x);
-
-		/* Hack - the Dragonriders give some firestone */
-		} else if (r_ptr->flags3 & RF3_DRAGONRIDER) {
-			/* Get local object */
-			qq_ptr = &forge;
-
-			/* Prepare to make some Firestone */
-			if (magik(70)) invcopy(qq_ptr, lookup_kind(TV_FIRESTONE, SV_FIRESTONE));
-			else invcopy(qq_ptr, lookup_kind(TV_FIRESTONE, SV_FIRE_SMALL));
-			qq_ptr->number = (byte)rand_range(1,12);
-
-			/* Drop it in the dungeon */
 			drop_near(TRUE, 0, qq_ptr, -1, wpos, y, x);
 
 		/* Halloween townies */
