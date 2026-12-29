@@ -200,6 +200,10 @@ You win by killing Jabba the Hutt. He sits at the bottom of his palace, 100
 levels below the Dune Sea. The way to him is guarded by Boba Fett on level 99,
 and Jabba's door stays shut as long as Fett is alive.
 
+Whoever kills Jabba gets the title Crime Lord, because now everything on
+Tatooine belongs to you. Some items say 'Only for Crime Lords'. You can only
+use those after you have killed Jabba.
+
 
 (1.2) Jabba's Palace and the people in it
 -------------------------------------------------------------------------------

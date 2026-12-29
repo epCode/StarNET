@@ -3574,6 +3574,8 @@ void cmd_the_guide(byte init_search_type, int init_lineno, char* init_search_str
 						{ "about", "The story" },
 						{ "ac", "Items" },
 						{ "win", "How to win" },
+						{ "crime lord", "How to win" },
+						{ "crime lords", "How to win" },
 						{ "jabba", "Jabba's Palace and the people in it" },
 						{ "palace", "Jabba's Palace and the people in it" },
 						{ "boss", "Jabba's Palace and the people in it" },

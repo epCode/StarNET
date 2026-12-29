@@ -5898,9 +5898,9 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 #endif
 
 	/* Kings/Queens only warning */
-	if (f5 & TR5_WINNERS_ONLY) fprintf(fff, "\377vIt is to be used by Daimyos exclusively.\377w\n");
+	if (f5 & TR5_WINNERS_ONLY) fprintf(fff, "\377vOnly for Crime Lords. Kill Jabba the Hutt first to use it.\377w\n");
 	/* Morgoth crown hardcoded note to give a warning!- C. Blue */
-	else if (o_ptr->name1 == ART_MORGOTH && full) fprintf(fff, "\377vIt may only be worn by Daimyos!\377w\n");
+	else if (o_ptr->name1 == ART_MORGOTH && full) fprintf(fff, "\377vOnly for Crime Lords. Kill Jabba the Hutt first to wear it.\377w\n");
 
 	if (o_ptr->tval == TV_BOW) display_shooter_handling(Ind, &forge, fff, Ind_target);
 	else if (is_melee_weapon(o_ptr->tval)) display_weapon_handling(Ind, &forge, fff, Ind_target);
@@ -6132,7 +6132,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 
 	/* And then describe it fully */
 
-	if (f1 & TR1_LIFE) ff_print(format("It affects your hit points%s.", o_ptr->name1 == ART_RANDART ? " \377v(Daimyos only)\377w" : ""), 1, TR1_LIFE);
+	if (f1 & TR1_LIFE) ff_print(format("It affects your hit points%s.", o_ptr->name1 == ART_RANDART ? " \377v(Crime Lords only)\377w" : ""), 1, TR1_LIFE);
 	if (f1 & TR1_STR) ff_print("It affects your strength.", 1, TR1_STR);
 	if (f1 & TR1_INT) ff_print("It affects your intelligence.", 1, TR1_INT);
 	if (f1 & TR1_WIS) ff_print("It affects your wisdom.", 1, TR1_WIS);

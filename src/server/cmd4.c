@@ -775,10 +775,10 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			else if (q_ptr->ghost) fprintf(fff, "\377rMed drone ");
 			else if (q_ptr->total_winner) {
 				fprintf(fff, "\377v%s ",
-				    q_ptr->iron_winner ? (q_ptr->male ? "Iron Daimyo" : "Iron Daimyo") :
+				    q_ptr->iron_winner ? (q_ptr->male ? "Iron Crime Lord" : "Iron Crime Lord") :
 				    ((q_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) ?
-					(q_ptr->male ? "Daimyo" : "Daimyo") :
-					(q_ptr->male ? "Daimyo" : "Daimyo")));
+					(q_ptr->male ? "Crime Lord" : "Crime Lord") :
+					(q_ptr->male ? "Crime Lord" : "Crime Lord")));
 			}
 			else if (q_ptr->iron_winner) fprintf(fff, "\377DIron Champion ");
 			else fprintf(fff, "\377%c", attr);
@@ -911,10 +911,10 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			else if (q_ptr->ghost) fprintf(fff, "\377rMed drone ");
 			else if (q_ptr->total_winner) {
 				fprintf(fff, "\377v%s ",
-				    q_ptr->iron_winner ? (q_ptr->male ? "Iron Daimyo" : "Iron Daimyo") :
+				    q_ptr->iron_winner ? (q_ptr->male ? "Iron Crime Lord" : "Iron Crime Lord") :
 				    ((q_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) ?
-					(q_ptr->male ? "Daimyo" : "Daimyo") :
-					(q_ptr->male ? "Daimyo" : "Daimyo")));
+					(q_ptr->male ? "Crime Lord" : "Crime Lord") :
+					(q_ptr->male ? "Crime Lord" : "Crime Lord")));
 			}
 			else if (q_ptr->iron_winner) fprintf(fff, "\377DIron Champion ");
 			else fprintf(fff, "\377%c", attr);
@@ -1261,9 +1261,9 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			    q_ptr->name, (q_ptr->mode & MODE_HARD) ? "hellish " : "",
 			    race_info[q_ptr->prace].title, class_info[q_ptr->pclass].title,
 			    q_ptr->total_winner ?
-			    (q_ptr->iron_winner ? (q_ptr->male ? "Iron Daimyo" : "Iron Daimyo") :
+			    (q_ptr->iron_winner ? (q_ptr->male ? "Iron Crime Lord" : "Iron Crime Lord") :
 			    ((p_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) ?
-			    (q_ptr->male ? "Daimyo":"Daimyo") : (q_ptr->male ? "Daimyo, ":"Daimyo, "))) :
+			    (q_ptr->male ? "Crime Lord":"Crime Lord") : (q_ptr->male ? "Crime Lord, ":"Crime Lord, "))) :
 			    (q_ptr->iron_winner ? "\377DIron Champion " : (q_ptr->male ? "Male, ":"Female, ")),
 			    q_ptr->fruit_bat ? "Fruit bat, " : "",
 			    q_ptr->lev, parties[q_ptr->party].name);
@@ -1461,10 +1461,10 @@ static void do_write_others_attributes(int Ind, FILE *fff, player_type *q_ptr, b
 			default: fprintf(fff, "%s",
 				    q_ptr->ghost ? "\377rMed drone\377U " :
 				    (q_ptr->total_winner ?
-				    (q_ptr->iron_winner ? (q_ptr->male ? "\377DIron Daimyo" : "\377DIron Daimyo") :
+				    (q_ptr->iron_winner ? (q_ptr->male ? "\377DIron Crime Lord" : "\377DIron Crime Lord") :
 				    ((q_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) ?
-				    (q_ptr->male ? "\377vDaimyo\377U " : "\377vDaimyo\377U ") :
-				    (q_ptr->male ? "\377vDaimyo\377U " : "\377vDaimyo\377U "))) :
+				    (q_ptr->male ? "\377vCrime Lord\377U " : "\377vCrime Lord\377U ") :
+				    (q_ptr->male ? "\377vCrime Lord\377U " : "\377vCrime Lord\377U "))) :
 				    (q_ptr->iron_winner ? "\377DIron Champion " :
 				    (q_ptr->male ? "Male " : "Female "))));
 				break;
@@ -2701,14 +2701,14 @@ void do_cmd_check_server_settings(int Ind) {
 		fprintf(fff, "Characters may own up to level/%d houses (caps at level %d) at once", cfg.houses_per_player, (50 / cfg.houses_per_player) * cfg.houses_per_player);
 		if (cfg.castles_per_player == 1) {
 			fprintf(fff, "\n of which one may be a mansion (house with moat)");
-			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a Daimyo.\n");
+			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a Crime Lord.\n");
 			else fprintf(fff, ".\n");
 		} else if (cfg.castles_per_player) {
 			fprintf(fff, "\n of which %d may be a mansions (houses with moat)", cfg.castles_per_player);
-			if (cfg.castles_for_kings) fprintf(fff, "\n provided the player is a Daimyo.\n");
+			if (cfg.castles_for_kings) fprintf(fff, "\n provided the player is a Crime Lord.\n");
 			else fprintf(fff, ".\n");
 		} else {
-			if (cfg.castles_for_kings) fprintf(fff, "\n or mansions if the player is a Daimyo.\n");
+			if (cfg.castles_for_kings) fprintf(fff, "\n or mansions if the player is a Crime Lord.\n");
 			else fprintf(fff, ".\n");
 		}
 	} else {
@@ -2716,14 +2716,14 @@ void do_cmd_check_server_settings(int Ind) {
 		else fprintf(fff, "Players may as many houses as they like unless hitting the account-wide limit");
 		if (cfg.castles_per_player == 1) {
 			fprintf(fff, "\n of which one may be a mansion (house with moat)");
-			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a Daimyo.\n");
+			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a Crime Lord.\n");
 			else fprintf(fff, ".\n");
 		} else if (cfg.castles_per_player) {
 			fprintf(fff, "\n of which %d may be a mansions (houses with moat)", cfg.castles_per_player);
-			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a Daimyo.\n");
+			if (cfg.castles_for_kings) fprintf(fff, "\n provided the character is a Crime Lord.\n");
 			else fprintf(fff, ".\n");
 		} else {
-			if (cfg.castles_for_kings) fprintf(fff, "\n or mansions if the character is a Daimyo.\n");
+			if (cfg.castles_for_kings) fprintf(fff, "\n or mansions if the character is a Crime Lord.\n");
 			else fprintf(fff, ".\n");
 		}
 	}
@@ -2732,7 +2732,7 @@ void do_cmd_check_server_settings(int Ind) {
 
 	fprintf(fff, "\n");
 
-	if (cfg.henc_strictness) fprintf(fff, "Monster exp for non-Daimyos is affected in the following way:\n");
+	if (cfg.henc_strictness) fprintf(fff, "Monster exp for those who are not Crime Lords is affected in the following way:\n");
 	switch (cfg.henc_strictness) {
 	case 4:
 		fprintf(fff, "Monster exp value adjusts towards highest player on the same dungeon level.\n");
@@ -4032,13 +4032,13 @@ void do_cmd_check_extra_info(int Ind, bool admin) {
 			case 0: msg_print(Ind, "You are currently in defensive combat stance rank I."); break;
 			case 1: msg_print(Ind, "You are currently in defensive combat stance rank II."); break;
 			case 2: msg_print(Ind, "You are currently in defensive combat stance rank III."); break;
-			case 3: msg_print(Ind, "You are currently in Daimyo's Rank defensive combat stance."); break;
+			case 3: msg_print(Ind, "You are currently in Crime Lord defensive combat stance."); break;
 			} break;
 		case 2: switch (p_ptr->combat_stance_power) {
 			case 0: msg_print(Ind, "You are currently in offensive combat stance rank I."); break;
 			case 1: msg_print(Ind, "You are currently in offensive combat stance rank II."); break;
 			case 2: msg_print(Ind, "You are currently in offensive combat stance rank III."); break;
-			case 3: msg_print(Ind, "You are currently in Daimyo's Rank offensive combat stance."); break;
+			case 3: msg_print(Ind, "You are currently in Crime Lord offensive combat stance."); break;
 			} break;
 		}
 	}

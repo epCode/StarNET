@@ -3433,7 +3433,7 @@ void store_stole(int Ind, int item) {
 	/* prevent winners picking up true arts accidentally */
 	if (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
 	    p_ptr->total_winner && cfg.kings_etiquette) {
-		msg_print(Ind, "Daimyos may not own true legendary items!");
+		msg_print(Ind, "Crime Lords may not own true legendary items!");
 		if (!is_admin(p_ptr)) return;
 	}
 	if ((k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) &&
@@ -3443,7 +3443,7 @@ void store_stole(int Ind, int item) {
 	    !p_ptr->total_winner
 #endif
 	    ) {
-		msg_print(Ind, "Only Daimyos are powerful enough to pick up that item!");
+		msg_print(Ind, "Only Crime Lords can own that. Kill Jabba the Hutt to become one.");
 		if (!is_admin(p_ptr)) return;
 	}
 
@@ -4136,7 +4136,7 @@ void store_purchase(int Ind, int item, int amt) {
 	/* prevent winners picking up true arts accidentally */
 	if (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
 	    p_ptr->total_winner && cfg.kings_etiquette) {
-		msg_print(Ind, "Daimyos may not own true legendary items!");
+		msg_print(Ind, "Crime Lords may not own true legendary items!");
 		if (!is_admin(p_ptr)) return;
 	}
 
@@ -4162,7 +4162,7 @@ void store_purchase(int Ind, int item, int amt) {
 	    !p_ptr->total_winner
 #endif
 	    ) {
-		msg_print(Ind, "Only Daimyos are powerful enough to pick up that item!");
+		msg_print(Ind, "Only Crime Lords can own that. Kill Jabba the Hutt to become one.");
 		if (!is_admin(p_ptr)) return;
 	}
 
@@ -6766,7 +6766,7 @@ void home_purchase(int Ind, int item, int amt) {
 	/* prevent winners picking up true arts accidentally */
 	if (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
 	    p_ptr->total_winner && cfg.kings_etiquette) {
-		msg_print(Ind, "Daimyos may not own true legendary items!");
+		msg_print(Ind, "Crime Lords may not own true legendary items!");
 		if (!is_admin(p_ptr)) return;
 	}
 #endif
@@ -6800,7 +6800,7 @@ void home_purchase(int Ind, int item, int amt) {
 	    !p_ptr->total_winner
 #endif
 	    ) {
-		msg_print(Ind, "Only Daimyos are powerful enough to pick up that item!");
+		msg_print(Ind, "Only Crime Lords can own that. Kill Jabba the Hutt to become one.");
 		if (!is_admin(p_ptr)) return;
 	}
 

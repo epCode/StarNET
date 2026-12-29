@@ -989,7 +989,7 @@ int do_cmd_wield(int Ind, int item, u16b alt_slots) {
 	    !p_ptr->total_winner
  #endif
 	    ) {
-		msg_print(Ind, "Only Daimyos are powerful enough to use that item!");
+		msg_print(Ind, "Only Crime Lords can use that. Kill Jabba the Hutt to become one.");
 		if (!is_admin(p_ptr)) return(-1);
 	}
 #endif
@@ -1743,7 +1743,7 @@ void do_cmd_drop(int Ind, int item, int quantity) {
 			if (!is_admin(p_ptr)) return;
 		}
 		if (k_info[o_ptr->k_idx].flags5 & TR5_WINNERS_ONLY) {
-			msg_print(Ind, "\377yYou may not drop an item inside an inn that can only be picked up by Daimyos.");
+			msg_print(Ind, "\377yYou may not drop an item inside an inn that can only be picked up by Crime Lords.");
 			if (!is_admin(p_ptr)) return;
 		}
 	}

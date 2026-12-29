@@ -155,9 +155,9 @@ static void prt_title(int Ind) {
 #if 0
 	else if (p_ptr->total_winner) {
 		if (p_ptr->mode & (MODE_HARD | MODE_NO_GHOST))
-			p = (p_ptr->male ? "**DAIMYO**" : "**DAIMYO**");
+			p = (p_ptr->male ? "*CRIME LORD*" : "*CRIME LORD*");
 		else
-			p = (p_ptr->male ? "**DAIMYO**" : "**DAIMYO**");
+			p = (p_ptr->male ? "*CRIME LORD*" : "*CRIME LORD*");
 	}
 #else
 	else if (p_ptr->total_winner) {
@@ -11304,11 +11304,11 @@ void handle_request_return_str(int Ind, int id, char *str) {
 			/* true artifact restrictions */
 			if (true_artifact_p(o_ptr)) {
 				if (cfg.anti_arts_hoard || p_ptr->total_winner) {
-					msg_print(Ind, "\377yAs a Daimyos, you cannot hand over true legendary items.");
+					msg_print(Ind, "\377yAs a Crime Lord, you cannot hand over true legendary items.");
 					return;
 				}
 				if (!winner_artifact_p(o_ptr) && cfg.kings_etiquette && total_winner) {
-					msg_print(Ind, "\377yDaimyos may not own true legendary items.");
+					msg_print(Ind, "\377yCrime Lords may not own true legendary items.");
 					return;
 				}
 				if (cfg.anti_arts_pickup) {
@@ -11351,7 +11351,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 		    !total_winner
  #endif
 		    ) {
-			msg_print(Ind, "That item may only be sent to Daimyos!");
+			msg_print(Ind, "That item may only be sent to Crime Lords!");
 			return;
 		}
 

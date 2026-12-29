@@ -2294,7 +2294,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 		/* prevent winners picking up true arts accidentally */
 		if (true_artifact_p(o_ptr) && !winner_artifact_p(o_ptr) &&
 		    p_ptr->total_winner && cfg.kings_etiquette) {
-			msg_print(Ind, "Daimyos may not own true legendary items!");
+			msg_print(Ind, "Crime Lords may not own true legendary items!");
 			if (!is_admin(p_ptr)) return;
 		}
 
@@ -2324,7 +2324,7 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 		    !p_ptr->total_winner
 #endif
 		    ) {
-			msg_print(Ind, "Only Daimyos are powerful enough to pick up that item!");
+			msg_print(Ind, "Only Crime Lords can own that. Kill Jabba the Hutt to become one.");
 			if (!is_admin(p_ptr)) return;
 		}
 

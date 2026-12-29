@@ -2295,7 +2295,7 @@ static bool chown_door(int Ind, struct dna_type *dna, char *args, int x, int y) 
 
 		if (houses[h_idx].flags & HF_MOAT) {
 			if (cfg.castles_for_kings && !Players[i]->total_winner) {
-				msg_print(Ind, "That player is no Daimyo!");
+				msg_print(Ind, "That player is no Crime Lord!");
 				/* unhack */
 				if (loaded) {
 					C_FREE(q_ptr->inventory, INVEN_TOTAL, object_type);
@@ -2560,22 +2560,22 @@ bool access_door(int Ind, struct dna_type *dna, bool note) {
 
 		/* Allow ACF_WINNER and ACF_FALLEN_WINNER to actually stack positively */
 		if ((dna->a_flags & ACF_WINNER) && (dna->a_flags & ACF_FALLENWINNER) && !p_ptr->once_winner) {
-			if (note) msg_print(Ind, "You must be (fallen) Daimyos to match the house restriction.");
+			if (note) msg_print(Ind, "You must be a (fallen) Crime Lord to match the house restriction.");
 			return(FALSE);
 		}
 		else if ((dna->a_flags & ACF_WINNER) && !p_ptr->total_winner) {
-			if (note) msg_print(Ind, "You must be Daimyos to match the house restriction.");
+			if (note) msg_print(Ind, "You must be a Crime Lord to match the house restriction.");
 			return(FALSE);
 		}
 		else if ((dna->a_flags & ACF_FALLENWINNER) && (p_ptr->total_winner || !p_ptr->once_winner)) {
-			if (note) msg_print(Ind, "You must be fallen Daimyos to match the house restriction.");
+			if (note) msg_print(Ind, "You must be a fallen Crime Lord to match the house restriction.");
 			return(FALSE);
 		}
 
 		if ((dna->a_flags & ACF_NOGHOST) && !(p_ptr->mode & MODE_NO_GHOST)) {
 			/* extra message in case ACF_WINNER is also specified, just for fanciness */
 			if (dna->a_flags & ACF_WINNER) {
-				if (note) msg_print(Ind, "You must be a Daimyo to match the house restriction.");
+				if (note) msg_print(Ind, "You must be a Crime Lord to match the house restriction.");
 			} else {
 				if (note) msg_print(Ind, "You must have one life only to match the house restriction.");
 			}
@@ -10109,7 +10109,7 @@ void do_cmd_purchase_house(int Ind, int dir) {
 		}
 		if (houses[h_idx].flags & HF_MOAT) {
 			if (cfg.castles_for_kings && !p_ptr->total_winner) {
-				msg_print(Ind, "You must be the Daimyo of Tatooine to buy a mansion!");
+				msg_print(Ind, "You must be the Crime Lord of Tatooine to buy a mansion!");
 				return;
 			}
 			if (cfg.castles_per_player && (p_ptr->castles_owned >= cfg.castles_per_player))  {
@@ -10158,7 +10158,7 @@ void do_cmd_own(int Ind) {
 	char buf[100];
 
 	if (!p_ptr->total_winner) {
-		msg_format(Ind, "You must be a %s to own a land!", (p_ptr->male)?"daimyo":"daimyo");
+		msg_format(Ind, "You must be a %s to own a land!", "Crime Lord");
 		return;
 	}
 
@@ -10189,9 +10189,9 @@ void do_cmd_own(int Ind) {
 	wild_info[p_ptr->wpos.wy][p_ptr->wpos.wx].own = p_ptr->id;
 
 	if (p_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) {
-		snprintf(buf, sizeof(buf), "%s %s now owns (%d,%d).", (p_ptr->male) ? "Daimyo" : "Daimyo", p_ptr->name, p_ptr->wpos.wx, p_ptr->wpos.wy);
+		snprintf(buf, sizeof(buf), "%s %s now owns (%d,%d).", (p_ptr->male) ? "Crime Lord" : "Crime Lord", p_ptr->name, p_ptr->wpos.wx, p_ptr->wpos.wy);
 	} else {
-		snprintf(buf, sizeof(buf), "%s %s now owns (%d,%d).", (p_ptr->male) ? "Daimyo" : "Daimyo", p_ptr->name, p_ptr->wpos.wx, p_ptr->wpos.wy);
+		snprintf(buf, sizeof(buf), "%s %s now owns (%d,%d).", (p_ptr->male) ? "Crime Lord" : "Crime Lord", p_ptr->name, p_ptr->wpos.wx, p_ptr->wpos.wy);
 	}
 	msg_broadcast(Ind, buf);
 	msg_print(Ind, buf);

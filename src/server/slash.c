@@ -5571,7 +5571,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 					    wpos.wx, wpos.wy, wpos.wz);
 				} else
 				msg_format(Ind, "That %slevel %d \377%c%s%s\377w belongs to account: \377s%s%s",
-				    (lookup_player_winner(p_id) & 0x01) ? "royal " : "",
+				    (lookup_player_winner(p_id) & 0x01) ? "Crime Lord " : "",
 				    lev, col,
 				    //race_info[ptype & 0xff].title,
 				    //special_prace_lookup[ptype & 0xff],

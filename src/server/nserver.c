@@ -1549,8 +1549,8 @@ static void Delete_player(int Ind) {
 			else if (p_ptr->mode & MODE_PVP) title = "Gladiator ";
 			else if (p_ptr->total_winner) {
 				if (p_ptr->mode & (MODE_HARD | MODE_NO_GHOST))
-					title = (p_ptr->male) ? "Daimyo ": ((!strcmp(p_ptr->name, "Tina")) ? "Tiny " : "Daimyo ");
-				else title = (p_ptr->male) ? "Daimyo ":"Daimyo ";
+					title = (p_ptr->male) ? "Crime Lord ": ((!strcmp(p_ptr->name, "Tina")) ? "Tiny " : "Crime Lord ");
+				else title = (p_ptr->male) ? "Crime Lord ":"Crime Lord ";
 			}
 			else if (p_ptr->iron_winner) title = "Iron Champion ";
 
@@ -4025,10 +4025,10 @@ static int Handle_login(int ind) {
 	else if (p_ptr->admin_wiz) title = "Dungeonmaster ";
 	else if (p_ptr->mode & MODE_PVP) title = "Gladiator ";
 	else if (p_ptr->total_winner) {
-		if (p_ptr->iron_winner) title = p_ptr->male ? "Iron Daimyo" : "Iron Daimyo";
+		if (p_ptr->iron_winner) title = "Iron Crime Lord ";
 		else if (p_ptr->mode & (MODE_HARD | MODE_NO_GHOST))
-			title = (p_ptr->male)? "Daimyo ": ((!strcmp(p_ptr->name, "Tina")) ? "Tiny ": "Daimyo ");
-		else	title = (p_ptr->male) ? "Daimyo " : "Daimyo ";
+			title = (p_ptr->male)? "Crime Lord ": ((!strcmp(p_ptr->name, "Tina")) ? "Tiny ": "Crime Lord ");
+		else	title = (p_ptr->male) ? "Crime Lord " : "Crime Lord ";
 	}
 	else if (p_ptr->iron_winner) title = "Iron Champion ";
 

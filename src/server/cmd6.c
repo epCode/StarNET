@@ -8689,7 +8689,7 @@ void do_cmd_stance(int Ind, int stance) {
 				msg_print(Ind, "\377sYou enter defensive stance rank III");
 			} else {
 				power = 3; /* royal rank */
-				msg_print(Ind, "\377sYou enter Daimyo's Rank defensive stance");
+				msg_print(Ind, "\377sYou enter Crime Lord defensive stance");
 			}
 			break;
 		case CLASS_MIMIC:
@@ -8704,7 +8704,7 @@ void do_cmd_stance(int Ind, int stance) {
 				msg_print(Ind, "\377sYou enter defensive stance rank III");
 			} else {
 				power = 3; /* royal rank */
-				msg_print(Ind, "\377sYou enter Daimyo's Rank defensive stance");
+				msg_print(Ind, "\377sYou enter Crime Lord defensive stance");
 			}
 			break;
 		case CLASS_PALADIN:
@@ -8725,7 +8725,7 @@ void do_cmd_stance(int Ind, int stance) {
 				msg_print(Ind, "\377sYou enter defensive stance rank III");
 			} else {
 				power = 3; /* royal rank */
-				msg_print(Ind, "\377sYou enter Daimyo's Rank defensive stance");
+				msg_print(Ind, "\377sYou enter Crime Lord defensive stance");
 			}
 			break;
 		case CLASS_RANGER:
@@ -8741,7 +8741,7 @@ void do_cmd_stance(int Ind, int stance) {
 				msg_print(Ind, "\377sYou enter defensive stance rank III");
 			} else {
 				power = 3; /* royal rank */
-				msg_print(Ind, "\377sYou enter Daimyo's Rank defensive stance");
+				msg_print(Ind, "\377sYou enter Crime Lord defensive stance");
 			}
 			break;
 		}
@@ -8809,7 +8809,7 @@ void do_cmd_stance(int Ind, int stance) {
 				msg_print(Ind, "\377sYou enter offensive stance rank III");
 			} else {
 				power = 3; /* royal rank */
-				msg_print(Ind, "\377sYou enter Daimyo's Rank offensive stance");
+				msg_print(Ind, "\377sYou enter Crime Lord offensive stance");
 			}
 			break;
 		case CLASS_MIMIC:
@@ -8824,7 +8824,7 @@ void do_cmd_stance(int Ind, int stance) {
 				msg_print(Ind, "\377sYou enter offensive stance rank III");
 			} else {
 				power = 3; /* royal rank */
-				msg_print(Ind, "\377sYou enter Daimyo's Rank offensive stance");
+				msg_print(Ind, "\377sYou enter Crime Lord offensive stance");
 			}
 			break;
 #ifdef ENABLE_DEATHKNIGHT
@@ -8845,7 +8845,7 @@ void do_cmd_stance(int Ind, int stance) {
 				msg_print(Ind, "\377sYou enter offensive stance rank III");
 			} else {
 				power = 3; /* royal rank */
-				msg_print(Ind, "\377sYou enter Daimyo's Rank offensive stance");
+				msg_print(Ind, "\377sYou enter Crime Lord offensive stance");
 			}
 			break;
 		case CLASS_RANGER:
@@ -8861,7 +8861,7 @@ void do_cmd_stance(int Ind, int stance) {
 				msg_print(Ind, "\377sYou enter offensive stance rank III");
 			} else {
 				power = 3; /* royal rank */
-				msg_print(Ind, "\377sYou enter Daimyo's Rank offensive stance");
+				msg_print(Ind, "\377sYou enter Crime Lord offensive stance");
 			}
 			break;
 		}

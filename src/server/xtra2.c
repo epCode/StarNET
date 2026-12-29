@@ -5316,7 +5316,7 @@ void check_experience(int Ind) {
 		msg_print(Ind, "\374\377GYou learn the fighting technique 'Berserk'!");
 	if (old_lev < mtech_lev[p_ptr->pclass][15] && p_ptr->lev >= mtech_lev[p_ptr->pclass][15]
 	    && p_ptr->total_winner)
-		msg_print(Ind, "\374\377GYou learn the Daimyo's fighting technique 'Shadow Run'!");
+		msg_print(Ind, "\374\377GYou learn the Crime Lord's fighting technique 'Shadow Run'!");
 
 	/* update the client's 'm' menu for fighting techniques */
 	calc_techniques(Ind);
@@ -7447,18 +7447,18 @@ bool monster_death(int Ind, int m_idx) {
 					/* Congratulations */
 					msg_print(i, "\377G*** CONGRATULATIONS ***");
 					if (q_ptr->mode & (MODE_HARD | MODE_NO_GHOST)) {
-						msg_format(i, "\374\377GYou have won the game and are henceforth titled '%s'!", (q_ptr->male) ? "Daimyo" : "Daimyo");
-						msg_broadcast_format(i, "\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Daimyo" : "Daimyo", q_ptr->name);
-						if (!is_admin(q_ptr)) l_printf("%s \\{v%s (%d) has been crowned %s\n", showdate(), q_ptr->name, q_ptr->lev, q_ptr->male ? "emperor" : "empress");
+						msg_format(i, "\374\377GYou have won the game and are henceforth titled '%s'!", (q_ptr->male) ? "Crime Lord" : "Crime Lord");
+						msg_broadcast_format(i, "\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Crime Lord" : "Crime Lord", q_ptr->name);
+						if (!is_admin(q_ptr)) l_printf("%s \\{v%s (%d) is the new Crime Lord of Tatooine\n", showdate(), q_ptr->name, q_ptr->lev);
 #ifdef TOMENET_WORLDS
-						if (cfg.worldd_pwin) world_msg(format("\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Daimyo" : "Daimyo", q_ptr->name));
+						if (cfg.worldd_pwin) world_msg(format("\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Crime Lord" : "Crime Lord", q_ptr->name));
 #endif
 					} else {
-						msg_format(i, "\374\377GYou have won the game and are henceforth titled '%s!'", (q_ptr->male) ? "Daimyo" : "Daimyo");
-						msg_broadcast_format(i, "\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Daimyo" : "Daimyo", q_ptr->name);
-						if (!is_admin(q_ptr)) l_printf("%s \\{v%s (%d) has been crowned %s\n", showdate(), q_ptr->name, q_ptr->lev, q_ptr->male ? "king" : "queen");
+						msg_format(i, "\374\377GYou have won the game and are henceforth titled '%s!'", (q_ptr->male) ? "Crime Lord" : "Crime Lord");
+						msg_broadcast_format(i, "\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Crime Lord" : "Crime Lord", q_ptr->name);
+						if (!is_admin(q_ptr)) l_printf("%s \\{v%s (%d) is the new Crime Lord of Tatooine\n", showdate(), q_ptr->name, q_ptr->lev);
 #ifdef TOMENET_WORLDS
-						if (cfg.worldd_pwin) world_msg(format("\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Daimyo" : "Daimyo", q_ptr->name));
+						if (cfg.worldd_pwin) world_msg(format("\374\377v%s is henceforth known as %s %s", q_ptr->name, (q_ptr->male) ? "Crime Lord" : "Crime Lord", q_ptr->name));
 #endif
 					}
 					msg_print(i, "\377G(You may retire (by committing suicide) when you are ready.)");
@@ -7489,19 +7489,19 @@ bool monster_death(int Ind, int m_idx) {
 					/* increase SKILL_STANCE by +1 automatically (just for show :-p) if we actually have that skill */
 					if (get_skill(q_ptr, SKILL_STANCE) >= 45) {
 						/* give message if we learn a new stance (compare cmd6.c! keep it synchronized */
-						msg_print(i, "\374\377GYou learn how to enter Daimyo's Rank combat stances.");
+						msg_print(i, "\374\377GYou learn how to enter Crime Lord combat stances.");
 						/* automatically upgrade currently taken stance power */
 						if (q_ptr->combat_stance) q_ptr->combat_stance_power = 3;
 					}
 #endif
 
 					if (get_skill(q_ptr, SKILL_MARTIAL_ARTS) >= 48) {
-						msg_print(i, "\374\377GYou learn the Daimyo's Titan's Fist technique.");
-						msg_print(i, "\374\377GYou learn the Daimyo's Phoenix Claw technique.");
+						msg_print(i, "\374\377GYou learn the Crime Lord's Titan's Fist technique.");
+						msg_print(i, "\374\377GYou learn the Crime Lord's Phoenix Claw technique.");
 					}
 
 					if (q_ptr->lev >= 50 && q_ptr->pclass == CLASS_ROGUE) {
-						msg_print(i, "\374\377GYou learn the Daimyo's fighting technique 'Shadow Run'");
+						msg_print(i, "\374\377GYou learn the Crime Lord's fighting technique 'Shadow Run'");
 						calc_techniques(i);
 						Send_skill_info(i, SKILL_TECHNIQUE, TRUE);
 					}
@@ -9768,7 +9768,7 @@ void player_death(int Ind) {
 			/* Add to legends log if he was a winner or very high level */
 			if (!is_admin(p_ptr)) {
 				if (p_ptr->total_winner)
-					l_printf("%s \\{r%s Daimyos %s (%d) died and was instantly revived\n", date_str, p_ptr->male ? "His" : "Her", p_ptr->name, p_ptr->lev);
+					l_printf("%s \\{rCrime Lord %s (%d) died and was instantly revived\n", date_str, p_ptr->name, p_ptr->lev);
 				else if (p_ptr->lev >= 50)
 					l_printf("%s \\{r%s (%d) died and was instantly revived\n", date_str, p_ptr->name, p_ptr->lev);
 			}
@@ -10413,7 +10413,7 @@ void player_death(int Ind) {
 		/* Add to legends log if he was at least 50 or died vs Morgoth */
 		if (!is_admin(p_ptr)) {
 			if (p_ptr->total_winner)
-				l_printf("%s \\{r%s Daimyos %s (%d) died\n", date_str, p_ptr->male ? "His" : "Her", p_ptr->name, p_ptr->lev);
+				l_printf("%s \\{rCrime Lord %s (%d) died\n", date_str, p_ptr->name, p_ptr->lev);
 			else if (l_ptr && (l_ptr->flags1 & LF1_NO_GHOST)
 			    /* actually verify that Morgoth hasn't despawned meanwhile */
 			    && (r_info[RI_MORGOTH].cur_num) && Morgoth_x == p_ptr->wpos.wx && Morgoth_y == p_ptr->wpos.wy && Morgoth_z == p_ptr->wpos.wz
@@ -10441,7 +10441,7 @@ void player_death(int Ind) {
 
 	/* Add to legends log if he was a winner */
 	if (p_ptr->total_winner && !is_admin(p_ptr) && !p_ptr->suicided) {
-		l_printf("%s \\{r%s (%d) lost %s Daimyo's title by death\n", date_str, p_ptr->name, p_ptr->lev, p_ptr->male ? "his" : "her");
+		l_printf("%s \\{r%s (%d) lost %s Crime Lord title by death\n", date_str, p_ptr->name, p_ptr->lev, p_ptr->male ? "his" : "her");
 #ifdef SOLO_REKING
 		p_ptr->solo_reking = p_ptr->solo_reking_au = SOLO_REKING;
 #endif
@@ -10500,7 +10500,7 @@ void player_death(int Ind) {
 	}
 	else if (p_ptr->iron_winner) {
 		if (p_ptr->total_winner) {
-			snprintf(buf, sizeof(buf), "\374\377vThe Iron Daimyo %s (%d) has retired to a warm, sunny climate.", p_ptr->name, p_ptr->lev);
+			snprintf(buf, sizeof(buf), "\374\377vThe Iron Crime Lord %s (%d) has retired to a warm, sunny climate.", p_ptr->name, p_ptr->lev);
 			if (!is_admin(p_ptr)) l_printf("%s \\{v%s (%d) retired from the Iron Throne\n", date_str, p_ptr->name, p_ptr->lev);
 		} else {
 			snprintf(buf, sizeof(buf), "\374\377sThe Iron Champion %s (%d) has retired to a warm, sunny climate.", p_ptr->name, p_ptr->lev);
@@ -14713,7 +14713,7 @@ void telekinesis_aux(int Ind, int item) {
 	/* prevent winners picking up true arts accidentally */
 	if (true_artifact_p(q_ptr) && !winner_artifact_p(q_ptr) &&
 	    p2_ptr->total_winner && cfg.kings_etiquette) {
-		msg_print(Ind, "Daimyos may not own true legendary items!");
+		msg_print(Ind, "Crime Lords may not own true legendary items!");
 		if (!is_admin(p2_ptr)) return;
 	}
 
@@ -14740,7 +14740,7 @@ void telekinesis_aux(int Ind, int item) {
 	    !p2_ptr->total_winner
 #endif
 	    ) {
-		msg_print(Ind, "Only Daimyos are powerful enough to receive that item!");
+		msg_print(Ind, "That item can only be given to Crime Lords, the ones who have killed Jabba the Hutt.");
 		if (!is_admin(p_ptr)) return;
 	}
 

@@ -2002,7 +2002,7 @@ static void display_scores_aux(int Ind, int line, int note, int erased_slot, hig
 		    mdun > cdun ? format(" (max %d)", mdun) : "", extra_info);
 
 		/* Another line of info */
-		if (strcasecmp(the_score.how, "Winner") && strcasecmp(the_score.how, "*Winner*") && strcasecmp(the_score.how, "Iron Champion") && strcasecmp(the_score.how, "Iron Emperor"))
+		if (strcasecmp(the_score.how, "Winner") && strcasecmp(the_score.how, "*Winner*") && strcasecmp(the_score.how, "Iron Champion") && strcasecmp(the_score.how, "Iron Crime Lord"))
 			snprintf(out_val, sizeof(out_val), "               Killed by %s\n%s", the_score.how, out_val2);
 		else if (!strcasecmp(the_score.how, "Winner"))
 			snprintf(out_val, sizeof(out_val), "               \377vRetired after a legendary career\n%s", out_val2);
@@ -2010,7 +2010,7 @@ static void display_scores_aux(int Ind, int line, int note, int erased_slot, hig
 			snprintf(out_val, sizeof(out_val), "               \377vRetired on the Quiet Oasis\n%s", out_val2);
 		else if (!strcasecmp(the_score.how, "Iron Champion"))
 			snprintf(out_val, sizeof(out_val), "               \377sRetired Iron Champion\n%s", out_val2);
-		else if (!strcasecmp(the_score.how, "Iron Emperor"))
+		else if (!strcasecmp(the_score.how, "Iron Crime Lord"))
 			snprintf(out_val, sizeof(out_val), "               \377vRetired from the Iron Throne\n%s", out_val2);
 
 		/* Dump the info */
@@ -2263,7 +2263,7 @@ void kingly(int Ind, int type) {
 	case 1: strcpy(p_ptr->died_from_list, "Winner"); break; //retirement
 	case 2: strcpy(p_ptr->died_from_list, "*Winner*"); break; //valinor retirement
 	case 3: strcpy(p_ptr->died_from_list, "Iron Champion"); break; //made it through IDDC
-	case 4: strcpy(p_ptr->died_from_list, "Iron Daimyo"); break; //made it through IDDC and killed Morgoth
+	case 4: strcpy(p_ptr->died_from_list, "Iron Crime Lord"); break; //made it through IDDC and killed Morgoth
 	}
 	p_ptr->died_from_ridx = 0;
 

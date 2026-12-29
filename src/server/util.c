@@ -10673,7 +10673,7 @@ bool activate_magic_device(int Ind, object_type *o_ptr, bool bonus) {
 
 	/* Certain items are heavily restricted (todo: use WINNERS_ONLY flag instead for cleanliness) */
 	if (o_ptr->name1 == ART_PHASING && !p_ptr->total_winner) {
-		msg_print(Ind, "Only Daimyos may activate this Cuff!");
+		msg_print(Ind, "Only Crime Lords may activate this Cuff!");
 		if (!is_admin(p_ptr)) return(FALSE);
 	}
 
