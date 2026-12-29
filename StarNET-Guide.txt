@@ -2651,7 +2651,8 @@ a Jedi or a Sith, and the energy.
     Saber Throw  (base 8, from level 4, 4 points, energy 7)
       Throws your spinning lightsaber past your target, through everyone
       in its way. At a wall or the end of its range it curves back to
-      you and cuts again. Until then you can't fight with it.
+      you. Your target takes 1.5 normal strikes, everyone else half of
+      that. Until it is back you can't fight with it.
     Form III: Soresu  (base 18, from level 9, 6 points, energy 16)
       Pure defense. Blaster bolts bounce off your blade.
     Form IV: Ataru  (base 28, from level 14, 9 points, energy 28)

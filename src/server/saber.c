@@ -5,10 +5,14 @@
  * It leaves the hand towards the target and goes on past it, until it reaches a
  * wall or the end of its range. Then it turns around and comes back in a slight
  * curve, to wherever its owner is by now. It spins all the way and cuts everyone
- * it passes, once on the way out and once more on the way back.
+ * it passes, on the way out or on the way back, but nobody twice.
  *
- * The whole flight takes half a second, no matter how far it goes. Until the
- * lightsaber is back it can neither be thrown again nor be fought with.
+ * The target takes one and a half normal strikes with this lightsaber, everybody
+ * else half of that.
+ *
+ * It always flies at the same speed, so how long it takes depends on how far it
+ * goes. Until the lightsaber is back it can neither be thrown again nor be fought
+ * with.
  *
  * The item itself never leaves its equipment slot, so nothing can get lost if the
  * player leaves the floor, dies or disconnects meanwhile.
@@ -19,8 +23,15 @@
 #include "angband.h"
 #include <math.h>
 
-/* How many frames one way takes. Out and back makes half a second. */
-#define SABER_FRAMES	(cfg.fps / 4)
+/* Speed in grids per second. All the way out and back, 36 grids, takes half a second. */
+#define SABER_SPEED	72.0
+/* Damage in percent of a normal strike */
+#define SABER_DAM_TARGET	150
+#define SABER_DAM_OTHERS	75
+/* How hot the blade is for bushes, webs and things on the floor */
+#define SABER_HEAT		100
+/* Paranoia: It is back after so many seconds, no matter what */
+#define SABER_MAX_TIME	3
 /* It turns by an eighth every so many frames */
 #define SABER_SPIN	2
 /* The curve on the way back: one grid sideways for so many grids of distance, up to a maximum */
@@ -106,27 +117,34 @@ static bool saber_cut(int Ind, int y, int x, bool items) {
 	player_type *p_ptr = Players[Ind];
 	saber_flight *s = &p_ptr->saber;
 	struct worldpos wpos = s->wpos;
-	char attacker[80];
-	int flg = PROJECT_NORF | PROJECT_NODF | PROJECT_NODO | PROJECT_JUMP | PROJECT_HIDE | PROJECT_GRID;
 	cave_type **zcave = getcave(&wpos);
-	int i, m_idx;
+	char attacker[80];
+	int flg = PROJECT_NORF | PROJECT_NODF | PROJECT_NODO | PROJECT_JUMP | PROJECT_HIDE;
+	int i, m_idx, dam;
 
 	if (!zcave) return(FALSE);
-	m_idx = zcave[y][x].m_idx;
-
-	if (items) flg |= PROJECT_ITEM;
-
-	/* Everyone only once in each direction, even if they walk along with it */
-	if (m_idx) {
-		for (i = 0; i < s->hits; i++) if (s->hit[i] == m_idx) break;
-		if (i == s->hits) {
-			flg |= PROJECT_KILL;
-			if (s->hits < SABER_MAX_HITS) s->hit[s->hits++] = m_idx;
-		}
-	}
-
 	strcpy(attacker, s->attacker);
-	(void)project(0 - Ind, 0, &wpos, y, x, s->dam, GF_PLASMA, flg, attacker);
+
+	/* The hot blade burns bushes, webs and things on the floor */
+	(void)project(0 - Ind, 0, &wpos, y, x, SABER_HEAT, GF_PLASMA, flg | PROJECT_GRID | (items ? PROJECT_ITEM : 0), attacker);
+	if (Ind > NumPlayers || Players[Ind] != p_ptr) return(FALSE);
+
+	/* Everyone only once, even if they walk along with it */
+	m_idx = zcave[y][x].m_idx;
+	if (!m_idx || (m_idx < 0 && !check_hostile(Ind, 0 - m_idx))) return(TRUE);
+	for (i = 0; i < s->hits; i++) if (s->hit[i] == m_idx) return(TRUE);
+	if (s->hits < SABER_MAX_HITS) s->hit[s->hits++] = m_idx;
+
+	/* Thrown without a target: The first one in its way is the target */
+	if (!s->target) s->target = m_idx;
+
+	dam = (normal_strike_dam(Ind, s->slot, m_idx) * (m_idx == s->target ? SABER_DAM_TARGET : SABER_DAM_OTHERS)) / 100;
+
+	/* WRAITHFORM reduces damage/effect */
+	if (p_ptr->tim_wraith) dam = divide_spell_damage(dam, 2, GF_MISSILE);
+
+	/* This type of damage is purely physical, nobody resists it */
+	(void)project(0 - Ind, 0, &wpos, y, x, dam, GF_MISSILE, flg | PROJECT_KILL, attacker);
 
 	/* Somebody may have died or left, so that the players have new numbers now */
 	return(Ind <= NumPlayers && Players[Ind] == p_ptr);
@@ -163,7 +181,7 @@ static void saber_turn(int Ind, cave_type **zcave) {
 	double dy, dx, len, bend, side;
 
 	s->back = TRUE;
-	s->hits = 0;
+	s->t = 0.0;
 
 	/* It could not even leave the hand */
 	if (!s->num) {
@@ -200,75 +218,97 @@ static void saber_turn(int Ind, cave_type **zcave) {
 	if (!saber_curve_free(s, p_ptr, zcave)) s->retrace = TRUE;
 }
 
-/* One frame of the way out. */
-static void saber_fly_out(int Ind, cave_type **zcave) {
-	saber_flight *s = &Players[Ind]->saber;
-	int i, y, x, want = (s->num * s->frame + SABER_FRAMES - 1) / SABER_FRAMES;
-
-	while (s->pos < want) {
-		i = s->pos++;
-		y = s->way_y[i];
-		x = s->way_x[i];
-		/* Things on the floor get hit too, but not what has just been dropped by its victims */
-		if (!saber_cut(Ind, y, x, s->way_item[i] && zcave[y][x].o_idx == s->way_item[i])) return;
-	}
-	if (s->pos) saber_show(Ind, s->way_y[s->pos - 1], s->way_x[s->pos - 1]);
+/* True distance between two points */
+static double saber_dist(double y1, double x1, double y2, double x2) {
+	return(sqrt((y2 - y1) * (y2 - y1) + (x2 - x1) * (x2 - x1)));
 }
 
-/* One frame of the way back. */
-static void saber_fly_back(int Ind, cave_type **zcave) {
+/* On the way out. Returns FALSE if the player is gone. */
+static bool saber_fly_out(int Ind, cave_type **zcave) {
+	saber_flight *s = &Players[Ind]->saber;
+	int i, y, x;
+	double step;
+
+	while (s->pos < s->num) {
+		i = s->pos;
+		y = s->way_y[i];
+		x = s->way_x[i];
+		step = i ? saber_dist(s->way_y[i - 1], s->way_x[i - 1], y, x) : saber_dist(s->from_y, s->from_x, y, x);
+		if (step > s->go) return(TRUE);
+		s->go -= step;
+		s->pos++;
+
+		/* Things on the floor get hit too, but not what has just been dropped by its victims */
+		if (!saber_cut(Ind, y, x, s->way_item[i] && zcave[y][x].o_idx == s->way_item[i])) return(FALSE);
+	}
+	return(TRUE);
+}
+
+/* On the way back along the curve. Returns FALSE if the player is gone. */
+static bool saber_fly_curve(int Ind, cave_type **zcave) {
 	player_type *p_ptr = Players[Ind];
 	saber_flight *s = &p_ptr->saber;
-	double t = (double)(s->frame - SABER_FRAMES) / SABER_FRAMES, fy, fx;
-	int i, n, y, x, want;
+	double fy, fx, step, tiny;
+	int y, x;
 
-	if (!s->retrace) {
-		saber_curve(s, p_ptr, t, &fy, &fx);
-		n = 1 + (int)(2.0 * (fabs(fy - s->fy) > fabs(fx - s->fx) ? fabs(fy - s->fy) : fabs(fx - s->fx)));
-		for (i = 1; i <= n; i++) {
-			y = (int)floor(s->fy + (fy - s->fy) * i / n + 0.5);
-			x = (int)floor(s->fx + (fx - s->fx) * i / n + 0.5);
-			if (y == s->y && x == s->x) continue;
+	/* Tiny steps of about a fifth of a grid */
+	tiny = 0.2 / (1.0 + saber_dist(s->turn_y, s->turn_x, p_ptr->py, p_ptr->px));
 
-			/* Arrived */
-			if (y == p_ptr->py && x == p_ptr->px) {
-				s->y = y;
-				s->x = x;
-				break;
-			}
-
-			/* The player went around a corner */
-			if (!in_bounds(y, x) || !cave_contact(zcave, y, x)) {
-				if (i < n) continue;
-				s->retrace = TRUE;
-				break;
-			}
-
-			s->y = y;
-			s->x = x;
-			if (!saber_cut(Ind, y, x, FALSE)) return;
-		}
+	while (s->t < 1.0) {
+		saber_curve(s, p_ptr, s->t + tiny < 1.0 ? s->t + tiny : 1.0, &fy, &fx);
+		step = saber_dist(s->fy, s->fx, fy, fx);
+		if (step > s->go) return(TRUE);
+		s->go -= step;
+		s->t += tiny;
 		s->fy = fy;
 		s->fx = fx;
-		if (!s->retrace) {
-			saber_show(Ind, s->y, s->x);
-			return;
-		}
-		s->pos = 1 + (int)(s->num * (1.0 - t));
-		if (s->pos > s->num) s->pos = s->num;
-	}
 
-	/* Go back the way it came, that one is always free */
-	want = (int)(s->num * (1.0 - t));
-	while (s->pos > want) {
-		s->pos--;
-		y = s->way_y[s->pos];
-		x = s->way_x[s->pos];
-		if (y == p_ptr->py && x == p_ptr->px) continue;
-		/* The turning point has already been hit */
-		if (s->pos < s->num - 1 && !saber_cut(Ind, y, x, FALSE)) return;
+		y = (int)floor(fy + 0.5);
+		x = (int)floor(fx + 0.5);
+		if (y == s->y && x == s->x) continue;
+
+		/* Caught */
+		if (y == p_ptr->py && x == p_ptr->px) {
+			s->t = 1.0;
+			break;
+		}
+
+		/* The player went around a corner: Go back the way it came, that one is always free */
+		if (!in_bounds(y, x) || !cave_contact(zcave, y, x)) {
+			step = saber_dist(s->from_y, s->from_x, s->y, s->x);
+			while (s->pos > 0 && saber_dist(s->from_y, s->from_x, s->way_y[s->pos - 1], s->way_x[s->pos - 1]) > step) s->pos--;
+			s->retrace = TRUE;
+			return(TRUE);
+		}
+
+		s->y = y;
+		s->x = x;
+		if (!saber_cut(Ind, y, x, FALSE)) return(FALSE);
 	}
-	if (s->pos < s->num) saber_show(Ind, s->way_y[s->pos], s->way_x[s->pos]);
+	return(TRUE);
+}
+
+/* On the way back exactly along the way it came. Returns FALSE if the player is gone. */
+static bool saber_fly_retrace(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	saber_flight *s = &p_ptr->saber;
+	int i;
+	double step;
+
+	/* s->pos is the number of grids from the hand up to where it is now */
+	while (s->pos > 0) {
+		i = s->pos - 1;
+		step = i ? saber_dist(s->way_y[i], s->way_x[i], s->way_y[i - 1], s->way_x[i - 1]) : saber_dist(s->way_y[0], s->way_x[0], s->from_y, s->from_x);
+		if (step > s->go) return(TRUE);
+		s->go -= step;
+		s->pos--;
+		if (!s->pos || (s->way_y[i - 1] == p_ptr->py && s->way_x[i - 1] == p_ptr->px)) {
+			s->pos = 0;
+			break;
+		}
+		if (!saber_cut(Ind, s->way_y[i - 1], s->way_x[i - 1], FALSE)) return(FALSE);
+	}
+	return(TRUE);
 }
 
 /* Called for each player in every frame */
@@ -279,25 +319,37 @@ void process_saber(int Ind) {
 
 	if (!s->slot) return;
 
-	/* The player left, or something happened to the lightsaber */
+	/* The player left or was teleported, or something happened to the lightsaber */
 	if (p_ptr->death || p_ptr->ghost || !inarea(&p_ptr->wpos, &s->wpos) || !(zcave = getcave(&s->wpos)) ||
-	    p_ptr->inventory[s->slot].tval != TV_AXE || s->frame >= 2 * SABER_FRAMES) {
+	    distance(s->from_y, s->from_x, p_ptr->py, p_ptr->px) > MAX_RANGE ||
+	    p_ptr->inventory[s->slot].tval != TV_AXE || s->frame >= SABER_MAX_TIME * cfg.fps) {
 		saber_catch(Ind);
 		return;
 	}
 
 	s->frame++;
-	if (s->frame <= SABER_FRAMES) {
-		saber_fly_out(Ind, zcave);
-		return;
+	s->go += SABER_SPEED / cfg.fps;
+
+	if (!s->back) {
+		if (!saber_fly_out(Ind, zcave)) return;
+		if (s->pos) saber_show(Ind, s->way_y[s->pos - 1], s->way_x[s->pos - 1]);
+		if (s->pos < s->num) return;
+
+		/* It is seen for a moment where it turns around */
+		saber_turn(Ind, zcave);
+		if (s->num) return;
 	}
-	if (!s->back) saber_turn(Ind, zcave);
-	if (s->frame < 2 * SABER_FRAMES) saber_fly_back(Ind, zcave);
-	else saber_catch(Ind);
+
+	if (!s->retrace && !saber_fly_curve(Ind, zcave)) return;
+	if (s->retrace && !saber_fly_retrace(Ind)) return;
+
+	if (s->retrace ? !s->pos : s->t >= 1.0) saber_catch(Ind);
+	else if (s->retrace) saber_show(Ind, s->way_y[s->pos - 1], s->way_x[s->pos - 1]);
+	else saber_show(Ind, s->y, s->x);
 }
 
 /* Throw the lightsaber. Returns FALSE if that is not possible. */
-bool throw_saber(int Ind, int dir, int dam, char *attacker) {
+bool throw_saber(int Ind, int dir, char *attacker) {
 	player_type *p_ptr = Players[Ind];
 	saber_flight *s = &p_ptr->saber;
 	cave_type **zcave;
@@ -336,10 +388,11 @@ bool throw_saber(int Ind, int dir, int dam, char *attacker) {
 	s->wpos = p_ptr->wpos;
 	s->attr = saber_color(&p_ptr->inventory[slot]);
 	strnfmt(s->attacker, sizeof(s->attacker), "%s%s", p_ptr->name, attacker);
+	s->from_y = y1;
+	s->from_x = x1;
 
-	/* WRAITHFORM reduces damage/effect */
-	if (p_ptr->tim_wraith) dam = divide_spell_damage(dam, 2, GF_PLASMA);
-	s->dam = dam;
+	/* Whoever stands where he aims at */
+	if (dir == 5) s->target = zcave[y2][x2].m_idx;
 
 	/* The way out: through the target and on, up to a wall or the end of the range */
 	y = y1;

@@ -3180,6 +3180,53 @@ void hit_trap(int Ind) {
 
 
 /*
+ * The damage of one normal strike with the weapon in a slot, without any special moves (backstabbing, stances
+ * that stun, vampiric or chaotic weapons). Used for a thrown lightsaber. m_idx < 0 is a player.
+ * This has to be the same as in py_attack_mon() and py_attack_player().
+ */
+int normal_strike_dam(int Ind, int slot, int m_idx) {
+	player_type *p_ptr = Players[Ind];
+	object_type *o_ptr = &p_ptr->inventory[slot];
+	monster_type *m_ptr = (m_idx > 0) ? &m_list[m_idx] : NULL;
+	monster_race *r_ptr = m_ptr ? race_inf(m_ptr) : NULL;
+	bool no_cut = m_ptr ? (r_ptr->flags8 & RF8_NO_CUT) != 0 : Players[0 - m_idx]->no_cut;
+	u32b f1, f2, f3, f4, f5, f6, esp;
+	int k, vorpal_cut = 0;
+
+	object_flags(o_ptr, &f1, &f2, &f3, &f4, &f5, &f6, &esp);
+
+	k = damroll(o_ptr->dd, o_ptr->ds);
+	if ((f5 & TR5_VORPAL) && !no_cut && !rand_int(VORPAL_CHANCE)) vorpal_cut = k;
+	if (m_ptr) k = brand_dam_aux(Ind, o_ptr, k, m_ptr, FALSE);
+	else k = brand_dam_aux_player(Ind, o_ptr, k, Players[0 - m_idx], FALSE);
+	if (vorpal_cut) vorpal_cut = (vorpal_cut + k) / 2;
+
+	k += o_ptr->to_d;
+
+	/* Lieutenants don't care about ordinary weapons, see do_nazgul(). It is over too quickly to harm the weapon though. */
+	if (m_ptr && (r_ptr->flags7 & RF7_NAZGUL) && !p_ptr->instakills &&
+	    !((f1 | p_ptr->slay | p_ptr->slay_melee) & (TR1_SLAY_EVIL | TR1_SLAY_UNDEAD | TR1_KILL_UNDEAD)) &&
+	    !((f4 & TR4_BLACK_BREATH) && (o_ptr->name2 || artifact_p(o_ptr)))) {
+		msg_print(Ind, "The lieutenant shrugs off that ordinary weapon.");
+		return(0);
+	}
+
+	k += p_ptr->to_d + p_ptr->to_d_melee;
+
+#ifdef DEFENSIVE_STANCE_TOTAL_MELEE_REDUCTION
+	if (p_ptr->combat_stance == 1)
+		k = (k * ((p_ptr->combat_stance_power || p_ptr->inventory[INVEN_ARM].tval == TV_SHIELD) ? 7 : 6) + 9) / 10;
+#endif
+
+	k = critical_melee(Ind, o_ptr->weight, o_ptr->to_h, k, calc_crit_obj(o_ptr), rogue_armed_melee(o_ptr, p_ptr), TRUE);
+	if (vorpal_cut) k += (magik(25) ? 2 : 1) * (vorpal_cut + 5);
+
+	if (m_ptr && p_ptr->instakills) k = m_ptr->hp + 1;
+
+	return(k < 0 ? 0 : k);
+}
+
+/*
  * Player attacks another player!
  *
  * If no "weapon" is available, then "punch" the player one time.

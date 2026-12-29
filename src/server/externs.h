@@ -683,6 +683,7 @@ extern s16b critical_shot(int Ind, int weight, int plus, int dam, int o_crit, bo
 extern s16b critical_throw(int Ind, int weight, int plus, int dam, int o_crit);
 extern s16b critical_melee(int Ind, int weight, int plus, int dam, int o_crit, bool allow_skill_crits, bool weapon);
 extern s16b brand_dam_aux(int Ind, object_type *o_ptr, int tdam, monster_type *m_ptr, bool thrown);
+extern int normal_strike_dam(int Ind, int slot, int m_idx);
 extern s16b brand_dam_aux_player(int Ind, object_type *o_ptr, int tdam, player_type *p_ptr, bool thrown);
 extern void search(int Ind);
 extern void carry(int Ind, int pickup, int confirm, bool pick_one);
@@ -2961,7 +2962,7 @@ extern void planet_place_monster(struct worldpos *wpos, int y, int x);
 extern void planet_add_house(struct worldpos *wpos, int y1, int x1, int y2, int x2, int side);
 
 /* saber.c */
-extern bool throw_saber(int Ind, int dir, int dam, char *attacker);
+extern bool throw_saber(int Ind, int dir, char *attacker);
 extern bool saber_in_air(int Ind);
 extern void saber_in_air_msg(int Ind);
 extern bool saber_cannot_hit(int Ind);

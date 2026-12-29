@@ -3229,7 +3229,8 @@ struct saber_flight {
 	s16b slot;			/* Equipment slot that it belongs to. 0 = it isn't flying */
 	struct worldpos wpos;
 	s16b frame;			/* Frames since it was thrown */
-	int dam;
+	double go;			/* How far it may still fly in this frame */
+	int target;			/* Who it was thrown at, m_idx. 0 = nobody, the first one that is hit takes that place */
 	byte attr;			/* Color of the blade */
 	char attacker[80];
 	bool told;			/* Player already knows that he has to wait for it */
@@ -3238,14 +3239,16 @@ struct saber_flight {
 	s16b way_y[MAX_RANGE], way_x[MAX_RANGE];
 	s32b way_item[MAX_RANGE];	/* What was lying there when it was thrown */
 
+	s16b from_y, from_x;		/* Where it was thrown */
 	bool back, retrace;		/* On the way back; exactly along the way it came */
+	double t;			/* How much of the curve is done, 0..1 */
 	s16b turn_y, turn_x;		/* Where it turned around */
 	double curve_y, curve_x;	/* The point that bends the curve */
 	double fy, fx;			/* Where it is on the curve */
 	s16b y, x;			/* The grid of that */
 	s16b shown_y, shown_x;		/* Where it is shown to the players, 0 = nowhere */
 
-	int hits, hit[SABER_MAX_HITS];	/* Who has been hit in this direction */
+	int hits, hit[SABER_MAX_HITS];	/* Who has been hit */
 };
 
 typedef struct player_type player_type;

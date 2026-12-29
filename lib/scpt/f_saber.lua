@@ -56,10 +56,6 @@ SFSHIICHO = add_spell {
 	}
 }
 
-function get_sthrow_dam(Ind)
-	return 6 + get_level(Ind, SFTHROW, 45), 6 + get_level(Ind, SFTHROW, 18)
-end
-
 SFTHROW = add_spell {
 	["name"] = 	"Saber Throw",
 	["name2"] = 	"SThrow",
@@ -72,19 +68,17 @@ SFTHROW = add_spell {
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
 			if not has_saber(Ind) then return 1 end
-			-- The flight itself is in saber.c
-			if throw_saber(Ind, args.dir, damroll(get_sthrow_dam(Ind)), " throws a lightsaber for") == FALSE then return 1 end
+			-- The flight and the damage are in saber.c
+			if throw_saber(Ind, args.dir, " throws a lightsaber for") == FALSE then return 1 end
 	end,
 	["info"] = 	function()
-			local x, y
-			
-			x, y = get_sthrow_dam(Ind)
-			return "dam "..x.."d"..y
+			return "dam 1.5 strikes"
 	end,
 	["desc"] = 	{
 		"Throws your spinning lightsaber past your target, through everyone",
-		"in its way. At a wall or the end of its range it curves back to you",
-		"and cuts again. Until then you can't fight with it.",
+		"in its way. At a wall or the end of its range it curves back to you.",
+		"Your target takes 1.5 normal strikes, everyone else half of that.",
+		"Until it is back you can't fight with it.",
 	}
 }
 
