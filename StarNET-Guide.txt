@@ -75,22 +75,23 @@ Contents
     (6.9) Two weapons
     (6.10) Shooting: range and damage
     (6.11) Accuracy
-    (6.12) Fire until it drops
-    (6.13) Fighting by itself
-    (6.14) Very fast characters
-    (6.15) Throwing things
-    (6.16) Brands and special damage
-    (6.17) Unarmed Combat in detail
-    (6.18) Weight
-    (6.19) Critical hits
-    (6.20) How enemies miss you
-    (6.21) Shield fields and burning armour
-    (6.22) Resistances
-    (6.23) Kinds of damage
-    (6.24) Life-draining weapons
-    (6.25) Cloaking and invisibility
-    (6.26) Phasing
-    (6.27) Heroism, fury and rage
+    (6.12) Noise of blasters
+    (6.13) Fire until it drops
+    (6.14) Fighting by itself
+    (6.15) Very fast characters
+    (6.16) Throwing things
+    (6.17) Brands and special damage
+    (6.18) Unarmed Combat in detail
+    (6.19) Weight
+    (6.20) Critical hits
+    (6.21) How enemies miss you
+    (6.22) Shield fields and burning armour
+    (6.23) Resistances
+    (6.24) Kinds of damage
+    (6.25) Life-draining weapons
+    (6.26) Cloaking and invisibility
+    (6.27) Phasing
+    (6.28) Heroism, fury and rage
 (7) Items
     (7.1) Owner, level and price
     (7.2) Bags
@@ -331,7 +332,7 @@ WALKING
   s          s            search the squares around you for traps and doors
   S          #            search all the time. You are slower. Traps are shown
                           on top of the items that lie on them.
-  V          V            cloak or uncloak, see 6.25
+  V          V            cloak or uncloak, see 6.26
   R          R            rest: health, energy and stamina come back faster.
                           Not while something still hurts you, like poison.
   _          _            drink from a water tap, or see what lies under your
@@ -502,9 +503,9 @@ YOUR CHARACTER
   /know                              the same as the key ~
   /ar [t]+                           hit enemies next to you by yourself. With
                                      t only in towns. /ar - switches it off,
-                                     see 6.13.
+                                     see 6.14.
   /ftkon /ftkoff                     keep firing at a target until it is dead,
-                                     see 6.12
+                                     see 6.13
   /undos                             take back the skill points of this level,
                                      once per level, as long as you have not
                                      entered a dungeon since
@@ -660,7 +661,7 @@ what macros need. If two items have the same note, the upper one is used. With
 
   @x0       for the key X, which swaps two items
   @R        for /rec, see 0.12
-  @O        for 6.13
+  @O        for 6.14
   @S        the price in 8.9
   @I<text>  on a recharging chip: always use it on the gadget with this text in
             its name
@@ -991,7 +992,7 @@ THE COLOR OF THE FLOOR
 THE LINE FOR BURDENS
 
 If one of these signs appears, something is too heavy or in the way. How much
-you can carry is in 6.18.
+you can carry is in 6.19.
 
   ( brown      your armour is too heavy. You hit less often and are louder.
   ( blue       your armour is too heavy for dodging, sneaking or two weapons
@@ -1332,7 +1333,7 @@ THE HENCHMEN
 
   * An ordinary weapon does nothing to them, and it falls apart when it hits.
     You need a weapon that is good against villains or against droids (see
-    6.16). Legendary weapons last: only one hit in a thousand breaks them.
+    6.17). Legendary weapons last: only one hit in a thousand breaks them.
   * The damage from your cuffs, gloves, strength and skills still counts, even
     when the weapon itself does nothing.
   * Unarmed Combat works, but you need something with you that is good against
@@ -2113,7 +2114,7 @@ FIGHTING SKILLS
 - Combat
     More armour without trouble: 0.6 lb per point before you get slow and
     clumsy, 0.3 lb before you lose energy, 0.25 lb before you lose the tricks
-    of a Smuggler (see 6.18). You hit more often and get disarmed less. Fear,
+    of a Smuggler (see 6.19). You hit more often and get disarmed less. Fear,
     stun and confusion do not last as long on you, and last longer on others.
     With 1 point or more you can press m to see your chance to parry and block.
     You judge weapons and armour better, see 7.3.
@@ -2131,7 +2132,7 @@ FIGHTING SKILLS
     much as +1 critical hits on a cuff.
 
 - Unarmed Combat
-    See 6.17.
+    See 6.18.
 
 - Interception
     You stop enemies next to you from shooting, using powers, or running away.
@@ -2339,7 +2340,7 @@ faster with constitution and Health.
       enemy is. He can still block or parry it. The stamina is only used when
       you attack. Use it again to call it off.
     Berserk
-      10 ST. Battle rage, see 6.27.
+      10 ST. Battle rage, see 6.28.
     Shadow Run
       10 ST. Only for a Crime Lord. You are very fast, hard to hit and cannot
       be stopped, until you do something that needs a steady hand.
@@ -2818,7 +2819,7 @@ depends on your class, your level, the skill The Force, and an attribute, see
 
 THINGS THAT TAKE ENERGY AWAY
 
-  * Armour that is too heavy, see 6.18.
+  * Armour that is too heavy, see 6.19.
   * Gloves, for those who really use the Force, unless the gloves give free
     movement, dexterity or energy.
   * Items that drain energy, and enemies who can do it from close by or from
@@ -3155,7 +3156,7 @@ These help you, from the most to the least:
     block or reflect it. With less training it does less.
   * Dexterity, your class and your species.
   * An enemy who sleeps: you aim twice as well. But a bolt that misses him or
-    bounces off him wakes him up.
+    bounces off him wakes him up, and so may the noise of your shots, see 6.12.
 
 These are against you:
 
@@ -3246,7 +3247,23 @@ LEVEL 50, BOTH SKILLS AT 50, EQUIPMENT +60
   DLT-20A (sniper)  100%  100%  100%  100%  100%
 
 
-(6.12) Fire until it drops
+(6.12) Noise of blasters
+-------------------------------------------------------------------------------
+
+Blasters are loud. Each shot can wake up enemies who sleep near you: with a
+pistol those who are up to 5 squares away from you, with a rifle 7, with a
+heavy blaster or the rocket launcher 9. Next to you everybody wakes up. The
+further away they are, the more likely they sleep on. If there is a wall in
+between, they only hear half as far.
+
+What counts is the distance to you, not to your target. So from far away you
+can still shoot somebody in his sleep. The bolt is faster than the noise, so
+the first shot hits a sleeping enemy even up close. Whoever was put to sleep,
+for example by a stun pack, does not hear anything. Lightsabers, blades and
+throwing discs wake up nobody but the one they hit.
+
+
+(6.13) Fire until it drops
 -------------------------------------------------------------------------------
 
 Press m and switch on 'fire till kill', or type /ftkon (and /ftkoff to stop).
@@ -3258,7 +3275,7 @@ This is also how you pick one enemy out of a group. It does not work with
 emitters, throwing or anything else.
 
 
-(6.13) Fighting by itself
+(6.14) Fighting by itself
 -------------------------------------------------------------------------------
 
 You hit whoever stands next to you without pressing anything. The game calls
@@ -3286,7 +3303,7 @@ this auto-retaliation.
     strike at once.
 
 
-(6.14) Very fast characters
+(6.15) Very fast characters
 -------------------------------------------------------------------------------
 
 The game counts in sixtieths of a second, and in each of them you can do one
@@ -3309,7 +3326,7 @@ Deep down, where it matters, nearly nobody gets there. But if you compare two
 weapons, do it without your speed items, or you see no difference between them.
 
 
-(6.15) Throwing things
+(6.16) Throwing things
 -------------------------------------------------------------------------------
 
 Press v. Anything can be thrown.
@@ -3329,7 +3346,7 @@ Press v. Anything can be thrown.
     water tap.
 
 
-(6.16) Brands and special damage
+(6.17) Brands and special damage
 -------------------------------------------------------------------------------
 
 A brand is damage of a kind, like fire. It multiplies the dice of your weapon,
@@ -3361,7 +3378,7 @@ Special weapons against one kind of enemy work the same way:
     That works only on things that can be cut.
 
 
-(6.17) Unarmed Combat in detail
+(6.18) Unarmed Combat in detail
 -------------------------------------------------------------------------------
 
   Skill  Blows
@@ -3408,7 +3425,7 @@ The game warns you with "You can't move freely due to your backpack weight" and
 backpack even makes you a bit faster. Throwing discs are fine.
 
 
-(6.18) Weight
+(6.19) Weight
 -------------------------------------------------------------------------------
 
 Things that are too heavy cost you more than speed. The line at the bottom of
@@ -3463,7 +3480,7 @@ A backpack that is too heavy for your strength makes you slower, 1 for each 10
 lb. Red numbers in the backpack tell you.
 
 
-(6.19) Critical hits
+(6.20) Critical hits
 -------------------------------------------------------------------------------
 
 Any blow and any shot can be a critical hit: a lot more damage, on top of
@@ -3477,7 +3494,7 @@ brands.
   * A stab in the back and a critical hit do not add up. The better one counts.
 
 
-(6.20) How enemies miss you
+(6.21) How enemies miss you
 -------------------------------------------------------------------------------
 
 When somebody hits at you, this happens in order:
@@ -3520,7 +3537,7 @@ A blow with nearly all of its possible damage can cut you or stun you. That
 only happens from 20 damage on, so good armour helps against it, too.
 
 
-(6.21) Shield fields and burning armour
+(6.22) Shield fields and burning armour
 -------------------------------------------------------------------------------
 
 Some items and enemies have a field that hurts whoever hits them: fire, cold or
@@ -3534,7 +3551,7 @@ If you reflect: 75% of shots and packs, 45% of bolts from powers and gadgets,
 60% of what traps shoot. It flies back to where it came from.
 
 
-(6.22) Resistances
+(6.23) Resistances
 -------------------------------------------------------------------------------
 
 Without resistance, one breath of a big enemy can kill you. This is how it
@@ -3566,7 +3583,7 @@ WHEN DO YOU NEED WHAT?
             your attributes, mind reading
 
 
-(6.23) Kinds of damage
+(6.24) Kinds of damage
 -------------------------------------------------------------------------------
 
 The second number is the most that a breath or blast can do. How hard it is
@@ -3619,7 +3636,7 @@ less.
     throw stops them.
 
 
-(6.24) Life-draining weapons
+(6.25) Life-draining weapons
 -------------------------------------------------------------------------------
 
 Some weapons and gloves drain life: a part of the damage heals you.
@@ -3632,7 +3649,7 @@ Some weapons and gloves drain life: a part of the damage heals you.
     whirlwinds.
 
 
-(6.25) Cloaking and invisibility
+(6.26) Cloaking and invisibility
 -------------------------------------------------------------------------------
 
 These are two different things.
@@ -3663,7 +3680,7 @@ It does not work with heavy armour, a shield, a big weapon or a disguise. Your
 party still sees you.
 
 
-(6.26) Phasing
+(6.27) Phasing
 -------------------------------------------------------------------------------
 
 A few weapons and one legendary item let you walk through walls for a while,
@@ -3675,7 +3692,7 @@ and one suit of armour always does. You see "You fade into a phase field!".
   * In vaults where jumping does not work, phasing stops. You can end up stuck.
 
 
-(6.27) Heroism, fury and rage
+(6.28) Heroism, fury and rage
 -------------------------------------------------------------------------------
 
 Many stims, items and techniques give one of these three. They last a short
@@ -3868,20 +3885,20 @@ Charisma helps, and so does a storekeeper who likes your species.
     Twice as fast. A second one does not help.
 
 - Reflects shots
-    See 6.21.
+    See 6.22.
 
 - Extra attacks
     More blows. It works only with real training in Unarmed Combat or with a
     weapon.
 
 - Critical hits
-    See 6.19.
+    See 6.20.
 
 - Very sharp
     Cuts deep now and then.
 
 - Drains life
-    See 6.24.
+    See 6.25.
 
 - Strange effects
     Half of the hits do something: mostly draining life or confusing, rarely an
@@ -4840,13 +4857,13 @@ CUFFS, PENDANTS AND IMPROVED ITEMS
                                      while.
   Cuff of Random Transit    once     Takes you far away and explodes.
   Frostwoven                50-170   Protects you for a while from frost.
-  Pendant of Rage           150-250  Makes you furious, see 6.27.
+  Pendant of Rage           150-250  Makes you furious, see 6.28.
   Pendant of Serpents       40-100   Sprays venom (100 to 300 damage).
   Pendant of the Twin Suns  100-200  Puts enemies to sleep.
-  Phasing                   25-100   You are phased for a while, see 6.26.
+  Phasing                   25-100   You are phased for a while, see 6.27.
   Scorching                 50-170   Protects you for a while from fire.
   Sparkling                 50-170   Protects you for a while from lightning.
-  of Fury                   50-150   Makes you furious, see 6.27.
+  of Fury                   50-150   Makes you furious, see 6.28.
   of Jumping                4-16     Takes you a few steps away.
   of Lordly Resistance      50-170   Protects you for a while from fire, cold,
                                      lightning, acid and poison.

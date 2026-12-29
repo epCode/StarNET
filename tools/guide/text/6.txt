@@ -109,7 +109,7 @@ These help you, from the most to the least:
   though some enemies can still block or reflect it. With less training it does less.
 * Dexterity, your class and your species.
 * An enemy who sleeps: you aim twice as well. But a bolt that misses him or bounces off him
-  wakes him up.
+  wakes him up, and so may the noise of your shots, see [[Noise of blasters]].
 
 These are against you:
 
@@ -142,6 +142,18 @@ level. Most other classes hit a little less. 'Equipment' is the blaster, the pac
 gear together.
 
 {{accuracy}}
+
+## Noise of blasters
+
+Blasters are loud. Each shot can wake up enemies who sleep near you: with a pistol those
+who are up to 5 squares away from you, with a rifle 7, with a heavy blaster or the rocket
+launcher 9. Next to you everybody wakes up. The further away they are, the more likely they
+sleep on. If there is a wall in between, they only hear half as far.
+
+What counts is the distance to you, not to your target. So from far away you can still shoot
+somebody in his sleep. The bolt is faster than the noise, so the first shot hits a sleeping
+enemy even up close. Whoever was put to sleep, for example by a stun pack, does not hear
+anything. Lightsabers, blades and throwing discs wake up nobody but the one they hit.
 
 ## Fire until it drops
 

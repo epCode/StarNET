@@ -2142,6 +2142,7 @@ struct monster_type {
 
 	s16b energy;			/* Monster "energy" */
 	byte no_move;			/* special effect GF_STOP */
+	bool knocked_out;		/* StarNET: Somebody put it to sleep, so noise doesn't wake it up */
 
 	byte monfear;			/* Monster is afraid */
 	byte monfear_gone;		/* Monster is no longer afraid because it has no other options or is temporarily immune */

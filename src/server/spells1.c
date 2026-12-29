@@ -9438,7 +9438,10 @@ static bool project_m(int Ind, int who, int y_origin, int x_origin, int r, struc
 				else if (dam) message_pain(Ind, c_ptr->m_idx, dam);
 			}
 			/* Hack -- handle sleep */
-			if (do_sleep) m_ptr->csleep = do_sleep;
+			if (do_sleep) {
+				m_ptr->csleep = do_sleep;
+				m_ptr->knocked_out = TRUE;
+			}
 		}
 	}
 	/* If the player did it, give him experience, check fear */
@@ -9466,6 +9469,7 @@ static bool project_m(int Ind, int who, int y_origin, int x_origin, int r, struc
 				/* don't show a note later that the monster fell asleep, if it's already sleeping.. */
 				if (m_ptr->csleep && quiet_dam) note = NULL;
 				m_ptr->csleep = do_sleep;
+				m_ptr->knocked_out = TRUE;
 			}
 
 			/* Suppress wrong 'dies' message */

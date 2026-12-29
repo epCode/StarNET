@@ -5018,6 +5018,7 @@ static void display_gun_kind(object_type *o_ptr, FILE *fff) {
 		fprintf(fff, "\377sIt has a scope: strong against enemies who are asleep or far away,\n\377sweak against those next to you.\n");
 		break;
 	}
+	fprintf(fff, "\377sEnemies who sleep can hear it from %d squares away.\n", blaster_noise(sval));
 }
 static void display_shooter_handling(int Ind, object_type *o_ptr, FILE *fff, int Ind_target) {
 	player_type *p_ptr = Ind_target ? Players[Ind_target] : Players[Ind], p_backup;

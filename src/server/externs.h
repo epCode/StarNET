@@ -161,6 +161,7 @@ extern int blaster_hit_chance(player_type *p_ptr, object_type *g_ptr, object_typ
 extern int blaster_range(player_type *p_ptr, object_type *g_ptr);
 extern int blaster_typical_ac(int lev);
 extern int gun_class(int sval);
+extern int blaster_noise(int sval);
 extern int pack_capacity(object_type *o_ptr);
 extern int pack_charges(object_type *o_ptr);
 extern int gun_drain(object_type *g_ptr, object_type *o_ptr);

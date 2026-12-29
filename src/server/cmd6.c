@@ -2814,7 +2814,10 @@ bool read_scroll(int Ind, int tval, int sval, object_type *o_ptr, int item, bool
 				if (inarea(&m_ptr->wpos, &p_ptr->wpos) &&
 				    !((r_ptr->flags1 & RF1_UNIQUE) ||
 				    (r_ptr->flags3 & RF3_NO_SLEEP)))
+				{
 					m_ptr->csleep = 1000;
+					m_ptr->knocked_out = TRUE;
+				}
 			}
 			break;
 

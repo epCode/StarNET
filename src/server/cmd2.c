@@ -6803,6 +6803,38 @@ static void bolt_wakes_monster(int Ind, int m_idx) {
 	/* The health bar shows who sleeps */
 	update_health(m_idx);
 }
+/* How far away can a sleeping enemy hear this blaster? */
+int blaster_noise(int sval) {
+	if (gun_class(sval) == GUN_HEAVY) return(BLASTER_NOISE_HEAVY);
+	return(gun_skill(sval) == SKILL_PISTOL ? BLASTER_NOISE_PISTOL : BLASTER_NOISE_RIFLE);
+}
+/* Shooting is loud. Whoever sleeps next to you wakes up for sure, and with every square
+   it gets less likely. Whoever was put to sleep doesn't hear a thing. */
+static void blaster_wakes_monsters(int Ind, int sval) {
+	player_type *p_ptr = Players[Ind];
+	struct worldpos *wpos = &p_ptr->wpos;
+	cave_type **zcave = getcave(wpos);
+	int y, x, dis, m_idx, range = blaster_noise(sval);
+	bool heard = FALSE;
+
+	if (!zcave) return;
+	for (y = p_ptr->py - range; y <= p_ptr->py + range; y++)
+		for (x = p_ptr->px - range; x <= p_ptr->px + range; x++) {
+			if (!in_bounds_array(y, x)) continue;
+			if ((m_idx = zcave[y][x].m_idx) <= 0) continue;
+			if (!m_list[m_idx].csleep || m_list[m_idx].knocked_out) continue;
+
+			dis = distance(p_ptr->py, p_ptr->px, y, x);
+			if (dis > range) continue;
+			/* Walls swallow a lot */
+			if (!projectable(wpos, p_ptr->py, p_ptr->px, y, x, MAX_RANGE)) dis *= 2;
+			if (dis > range || !magik((100 * (range + 1 - dis)) / range)) continue;
+
+			if (!p_ptr->mon_vis[m_idx]) heard = TRUE;
+			bolt_wakes_monster(Ind, m_idx);
+		}
+	if (heard) msg_print(Ind, "You hear something stir nearby.");
+}
 /* How far a blaster shoots */
 int blaster_range(player_type *p_ptr, object_type *g_ptr) {
 	gun_type *gun = get_gun(g_ptr);
@@ -8215,6 +8247,7 @@ void do_cmd_fire(int Ind, int dir) {
 							if (m_ptr->stunned > 100 && !(r_ptr->flags3 & RF3_NO_SLEEP) && !m_ptr->csleep) {
 								msg_format(Ind, "\377y%^s passes out!", m_name);
 								m_ptr->csleep = 100;
+								m_ptr->knocked_out = TRUE;
 								m_ptr->stunned = 0;
 							}
 						}
@@ -8590,6 +8623,9 @@ void do_cmd_fire(int Ind, int dir) {
 	}
 
 	suppress_message = FALSE;
+
+	/* The bolt was faster than the noise, so the target could still be asleep when it hit */
+	if (!boomerang) blaster_wakes_monsters(Ind, get_gun(j_ptr)->sval);
 
 #if 1 //what was the point of this hack again?..
 	/* hack for auto-retaliator hack in dungeon.c fire_till_kill-related call of do_cmd_fire() */
