@@ -208,6 +208,10 @@ static bool temple_build(struct worldpos *wpos, const temple_map *m, int by, int
 	}
 	l_ptr->flags2 |= LF2_VAULT;
 	l_ptr->temple |= m->sith ? 2 : 1;
+	l_ptr->temple_x1 = x0;
+	l_ptr->temple_x2 = x0 + wid - 1;
+	l_ptr->temple_y1 = y0;
+	l_ptr->temple_y2 = y0 + m->hgt - 1;
 	return(TRUE);
 }
 

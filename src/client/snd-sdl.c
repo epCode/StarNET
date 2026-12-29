@@ -1251,7 +1251,6 @@ static bool sound_sdl_init(bool no_cache) {
 	cur_line = 0;
 	while (my_fgets(fff, buffer0, sizeof(buffer0)) == 0) {
 		char *cfg_name;
-		cptr lua_name;
 		char *song_list;
 		char *search;
 		char *cur_token;
@@ -1353,12 +1352,9 @@ static bool sound_sdl_init(bool no_cache) {
 		cfg_name = buffer;
 
 		/* Make sure this is a valid event name */
-		for (event = MUSIC_MAX - 1; event >= 0; event--) {
-			sprintf(out_val, "return get_music_name(%d)", event);
-			lua_name = string_exec_lua(0, out_val);
-			if (!strlen(lua_name)) continue;
-			if (strcmp(cfg_name, lua_name) == 0) break;
-		}
+		/* StarNET: This also knows what TomeNET calls it */
+		event = exec_lua(0, format("return get_music_index(\"%s\")", cfg_name));
+		if (event >= MUSIC_MAX) event = -1;
 		if (event < 0) {
 			fprintf(stderr, "Music event '%s' not in audio.lua\n", cfg_name);
 			continue;
@@ -1519,18 +1515,13 @@ static bool sound_sdl_init(bool no_cache) {
 	/* Solve all stored references now */
 	for (i = 0; i < references; i++) {
 		int num, event, event_ref, j;
-		cptr lua_name;
 		bool initial;
 		char cur_token[40];
 
 		strcpy(cur_token, referenced_event[i]);
 		/* Make sure this is a valid event name */
-		for (event = MUSIC_MAX - 1; event >= 0; event--) {
-			sprintf(out_val, "return get_music_name(%d)", event);
-			lua_name = string_exec_lua(0, out_val);
-			if (!strlen(lua_name)) continue;
-			if (strcmp(cur_token, lua_name) == 0) break;
-		}
+		event = exec_lua(0, format("return get_music_index(\"%s\")", cur_token));
+		if (event >= MUSIC_MAX) event = -1;
 		if (event < 0) {
 			fprintf(stderr, "Referenced music event '%s' not in audio.lua\n", cur_token);
 			continue;
@@ -2818,9 +2809,7 @@ static bool play_music(int event) {
 			if (prefix(mc, "wilderness_")
  #ifdef TOWN_TAVERN_MUSIC_RESUME_TOO
 			    || (c_cfg.tavern_town_resume && (
-			    prefix(mc, "town_") || prefix(mc, "tavern_") ||
-			    prefix(mc, "Bree") || prefix(mc, "Gondolin") || prefix(mc, "MinasAnor") || prefix(mc, "Lothlorien") || prefix(mc, "Khazaddum") ||
-			    prefix(mc, "Menegroth") || prefix(mc, "Nargothrond")))
+			    prefix(mc, "town_") || prefix(mc, "cantina_")))
  #endif
 			    ) {
 				songs[music_cur].bak_song = music_cur_song;
@@ -3155,9 +3144,7 @@ static void fadein_next_music(void) {
 		} else if (prev_wilderness && (prefix(mn, "wilderness_")
   #ifdef TOWN_TAVERN_MUSIC_RESUME_TOO
 		    || (c_cfg.tavern_town_resume && (
-		    prefix(mn, "town_") || prefix(mn, "tavern_") ||
-		    prefix(mn, "Bree") || prefix(mn, "Gondolin") || prefix(mn, "MinasAnor") || prefix(mn, "Lothlorien") || prefix(mn, "Khazaddum") ||
-		    prefix(mn, "Menegroth") || prefix(mn, "Nargothrond")))
+		    prefix(mn, "town_") || prefix(mn, "cantina_")))
   #endif
 		    )) {
 			music_next_song = songs[music_next].bak_song;
@@ -3202,9 +3189,7 @@ static void fadein_next_music(void) {
 		if (prefix(mn, "wilderness_")
   #ifdef TOWN_TAVERN_MUSIC_RESUME_TOO
 		    || (c_cfg.tavern_town_resume && (
-		    prefix(mn, "town_") || prefix(mn, "tavern_") ||
-		    prefix(mn, "Bree") || prefix(mn, "Gondolin") || prefix(mn, "MinasAnor") || prefix(mn, "Lothlorien") || prefix(mn, "Khazaddum") ||
-		    prefix(mn, "Menegroth") || prefix(mn, "Nargothrond")))
+		    prefix(mn, "town_") || prefix(mn, "cantina_")))
   #endif
 		    ) {
 			music_cur_song = songs[music_cur].bak_song;

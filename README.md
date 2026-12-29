@@ -77,6 +77,19 @@ They come from the same packs as TomeNET's:
 
 `CTRL+U` opens the volume settings.
 
+Every town, landscape and dungeon can have music of its own, and so can most bosses.
+`tools/music/tracks.tsv` lists all tracks. To use your own music:
+
+- Put OGG files into a folder in `lib/xtra/music`.
+- Write into `lib/xtra/music/assignments.tsv` which file belongs to which track, one per
+  line: the track, a tab, the file.
+- Run `python3 tools/music/place.py`. It needs `ffmpeg`. It makes copies that are all
+  equally loud, writes `music.cfg`, and makes `lib/xtra/music/listen.html`, where you can
+  listen to every track.
+
+If a place has no music for the night, the piece of the day goes on. Music packs for
+TomeNET still work: the old names stand for the places that replaced them.
+
 ## Play with friends
 
 One person runs `./play.sh server`. The others run `./play.sh ADDRESS`, for

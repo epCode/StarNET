@@ -12791,102 +12791,15 @@ void process_monsters(void) {
 			   These are those (lesser) boss monsters that will only cause a
 			   special music when we're actively engaging them. - C. Blue */
 			if (new_los && p_ptr->music_monster != -2 && p_ptr->mon_vis[i]) { // && !m_ptr->csleep
-				if (r_ptr->flags7 & RF7_NAZGUL) {
-					//Nazgul; doesn't override Sauron or Halloween (The Great Pumpkin)
-					if (p_ptr->music_monster != 43 && p_ptr->music_monster != 55) {
-						int bm = 42;
-
-						switch (m_ptr->r_idx) { /* Sort Nazgul themes by Nazgul level, so we can implement precedence by level */
-						case RI_UVATHA: bm = 230; break;
-						case RI_ADUNAPHEL: bm = 231; break;
-						case RI_AKHORAHIL: bm = 232; break;
-						case RI_REN: bm = 233; break;
-						case RI_JI: bm = 234; break;
-						case RI_DWAR: bm = 235; break;
-						case RI_HOARMURATH: bm = 236; break;
-						case RI_KHAMUL: bm = 237; break;
-						case RI_WITCHKING: bm = 238; break;
-						}
-						if (bm == 42) Send_music(pl, (p_ptr->music_monster = 42), -1, -1); //paranoia: unknown Nazgul
-						/* Avoid oscillation if multiple Nazgul are attacking us: Play only the highest one's theme */
-						else if ((p_ptr->music_monster < 230 || p_ptr->music_monster > 238 || /* probably superfluous, as Nazgul cannot override other monster-specific music anyway */
-						    p_ptr->music_monster < bm) && p_ptr->music_monster != 42) /* Stronger Nazgul overrides weaker Nazgul; paranoia-value 42 aka 'unknown Nazgul' overrides the others */
-							Send_music(pl, (p_ptr->music_monster = bm), 42, -1);
-					}
-				} else if (r_ptr->flags1 & RF1_UNIQUE) {
-					if (m_ptr->r_idx == RI_SAURON) {
-						//Sauron; overrides all others
- #ifdef GLOBAL_DUNGEON_KNOWLEDGE
-						/* we now 'learned' who is the boss of this dungeon */
-						if (!is_admin(p_ptr)) {
-							if (p_ptr->wpos.wz > 0) wild_info[p_ptr->wpos.wy][p_ptr->wpos.wx].tower->known |= 0x8;
-							else wild_info[p_ptr->wpos.wy][p_ptr->wpos.wx].dungeon->known |= 0x8;
-						}
- #endif
-						Send_music(pl, (p_ptr->music_monster = 43), -1, -1);
-					}
-					//Dungeon boss or special unique? (can't override Sauron, Nazgul or Halloween)
-					else if (p_ptr->music_monster != 43 && p_ptr->music_monster != 42 && p_ptr->music_monster != 55) {
-						//Dungeon boss?
-						if (r_ptr->flags8 & RF8_FINAL_GUARDIAN) {
-							int bm = 41; //default generic 'boss_dungeon' theme
-
- #ifdef GLOBAL_DUNGEON_KNOWLEDGE
-							/* we now 'learned' who is the boss of this dungeon */
-							if (!is_admin(p_ptr)) {
-								if (p_ptr->wpos.wz > 0) wild_info[p_ptr->wpos.wy][p_ptr->wpos.wx].tower->known |= 0x8;
-								else wild_info[p_ptr->wpos.wy][p_ptr->wpos.wx].dungeon->known |= 0x8;
-							}
- #endif
-							switch (m_ptr->r_idx) {
-							case RI_WIGHT_KING: bm = 182; break;
-							case RI_FEAGWATH: bm = 183; break;
-							case RI_AZOG: bm = 184; break;
-							case RI_WHITE_BALROG: bm = 185; break;
-							case RI_ULFANG: bm = 186; break;
-							case RI_SANDWORM_QUEEN: bm = 187; break;
-							case RI_OLD_MAN_WILLOW: bm = 188; break;
-							case RI_GOLGARACH: bm = 189; break;
-							case RI_BALROG_OF_MORIA: bm = 190; break;
-							case RI_SHELOB: bm = 191; break;
-							case RI_WATCHER_IN_THE_WATER: bm = 192; break;
-							case RI_SAENATHRA: bm = 193; break;
-							case RI_DOL_GULDUR: bm = 194; break;
-							case RI_AR_PHARAZON: bm = 195; break;
-							case RI_SMAUG: bm = 196; break;
-							case RI_KING_IN_YELLOW: bm = 197; break;
-							case RI_TRON: bm = 198; break;
-							case RI_MINOTAUR_OTL: bm = 199; break;
-							case RI_LIVING_LIGHTNING: bm = 200; break;
-							}
-							Send_music(pl, (p_ptr->music_monster = bm), 41, -1);
-						//Special Unique (non-respawning)? Can't override dungeon boss..
-						} else if (r_ptr->level >= 98
-						    && p_ptr->music_monster != 41 && (p_ptr->music_monster < 182 || p_ptr->music_monster > 200)) {
-							int bm = 40; //default generic 'boss_specialunique' theme
-
-							switch (m_ptr->r_idx) { /* Sort Super-unique themes by monster level, so we can implement precedence by level */
-							case RI_MICHAEL: bm = 201; break;
-							case RI_TIK_SRVZLLAT: bm = 202; break;
-							case RI_BAHAMUT: bm = 203; break;
-							case RI_HELLRAISER: bm = 204; break;
-							case RI_DOR: bm = 205; break;
-							}
-							if (bm == 40) Send_music(pl, (p_ptr->music_monster = 40), -1, -1); //paranoia: unknown super-unique
-							/* Avoid oscillation if multiple super-uniques are attacking us: Play only the highest one's theme */
-							else if ((p_ptr->music_monster < 201 || p_ptr->music_monster > 205 || /* either no super-unique theme so far (maybe this cannot happen anyway, as Morgoth et al override super-uniques) */
-							    p_ptr->music_monster < bm) && p_ptr->music_monster != 40) /* Stronger super-unique overrides weaker super-unique; paranoia-value 40 aka 'unknown SU' overrides the others */
-								Send_music(pl, (p_ptr->music_monster = bm), 40, -1);
-						}
-					}
-				} else if (m_ptr->r_idx == RI_PUMPKIN && p_ptr->music_monster != 43) {
-					//The Great Pumpkin; overrides Nazgul, Dungeon Bosses and even Special Uniques ^^
-					Send_music(pl, (p_ptr->music_monster = 55), -1, -1);
-				} else if ((m_ptr->r_idx == RI_SANTA1 || m_ptr->r_idx == RI_SANTA2)
-				    && (p_ptr->music_monster != 43)) {
-					//Santa Claus
-					Send_music(pl, (p_ptr->music_monster = 67), -1, -1);
+#ifdef GLOBAL_DUNGEON_KNOWLEDGE
+				/* we now 'learned' who is the boss of this dungeon */
+				if ((r_ptr->flags1 & RF1_UNIQUE) && (m_ptr->r_idx == RI_SAURON || (r_ptr->flags8 & RF8_FINAL_GUARDIAN)) && !is_admin(p_ptr)) {
+					if (p_ptr->wpos.wz > 0) wild_info[p_ptr->wpos.wy][p_ptr->wpos.wx].tower->known |= 0x8;
+					else if (p_ptr->wpos.wz < 0) wild_info[p_ptr->wpos.wy][p_ptr->wpos.wx].dungeon->known |= 0x8;
 				}
+#endif
+				/* StarNET: see music.c */
+				music_fight(pl, i);
 			}
 
 			/* Morgoth: Battleshout when spotting a player for the first time */

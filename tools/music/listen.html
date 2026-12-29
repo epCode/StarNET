@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StarNET soundtrack</title>
+<meta name="claude:search" content="A music player for the soundtrack of StarNET, a Star Wars themed roguelike. It lists every place, boss and special moment of the game with the piece of music that plays there. You open the folder with the music from your own computer, press play, and mark pieces that do not fit. Sand yellow and plum, with two suns that cross the sky while a track plays.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Saira+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3c97a,#25101f);--ink:light-dark(#2b130f,#f7dcae);--soft:light-dark(#6a3a1c,#d3a37c);--field:light-dark(#f9dda3,#37192f);--line:light-dark(#d9a24f,#54294a);--hot:light-dark(#b5290c,#ff8455);--plum:#34132c;--sand:#fbe3b4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;padding-bottom:104px}
+h1,h2,.now b{font-family:"Saira Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:8px;min-height:44px;padding:0 14px;background:var(--field)}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:relative;height:clamp(230px,38vh,330px);overflow:hidden;background:linear-gradient(var(--s1),var(--s2));color:#fff}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.sky .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:18px}
+.sky h1{position:absolute;top:18px;font-size:22px;color:#fff}
+.now b{display:block;font-size:clamp(32px,6vw,50px);color:#fff}
+.now span{display:block;color:#fff;font-size:17px;max-width:62ch}
+</style>
+<header class="sky" id="sky">
+  <svg id="scene" preserveAspectRatio="none" viewBox="0 0 1000 300" aria-hidden="true"></svg>
+  <div class="wrap"><h1>StarNET soundtrack</h1><div class="now" aria-live="polite"><b id="nTrack">Press play on any track</b><span id="nWhen">Every place in the game and the music that plays there.</span></div></div>
+</header>
+
+<style>
+.open{background:var(--plum);color:var(--sand);padding:18px 0}
+.open p{margin:0 0 12px;max-width:66ch}
+.open label{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:8px;background:var(--sand);color:var(--plum);font-weight:700;cursor:pointer;position:relative}
+.open input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.open code{font-size:15px;background:#ffffff22;padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.drop{outline:4px dashed var(--hot);outline-offset:-8px}
+</style>
+<section class="open" id="open">
+  <div class="wrap">
+    <p>The music stays on your computer. Open the folder with the finished tracks, or drop it here: <code>Starnet/lib/xtra/music/starnet</code></p>
+    <label>Open music folder<input type="file" id="pick" webkitdirectory multiple></label>
+    <p id="msg" role="status" style="margin:12px 0 0"></p>
+  </div>
+</section>
+
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;border-bottom:2px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar input{flex:1 1 160px;min-height:44px;border:2px solid var(--line);border-radius:8px;background:var(--field);padding:0 12px;font-size:16px}
+h2{font-size:26px;margin:30px 0 8px}h2 small{font:400 16px "Atkinson Hyperlegible",Verdana,sans-serif;color:var(--soft);margin-inline-start:8px}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+li.on{background:var(--field);box-shadow:-18px 0 0 var(--field),18px 0 0 var(--field)}
+li b{display:block;font-size:18px;line-height:1.25}
+li span{color:var(--soft);font-size:15px;display:block;overflow-wrap:anywhere}
+li .go{width:48px;min-height:48px;border-radius:50%;background:var(--ink);color:var(--bg);padding:0;display:grid;place-items:center}
+li .go svg,.play svg{width:20px;height:20px;fill:currentColor}
+li time{font-variant-numeric:tabular-nums;color:var(--soft);font-size:15px}
+li .no{background:none;border:2px solid var(--line);font-size:15px}
+li .no[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#25101f);font-weight:700}
+li.none{grid-template-columns:minmax(0,1fr)}li.none b{font-weight:400}
+@media(max-width:560px){li{grid-template-columns:52px minmax(0,1fr) auto}li time{display:none}li.none{grid-template-columns:minmax(0,1fr)}li .no{padding:0 10px}}
+</style>
+<nav class="bar"><div class="wrap" id="tabs">
+  <input id="q" type="search" placeholder="Find a track or a piece" aria-label="Find a track or a piece">
+</div></nav>
+<main class="wrap" id="list"></main>
+
+<style>
+.foot{position:fixed;inset:auto 0 0 0;z-index:3;background:var(--plum);color:var(--sand);padding:10px 0}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.foot button{background:#ffffff1f;color:var(--sand);min-width:46px;padding:0 12px}
+.foot .play{background:var(--sand);color:var(--plum);width:56px;border-radius:28px;display:grid;place-items:center}
+.foot input[type=range]{accent-color:#ff8455;height:32px;flex:1 1 180px}
+.foot #vol{flex:0 1 110px}.foot output{font-variant-numeric:tabular-nums;font-size:15px}
+.foot button[aria-pressed=true]{background:#ff8455;color:var(--plum);font-weight:700}
+@media(max-width:560px){.foot #vol,.foot #volL,.foot #loop{display:none}body{padding-bottom:150px}}
+</style>
+<footer class="foot"><div class="wrap">
+  <button id="prev" aria-label="Previous track">&#9664;&#9664;</button>
+  <button id="play" class="play" aria-label="Play"></button>
+  <button id="next" aria-label="Next track">&#9654;&#9654;</button>
+  <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the track">
+  <output id="time">0:00</output>
+  <button id="loop" aria-pressed="false">Loop</button>
+  <label id="volL" for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="70">
+  <button id="copy" hidden></button>
+</div></footer>
+<audio id="a" preload="auto"></audio>
+
+<script>
+{
+const T=/*TRACKS*/[];
+const $=i=>document.getElementById(i),a=$('a'),local=location.protocol==='file:';
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('starnet-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('starnet-'+k,JSON.stringify(v))}catch{}}};
+const I={play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z"/></svg>',pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>'};
+const base=f=>f.split('/').pop(),mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const files=new Map(),bad=new Set(store.get('bad',[]));
+let tab=store.get('tab','Places'),cur=null,url=null;
+const nice=t=>t.title&&!/exclusive|main title/i.test(t.title)?t.title:base(t.file).replace(/\.ogg$/,'');
+const have=T.filter(t=>t.file);
+
+/* The list */
+const tabs=[...new Set(T.map(t=>t.tab))].concat('Missing');
+if(!tabs.includes(tab))tab='Places';
+for(const n of [...tabs].reverse()){const b=document.createElement('button');b.textContent=n+' '+(n==='Missing'?T.length-have.length:have.filter(t=>t.tab===n).length);b.dataset.tab=n;b.onclick=()=>{tab=n;store.set('tab',n);draw()};$('tabs').prepend(b)}
+function shown(){const q=$('q').value.trim().toLowerCase();
+  return T.filter(t=>q?(t.track+' '+t.area+' '+t.when+' '+t.file+' '+t.title).toLowerCase().includes(q):tab==='Missing'?!t.file:t.tab===tab&&t.file)}
+function row(t){const li=document.createElement('li');li.dataset.t=t.track;
+  const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=t.track;
+  if(!t.file){li.className='none';s.textContent=t.when+'. No music yet.';d.append(b,s);li.append(d);return li}
+  s.textContent=t.when+' · '+nice(t)+(t.by?' · placed by you':'');d.append(b,s);
+  const g=document.createElement('button');g.className='go';g.onclick=()=>cur===t?toggle():start(t);
+  const m=document.createElement('time');m.textContent=mmss(t.secs);
+  const n=document.createElement('button');n.className='no';n.textContent="Doesn't fit";n.onclick=()=>{bad.has(t.track)?bad.delete(t.track):bad.add(t.track);store.set('bad',[...bad]);mark()};
+  li.append(g,d,m,n);return li}
+function draw(){const L=$('list');L.textContent='';const S=shown();
+  for(const area of new Set(S.map(t=>t.tab+'|'+t.area))){const R=S.filter(t=>t.tab+'|'+t.area===area),h=document.createElement('h2'),k=document.createElement('small'),u=document.createElement('ul');
+    h.textContent=area.split('|')[1];k.textContent=R.length+(R.length===1?' track':' tracks');h.append(k);u.append(...R.map(row));L.append(h,u)}
+  if(!S.length){const p=document.createElement('p');p.textContent='Nothing found.';L.append(p)}
+  mark()}
+function mark(){for(const b of $('tabs').querySelectorAll('button'))b.setAttribute('aria-pressed',!$('q').value.trim()&&b.dataset.tab===tab);
+  for(const li of document.querySelectorAll('li[data-t]')){const on=cur&&li.dataset.t===cur.track,g=li.querySelector('.go'),n=li.querySelector('.no');li.classList.toggle('on',!!on);
+    if(g){const p=on&&!a.paused;g.innerHTML=p?I.pause:I.play;g.setAttribute('aria-label',(p?'Pause ':'Play ')+li.dataset.t)}
+    if(n)n.setAttribute('aria-pressed',bad.has(li.dataset.t))}
+  $('play').innerHTML=a.paused?I.play:I.pause;$('play').setAttribute('aria-label',a.paused?'Play':'Pause');
+  $('copy').hidden=!bad.size;$('copy').textContent='Copy the '+bad.size+" that don't fit"}
+
+/* The sky over the place: the suns cross it while the track plays */
+const Q={Tatooine:['#e8743b','#f6c76d','#8a3b1f'],Endor:['#4f9fb5','#cfe6b8','#23492b'],Kashyyyk:['#3f8f86','#e2d58e','#2c3d1c'],Mustafar:['#4a0f12','#e2491a','#1c0a0c'],Coruscant:['#6b5b95','#f0a58f','#2a2140'],Space:['#07060f','#1d1b3a','#0c0b18']};
+function world(t){const s=t?t.area+' '+t.when:'';for(const k of Object.keys(Q))if(s.includes(k))return k;return 'Tatooine'}
+function scene(t){const w=world(t),night=t&&/ Night|Shadowlands|Dark/.test(t.track),[s1,s2,g]=Q[w];
+  $('sky').style.setProperty('--s1',night?'#130c26':s1);$('sky').style.setProperty('--s2',night?'#4a2f56':s2);
+  let h='',r=7,n=()=>(r=(r*137+43)%1009)/1009;
+  if(night||w==='Space')for(let i=0;i<70;i++)h+=`<circle cx="${n()*1000|0}" cy="${n()*220|0}" r="${(n()*1.3+.5).toFixed(1)}" fill="#fff"/>`;
+  h+=w==='Space'?'<ellipse id="sun1" data-r="46" fill="#9a9aa6"/><ellipse id="sun2" data-r="13" fill="#5d5d6a"/>':`<ellipse id="sun1" data-r="30" fill="${night?'#e9e3f2':'#fff3c9'}"/><ellipse id="sun2" data-r="19" fill="${night?'#b9a9cf':'#ffb25c'}"/>`;
+  let p='M0 300V230';
+  if(w==='Coruscant')for(let x=0;x<1000;){const b=18+n()*44,y=215-n()*110;p+=`L${x|0} ${y|0}L${x+b|0} ${y|0}`;x+=b}
+  else if(w==='Endor'||w==='Kashyyyk')for(let x=0;x<1000;x+=30)p+=`L${x+15} ${(w==='Endor'?200:150)-n()*50|0}L${x+30} 245`;
+  else if(w==='Mustafar')for(let x=0;x<1000;x+=70)p+=`L${x+30+n()*20|0} ${130+n()*70|0}L${x+70} ${215+n()*25|0}`;
+  else p+=w==='Space'?'L0 300':'C180 150 330 260 520 214S820 170 1000 236';
+  h+=`<path d="${p}L1000 300Z" fill="${g}"/><path d="M0 300V262C250 214 420 288 640 252S900 236 1000 266V300Z" fill="${night?'#0d0818':'#00000055'}"/>`;
+  $('scene').innerHTML=h;suns()}
+function suns(){const k=a.duration?a.currentTime/a.duration:.62;for(const [id,o] of [['sun1',0],['sun2',.055]]){const e=$(id);if(!e)continue;const x=Math.min(1,Math.max(0,k*.9+.05+o)),B=$('scene'),R=+e.dataset.r;e.setAttribute('rx',R*1000/(B.clientWidth||1000));e.setAttribute('ry',R*300/(B.clientHeight||300));e.setAttribute('cx',x*1000);e.setAttribute('cy',150-Math.sin(x*Math.PI)*95+(o?22:0))}}
+
+/* Playing */
+function src(t){if(files.has(t.track))return URL.createObjectURL(files.get(t.track));if(local)return 'starnet/'+encodeURIComponent(t.track)+'.ogg';return null}
+function start(t){const u=src(t);
+  if(!u){$('open').hidden=false;$('msg').textContent=files.size?'This folder has no file for '+t.track+'.':'Open the music folder first, then press play again.';$('open').scrollIntoView({block:'center'});return}
+  if(url)URL.revokeObjectURL(url);url=u.startsWith('blob:')?u:null;cur=t;a.src=u;a.play().catch(()=>{$('nWhen').textContent='This file does not play.'});
+  $('nTrack').textContent=t.track;$('nWhen').textContent=t.when+'. '+nice(t);scene(t);mark()}
+function toggle(){if(!cur){const f=shown().find(t=>t.file);if(f)start(f);return}a.paused?a.play():a.pause()}
+function step(d){const S=shown().filter(t=>t.file);if(!S.length)return;const i=S.indexOf(cur);start(S[i<0?0:(i+d+S.length)%S.length])}
+$('play').onclick=toggle;$('prev').onclick=()=>a.currentTime>4?a.currentTime=0:step(-1);$('next').onclick=()=>step(1);
+$('loop').onclick=e=>{a.loop=!a.loop;e.currentTarget.setAttribute('aria-pressed',a.loop)};
+$('vol').value=store.get('vol',70);const vol=()=>{a.volume=($('vol').value/100)**2;store.set('vol',+$('vol').value)};$('vol').oninput=vol;vol();
+let drag=false;$('seek').oninput=()=>{drag=true;if(a.duration)$('time').textContent=mmss($('seek').value/1000*a.duration)};$('seek').onchange=()=>{if(a.duration)a.currentTime=$('seek').value/1000*a.duration;drag=false};
+a.ontimeupdate=()=>{if(!drag&&a.duration){$('seek').value=a.currentTime/a.duration*1000;$('time').textContent=mmss(a.currentTime)+' / '+mmss(a.duration)}suns()};
+a.onplay=a.onpause=mark;a.onended=()=>step(1);$('q').oninput=draw;
+addEventListener('keydown',e=>{if(/INPUT|BUTTON/.test(e.target.tagName))return;if(e.code==='Space'){e.preventDefault();toggle()}if(e.code==='ArrowRight')step(1);if(e.code==='ArrowLeft')step(-1)});
+$('copy').onclick=async()=>{const s="These tracks don't fit:\n"+T.filter(t=>bad.has(t.track)).map(t=>`- ${t.track}: ${base(t.file)}`).join('\n');
+  try{await navigator.clipboard.writeText(s);$('copy').textContent='Copied'}catch{const x=document.createElement('textarea');x.value=s;document.body.append(x);x.select();document.execCommand('copy');x.remove();$('copy').textContent='Copied'}};
+
+/* Files: by the name of the track, or of the piece as it was before */
+function take(list){let n=0;for(const f of list){const t=have.find(t=>f.name===t.track+'.ogg')||have.find(t=>f.name===base(t.file)&&!files.has(t.track));if(t){files.set(t.track,f);n++}}
+  $('msg').textContent=n?files.size+' of '+have.length+' tracks are ready. Press play.':'None of the tracks are in this folder. Look for the folder "starnet" inside lib/xtra/music.';
+  if(files.size>=have.length)setTimeout(()=>{$('open').hidden=true},2500);return n}
+$('pick').onchange=e=>{take(e.target.files);keep.hidden=!files.size};
+async function walk(en,out){if(en.isFile)out.push(await new Promise((y,n)=>en.file(y,n)));else if(en.isDirectory){const r=en.createReader();for(;;){const c=await new Promise((y,n)=>r.readEntries(y,n));if(!c.length)break;for(const x of c)await walk(x,out)}}}
+addEventListener('dragover',e=>{e.preventDefault();$('open').classList.add('drop')});addEventListener('dragleave',()=>$('open').classList.remove('drop'));
+addEventListener('drop',async e=>{e.preventDefault();$('open').classList.remove('drop');const E=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean),out=[];for(const x of E)await walk(x,out);take(out);keep.hidden=!files.size});
+
+/* If you want, this browser keeps the files, so you open the folder only once */
+const db=()=>new Promise((y,n)=>{const r=indexedDB.open('starnet-music',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
+const keep=document.createElement('button');keep.hidden=true;keep.id='keep';keep.style.marginInlineStart='10px';keep.style.color='var(--plum)';keep.style.background='#ff8455';keep.textContent='Keep them in this browser (500 MB)';$('pick').parentElement.after(keep);
+keep.onclick=async()=>{keep.disabled=true;let n=0;$('open').hidden=false;try{const d=await db();for(const [k,f] of files){await new Promise((y,x)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(f,k);t.oncomplete=y;t.onerror=t.onabort=()=>x(t.error)});$('msg').textContent='Keeping '+(++n)+' of '+files.size}
+  $('msg').textContent='Done. Next time the music is here already.'}catch{$('msg').textContent='This browser has no room for that. Open the folder again next time.'}keep.hidden=true};
+if(local)$('open').hidden=true;
+else db().then(d=>{const s=d.transaction('f').objectStore('f'),r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(c){if(have.some(t=>t.track===c.key))files.set(c.key,c.value);c.continue()}else if(files.size>=have.length)$('open').hidden=true;else if(files.size)$('msg').textContent=files.size+' of '+have.length+' tracks are ready.'}}).catch(()=>{});
+
+scene(null);draw();addEventListener('resize',suns);
+}
+</script>
+</body>
+</html>

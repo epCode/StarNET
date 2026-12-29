@@ -1704,7 +1704,7 @@ void handle_music(int Ind) {
 		//Zu-Aon
 		//hack: init music as 'higher priority than boss-specific':
 		p_ptr->music_monster = -2;
-		Send_music(Ind, 45, 14, 14);
+		Send_music(Ind, 45, 22, 14);
 		return;
 	} else if ((i != -1) &&
 	    /* Assuming that only Morgoth's floor has LF1_NO_GHOST, so we don't confuse it with Zu-Aon's floor: */
@@ -1713,7 +1713,7 @@ void handle_music(int Ind) {
 		//hack: init music as 'higher priority than boss-specific':
 		p_ptr->music_monster = -2;
 		if (p_ptr->total_winner && (l_ptr->flags2 & LF2_DEAD_BOSS)) Send_music(Ind, 88, 44, 44);
-		else Send_music(Ind, 44, 14, 14);
+		else Send_music(Ind, 44, 19, 14);
 		return;
 	}
 
@@ -1762,15 +1762,21 @@ void handle_music(int Ind) {
 		return;
 	}
 
+	/* StarNET: A fight goes on, wherever you run */
+	if (music_fighting(Ind)) return;
+
 	/* No-tele grid: Re-use 'terrifying' bgm for this */
 	if (p_ptr->music_monster != -5 && //hack: jails are also no-tele
 	    zcave && (zcave[p_ptr->py][p_ptr->px].info & CAVE_STCK)) {
 #if 0 /* hack: init music as 'higher priority than boss-specific': */
 		p_ptr->music_monster = -2;
 #endif
-		Send_music(Ind, 46, 14, 14); //No-Tele vault
+		Send_music(Ind, 251, 46, -1); //No-Tele vault
 		return;
 	}
+
+	/* StarNET: The old temples */
+	if (music_temple(Ind)) return;
 
 	/* Ghost-specific music if available client-side --
 	   note that this follows-up with a client-side hack necessary to ensure that ghost music
@@ -1802,14 +1808,19 @@ void handle_music(int Ind) {
 		case STORE_BLACK:
 		case STORE_BLACKX:
 		case STORE_BLACK_DUN: //dungeon town black market
-			Send_music(Ind, 94, 93, 93);
+			Send_music(Ind, 94, -1, -1);
 			return;
 		case STORE_BLACKS: //dungeon store
-			Send_music(Ind, 94, 95, 95);
+			Send_music(Ind, 94, -1, -1);
 			return;
 		//casino music! Could contain a lot of pseudo ambient sfx too ;)
 		case STORE_CASINO:
-			Send_music(Ind, 96, 93, 93);
+			Send_music(Ind, 96, -1, -1);
+			return;
+		}
+		/* StarNET: Bars and clinics */
+		if ((a = music_store(p_ptr->store_num)) != -1) {
+			Send_music(Ind, a, -1, -1);
 			return;
 		}
 		/* Hack: Shops that don't offer the option to buy (store action '2') anything, aka 'service shops' */
@@ -1826,7 +1837,7 @@ void handle_music(int Ind) {
 	if (p_ptr->wpos.wz == 0) {
 		/* Jail hack */
 		if (p_ptr->music_monster == -5) {
-			Send_music(Ind, 87, 13, 13);
+			Send_music(Ind, 87, -1, -1);
 			return;
 		}
 
@@ -1838,6 +1849,7 @@ void handle_music(int Ind) {
 			int tmus_reserve = 0, tmus_inverse_reserve = 0; //bandaid replacement town day+night music (and 0 is generic game music as first fallback)
 			bool seasonal_music = FALSE; //instead of town music we use special seasonal music
 			int tmus_season = -1;
+			bool planet;
 
 			i = wild_info[p_ptr->wpos.wy][p_ptr->wpos.wx].town_idx;
 
@@ -1898,6 +1910,11 @@ void handle_music(int Ind) {
 				default: tmus = tmus_reserve; tmus_inverse = tmus_inverse_reserve; //paranoia
 				}
 				break;
+			}
+			/* StarNET: The towns of the other worlds */
+			if ((planet = (music_planet_town(town[i].type) != -1))) {
+				tmus = tmus_reserve = music_planet_town(town[i].type);
+				tmus_inverse = tmus_inverse_reserve = tmus + 1;
 			}
 			if (night_surface) { //nightly music: The 'inverse' becomes the default and vice versa
 				int x;
@@ -1974,7 +1991,8 @@ void handle_music(int Ind) {
 				   If we have seasonal music, this way the tavern makes a difference.
 				   If we don't have seasonal music.. we cannot use it anyway =p
 				   (...and fall back to the normal town music 'reserve', depending on day/night). */
-				Send_music(Ind, tmus_inverse, seasonal_music ? tmus : tmus_reserve, tmus_reserve);
+				/* StarNET: Without a piece for the night, the one of the day goes on inside, too (and the other way round) */
+				Send_music(Ind, tmus_inverse, tmus_inverse ^ 1, tmus_reserve);
 				return;
 			}
 
@@ -1982,20 +2000,23 @@ void handle_music(int Ind) {
 			   we only switch to town music when we enter the town.
 			   If we're coming from the town, however, we keep the
 			   music while being in its surrounding area of houses. */
-			if (istown(&p_ptr->wpos) || p_ptr->music_current == tmus
+			if (istown(&p_ptr->wpos) || (!planet && (p_ptr->music_current == tmus
 			    /* don't switch from town area music to wild music on day/night change: */
-			    || p_ptr->music_current == tmus_inverse) {
+			    || p_ptr->music_current == tmus_inverse))) {
 				/* If the seasonal music is split up even further into day/night, use the day-time-independant season-music as first fallback, towns normal nightly music as 2nd fallback */
 				if (tmus_season != -1) Send_music(Ind, tmus_season, tmus, tmus_reserve);
 				else
 				/* Season-specific town music; with season-indenpendant town music as reserve.
 				   (And both are day/night-specific, so at least basic (season-independant)
 				    day AND night music must be present for eachs town type, or there will be silence at some point.) */
-				Send_music(Ind, tmus, tmus_reserve, tmus_reserve);
+				Send_music(Ind, tmus, tmus_reserve, tmus_inverse_reserve);
 				return;
 			}
 			/* Fall through to wilderness music */
 		}
+
+		/* StarNET: The other worlds */
+		if (music_planet_wild(Ind)) return;
 
 		/* Play wilderness music */
 		if (night_surface) {
@@ -2123,6 +2144,10 @@ void handle_music(int Ind) {
 		}
 
 		//we could just look through audio.lua, by querying get_music_name() I guess..
+		if (music_planet_dungeon(i) != -1) {
+			Send_music(Ind, music_planet_dungeon(i), 11, 11);
+			return;
+		}
 		switch (i) {
 		default:
 		case 0:

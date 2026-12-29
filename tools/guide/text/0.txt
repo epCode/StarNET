@@ -525,6 +525,11 @@ view_animated_light, recall_flicker, flash_player, flash_insane.
 * Sounds: = and then n is a list of all sounds, = and then N of all music. t switches one off,
   + and - change its volume, and that is remembered. = and then X chooses between several
   sound packs: folders in lib/xtra whose names begin with 'sound' or 'music'.
+* Music: every town, landscape and dungeon has a piece of its own, and so do the old
+  temples, vaults and many bosses. In a fight the most important enemy whom you see
+  decides what plays. When he is dead, the music of the place comes back. If an ordinary
+  enemy with a name is out of sight for ten seconds, it comes back, too. README.md says how
+  to use your own music.
 * What fits which font is in lib/user/font-custom-<font>.prf. If you want other
   pictures for something, change it there.
 

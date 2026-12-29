@@ -3003,6 +3003,17 @@ extern void process_saber(int Ind);
 /* temples.c */
 extern void temple_place(struct worldpos *wpos, int rows, int cols);
 extern void temple_enter(int Ind);
+
+/* music.c */
+extern void music_fight(int Ind, int m_idx);
+extern bool music_fighting(int Ind);
+extern void music_fight_won(int Ind, int m_idx);
+extern bool music_temple(int Ind);
+extern void music_turn(int Ind);
+extern int music_planet_town(int town_type);
+extern int music_planet_dungeon(int type);
+extern bool music_planet_wild(int Ind);
+extern int music_store(int store);
 extern void vault_secret_door(struct worldpos *wpos, int y, int x);
 
 /* force.c */

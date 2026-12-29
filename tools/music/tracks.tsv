@@ -1,0 +1,245 @@
+# All music of StarNET: the name in music.cfg, the track, where, when. See place.py.
+## Places
+town_Anchorhead_day	Anchorhead Day	Tatooine towns	Starting town, by day
+town_Anchorhead_night	Anchorhead Night	Tatooine towns	Starting town, at night
+cantina_Anchorhead_day	Anchorhead Cantina	Tatooine towns	Inside the cantina
+town_ToscheStation_day	Tosche Station Day	Tatooine towns	Town, by day
+town_ToscheStation_night	Tosche Station Night	Tatooine towns	Town, at night
+cantina_ToscheStation_day	Tosche Station Cantina	Tatooine towns	Inside the cantina
+town_MosEisley_day	Mos Eisley Day	Tatooine towns	Town, by day
+town_MosEisley_night	Mos Eisley Night	Tatooine towns	Town, at night
+cantina_MosEisley_day	Mos Eisley Cantina	Tatooine towns	Inside the cantina
+town_JawaCamp_day	Jawa Camp Day	Tatooine towns	Town, by day
+town_JawaCamp_night	Jawa Camp Night	Tatooine towns	Town, at night
+cantina_JawaCamp_day	Jawa Camp Cantina	Tatooine towns	Inside the cantina
+town_MosEspa_day	Mos Espa Day	Tatooine towns	Town, by day
+town_MosEspa_night	Mos Espa Night	Tatooine towns	Town, at night
+cantina_MosEspa_day	Mos Espa Cantina	Tatooine towns	Inside the cantina
+wilderness_OpenDesert_day	Open Desert Day	Tatooine wilderness	Plain sand
+wilderness_OpenDesert_night	Open Desert Night	Tatooine wilderness	Plain sand
+wilderness_RockyScrubland_day	Rocky Scrubland Day	Tatooine wilderness	Rocks and dried-out shrubs
+wilderness_RockyScrubland_night	Rocky Scrubland Night	Tatooine wilderness	Rocks and dried-out shrubs
+wilderness_DuneSea_day	Dune Sea Day	Tatooine wilderness	Deep desert
+wilderness_DuneSea_night	Dune Sea Night	Tatooine wilderness	Deep desert
+wilderness_SaltFlats_day	Salt Flats Day	Tatooine wilderness	Empty flats
+wilderness_SaltFlats_night	Salt Flats Night	Tatooine wilderness	Empty flats
+wilderness_Mountains_day	Mountains Day	Tatooine wilderness	Cliffs and mesas
+wilderness_Mountains_night	Mountains Night	Tatooine wilderness	Cliffs and mesas
+dungeon_MoistureFarmCellars	Moisture Farm Cellars	Tatooine dungeons	Easy, levels 1 to 12
+dungeon_WompRatDens	Womp Rat Dens	Tatooine dungeons	Easy, levels 5 to 15
+dungeon_MosEisleySewers	Mos Eisley Sewers	Tatooine dungeons	Easy, levels 8 to 20
+dungeon_WreckedSandcrawler	Wrecked Sandcrawler	Tatooine dungeons	Easy, levels 10 to 20
+dungeon_JundlandCaves	Jundland Caves	Tatooine dungeons	Easy, levels 12 to 30
+dungeon_FortTusken	Fort Tusken	Tatooine dungeons	Medium, levels 15 to 28
+dungeon_SlotCanyons	Slot Canyons	Tatooine dungeons	Medium, levels 20 to 35
+dungeon_SmugglersTunnels	Smugglers' Tunnels	Tatooine dungeons	Medium, levels 22 to 36
+dungeon_PodraceArenaTunnels	Podrace Arena Tunnels	Tatooine dungeons	Medium, levels 25 to 38
+dungeon_OldMines	Old Mines	Tatooine dungeons	Medium, levels 30 to 50
+dungeon_BuriedShipwreck	Buried Shipwreck	Tatooine dungeons	Medium, levels 32 to 48
+dungeon_UndergroundLake	Underground Lake	Tatooine dungeons	Medium, levels 32 to 44
+dungeon_SpiceDen	Spice Den	Tatooine dungeons	Hard, levels 38 to 52
+dungeon_GladiatorPits	Gladiator Pits	Tatooine dungeons	Hard, levels 40 to 55
+dungeon_ImperialGarrison	Imperial Garrison	Tatooine dungeons	Hard, levels 45 to 66
+dungeon_TuskenStronghold	Tusken Stronghold	Tatooine dungeons	Hard, levels 50 to 62
+dungeon_KraytDragonLair	Krayt Dragon Lair	Tatooine dungeons	Hard, levels 52 to 66
+dungeon_InsideTheSarlacc	Inside the Sarlacc	Tatooine dungeons	Hard, levels 55 to 72
+dungeon_JabbasPalace	Jabba's Palace	Tatooine dungeons	The final dungeon, levels 40 to 100
+town_DungeonTown	Dungeon Town	Inside any dungeon	The small towns on the way down
+floor_Terrifying	Terrifying Floor	Inside any dungeon	A floor with something far too strong on it
+temple_Jedi	Jedi Temple	Inside any dungeon	Inside an old Jedi temple on a dungeon floor
+temple_Sith	Sith Temple	Inside any dungeon	Inside an old Sith temple on a dungeon floor
+place_LockedVault	Locked Vault	Inside any dungeon	A vault you cannot jump out of
+place_QuietOasis	Quiet Oasis	Hidden places	Where a character retires for good
+dungeon_TheDarkHole	The Dark Hole	Hidden places	Hidden dungeon, one floor
+place_SecretParty	Secret Party	Hidden places	Easter egg behind a fake wall
+place_Jail	Jail	Hidden places	The cell for swearing in the chat
+dungeon_JailEscapeTunnel	Jail Escape Tunnel	Hidden places	The way out below some cells
+town_RebelLandingCamp_day	Rebel Landing Camp Day	Endor	Town, by day
+town_RebelLandingCamp_night	Rebel Landing Camp Night	Endor	Town, at night
+town_BrightTreeVillage_day	Bright Tree Village Day	Endor	Ewok town, by day
+town_BrightTreeVillage_night	Bright Tree Village Night	Endor	Ewok town, at night
+dungeon_GoraxCave	Gorax Cave	Endor	Dungeon, levels 90 to 93
+dungeon_ScoutTrooperOutpost	Scout Trooper Outpost	Endor	Dungeon, levels 92 to 95
+dungeon_ATSTYard	AT-ST Yard	Endor	Dungeon, levels 95 to 98
+dungeon_ShieldGeneratorBunker	Shield Generator Bunker	Endor	Dungeon, levels 100 to 104
+wilderness_Endor_day	Endor Wilderness Day	Endor	Everywhere outside, by day
+wilderness_Endor_night	Endor Wilderness Night	Endor	Everywhere outside, at night
+town_Kachirho_day	Kachirho Day	Kashyyyk	Wookiee town, by day
+town_Kachirho_night	Kachirho Night	Kashyyyk	Wookiee town, at night
+town_TrandoshanOutpost_day	Trandoshan Outpost Day	Kashyyyk	Town, by day
+town_TrandoshanOutpost_night	Trandoshan Outpost Night	Kashyyyk	Town, at night
+dungeon_TheShadowlands	The Shadowlands	Kashyyyk	Dungeon, levels 95 to 99
+dungeon_TheOriginTree	The Origin Tree	Kashyyyk	Dungeon, levels 100 to 103
+dungeon_ImperialRefinery	Imperial Refinery	Kashyyyk	Dungeon, levels 104 to 107
+dungeon_TrandoshanLodge	Trandoshan Lodge	Kashyyyk	Dungeon, levels 107 to 110
+wilderness_Kashyyyk_day	Kashyyyk Wilderness Day	Kashyyyk	Everywhere outside, by day
+wilderness_Kashyyyk_night	Kashyyyk Wilderness Night	Kashyyyk	Everywhere outside, at night
+wilderness_Shadowlands	Shadowlands Forest	Kashyyyk	The part of the forest that is always dark
+town_Fralideja_day	Fralideja	Mustafar	Town, never dark
+town_MensixMiningFacility_day	Mensix Mining Facility	Mustafar	Town, never dark
+dungeon_TheLavaMines	The Lava Mines	Mustafar	Dungeon, levels 105 to 108
+dungeon_BlackSunFortress	Black Sun Fortress	Mustafar	Dungeon, levels 109 to 112
+dungeon_CorvaxFortress	Corvax Fortress	Mustafar	Dungeon, levels 112 to 115
+dungeon_FortressVader	Fortress Vader	Mustafar	Dungeon, levels 114 to 118
+wilderness_Mustafar_day	Mustafar Wilderness	Mustafar	Everywhere outside, never dark
+town_CoruscantSpaceport_day	Coruscant Spaceport Day	Coruscant districts	By day
+town_CoruscantSpaceport_night	Coruscant Spaceport Night	Coruscant districts	At night
+town_CoCoTown_day	CoCo Town Day	Coruscant districts	By day
+town_CoCoTown_night	CoCo Town Night	Coruscant districts	At night
+town_UscruDistrict_day	Uscru District Day	Coruscant districts	By day
+town_UscruDistrict_night	Uscru District Night	Coruscant districts	At night
+town_SenateDistrict_day	Senate District Day	Coruscant districts	By day
+town_SenateDistrict_night	Senate District Night	Coruscant districts	At night
+town_FinancialDistrict_day	Financial District Day	Coruscant districts	By day
+town_FinancialDistrict_night	Financial District Night	Coruscant districts	At night
+town_TheWorks_day	The Works Day	Coruscant districts	By day
+town_TheWorks_night	The Works Night	Coruscant districts	At night
+town_Level1313_day	Level 1313 Day	Coruscant districts	By day
+town_Level1313_night	Level 1313 Night	Coruscant districts	At night
+town_MonumentPlaza_day	Monument Plaza Day	Coruscant districts	By day
+town_MonumentPlaza_night	Monument Plaza Night	Coruscant districts	At night
+town_JediTemplePrecinct_day	Jedi Temple Precinct Day	Coruscant districts	By day
+town_JediTemplePrecinct_night	Jedi Temple Precinct Night	Coruscant districts	At night
+wilderness_ResidentialTowers_day	Residential Towers Day	Coruscant streets	Good part of the city
+wilderness_ResidentialTowers_night	Residential Towers Night	Coruscant streets	Good part of the city
+wilderness_SkyscrapersOfTheRich_day	Skyscrapers of the Rich Day	Coruscant streets	Good part of the city
+wilderness_SkyscrapersOfTheRich_night	Skyscrapers of the Rich Night	Coruscant streets	Good part of the city
+wilderness_Factories_day	Factories Day	Coruscant streets	Bad part of the city
+wilderness_Factories_night	Factories Night	Coruscant streets	Bad part of the city
+wilderness_Slums_day	Slums Day	Coruscant streets	Bad part of the city
+wilderness_Slums_night	Slums Night	Coruscant streets	Bad part of the city
+wilderness_ParksAndPlazas_day	Parks and Plazas Day	Coruscant streets	Good part of the city
+wilderness_ParksAndPlazas_night	Parks and Plazas Night	Coruscant streets	Good part of the city
+wilderness_LandingFields_day	Landing Fields Day	Coruscant streets	Mixed part of the city
+wilderness_LandingFields_night	Landing Fields Night	Coruscant streets	Mixed part of the city
+wilderness_EntertainmentQuarters_day	Entertainment Quarters Day	Coruscant streets	Mixed part of the city
+wilderness_EntertainmentQuarters_night	Entertainment Quarters Night	Coruscant streets	Mixed part of the city
+dungeon_TheWorksFactories	The Works Factories	Coruscant dungeons	Levels 92 to 95
+dungeon_Level1313Depths	Level 1313 Depths	Coruscant dungeons	Levels 97 to 100
+dungeon_TheGalacticMuseum	The Galactic Museum	Coruscant dungeons	Levels 99 to 102
+dungeon_CentralDetentionCenter	Central Detention Center	Coruscant dungeons	Levels 103 to 106
+dungeon_TheImperialAcademy	The Imperial Academy	Coruscant dungeons	Levels 105 to 108
+dungeon_ISBHeadquarters	ISB Headquarters	Coruscant dungeons	Levels 107 to 110
+dungeon_JediTempleRuins	Jedi Temple Ruins	Coruscant dungeons	Levels 110 to 113
+dungeon_TheGrandAdmiralsCommand	The Grand Admiral's Command	Coruscant dungeons	Levels 114 to 118
+dungeon_TheUndercity	The Undercity	Coruscant dungeons	Levels 116 to 120
+dungeon_TheImperialPalace	The Imperial Palace	Coruscant dungeons	Levels 120 to 126
+dungeon_ThePit	The Pit	Coruscant dungeons	The fight club below Level 1313
+dungeon_TheDeathStar	The Death Star	Space	The hardest dungeon, levels 166 to 180
+## Bosses
+fight_JabbaTheHutt	Jabba the Hutt Fight	Jabba's Palace	Level 100, the final boss
+fight_BobaFett	Boba Fett Fight	Jabba's Palace	Level 99
+fight_Lieutenant	Lieutenant Fight	Jabba's Palace	All eight lieutenants, until one has a track of his own
+fight_BibFortuna	Bib Fortuna Fight	Jabba's Palace	Level 80
+fight_Rancor	Rancor Fight	Jabba's Palace	Level 72
+fight_Bossk	Bossk Fight	Jabba's Palace	Level 64
+fight_Dengar	Dengar Fight	Jabba's Palace	Level 56
+fight_IG88	IG-88 Fight	Jabba's Palace	Level 48
+fight_Greedo	Greedo Fight	Jabba's Palace	Level 45
+fight_Zuckuss	Zuckuss Fight	Jabba's Palace	Level 43
+fight_SalaciousCrumb	Salacious Crumb Fight	Jabba's Palace	Level 40
+fight_GeneralGrievous	General Grievous Fight	Met by chance	Level 72, in Jabba's Palace
+fight_CountDooku	Count Dooku Fight	Met by chance	Level 75
+fight_DarthMaul	Darth Maul Fight	Met by chance	Level 78
+fight_MaceWindu	Mace Windu Fight	Met by chance	Level 98
+fight_MasterTrial	Master Trial Duel	Met by chance	The one fight that makes a Jedi or Sith a Master
+fight_SlugQueen	Slug Queen Fight	Tatooine dungeons	Moisture Farm Cellars
+fight_WompRatKing	Womp Rat King Fight	Tatooine dungeons	Womp Rat Dens
+fight_BotchedExperiment	Botched Experiment Fight	Tatooine dungeons	Mos Eisley Sewers
+fight_Vorta	Vorta Fight	Tatooine dungeons	Wrecked Sandcrawler
+fight_Saen	Saen Fight	Tatooine dungeons	Jundland Caves
+fight_AYark	A'Yark Fight	Tatooine dungeons	Fort Tusken
+fight_Thorwing	Thorwing Fight	Tatooine dungeons	Slot Canyons
+fight_UlgoTheBlack	Ulgo the Black Fight	Tatooine dungeons	Smugglers' Tunnels
+fight_Sebulba	Sebulba Fight	Tatooine dungeons	Podrace Arena Tunnels
+fight_WalkerOfTheOldMines	Walker of the Old Mines Fight	Tatooine dungeons	Old Mines
+fight_CommanderInYellow	Commander in Yellow Fight	Tatooine dungeons	Buried Shipwreck
+fight_Dianoga	Dianoga Fight	Tatooine dungeons	Underground Lake
+fight_ArPhaz	Ar-Phaz Fight	Tatooine dungeons	Spice Den
+fight_Baff	Baff Fight	Tatooine dungeons	Gladiator Pits
+fight_MoffJerjer	Moff Jerjer Fight	Tatooine dungeons	Imperial Garrison
+fight_Tron	T'ron Fight	Tatooine dungeons	Tusken Stronghold
+fight_GoldenKrayt	Golden Krayt Fight	Tatooine dungeons	Krayt Dragon Lair
+fight_HeartOfTheSarlacc	Heart of the Sarlacc Fight	Tatooine dungeons	Inside the Sarlacc
+fight_Gorax	Gorax Fight	Endor	Gorax Cave
+fight_ColonelDyer	Colonel Dyer Fight	Endor	Scout Trooper Outpost
+fight_Tempest1	Tempest 1 Fight	Endor	AT-ST Yard
+fight_CommanderIgar	Commander Igar Fight	Endor	Shield Generator Bunker
+fight_WebweaverQueen	Webweaver Queen Fight	Kashyyyk	The Shadowlands
+fight_NinthSister	Ninth Sister Fight	Kashyyyk	The Origin Tree
+fight_GrandMoffTolruck	Grand Moff Tolruck Fight	Kashyyyk	Imperial Refinery
+fight_Garnac	Garnac Fight	Kashyyyk	Trandoshan Lodge
+fight_GreatLavaEel	Great Lava Eel Fight	Mustafar	The Lava Mines
+fight_ZitonMoj	Ziton Moj Fight	Mustafar	Black Sun Fortress
+fight_BlackBishop	Black Bishop Fight	Mustafar	Corvax Fortress
+fight_GrandInquisitor	Grand Inquisitor Fight	Mustafar	Fortress Vader, level 116
+fight_DarthMomin	Darth Momin Fight	Mustafar	Fortress Vader, last floor
+fight_RogueForemanDroid	Rogue Foreman Droid Fight	Coruscant	The Works Factories
+fight_LomPyke	Lom Pyke Fight	Coruscant	Level 1313 Depths
+fight_MuseumSecurityDroid	Museum Security Droid Fight	Coruscant	The Galactic Museum
+fight_MoraloEval	Moralo Eval Fight	Coruscant	Central Detention Center
+fight_GeneralVeers	General Veers Fight	Coruscant	The Imperial Academy
+fight_MajorPartagaz	Major Partagaz Fight	Coruscant	ISB Headquarters
+fight_FifthBrother	Fifth Brother Fight	Coruscant	Jedi Temple Ruins
+fight_GrandAdmiralThrawn	Grand Admiral Thrawn Fight	Coruscant	The Grand Admiral's Command
+fight_ClonedZilloBeast	Cloned Zillo Beast Fight	Coruscant	The Undercity
+fight_MasAmedda	Mas Amedda Fight	Coruscant	The Imperial Palace, level 122
+fight_SlyMoore	Sly Moore Fight	Coruscant	The Imperial Palace, level 124
+fight_EmperorPalpatine	Emperor Palpatine Fight	Coruscant	The Imperial Palace, last floor
+fight_DarthVader	Darth Vader Fight	Space	The Death Star, last floor
+fight_DungeonBoss	Dungeon Boss Fight	Shared by a group	Every dungeon boss without a track of his own
+fight_PitChampion	Pit Champion Fight	Shared by a group	All ten champions of the Pit
+fight_WantedCriminal	Wanted Criminal Fight	Shared by a group	All twelve criminals on Coruscant
+fight_NamedEnemy	Named Enemy Fight	Shared by a group	Every other enemy with a name
+## Extras
+title	Title Screen	Start and end	When the game starts
+account	Character Screen	Start and end	Choosing a character after the login
+tomb	Death	Start and end	The tombstone
+tomb_insanity	Death by Insanity	Start and end	The tombstone, if you lost your mind
+MedDrone	Med Drone	Start and end	While you are dead
+victory_Jabba	Jabba Defeated	Victories	You won the game
+victory_BobaFett	Boba Fett Defeated	Victories	After the fight
+victory_DarthVader	Darth Vader Defeated	Victories	After the fight
+victory_Lieutenant	Lieutenant Defeated	Victories	After each of the eight
+victory_AllLieutenants	All Lieutenants Defeated	Victories	After the last of the eight
+victory_DungeonBoss	Dungeon Boss Defeated	Victories	After any dungeon boss
+victory_GreatEnemy	Great Enemy Defeated	Victories	After other bosses from level 98 up, like Mace Windu
+store_Town	Town Shop	Shops	In any normal shop in a town
+store_Service	Service Shop	Shops	In shops that only offer services
+store_BlackMarket	Black Market	Shops	In any black market
+store_Dungeon	Dungeon Shop	Shops	In shops inside dungeons
+store_SabaccDen	Sabacc Den	Shops	Gambling in Mos Eisley
+store_MedClinic	Med Clinic	Shops	In any clinic
+store_OutlanderClub	Outlander Club	Coruscant bars	Uscru District
+store_79sCloneBar	79's Clone Bar	Coruscant bars	Uscru District
+store_SabaccCasino	Sabacc Casino	Coruscant bars	Uscru District
+store_CrimsonDawnLounge	Crimson Dawn Lounge	Coruscant bars	Uscru District
+store_DexsDiner	Dex's Diner	Coruscant bars	CoCo Town
+store_BlackSunDen	Black Sun Den	Coruscant bars	The Works
+store_PykeDen	Pyke Den	Coruscant bars	Level 1313
+cantina_Anchorhead_night	Anchorhead Cantina Night	Cantinas at night	Inside the cantina, at night
+cantina_ToscheStation_night	Tosche Station Cantina Night	Cantinas at night	Inside the cantina, at night
+cantina_MosEisley_night	Mos Eisley Cantina Night	Cantinas at night	Inside the cantina, at night
+cantina_JawaCamp_night	Jawa Camp Cantina Night	Cantinas at night	Inside the cantina, at night
+cantina_MosEspa_night	Mos Espa Cantina Night	Cantinas at night	Inside the cantina, at night
+cantina_DungeonTown	Dungeon Town Cantina	Cantinas at night	The inn of the small towns in dungeons
+wilderness_EndorMeadows	Endor Meadows	Planet landscapes	Instead of Endor Wilderness
+wilderness_EndorStreamsAndLakes	Endor Streams and Lakes	Planet landscapes	Instead of Endor Wilderness
+wilderness_EndorHills	Endor Hills	Planet landscapes	Instead of Endor Wilderness
+wilderness_KashyyykBeachAndSea	Kashyyyk Beach and Sea	Planet landscapes	Instead of Kashyyyk Wilderness
+wilderness_KashyyykMarshes	Kashyyyk Marshes	Planet landscapes	Instead of Kashyyyk Wilderness
+wilderness_MustafarLavaFields	Mustafar Lava Fields	Planet landscapes	Instead of Mustafar Wilderness
+wilderness_MustafarVolcanoes	Mustafar Volcanoes	Planet landscapes	Instead of Mustafar Wilderness
+wilderness_MustafarCanyons	Mustafar Canyons	Planet landscapes	Instead of Mustafar Wilderness
+wilderness_MustafarLavaRivers	Mustafar Lava Rivers	Planet landscapes	Instead of Mustafar Wilderness
+town_Fralideja_night	Fralideja Night	Mustafar at night	The ground glows, so it never looks dark
+town_MensixMiningFacility_night	Mensix Mining Facility Night	Mustafar at night	The ground glows, so it never looks dark
+wilderness_Mustafar_night	Mustafar Wilderness Night	Mustafar at night	The ground glows, so it never looks dark
+event_ArenaTournamentDungeon	Arena Tournament Dungeon	Tournaments	Only if you start a tournament
+event_ArenaTournamentFight	Arena Tournament Fight	Tournaments	Only if you start a tournament
+event_ArenaChallenge	Arena Challenge	Tournaments	Only if you start a tournament
+event_DungeonKeeper	Dungeon Keeper	Tournaments	Only if you start a tournament
+festival_Gourd	Gourd Festival	Festivals	Only if you turn it on, in Anchorhead
+fight_GreatHubbaGourd	Great Hubba Gourd Fight	Festivals	Only during the Gourd Festival
+festival_LifeDay	Life Day	Festivals	Only if you turn it on, in Anchorhead
+festival_NewYearsEve	New Year's Eve	Festivals	Only if you turn it on, in Anchorhead

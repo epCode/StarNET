@@ -5040,6 +5040,9 @@ static bool process_player_end_aux(int Ind) {
 
 	/* StarNET: Did you just walk into an old temple? */
 	if (l_ptr && l_ptr->temple) temple_enter(Ind);
+#ifdef USE_SOUND_2010
+	music_turn(Ind);
+#endif
 
 	/* form-intrinsic AM (DISBELIEVE) must be punished in the same manner or it'd be a too inconsistent advantage */
 	if (p_ptr->body_monster && r_info[p_ptr->body_monster].flags7 & RF7_DISBELIEVE) {
@@ -10127,6 +10130,8 @@ void process_player_change_wpos(int Ind) {
 #ifdef USE_SOUND_2010
 	/* clear boss/floor-specific music */
 	p_ptr->music_monster = -1;
+	p_ptr->music_until = 0;
+	p_ptr->music_temple = 0;
 	handle_ambient_sfx(Ind, &(getcave(&p_ptr->wpos)[p_ptr->py][p_ptr->px]), &p_ptr->wpos, smooth_ambient);
 #endif
 

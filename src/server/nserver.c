@@ -3980,6 +3980,8 @@ static int Handle_login(int ind) {
 	p_ptr->musicalt2_current = -1;
 	p_ptr->sound_ambient = -1; //hack-init: since 0 is used too..
 	p_ptr->music_monster = -1; //hack-init: since 0 is used too.. (boss-specific music)
+	p_ptr->music_until = 0;
+	p_ptr->music_temple = 0;
 
 	/* Keep music quiet for a moment to allow player to hear the introduction speech? */
 	if (greeting && p_ptr->audio_mus > 0 && p_ptr->audio_sfx >= 2) /* speech is event #2 in unmodified sounds.cfg */

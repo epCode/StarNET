@@ -8794,7 +8794,7 @@ extern int PlayerUID;
 #define SFX_BOLT_BOULDER	5
 
 #ifdef USE_SOUND_2010
- #define MUSIC_MAX	350 /*for experimenting purpose - C. Blue*/
+ #define MUSIC_MAX	500 /*for experimenting purpose - C. Blue*/
  #define REFERENCES_MAX	MUSIC_MAX
 
  /* for ovl_sfx_.. client options */

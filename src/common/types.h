@@ -2569,6 +2569,7 @@ struct dun_level {
 	byte refuge_x, refuge_y;
 
 	byte temple;		/* StarNET: 1 = there is a Jedi temple on this floor, 2 = a Sith temple */
+	s16b temple_x1, temple_y1, temple_x2, temple_y2;	/* and where */
 
 	/* for obtaining statistical IDDC information: */
 	int monsters_generated, monsters_spawned, monsters_killed;
@@ -4426,6 +4427,9 @@ struct player_type {
 
 #ifdef USE_SOUND_2010
 	int music_current, musicalt_current, musicalt2_current, music_monster; //background music currently playing for him/her; an overriding monster music
+	int music_rank, music_level;	/* StarNET: how important the fight is whose music plays (music.c) */
+	s32b music_until;		/* when it ends by itself */
+	byte music_temple;		/* you are in a temple: 1 = Jedi, 2 = Sith */
 	char music_vol;
 	int audio_sfx, audio_mus, music_start;
 	int sound_ambient;
