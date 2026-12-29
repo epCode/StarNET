@@ -3248,7 +3248,7 @@ struct saber_flight {
 	s16b y, x;			/* The grid of that */
 	s16b shown_y, shown_x;		/* Where it is shown to the players, 0 = nowhere */
 
-	int hits, hit[SABER_MAX_HITS];	/* Who has been hit */
+	int hits, hit[SABER_MAX_HITS];	/* Who has been hit in this direction */
 };
 
 typedef struct player_type player_type;
@@ -3812,6 +3812,7 @@ struct player_type {
 	s16b mindboost;
 	s16b mindboost_power;
 	s16b kinetic_shield;
+	bool kinetic_saber;	/* It comes from the lightsaber (Djem So) */
 
 #ifdef ENABLE_OCCULT
 	s16b temp_savingthrow;

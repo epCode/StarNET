@@ -5,14 +5,15 @@
  * It leaves the hand towards the target and goes on past it, until it reaches a
  * wall or the end of its range. Then it turns around and comes back in a slight
  * curve, to wherever its owner is by now. It spins all the way and cuts everyone
- * it passes, on the way out or on the way back, but nobody twice.
+ * it passes, once on the way out and once more on the way back.
  *
  * The target takes one and a half normal strikes with this lightsaber, everybody
  * else half of that.
  *
  * It always flies at the same speed, so how long it takes depends on how far it
- * goes. Until the lightsaber is back it can neither be thrown again nor be fought
- * with.
+ * goes. How far it can go depends on the power of the technique, see f_saber.lua.
+ * Until the lightsaber is back it can neither be thrown again nor be fought with, and
+ * its owner cannot block, parry or deflect anything.
  *
  * The item itself never leaves its equipment slot, so nothing can get lost if the
  * player leaves the floor, dies or disconnects meanwhile.
@@ -23,7 +24,7 @@
 #include "angband.h"
 #include <math.h>
 
-/* Speed in grids per second. All the way out and back, 36 grids, takes half a second. */
+/* Speed in grids per second. The longest way out and back, 36 grids, takes half a second. */
 #define SABER_SPEED	72.0
 /* Damage in percent of a normal strike */
 #define SABER_DAM_TARGET	150
@@ -129,7 +130,7 @@ static bool saber_cut(int Ind, int y, int x, bool items) {
 	(void)project(0 - Ind, 0, &wpos, y, x, SABER_HEAT, GF_PLASMA, flg | PROJECT_GRID | (items ? PROJECT_ITEM : 0), attacker);
 	if (Ind > NumPlayers || Players[Ind] != p_ptr) return(FALSE);
 
-	/* Everyone only once, even if they walk along with it */
+	/* Everyone only once in each direction, even if they walk along with it */
 	m_idx = zcave[y][x].m_idx;
 	if (!m_idx || (m_idx < 0 && !check_hostile(Ind, 0 - m_idx))) return(TRUE);
 	for (i = 0; i < s->hits; i++) if (s->hit[i] == m_idx) return(TRUE);
@@ -182,6 +183,7 @@ static void saber_turn(int Ind, cave_type **zcave) {
 
 	s->back = TRUE;
 	s->t = 0.0;
+	s->hits = 0; /* on the way back everyone can be hit once more */
 
 	/* It could not even leave the hand */
 	if (!s->num) {
@@ -349,7 +351,7 @@ void process_saber(int Ind) {
 }
 
 /* Throw the lightsaber. Returns FALSE if that is not possible. */
-bool throw_saber(int Ind, int dir, char *attacker) {
+bool throw_saber(int Ind, int dir, int range, char *attacker) {
 	player_type *p_ptr = Players[Ind];
 	saber_flight *s = &p_ptr->saber;
 	cave_type **zcave;
@@ -366,6 +368,7 @@ bool throw_saber(int Ind, int dir, char *attacker) {
 	else return(FALSE);
 
 	if (!(zcave = getcave(&p_ptr->wpos))) return(FALSE);
+	if (range > MAX_RANGE) range = MAX_RANGE;
 
 	/* Where to? */
 	if (dir == 5) {
@@ -375,6 +378,12 @@ bool throw_saber(int Ind, int dir, char *attacker) {
 		}
 		y2 = p_ptr->target_row;
 		x2 = p_ptr->target_col;
+		if (distance(y1, x1, y2, x2) > range) {
+			msg_print(Ind, "\377yYour target is too far away.");
+			/* Don't try again and again */
+			p_ptr->shooting_till_kill = p_ptr->shooty_till_kill = FALSE;
+			return(FALSE);
+		}
 		/* Whoever can be targetted can be hit, even close around a corner. See project(). */
 		sure = projectable_wall(&p_ptr->wpos, y1, x1, y2, x2, MAX_RANGE);
 	} else {
@@ -399,7 +408,7 @@ bool throw_saber(int Ind, int dir, char *attacker) {
 	x = x1;
 	while (s->num < MAX_RANGE) {
 		mmove2(&y, &x, y1, x1, y2, x2);
-		if (!in_bounds(y, x) || distance(y1, x1, y, x) > MAX_RANGE) break;
+		if (!in_bounds(y, x) || distance(y1, x1, y, x) > range) break;
 
 		if (y == y2 && x == x2) sure = FALSE;
 		wall = !sure && !cave_contact(zcave, y, x);

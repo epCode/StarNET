@@ -759,7 +759,7 @@ bool make_attack_melee(int Ind, int m_idx) {
 			}
 
 			/* kinetic shield: (requires mana to work) */
-			if (p_ptr->kinetic_shield
+			if (kinetic_shield_works(p_ptr)
 #ifdef ENABLE_OCCULT
 			    || p_ptr->spirit_shield
 #endif

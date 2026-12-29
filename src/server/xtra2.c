@@ -3807,6 +3807,9 @@ bool set_kinetic_shield(int Ind, int v) {
 		}
 	}
 
+	/* A new barrier, or none any more. set_saber_guard() says so if it is done with the lightsaber. */
+	if (!v || v > p_ptr->kinetic_shield) p_ptr->kinetic_saber = FALSE;
+
 	/* Use the value */
 	p_ptr->kinetic_shield = v;
 
@@ -3821,6 +3824,19 @@ bool set_kinetic_shield(int Ind, int v) {
 
 	/* Result */
 	return(TRUE);
+}
+
+/* Form V: Djem So. The same as a kinetic shield, but it is the lightsaber that stops the blows. */
+bool set_saber_guard(int Ind, int v) {
+	bool notice = set_kinetic_shield(Ind, v);
+
+	Players[Ind]->kinetic_saber = TRUE;
+	return(notice);
+}
+
+/* Does the kinetic shield stop anything right now? Not if that takes a lightsaber which is still in the air. */
+bool kinetic_shield_works(player_type *p_ptr) {
+	return(p_ptr->kinetic_shield && !(p_ptr->kinetic_saber && p_ptr->saber.slot));
 }
 
 #ifdef ENABLE_OCCULT

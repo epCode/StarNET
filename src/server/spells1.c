@@ -10173,9 +10173,9 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 
 	/* Physical-attack shield spells don't reflect all the time..! */
 #ifdef ENABLE_OCCULT
-	physical_shield = (p_ptr->kinetic_shield ? (rand_int(2) == 0) : FALSE) || (p_ptr->spirit_shield ? magik(p_ptr->spirit_shield_pow) : FALSE);
+	physical_shield = (kinetic_shield_works(p_ptr) ? (rand_int(2) == 0) : FALSE) || (p_ptr->spirit_shield ? magik(p_ptr->spirit_shield_pow) : FALSE);
 #else
-	physical_shield = (p_ptr->kinetic_shield ? (rand_int(2) == 0) : FALSE);
+	physical_shield = (kinetic_shield_works(p_ptr) ? (rand_int(2) == 0) : FALSE);
 #endif
 	/* pre-calc kinetic/spirit shield mana tax before doing the reflection check below */
 	if (physical_shield) {
@@ -10239,7 +10239,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 	    /* kinetic/spirit shield? (same as reflect basically) */
 	    physical_shield
 	    /* reflect? */
-	    || (p_ptr->reflect &&
+	    || (p_ptr->reflect && !p_ptr->saber.slot &&
 	     !rad && who != PROJECTOR_POTION && who != PROJECTOR_TERRAIN &&
 	     (flg & PROJECT_KILL) && !(flg & (PROJECT_NORF | PROJECT_JUMP | PROJECT_STAY)) && // | PROJECT_NODF | PROJECT_NODO
 	     rand_int(20) < ((typ == GF_SHOT || typ == GF_ARROW || typ == GF_BOLT || typ == GF_BOULDER || typ == GF_MISSILE || typ == GF_CODE) ? 15 : 9))

@@ -56,6 +56,14 @@ SFSHIICHO = add_spell {
 	}
 }
 
+-- In grids: 6 as soon as you can learn it, 18 at level 50. Potency helps too. 18 is the limit for everything that flies.
+function get_sthrow_range(Ind)
+	local r = 6 + get_level(Ind, SFTHROW, 14, 0)
+
+	if r > 18 then r = 18 end
+	return r
+end
+
 SFTHROW = add_spell {
 	["name"] = 	"Saber Throw",
 	["name2"] = 	"SThrow",
@@ -69,16 +77,17 @@ SFTHROW = add_spell {
 	["spell"] = 	function(args)
 			if not has_saber(Ind) then return 1 end
 			-- The flight and the damage are in saber.c
-			if throw_saber(Ind, args.dir, " throws a lightsaber for") == FALSE then return 1 end
+			if throw_saber(Ind, args.dir, get_sthrow_range(Ind), " throws a lightsaber for") == FALSE then return 1 end
 	end,
 	["info"] = 	function()
-			return "dam 1.5 strikes"
+			return "1.5 strikes, range "..get_sthrow_range(Ind)
 	end,
 	["desc"] = 	{
 		"Throws your spinning lightsaber past your target, through everyone",
-		"in its way. At a wall or the end of its range it curves back to you.",
-		"Your target takes 1.5 normal strikes, everyone else half of that.",
-		"Until it is back you can't fight with it.",
+		"in its way. At a wall or the end of its range it curves back to you",
+		"and can hit everyone once more. Each time your target takes 1.5",
+		"normal strikes, everyone else half of that. The range grows with",
+		"your level. Until it is back you can't fight, block or deflect.",
 	}
 }
 
@@ -133,7 +142,7 @@ SFDJEMSO = add_spell {
 	["priority"] = 	5,
 	["spell"] = 	function()
 			if not has_saber(Ind) then return 1 end
-			set_kinetic_shield(Ind, 10 + 2 * get_level(Ind, SFDJEMSO, 30) + randint(10))
+			set_saber_guard(Ind, 10 + 2 * get_level(Ind, SFDJEMSO, 30) + randint(10))
 			set_zeal(Ind, 20, 9 + randint(5) + get_level(Ind, SFDJEMSO, 12))
 	end,
 	["info"] = 	function()

@@ -461,7 +461,7 @@ static bool player_handle_missile_trap(int Ind, s16b num, s16b tval, s16b sval, 
 			if (magik(p_ptr->dispersion)) use_stamina(p_ptr, 1);
 			continue;
 		}
-		if ((p_ptr->kinetic_shield
+		if ((kinetic_shield_works(p_ptr)
 #ifdef ENABLE_OCCULT
 		    || p_ptr->spirit_shield
 #endif
@@ -489,7 +489,7 @@ static bool player_handle_missile_trap(int Ind, s16b num, s16b tval, s16b sval, 
 			}
 #endif
 		}
-		if (p_ptr->reflect && magik(60)) {
+		if (p_ptr->reflect && !p_ptr->saber.slot && magik(60)) {
 			msg_print(Ind, "You deflect the attack!");
 			continue;
 		}

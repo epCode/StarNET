@@ -2382,6 +2382,8 @@ extern bool set_stun_raw(int Ind, int v);
 extern bool set_cut(int Ind, int v, int attacker);
 extern bool set_mindboost(int Ind, int p, int v);
 extern bool set_kinetic_shield(int Ind, int v);
+extern bool set_saber_guard(int Ind, int v);
+extern bool kinetic_shield_works(player_type *p_ptr);
 extern bool set_savingthrow(int Ind, int v);
 extern bool set_spirit_shield(int Ind, int power, int v);
 extern bool set_food(int Ind, int v);
@@ -2962,7 +2964,7 @@ extern void planet_place_monster(struct worldpos *wpos, int y, int x);
 extern void planet_add_house(struct worldpos *wpos, int y1, int x1, int y2, int x2, int side);
 
 /* saber.c */
-extern bool throw_saber(int Ind, int dir, char *attacker);
+extern bool throw_saber(int Ind, int dir, int range, char *attacker);
 extern bool saber_in_air(int Ind);
 extern void saber_in_air_msg(int Ind);
 extern bool saber_cannot_hit(int Ind);
