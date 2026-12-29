@@ -849,12 +849,8 @@ void do_trap(int item_kit) {
 	/* Trap kits need a second object */
 	switch (o_ptr->sval) {
 	case SV_TRAPKIT_BOW:
-		item_tester_tval = TV_ARROW;
-		break;
 	case SV_TRAPKIT_XBOW:
-		item_tester_tval = TV_BOLT;
-		break;
-	case SV_TRAPKIT_SLING:
+	case SV_TRAPKIT_SLING: /* power packs */
 		item_tester_tval = TV_SHOT;
 		break;
 	case SV_TRAPKIT_POTION:

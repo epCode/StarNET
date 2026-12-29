@@ -443,7 +443,8 @@ static bool player_handle_missile_trap(int Ind, s16b num, s16b tval, s16b sval, 
 	if (o_ptr->to_h > 0) o_ptr->to_h = -o_ptr->to_h;
 	if (o_ptr->to_d > 0) o_ptr->to_d = -o_ptr->to_d;
 
-	object_desc(Ind, i_name, o_ptr, TRUE, 0);
+	if (is_fired_bolt(tval)) strcpy(i_name, num == 1 ? "a blaster bolt" : format("%d blaster bolts", num));
+	else object_desc(Ind, i_name, o_ptr, TRUE, 0);
 	dd = dd * MISSILE_TRAP_FACTOR / 100;
 
 	if (num == 1)
@@ -4062,13 +4063,9 @@ void do_cmd_set_trap(int Ind, int item_kit, int item_load) {
 	/* Trap kits need a second object */
 	switch (o_ptr->sval) {
 		case SV_TRAPKIT_BOW:
-			if (j_ptr->tval != TV_ARROW) return;
-			break;
 		case SV_TRAPKIT_XBOW:
-			if (j_ptr->tval != TV_BOLT) return;
-			break;
 		case SV_TRAPKIT_SLING:
-			if (j_ptr->tval != TV_SHOT) return;
+			if (j_ptr->tval != TV_SHOT) return;	/* power packs */
 			break;
 		case SV_TRAPKIT_POTION:
 			if (!item_tester_hook_potion(j_ptr)) return;

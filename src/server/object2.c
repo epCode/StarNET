@@ -10424,8 +10424,8 @@ int drop_near(bool handle_d, int Ind, object_type *o_ptr, int chance, struct wor
 		return(-2);
 	}
 
-	/* Handle normal "breakage" */
-	if (!arts && magik(chance)) {
+	/* Handle normal "breakage"; blaster bolts are gone once they have been fired */
+	if (!arts && (magik(chance) || is_fired_bolt(o_ptr->tval))) {
 		/* Failure */
 		return(-1);
 	}
@@ -12972,6 +12972,13 @@ void setup_objects(void) {
 		if (!(q_idx = zcave[o_ptr->iy][o_ptr->ix].o_idx)
 		    || o_list[q_idx].stack_pos < o_ptr->stack_pos)
 			zcave[o_ptr->iy][o_ptr->ix].o_idx = i;
+	}
+
+	/* StarNET: Traps used to leave blaster bolts behind, get rid of those */
+	for (i = 1; i < o_max; i++) {
+		o_ptr = &o_list[i];
+		if (!o_ptr->k_idx || !is_fired_bolt(o_ptr->tval) || o_ptr->held_m_idx || o_ptr->embed) continue;
+		if (getcave(&o_ptr->wpos)) delete_object_idx(i, FALSE);
 	}
 }
 

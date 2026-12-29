@@ -4096,7 +4096,7 @@ I:46:2:0
 W:5:0:15:50
 A:5/2:10/2:50/2
 F:SHOW_MODS
-d:This trap kit uses blaster bolts.
+d:This trap kit uses power packs.
 
 N:550:Bolt Launcher
 G:`:s
@@ -4104,7 +4104,7 @@ I:46:3:0
 W:10:0:20:70
 A:10/2:20/2:50/2
 F:SHOW_MODS
-d:This trap kit uses bolts.
+d:This trap kit uses power packs.
 
 N:551:& Vibro-Halberd~
 G:/:s

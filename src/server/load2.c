@@ -2808,6 +2808,9 @@ static errr rd_inventory(int Ind) {
 			continue;
 		}
 
+		/* StarNET: Traps used to leave blaster bolts behind */
+		if (is_fired_bolt(forge.tval)) continue;
+
 #if 1 /* there's a bug wheren carrier is != id even though the item was transferred normally in cmd1.c, added bug-tracking code there now */
 #ifdef FLUENT_ARTIFACT_RESETS
 		/* hack: If an artifact wasn't successfully erased when it should have been

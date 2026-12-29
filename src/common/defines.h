@@ -4039,6 +4039,8 @@
 
 
 /* some masks (originally just is_armour for XBM control) - C. Blue */
+/* StarNET: a fired blaster bolt. It never lies around and nobody can own it. */
+#define is_fired_bolt(tval)	((tval) == TV_ARROW || (tval) == TV_BOLT)
 #define is_ammo(tval)	(((tval) == TV_SHOT) || ((tval) == TV_ARROW) || ((tval) == TV_BOLT))
 #define is_melee_weapon(tval)	(((tval) == TV_SWORD) || ((tval) == TV_BLUNT) || ((tval) == TV_AXE) || ((tval) == TV_POLEARM))
 #define is_melee_item(tval)	(is_melee_weapon(tval) || ((tval) == TV_MSTAFF))
