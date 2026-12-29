@@ -1100,14 +1100,14 @@ F:BRAND_FIRE | SLAY_ANIMAL | SLAY_DEMON | IM_FIRE | ESP_SPIDER
 F:VORPAL | RES_LITE | LITE3 | REGEN | ESP_DEMON | SHOW_MODS | REGEN_MANA
 D:An electro-whip made to frighten recruits.
 
-N:124:'Longstar'
-I:19:32:5
-W:40:30:110:100000
+N:124:of Cassian Andor
+I:19:65:5
+W:40:30:115:100000
 P:0:0d0:20:25:0
 F:WINNERS_ONLY | DEX | STEALTH | HIDE_TYPE |
 F:RES_DISEN | XTRA_SHOTS | SHOW_MODS | XTRA_MIGHT
 F:FREE_ACT
-D:The finest long blaster ever built.
+D:A pistol that turns into a sniper rifle. A Rebel spy did his hardest work with it.
 
 N:125:of Chewbacca
 I:19:82:2
@@ -1117,12 +1117,12 @@ F:DEX | HIDE_TYPE | ESP_DRAGON | LUCK | KILL_DRAGON |
 F:FREE_ACT | XTRA_MIGHT | SHOW_MODS | XTRA_SHOTS
 D:A bowcaster far too strong for normal arms.
 
-N:126:'Burning Rain'
-I:19:46:6
-W:44:35:240:100000
+N:126:of Captain Phasma
+I:19:29:6
+W:44:35:65:100000
 P:0:0d0:10:14:0
 F:WINNERS_ONLY | SPEED | RES_FIRE | BRAND_FIRE | ACTIVATE | SHOW_MODS
-D:Its bolts glow red.
+D:It has the same chrome shine as her armor.
 
 N:127:of the Grand Master
 I:6:1:12
@@ -1251,9 +1251,9 @@ F:SLAY_DEMON | SLAY_EVIL
 F:SPECIAL_GENE
 D:A pack that nobody has ever emptied.
 
-N:152:of the Last Word
-I:19:69:5
-W:127:255:160:8000000
+N:152:of Bossk
+I:19:64:5
+W:127:255:110:8000000
 P:0:0d0:36:28:0
 F:WINNERS_ONLY | SEE_INVIS | SLOW_DIGEST | FREE_ACT | SPEED | DEX | CON | LEVITATE | LUCK
 F:XTRA_MIGHT | XTRA_SHOTS | IM_ELEC | REFLECT | INVIS | STEALTH |
@@ -1261,7 +1261,7 @@ F:SUST_STR | SUST_INT | SUST_WIS | SUST_DEX | SUST_CON | SUST_CHR |
 F:RES_CHAOS | RES_DISEN | RES_CONF | RES_BLIND | INFRA | ESP_ORC | ESP_TROLL
 F:ESP_EVIL | PRECOGNITION | NO_MAGIC | ULTIMATE | HIDE_TYPE
 F:SPECIAL_GENE
-D:One shot. One silence.
+D:It fires small grenades, too. The Trandoshan who carries it never loses a trail.
 
 N:153:of the Sand Borer
 I:36:4:4
@@ -1416,22 +1416,22 @@ F:RES_LITE | RES_DARK | RES_BLIND | IM_ELEC |
 F:HIDE_TYPE | ACTIVATE | SHOW_MODS
 D:His EE-3. You had better be sure he does not need it any more.
 
-N:172:of the Elder Twin
-I:19:21:2
-W:8:10:80:19000
+N:172:of Luke Skywalker
+I:19:22:2
+W:8:10:60:19000
 P:0:0d0:12:15:0
 F:STR | CON | XTRA_MIGHT | BRAND_FIRE |
 F:RES_FIRE | RES_ELEC | RES_COLD | REGEN
-D:One of two rifles. The twins never missed.
+D:He took it from a stormtrooper to rescue a princess.
 
-N:173:of the Younger Twin
-I:19:26:1
-W:15:10:80:39000
+N:173:of Leia Organa
+I:19:6:1
+W:15:10:20:39000
 P:0:0d0:12:15:0
 F:INT | WIS | DEX | XTRA_SHOTS | XTRA_MIGHT | SPEED | BRAND_ELEC |
 F:RES_FIRE | RES_ELEC | RES_COLD | SLOW_DIGEST | HIDE_TYPE
 F:REGEN_MANA
-D:One of two rifles. The twins never missed.
+D:A small sporting blaster for a princess who does not wait to be rescued.
 
 N:174:of the Long Tunnel
 I:20:7:6
@@ -1607,15 +1607,15 @@ F:SUST_STR | SUST_DEX | SUST_CON |
 F:ANTIMAGIC_50 | ANTIMAGIC_20 | DRAIN_MANA
 D:A vibro-arbir blade that can stop a lightsaber. Two of them make a spear.
 
-N:213:'Doublezee'
-I:19:44:3
-W:40:25:230:50000
+N:213:of Iden Versio
+I:19:48:3
+W:40:25:280:50000
 P:0:0d0:25:15:0
 F:CHR | SEARCH | HIDE_TYPE |
 F:XTRA_SHOTS | SHOW_MODS
 F:RES_ACID | RES_FIRE | RES_COLD | RES_ELEC | RES_SOUND
 F:ESP_ANIMAL | SLAY_ANIMAL
-D:A repeating blaster with two of everything.
+D:The heavy repeater of the commander of Inferno Squad.
 
 N:214:of the Housebreaker
 I:12:2:4
@@ -1745,22 +1745,22 @@ F:WINNERS_ONLY | SHOW_MODS | BLOWS | BRAND_ELEC | DEX | RES_NEXUS |
 F:FREE_ACT | IM_ELEC | MUST2H
 D:A strange axe with a strange hook.
 
-N:230:of the Swoop Gangs
-I:19:49:0
-W:60:40:270:100000
-P:0:4d1:10:22:0
+N:230:of Dengar
+I:19:42:0
+W:60:40:250:100000
+P:0:4d1:10:30:0
 F:WINNERS_ONLY | XTRA_SHOTS | XTRA_MIGHT | BRAND_COLD |
 F:RES_DISEN | REGEN | ESP_UNIQUE | DRAIN_MANA | SLAY_DEMON | SLAY_DRAGON |
 F:HIDE_TYPE | SHOW_MODS
-D:Loud, fast and not legal anywhere.
+D:A heavy blaster, as battered as the bounty hunter who carries it.
 
-N:231:of Domination
-I:19:85:0
-W:90:75:110:200000
+N:231:of Del Meeko
+I:19:66:0
+W:90:75:180:200000
 P:0:0d0:30:30:0
 F:WINNERS_ONLY | HIDE_TYPE | KILL_DRAGON | KILL_DEMON | SLAY_EVIL | KILL_UNDEAD |
 F:FREE_ACT | XTRA_MIGHT | SHOW_MODS | XTRA_SHOTS | RES_DISEN | RES_FEAR
-D:A disruptor rifle. Everyone does what you say.
+D:He aimed it for the Empire, until he saw what the Empire really was.
 
 N:232:'Iron Grip'
 I:31:1:4
@@ -2035,13 +2035,13 @@ P:0:2d6:30:0:0
 F:WINNERS_ONLY | SLAY_ANIMAL | BRAND_ACID
 D:A focusing pack that never runs dry.
 
-N:269:of the Tusken War Band
-I:19:45:3
-W:50:10:260:65000
+N:269:of Canyon Dune Turn
+I:19:60:3
+W:50:10:85:65000
 P:0:4d1:20:24:0
 F:STR | XTRA_MIGHT | XTRA_SHOTS | ESP_GOOD | REGEN
 F:HIDE_TYPE | SHOW_MODS
-D:Captured, painted and very well used.
+D:Tuskens lie in wait there with it and shoot at the podracers.
 
 N:270:of Bloodlust
 I:31:1:4
@@ -2099,13 +2099,13 @@ P:0:2d4:4:17:0
 F:SHOW_MODS | STR | ACTIVATE
 D:It smashes.
 
-N:277:of the Steady Hand
-I:19:16:3
-W:85:70:40:150000
+N:277:of Captain Rex
+I:19:8:3
+W:85:70:30:150000
 P:0:0d0:28:29:0
 F:WINNERS_ONLY | STR | HIDE_TYPE | XTRA_MIGHT | XTRA_SHOTS | SEE_INVIS | RES_FEAR
 F:RES_FIRE | RES_COLD | RES_ELEC | RES_LITE | RES_SOUND
-D:A DT-29 that never wavers.
+D:One of a pair. The clone captain fires both at once.
 
 N:278:'Fist of Chaos'
 I:31:5:-1
