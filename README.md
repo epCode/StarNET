@@ -52,7 +52,7 @@ install any fonts.
 
 ## Sound and music
 
-Blasters, lightsabers, the Force, droids, explosions, doors and gadgets have their
+Blasters, lightsabers, the Force, droids, explosions and gadgets have their
 own sounds. They come with the game, in `lib/xtra/starnet-sounds`:
 
 - Press `=` and then `n` to listen to every sound, turn it off or change its volume.
