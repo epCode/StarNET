@@ -31,7 +31,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 </style>
 <header class="sky" id="sky">
   <svg id="scene" preserveAspectRatio="none" viewBox="0 0 1000 300" aria-hidden="true"></svg>
-  <div class="wrap"><h1>StarNET soundtrack</h1><div class="now" aria-live="polite"><b id="nTrack">Press play on any track</b><span id="nWhen">Every place in the game and the music that plays there.</span></div></div>
+  <div class="wrap"><h1>StarNET soundtrack</h1><div class="now" aria-live="polite"><b id="nTrack">Open the music folder first</b><span id="nWhen">Then every track plays. The page cannot reach the music on your computer by itself.</span></div></div>
 </header>
 
 <style>
@@ -44,9 +44,9 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 </style>
 <section class="open" id="open">
   <div class="wrap">
-    <p>The music stays on your computer. Open the folder with the finished tracks, or drop it here: <code>Starnet/lib/xtra/music/starnet</code></p>
+    <p>Pick this folder, or drop it here: <code>Starnet/lib/xtra/music/starnet</code></p>
     <label>Open music folder<input type="file" id="pick" webkitdirectory multiple></label>
-    <p id="msg" role="status" style="margin:12px 0 0"></p>
+    <p id="msg" role="status" style="margin:12px 0 0">Your browser may ask if you want to upload the files. Say yes. They stay on your computer.</p>
   </div>
 </section>
 
@@ -152,12 +152,14 @@ function scene(t){const w=world(t),night=t&&/ Night|Shadowlands|Dark/.test(t.tra
 function suns(){const k=a.duration?a.currentTime/a.duration:.62;for(const [id,o] of [['sun1',0],['sun2',.055]]){const e=$(id);if(!e)continue;const x=Math.min(1,Math.max(0,k*.9+.05+o)),B=$('scene'),R=+e.dataset.r;e.setAttribute('rx',R*1000/(B.clientWidth||1000));e.setAttribute('ry',R*300/(B.clientHeight||300));e.setAttribute('cx',x*1000);e.setAttribute('cy',150-Math.sin(x*Math.PI)*95+(o?22:0))}}
 
 /* Playing */
+let want=null;
+function play(){a.play().catch(e=>{if(e.name==='AbortError')return;$('nWhen').textContent=e.name==='NotAllowedError'?'Your browser stopped the sound. Press play once more.':'This file does not play. ('+(a.error&&a.error.message||e.message)+')'})}
 function src(t){if(files.has(t.track))return URL.createObjectURL(files.get(t.track));if(local)return 'starnet/'+encodeURIComponent(t.track)+'.ogg';return null}
 function start(t){const u=src(t);
-  if(!u){$('open').hidden=false;$('msg').textContent=files.size?'This folder has no file for '+t.track+'.':'Open the music folder first, then press play again.';$('open').scrollIntoView({block:'center'});return}
-  if(url)URL.revokeObjectURL(url);url=u.startsWith('blob:')?u:null;cur=t;a.src=u;a.play().catch(()=>{$('nWhen').textContent='This file does not play.'});
+  if(!u){want=t;$('open').hidden=false;$('open').scrollIntoView({block:'center'});if(files.size)$('msg').textContent='This folder has no file for '+t.track+'.';else $('pick').click();return}
+  if(url)URL.revokeObjectURL(url);url=u.startsWith('blob:')?u:null;cur=t;a.src=u;play();
   $('nTrack').textContent=t.track;$('nWhen').textContent=t.when+'. '+nice(t);scene(t);mark()}
-function toggle(){if(!cur){const f=shown().find(t=>t.file);if(f)start(f);return}a.paused?a.play():a.pause()}
+function toggle(){if(!cur){const f=shown().find(t=>t.file);if(f)start(f);return}a.paused?play():a.pause()}
 function step(d){const S=shown().filter(t=>t.file);if(!S.length)return;const i=S.indexOf(cur);start(S[i<0?0:(i+d+S.length)%S.length])}
 $('play').onclick=toggle;$('prev').onclick=()=>a.currentTime>4?a.currentTime=0:step(-1);$('next').onclick=()=>step(1);
 $('loop').onclick=e=>{a.loop=!a.loop;e.currentTarget.setAttribute('aria-pressed',a.loop)};
@@ -171,8 +173,10 @@ $('copy').onclick=async()=>{const s="These tracks don't fit:\n"+T.filter(t=>bad.
 
 /* Files: by the name of the track, or of the piece as it was before */
 function take(list){let n=0;for(const f of list){const t=have.find(t=>f.name===t.track+'.ogg')||have.find(t=>f.name===base(t.file)&&!files.has(t.track));if(t){files.set(t.track,f);n++}}
-  $('msg').textContent=n?files.size+' of '+have.length+' tracks are ready. Press play.':'None of the tracks are in this folder. Look for the folder "starnet" inside lib/xtra/music.';
-  if(files.size>=have.length)setTimeout(()=>{$('open').hidden=true},2500);return n}
+  $('msg').textContent=n?files.size+' of '+have.length+' tracks are ready.':'None of the tracks are in this folder. Look for the folder "starnet" inside lib/xtra/music.';
+  if(files.size>=have.length)setTimeout(()=>{$('open').hidden=true},2500);
+  if(n&&!cur){ready();const t=want&&files.has(want.track)?want:null;want=null;if(t)start(t)}return n}
+function ready(){if(!cur){$('nTrack').textContent='Press play on any track';$('nWhen').textContent='Every place in the game and the music that plays there.'}}
 $('pick').onchange=e=>{take(e.target.files);keep.hidden=!files.size};
 async function walk(en,out){if(en.isFile)out.push(await new Promise((y,n)=>en.file(y,n)));else if(en.isDirectory){const r=en.createReader();for(;;){const c=await new Promise((y,n)=>r.readEntries(y,n));if(!c.length)break;for(const x of c)await walk(x,out)}}}
 addEventListener('dragover',e=>{e.preventDefault();$('open').classList.add('drop')});addEventListener('dragleave',()=>$('open').classList.remove('drop'));
@@ -183,8 +187,8 @@ const db=()=>new Promise((y,n)=>{const r=indexedDB.open('starnet-music',1);r.onu
 const keep=document.createElement('button');keep.hidden=true;keep.id='keep';keep.style.marginInlineStart='10px';keep.style.color='var(--plum)';keep.style.background='#ff8455';keep.textContent='Keep them in this browser (500 MB)';$('pick').parentElement.after(keep);
 keep.onclick=async()=>{keep.disabled=true;let n=0;$('open').hidden=false;try{const d=await db();for(const [k,f] of files){await new Promise((y,x)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(f,k);t.oncomplete=y;t.onerror=t.onabort=()=>x(t.error)});$('msg').textContent='Keeping '+(++n)+' of '+files.size}
   $('msg').textContent='Done. Next time the music is here already.'}catch{$('msg').textContent='This browser has no room for that. Open the folder again next time.'}keep.hidden=true};
-if(local)$('open').hidden=true;
-else db().then(d=>{const s=d.transaction('f').objectStore('f'),r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(c){if(have.some(t=>t.track===c.key))files.set(c.key,c.value);c.continue()}else if(files.size>=have.length)$('open').hidden=true;else if(files.size)$('msg').textContent=files.size+' of '+have.length+' tracks are ready.'}}).catch(()=>{});
+if(local){$('open').hidden=true;ready()}
+else db().then(d=>{const s=d.transaction('f').objectStore('f'),r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(c){if(have.some(t=>t.track===c.key))files.set(c.key,c.value);c.continue()}else if(files.size>=have.length){$('open').hidden=true;ready()}else if(files.size)$('msg').textContent=files.size+' of '+have.length+' tracks are ready.'}}).catch(()=>{});
 
 scene(null);draw();addEventListener('resize',suns);
 }
