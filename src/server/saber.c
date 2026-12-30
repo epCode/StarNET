@@ -63,6 +63,7 @@ bool saber_cannot_hit(int Ind) {
 
 	main_hand = is_melee_item(p_ptr->inventory[INVEN_WIELD].tval);
 	other_hand = (p_ptr->inventory[INVEN_ARM].tval && p_ptr->inventory[INVEN_ARM].tval != TV_SHIELD);
+	if (p_ptr->saber2.slot) return(TRUE);
 	if (p_ptr->dual_mode && main_hand && other_hand) return(FALSE);
 
 	return(p_ptr->saber.slot == ((p_ptr->dual_mode && !main_hand && other_hand) ? INVEN_ARM : INVEN_WIELD));
@@ -106,6 +107,12 @@ static void saber_show(int Ind, int y, int x) {
 #endif
 	}
 }
+
+/* Orbiting Blade: how far away does it circle? (Grids are higher than wide) */
+#define ORBIT_Y	2.0
+#define ORBIT_X	3.0
+/* Everybody can be cut again after so many frames: twice a second */
+#define ORBIT_AGAIN	(cfg.fps / 2)
 
 /* It is back in the hand */
 static void saber_catch(int Ind) {
@@ -210,7 +217,10 @@ static void saber_turn(int Ind, cave_type **zcave) {
 
 	/* Curve to the right of the thrower. If there is a wall, then flatter, then to the left, then straight. */
 	if (len >= 2.0) {
-		for (side = 1.0; side >= -1.0; side -= 2.0) {
+		int tries;
+
+		/* (the second one of two goes to the left first) */
+		for (tries = 0, side = s->left ? -1.0 : 1.0; tries < 2; tries++, side = -side) {
 			bend = len / SABER_CURVE;
 			if (bend > SABER_CURVE_MAX) bend = SABER_CURVE_MAX;
 			if (bend < 0.6) bend = 0.6;
@@ -321,23 +331,92 @@ static bool saber_fly_retrace(int Ind) {
 	return(TRUE);
 }
 
+/* It circles around its owner, who can walk with it */
+static void saber_circle(int Ind, cave_type **zcave) {
+	player_type *p_ptr = Players[Ind];
+	saber_flight *s = &p_ptr->saber;
+	double way = SABER_SPEED / cfg.fps;
+	int y, x;
+
+	if (!--s->orbit) {
+#ifdef USE_SOUND_2010
+		sound(Ind, saber_sfx(&p_ptr->inventory[s->slot], "return"), NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
+		saber_catch(Ind);
+		return;
+	}
+	if (!(s->orbit % ORBIT_AGAIN)) {
+		s->hits = 0;
+#ifdef USE_SOUND_2010
+		if (p_ptr->sfx_combat) sound(Ind, saber_sfx(&p_ptr->inventory[s->slot], "swing"), NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
+	}
+	for (; way > 0.0; way -= 0.25) {
+		s->t += 0.25 / 2.5;
+		y = (int)floor(p_ptr->py + ORBIT_Y * sin(s->t) + 0.5);
+		x = (int)floor(p_ptr->px + ORBIT_X * cos(s->t) + 0.5);
+		if (y == s->y && x == s->x) continue;
+		if (!in_bounds(y, x) || !cave_contact(zcave, y, x) || !projectable(&s->wpos, p_ptr->py, p_ptr->px, y, x, MAX_RANGE)) continue;
+		s->y = y;
+		s->x = x;
+		if (!saber_cut(Ind, y, x, FALSE)) return;
+		/* Everything between the blade and the hand is cut as well */
+		y = p_ptr->py + SGN(y - p_ptr->py);
+		x = p_ptr->px + SGN(x - p_ptr->px);
+		if (zcave[y][x].m_idx > 0 && !saber_cut(Ind, y, x, FALSE)) return;
+	}
+	saber_show(Ind, s->y, s->x);
+}
+
+static void process_one_saber(int Ind);
+
 /* Called for each player in every frame */
 void process_saber(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	saber_flight s;
+
+	/* The second one of two (Twin Throw): it takes the place of the first one for a moment */
+	if (p_ptr->saber2.slot) {
+		if (!p_ptr->saber.slot) {
+			p_ptr->saber = p_ptr->saber2;
+			p_ptr->saber2.slot = 0;
+		} else if (p_ptr->saber2.wait) p_ptr->saber2.wait--;
+		else {
+			s = p_ptr->saber;
+			p_ptr->saber = p_ptr->saber2;
+			process_one_saber(Ind);
+			if (Ind > NumPlayers || Players[Ind] != p_ptr) return;
+			p_ptr->saber2 = p_ptr->saber;
+			p_ptr->saber = s;
+		}
+	}
+	process_one_saber(Ind);
+}
+
+static void process_one_saber(int Ind) {
 	player_type *p_ptr = Players[Ind];
 	saber_flight *s = &p_ptr->saber;
 	cave_type **zcave;
 
 	if (!s->slot) return;
+	if (s->orbit) {
+		s->from_y = p_ptr->py;
+		s->from_x = p_ptr->px;
+	}
 
 	/* The player left or was teleported, or something happened to the lightsaber */
 	if (p_ptr->death || p_ptr->ghost || !inarea(&p_ptr->wpos, &s->wpos) || !(zcave = getcave(&s->wpos)) ||
 	    distance(s->from_y, s->from_x, p_ptr->py, p_ptr->px) > MAX_RANGE ||
-	    p_ptr->inventory[s->slot].tval != TV_AXE || s->frame >= SABER_MAX_TIME * cfg.fps) {
+	    p_ptr->inventory[s->slot].tval != TV_AXE || (!s->orbit && s->frame >= SABER_MAX_TIME * cfg.fps)) {
 		saber_catch(Ind);
 		return;
 	}
 
 	s->frame++;
+	if (s->orbit) {
+		saber_circle(Ind, zcave);
+		return;
+	}
 	s->go += SABER_SPEED / cfg.fps;
 
 	if (!s->back) {
@@ -358,6 +437,56 @@ void process_saber(int Ind) {
 	else saber_show(Ind, s->y, s->x);
 }
 
+/* Let it circle around you for some seconds */
+bool orbit_saber(int Ind, int secs, int dam, char *attacker) {
+	player_type *p_ptr = Players[Ind];
+	saber_flight *s = &p_ptr->saber;
+	object_type *o_ptr = wielded_saber(Ind);
+
+	if (!o_ptr) return(FALSE);
+	if (s->slot) {
+		saber_in_air_msg(Ind);
+		return(FALSE);
+	}
+	WIPE(s, saber_flight);
+	s->wpos = p_ptr->wpos;
+	s->attr = saber_color(o_ptr);
+	strnfmt(s->attacker, sizeof(s->attacker), "%s%s", p_ptr->name, attacker);
+	s->orbit = secs * cfg.fps;
+	s->target = -99999; /* nobody gets more than the others: SABER_DAM_OTHERS */
+	(void) dam;
+	s->slot = o_ptr == &p_ptr->inventory[INVEN_WIELD] ? INVEN_WIELD : INVEN_ARM;
+	return(TRUE);
+}
+
+/* Which one? 0 = the one that he holds */
+static int saber_which = 0;
+
+/* Twin Throw: both at once */
+bool throw_sabers(int Ind, int dir, int range, char *attacker) {
+	player_type *p_ptr = Players[Ind];
+	saber_flight first;
+	bool ok;
+
+	if (p_ptr->saber.slot || p_ptr->saber2.slot) {
+		saber_in_air_msg(Ind);
+		return(FALSE);
+	}
+	if (!throw_saber(Ind, dir, range, attacker)) return(FALSE);
+	first = p_ptr->saber;
+	p_ptr->saber.slot = 0;
+	saber_which = INVEN_ARM;
+	ok = throw_saber(Ind, dir, range, attacker);
+	saber_which = 0;
+	if (ok) {
+		p_ptr->saber2 = p_ptr->saber;
+		p_ptr->saber2.left = TRUE;
+		p_ptr->saber2.wait = cfg.fps / 12;
+	}
+	p_ptr->saber = first;
+	return(TRUE);
+}
+
 /* Throw the lightsaber. Returns FALSE if that is not possible. */
 bool throw_saber(int Ind, int dir, int range, char *attacker) {
 	player_type *p_ptr = Players[Ind];
@@ -371,7 +500,8 @@ bool throw_saber(int Ind, int dir, int range, char *attacker) {
 		return(FALSE);
 	}
 
-	if (p_ptr->inventory[INVEN_WIELD].tval == TV_AXE) slot = INVEN_WIELD;
+	if (saber_which) slot = saber_which;
+	else if (p_ptr->inventory[INVEN_WIELD].tval == TV_AXE) slot = INVEN_WIELD;
 	else if (p_ptr->inventory[INVEN_ARM].tval == TV_AXE) slot = INVEN_ARM;
 	else return(FALSE);
 

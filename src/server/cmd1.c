@@ -1785,6 +1785,18 @@ void carry(int Ind, int pickup, int confirm, bool pick_one) {
 		return;
 	}
 
+	/* StarNET: the things in old temples. Nobody can take them away. */
+	if (is_altar(&o_list[c_ptr->o_idx])) {
+		altar_touch(Ind, c_ptr->o_idx);
+		return;
+	}
+	/* Three kyber crystals are enough */
+	if (pickup && !p_ptr->ghost && o_list[c_ptr->o_idx].tval == TV_JUNK && o_list[c_ptr->o_idx].sval == SV_KYBER_CRYSTAL &&
+	    o_list[c_ptr->o_idx].number > kyber_room(Ind)) {
+		msg_print(Ind, "\377yYou can't carry more than three kyber crystals.");
+		return;
+	}
+
 	/* Ghosts cannot pick things up */
 	if (p_ptr->ghost && !is_admin(p_ptr)) {
 		if (pickup) {
@@ -3212,6 +3224,7 @@ int normal_strike_dam(int Ind, int slot, int m_idx) {
 	}
 
 	k += p_ptr->to_d + p_ptr->to_d_melee;
+	k = powers_strike(Ind, m_idx, slot, k);
 
 #ifdef DEFENSIVE_STANCE_TOTAL_MELEE_REDUCTION
 	if (p_ptr->combat_stance == 1)
@@ -4610,6 +4623,10 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 
 	if (m_ptr->status & M_STATUS_FRIENDLY) return;
 	if (npc_spared(Ind, c_ptr->m_idx)) return; /* StarNET: friendly people */
+	if (p_ptr->tim_flow) { /* nothing hits you, and you hit nobody */
+		if (old) msg_print(Ind, "You only dodge, for now.");
+		return;
+	}
 
 	if ((r_ptr->flags3 & RF3_UNDEAD) ||
 	    //(r_ptr->flags3 & RF3_DEMON) ||
@@ -5288,6 +5305,8 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 				/* Apply the player damage boni */
 				/* (should this also cancelled by nazgul?(for now not)) */
 				k += p_ptr->to_d + p_ptr->to_d_melee;
+				/* StarNET: passive powers and lightsaber forms */
+				k = powers_strike(Ind, c_ptr->m_idx, slot, k);
 
 #ifdef DEFENSIVE_STANCE_TOTAL_MELEE_REDUCTION
 				if (p_ptr->combat_stance == 1) {
@@ -5503,6 +5522,8 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 					everyone_lite_spot(&m_ptr->wpos, m_ptr->fy, m_ptr->fx);
 				}
 			}
+
+			powers_struck(Ind, c_ptr->m_idx, slot, k);
 
 			/* Damage, check for fear and death */
 			feed = m_ptr->maxhp + 100;
@@ -6662,6 +6683,8 @@ void py_attack(int Ind, int y, int x, byte old) {
 	if (p_ptr->prace == RACE_VAMPIRE && p_ptr->body_monster == RI_VAMPIRIC_MIST) return;
 	if (p_ptr->body_monster && (r_info[p_ptr->body_monster].flags2 & RF2_NEVER_BLOW)) return;
 	if (!p_ptr->num_blow) return; //prevent div/0 in py_attack_..() routines
+
+	powers_break_will(Ind);
 
 	/* The lightsaber has been thrown and isn't back yet */
 	if (saber_cannot_hit(Ind)) {

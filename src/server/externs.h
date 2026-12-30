@@ -2994,6 +2994,8 @@ extern void sfx_scan(int Ind, object_type *o_ptr);
 #endif
 
 /* saber.c */
+extern bool throw_sabers(int Ind, int dir, int range, char *attacker);
+extern bool orbit_saber(int Ind, int secs, int dam, char *attacker);
 extern bool throw_saber(int Ind, int dir, int range, char *attacker);
 extern bool saber_in_air(int Ind);
 extern void saber_in_air_msg(int Ind);
@@ -3003,6 +3005,73 @@ extern void process_saber(int Ind);
 /* temples.c */
 extern void temple_place(struct worldpos *wpos, int rows, int cols);
 extern void temple_enter(int Ind);
+extern int temple_wanted;
+extern bool is_altar(object_type *o_ptr);
+extern void altar_touch(int Ind, int o_idx);
+extern void altar_confirm(int Ind, bool yes);
+
+/* powers.c */
+extern void powers_init(void);
+extern int force_kind(int s);
+extern int force_max_armor(player_type *p_ptr);
+extern int passive_pow(player_type *p_ptr, int pv);
+extern bool passive(player_type *p_ptr, int pv);
+extern int passive_val(player_type *p_ptr, int pv, int val);
+extern s32b lua_passive(int Ind, int s);
+extern void passive_boni_early(int Ind, int *extra_blows_tmp);
+extern void passive_boni_late(int Ind);
+extern int passive_health(player_type *p_ptr);
+extern bool powers_shared_sight(int Ind, int m_idx);
+extern int powers_projected(int Ind, int who, int typ, int dam, bool friendly);
+extern int powers_projecting(int Ind, int typ, int dam);
+extern int powers_enemies(int Ind);
+extern int powers_melee_taken(int Ind, int m_idx, int dam);
+extern bool powers_melee_stopped(int Ind, int m_idx);
+extern void powers_melee_done(int Ind, int m_idx, int dam);
+extern int powers_strike(int Ind, int m_idx, int slot, int k);
+extern void powers_struck(int Ind, int m_idx, int slot, int k);
+extern int powers_hurt_monster(int Ind, int m_idx, int dam);
+extern void powers_killed(int Ind, int m_idx);
+extern int powers_take_hit(int Ind, int dam, cptr from);
+extern void mon_move_to(int m_idx, int y, int x);
+extern bool powers_monster_turn(int m_idx);
+extern bool powers_overlooked(int Ind, int m_idx);
+extern void powers_mask(int m_idx, u32b *f4, u32b *f5, u32b *f6, u32b *f0);
+extern bool powers_shot_stopped(int Ind, int m_idx);
+extern bool ward_between(struct worldpos *wpos, int y1, int x1, int y2, int x2);
+extern bool ward_at(struct worldpos *wpos, int y, int x);
+extern void powers_harm(int Ind, int m_idx, int dam, int typ, char *attacker);
+extern bool powers_tick(int Ind);
+extern void powers_break_will(int Ind);
+extern void powers_end(int Ind);
+extern void powers_frame(int Ind);
+extern bool force_power(int Ind, int what, int dir, int a, int b);
+extern int kyber_count(int Ind);
+extern int kyber_room(int Ind);
+extern bool kyber_pay(int Ind);
+extern void kyber_place(struct worldpos *wpos, int y, int x);
+extern void kyber_drop(int Ind, int m_idx);
+extern void kyber_dig(int Ind, int y, int x);
+
+/* forms.c */
+extern bool form_knows(player_type *p_ptr, int form);
+extern int form_rank(player_type *p_ptr, int form);
+extern int form_now(int Ind);
+extern s32b lua_form(int Ind);
+extern void form_boni_early(int Ind);
+extern void form_boni_late(int Ind);
+extern int form_strike(int Ind, int m_idx, int k);
+extern s32b lua_form_saves(int Ind);
+extern void form_practice(int Ind);
+extern bool form_returns_bolts(int Ind);
+extern int form_deflect(int Ind, int chance);
+extern bool form_riposte(int Ind, int m_idx);
+extern void do_cmd_form(int Ind, int form);
+extern void form_learn(int Ind, int form);
+extern int form_pick(player_type *p_ptr);
+extern bool forms_duel_start(int Ind, int form, int y, int x, int lev, bool ghost);
+extern void forms_duel_won(int Ind, int m_idx);
+
 
 /* music.c */
 extern void music_fight(int Ind, int m_idx);
@@ -3024,7 +3093,10 @@ extern void force_refresh(int Ind);
 extern int force_inside(object_type *o_ptr, int *list);
 extern int force_min_level(object_type *o_ptr);
 extern void force_holocron(object_type *o_ptr, int level, int place);
-extern void force_altar(struct worldpos *wpos, int y, int x, bool sith);
+extern int force_altar_pick(int Ind, int lev, bool sith, bool pass);
+extern cptr force_altar_reason(int Ind, int s);
+extern void force_altar_learn(int Ind, int s);
+extern void force_old_prices(player_type *p_ptr);
 extern void force_read(int Ind, int item);
 extern void force_confirm(int Ind, bool yes);
 extern void force_learn_all(int Ind);
@@ -3067,6 +3139,7 @@ extern int npc_share(int m_idx);
 extern void npc_process_player(int Ind);
 extern bool npc_bump(int Ind, int m_idx);
 extern bool npc_act(int m_idx);
+extern bool npc_attack(int m_idx, int t_idx);
 extern cptr npc_mood(int Ind, int m_idx);
 extern void npc_trade(int Ind, int num);
 extern void npc_look_at(int Ind, int item);

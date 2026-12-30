@@ -2133,6 +2133,11 @@ bool make_attack_spell(int Ind, int m_idx) {
 	}
 
 
+	/* StarNET: What has the Force left him? */
+	if (powers_shot_stopped(Ind, m_idx)) return(FALSE);
+	powers_mask(m_idx, &f4, &f5, &f6, &f0);
+	if (!f4 && !f5 && !f6 && !f0) return(FALSE);
+
 	/* XXX XXX XXX Handle "track_target" option (?) */
 
 
@@ -9485,11 +9490,11 @@ static player_type *get_melee_target(monster_race *r_ptr, monster_type *m_ptr, c
 				case CLASS_PRIEST:
 					/* todo maybe: actually, priests can be skilled to make medium targets?
 					   --recognise anti-evil aura: */
-					if (get_skill(pd_ptr, SKILL_HDEFENSE) >= 30 && (r_ptr->flags3 & RF3_UNDEAD) && pd_ptr->lev * 2 >= r_ptr->level)
+					if (passive(pd_ptr, PV_UNTOUCHABLE) && (r_ptr->flags3 & RF3_UNDEAD) && pd_ptr->lev * 2 >= r_ptr->level)
 						target_toughness = 1;
-					else if (get_skill(pd_ptr, SKILL_HDEFENSE) >= 40 && (r_ptr->flags3 & RF3_DEMON) && pd_ptr->lev * 3 >= r_ptr->level * 2)
+					else if (passive(pd_ptr, PV_UNTOUCHABLE) && (r_ptr->flags3 & RF3_DEMON) && pd_ptr->lev * 3 >= r_ptr->level * 2)
 						target_toughness = 1;
-					else if (get_skill(pd_ptr, SKILL_HDEFENSE) >= 50 && (r_ptr->flags3 & RF3_EVIL) && pd_ptr->lev * 3 >= r_ptr->level * 2)
+					else if (passive(pd_ptr, PV_UNTOUCHABLE) && (r_ptr->flags3 & RF3_EVIL) && pd_ptr->lev * 3 >= r_ptr->level * 2)
 						target_toughness = 1;
 					else
 						target_toughness = 0;
@@ -10506,6 +10511,11 @@ static void process_monster(int Ind, int m_idx, bool force_random_movement) {
 			/* else nothing */
 		}
 
+		/* StarNET: a ring of pure Force */
+		else if (ward_between(wpos, oy, ox, ny, nx)) {
+			/* nothing */
+		}
+
 		/* "protected" grid without player on it => cannot enter!  - C. Blue */
 		else if (((f_info[c_ptr->feat].flags1 & FF1_PROTECTED) || (c_ptr->info & (CAVE_PROT | CAVE_NO_MONSTER))) &&
 		    (c_ptr->m_idx >= 0)) {
@@ -11090,7 +11100,7 @@ static void process_monster(int Ind, int m_idx, bool force_random_movement) {
 #if 1
 			    || (m_ptr->r_idx == RI_PANDA)
 #endif
-			    ) && mon_allowed_pickup(o_ptr->tval)) {
+			    ) && mon_allowed_pickup(o_ptr->tval) && !is_altar(o_ptr)) {
 				char m_name[MNAME_LEN];
 				char m_name_real[MNAME_LEN];
 				char o_name[ONAME_LEN];
@@ -12597,8 +12607,9 @@ void process_monsters(void) {
 		/* Not enough energy to move */
 		if (m_ptr->energy < tmp) continue;
 
-		/* StarNET: people who are no enemies, and enemies who fight against them */
-		if (npc_act(i)) {
+		/* StarNET: enemies who are under somebody's influence,
+		   people who are no enemies, and enemies who fight against them */
+		if (powers_monster_turn(i) || npc_act(i)) {
 			if (m_ptr->r_idx) m_ptr->energy = 0;
 			continue;
 		}
@@ -12738,6 +12749,7 @@ void process_monsters(void) {
 
 			/* StarNET: friendly people and members of your gang leave you alone */
 			if (npc_peace(pl, i)) continue;
+			if (powers_overlooked(pl, i)) continue;
 
 			/* Make sure he's on the same dungeon level */
 			if (!inarea(&p_ptr->wpos, &m_ptr->wpos)) continue;

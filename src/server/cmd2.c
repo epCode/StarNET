@@ -4808,6 +4808,11 @@ void do_cmd_tunnel(int Ind, int dir, bool quiet_borer) {
 		py_attack(Ind, y, x, TRUE);
 		return;
 	}
+	/* ..and this is how to get a kyber crystal out of the rock */
+	if (in_bounds(y, x) && zcave[y][x].feat == FEAT_KYBER && !zcave[y][x].m_idx) {
+		kyber_dig(Ind, y, x);
+		return;
+	}
 
 #ifdef EQUIPPABLE_DIGGERS
 //s_printf("pow %d, sd %d, sd2 %d.  ", power, p_ptr->skill_dig, p_ptr->skill_dig2);
@@ -6998,6 +7003,11 @@ void do_cmd_fire(int Ind, int dir) {
 
 
 	if (!(zcave = getcave(wpos))) return;
+	powers_break_will(Ind);
+	if (p_ptr->tim_flow) {
+		msg_print(Ind, "You only dodge, for now.");
+		return;
+	}
 
 	if (p_ptr->prace == RACE_VAMPIRE && p_ptr->body_monster == RI_VAMPIRE_BAT) {
 		msg_print(Ind, "You cannot use ranged weapons in bat form.");
@@ -8842,6 +8852,11 @@ void do_cmd_throw(int Ind, int dir, int item, char bashing) {
 
 
 	if (!(zcave = getcave(wpos))) return;
+	powers_break_will(Ind);
+	if (p_ptr->tim_flow) {
+		msg_print(Ind, "You only dodge, for now.");
+		return;
+	}
 
 	if (p_ptr->prace == RACE_VAMPIRE && p_ptr->body_monster == RI_VAMPIRIC_MIST) {
 		msg_print(Ind, "You cannot throw or bash things in mist form.");

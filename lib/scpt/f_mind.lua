@@ -1,5 +1,11 @@
 -- Mind Tricks: these are not the droids you are looking for
 
+-- Weak Minds makes all of them stronger
+function mind_pow(Ind, x)
+	if has_passive(Ind, WEAK_MINDS) == 1 then return (x * 14) / 10 end
+	return x
+end
+
 function get_mindblast_dam(Ind, s)
 	local lev = get_level(Ind, s, 50)
 
@@ -17,7 +23,7 @@ MTCONFUSE = add_spell {
 	["fail"] = 	5,
 	["direction"] = TRUE,
 	["spell"] = 	function(args)
-			fire_grid_bolt(Ind, GF_OLD_CONF, args.dir, 8 + get_level(Ind, MTCONFUSE, 110), "clouds your mind")
+			fire_grid_bolt(Ind, GF_OLD_CONF, args.dir, mind_pow(Ind, 8 + get_level(Ind, MTCONFUSE, 110)), "clouds your mind")
 	end,
 	["info"] = 	function()
 			return "power "..(8 + get_level(Ind, MTCONFUSE, 110))
@@ -37,7 +43,7 @@ MTSLEEP = add_spell {
 	["fail"] = 	10,
 	["direction"] = TRUE,
 	["spell"] = 	function(args)
-			fire_grid_bolt(Ind, GF_OLD_SLEEP, args.dir, 8 + get_level(Ind, MTSLEEP, 90), "waves a hand at you")
+			fire_grid_bolt(Ind, GF_OLD_SLEEP, args.dir, mind_pow(Ind, 8 + get_level(Ind, MTSLEEP, 90)), "waves a hand at you")
 	end,
 	["info"] = 	function()
 			return "power "..(8 + get_level(Ind, MTSLEEP, 90))
@@ -91,7 +97,6 @@ MTBLAST_II = add_spell {
 			x, y = get_mindblast_dam(Ind, MTBLAST_II)
 			return "dam "..x.."d"..y
 	end,
-	["bonus"] = 	"At level 40 it is hard to drive you mad.",
 	["desc"] = 	{
 		"Drives a spike of pain into an enemy's mind.",
 		"Has no effect on droids and other mindless things.",
@@ -127,12 +132,11 @@ MTCROWD = add_spell {
 	["mana_max"] = 	14,
 	["fail"] = 	-15,
 	["spell"] = 	function()
-			project_los(Ind, GF_OLD_CONF, 8 + get_level(Ind, MTCROWD, 110), "clouds your mind")
+			project_los(Ind, GF_OLD_CONF, mind_pow(Ind, 8 + get_level(Ind, MTCROWD, 110)), "clouds your mind")
 	end,
 	["info"] = 	function()
 			return "power "..(8 + get_level(Ind, MTCROWD, 110))
 	end,
-	["bonus"] = 	"From level 30 on, confusion wears off sooner.",
 	["desc"] = 	{
 		"Clouds the mind of everyone you can see.",
 	}
@@ -167,12 +171,11 @@ MTCHARM = add_spell {
 	["fail"] = 	-50,
 	["direction"] = TRUE,
 	["spell"] = 	function(args)
-			fire_grid_bolt(Ind, GF_CHARMIGNORE, args.dir, 10 + get_level(Ind, MTCHARM, 150), "waves a hand at you")
+			fire_grid_bolt(Ind, GF_CHARMIGNORE, args.dir, mind_pow(Ind, 10 + get_level(Ind, MTCHARM, 150)), "waves a hand at you")
 	end,
 	["info"] = 	function()
 			return "power "..(10 + get_level(Ind, MTCHARM, 150))
 	end,
-	["bonus"] = 	"You also learn Release Minds. At level 50 nearly nothing shakes you.",
 	["desc"] = 	{
 		"Convinces an enemy to ignore you completely.",
 		"Holding on to them slowly drains your energy.",

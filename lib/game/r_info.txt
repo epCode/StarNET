@@ -24613,3 +24613,237 @@ D:He is paid by the finger.
 ##### End of the people #####
 
 # END PLANETS
+
+##### In temples, see temples.c and forms.c #####
+
+N:1554:Champion of the Temple
+G:A:U
+I:120:60d10:25:60:20
+W:25:1:1600:500
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:4d6
+B:HIT:FIRE:4d6
+B:HIT:FIRE:4d6
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | ONLY_ITEM | DROP_1D2 | DROP_GOOD | DROP_GREAT | MORTAL
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_6 |
+S:HEAL | HASTE | BLIND | BLINK
+D:Nobody has beaten the best blade of this temple yet. The crystal in that
+D:lightsaber is worth more than the blade.
+
+N:1555:Champion of the Temple
+G:A:U
+I:130:100d25:25:95:20
+W:50:1:1600:5000
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | ONLY_ITEM | DROP_1D2 | DROP_GOOD | DROP_GREAT | MORTAL
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_5 |
+S:HEAL | HASTE | BLIND | SCARE | TELE_TO | HOLD
+D:Nobody has beaten the best blade of this temple yet. The crystal in that
+D:lightsaber is worth more than the blade.
+
+N:1556:Champion of the Temple
+G:A:U
+I:135:90d100:25:130:20
+W:80:1:1600:42000
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:12d9
+B:HIT:FIRE:12d9
+B:HIT:FIRE:12d9
+B:HIT:FIRE:12d9
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | ONLY_ITEM | DROP_1D2 | DROP_GOOD | DROP_GREAT | MORTAL
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_4 |
+S:HEAL | HASTE | BLIND | SCARE | TELE_TO | HOLD | MIND_BLAST | BO_MANA
+D:Nobody has beaten the best blade of this temple yet. The crystal in that
+D:lightsaber is worth more than the blade.
+
+N:1557:Dark Champion of the Temple
+G:p:R
+I:120:60d10:25:60:20
+W:25:1:1600:500
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:4d6
+B:HIT:FIRE:4d6
+B:HIT:FIRE:4d6
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | ONLY_ITEM | DROP_1D2 | DROP_GOOD | DROP_GREAT | MORTAL
+F:EVIL | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_6 |
+S:BO_ELEC | SCARE | HASTE | BLINK
+D:Whoever was the strongest here had the others killed. The crystal in that
+D:lightsaber is worth more than the blade.
+
+N:1558:Dark Champion of the Temple
+G:p:R
+I:130:100d25:25:95:20
+W:50:1:1600:5000
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | ONLY_ITEM | DROP_1D2 | DROP_GOOD | DROP_GREAT | MORTAL
+F:EVIL | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_5 |
+S:BO_ELEC | BA_ELEC | SCARE | HASTE | TELE_TO | HOLD
+D:Whoever was the strongest here had the others killed. The crystal in that
+D:lightsaber is worth more than the blade.
+
+N:1559:Dark Champion of the Temple
+G:p:R
+I:135:90d100:25:130:20
+W:80:1:1600:42000
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:12d9
+B:HIT:FIRE:12d9
+B:HIT:FIRE:12d9
+B:HIT:FIRE:12d9
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | ONLY_ITEM | DROP_1D2 | DROP_GOOD | DROP_GREAT | MORTAL
+F:EVIL | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_4 |
+S:BO_ELEC | BA_ELEC | SCARE | HASTE | TELE_TO | HOLD | BRAIN_SMASH | DRAIN_MANA
+D:Whoever was the strongest here had the others killed. The crystal in that
+D:lightsaber is worth more than the blade.
+
+N:1560:Old Temple Guard
+G:A:y
+I:115:22d10:30:35:0
+W:12:1:1600:80
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:2d6
+B:HIT:FIRE:2d6
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | MORTAL
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_12 |
+S:BLINK
+D:With a mask, and a yellow blade on both ends of the hilt. Whoever wins may
+D:learn how to fight like this.
+
+N:1561:Old Temple Guard
+G:A:y
+I:120:60d10:30:65:0
+W:30:1:1600:700
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:5d6
+B:HIT:FIRE:5d6
+B:HIT:FIRE:5d6
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | MORTAL
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_12 |
+S:BLINK
+D:With a mask, and a yellow blade on both ends of the hilt. Whoever wins may
+D:learn how to fight like this.
+
+N:1562:Old Temple Guard
+G:A:y
+I:130:85d20:30:95:0
+W:50:1:1600:4000
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | MORTAL
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_12 |
+S:BLINK | HEAL
+D:With a mask, and a yellow blade on both ends of the hilt. Whoever wins may
+D:learn how to fight like this.
+
+N:1563:Old Temple Guard
+G:A:y
+I:135:60d100:30:125:0
+W:75:1:1600:25000
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:11d9
+B:HIT:FIRE:11d9
+B:HIT:FIRE:11d9
+B:HIT:FIRE:11d9
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | MORTAL
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_12 |
+S:BLINK | HEAL
+D:With a mask, and a yellow blade on both ends of the hilt. Whoever wins may
+D:learn how to fight like this.
+
+N:1564:Force Ghost
+G:G:B
+I:115:22d10:30:35:0
+W:12:1:1600:80
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:2d6
+B:HIT:FIRE:2d6
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | COLD_BLOOD | EMPTY_MIND
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_12 |
+S:BLINK
+D:Blue light, and you can see the wall through it. The blade cuts all the same.
+D:Whoever wins may learn how to fight like this.
+
+N:1565:Force Ghost
+G:G:B
+I:120:60d10:30:65:0
+W:30:1:1600:700
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:5d6
+B:HIT:FIRE:5d6
+B:HIT:FIRE:5d6
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | COLD_BLOOD | EMPTY_MIND
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_12 |
+S:BLINK
+D:Blue light, and you can see the wall through it. The blade cuts all the same.
+D:Whoever wins may learn how to fight like this.
+
+N:1566:Force Ghost
+G:G:B
+I:130:85d20:30:95:0
+W:50:1:1600:4000
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+B:HIT:FIRE:8d7
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | COLD_BLOOD | EMPTY_MIND
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_12 |
+S:BLINK | HEAL
+D:Blue light, and you can see the wall through it. The blade cuts all the same.
+D:Whoever wins may learn how to fight like this.
+
+N:1567:Force Ghost
+G:G:B
+I:135:60d100:30:125:0
+W:75:1:1600:25000
+E:1:1:2:2:1:2
+O:0:30:60:10
+B:HIT:FIRE:11d9
+B:HIT:FIRE:11d9
+B:HIT:FIRE:11d9
+B:HIT:FIRE:11d9
+F:FORCE_SLEEP | FORCE_MAXHP | OPEN_DOOR | BASH_DOOR | COLD_BLOOD | EMPTY_MIND
+F:GOOD | RES_LITE | NO_SLEEP | NO_CONF | BASEANGBAND | HAS_LITE | SPECIAL_GENE
+S:1_IN_12 |
+S:BLINK | HEAL
+D:Blue light, and you can see the wall through it. The blade cuts all the same.
+D:Whoever wins may learn how to fight like this.
+
+##### End of the temples #####

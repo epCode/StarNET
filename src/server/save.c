@@ -1735,6 +1735,10 @@ static bool wr_savefile_new(int Ind) {
 	for (i = 0; i < FORCE_BYTES; i++) wr_byte(p_ptr->force_known[i]);
 	wr_s16b(p_ptr->force_spent);
 	wr_s16b(p_ptr->force_auto);
+	/* ..and lightsaber forms */
+	wr_u16b(p_ptr->forms);
+	wr_byte(p_ptr->form);
+	for (i = 0; i < 10; i++) wr_s32b(p_ptr->form_hits[i]);
 
 	/* Write the "value check-sum" */
 	wr_u32b(v_stamp);

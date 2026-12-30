@@ -23,18 +23,15 @@ FSDANGER = add_spell {
 	["name"] = 	"Sense Danger",
 	["name2"] = 	"Danger",
 	["school"] = 	{SCHOOL_FORCE_SENSE},
-	["level"] = 	4,
-	["mana"] = 	3,
-	["mana_max"] = 	3,
-	["fail"] = 	5,
-	["spell"] = 	function()
-			detect_trap(Ind, 10 + get_level(Ind, FSDANGER, 40, 0))
-	end,
-	["info"] = 	function()
-			return "rad "..(10 + get_level(Ind, FSDANGER, 40))
-	end,
+	["level"] = 	20,
+	["mana"] = 	0,
+	["mana_max"] = 	0,
+	["fail"] = 	0,
+	["passive"] = 	1,
+	["spell"] = 	function() end,
+	["info"] = 	function() return "" end,
 	["desc"] = 	{
-		"Feels out traps nearby.",
+		"You notice every trap before you step on it.",
 	}
 }
 
@@ -61,27 +58,15 @@ FSOBJECT = add_spell {
 	["name"] = 	"Study Object",
 	["name2"] = 	"Study",
 	["school"] = 	{SCHOOL_FORCE_SENSE},
-	["level"] = 	10,
-	["mana"] = 	10,
-	["mana_max"] = 	10,
-	["fail"] = 	5,
-	["spell"] = 	function()
-			if get_level(Ind, FSOBJECT, 50) < 17 then
-				ident_spell(Ind)
-			else
-				identify_pack(Ind)
-			end
-	end,
-	["info"] = 	function()
-			if get_level(Ind, FSOBJECT, 50) >= 17 then
-				return "whole pack"
-			else
-				return ""
-			end
-	end,
+	["level"] = 	32,
+	["mana"] = 	0,
+	["mana_max"] = 	0,
+	["fail"] = 	0,
+	["passive"] = 	1,
+	["spell"] = 	function() end,
+	["info"] = 	function() return "" end,
 	["desc"] = 	{
-		"Tells you what an item does.",
-		"At power 17 it covers everything you carry.",
+		"You know what an item does as soon as you pick it up.",
 	}
 }
 
@@ -99,7 +84,6 @@ FSAREA = add_spell {
 	["info"] = 	function()
 			return ""
 	end,
-	["bonus"] = 	"From level 30 on, nothing can hide from you.",
 	["desc"] = 	{
 		"Builds a picture of the area in your mind.",
 	}
@@ -109,18 +93,15 @@ FSHIDDEN = add_spell {
 	["name"] = 	"See the Hidden",
 	["name2"] = 	"Hidden",
 	["school"] = 	{SCHOOL_FORCE_SENSE},
-	["level"] = 	18,
-	["mana"] = 	10,
-	["mana_max"] = 	10,
-	["fail"] = 	-5,
-	["spell"] = 	function()
-			set_tim_invis(Ind, 15 + randint(20) + get_level(Ind, FSHIDDEN, 60))
-	end,
-	["info"] = 	function()
-			return "dur "..(15 + get_level(Ind, FSHIDDEN, 60)).."+d20"
-	end,
+	["level"] = 	28,
+	["mana"] = 	0,
+	["mana_max"] = 	0,
+	["fail"] = 	0,
+	["passive"] = 	1,
+	["spell"] = 	function() end,
+	["info"] = 	function() return "" end,
 	["desc"] = 	{
-		"Cloaks and camouflage no longer fool you.",
+		"Cloaks and camouflage never fool you.",
 	}
 }
 
@@ -128,18 +109,15 @@ FSAWARE = add_spell {
 	["name"] = 	"Battle Awareness",
 	["name2"] = 	"Aware",
 	["school"] = 	{SCHOOL_FORCE_SENSE},
-	["level"] = 	28,
-	["mana"] = 	30,
-	["mana_max"] = 	30,
-	["fail"] = 	-20,
-	["spell"] = 	function()
-			set_tim_esp(Ind, 22 + randint(10) + get_level(Ind, FSAWARE, 28))
-	end,
-	["info"] = 	function()
-			return "dur "..(22 + get_level(Ind, FSAWARE, 28)).."+d10"
-	end,
+	["level"] = 	76,
+	["mana"] = 	0,
+	["mana_max"] = 	0,
+	["fail"] = 	0,
+	["passive"] = 	1,
+	["spell"] = 	function() end,
+	["info"] = 	function() return "" end,
 	["desc"] = 	{
-		"For a while you constantly feel every mind around you.",
+		"You always feel every mind around you, through walls.",
 	}
 }
 
@@ -157,7 +135,6 @@ FSMASTER = add_spell {
 	["info"] = 	function()
 			return ""
 	end,
-	["bonus"] = 	"At level 50 you know every trap at a glance.",
 	["desc"] = 	{
 		"Reveals absolutely everything about one item.",
 	}

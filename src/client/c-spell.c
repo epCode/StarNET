@@ -986,6 +986,75 @@ s32b get_force_power(void) {
 	return(ok ? s : -1);
 }
 
+/* Passive powers have a place of their own in the 'm' menu */
+bool has_passives(void) {
+	return(p_ptr->pclass == CLASS_JEDI || p_ptr->pclass == CLASS_SITH || p_ptr->pclass == CLASS_TEMPLE_GUARD || exec_lua(0, "return known_powers(1)") > 0);
+}
+
+/* All of them, and what they do */
+void show_passives(void) {
+	int num = exec_lua(0, "return known_powers(1)"), first = 0, shown, back[64], pages = 0;
+	char choice;
+
+	if (!num) {
+		c_msg_print("You have no passive powers yet. They are found in old temples, and each one costs a kyber crystal.");
+		return;
+	}
+	Term_save();
+	while (TRUE) {
+		Term_clear();
+		c_prt(TERM_L_BLUE, format("Your passive powers: %d. They cost nothing and always work.", num), 1, 1);
+		shown = exec_lua(0, format("return print_passives(%d, 3, 23)", first));
+		if (shown < 1) shown = 1;
+		if (!get_com(num > shown ? format("(%d-%d of %d. SPACE = more, - = back, ESC) ", first + 1, first + shown, num) : "(ESC = back) ", &choice)) break;
+		if (choice == ' ' || choice == '+') {
+			if (first + shown >= num) first = pages = 0;
+			else {
+				if (pages < 64) back[pages++] = first;
+				first += shown;
+			}
+		} else if (choice == '-' && pages) first = back[--pages];
+	}
+	Term_load();
+}
+
+/* Lightsaber forms: pick one of those that you know. Everybody who trains with a lightsaber can do that. */
+void do_forms(void) {
+	int list[12], n = 0, i, y;
+	char choice, name[40];
+	bool on;
+
+	for (i = 1; i < 9; i++) if (p_ptr->forms & (1 << i)) list[n++] = i;
+	Term_save();
+	Term_clear();
+	c_prt(TERM_L_BLUE, "Lightsaber forms. You get better at a form when you fight in it.", 1, 1);
+	y = 3;
+	for (i = 0; i < n; i++) {
+		on = p_ptr->form == list[i];
+		strncpy(name, string_exec_lua(0, format("return form_name(%d)", list[i])), sizeof(name) - 1);
+		name[sizeof(name) - 1] = 0;
+		c_prt(on ? TERM_L_GREEN : TERM_WHITE, format(" %c) %-22s rank %d of 5%s", I2A(i), name, (int)p_ptr->form_hits[list[i]], on ? "   (you use this one)" : ""), y++, 1);
+		c_prt(TERM_SLATE, string_exec_lua(0, format("return form_desc(%d)", list[i])), y++, 5);
+	}
+	if (n) c_prt(TERM_WHITE, format(" %c) No form", I2A(n)), y++, 1);
+	if (p_ptr->forms & (1 << 9)) {
+		y++;
+		c_prt(TERM_YELLOW, format("    %-22s rank %d of 5   (on by itself with two lightsabers)", string_exec_lua(0, "return form_name(9)"), (int)p_ptr->form_hits[9]), y++, 1);
+		c_prt(TERM_SLATE, string_exec_lua(0, "return form_desc(9)"), y++, 5);
+	}
+	while (get_com(n ? format("(%c-%c = use it, ESC) ", I2A(0), I2A(n)) : "(ESC = back) ", &choice)) {
+		i = islower(choice) ? A2I(choice) : -1;
+		if (!n || i < 0 || i > n) {
+			bell();
+			continue;
+		}
+		Term_load();
+		Send_activate_skill(MKEY_STANCE, 10 + (i == n ? 0 : list[i]), 0, 0, 0, 0);
+		return;
+	}
+	Term_load();
+}
+
 /* Look inside of a holocron. (Negative item: in a shop) */
 void browse_school_spell(int item, int book, int pval) {
 	object_type *o_ptr = item < 0 ? &store.stock[-item - 1] : &inventory[item];

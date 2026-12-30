@@ -906,7 +906,7 @@ int npc_share(int m_idx) {
 }
 
 /* Shoot or hit. Returns FALSE if he can do neither from here. */
-static bool npc_attack(int m_idx, int t_idx) {
+bool npc_attack(int m_idx, int t_idx) {
 	monster_type *m_ptr = &m_list[m_idx], *t_ptr = &m_list[t_idx];
 	int d = distance(m_ptr->fy, m_ptr->fx, t_ptr->fy, t_ptr->fx), i, dam = 0, lev = race_inf(m_ptr)->level;
 

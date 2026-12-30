@@ -692,6 +692,8 @@ s16b hp_player(int Ind, int num, bool quiet, bool autoeffect) {
 
 
 	if (p_ptr->no_heal && !autoeffect) return(FALSE);
+	/* StarNET: Hate lets nothing heal */
+	if (p_ptr->tim_hate) return(FALSE);
 
 #ifdef AUTO_RET_NEW /* for drain life etc */
 	/* Don't allow phase/teleport for auto-retaliation methods */

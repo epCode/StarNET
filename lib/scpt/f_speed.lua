@@ -58,7 +58,6 @@ FJUMP = add_spell {
 	["info"] = 	function()
 			return "dur "..(8 + get_level(Ind, FJUMP, 30)).."+d10"
 	end,
-	["bonus"] = 	"From level 20 on you always land on your feet.",
 	["desc"] = 	{
 		"Long, floating jumps carry you over water, lava and rough ground.",
 	}
@@ -132,7 +131,6 @@ FSLOW = add_spell {
 	["info"] = 	function()
 			return "power "..(10 + get_level(Ind, FSLOW, 120))
 	end,
-	["bonus"] = 	"At level 45 you glide over the ground. At 50 nobody throws you around.",
 	["desc"] = 	{
 		"Drags at everyone in sight until they can barely keep up.",
 	}

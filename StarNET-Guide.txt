@@ -61,8 +61,11 @@ Contents
     (5.2) How strong is it?
     (5.3) Using the Force
     (5.4) Where to find holocrons
-    (5.5) All techniques
-    (5.6) Energy and failure
+    (5.5) Passive powers
+    (5.6) Kyber crystals
+    (5.7) Lightsaber forms
+    (5.8) All techniques
+    (5.9) Energy and failure
 (6) Weapons
     (6.1) Blasters
     (6.2) Power packs
@@ -825,12 +828,13 @@ The list behind the key m grows with your character, so its letters change. Its
 numbers do not. Type @ and the number:
 
   1  fight with both weapons, or only with the first
-  3  holo-disguise and its powers       9   your chance to interrupt
-  4  fire until it drops, on or off     10  set a trap
-  5  fighting techniques                11  the Force
-  6  shooting techniques, making packs  12  mix a demolition charge
-  8  your chance to dodge               13  combat stance
-                                        14  your chance to parry and block
+  3   holo-disguise and its powers       9   your chance to interrupt
+  4   fire until it drops, on or off     10  set a trap
+  5   fighting techniques                11  the Force
+  6   shooting techniques, making packs  12  mix a demolition charge
+  8   your chance to dodge               13  combat stance
+  20  show your passive powers           14  your chance to parry and block
+  21  change your lightsaber form
 
 THREE KINDS OF MACROS
 
@@ -980,6 +984,7 @@ how you fight. Yellow numbers mean that something is drained and can be
 restored.
 
   Bl Df Of  balanced, defensive or offensive stance
+  F1 to F7  the lightsaber form that you use. 5s is Shien, 5d is Djem So
   DH MH     you use both weapons, or only the one in your main hand
   FK        fire until it drops is on
 
@@ -1305,7 +1310,7 @@ WAYS TO COME BACK
   Datachip of Life  read by another player who stands right next to you. Not in
                     vaults and not over water. It is also the only way to stay
                     where your things are.
-  Revive Ally       a technique of the Force that heals does the same, see 5.5.
+  Revive Ally       a technique of the Force that heals does the same, see 5.8.
                     It costs 40% of your experience if the healer is new to it,
                     and 20% if he is level 50.
   Instant revival   only for Everlasting characters, see below.
@@ -2413,7 +2418,8 @@ Marksmanship teaches you these. They are on the m key.
 -------------------------------------------------------------------------------
 
 Soldiers, Temple Guards, Infiltrators, Bounty Hunters and Sith can stand in
-three ways. Press m. Changing takes half a turn.
+three ways. Press m. Changing takes half a turn. With a lightsaber in your
+hands you fight in forms instead, see 5.7.
 
   Balanced   normal.
   Defensive  You block much more with a shield. Without a shield you parry
@@ -2513,10 +2519,11 @@ you do not have to carry the holocron around.
 
   * Press 'b' to look into a holocron. It shows what the technique does, what
     it would do for you, and what it costs.
-  * Press 'r' to learn from it. That takes skill points: 2 for the simplest
-    techniques and up to 13 for the hardest. (It is 2 plus a quarter of the
+  * Press 'r' to learn from it. That takes skill points: 1 for the simplest
+    techniques and up to 6 for the hardest. (It is 1 plus a twentieth of the
     base level. A Temple Guard pays one and a half times as much, an
-    Adventurer twice as much.) Afterwards the holocron is dark and gone.
+    Adventurer twice as much.) What you learn in a temple costs none.
+    Afterwards the holocron is dark and gone.
   * Every technique has a base level. It may be up to twice as high as your
     own level: at level 10 you can learn techniques of base level 20, at level
     20 those of base level 40.
@@ -2535,9 +2542,6 @@ power 1 at level 20 and power 30 at level 50. The skill Potency makes
 everything stronger, up to 40 percent. The skill The Force gives you more
 energy.
 
-Some techniques have a side benefit. You have it all the time as soon as you
-know the technique and have reached the level that is written there.
-
 
 (5.3) Using the Force
 -------------------------------------------------------------------------------
@@ -2549,8 +2553,11 @@ know the technique and have reached the level that is written there.
   * /arf Force Push makes you use Force Push by yourself when an enemy is next
     to you, instead of your weapon. Every attack works. /arf - stops it. You
     can also press 'o' while you read about a technique.
-  * Thick gloves and heavy armour get in the way, and nobody can use the Force
-    while training Force Resistance.
+  * Thick gloves get in the way, and nobody can use the Force while training
+    Force Resistance.
+  * Heavy armour gets in the way very soon: a Jedi or Sith can wear 10 lb, a
+    Temple Guard 20 lb. Every pound more takes away a tenth of your energy and
+    of your passive powers. No training helps against that.
 
 
 (5.4) Where to find holocrons
@@ -2559,265 +2566,547 @@ know the technique and have reached the level that is written there.
   * The Holocron Dealer (9) sells simple ones, up to base level 10. What he
     has changes all the time.
   * Dungeons: they lie around or are dropped like other loot, but rarely.
-  * Temples: long ago the Jedi and the Sith built temples in many places. Now
-    and then you find one on a dungeon floor from level 5 on. Statues stand in
-    it, somebody or something guards it, and on the altar there is usually a
-    holocron with a technique that no shop sells. In a Jedi temple it is
-    mostly one for Jedi or for everybody, in a Sith temple one for Sith or for
-    everybody.
+  * Temples: long ago the Jedi and the Sith built temples in many places.
+    About every fifth dungeon floor from level 5 on has one. Some are small,
+    some have many rooms. Statues stand in them, somebody or something guards
+    them, and holocrons float above the altars. Step on an altar to see what
+    its holocron holds.
+  * Stasis chambers: tiny sealed rooms with one holocron and no guards. There
+    is a way in, but you have to find it.
+  * What you learn from an altar is free, and it is always something that you
+    can use and don't know yet. The deeper the floor, the higher the
+    technique. But a holocron teaches only one person. Then it falls to dust.
+    In a party, decide who gets it.
+  * Most of the techniques in the list below are only found in dungeons and
+    temples. No shop has them.
   * Great Holocrons hold two or three techniques. They are very rare. You can
     learn from one again and again until everything in it is learned.
 
 
-(5.5) All techniques
+(5.5) Passive powers
+-------------------------------------------------------------------------------
+
+A passive power is never switched on and costs no energy. Once you have it, it
+is a part of you, for good. This is what a Jedi or Sith has instead of heavy
+equipment. You can have each one only once, but it adds up with what you wear.
+
+  * They are only found on altars in temples and in stasis chambers, never in
+    shops or in loot. Most altars hold a technique, few a passive power.
+  * Each one costs a kyber crystal that you carry. Without one you can't open
+    the holocron and have to leave it behind.
+  * A passive power is found on dungeon levels around its own base level. The
+    low ones are in low temples, the high ones far below. Two of them are much
+    rarer than the others.
+  * Heavy armour makes all of them weaker, see 5.3.
+  * Press 'm' and choose 'Show passive powers' to see yours and what they do.
+  * Adventurers can only have five, and only those that are not for Jedi or
+    Sith alone.
+
+
+(5.6) Kyber crystals
+-------------------------------------------------------------------------------
+
+You can carry three of them. They stay with you when you die. Nobody sells
+them, but some shops pay a lot for one. There are several ways to get one, and
+all of them are hard. People talk about them: listen to the rumours in the
+cantina, and read datachips of Rumours.
+
+
+(5.7) Lightsaber forms
+-------------------------------------------------------------------------------
+
+Forms are ways to fight with a lightsaber. They have nothing to do with the
+Force: everybody who trains Lightsaber Combat can use them. With a lightsaber
+in your hands they take the place of the stances.
+
+  * Nobody knows a form at the beginning. Look for drawings of a lightsaber
+    fight in temples. Some teach you right away, and then they are gone.
+    Others are guarded: you have to win a fight against an old Temple Guard or
+    a Force ghost first. Those stay, and others can try, too.
+  * Press 'm' and choose 'Change lightsaber form'. One form is on at a time.
+    It costs nothing, but changing takes a turn.
+  * You get better at a form by fighting in it. There are five ranks.
+
+  * Form I: Shii-Cho: The basic form. You hit more often and defend a bit
+    better.
+  * Form II: Makashi: The duelist's form. Much better against one enemy,
+    worse against more.
+  * Form III: Soresu: Pure defense. You parry far more and deflect bolts,
+    but hit softer.
+  * Form IV: Ataru: Fast and acrobatic. One more blow and more dodging, but
+    less armor.
+  * Form V: Shien: Deflected bolts go straight back at whoever fired them.
+  * Form V: Djem So: Every parry turns into a strike of your own.
+  * Form VI: Niman: The balanced form. A bit of everything, and techniques
+    cost less energy.
+  * Form VII: Juyo: The most aggressive form. Two more blows, but much less
+    defense.
+  * Jar'Kai: One more blow with a lightsaber in each hand, whatever form you
+    use.
+
+
+(5.8) All techniques
 -------------------------------------------------------------------------------
 
 In brackets: base level, the level you need to learn it, the skill points for
-a Jedi or a Sith, and the energy.
+a Jedi or a Sith if you learn it from a holocron that you carry, and the
+energy.
 
 - Telekinesis: for everybody
 
-    Force Push  (base 1, from level 1, 2 points, energy 3)
+    Force Push  (base 1, from level 1, 1 point, energy 3)
       Shoves an enemy with the Force.
-    Force Unlock  (base 5, from level 3, 3 points, energy 4)
+    Force Unlock  (base 5, from level 3, 1 point, energy 4)
       Breaks traps and pops locks open without touching them.
-    Force Pull  (base 8, from level 4, 4 points, energy 6)
+    Force Pull  (base 8, from level 4, 1 point, energy 6)
       Yanks an enemy over to you.
-    Throw Debris  (base 12, from level 6, 5 points, energy 8)
+    Throw Debris  (base 12, from level 6, 1 point, energy 8)
       Picks up loose rock and scrap and hurls it at a group.
-    Force Toss  (base 15, from level 8, 5 points, energy 10)
+    Force Toss  (base 15, from level 8, 1 point, energy 10)
       Sends one of your items to another player, wherever they are. Aim
       at the player first. In a party of two it finds your friend by
       itself.
-    Force Blast  (base 20, from level 10, 7 points, energy 10)
+    Force Blast  (base 20, from level 10, 2 points, energy 10)
       A much harder shove that can knock an enemy senseless.
-    Repulse  (base 26, from level 13, 8 points, energy 18)
+    Repulse  (base 26, from level 13, 2 points, energy 18)
       Throws back everything around you at once.
-    Ground Slam  (base 35, from level 18, 10 points, energy 30)
-      Shakes the ground hard enough to bring walls down. Side benefit:
-      At level 40, raw energy barely burns you.
-    Force Hammer  (base 40, from level 20, 12 points, energy 25)
+    Levitate Enemy  (base 32, from level 16, 2 points, energy 22)
+      Lifts a group of enemies off the ground. They can't move or hit,
+      but they can still shoot. Strong ones come down sooner.
+    Ground Slam  (base 35, from level 18, 2 points, energy 30)
+      Shakes the ground hard enough to bring walls down.
+    Disarm  (base 36, from level 18, 2 points, energy 14)
+      Tears the blaster out of an enemy's hands. He can't shoot for a
+      while.
+    Boulder Throw  (base 40, from level 20, 3 points, energy 26)
+      Rips a rock out of the nearest wall and hurls it at one enemy.
+      There has to be a wall close to you, and it gets a hole.
+    Force Hammer  (base 40, from level 20, 3 points, energy 25)
       Slams an enemy with crushing force.
+    Weightless Load  (passive, base 38, from level 19)
+      You can carry twice as much.
+    Strength of the Force  (passive, base 40, from level 20)
+      +1 strength for every 10 levels.
+    Phantom Shove  (passive, base 66, from level 33)
+      Some of the enemies who hit you in close combat are thrown back.
+    Body of Energy  (passive, base 80, from level 40)
+      Raw energy barely burns you.
 
 - Force Speed: for everybody
 
-    Force Leap  (base 2, from level 1, 2 points, energy 3)
+    Force Leap  (base 2, from level 1, 1 point, energy 3)
       A quick jump out of harm's way.
-    Force Dash  (base 10, from level 5, 4 points, energy 12)
+    Force Dash  (base 10, from level 5, 1 point, energy 12)
       You blur, and are suddenly far away.
-    Force Jump  (base 14, from level 7, 5 points, energy 10)
+    Force Jump  (base 14, from level 7, 1 point, energy 10)
       Long, floating jumps carry you over water, lava and rough ground.
-      Side benefit: From level 20 on you always land on your feet.
-    Burst of Speed  (base 16, from level 8, 6 points, energy 30)
+    Burst of Speed  (base 16, from level 8, 1 point, energy 30)
       You move much faster for a while. Also speeds up nearby party
       members.
-    Force Charge  (base 20, from level 10, 7 points, energy 14)
+    Force Charge  (base 20, from level 10, 2 points, energy 14)
       Rushes you right up to your target.
-    Slow Enemies  (base 28, from level 14, 9 points, energy 20)
-      Drags at everyone in sight until they can barely keep up. Side
-      benefit: At level 45 you glide over the ground. At 50 nobody
-      throws you around.
+    Slow Enemies  (base 28, from level 14, 2 points, energy 20)
+      Drags at everyone in sight until they can barely keep up.
+    Wall Run  (base 30, from level 15, 2 points, energy 20)
+      You can cross cliffs, mountains and chasms for a while.
+    Rush Through  (base 42, from level 21, 3 points, energy 24)
+      Dash in a line through several enemies. You hit each one on the
+      way with your weapon.
+    Slipstream  (base 46, from level 23, 3 points, energy 45)
+      You and your party near you get much faster for a short time.
+    Evasive Flow  (base 50, from level 25, 3 points, energy 30)
+      You dodge three of four attacks and shots, but you can't attack
+      while it lasts.
+    Force Mass Slow  (base 72, from level 36, 4 points, energy 60)
+      Everybody in sight becomes much slower. Strong enemies shake a
+      part of it off.
+    Perfect Reflexes  (base 88, from level 44, 5 points, energy 80)
+      Extreme speed for a few turns. Afterwards you are slow and tired.
+    Safe Landing  (passive, base 30, from level 15)
+      Falls and pits never hurt you.
+    Living Grace  (passive, base 44, from level 22)
+      +1 dexterity for every 10 levels.
+    Unbound  (passive, base 56, from level 28)
+      You can't be paralyzed or slowed.
+    Natural Speed  (passive, base 64, from level 32)
+      +1 speed for every 5 levels, up to +10 at level 50.
+    Floating Step  (passive, base 86, from level 43)
+      You glide over water, lava and rough ground.
+    Blur  (passive, base 96, from level 48)
+      +5 speed, on top of Natural Speed.
 
 - Mind Tricks: for everybody but Temple Guards
 
-    Confuse  (base 1, from level 1, 2 points, energy 3)
+    Confuse  (base 1, from level 1, 1 point, energy 3)
       Clouds one enemy's mind so they stumble around.
-    Go Home and Rest  (base 4, from level 2, 3 points, energy 5)
+    Go Home and Rest  (base 4, from level 2, 1 point, energy 5)
       Suggests to an enemy that they would like a nap.
-    Mind Probe  (base 7, from level 4, 3 points, energy 5)
+    Mind Probe  (base 7, from level 4, 1 point, energy 5)
       Pushes painfully into an enemy's mind. Has no effect on droids and
       other mindless things.
-    Break Concentration  (base 12, from level 6, 5 points, energy 18)
+    Break Concentration  (base 12, from level 6, 1 point, energy 18)
       Stops an enemy from using their own powers for a while.
-    Confuse the Crowd  (base 18, from level 9, 6 points, energy 14)
-      Clouds the mind of everyone you can see. Side benefit: From level
-      30 on, confusion wears off sooner.
-    Force Cloak  (base 22, from level 11, 7 points, energy 24)
+    Confuse the Crowd  (base 18, from level 9, 1 point, energy 14)
+      Clouds the mind of everyone you can see.
+    Force Cloak  (base 22, from level 11, 2 points, energy 24)
       Makes others look right past you.
-    Mind Spike  (base 25, from level 13, 8 points, energy 14)
+    Mind Spike  (base 25, from level 13, 2 points, energy 14)
       Drives a spike of pain into an enemy's mind. Has no effect on
-      droids and other mindless things. Side benefit: At level 40 it is
-      hard to drive you mad.
-    You Are Not Needed  (base 33, from level 17, 10 points, energy 6)
+      droids and other mindless things.
+    Distant Noise  (base 30, from level 15, 2 points, energy 10)
+      Enemies leave their posts and walk to the spot you point at. Those
+      who fight you already don't fall for it so easily.
+    You Are Not Needed  (base 33, from level 17, 2 points, energy 6)
       Convinces an enemy to ignore you completely. Holding on to them
-      slowly drains your energy. Side benefit: You also learn Release
-      Minds. At level 50 nearly nothing shakes you.
+      slowly drains your energy.
+    Deep Sleep  (base 40, from level 20, 3 points, energy 32)
+      Puts everybody in sight to sleep. Blaster noise doesn't wake them.
+    Turncoat  (base 46, from level 23, 3 points, energy 26)
+      One enemy attacks his own friends for a while.
+    Phantom Double  (base 52, from level 26, 3 points, energy 40)
+      A false copy of you appears where you stand. Most enemies attack
+      it instead of you.
+    Erase Memory  (base 58, from level 29, 3 points, energy 38)
+      An enemy forgets all of his special powers, for good. He still
+      knows how to use a blaster.
+    Panic  (base 64, from level 32, 4 points, energy 42)
+      Everybody in sight runs away. While they run they take 30% more
+      damage.
+    Battle of Wills  (base 74, from level 37, 4 points, energy 30)
+      Freezes one enemy, even a named one, for as long as you do nothing
+      else. It costs energy every turn.
+    Command the Crowd  (base 90, from level 45, 5 points, energy 110)
+      All weak-minded enemies in sight fight for you for a short time.
+    Unseen  (passive, base 46, from level 23)
+      Much better stealth. Enemies take longer to notice you.
+    Deep Connection  (passive, base 52, from level 26)
+      +1 intelligence and wisdom for every 10 levels.
+    Clear Head  (passive, base 54, from level 27)
+      Confusion hardly touches you, and it is hard to drive you mad.
+    Weak Minds  (passive, base 70, from level 35)
+      Your mind tricks are harder to resist, and simple enemies
+      sometimes ignore you.
+    Mind Fortress  (passive, base 78, from level 39)
+      Attacks on your mind usually fail.
 
 - Force Sense: for everybody
 
-    Sense Presence  (base 1, from level 1, 2 points, energy 3)
+    Sense Presence  (base 1, from level 1, 1 point, energy 3)
       You feel every creature close to you, even through walls.
-    Sense Danger  (base 4, from level 2, 3 points, energy 3)
-      Feels out traps nearby.
-    Sense Passages  (base 7, from level 4, 3 points, energy 5)
+    Sense Passages  (base 7, from level 4, 1 point, energy 5)
       Finds doors, stairs and hidden ways nearby.
-    Study Object  (base 10, from level 5, 4 points, energy 10)
-      Tells you what an item does. At power 17 it covers everything you
-      carry.
-    Sense Surroundings  (base 14, from level 7, 5 points, energy 14)
-      Builds a picture of the area in your mind. Side benefit: From
-      level 30 on, nothing can hide from you.
-    See the Hidden  (base 18, from level 9, 6 points, energy 10)
-      Cloaks and camouflage no longer fool you.
-    Battle Awareness  (base 28, from level 14, 9 points, energy 30)
-      For a while you constantly feel every mind around you.
-    Know Object  (base 36, from level 18, 11 points, energy 30)
-      Reveals absolutely everything about one item. Side benefit: At
-      level 50 you know every trap at a glance.
+    Sense Surroundings  (base 14, from level 7, 1 point, energy 14)
+      Builds a picture of the area in your mind.
+    Read Weakness  (base 34, from level 17, 2 points, energy 10)
+      Shows what an enemy resists. From then on you do more damage to
+      him.
+    Know Object  (base 36, from level 18, 2 points, energy 30)
+      Reveals absolutely everything about one item.
+    Sense Machines  (base 38, from level 19, 2 points, energy 14)
+      Feel every droid and every trap near you, through walls.
+    Shatterpoint  (base 44, from level 22, 3 points, energy 22)
+      Find the weak point. Your next hit on this enemy does two and a
+      half times as much damage.
+    Study the Hoard  (base 54, from level 27, 3 points, energy 50)
+      You learn everything about all that you carry and all that lies on
+      the floor in sight.
+    Sense Danger  (passive, base 20, from level 10)
+      You notice every trap before you step on it.
+    Inner Light  (passive, base 26, from level 13)
+      You light up everything around you. You need no lamp.
+    See the Hidden  (passive, base 28, from level 14)
+      Cloaks and camouflage never fool you.
+    Study Object  (passive, base 32, from level 16)
+      You know what an item does as soon as you pick it up.
+    Blind Fighting  (passive, base 48, from level 24)
+      Darkness, blindness and invisible enemies don't bother you.
+    Deep Reserves  (passive, base 50, from level 25)
+      A quarter more Force energy.
+    Battle Reflexes  (passive, base 62, from level 31)
+      You dodge more attacks, growing with your level. Not in heavy
+      armor.
+    Shared Senses  (passive, base 66, from level 33)
+      Party members near you see every creature that you can see or
+      feel.
+    Battle Awareness  (passive, base 76, from level 38)
+      You always feel every mind around you, through walls.
+    Unbroken Focus  (passive, base 80, from level 40)
+      You can't be confused, stunned, blinded, scared or held.
+    Effortless  (passive, base 88, from level 44)
+      All techniques cost a fifth less energy.
 
 - Lightsaber: for everybody
 
-    Ignite  (base 1, from level 1, 2 points, energy 2)
+    Ignite  (base 1, from level 1, 1 point, energy 2)
       Lights up the area with the glow of your blade.
-    Form I: Shii-Cho  (base 3, from level 2, 2 points, energy 5)
-      The basic form. You defend better and hit more often.
-    Saber Throw  (base 8, from level 4, 4 points, energy 7)
+    Saber Throw  (base 8, from level 4, 1 point, energy 7)
       Throws your spinning lightsaber past your target, through everyone
       in its way. At a wall or the end of its range it curves back to
       you and can hit everyone once more. Each time your target takes
       1.5 normal strikes, everyone else half of that. The range grows
       with your level. Until it is back you can't fight, block or
       deflect.
-    Form III: Soresu  (base 18, from level 9, 6 points, energy 16)
-      Pure defense. Blaster bolts bounce off your blade.
-    Form IV: Ataru  (base 28, from level 14, 9 points, energy 28)
-      Fast and acrobatic. You get one more attack each turn.
-    Form V: Djem So  (base 38, from level 19, 11 points, energy 40)
-      Turns every block into an attack. Stops about half of all blows
-      and gives you two more attacks.
+    Sun Djem  (base 38, from level 19, 2 points, energy 18)
+      One strike at an enemy next to you that cuts his blaster in half.
+      He can never shoot it again.
+    Whirlwind Cut  (base 46, from level 23, 3 points, energy 24)
+      One spin that hits everybody next to you.
+    Cut Through  (base 52, from level 26, 3 points, energy 20)
+      Melts a way through doors and walls with the blade.
+    Twin Throw  (base 60, from level 30, 4 points, energy 20)
+      Throws both of your lightsabers in two different arcs. Needs one
+      in each hand.
+    Orbiting Blade  (base 70, from level 35, 4 points, energy 45)
+      Your spinning lightsaber circles around you and cuts everybody
+      close, twice a second. Until it is back you can't fight or block.
+    Guided Strikes  (passive, base 42, from level 21)
+      You hit more easily and land more critical hits.
+    Blade and Arm  (passive, base 58, from level 29)
+      More damage with a lightsaber, growing with your level.
+    Natural Deflection  (passive, base 68, from level 34)
+      You deflect some blaster bolts even without a stance.
+    Flow of Battle  (passive, base 76, from level 38)
+      One more blow every turn with a lightsaber.
+    Retaliation  (passive, base 84, from level 42)
+      The harder an enemy hits you, the harder you hit back.
 
 - Healing: for Jedi, Temple Guards, Adventurers
 
-    Purge Toxins  (base 1, from level 1, 2 points, energy 4)
+    Purge Toxins  (base 1, from level 1, 1 point, energy 4)
       Cures poison, sickness and bleeding. Also helps players next to
       you.
-    Soothe Wounds  (base 3, from level 2, 2 points, energy 8)
+    Soothe Wounds  (base 3, from level 2, 1 point, energy 8)
       Heals part of your health, up to a limit that grows with its
       power. Also heals players next to you for 3/4 of the amount.
-    Clear the Mind  (base 10, from level 5, 4 points, energy 12)
+    Clear the Mind  (base 10, from level 5, 1 point, energy 12)
       Shakes off fear, confusion, blindness and stun. Also heals some of
       your sanity.
-    Heal Wounds  (base 18, from level 9, 6 points, energy 25)
+    Heal Wounds  (base 18, from level 9, 1 point, energy 25)
       Heals part of your health, up to a limit that grows with its
       power. Also heals players next to you for 3/4 of the amount.
-    Healing Trance  (base 22, from level 11, 7 points, energy 20)
-      Your wounds keep closing by themselves for a while. Side benefit:
-      From level 30 on you heal faster, and poison wears off sooner.
-    Restore the Body  (base 28, from level 14, 9 points, energy 45)
+    Healing Trance  (base 22, from level 11, 2 points, energy 20)
+      Your wounds keep closing by themselves for a while.
+    Restore the Body  (base 28, from level 14, 2 points, energy 45)
       Repairs lost attributes and lost experience.
-    Revive Ally  (base 30, from level 15, 9 points, energy 100)
+    Cleanse the Group  (base 30, from level 15, 2 points, energy 20)
+      Cures poison, cuts, stun and confusion for you and everybody near
+      you.
+    Revive Ally  (base 30, from level 15, 2 points, energy 100)
       Revives a fallen player whose med drone is right next to you. The
-      higher its power, the less experience they lose. Side benefit: At
-      level 40, cuts and stuns wear off sooner.
-    Restore Health  (base 39, from level 20, 11 points, energy 60)
+      higher its power, the less experience they lose.
+    Steady Pulse  (base 34, from level 17, 2 points, energy 30)
+      Slow healing that lasts very long.
+    Restore Health  (base 39, from level 20, 2 points, energy 60)
       Heals part of your health, up to a limit that grows with its
-      power. Also heals players next to you for 3/4 of the amount. Side
-      benefit: At level 50 you lose less when a med drone brings you
-      back.
+      power. Also heals players next to you for 3/4 of the amount.
+    Quiet Breathing  (passive, base 48, from level 24)
+      Your energy comes back twice as fast.
+    Quick Recovery  (passive, base 50, from level 25)
+      Poison, cuts and stun wear off much sooner.
+    Crucitorn  (passive, base 58, from level 29)
+      Damage arrives spread out over the next turns, not at once.
+    Closing Wounds  (passive, base 60, from level 30)
+      Your wounds always close by themselves.
+    Clean Blood  (passive, base 68, from level 34)
+      Poison can't hurt you at all.
+    Second Heartbeat  (passive, base 84, from level 42)
+      A fifth more health.
+    Gentle Return  (passive, base 94, from level 47)
+      You lose much less experience when you die.
 
 - Protection: for Jedi, Temple Guards, Adventurers
 
-    Force Barrier  (base 1, from level 1, 2 points, energy 2)
+    Force Barrier  (base 1, from level 1, 1 point, energy 2)
       Wraps you in a barrier that softens blows.
-    Endure Elements  (base 7, from level 4, 3 points, energy 6)
+    Endure Elements  (base 7, from level 4, 1 point, energy 6)
       Fire and cold hurt you much less. At power 10 also lightning and
       acid, at power 20 also poison. Also protects players next to you.
-    Repel Aggression  (base 14, from level 7, 5 points, energy 16)
+    Repel Aggression  (base 14, from level 7, 1 point, energy 16)
       Villains struggle to get close enough to hit you, and you shrug
       off their tricks.
-    Kinetic Shield  (base 24, from level 12, 8 points, energy 24)
-      Stops about half of all blows and shots. Side benefit: From level
-      30 on, droids often fail to touch you.
-    Force Field  (base 30, from level 15, 9 points, energy 40)
+    Kinetic Shield  (base 24, from level 12, 2 points, energy 24)
+      Stops about half of all blows and shots.
+    Force Field  (base 30, from level 15, 2 points, energy 40)
       Leaves a standing field where you are. Enemies have to break it
-      before they can step inside. Side benefit: At level 40, Imperials
-      often fail to touch you.
-    Energy Shield  (base 36, from level 18, 11 points, energy 50)
-      Damage drains your energy instead of your health. Side benefit: At
-      level 50, all villains often fail to touch you.
+      before they can step inside.
+    Energy Shield  (base 36, from level 18, 2 points, energy 50)
+      Damage drains your energy instead of your health.
+    Barrier Wall  (base 46, from level 23, 3 points, energy 70)
+      A ring of pure Force around you. Who is inside stays inside.
+      Nobody and nothing gets in from outside: no enemies, no shots, no
+      powers. Nobody can teleport in, or take you out.
+    Breath Control  (passive, base 34, from level 17)
+      Gas and drowning can't hurt you.
+    Skin of the Force  (passive, base 36, from level 18)
+      +1 armor per level, as long as you wear no heavy armor.
+    Stand Firm  (passive, base 42, from level 21)
+      Nobody can push, pull or teleport you away.
+    Enduring Body  (passive, base 52, from level 26)
+      +1 constitution for every 10 levels.
+    Elemental Endurance  (passive, base 62, from level 31)
+      You resist fire, cold, lightning and acid.
+    Whole  (passive, base 72, from level 36)
+      Your experience can't be drained.
+    Ward Against the Dark  (passive, base 74, from level 37)
+      Lightning, choking and draining do half damage to you and your
+      party.
+    Hardened Senses  (passive, base 82, from level 41)
+      You resist sound, light, darkness and shrapnel.
+    Fortress  (passive, base 90, from level 45)
+      Huge armor and all resistances, but -5 speed forever.
+    Fire and Ice  (passive, base 96, from level 48)
+      Fire and cold can't hurt you at all.
+    Untouchable  (passive, base 98, from level 49)
+      Droids, Imperials and other villains often fail to touch you.
 
 - Lightning: for Sith, Adventurers
 
-    Shock  (base 1, from level 1, 2 points, energy 3)
+    Shock  (base 1, from level 1, 1 point, energy 3)
       A crackling jolt from your fingertips. It sometimes arcs through
       everyone in line.
-    Chain Lightning  (base 12, from level 6, 5 points, energy 8)
+    Chain Lightning  (base 12, from level 6, 1 point, energy 8)
       Jumps from one enemy to the next.
-    Force Lightning  (base 18, from level 9, 6 points, energy 9)
+    Force Lightning  (base 18, from level 9, 1 point, energy 9)
       A steady stream of lightning. It sometimes arcs through everyone
       in line.
-    Lightning Burst  (base 24, from level 12, 8 points, energy 16)
-      Lightning explodes over a whole group. Side benefit: From level 30
-      on, electricity barely bothers you.
-    Living Storm  (base 30, from level 15, 9 points, energy 22)
+    Lightning Burst  (base 24, from level 12, 2 points, energy 16)
+      Lightning explodes over a whole group.
+    Living Storm  (base 30, from level 15, 2 points, energy 22)
       Lightning crackles around you and strikes enemies by itself.
-    Lightning Strike  (base 38, from level 19, 11 points, energy 24)
+    Static Field  (base 32, from level 16, 2 points, energy 20)
+      Shocks everybody who stands next to you, every turn.
+    Lightning Strike  (base 38, from level 19, 2 points, energy 24)
       All your hate in a single, blinding bolt. It sometimes arcs
       through everyone in line.
+    Forked Lightning  (base 44, from level 22, 3 points, energy 20)
+      One bolt splits and hits three enemies.
+    Ball Lightning  (base 50, from level 25, 3 points, energy 34)
+      A slow ball that drifts forward and shocks everything it passes.
+    Charged Blade  (base 56, from level 28, 3 points, energy 40)
+      Your weapon does lightning damage too.
+    Lightning Fence  (base 62, from level 31, 4 points, energy 48)
+      A line of lightning on the ground that burns whoever crosses it.
+    Crackling Skin  (passive, base 52, from level 26)
+      Whoever hits you in close combat gets shocked.
+    Lightning in the Bones  (passive, base 60, from level 30)
+      You resist lightning. From level 45 on it can't hurt you at all.
+    Storm in the Blood  (passive, base 82, from level 41)
+      All your lightning does a quarter more damage.
 
 - Choke: for Sith
 
-    Force Choke  (base 1, from level 1, 2 points, energy 4)
+    Force Choke  (base 1, from level 1, 1 point, energy 4)
       Squeezes an enemy's throat from across the room. Does nothing to
       droids or anything else that does not breathe.
-    Hold in Place  (base 9, from level 5, 4 points, energy 8)
+    Hold in Place  (base 9, from level 5, 1 point, energy 8)
       Freezes one enemy in place until something hurts them, and leaves
       them slow afterwards.
-    Force Strangle  (base 22, from level 11, 7 points, energy 12)
+    Force Strangle  (base 22, from level 11, 2 points, energy 12)
       A much tighter grip. Does nothing to droids or anything else that
       does not breathe.
-    Force Crush  (base 30, from level 15, 9 points, energy 20)
-      Crumples an enemy like a ration tin. Works on droids too. Side
-      benefit: At level 40, nothing can drain your strength.
-    Strangle the Room  (base 38, from level 19, 11 points, energy 45)
+    Force Crush  (base 30, from level 15, 2 points, energy 20)
+      Crumples an enemy like a ration tin. Works on droids too.
+    Strangle the Room  (base 38, from level 19, 2 points, energy 45)
       Chokes every living enemy you can see.
+    Slow Suffocation  (base 68, from level 34, 4 points, energy 46)
+      Chokes an enemy, and goes on when he hides behind a wall. Gets
+      worse every turn. Does nothing to droids.
+    Stop the Heart  (base 88, from level 44, 5 points, energy 90)
+      Kills a weaker living enemy outright. Strong and named ones only
+      get hurt.
+    Tightening Grip  (passive, base 64, from level 32)
+      Everyone you choke is slowed as well.
+    Unbending  (passive, base 70, from level 35)
+      None of your attributes can be drained.
 
 - Rage: for Sith
 
-    Fury  (base 1, from level 1, 2 points, energy 4)
+    Fury  (base 1, from level 1, 1 point, energy 4)
       Anger drives out fear and steadies your hand.
-    Instill Fear  (base 4, from level 2, 3 points, energy 4)
-      Sends enemies around you running. Side benefit: From level 10 on
-      you feel no fear.
-    Feed on Pain  (base 10, from level 5, 4 points, energy 0)
-      Hurts you, and turns the pain into energy.
-    Hateful Endurance  (base 16, from level 8, 6 points, energy 16)
+    Instill Fear  (base 4, from level 2, 1 point, energy 4)
+      Sends enemies around you running.
+    Hateful Endurance  (base 16, from level 8, 1 point, energy 16)
       Too angry to die. You heal over time and resist mental attacks.
-    Unleash Rage  (base 26, from level 13, 8 points, energy 28)
+    Unleash Rage  (base 26, from level 13, 2 points, energy 28)
       Wild, reckless attacks. You hit harder and more often, but leave
-      yourself open. Side benefit: At level 40 your wounds close by
-      themselves.
-    Terrify the Room  (base 32, from level 16, 10 points, energy 26)
+      yourself open.
+    Terrify the Room  (base 32, from level 16, 2 points, energy 26)
       Everyone you can see panics.
+    Reckless Fury  (base 40, from level 20, 3 points, energy 22)
+      Your blows do double damage, but so does everything that hits you.
+    Consumed by Hate  (base 92, from level 46, 5 points, energy 100)
+      Three times as many blows, but nothing can heal you and you can't
+      teleport until it ends. Then you are tired.
+    Fearless  (passive, base 24, from level 12)
+      Nothing scares you.
+    Feed on Pain  (passive, base 36, from level 18)
+      A part of all damage you take becomes energy.
+    Hate Makes Strong  (passive, base 46, from level 23)
+      The more hurt you are, the harder you hit.
+    Killstreak  (passive, base 54, from level 27)
+      Each kill makes you faster for a while, up to +5. The enemy must
+      be at least half your level.
+    Scarred  (passive, base 56, from level 28)
+      +1 armor for every 2 levels and a tenth more health.
+    Hardened by Hate  (passive, base 66, from level 33)
+      You resist fire, cold, acid and poison.
+    Forged in Fire  (passive, base 88, from level 44)
+      Fire can't hurt you at all.
 
 - Jedi Mastery: for Jedi Masters
 
-    Tutaminis  (base 20, from level 10, 7 points, energy 20)
-      Catch energy with your bare hands. You resist all the elements and
-      raw energy.
-    Force Wave  (base 30, from level 15, 9 points, energy 35)
+    Force Wave  (base 30, from level 15, 2 points, energy 35)
       A huge wave of the Force rolls outward from you.
-    Inspire Allies  (base 36, from level 18, 11 points, energy 40)
+    Inspire Allies  (base 36, from level 18, 2 points, energy 40)
       You and everyone near you fight harder and take less damage.
-    Serenity  (base 46, from level 23, 13 points, energy 90)
-      A great wash of calm that heals you and everyone nearby. Side
-      benefit: At level 40 sabotaged gear cannot harm you. At 50 you
-      need no food.
+    Serenity  (base 46, from level 23, 3 points, energy 90)
+      A great wash of calm that heals you and everyone nearby.
+    Retribution  (base 80, from level 40, 5 points, energy 110)
+      For a few turns, all damage aimed at you is stored and not taken.
+      Then all of it is spread evenly over the enemies around you.
+    Tutaminis  (passive, base 52, from level 26)
+      You resist fire, cold, lightning, acid and raw energy.
+    Party Resistance  (passive, base 56, from level 28)
+      Everybody in your party on the same floor shares all resistances.
+      The same one from several people adds up.
+    Calm Center  (passive, base 64, from level 32)
+      Your techniques fail half as often.
+    Guardian's Presence  (passive, base 74, from level 37)
+      Party members near you take a tenth less damage.
+    One Against Many  (passive, base 86, from level 43)
+      The more enemies stand next to you, the less each of them hurts
+      you.
+    Free of Need  (passive, base 90, from level 45)
+      You need no food, and sabotaged gear can't harm you.
 
 - Sith Mastery: for Sith Masters
 
-    Drain Life  (base 20, from level 10, 7 points, energy 22)
+    Drain Life  (base 20, from level 10, 2 points, energy 22)
       Rips the life out of an enemy and heals you with it.
-    Mass Crush  (base 30, from level 15, 9 points, energy 38)
+    Mass Crush  (base 30, from level 15, 2 points, energy 38)
       Crushes every enemy you can see.
-    Force Storm  (base 36, from level 18, 11 points, energy 55)
+    Force Storm  (base 36, from level 18, 2 points, energy 55)
       A raging storm that keeps tearing at an area.
-    Unlimited Power  (base 46, from level 23, 13 points, energy 85)
-      Everything around you burns. Then you go berserk. Side benefit: At
-      level 50, time itself cannot hurt you.
+    Unlimited Power  (base 46, from level 23, 3 points, energy 85)
+      Everything around you burns. Then you go berserk.
+    Drain the Room  (base 66, from level 33, 4 points, energy 60)
+      Takes life from every living enemy in sight and heals you.
+    Force Destruction  (base 80, from level 40, 5 points, energy 95)
+      A ball of dark energy with an enormous blast.
+    Drain Energy  (passive, base 44, from level 22)
+      When you kill an enemy, you take all the energy he had left.
+    Hunger  (passive, base 60, from level 30)
+      Your lightsaber heals you a little with every hit.
+    Dread  (passive, base 78, from level 39)
+      Weak enemies flee when they see you. The others hit you less
+      often.
+    Dark Vitality  (passive, base 94, from level 47)
+      A quarter more health, and your experience can't be drained.
+    Outside of Time  (passive, base 98, from level 49)
+      Attacks that twist time barely hurt you.
 
 
-(5.6) Energy and failure
+(5.9) Energy and failure
 -------------------------------------------------------------------------------
 
 Energy (MP on the screen) is what powers cost. It comes back by itself, faster
@@ -3479,9 +3768,9 @@ the shield too.
 
   For moving              10 lb + 0.6 x what you can hold + 0.6 per point of
                           Combat
-  For energy              Jedi and Sith 23 lb, Adventurer 21 lb, Temple Guard
-                          30 lb, Infiltrator 28 lb, Demolitionist 23 lb, each +
-                          0.3 per point of Combat
+  For energy              Jedi and Sith 10 lb, Temple Guard 20 lb, and no
+                          training helps. Adventurer 21 lb, Infiltrator 28 lb,
+                          Demolitionist 23 lb, each + 0.3 per point of Combat
   For dodging and tricks  20 lb + 0.25 per point of Combat
 
 A backpack that is too heavy for your strength makes you slower, 1 for each 10
@@ -6448,6 +6737,8 @@ worth the fight:
   Garindan, the Imperial Spy           level 9
   Jodo Kast, the False Mandalorian     level 10
   Old Gib, King of the Monkey-Lizards  level 15
+  Champion of the Temple               level 25
+  Dark Champion of the Temple          level 25
   A'Yark, War Leader of the Tuskens    level 29
   Barnok the Purple Dune Tyrant        level 29
   The Sand Borer Queen                 level 30

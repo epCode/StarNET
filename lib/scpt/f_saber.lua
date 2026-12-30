@@ -1,4 +1,4 @@
--- Lightsaber Forms: needs a lightsaber in your hand
+-- Lightsaber: needs a lightsaber in your hand. The Forms are not part of the Force any more.
 
 -- Lightsabers use item type 24
 function has_saber(Ind)
@@ -9,7 +9,7 @@ end
 
 -- Powers that have to wait while your lightsaber is still flying (Saber Throw)
 function needs_saber(s)
-	if s == SFSHIICHO or s == SFTHROW or s == SFSORESU or s == SFATARU or s == SFDJEMSO then return 1 end
+	if s == SFTHROW or s == FNSUNDJEM or s == FNWHIRL or s == FNCUT or s == FNTWIN or s == FNORBIT or s == FNRUSH then return 1 end
 	return 0
 end
 
@@ -43,6 +43,7 @@ SFSHIICHO = add_spell {
 	["mana"] = 	5,
 	["mana_max"] = 	5,
 	["fail"] = 	0,
+	["gone"] = 	1, -- a lightsaber form now, see forms.c
 	["spell"] = 	function()
 			if not has_saber(Ind) then return 1 end
 			player.blessed_power = 6 + get_level(Ind, SFSHIICHO, 12)
@@ -99,6 +100,7 @@ SFSORESU = add_spell {
 	["mana"] = 	16,
 	["mana_max"] = 	16,
 	["fail"] = 	-15,
+	["gone"] = 	1, -- a lightsaber form now, see forms.c
 	["spell"] = 	function()
 			if not has_saber(Ind) then return 1 end
 			set_tim_reflect(Ind, randint(8) + 16 + get_level(Ind, SFSORESU, 40))
@@ -119,6 +121,7 @@ SFATARU = add_spell {
 	["mana"] = 	28,
 	["mana_max"] = 	28,
 	["fail"] = 	-30,
+	["gone"] = 	1, -- a lightsaber form now, see forms.c
 	["spell"] = 	function()
 			if not has_saber(Ind) then return 1 end
 			set_zeal(Ind, 10, 9 + randint(5) + get_level(Ind, SFATARU, 12))
@@ -139,6 +142,7 @@ SFDJEMSO = add_spell {
 	["mana"] = 	40,
 	["mana_max"] = 	40,
 	["fail"] = 	-45,
+	["gone"] = 	1, -- a lightsaber form now, see forms.c
 	["priority"] = 	5,
 	["spell"] = 	function()
 			if not has_saber(Ind) then return 1 end

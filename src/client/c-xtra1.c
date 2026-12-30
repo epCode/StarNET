@@ -304,6 +304,9 @@ void prt_level(int level, int max_lev, int max_plv, s32b max, s32b cur, s32b adv
 		//if (!c_cfg.exp_need) {
 			int got = ((cur - adv_prev) * 20 + half_exp) / scale, i;
 
+			/* (the level can be too low for the experience for a moment) */
+			if (got < 0) got = 0;
+			if (got > 20) got = 20;
 			got_org = got;
 
 			for (i = 0; i < got / 2; i++) tmp[i] = exp_bar_char;

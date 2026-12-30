@@ -105,7 +105,7 @@
 /* For savefile purpose only */
 #define SF_VERSION_MAJOR	4
 #define SF_VERSION_MINOR	9
-#define SF_VERSION_PATCH	24
+#define SF_VERSION_PATCH	25
 #define SF_VERSION_EXTRA	0 /* <- not used in version checks! */
 
 /* For quests savefile purpose only */
@@ -1710,6 +1710,7 @@
 #define FEAT_RACETRACK		321
 #define FEAT_STONESEATS		322
 #define FEAT_WATERTANK		323
+#define FEAT_KYBER		324	/* a kyber crystal in the rock, see powers.c */
 /* END STREETS */
 /* END PLANETS */
 
@@ -1725,6 +1726,14 @@
 #define RI_THRAWN	851
 #define RI_PALPATINE	1290
 /* END PLANET MONSTERS */
+/* StarNET: in temples, see temples.c and forms.c */
+#define TEMPLE_CHAMPIONS	3
+#define RI_CHAMPION_FIRST	1554	/* three Jedi, then three Sith, from weak to strong */
+#define RI_CHAMPION_LAST	1559
+#define DUEL_RANKS		4
+#define RI_DUEL_GUARD		1560
+#define RI_DUEL_GHOST		1564
+#define SV_KYBER_CRYSTAL	26	/* tval 11 */
 
 /* BEGIN PLANET ITEMS */
 #define K_PLANET_FIRST	1214
@@ -1959,10 +1968,12 @@
 #define RID_LEARN	33	/* learn a technique from a holocron */
 #define RID_NPC_TRADE	34	/* street vendors, see npc.c */
 #define RID_NPC_SELL	35
+#define RID_ALTAR	36	/* learn something in a temple */
 #define PDATA_SIZE	64
 
 /* The Force: Techniques are learned from holocrons, for skill points (server/force.c) */
-#define FORCE_BYTES	16	/* room for 128 techniques */
+#define FORCE_BYTES	32	/* room for 256 techniques */
+#define FORCE_SENT	28	/* ..the client is told about 224 of them (the packet has to stay below 80 characters) */
 #define FORCE_SHOP_MAX	10	/* shops sell nothing above this base level */
 #define FORCE_FIND_MIN	12	/* temples hold nothing below this one */
 #define FORCE_GREAT_MAX	3	/* techniques in a Great Holocron, at most */
@@ -5473,6 +5484,8 @@
 						    0x0001 COULD2H, 0x0002 SHOULD2H, 0x0004, MUST2H. -- TODO: implement
 						   xtra5 = custom fake k-info diz via LUA custom_object_diz().
 						   (xtra6/7/8/9 = reserved for xtra3 & 0x200, see above.) */
+#define SV_ALTAR			3	/* StarNET: a holocron in a temple, see temples.c */
+#define SV_ALTAR_FORM			4	/* ..and something about a lightsaber form */
 #define SV_QUEST			2	/* a custom quest item (not to be confused with questors) */
 /* TV_SPECIAL also reuses the defines from TV_JUNK - while it is paper there, here it is the actual wrapped gift:
  SV_GIFT_WRAPPING_START..SV_GIFT_WRAPPING_END: 10..19 (used up to 15) */

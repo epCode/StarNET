@@ -80,7 +80,7 @@ const isFree = t => t.free.includes(cls().name);    // known from the start
 const learnLevel = t => Math.floor((t.base + 1) / 2);
 function cost(t) {
 	if (isFree(t)) return 0;
-	const points = 2 + Math.floor(t.base / 4);
+	const points = 1 + Math.floor(t.base / 20);
 	if (cls().name === "Jedi Temple Guard") return Math.floor((points * 3 + 1) / 2);
 	return cls().name === "Adventurer" ? points * 2 : points;
 }

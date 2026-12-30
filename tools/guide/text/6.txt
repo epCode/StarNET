@@ -298,7 +298,7 @@ Helmet, armour, gloves, boots and cloak count together, and for the third line t
 too.
 
 | For moving | 10 lb + 0.6 x what you can hold + 0.6 per point of Combat
-| For energy | Jedi and Sith 23 lb, Adventurer 21 lb, Temple Guard 30 lb, Infiltrator 28 lb, Demolitionist 23 lb, each + 0.3 per point of Combat
+| For energy | Jedi and Sith 10 lb, Temple Guard 20 lb, and no training helps. Adventurer 21 lb, Infiltrator 28 lb, Demolitionist 23 lb, each + 0.3 per point of Combat
 | For dodging and tricks | 20 lb + 0.25 per point of Combat
 
 A backpack that is too heavy for your strength makes you slower, 1 for each 10 lb. Red

@@ -92,7 +92,6 @@ FPSHIELD = add_spell {
 	["info"] = 	function()
 			return "dur "..(12 + 2 * get_level(Ind, FPSHIELD, 50)).."+d10"
 	end,
-	["bonus"] = 	"From level 30 on, droids often fail to touch you.",
 	["desc"] = 	{
 		"Stops about half of all blows and shots.",
 	}
@@ -112,7 +111,6 @@ FPFIELD = add_spell {
 	["info"] = 	function()
 			return ""
 	end,
-	["bonus"] = 	"At level 40, Imperials often fail to touch you.",
 	["desc"] = 	{
 		"Leaves a standing field where you are.",
 		"Enemies have to break it before they can step inside.",
@@ -133,7 +131,6 @@ FPABSORB = add_spell {
 	["info"] = 	function()
 			return "dur "..(20 + get_level(Ind, FPABSORB, 75)).."+d10"
 	end,
-	["bonus"] = 	"At level 50, all villains often fail to touch you.",
 	["desc"] = 	{
 		"Damage drains your energy instead of your health.",
 	}

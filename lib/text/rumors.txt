@@ -1,5 +1,10 @@
 N:*:Default
-60
+65
+They say that a lightsaber duelist with a name carries a crystal worth more than the name.
+They say that the oldest temples have a champion, and that his blade hums for a reason.
+They say that far below, where no lamp burns, something in the rock sings.
+They say that a big krayt swallows everything, and that some stones never leave its belly.
+They say that the Empire locks up pretty stones behind its thickest doors, in the Garrison.
 They say that you can't trust rumours.
 They say that there is a krayt dragon that sleeps on a mountain of credits.
 They say that nobody has seen the bottom of the Sarlacc and come back.

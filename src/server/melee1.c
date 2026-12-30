@@ -563,7 +563,7 @@ static bool do_seduce(int Ind, int m_idx) {
  * Attack a player via physical attacks.
  */
 #define DISARM_SCATTER /* disarmed items that dropped to the floor but failed to land properly, don't get erased but scattered around the floor instead */
-bool make_attack_melee(int Ind, int m_idx) {
+static bool make_attack_melee_aux(int Ind, int m_idx) {
 	player_type *p_ptr = Players[Ind];
 
 	monster_type *m_ptr = &m_list[m_idx];
@@ -803,13 +803,13 @@ bool make_attack_melee(int Ind, int m_idx) {
 				bool prot = FALSE;
 
 				/* protection from evil, static and temporary: */
-				if ((get_skill(p_ptr, SKILL_HDEFENSE) >= 30) && (r_ptr->flags3 & RF3_UNDEAD)) {
+				if (passive(p_ptr, PV_UNTOUCHABLE) && (r_ptr->flags3 & RF3_UNDEAD)) {
 					if ((p_ptr->lev * 2 >= rlev) && (rand_int(100) + p_ptr->lev > 50 + rlev))
 						prot = TRUE;
-				} else if ((get_skill(p_ptr, SKILL_HDEFENSE) >= 40) && (r_ptr->flags3 & RF3_DEMON)) {
+				} else if (passive(p_ptr, PV_UNTOUCHABLE) && (r_ptr->flags3 & RF3_DEMON)) {
 					if ((p_ptr->lev * 3 >= rlev * 2) && (rand_int(100) + p_ptr->lev > 50 + rlev))
 						prot = TRUE;
-				} else if ((get_skill(p_ptr, SKILL_HDEFENSE) >= 50) && (r_ptr->flags3 & RF3_EVIL)) {
+				} else if (passive(p_ptr, PV_UNTOUCHABLE) && (r_ptr->flags3 & RF3_EVIL)) {
 					if ((p_ptr->lev * 3 >= rlev * 2) && (rand_int(100) + p_ptr->lev > 50 + rlev))
 						prot = TRUE;
 				}
@@ -982,6 +982,7 @@ bool make_attack_melee(int Ind, int m_idx) {
 			damage = damroll(d_dice, d_side);
 			/* StarNET: strong monsters hit a bit less hard than in TomeNET */
 			if (r_ptr->level >= 10) damage = (damage * STARNET_MELEE_RATE + 50) / 100;
+			damage = powers_melee_taken(Ind, m_idx, damage);
 			if (r_idx == RI_MIRROR) damage = (damage * MIRROR_REDUCE_DAM_DEALT_MELEE + 99) / 100;
 			if (invuln_applied) damage = (damage + 1) / 2;
 #ifdef EXPERIMENTAL_MITIGATION
@@ -1097,6 +1098,8 @@ bool make_attack_melee(int Ind, int m_idx) {
 						if (magik(5)) weapon_takes_damage(Ind, GF_ACID, slot);
 					}
 				}
+				/* StarNET: Djem So. He may be dead now. */
+				if (form_riposte(Ind, m_idx)) return(TRUE);
 				continue;
 			}
  #endif
@@ -3502,6 +3505,18 @@ bool make_attack_melee(int Ind, int m_idx) {
 
 	/* Assume we attacked */
 	return(TRUE);
+}
+
+/* StarNET: with everything around it that powers.c does */
+bool make_attack_melee(int Ind, int m_idx) {
+	player_type *p_ptr = Players[Ind];
+	int hp = p_ptr->chp;
+	bool ok;
+
+	if (powers_melee_stopped(Ind, m_idx)) return(TRUE);
+	ok = make_attack_melee_aux(Ind, m_idx);
+	if (Ind <= NumPlayers && Players[Ind] == p_ptr && !p_ptr->death) powers_melee_done(Ind, m_idx, hp - p_ptr->chp);
+	return(ok);
 }
 
 /*

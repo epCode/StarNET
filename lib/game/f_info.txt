@@ -2067,3 +2067,8 @@ F:LOS | WALL | NO_WALK | PERMANENT | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
 D:2:a water tank blocking your way
 
 # END PLANETS
+
+N:324:kyber crystal in the rock
+G:*:B
+F:WALL | NO_WALK | REMEMBER | NOTICE | SUPPORT_LIGHT | DONT_NOTICE_RUNNING
+D:2:a kyber crystal in the rock blocking your way

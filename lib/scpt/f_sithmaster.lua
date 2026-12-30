@@ -76,7 +76,6 @@ SMDARK = add_spell {
 	["info"] = 	function()
 			return "dam "..(380 + get_level(Ind, SMDARK, 700)).." rad 6"
 	end,
-	["bonus"] = 	"At level 50, time itself cannot hurt you.",
 	["desc"] = 	{
 		"Everything around you burns. Then you go berserk.",
 	}

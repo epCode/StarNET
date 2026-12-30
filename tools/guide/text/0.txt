@@ -422,7 +422,8 @@ not. Type @ and the number:
 | 5 | fighting techniques | 11 | the Force
 | 6 | shooting techniques, making packs | 12 | mix a demolition charge
 | 8 | your chance to dodge | 13 | combat stance
-|  |  | 14 | your chance to parry and block
+| 20 | show your passive powers | 14 | your chance to parry and block
+| 21 | change your lightsaber form |  |
 
 # THREE KINDS OF MACROS
 
@@ -542,6 +543,7 @@ health (HP), energy (MP), stamina (ST), and a line for how you fight. Yellow num
 that something is drained and can be restored.
 
 | Bl Df Of | balanced, defensive or offensive stance
+| F1 to F7 | the lightsaber form that you use. 5s is Shien, 5d is Djem So
 | DH MH | you use both weapons, or only the one in your main hand
 | FK | fire until it drops is on
 

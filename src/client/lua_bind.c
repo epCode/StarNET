@@ -70,6 +70,21 @@ s32b lua_force_knows(int Ind, int s) {
 	return((p_ptr->force_known[s / 8] & (1 << (s % 8))) ? 1 : 0);
 }
 
+/* ..and this passive power? In percent of what is left of it in this armor. (See powers.c on the server) */
+s32b lua_passive(int Ind, int s) {
+	return(lua_force_knows(Ind, s) && p_ptr->lev * 2 >= school_spells[s].skill_level ? p_ptr->passive_pow : 0);
+}
+
+/* Which lightsaber form do we use, and how much does it save when casting? (See forms.c on the server) */
+s32b lua_form(int Ind) {
+	(void) Ind;
+	return(p_ptr->form);
+}
+s32b lua_form_saves(int Ind) {
+	(void) Ind;
+	return(p_ptr->form_seen);
+}
+
 /* NOTE: KEEP CONSISTENT WITH SERVER-SIDE lua_bind.c:lua_get_level()! */
 s32b lua_get_level(int Ind, s32b s, s32b lvl, s32b max, s32b min, s32b bonus) {
 	/* StarNET: Nobody trains techniques of the Force. They grow with your level:

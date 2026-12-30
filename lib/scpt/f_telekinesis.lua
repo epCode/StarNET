@@ -194,7 +194,6 @@ FSHATTER = add_spell {
 	["info"] = 	function()
 			return "rad "..(2 + get_level(Ind, FSHATTER, 9))
 	end,
-	["bonus"] = 	"At level 40, raw energy barely burns you.",
 	["desc"] = 	{
 		"Shakes the ground hard enough to bring walls down.",
 	}

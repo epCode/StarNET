@@ -248,7 +248,8 @@ Marksmanship teaches you these. They are on the m key.
 ## Stances
 
 Soldiers, Temple Guards, Infiltrators, Bounty Hunters and Sith can stand in three ways.
-Press m. Changing takes half a turn.
+Press m. Changing takes half a turn. With a lightsaber in your hands you fight in forms
+instead, see [[Lightsaber forms]].
 
 | Balanced | normal.
 | Defensive | You block much more with a shield. Without a shield you parry more. You are stunned less, and robbed less. You do less damage in close combat, and half of it with a blaster.

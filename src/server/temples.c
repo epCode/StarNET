@@ -1,33 +1,59 @@
 /* File: temples.c */
 
-/* StarNET: Old Jedi and Sith temples that lie buried in the dungeons.
+/* StarNET: Old Jedi and Sith temples that lie buried in the dungeons, and other places
+ * that somebody who can use the Force looks for:
  *
- * On the altar of most of them lies a holocron with one of the better
- * techniques of the Force (force_altar() in force.c decides which).
+ *  - Temples. On their altars lie holocrons that can't be carried away. Each one teaches one
+ *    person one thing, for free, and is used up then. Most of them hold a technique, few a
+ *    passive power, which costs a kyber crystal. Others are about a lightsaber form. Some forms
+ *    have to be earned in a fight, and those can be earned by everybody.
+ *    What a holocron holds is decided when somebody touches it, so that it is always something
+ *    that he can use. (force_altar_pick() in force.c)
+ *  - Stasis chambers: tiny sealed rooms with one holocron and no guards.
+ *  - Crystal caves, and an Imperial vault with a kyber crystal. (The rest about them is in powers.c)
  */
 
 #define SERVER
 #include "angband.h"
 
 /* On how many floors is there one? 1 in .. */
-#define TEMPLE_RATE	8
+#define TEMPLE_RATE	5
+#define TEMPLE_RATE_RUINS	2	/* ..where the Jedi lived */
+#define STASIS_RATE	6
+#define CAVE_RATE	16
+#define VAULT_RATE	5
 /* .. and how many altars aren't empty? */
 #define TEMPLE_FULL	80
+/* 1 in so many holds a passive power instead of a technique */
+#define PASSIVE_RATE	8
+/* How many temples have a champion, in percent? */
+#define CHAMPION_CHANCE	30
 /* The first floor that is deep enough */
 #define TEMPLE_LEVEL	5
+#define PASSIVE_LEVEL	16
+#define CAVE_LEVEL	28
+#define VAULT_LEVEL	45
+
+/* What is it? */
+#define PLACE_JEDI	1
+#define PLACE_SITH	2
+#define PLACE_STASIS	3
+#define PLACE_CAVE	4
+#define PLACE_VAULT	5
 
 /* The left half of each. The last column is the middle, the right half is its mirror image.
- *  % wall  # inner wall  . floor  + door  s secret door  ^ trap  S statue
- *  G one of its guards  g somebody else  * a thing  H the altar */
+ *  % wall  # inner wall  X wall that nothing breaks  . floor  + door  s secret door  ^ trap  S statue
+ *  G one of its guards  C a guard, or the champion of the temple  g somebody else  T an Imperial soldier  * a thing
+ *  H an altar  F something about a lightsaber form  = rubble  Y a kyber crystal in the rock  Z a kyber crystal in a case */
 typedef struct temple_map {
-	bool sith;
+	byte kind;
 	byte hgt;
-	cptr row[18];
+	cptr row[24];
 } temple_map;
 
 static const temple_map maps[] = {
 	/* The Hall of the Council */
-	{ FALSE, 15, {
+	{ PLACE_JEDI, 15, {
 	"         %%%%%%%",
 	"     %%%%%......",
 	"   %%%...S...S..",
@@ -35,7 +61,7 @@ static const temple_map maps[] = {
 	" %%...##########",
 	" %...##..*##....",
 	"%%.S.#....#..G..",
-	"%....#.g..+....H",
+	"%....#.g..+...CH",
 	"%%.S.#....#..G..",
 	" %...##..*##....",
 	" %%...#########+",
@@ -44,18 +70,18 @@ static const temple_map maps[] = {
 	"     %%%%%......",
 	"         %%%%%%%" } },
 	/* A shrine */
-	{ FALSE, 9, {
+	{ PLACE_JEDI, 9, {
 	"  %%%%%%%%",
 	"%%%.......",
 	"%..S.#####",
 	"%....#....",
-	"%.G..+..GH",
+	"%.G..+..CH",
 	"%....#....",
 	"%..S.#####",
 	"%%%.......",
 	"  %%%%%%%%" } },
 	/* The Archive */
-	{ FALSE, 13, {
+	{ PLACE_JEDI, 13, {
 	"%%%%%%%%%%%%%%",
 	"%.............",
 	"%.S.######.S..",
@@ -64,19 +90,19 @@ static const temple_map maps[] = {
 	"%.S.######....",
 	"%............S",
 	"%...##########",
-	"%.S.#...G.....",
-	"%...s....S...H",
+	"%FS.#...G.....",
+	"%...s....S..CH",
 	"%...##########",
 	"%......G...S..",
 	"%%%%%%%%%%%%%%" } },
 	/* The Pyramid */
-	{ TRUE, 16, {
+	{ PLACE_SITH, 16, {
 	"               %%",
 	"             %%%.",
 	"           %%%...",
 	"         %%%...##",
 	"       %%%...###H",
-	"     %%%...###...",
+	"     %%%...###..C",
 	"   %%%...###..G..",
 	" %%%...###..S....",
 	"%%...###.........",
@@ -88,31 +114,164 @@ static const temple_map maps[] = {
 	"%..............G.",
 	"%%%%%%%%%%%%%%%%%" } },
 	/* A tomb */
-	{ TRUE, 9, {
+	{ PLACE_SITH, 9, {
 	"%%%%%%%%%%",
 	"%...^.....",
 	"%.######s#",
 	"%.#..S....",
-	"%.+.....GH",
+	"%.+.....CH",
 	"%.#..S....",
 	"%.########",
 	"%....G....",
 	"%%%%%%%%%%" } },
 	/* The Arena */
-	{ TRUE, 13, {
+	{ PLACE_SITH, 13, {
 	"      %%%%%%%%",
 	"   %%%%.......",
 	" %%%...#######",
-	"%%...###*.....",
+	"%%...###F.....",
 	"%..###...S....",
 	"%..#.^.....G..",
-	"%..+..G..^...H",
+	"%..+..G..^..CH",
 	"%..#.^.....G..",
 	"%..###...S....",
 	"%%...###*.....",
 	" %%%...#######",
 	"   %%%%.......",
 	"      %%%%%%%%" } },
+	/* The Great Temple of the Jedi */
+	{ PLACE_JEDI, 21, {
+	"      %%%%%%%%%%%%%%%%%",
+	"  %%%%%................",
+	"%%%....S...S...S...S...",
+	"%......................",
+	"%..###########+####....",
+	"%..#H.C#.........*#..S.",
+	"%S.#...+....S.....#....",
+	"%..#####..........#+###",
+	"%.......+..G...........",
+	"%S.######.............G",
+	"%..#F..+...S...S...S...",
+	"%..#...#...............",
+	"%S.#####............G..",
+	"%......#...S...S...#+##",
+	"%..#####...........#...",
+	"%S.#.*.s...........#.C.",
+	"%..#..g#...G.......#..H",
+	"%..##########+######...",
+	"%%%....S...S...S...S...",
+	"  %%%%%................",
+	"      %%%%%%%%%%%%%%%%%" } },
+	/* The School of Blades */
+	{ PLACE_JEDI, 13, {
+	"%%%%%%%%%%%%%%%%",
+	"%...............",
+	"%.S..S..S..S..S.",
+	"%...............",
+	"%.####+####.....",
+	"%.#F.....g#..G..",
+	"%.#..S.S..+.....",
+	"%.#.......#....F",
+	"%.####+####.....",
+	"%............G..",
+	"%.S..S..S..S....",
+	"%..............H",
+	"%%%%%%%%%%%%%%%%" } },
+	/* The Great Temple of the Sith */
+	{ PLACE_SITH, 21, {
+	"                  %%%%",
+	"               %%%%...",
+	"            %%%%......",
+	"         %%%%....#####",
+	"      %%%%....####...H",
+	"   %%%%....####.....C.",
+	"%%%%....####.....S....",
+	"%....####...^.........",
+	"%..###H#......G...#+##",
+	"%..#..C#..S.......#...",
+	"%..#...+..........+...",
+	"%..#######+########..^",
+	"%....................G",
+	"%.S...S...S...S...S...",
+	"%.....................",
+	"%..#######s#########+#",
+	"%..#F....#..*#........",
+	"%..#..S..+..g#...S...G",
+	"%..#.....#...#..^.....",
+	"%..###########........",
+	"%%%%%%%%%%%%%%%%%%%%%%" } },
+	/* The Pit of Blades */
+	{ PLACE_SITH, 13, {
+	"    %%%%%%%%%%",
+	"  %%%.........",
+	" %%...#######.",
+	"%%..###.....#+",
+	"%..##F........",
+	"%..#....^...G.",
+	"%..+..S.......",
+	"%..#....^....F",
+	"%..##F........",
+	"%%..###.....#s",
+	" %%...#######.",
+	"  %%%........H",
+	"    %%%%%%%%%%" } },
+	/* Stasis chambers: a way around, but no door that anybody can see */
+	{ PLACE_STASIS, 7, {
+	"%%%%%%%",
+	"%......",
+	"%.#####",
+	"%.s...H",
+	"%.#####",
+	"%......",
+	"%%%%%%%" } },
+	{ PLACE_STASIS, 9, {
+	"    %%%%",
+	"  %%%...",
+	" %%...##",
+	" %...##.",
+	"%%..##.H",
+	" %...##.",
+	" %%...#s",
+	"  %%%...",
+	"    %%%%" } },
+	/* Crystal caves */
+	{ PLACE_CAVE, 11, {
+	"     %%%%%%%%%",
+	"   %%%==......",
+	" %%%=...g..###",
+	" %=...###...#Y",
+	"%%..###.......",
+	"%......g...#..",
+	"%%..##......g.",
+	" %=...##..#...",
+	" %%%=.......##",
+	"   %%%=.......",
+	"     %%%%%%%.%" } },
+	{ PLACE_CAVE, 9, {
+	"   %%%%%%%%%%",
+	" %%%=...#....",
+	"%%Y#..g.....#",
+	"%...#....##..",
+	"%.g....#...g.",
+	"%=..#....#...",
+	"%%=...g.....=",
+	" %%%....#....",
+	"   %%%%%%%%%." } },
+	/* The Emperor collects kyber */
+	{ PLACE_VAULT, 13, {
+	"%%%%%%%%%%%%%%",
+	"%.............",
+	"%.XXXXXXXXXXXX",
+	"%.X..T....T..T",
+	"%.X...........",
+	"%.X..XXXXXXXXX",
+	"%.X.TX*.T.X..T",
+	"%.X..+....+..Z",
+	"%.X..X*.T.X..T",
+	"%.X..XXXXXXXXX",
+	"%.X...T...T..T",
+	"%.XXXXXXXXXXX+",
+	"%%%%%%%%%%%%%." } },
 };
 #define MAPS	((int)(sizeof(maps) / sizeof(maps[0])))
 
@@ -156,12 +315,48 @@ static void place_guard(struct worldpos *wpos, int y, int x, bool sith) {
 	summon_override_checks = SO_NONE;
 }
 
+/* Who guards the Emperor's things? */
+static bool vault_soldier(int r_idx) {
+	return((r_info[r_idx].flags3 & RF3_DEMON) && (r_info[r_idx].d_char == 'u' || r_info[r_idx].d_char == 'U') && !(r_info[r_idx].flags1 & RF1_UNIQUE));
+}
+
+/* The strongest of all */
+static void place_champion(struct worldpos *wpos, int y, int x, bool sith) {
+	int lev = getlevel(wpos), i;
+
+	i = lev < 32 ? 0 : (lev < 58 ? 1 : 2);
+	summon_override_checks = SO_ALL & ~SO_SURFACE;
+	(void)place_monster_one(wpos, y, x, RI_CHAMPION_FIRST + i + (sith ? TEMPLE_CHAMPIONS : 0), 0, 0, TRUE, 0, 0);
+	summon_override_checks = SO_NONE;
+}
+
+/* A thing that waits for somebody. It stays where it is.
+ * pval = ALTAR_.., bpval = what it holds + 1 (0 = nobody has touched it yet), xtra1 = 1 if the Sith made it, xtra2 = the floor */
+static void place_altar(struct worldpos *wpos, int y, int x, int what, bool sith) {
+	object_type forge;
+
+	invcopy(&forge, lookup_kind(TV_SPECIAL, what >= ALTAR_FORM ? SV_ALTAR_FORM : SV_ALTAR));
+	forge.number = 1;
+	forge.pval = what;
+	forge.bpval = 0;
+	forge.xtra1 = sith ? 1 : 0;
+	forge.xtra2 = getlevel(wpos);
+	forge.marked2 = ITEM_REMOVAL_NEVER;
+	object_known(&forge);
+	drop_near(TRUE, 0, &forge, -1, wpos, y, x);
+}
+
 static bool temple_build(struct worldpos *wpos, const temple_map *m, int by, int bx) {
 	cave_type **zcave = getcave(wpos), *c_ptr;
 	struct dun_level *l_ptr = getfloor(wpos);
-	int half = strlen(m->row[0]), wid = half * 2 - 1, x, y, mx, my, x0, y0, xc, yc, lev = getlevel(wpos);
-	bool flip = magik(50);
+	int half = strlen(m->row[0]), wid, x, y, mx, my, x0, y0, xc, yc, lev = getlevel(wpos);
+	bool flip = magik(50), sith = m->kind == PLACE_SITH, champion = magik(CHAMPION_CHANCE);
+	bool temple = m->kind == PLACE_JEDI || m->kind == PLACE_SITH;
 	char c;
+
+	/* (rows may be shorter than the longest one: nothing is there) */
+	for (y = 0; y < m->hgt; y++) half = MAX(half, (int)strlen(m->row[y]));
+	wid = half * 2 - 1;
 
 	if (!zcave || !l_ptr) return(FALSE);
 	if (!room_alloc(wpos, wid + 2, m->hgt + 2, FALSE, by, bx, &xc, &yc)) return(FALSE);
@@ -169,66 +364,250 @@ static bool temple_build(struct worldpos *wpos, const temple_map *m, int by, int
 	y0 = yc - m->hgt / 2;
 	if (x0 < 1 || y0 < 1 || x0 + wid >= l_ptr->wid - 1 || y0 + m->hgt >= l_ptr->hgt - 1) return(FALSE);
 
+#define MAP_AT(Y, X) ((X) < (int)strlen(m->row[Y]) ? m->row[Y][X] : ' ')
 	/* The walls first */
 	for (y = 0; y < m->hgt; y++) for (x = 0; x < wid; x++) {
 		my = flip ? m->hgt - 1 - y : y;
 		mx = x < half ? x : wid - 1 - x;
-		if ((c = m->row[my][mx]) == ' ') continue;
+		if ((c = MAP_AT(my, mx)) == ' ') continue;
+		/* Only one crystal */
+		if (c == 'Y' && mx != half - 1 && x >= half) c = '#';
 		c_ptr = &zcave[y0 + y][x0 + x];
 		delete_monster(wpos, y0 + y, x0 + x, TRUE);
-		c_ptr->info |= (CAVE_ROOM | CAVE_ICKY);
+		c_ptr->info |= CAVE_ROOM;
+		if (m->kind != PLACE_CAVE) c_ptr->info |= CAVE_ICKY;
+		if (m->kind == PLACE_STASIS) c_ptr->info |= CAVE_GLOW;
 		switch (c) {
-		case '%': c_ptr->feat = FEAT_WALL_OUTER; break;
-		case '#': c_ptr->feat = FEAT_WALL_INNER; break;
+		case '%': c_ptr->feat = m->kind == PLACE_CAVE ? FEAT_WALL_EXTRA : FEAT_WALL_OUTER; break;
+		case '#': c_ptr->feat = m->kind == PLACE_CAVE ? FEAT_WALL_EXTRA : FEAT_WALL_INNER; break;
+		case 'X': c_ptr->feat = FEAT_PERM_INNER; break;
 		case 'S': c_ptr->feat = FEAT_STATUE; break;
-		case '+': c_ptr->feat = FEAT_DOOR_HEAD; break;
+		case '=': c_ptr->feat = FEAT_RUBBLE; break;
+		case 'Y': c_ptr->feat = FEAT_KYBER; break;
+		case '+': c_ptr->feat = FEAT_DOOR_HEAD + (m->kind == PLACE_VAULT ? 5 : 0); break;
 		case 's': c_ptr->feat = FEAT_DOOR_HEAD; vault_secret_door(wpos, y0 + y, x0 + x); break;
-		default: c_ptr->feat = c == 'H' ? FEAT_CARPET : (m->sith ? FEAT_VOLCANIC : FEAT_TILE);
+		default:
+			if (m->kind == PLACE_CAVE || m->kind == PLACE_VAULT) c_ptr->feat = FEAT_FLOOR;
+			else c_ptr->feat = c == 'H' || c == 'F' ? FEAT_CARPET : (sith ? FEAT_VOLCANIC : FEAT_TILE);
 		}
 	}
 	/* Then what lives and lies in there */
+	if (m->kind == PLACE_VAULT) {
+		get_mon_num_hook = vault_soldier;
+		get_mon_num2_hook = NULL;
+		get_mon_num_prep(getdungeon(wpos)->type, NULL);
+	}
 	for (y = 0; y < m->hgt; y++) for (x = 0; x < wid; x++) {
 		my = flip ? m->hgt - 1 - y : y;
 		mx = x < half ? x : wid - 1 - x;
-		switch (m->row[my][mx]) {
+		c = MAP_AT(my, mx);
+		switch (c) {
 		case '^': place_trap(wpos, y0 + y, x0 + x, 0); break;
-		case 'G': place_guard(wpos, y0 + y, x0 + x, m->sith); break;
-		case 'g':
-			monster_level = lev + 5;
-			place_monster(wpos, y0 + y, x0 + x, TRUE, TRUE);
+		case 'C':
+			/* Only one of them */
+			if (champion) {
+				place_champion(wpos, y0 + y, x0 + x, sith);
+				champion = FALSE;
+				break;
+			}
+			/* Fall through */
+		case 'G': place_guard(wpos, y0 + y, x0 + x, sith); break;
+		case 'g': case 'T':
+			monster_level = lev + (c == 'T' ? 10 : 5);
+			place_monster(wpos, y0 + y, x0 + x, c != 'T', c != 'T');
 			monster_level = lev;
 			break;
 		case '*':
-			if (magik(60)) place_object(0, wpos, y0 + y, x0 + x, FALSE, FALSE, FALSE, RESF_LOW, default_obj_theme, 0, ITEM_REMOVAL_NEVER, FALSE);
+			if (magik(60)) place_object(0, wpos, y0 + y, x0 + x, FALSE, FALSE, FALSE, m->kind == PLACE_VAULT ? RESF_MID : RESF_LOW, default_obj_theme, 0, ITEM_REMOVAL_NEVER, FALSE);
 			break;
 		case 'H':
-			if (magik(TEMPLE_FULL)) force_altar(wpos, y0 + y, x0 + x, m->sith);
+			if (temple && !magik(TEMPLE_FULL)) break;
+			if (m->kind == PLACE_STASIS) sith = magik(50);
+			place_altar(wpos, y0 + y, x0 + x, lev >= PASSIVE_LEVEL && !rand_int(PASSIVE_RATE) ? ALTAR_PASSIVE : ALTAR_TECH, sith);
 			break;
+		case 'F':
+			if (magik(65)) place_altar(wpos, y0 + y, x0 + x, magik(50) ? ALTAR_DUEL : ALTAR_FORM, sith);
+			break;
+		case 'Z': kyber_place(wpos, y0 + y, x0 + x); break;
 		}
 	}
+	if (m->kind == PLACE_VAULT) {
+		get_mon_num_hook = dungeon_aux;
+		get_mon_num_prep(getdungeon(wpos)->type, NULL);
+	}
 	l_ptr->flags2 |= LF2_VAULT;
-	l_ptr->temple |= m->sith ? 2 : 1;
-	l_ptr->temple_x1 = x0;
-	l_ptr->temple_x2 = x0 + wid - 1;
-	l_ptr->temple_y1 = y0;
-	l_ptr->temple_y2 = y0 + m->hgt - 1;
+	if (temple) {
+		l_ptr->temple |= sith ? 2 : 1;
+		l_ptr->temple_x1 = x0;
+		l_ptr->temple_x2 = x0 + wid - 1;
+		l_ptr->temple_y1 = y0;
+		l_ptr->temple_y2 = y0 + m->hgt - 1;
+	}
+	s_printf("TEMPLES: place %d on %d,%d,%d (level %d) at %d,%d.\n", m->kind, wpos->wx, wpos->wy, wpos->wz, lev, x0 + wid / 2, y0 + m->hgt / 2);
 	return(TRUE);
 }
+
+/* Find some room for it */
+static bool place_somewhere(struct worldpos *wpos, int kind, int rows, int cols) {
+	int i, k;
+
+	for (i = 0; i < 90; i++) {
+		k = rand_int(MAPS);
+		if (maps[k].kind != kind) continue;
+		if (temple_build(wpos, &maps[k], rand_int(rows), rand_int(cols))) return(TRUE);
+	}
+	return(FALSE);
+}
+
+/* For dungeon masters: what the next floor that is made will have ('/temple <number>') */
+int temple_wanted = 0;
 
 /* Called when a floor is made, before its other rooms. (rows, cols: how many blocks for rooms there are) */
 void temple_place(struct worldpos *wpos, int rows, int cols) {
 	struct dungeon_type *d_ptr = getdungeon(wpos);
-	int kind, i, k;
+	int kind, lev = getlevel(wpos);
 
-	if (!d_ptr || getlevel(wpos) < TEMPLE_LEVEL || !(kind = temples_in(d_ptr->type))) return;
-	/* There is more to find where the Jedi lived */
-	if (rand_int(d_ptr->type == DI_JEDI_TEMPLE ? 3 : TEMPLE_RATE)) return;
-	if (kind == 3) kind = 1 + rand_int(2);
-	for (i = 0; i < 60; i++) {
-		k = rand_int(MAPS);
-		if (maps[k].sith != (kind == 2)) continue;
-		if (temple_build(wpos, &maps[k], rand_int(rows), rand_int(cols))) return;
+	if (!d_ptr || lev < TEMPLE_LEVEL) return;
+	if (temple_wanted) {
+		(void)place_somewhere(wpos, temple_wanted, rows, cols);
+		temple_wanted = 0;
+		return;
 	}
+	kind = temples_in(d_ptr->type);
+
+	/* There is more to find where the Jedi lived */
+	if (kind && !rand_int(d_ptr->type == DI_JEDI_TEMPLE ? TEMPLE_RATE_RUINS : TEMPLE_RATE))
+		(void)place_somewhere(wpos, kind == 3 ? PLACE_JEDI + rand_int(2) : kind, rows, cols);
+
+	/* Jabba has collected some of these, too */
+	if ((kind || d_ptr->type == 3) && !rand_int(STASIS_RATE)) (void)place_somewhere(wpos, PLACE_STASIS, rows, cols);
+
+	/* Only where there is real rock around */
+	if (kind == 3 && lev >= CAVE_LEVEL && !rand_int(CAVE_RATE)) (void)place_somewhere(wpos, PLACE_CAVE, rows, cols);
+	if (d_ptr->type == 2 && lev >= VAULT_LEVEL && !rand_int(VAULT_RATE)) (void)place_somewhere(wpos, PLACE_VAULT, rows, cols);
+}
+
+
+/* ------------------------------ At the altar ------------------------------ */
+
+bool is_altar(object_type *o_ptr) {
+	return(o_ptr->tval == TV_SPECIAL && (o_ptr->sval == SV_ALTAR || o_ptr->sval == SV_ALTAR_FORM));
+}
+
+/* A player steps on it, or wants to take it */
+void altar_touch(int Ind, int o_idx) {
+	player_type *p_ptr = Players[Ind];
+	object_type *o_ptr = &o_list[o_idx];
+	int s;
+	cptr why;
+	char name[80], desc[200];
+
+	if (p_ptr->ghost) return;
+	disturb(Ind, 0, 0);
+
+	/* A lightsaber form */
+	if (o_ptr->pval >= ALTAR_FORM) {
+		if (!get_skill(p_ptr, SKILL_SABER)) {
+			msg_print(Ind, "You see drawings of a lightsaber fight. They mean nothing to somebody who never trained with one.");
+			return;
+		}
+		if (!o_ptr->bpval || form_knows(p_ptr, o_ptr->bpval - 1)) {
+			s = form_pick(p_ptr);
+			if (!s) {
+				msg_print(Ind, "You see drawings of a lightsaber fight. You know all of these moves.");
+				return;
+			}
+			o_ptr->bpval = s + 1;
+		}
+		s = o_ptr->bpval - 1;
+		strcpy(name, string_exec_lua(0, format("return form_name(%d)", s)));
+		strcpy(desc, string_exec_lua(0, format("return form_desc(%d)", s)));
+		p_ptr->altar_ask = o_idx;
+		if (o_ptr->pval == ALTAR_DUEL) {
+			msg_format(Ind, "\377yThe drawings show %s. Somebody still guards them, and teaches only those who win.", name);
+			msg_format(Ind, "\377s%s", desc);
+			Send_request_cfr(Ind, RID_ALTAR, format("Fight for %s?", name), 1);
+		} else {
+			msg_format(Ind, "\377yThe drawings show %s.", name);
+			msg_format(Ind, "\377s%s", desc);
+			Send_request_cfr(Ind, RID_ALTAR, format("Learn %s?", name), 2);
+		}
+		return;
+	}
+
+	/* A holocron */
+	if (!force_user(p_ptr)) {
+		msg_print(Ind, "A holocron floats above the altar. It stays dark, and you can't take it with you.");
+		return;
+	}
+	s = o_ptr->bpval - 1;
+	if (s < 0 || force_altar_reason(Ind, s)[0]) {
+		s = force_altar_pick(Ind, o_ptr->xtra2, o_ptr->xtra1 != 0, o_ptr->pval == ALTAR_PASSIVE);
+		if (s < 0) {
+			msg_print(Ind, "The holocron shows you nothing that you don't know already.");
+			return;
+		}
+		o_ptr->bpval = s + 1;
+	}
+	why = force_altar_reason(Ind, s);
+	if (why[0]) {
+		msg_format(Ind, "\377yThe holocron holds %s. \377w%s", school_spells[s].name, why);
+		return;
+	}
+	if (o_ptr->pval == ALTAR_PASSIVE && !kyber_count(Ind)) {
+		msg_print(Ind, "\377yYou need a kyber crystal to open this holocron.");
+		return;
+	}
+	strcpy(desc, string_exec_lua(0, format("return power_line(%d)", s)));
+	p_ptr->altar_ask = o_idx;
+	if (o_ptr->pval == ALTAR_PASSIVE) {
+		msg_format(Ind, "\377yThe holocron holds a passive power: \377G%s\377y. It will be a part of you forever.", school_spells[s].name);
+		msg_format(Ind, "\377s%s", desc);
+		Send_request_cfr(Ind, RID_ALTAR, format("Give a kyber crystal for %s?", school_spells[s].name), 2);
+	} else {
+		msg_format(Ind, "\377yThe holocron holds \377G%s\377y.", school_spells[s].name);
+		msg_format(Ind, "\377s%s", desc);
+		Send_request_cfr(Ind, RID_ALTAR, format("Learn %s? It costs nothing.", school_spells[s].name), 1);
+	}
+}
+
+/* The answer */
+void altar_confirm(int Ind, bool yes) {
+	player_type *p_ptr = Players[Ind];
+	int o_idx = p_ptr->altar_ask, s, what;
+	object_type *o_ptr;
+	cave_type **zcave = getcave(&p_ptr->wpos);
+
+	p_ptr->altar_ask = 0;
+	if (!yes || !zcave || p_ptr->ghost || p_ptr->death) return;
+
+	/* Is it still there, and he, too? */
+	if (o_idx <= 0 || zcave[p_ptr->py][p_ptr->px].o_idx != o_idx) return;
+	o_ptr = &o_list[o_idx];
+	if (!is_altar(o_ptr) || !o_ptr->bpval) return;
+	s = o_ptr->bpval - 1;
+	what = o_ptr->pval;
+
+	if (what >= ALTAR_FORM) {
+		if (form_knows(p_ptr, s) || !get_skill(p_ptr, SKILL_SABER)) return;
+		p_ptr->energy -= level_speed(&p_ptr->wpos);
+		if (what == ALTAR_DUEL) {
+			/* It stays: others can fight, too */
+			if (!forms_duel_start(Ind, s, p_ptr->py, p_ptr->px, o_ptr->xtra2, magik(50))) msg_print(Ind, "Nothing happens.");
+			return;
+		}
+		form_learn(Ind, s);
+		msg_print(Ind, "The old drawings crumble under your fingers.");
+		delete_object_idx(o_idx, TRUE);
+		return;
+	}
+
+	if (force_altar_reason(Ind, s)[0]) return;
+	if (what == ALTAR_PASSIVE && !kyber_pay(Ind)) return;
+	p_ptr->energy -= level_speed(&p_ptr->wpos);
+	msg_print(Ind, what == ALTAR_PASSIVE ? "The crystal burns up in the holocron, and the light goes into you." : "The holocron opens. Then it goes dark and falls to dust.");
+	delete_object_idx(o_idx, TRUE);
+	force_altar_learn(Ind, s);
 }
 
 /* You notice where you are */

@@ -55,6 +55,7 @@
  #include "quests.h"
 #endif
 #include "netconn.h"
+#include "powers.h"
 #include "externs.h"
 
 

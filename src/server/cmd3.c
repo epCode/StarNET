@@ -1965,7 +1965,7 @@ bool do_cmd_destroy(int Ind, int item, int quantity) {
 	object_flags(o_ptr, &f1, &f2, &f3, &f4, &f5, &f6, &esp);
 
 	/* Certain questor objects cannot be destroyed */
-	if (o_ptr->questor && o_ptr->questor_invincible) {
+	if (is_altar(o_ptr) || (o_ptr->questor && o_ptr->questor_invincible)) {
 		msg_print(Ind, "Hmmm, you seem to be unable to destroy it.");
 		return(FALSE);
 	}

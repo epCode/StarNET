@@ -725,7 +725,12 @@ static void prt_extra_status(int Ind) {
 	if (!is_newer_than(&p_ptr->version, 4, 4, 1, 5, 0, 0)) return;
 
 	/* add combat stance indicator */
-	if (get_skill(p_ptr, SKILL_STANCE)) {
+	if (form_now(Ind)) {
+		/* StarNET: ..or that of the lightsaber form */
+		static const cptr mark[FORMS] = { "", "F1", "F2", "F3", "F4", "5s", "5d", "F6", "F7", "" };
+
+		sprintf(status, "\377B%s ", mark[form_now(Ind)]);
+	} else if (get_skill(p_ptr, SKILL_STANCE)) {
 		switch (p_ptr->combat_stance) {
 		case 0: strcpy(status, "\377sBl ");
 			break;
@@ -1535,6 +1540,10 @@ void calc_mana(int Ind) {
 	case CLASS_ARCHER:
 	default: max_wgt = 1000; break;
 	}
+	/* StarNET: Force users don't hide behind armor, and no training helps */
+	if (force_max_armor(p_ptr)) max_wgt = force_max_armor(p_ptr);
+	/* Deep Reserves */
+	new_mana += (new_mana * passive_val(p_ptr, PV_DEEP_RESERVES, 25)) / 100;
 
 	/* Heavy armor penalizes mana */
 	if ((cur_wgt - max_wgt) > 0) {
@@ -1965,6 +1974,9 @@ void calc_hitpoints(int Ind) {
 	} else mhp += p_ptr->to_hp;
 #endif
 
+	/* StarNET: passive powers */
+	mhp = (mhp * passive_health(p_ptr)) / 100;
+
 	/* Meditation increase mana at the cost of hp */
 	if (p_ptr->tim_meditation) mhp = mhp * 3 / 5;
 
@@ -2037,6 +2049,8 @@ static int weight_limit(int Ind) /* max. 3000 atm */ {
 
 	/* Weight limit based only on strength */
 	i = adj_str_wgt[p_ptr->stat_ind[A_STR]] * 100;
+	/* Weightless Load */
+	if (passive(p_ptr, PV_WEIGHTLESS_LOAD)) i *= 2;
 
 	/* Return the result */
 	return(i);
@@ -3392,6 +3406,9 @@ void calc_boni(int Ind) {
 	p_ptr->suscep_elec = FALSE;
 	p_ptr->suscep_acid = FALSE;
 	p_ptr->suscep_pois = FALSE;
+	/* StarNET: Whoever holds a lightsaber fights in forms, not in stances */
+	if (p_ptr->combat_stance && wielded_saber(Ind)) p_ptr->combat_stance = 0;
+
 	p_ptr->suscep_lite = FALSE;
 	p_ptr->suscep_good = FALSE;
 	p_ptr->suscep_evil = FALSE;
@@ -5051,6 +5068,9 @@ void calc_boni(int Ind) {
 		p_ptr->dis_to_a -= 20;
 	}
 
+	/* StarNET: passive powers and lightsaber forms, first part */
+	passive_boni_early(Ind, &extra_blows_tmp);
+
 	/* At least +1, max. +3 */
 	if (p_ptr->zeal) {
 		p_ptr->extra_blows += p_ptr->zeal_power / 10 > 3 ? 3 : (p_ptr->zeal_power / 10 < 1 ? 1 : p_ptr->zeal_power / 10);
@@ -6553,6 +6573,9 @@ void calc_boni(int Ind) {
 #endif
 
 
+	/* StarNET: ..and the rest of them */
+	passive_boni_late(Ind);
+
 	/* mali for blocking/parrying */
 	if (p_ptr->paralyzed || p_ptr->stun > 100) {
 		p_ptr->shield_deflect /= 4;
@@ -7147,6 +7170,9 @@ void calc_boni(int Ind) {
 
 	/* Limit critical hits bonus */
 	if ((p_ptr->xtra_crit > 50) && !is_admin(p_ptr)) p_ptr->xtra_crit = 50;
+
+	/* StarNET: Hate gives three times as many strikes */
+	if (p_ptr->tim_hate) p_ptr->num_blow *= 3;
 
 	/* Limit speed penalty from total_weight */
 	if ((p_ptr->pspeed < 10) && !is_admin(p_ptr)) p_ptr->pspeed = 10;
@@ -11015,7 +11041,7 @@ void handle_request_return_str(int Ind, int id, char *str) {
 
 		/* StarNET: The better techniques must be found */
 		if (forge.tval == TV_BOOK && (forge.sval != SV_SPELLBOOK || extra == -1 ||
-		    school_spells[extra].skill_level > FORCE_SHOP_MAX || extra == __lua_MTRELEASE)) {
+		    school_spells[extra].skill_level > FORCE_SHOP_MAX || extra == __lua_MTRELEASE || force_kind(extra))) {
 			msg_print(Ind, "'Nobody sells that one. You would have to find it. Look for old temples.'");
 			return;
 		}
@@ -11955,6 +11981,9 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 	}
 
 	switch (id) {
+	case RID_ALTAR:
+		altar_confirm(Ind, cfr);
+		return;
 	case RID_LEARN:
 		force_confirm(Ind, cfr);
 		return;

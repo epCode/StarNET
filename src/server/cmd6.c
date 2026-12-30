@@ -8601,6 +8601,10 @@ void do_cmd_stance(int Ind, int stance) {
 #endif
 
 	if (!get_skill(p_ptr, SKILL_STANCE)) return;
+	if (stance && wielded_saber(Ind)) {
+		msg_print(Ind, "\377sWith a lightsaber you fight in forms, not in stances.");
+		return;
+	}
 
 	switch (stance) {
 	case 0: /* always known, no different power levels here */

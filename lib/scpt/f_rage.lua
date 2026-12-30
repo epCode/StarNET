@@ -33,7 +33,6 @@ FRSCARE = add_spell {
 	["info"] = 	function()
 			return "power "..(8 + get_level(Ind, FRSCARE, 90)).." rad "..(2 + get_level(Ind, FRSCARE, 4))
 	end,
-	["bonus"] = 	"From level 10 on you feel no fear.",
 	["desc"] = 	{
 		"Sends enemies around you running.",
 	}
@@ -50,23 +49,15 @@ FRBLOOD = add_spell {
 	["name"] = 	"Feed on Pain",
 	["name2"] = 	"Pain",
 	["school"] = 	{SCHOOL_RAGE},
-	["level"] = 	10,
+	["level"] = 	36,
 	["mana"] = 	0,
 	["mana_max"] = 	0,
-	["fail"] = 	-20,
-	["spell"] = 	function()
-			if player.chp <= get_blood_cost() + 10 then
-				msg_print(Ind, "\255yYou are too badly hurt for that.")
-				return 1
-			end
-			take_hit(Ind, get_blood_cost(), "hatred", 0)
-			increase_mana(Ind, get_blood_gain())
-	end,
-	["info"] = 	function()
-			return "health -"..get_blood_cost().." energy +"..get_blood_gain()
-	end,
+	["fail"] = 	0,
+	["passive"] = 	1,
+	["spell"] = 	function() end,
+	["info"] = 	function() return "" end,
 	["desc"] = 	{
-		"Hurts you, and turns the pain into energy.",
+		"A part of all damage you take becomes energy.",
 	}
 }
 
@@ -108,7 +99,6 @@ FRBERSERK = add_spell {
 	["info"] = 	function()
 			return "dur "..(9 + get_level(Ind, FRBERSERK, 14)).."+d5, +1 attack"
 	end,
-	["bonus"] = 	"At level 40 your wounds close by themselves.",
 	["desc"] = 	{
 		"Wild, reckless attacks. You hit harder and more often,",
 		"but leave yourself open.",

@@ -120,7 +120,6 @@ FLBURST = add_spell {
 	["info"] = 	function()
 			return "dam "..(110 + get_level(Ind, FLBURST, 340)).." rad "..(2 + get_level(Ind, FLBURST, 3))
 	end,
-	["bonus"] = 	"From level 30 on, electricity barely bothers you.",
 	["desc"] = 	{
 		"Lightning explodes over a whole group.",
 	}

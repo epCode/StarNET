@@ -555,7 +555,7 @@ bool check_st_anchor2(struct worldpos *wpos, int y, int x, int y2, int x2) {
  * Attempt to move the monster at least "dis/2" grids away.
  * But allow variation to prevent infinite loops.
  */
-bool teleport_away(int m_idx, int dis) {
+static bool teleport_away_aux(int m_idx, int dis) {
 	int		oy, ox, d, i, min;
 	int		ny = 0, nx = 0, max_dis = 200, tries = 5000;
 #ifdef USE_SOUND_2010
@@ -691,6 +691,16 @@ bool teleport_away(int m_idx, int dis) {
 	/* Succeeded. */
 	return(TRUE);
 }
+bool teleport_away(int m_idx, int dis) {
+	bool ok;
+	int y = m_list[m_idx].fy, x = m_list[m_idx].fx;
+
+	ok = teleport_away_aux(m_idx, dis);
+	/* StarNET: not into a ring of pure Force */
+	if (ok && m_list[m_idx].r_idx && ward_at(&m_list[m_idx].wpos, m_list[m_idx].fy, m_list[m_idx].fx) &&
+	    cave_empty_bold(getcave(&m_list[m_idx].wpos), y, x)) mon_move_to(m_idx, y, x);
+	return(ok);
+}
 
 
 /*
@@ -712,6 +722,7 @@ void teleport_to_player(int Ind, int m_idx) {
 
 	/* Paranoia */
 	if (!m_ptr->r_idx) return;
+	if (ward_at(&p_ptr->wpos, p_ptr->py, p_ptr->px)) return; /* a ring of pure Force */
 
 	if (!(zcave = getcave(wpos))) return;
 	l_ptr = getfloor(wpos);
@@ -855,6 +866,8 @@ bool teleport_player(int Ind, int dis, bool ignore_pvp) {
 	if (!(zcave = getcave(wpos))) return(FALSE);
 	l_ptr = getfloor(wpos);
 
+	/* StarNET: Hate leaves no way out */
+	if (p_ptr->tim_hate && !p_ptr->death) return(FALSE);
 	if ((p_ptr->global_event_temp & PEVF_NOTELE_00)) return(FALSE);
 	if (l_ptr && (l_ptr->flags2 & LF2_NO_TELE)) return(FALSE);
 	if (in_sector000(&p_ptr->wpos) && (sector000flags2 & LF2_NO_TELE)) return(FALSE);
@@ -1173,6 +1186,8 @@ void teleport_player_to(int Ind, int ny, int nx, char forced) {
 	if (nx > MAX_WID - 2) nx = MAX_WID - 2;
 
 	l_ptr = getfloor(wpos);
+	/* Nobody is pulled out of a ring of pure Force, or into one */
+	if (forced >= 0 && ward_between(wpos, p_ptr->py, p_ptr->px, ny, nx)) return;
 	if (!forced) {
 		bool fail = FALSE;
 
@@ -2164,6 +2179,9 @@ void take_hit(int Ind, int damage, cptr hit_from, int Ind_attacker) {
 	    && (damage || -Ind_attacker != PROJECTOR_TERRAIN))
 		disturb(Ind, 1, 0);
 
+	/* StarNET: passive powers and techniques that are at work */
+	damage = powers_take_hit(Ind, damage, hit_from);
+
 	/* Mega-Hack -- Apply "invulnerability" */
 	if (p_ptr->invuln && (!bypass_invuln) && !p_ptr->invuln_applied) {
 		/* 1 in 2 chance to fully deflect the damage */
@@ -2372,6 +2390,9 @@ void take_sanity_hit(int Ind, int damage, cptr hit_from, int Ind_attacker) {
 
 	/* Paranoia */
 	if (p_ptr->death) return;
+
+	/* StarNET: Mind Fortress */
+	if (passive(p_ptr, PV_MIND_FORTRESS)) damage = (damage + 1) / 2;
 
 	/* Hack -- player is secured inside a store/house except in dungeons */
 	if (p_ptr->store_num != -1 && !p_ptr->wpos.wz && !bypass_invuln) return;
@@ -5597,6 +5618,9 @@ static bool project_i(int Ind, int who, int r, struct worldpos *wpos, int y, int
 		/* get object name */
 		if ((Ind >= 0) && ((0 - Ind) > PROJECTOR_UNUSUAL))
 			object_desc(Ind, o_name, o_ptr, FALSE, 0);
+
+		/* StarNET: Nothing moves or breaks what lies in a temple */
+		if (is_altar(o_ptr)) continue;
 
 		/* Get the "plural"-ness */
 		if (o_ptr->number > 1) plural = TRUE;
@@ -9754,6 +9778,12 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 	/* Player is not here */
 	if ((x != p_ptr->px) || (y != p_ptr->py) || (!inarea(wpos, &p_ptr->wpos))) return(FALSE);
 
+	/* StarNET: passive powers. Enemies and traps only, nobody is protected from help. */
+	if (dam > 0 && typ != GF_HEAL_PLAYER && (who > 0 || who <= PROJECTOR_UNUSUAL)) {
+		dam = powers_projected(Ind, who, typ, dam, FALSE);
+		if (dam <= 0) return(FALSE);
+	}
+
 	/* Player cannot hurt himself */
 	if (0 - who == Ind) {
 		if (flg & (PROJECT_SELF | PROJECT_PLAY)) {
@@ -10260,7 +10290,7 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 	    || (p_ptr->reflect && !p_ptr->saber.slot &&
 	     !rad && who != PROJECTOR_POTION && who != PROJECTOR_TERRAIN &&
 	     (flg & PROJECT_KILL) && !(flg & (PROJECT_NORF | PROJECT_JUMP | PROJECT_STAY)) && // | PROJECT_NODF | PROJECT_NODO
-	     rand_int(20) < ((typ == GF_SHOT || typ == GF_ARROW || typ == GF_BOLT || typ == GF_BOULDER || typ == GF_MISSILE || typ == GF_CODE) ? 15 : 9))
+	     rand_int(20) < form_deflect(Ind, (typ == GF_SHOT || typ == GF_ARROW || typ == GF_BOLT || typ == GF_BOULDER || typ == GF_MISSILE || typ == GF_CODE) ? 15 : 9))
 #ifdef USE_BLOCKING
 	    /* using a shield? requires USE_BLOCKING */
 	    || (magik(apply_block_chance(p_ptr, p_ptr->shield_deflect / 5)) &&
@@ -10317,7 +10347,8 @@ static bool project_p(int Ind, int who, int r, struct worldpos *wpos, int y, int
 					!(player_has_los_bold(Ind, t_y, t_x))));
 #endif	// 0
 
-			if (max_attempts < 1) {
+			/* StarNET: Form V: Shien never misses */
+			if (max_attempts < 1 || form_returns_bolts(Ind)) {
 				t_y = ay;
 				t_x = ax;
 			}
@@ -12708,6 +12739,9 @@ bool project(int who, int rad, struct worldpos *wpos_tmp, int y, int x, int dam,
 	/* Hack - Upgrade GF_FIRE/COLD for strong, active blood magic! - Kurzel */
 	if (who < 0 && who > PROJECTOR_UNUSUAL) { // Only players have blood magic...
 		player_type *p_ptr = Players[-who];
+
+		/* StarNET: passive powers */
+		dam = powers_projecting(-who, typ, dam);
 
 		if (typ == GF_COLD)
 			if ((p_ptr->aura[AURA_SHIVER] && (get_skill(p_ptr, SKILL_AURA_SHIVER) >= 30)) ||

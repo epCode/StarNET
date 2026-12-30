@@ -178,6 +178,9 @@ def techniques(root):
             name = re.search(r'\["name"\]\s*=\s*"([^"]+)"', block)
             base = re.search(r'\["level"\]\s*=\s*(\d+)', block)
             tree = re.search(r'\["school"\]\s*=\s*\{?\s*SCHOOL_(\w+)', block)
+            # Some don't exist any more, and passive powers cost a kyber crystal instead of skill points
+            if '["gone"]' in block or '["passive"]' in block:
+                continue
             # Release Minds comes with You Are Not Needed
             if name and base and tree and tree.group(1) in trees and name.group(1) != "Release Minds":
                 found.append({"name": name.group(1), "base": int(base.group(1)), "tree": trees[tree.group(1)],

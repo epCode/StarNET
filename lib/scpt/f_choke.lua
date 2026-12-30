@@ -19,6 +19,7 @@ FCCHOKE_I = add_spell {
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
 			fire_grid_bolt(Ind, GF_DISP_LIVING, args.dir, damroll(get_choke_dam(Ind, FCCHOKE_I)), " chokes you for")
+			if has_passive(Ind, TIGHT_GRIP) == 1 then fire_grid_bolt(Ind, GF_OLD_SLOW, args.dir, 40 + player.lev, "") end
 	end,
 	["info"] = 	function()
 			local x, y
@@ -44,6 +45,7 @@ FCCHOKE_II = add_spell {
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
 			fire_grid_bolt(Ind, GF_DISP_LIVING, args.dir, damroll(get_choke_dam(Ind, FCCHOKE_II)), " chokes you for")
+			if has_passive(Ind, TIGHT_GRIP) == 1 then fire_grid_bolt(Ind, GF_OLD_SLOW, args.dir, 40 + player.lev, "") end
 	end,
 	["info"] = 	function()
 			local x, y
@@ -91,11 +93,11 @@ FCCRUSH = add_spell {
 	["ftk"] = 	2,
 	["spell"] = 	function(args)
 			fire_ball(Ind, GF_FORCE, args.dir, 130 + get_level(Ind, FCCRUSH, 390), 1, " crushes you for")
+			if has_passive(Ind, TIGHT_GRIP) == 1 then fire_grid_bolt(Ind, GF_OLD_SLOW, args.dir, 40 + player.lev, "") end
 	end,
 	["info"] = 	function()
 			return "dam "..(130 + get_level(Ind, FCCRUSH, 390)).." rad 1"
 	end,
-	["bonus"] = 	"At level 40, nothing can drain your strength.",
 	["desc"] = 	{
 		"Crumples an enemy like a ration tin. Works on droids too.",
 	}
@@ -111,6 +113,7 @@ FCALL = add_spell {
 	["fail"] = 	-50,
 	["spell"] = 	function()
 			project_los(Ind, GF_DISP_LIVING, 60 + get_level(Ind, FCALL, 300), "strangles you")
+			if has_passive(Ind, TIGHT_GRIP) == 1 then project_los(Ind, GF_OLD_SLOW, 40 + player.lev, "") end
 	end,
 	["info"] = 	function()
 			return "dam "..(60 + get_level(Ind, FCALL, 300))

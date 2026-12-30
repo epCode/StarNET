@@ -4,25 +4,15 @@ JMABSORB = add_spell {
 	["name"] = 	"Tutaminis",
 	["name2"] = 	"Tutaminis",
 	["school"] = 	{SCHOOL_JEDI_MASTERY},
-	["level"] = 	20,
-	["mana"] = 	20,
-	["mana_max"] = 	20,
-	["fail"] = 	-67,
-	["spell"] = 	function()
-			local dur = randint(10) + 15 + get_level(Ind, JMABSORB, 60)
-			
-			do_divine_xtra_res(Ind, dur)
-			set_oppose_fire(Ind, dur)
-			set_oppose_cold(Ind, dur)
-			set_oppose_elec(Ind, dur)
-			set_oppose_acid(Ind, dur)
-	end,
-	["info"] = 	function()
-			return "dur "..(15 + get_level(Ind, JMABSORB, 60)).."+d10"
-	end,
+	["level"] = 	52,
+	["mana"] = 	0,
+	["mana_max"] = 	0,
+	["fail"] = 	0,
+	["passive"] = 	1,
+	["spell"] = 	function() end,
+	["info"] = 	function() return "" end,
 	["desc"] = 	{
-		"Catch energy with your bare hands.",
-		"You resist all the elements and raw energy.",
+		"You resist fire, cold, lightning, acid and raw energy.",
 	}
 }
 
@@ -88,7 +78,6 @@ JMSERENITY = add_spell {
 	["info"] = 	function()
 			return "heal "..(300 + get_level(Ind, JMSERENITY, 500)).." rad 5"
 	end,
-	["bonus"] = 	"At level 40 sabotaged gear cannot harm you. At 50 you need no food.",
 	["desc"] = 	{
 		"A great wash of calm that heals you and everyone nearby.",
 	}

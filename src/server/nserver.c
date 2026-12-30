@@ -6235,11 +6235,15 @@ int Send_skill_init(int Ind, u16b i) {
 int Send_force(int Ind) {
 	player_type *p_ptr = Players[Ind];
 	connection_t *connp = Conn[p_ptr->conn];
-	char hex[FORCE_BYTES * 2 + 1];
+	char hex[MAX_CHARS];
 	int i;
+	u32b ranks = 0;
 
 	if (!BIT(connp->state, CONN_PLAYING | CONN_READY)) return(0);
-	for (i = 0; i < FORCE_BYTES; i++) sprintf(hex + i * 2, "%02x", p_ptr->force_known[i]);
+	for (i = 0; i < FORCE_SENT; i++) sprintf(hex + i * 2, "%02x", p_ptr->force_known[i]);
+	/* Which forms he knows, which one he uses, what it saves, and how strong his passive powers are in this armor */
+	for (i = 1; i < FORMS; i++) ranks |= (u32b)form_rank(p_ptr, i) << (3 * (i - 1));
+	sprintf(hex + FORCE_SENT * 2, "%04x%02x%02x%02x%07x", p_ptr->forms, p_ptr->form, (int)lua_form_saves(Ind), MAX(0, p_ptr->passive_pow), ranks);
 	return Packet_printf(&connp->c, "%c%hd%s", PKT_FORCE, p_ptr->force_auto, hex);
 }
 
@@ -12204,7 +12208,9 @@ static int Receive_activate_skill(int ind) {
 
 #ifdef ENABLE_STANCES
 		case MKEY_STANCE:
-			do_cmd_stance(player, book);
+			/* StarNET: 10 and up are lightsaber forms */
+			if (book >= 10) do_cmd_form(player, book - 10);
+			else do_cmd_stance(player, book);
 			break;
 #endif
 #ifdef ENABLE_NEW_MELEE

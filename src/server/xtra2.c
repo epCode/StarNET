@@ -2293,6 +2293,8 @@ bool set_slow(int Ind, int v) { /* bad status effect */
 	player_type *p_ptr = Players[Ind];
 	bool notice = FALSE;
 
+	if (v > p_ptr->slow && !p_ptr->tim_exhausted && passive(p_ptr, PV_UNBOUND)) return(FALSE);
+
 	if (p_ptr->martyr && v) return(FALSE);
 
 	/* Hack -- Force good values */
@@ -3361,6 +3363,8 @@ bool set_stun_raw(int Ind, int v) { /* bad status effect */
 	int old_aux, new_aux;
 	bool notice = FALSE;
 
+	if (v > p_ptr->stun && passive(p_ptr, PV_UNBROKEN_FOCUS)) return(FALSE);
+
 	if (p_ptr->martyr && v) return(FALSE);
 
 	/* Hack -- Force good values */
@@ -3468,6 +3472,8 @@ bool set_stun(int Ind, int v) { /* bad status effect */
 	player_type *p_ptr = Players[Ind];
 	int old_aux, new_aux;
 	bool notice = FALSE;
+
+	if (v > p_ptr->stun && passive(p_ptr, PV_UNBROKEN_FOCUS)) return(FALSE);
 
 	if (p_ptr->martyr && v) return(FALSE);
 
@@ -4270,7 +4276,7 @@ bool set_food(int Ind, int v) {
 	bool notice = FALSE;
 
 	/* True Ghosts, Divinely supported and Enlightened Maiar don't starve */
-	if ((p_ptr->ghost) || (get_skill(p_ptr, SKILL_HSUPPORT) == 50) ||
+	if ((p_ptr->ghost) || passive(p_ptr, PV_FREE_OF_NEED) ||
 	    p_ptr->prace == RACE_DROID) {
 		p_ptr->food = PY_FOOD_FULL - 1;
 		return(FALSE);
@@ -9787,7 +9793,7 @@ void player_death(int Ind) {
 
 			/* Lose some experience */
 			loss_factor = INSTANT_RES_XP_LOST;
-			if (get_skill(p_ptr, SKILL_HCURING) >= 50
+			if (passive(p_ptr, PV_GENTLE_RETURN)
  #ifdef ENABLE_OCCULT /* Occult */
 			    || get_skill(p_ptr, SKILL_OSPIRIT) >= 50
  #endif
@@ -9996,6 +10002,8 @@ void player_death(int Ind) {
 	}
 #endif
 
+	powers_end(Ind);
+
 	/* Setup the sorter */
 	ang_sort_comp = ang_sort_comp_value;
 	ang_sort_swap = ang_sort_swap_value;
@@ -10018,6 +10026,8 @@ void player_death(int Ind) {
 		/* Drop all items from a bag directly to the floor */
 		if (o_ptr->tval == TV_SUBINVEN) empty_subinven(Ind, i, TRUE, FALSE);
 #endif
+		/* StarNET: Kyber crystals stay with him, as long as he comes back */
+		if (o_ptr->tval == TV_JUNK && o_ptr->sval == SV_KYBER_CRYSTAL && !p_ptr->suicided && !p_ptr->ghost) continue;
 
 		death_drop_object(p_ptr, i, o_ptr);
 	}
@@ -10959,7 +10969,7 @@ void resurrect_player(int Ind, int loss_factor) {
 	else if (loss_factor > 100) loss_factor = GHOST_XP_LOST;
 
 	/* Lose some experience */
-	if (get_skill(p_ptr, SKILL_HCURING) >= 50
+	if (passive(p_ptr, PV_GENTLE_RETURN)
 #ifdef ENABLE_OCCULT /* Occult */
 	    || get_skill(p_ptr, SKILL_OSPIRIT) >= 50
 #endif
@@ -11641,6 +11651,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 
 	/* StarNET: Friendly people are only hurt on purpose */
 	if (npc_spared(Ind, m_idx)) return(FALSE);
+	dam = powers_hurt_monster(Ind, m_idx, dam);
 	if (dam > 0) npc_hurt(Ind, m_idx, m_ptr->hp - dam < 0);
 
 	if (m_ptr->r_idx == RI_BLUE) {
@@ -11864,6 +11875,7 @@ bool mon_take_hit(int Ind, int m_idx, int dam, bool *fear, cptr note) {
 		droid_noise(m_idx, TRUE);
 		sfx_monster_saber(m_idx, FALSE);
 #endif
+		powers_killed(Ind, m_idx);
 
 #ifdef ARCADE_SERVER
 		cave_set_feat(&m_ptr->wpos, m_ptr->fy, m_ptr->fx, 172); /* drop "blood"? */

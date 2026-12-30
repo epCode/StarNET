@@ -7911,3 +7911,30 @@ D:A heavy suit with tubes, valves and a mask, for people who breathe something
 D:else.
 
 # END PLANETS
+
+# In temples and the places around them. Without an A: line nothing of this is ever found by chance.
+
+N:1268:& Kyber Crystal~
+G:*:B
+I:11:26:0
+W:30:0:1:24000
+P:0:0d0:0:0:0
+F:EASY_KNOW | IGNORE_ACID | IGNORE_FIRE | IGNORE_COLD | IGNORE_ELEC | IGNORE_WATER | IGNORE_MANA
+D:It hums very quietly, and it is warm. It opens the holocrons in old temples
+D:that hold a passive power. You can't carry more than three.
+
+N:1269:holocron above the altar
+G:~:B
+I:127:3:0
+W:127:0:1:0
+P:0:1d1:0:0:0
+F:EASY_KNOW | IGNORE_ACID | IGNORE_FIRE | IGNORE_COLD | IGNORE_ELEC | IGNORE_WATER | IGNORE_MANA
+D:It can't be taken away.
+
+N:1270:drawings of a lightsaber form
+G:~:y
+I:127:4:0
+W:127:0:1:0
+P:0:1d1:0:0:0
+F:EASY_KNOW | IGNORE_ACID | IGNORE_FIRE | IGNORE_COLD | IGNORE_ELEC | IGNORE_WATER | IGNORE_MANA
+D:Scratched into the stone of the altar.

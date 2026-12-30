@@ -4999,6 +4999,15 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			if (tk) force_make(Ind, message3);
 			else msg_print(Ind, "Usage: /holo <technique>[, <technique>[, <technique>]]");
 			return;
+		} else if (admin && prefix(messagelc, "/temple")) { /* StarNET: for the next floor that is made */
+			if (k < 1 || k > 5) {
+				msg_print(Ind, "Usage: /temple <1..5>: The next new dungeon floor has a..");
+				msg_print(Ind, " 1 Jedi temple, 2 Sith temple, 3 stasis chamber, 4 crystal cave, 5 vault");
+				return;
+			}
+			temple_wanted = k;
+			msg_print(Ind, "Go to a new dungeon floor now.");
+			return;
 		} else if (admin && prefix(messagelc, "/forceall")) {
 			force_learn_all(Ind);
 			msg_print(Ind, "You know every technique that your class can learn.");

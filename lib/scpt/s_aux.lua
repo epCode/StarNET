@@ -127,18 +127,51 @@ function learn_side(s)
 	return 0
 end
 
+-- Passive powers are never switched on. They are just there, once you know them. (0 or 1)
+function is_passive(s)
+	if __tmp_spells[s].passive then return 1 end
+	return 0
+end
+-- Techniques that no longer exist, but keep their number
+function is_gone(s)
+	if __tmp_spells[s].gone then return 1 end
+	return 0
+end
+-- 2 = passive, 1 = gone, 0 = something that you use
+function power_kind(s)
+	return is_passive(s) * 2 + is_gone(s)
+end
+-- Does this passive work right now? (For the server and the client. 's' may be -1.)
+function has_passive(i, s)
+	if s >= 0 and lua_passive(i, s) >= 50 then return 1 end
+	return 0
+end
+-- An Adventurer has only room for so many of them
+ADVENTURER_PASSIVES = 5
+function passives_known(i)
+	local n, k
+
+	n = 0
+	k = 0
+	while n < __tmp_spells_num do
+		if __tmp_spells[n].passive and lua_force_knows(i, n) == 1 then k = k + 1 end
+		n = n + 1
+	end
+	return k
+end
+
 -- From which level on? The base level may be up to twice your own.
 function learn_level(s)
 	return (spell(s).skill_level + 1) / 2
 end
 
--- How many skill points does it take?
+-- How many skill points does it take? (Only for holocrons from shops and loot. What you learn in a temple is free.)
 function learn_cost(i, s)
 	local ply, cost
 
 	if i ~= 0 then ply = players(i) else ply = player end
 
-	cost = 2 + spell(s).skill_level / 4
+	cost = 1 + spell(s).skill_level / 20
 	-- Those who don't live for the Force have a harder time
 	if ply.pclass == CLASS_TEMPLE_GUARD then cost = (cost * 3 + 1) / 2 end
 	if ply.pclass == CLASS_ADVENTURER then cost = cost * 2 end
@@ -146,7 +179,8 @@ function learn_cost(i, s)
 end
 
 -- Why can't you learn it? Returns nothing ("") if you can.
-function learn_reason(i, s)
+-- free: 1 = in a temple, it costs no skill points. 2 = the same, and the level doesn't matter
+function learn_reason(i, s, free)
 	local ply, c, t, side
 
 	if i ~= 0 then ply = players(i) else ply = player end
@@ -157,6 +191,7 @@ function learn_reason(i, s)
 	if c ~= CLASS_JEDI and c ~= CLASS_SITH and c ~= CLASS_TEMPLE_GUARD and c ~= CLASS_ADVENTURER then
 		return "You cannot use the Force."
 	end
+	if is_gone(s) == 1 then return "Nobody teaches this any more." end
 	if lua_force_knows(i, s) == 1 then return "You know this already." end
 	if side == 1 and c == CLASS_SITH then return "Only Jedi can learn this." end
 	if side == 2 and (c == CLASS_JEDI or c == CLASS_TEMPLE_GUARD) then return "Only Sith can learn this." end
@@ -164,7 +199,14 @@ function learn_reason(i, s)
 	if t == SCHOOL_SITH_MASTERY and ply.ptrait ~= TRAIT_SITH_MASTER then return "Only a Sith Master can learn this." end
 	if c == CLASS_TEMPLE_GUARD and t == SCHOOL_MIND_TRICKS then return "Temple Guards do not learn mind tricks." end
 	if c == CLASS_ADVENTURER and (t == SCHOOL_CHOKE or t == SCHOOL_RAGE) then return "Adventurers cannot learn this." end
+	if c == CLASS_ADVENTURER and is_passive(s) == 1 then
+		if side ~= 0 then return "Adventurers cannot learn this." end
+		if passives_known(i) >= ADVENTURER_PASSIVES then return "An Adventurer cannot have more than "..ADVENTURER_PASSIVES.." passive powers." end
+	end
+	if free == 2 then return "" end
 	if ply.lev < learn_level(s) then return "You must be level "..learn_level(s).."." end
+	if free then return "" end
+	if is_passive(s) == 1 then return "You need a kyber crystal and the right temple for this." end
 	if ply.skill_points < learn_cost(i, s) then
 		return "It takes "..learn_cost(i, s).." skill points. You have "..ply.skill_points.."."
 	end
@@ -174,12 +216,18 @@ end
 -- Can we cast the spell ?
 function is_ok_spell(i, s)
 	if lua_force_knows(i, s) == 0 then return nil end
+	if power_kind(s) ~= 0 then return nil end
 	if get_level(i, s, 50, 0) == 0 then return nil end
 	return 1
 end
 -- Get the amount of energy needed
 function get_mana(i, s, inven_slot)
-	return spell(s).mana + get_level(i, s, spell(s).mana_max - spell(s).mana, 0)
+	local m = spell(s).mana + get_level(i, s, spell(s).mana_max - spell(s).mana, 0)
+
+	if has_passive(i, EFFORTLESS) == 1 then m = (m * 4 + 4) / 5 end
+	-- Form VI: Niman
+	if lua_form_saves(i) > 0 then m = (m * (100 - lua_form_saves(i)) + 50) / 100 end
+	return m
 end
 
 -- Return the amount of power(mana, piety, whatever) for the spell
@@ -231,10 +279,10 @@ function sort_powers()
 	t = 0
 	while t < __schools_num do
 		b = 0
-		while b <= 60 do
+		while b <= 100 do
 			n = 0
 			while n < __tmp_spells_num do
-				if __spell_school[n][1] == t and spell(n).skill_level == b then
+				if __spell_school[n][1] == t and spell(n).skill_level == b and is_gone(n) == 0 then
 					__force_order[__force_order_num] = n
 					__force_order_num = __force_order_num + 1
 				end
@@ -245,14 +293,16 @@ function sort_powers()
 		t = t + 1
 	end
 end
-function known_power(num)
+function known_power(num, passive)
 	local n, k
+
+	if not passive then passive = 0 end
 
 	if __force_order_num == 0 then sort_powers() end
 	n = 0
 	k = 0
 	while n < __force_order_num do
-		if lua_force_knows(0, __force_order[n]) == 1 then
+		if lua_force_knows(0, __force_order[n]) == 1 and is_passive(__force_order[n]) == passive then
 			if k == num then return __force_order[n] end
 			k = k + 1
 		end
@@ -260,16 +310,68 @@ function known_power(num)
 	end
 	return -1
 end
-function known_powers()
+function known_powers(passive)
 	local n, k
+
+	if not passive then passive = 0 end
 
 	n = 0
 	k = 0
 	while n < __tmp_spells_num do
-		if lua_force_knows(0, n) == 1 then k = k + 1 end
+		if lua_force_knows(0, n) == 1 and is_gone(n) == 0 and is_passive(n) == passive then k = k + 1 end
 		n = n + 1
 	end
 	return k
+end
+
+-- The passive powers that you know, with what they do. Returns how many fit on this page.
+function print_passives(first, y, bottom)
+	local n, s, i, index, desc, pow, color, note
+
+	n = 0
+	while 1 == 1 do
+		s = known_power(first + n, 1)
+		if s == -1 then break end
+		i = 1
+		for index, desc in __spell_desc[s] do i = i + 1 end
+		if y + i > bottom then break end
+		pow = lua_passive(0, s)
+		color = side_color(learn_side(s))
+		note = ""
+		if pow == 0 then
+			color = TERM_L_DARK
+			note = "  (your armor is much too heavy)"
+			if spell(s).skill_level > player.lev * 2 then note = "  (you have to be level "..learn_level(s).." for it)" end
+		elseif pow < 50 then
+			color = TERM_L_DARK
+			note = "  ("..pow.."%, your armor is too heavy)"
+		elseif pow < 100 then
+			note = "  ("..pow.."%, your armor is too heavy)"
+		end
+		prt("", y, 0)
+		c_prt(color, spell(s).name..note, y, 1)
+		c_prt(TERM_SLATE, school(__spell_school[s][1]).name, y, 60)
+		y = y + 1
+		for index, desc in __spell_desc[s] do
+			prt("", y, 0)
+			c_prt(TERM_L_WHITE, desc, y, 4)
+			y = y + 1
+		end
+		n = n + 1
+	end
+	return n
+end
+
+-- What it does, in one line (or the first words of it)
+function power_line(s)
+	local index, desc, l
+
+	l = ""
+	for index, desc in __spell_desc[s] do
+		if l ~= "" then l = l.." " end
+		if strlen(l) + strlen(desc) < 180 then l = l..desc end
+	end
+	return l
 end
 
 -- What the F2 key does: the simplest attack that you know
@@ -348,6 +450,11 @@ function print_power_page(s, y, teach)
 		c_prt(TERM_L_WHITE, "You can use it while you are blind.", y, 3)
 		y = y + 1
 	end
+	if is_passive(s) == 1 then
+		prt("", y, 0)
+		c_prt(TERM_L_GREEN, "Passive: always there, costs no energy. Found only in temples.", y, 3)
+		return y + 2
+	end
 	prt("", y, 0)
 	if get_level(0, s, 50, 0) > 0 then
 		c_prt(TERM_WHITE, format("For you: power %d, %d energy, %d%s fail. %s", get_level(0, s, 50, 0), get_mana(0, s, -1), spell_chance(0, s, -1), "%", __spell_info[s]()), y, 3)
@@ -403,6 +510,8 @@ function spell_chance(i, s, inven_slot)
 		-- Extract the base spell failure rate
 		chance = lua_spell_chance(i, s_ptr.fail, lev, s_ptr.skill_level, get_mana(i, s, inven_slot), get_power(i, s), get_spell_stat(s, ply))
 	end
+
+	if has_passive(i, CALM_CENTER) == 1 then chance = chance / 2 end
 
 	--unhack: LIMIT_SPELLS
 	-- client-side (0) or server-side (>=1) ?

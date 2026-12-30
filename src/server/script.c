@@ -440,6 +440,9 @@ void init_lua() {
 	ID_spell2 = exec_lua(0, "return MIDENTIFY");
 	ID_spell3 = exec_lua(0, "return STARIDENTIFY");
 	ID_spell4 = exec_lua(0, "return BAGIDENTIFY");
+
+	/* StarNET: which techniques are passive powers? */
+	powers_init();
 }
 
 void reinit_lua() {

@@ -2396,6 +2396,9 @@ void update_mon(int m_idx, bool dist) {
 				}
 			}
 
+			/* StarNET: Shared Senses */
+			if (!flag && p_ptr->party && powers_shared_sight(Ind, m_idx)) hard = flag = TRUE;
+
 			/* Telepathy can see all "nearby" monsters with "minds" */
 			if ((p_ptr->telepathy || (p_ptr->prace == RACE_DRACONIAN)) &&
 			    !(in_sector000(wpos) && (sector000flags2 & LF2_NO_ESP)) &&

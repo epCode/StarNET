@@ -630,9 +630,13 @@ int monster_saber_voice(int m_idx) {
 	/* Jedi */
 	case 417: case 456: case 511: case 605: case 661: case 764: case 765: case 769:
 	case 1071: case 1072: case 1073: case 1100: case 1104: case 1291:
+	case RI_CHAMPION_FIRST: case RI_CHAMPION_FIRST + 1: case RI_CHAMPION_FIRST + 2:
+	case RI_DUEL_GUARD: case RI_DUEL_GUARD + 1: case RI_DUEL_GUARD + 2: case RI_DUEL_GUARD + 3:
+	case RI_DUEL_GHOST: case RI_DUEL_GHOST + 1: case RI_DUEL_GHOST + 2: case RI_DUEL_GHOST + 3:
 		return(VOICE_LIGHT + m_idx % VOICE_LIGHT_NUM);
 	/* Sith, Inquisitors and those who fell */
 	case 652: case 731: case 771: case 1105: case 1219: case 1221: case 1258: case 1286:
+	case RI_CHAMPION_LAST - 2: case RI_CHAMPION_LAST - 1: case RI_CHAMPION_LAST:
 		return(VOICE_DARK + m_idx % VOICE_DARK_NUM);
 	}
 	return(0);

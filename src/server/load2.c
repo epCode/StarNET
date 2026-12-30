@@ -3538,6 +3538,12 @@ static errr rd_savefile_new_aux(int Ind) {
 		rd_s16b(&p_ptr->force_spent);
 		rd_s16b(&p_ptr->force_auto);
 	} else force_old_character(p_ptr);
+	/* ..and lightsaber forms */
+	if (!older_than(4, 9, 25)) {
+		rd_u16b(&p_ptr->forms);
+		rd_byte(&p_ptr->form);
+		for (i = 0; i < 10; i++) rd_s32b(&p_ptr->form_hits[i]);
+	} else force_old_prices(p_ptr);
 
 	/* StarNET: Specialists can use techniques and hold two weapons now */
 	if (p_ptr->pclass == CLASS_SPECIALIST) {

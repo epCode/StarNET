@@ -65,12 +65,15 @@ pern_dofile(Ind, "f_choke.lua")
 pern_dofile(Ind, "f_rage.lua")
 pern_dofile(Ind, "f_jedimaster.lua")
 pern_dofile(Ind, "f_sithmaster.lua")
+pern_dofile(Ind, "f_found.lua")
+pern_dofile(Ind, "f_passive.lua")
+pern_dofile(Ind, "forms.lua")
 
 -- Powers the engine asks for by name. Those that have no counterpart point at
 -- a number no power will ever have.
 __lua_HDELFEAR = 999
 __lua_FOCUS = 999
-__lua_HBLESSING = SFSHIICHO
+__lua_HBLESSING = 999
 __lua_MSCARE = 999
 __lua_OFEAR = FRSCARE
 __lua_POWERBOLT = 999

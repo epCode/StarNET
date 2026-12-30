@@ -163,36 +163,61 @@ ch('5','The Force')
 p("Jedi, Sith and Jedi Temple Guards use the Force, and Adventurers a little. You learn its techniques from holocrons. What you have learned stays with you, and you do not have to carry the holocron around.")
 sub('5.1','Learning from a holocron')
 bl(["Press 'b' to look into a holocron. It shows what the technique does, what it would do for you, and what it costs.",
-"Press 'r' to learn from it. That takes skill points: 2 for the simplest techniques and up to 13 for the hardest. (It is 2 plus a quarter of the base level. A Temple Guard pays one and a half times as much, an Adventurer twice as much.) Afterwards the holocron is dark and gone.",
+"Press 'r' to learn from it. That takes skill points: 1 for the simplest techniques and up to 6 for the hardest. (It is 1 plus a twentieth of the base level. A Temple Guard pays one and a half times as much, an Adventurer twice as much.) What you learn in a temple costs none. Afterwards the holocron is dark and gone.",
 "Every technique has a base level. It may be up to twice as high as your own level: at level 10 you can learn techniques of base level 20, at level 20 those of base level 40.",
 "Jedi cannot learn what is for Sith, and the other way around. Temple Guards learn what Jedi learn, but no mind tricks. Adventurers learn what is for everybody, and also Healing, Protection and Lightning."])
 sub('5.2','How strong is it?')
 p("You do not put points into a technique. It grows with you: its power is your level minus half of its base level, at least 1 and at most 50. A technique of base level 1 has power 20 when you are level 20, one of base level 40 has power 1 at level 20 and power 30 at level 50. The skill Potency makes everything stronger, up to 40 percent. The skill The Force gives you more energy.")
-p("Some techniques have a side benefit. You have it all the time as soon as you know the technique and have reached the level that is written there.")
 sub('5.3','Using the Force')
 bl(["Press 'm' and choose 'Use the Force'. Press the letter of a technique to use it, or its CAPITAL letter to read about it.",
 "F2 uses your basic attack on the nearest enemy: Shock for a Sith, Force Push for everybody else.",
 "/arf Force Push makes you use Force Push by yourself when an enemy is next to you, instead of your weapon. Every attack works. /arf - stops it. You can also press 'o' while you read about a technique.",
-"Thick gloves and heavy armour get in the way, and nobody can use the Force while training Force Resistance."])
+"Thick gloves get in the way, and nobody can use the Force while training Force Resistance.",
+"Heavy armour gets in the way very soon: a Jedi or Sith can wear 10 lb, a Temple Guard 20 lb. Every pound more takes away a tenth of your energy and of your passive powers. No training helps against that."])
 sub('5.4','Where to find holocrons')
 bl(["The Holocron Dealer (9) sells simple ones, up to base level 10. What he has changes all the time.",
 "Dungeons: they lie around or are dropped like other loot, but rarely.",
-"Temples: long ago the Jedi and the Sith built temples in many places. Now and then you find one on a dungeon floor from level 5 on. Statues stand in it, somebody or something guards it, and on the altar there is usually a holocron with a technique that no shop sells. In a Jedi temple it is mostly one for Jedi or for everybody, in a Sith temple one for Sith or for everybody.",
+"Temples: long ago the Jedi and the Sith built temples in many places. About every fifth dungeon floor from level 5 on has one. Some are small, some have many rooms. Statues stand in them, somebody or something guards them, and holocrons float above the altars. Step on an altar to see what its holocron holds.",
+"Stasis chambers: tiny sealed rooms with one holocron and no guards. There is a way in, but you have to find it.",
+"What you learn from an altar is free, and it is always something that you can use and don't know yet. The deeper the floor, the higher the technique. But a holocron teaches only one person. Then it falls to dust. In a party, decide who gets it.",
+"Most of the techniques in the list below are only found in dungeons and temples. No shop has them.",
 "Great Holocrons hold two or three techniques. They are very rare. You can learn from one again and again until everything in it is learned."])
-sub('5.5','All techniques')
-p("In brackets: base level, the level you need to learn it, the skill points for a Jedi or a Sith, and the energy.")
+sub('5.5','Passive powers')
+p("A passive power is never switched on and costs no energy. Once you have it, it is a part of you, for good. This is what a Jedi or Sith has instead of heavy equipment. You can have each one only once, but it adds up with what you wear.")
+bl(["They are only found on altars in temples and in stasis chambers, never in shops or in loot. Most altars hold a technique, few a passive power.",
+"Each one costs a kyber crystal that you carry. Without one you can't open the holocron and have to leave it behind.",
+"A passive power is found on dungeon levels around its own base level. The low ones are in low temples, the high ones far below. Two of them are much rarer than the others.",
+"Heavy armour makes all of them weaker, see 5.3.",
+"Press 'm' and choose 'Show passive powers' to see yours and what they do.",
+"Adventurers can only have five, and only those that are not for Jedi or Sith alone."])
+sub('5.6','Kyber crystals')
+p("You can carry three of them. They stay with you when you die. Nobody sells them, but some shops pay a lot for one. There are several ways to get one, and all of them are hard. People talk about them: listen to the rumours in the cantina, and read datachips of Rumours.")
+sub('5.7','Lightsaber forms')
+p("Forms are ways to fight with a lightsaber. They have nothing to do with the Force: everybody who trains Lightsaber Combat can use them. With a lightsaber in your hands they take the place of the stances.")
+bl(["Nobody knows a form at the beginning. Look for drawings of a lightsaber fight in temples. Some teach you right away, and then they are gone. Others are guarded: you have to win a fight against an old Temple Guard or a Force ghost first. Those stay, and others can try, too.",
+"Press 'm' and choose 'Change lightsaber form'. One form is on at a time. It costs nothing, but changing takes a turn.",
+"You get better at a form by fighting in it. There are five ranks."])
+FO=re.findall(r'__forms\[\d+\] = \{ "([^"]*)", "([^"]*)" \}',rd('lib/scpt/forms.lua'))
+for n,d in FO: G.extend(textwrap.wrap(f'{n}: {d}',76,initial_indent='  * ',subsequent_indent='    '))
+G.append('')
+sub('5.8','All techniques')
+p("In brackets: base level, the level you need to learn it, the skill points for a Jedi or a Sith if you learn it from a holocron that you carry, and the energy.")
 F=[('Telekinesis','f_telekinesis','everybody'),('Force Speed','f_speed','everybody'),('Mind Tricks','f_mind','everybody but Temple Guards'),('Force Sense','f_sense','everybody'),('Lightsaber','f_saber','everybody'),('Healing','f_healing','Jedi, Temple Guards, Adventurers'),('Protection','f_protection','Jedi, Temple Guards, Adventurers'),('Lightning','f_lightning','Sith, Adventurers'),('Choke','f_choke','Sith'),('Rage','f_rage','Sith'),('Jedi Mastery','f_jedimaster','Jedi Masters'),('Sith Mastery','f_sithmaster','Sith Masters')]
 SP=[]
+SCH={'f_telekinesis':'TELEKINESIS','f_speed':'FORCE_SPEED','f_mind':'MIND_TRICKS','f_sense':'FORCE_SENSE','f_saber':'SABER','f_healing':'HEALING','f_protection':'PROTECTION','f_lightning':'LIGHTNING','f_choke':'CHOKE','f_rage':'RAGE','f_jedimaster':'JEDI_MASTERY','f_sithmaster':'SITH_MASTERY'}
+TECH=[]
+for f in list(SCH)+['f_found']:
+    for m in re.finditer(r'add_spell \{(.*?)\n\}',rd(f'lib/scpt/{f}.lua'),re.S):
+        b=m[1]; nm=re.search(r'\["name"\] = *\t*"([^"]*)"',b)[1]
+        if nm=='Release Minds' or '["gone"]' in b: continue
+        d=re.search(r'\["desc"\] = *\t*\{(.*?)\}',b,re.S)[1]
+        TECH.append((re.search(r'\["school"\] = *\t*\{SCHOOL_(\w+)',b)[1],int(re.search(r'\["level"\] = *\t*(\d+)',b)[1]),nm,re.search(r'\["mana"\] = *\t*(\d+)',b)[1],' '.join(x.strip() for x in re.findall(r'"([^"]*)"',d)),'["passive"]' in b))
+for m in re.finditer(r'^add_passive\("([^"]*)", SCHOOL_(\w+), (\d+), \{(.*?)\}\)',rd('lib/scpt/f_passive.lua'),re.M):
+    TECH.append((m[2],int(m[3]),m[1],'0',' '.join(x.strip() for x in re.findall(r'"([^"]*)"',m[4])),True))
 for n,f,who in F:
-    s=rd(f'lib/scpt/{f}.lua'); G.append(f'- {n}: for {who}'); G.append(''); LL=[]
-    for m in re.finditer(r'add_spell \{(.*?)\n\}',s,re.S):
-        b=m[1]; nm=re.search(r'\["name"\] = *\t*"([^"]*)"',b)[1]; lv=int(re.search(r'\["level"\] = *\t*(\d+)',b)[1]); mn=re.search(r'\["mana"\] = *\t*(\d+)',b); d=re.search(r'\["desc"\] = *\t*\{(.*?)\}',b,re.S)[1]; bo=re.search(r'\["bonus"\] = *\t*"([^"]*)"',b)
-        d=' '.join(x.strip() for x in re.findall(r'"([^"]*)"',d))
-        if bo: d+=' Side benefit: '+bo[1]
-        if nm=='Release Minds': continue
-        LL.append((lv,nm,mn[1] if mn else '?',d))
-    for lv,nm,mn,d in sorted(LL,key=lambda x:x[0]):
-        SP.append(nm); G.append(f'    {nm}  (base {lv}, from level {(lv+1)//2}, {2+lv//4} points, energy {mn})'); G.extend(textwrap.wrap(d,72,initial_indent='      ',subsequent_indent='      '))
+    G.append(f'- {n}: for {who}'); G.append('')
+    for sch,lv,nm,mn,d,pas in sorted((t for t in TECH if t[0]==SCH[f]),key=lambda t:(t[5],t[1],t[2])):
+        SP.append(nm); G.append(f'    {nm}  ('+(f'passive, base {lv}, from level {(lv+1)//2})' if pas else f'base {lv}, from level {(lv+1)//2}, {1+lv//20} point{"s" if lv>19 else ""}, energy {mn})')); G.extend(textwrap.wrap(d,72,initial_indent='      ',subsequent_indent='      '))
     G.append('')
 ch('6','Weapons')
 sub('6.1','Blasters')

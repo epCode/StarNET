@@ -1758,6 +1758,11 @@ void cast_school_spell(int Ind, int book, int spell, int dir, int item, int aux)
 		msg_print(Ind, "You don't know that technique.");
 		return;
 	}
+	if (force_kind(spell)) {
+		msg_print(Ind, "That is a part of you. You don't have to do anything for it.");
+		return;
+	}
+	powers_break_will(Ind);
 
 	/* New '+' feat in 4.4.6.2 */
 	if (dir == 11) {

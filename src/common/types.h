@@ -2274,6 +2274,16 @@ struct monster_type {
 	s16b npc_foe;			/* the monster who has hurt him */
 	byte npc_fear;			/* runs away for so many turns */
 	bool npc_victim;		/* was attacked without a reason */
+
+	/* StarNET: what techniques of the Force have done to him, see powers.c. Not saved. */
+	byte fs_lift, fs_disarm, fs_panic, fs_held, fs_lure;	/* for so many turns */
+	s16b fs_turn;			/* fights against his friends */
+	bool fs_nogun, fs_forget;	/* for good: no blaster, no powers */
+	byte fs_lure_y, fs_lure_x;
+	s32b fs_lure_hp;
+	s32b fs_weak, fs_shatter;	/* id of the player who has found his weak point */
+	s32b fs_duel;			/* fights for a lightsaber form with this player, see forms.c */
+	byte fs_duel_form;
 };
 
 typedef struct monster_ego monster_ego;
@@ -3259,6 +3269,9 @@ struct saber_flight {
 	double t;			/* How much of the curve is done, 0..1 */
 	s16b turn_y, turn_x;		/* Where it turned around */
 	double curve_y, curve_x;	/* The point that bends the curve */
+	int orbit;			/* It circles around the player for so many more frames */
+	bool left;			/* It comes back on the other side */
+	s16b wait;			/* It is thrown a moment later */
 	double fy, fx;			/* Where it is on the curve */
 	s16b y, x;			/* The grid of that */
 	s16b shown_y, shown_x;		/* Where it is shown to the players, 0 = nowhere */
@@ -4042,6 +4055,41 @@ struct player_type {
 	s16b force_auto;		/* the one that hits enemies next to you by itself, + 1 */
 	byte force_ready;		/* the side benefits have been worked out once */
 	s16b force_ask;			/* the technique you were just asked about */
+	int altar_ask;			/* the thing in a temple that you were just asked about, o_idx */
+	s16b passive_pow;		/* how much of the passive powers is left in this armor, in percent */
+
+	/* StarNET: lightsaber forms, see forms.c */
+	u16b forms;			/* which ones are known */
+	byte form;			/* the one that is used */
+	s32b form_hits[10];		/* how often each one has been used */
+	s16b form_seen;			/* (client) how much less techniques cost. (form_hits: the ranks) */
+
+	/* StarNET: passive powers and techniques at work, see powers.c. Not saved. */
+	u32b pr_own, pr_got;		/* resistances: his own, and those that his party shares */
+	byte pr_num[16];		/* how many people in the party have each */
+	s16b streak, streak_t;		/* kills in a row */
+	s32b last_hurt;			/* Retaliation */
+	s16b last_hurt_t;
+	s32b cru_pool;			/* Crucitorn: damage that is still to come */
+	bool tim_exhausted;		/* Unbound doesn't help against it */
+	s16b force_sent;		/* what the client knows about passive_pow and form_saves */
+	s16b tim_wallrun, tim_flow, tim_reflexes, tim_reckless, tim_hate, tim_static, tim_retri;
+	s32b static_dam, retri_pool;
+	s16b retri_rad;
+	s16b double_t, double_y, double_x;	/* Phantom Double */
+	struct worldpos double_wpos;
+	s16b ward_t, ward_y, ward_x, ward_r;	/* Barrier Wall */
+	struct worldpos ward_wpos;
+	int wills_m, wills_r;		/* Battle of Wills */
+	s16b wills_y, wills_x;
+	int choke_m, choke_r;		/* Slow Suffocation */
+	s16b choke_t;
+	s32b choke_dam;
+	s16b orb_t, orb_n, orb_y, orb_x, orb_oy, orb_ox, orb_dy, orb_dx;	/* Ball Lightning */
+	s32b orb_dam;
+	struct worldpos orb_wpos;
+	s16b kyber_strokes, kyber_y, kyber_x;	/* cutting a crystal out of the rock */
+	u32b kyber_floor;
 	u32b temple_seen;		/* the floor on which you have noticed the temple */
 	s32b force_toss_id;		/* who gets the thing that you toss with the Force */
 	s16b shots10;			/* What you really get with your blaster: num_fire x its rate of fire. In tenths. */
@@ -4315,7 +4363,7 @@ struct player_type {
 	bool shoot_till_kill, shooty_till_kill, shooting_till_kill; /* Shoot a target until it's dead, like a ranged 'auto-retaliator' - C. Blue */
 	int shoot_till_kill_book, shoot_till_kill_spell, shoot_till_kill_mimic; //and there's shoot_till_kill_rcraft too
 	int shoot_till_kill_wand, shoot_till_kill_rod;
-	saber_flight saber;		/* Saber Throw */
+	saber_flight saber, saber2;	/* Saber Throw. The second one only for Twin Throw. */
 	bool dual_mode; /* for dual-wield: TRUE = dual-mode, FALSE = main-hand-mode */
 
 	/* Runecraft Info */

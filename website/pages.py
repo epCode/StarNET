@@ -301,7 +301,7 @@ def skill_builder(site):
 <table class="skills" id="skills"></table>
 <div id="force" hidden>
 <h2>Techniques of the Force</h2>
-<p>They are learned from holocrons, for skill points. Each one grows with your level by itself.</p>
+<p>They are learned from holocrons, for skill points, or in temples, for free. Each one grows with your level by itself.</p>
 <table class="skills" id="techniques"></table>
 </div>
 <script type="application/json" id="data">%s</script>

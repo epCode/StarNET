@@ -802,6 +802,8 @@ static void regenmana(int Ind, int percent) {
 #endif
 
 	old_cmp = p_ptr->cmp;
+	/* Quiet Breathing */
+	if (p_ptr->mmp) percent += passive_val(p_ptr, PV_QUIET_BREATHING, percent);
 	new_mana = ((s32b)p_ptr->mmp) * percent + PY_REGEN_MNBASE;
 
 	p_ptr->cmp += new_mana >> 16;	/* div 65536 */
@@ -5038,6 +5040,9 @@ static bool process_player_end_aux(int Ind) {
 	int minus_health = get_skill_scale_fine(p_ptr, SKILL_HEALTH, 2); /* was 3, but then HEALTH didn't give HP.. */
 	int minus_combat = get_skill_scale_fine(p_ptr, SKILL_COMBAT, 3);
 
+	/* StarNET: passive powers and techniques that are at work */
+	if (!powers_tick(Ind)) return(FALSE);
+
 	/* StarNET: Did you just walk into an old temple? */
 	if (l_ptr && l_ptr->temple) temple_enter(Ind);
 #ifdef USE_SOUND_2010
@@ -5579,8 +5584,8 @@ static bool process_player_end_aux(int Ind) {
 	/* Health skill improves regeneration by up to 50% */
 	if (minus_health) regen_amount = (regen_amount * (4 + minus_health)) / 6;
 
-	/* Holy curing improves regeneration by up to 100% */
-	if (get_skill(p_ptr, SKILL_HCURING) >= 30) regen_amount = (regen_amount * (get_skill(p_ptr, SKILL_HCURING) - 10)) / 20;
+	/* StarNET: Closing Wounds */
+	regen_amount += passive_val(p_ptr, PV_CLOSING_WOUNDS, regen_amount);
 
 	/* Blood Magic, aka Auras, draw from your blood and thereby slow your regeneration down to 1/4 if all 3 auras are enabled */
 	regen_amount = regen_amount / (1 + (p_ptr->aura[AURA_FEAR] ? 1 : 0) + (p_ptr->aura[AURA_SHIVER] ? 1 : 0) + (p_ptr->aura[AURA_DEATH] ? 1 : 0));
@@ -5612,7 +5617,7 @@ static bool process_player_end_aux(int Ind) {
 		if (p_ptr->tim_regen_pow > 0) {
 			/* Actually 'quiet' and give msg afterwards */
 			i = hp_player(Ind, p_ptr->tim_regen_pow / 10 + (magik((p_ptr->tim_regen_pow % 10) * 10) ? 1 : 0), TRUE, TRUE);
-			msg_format(Ind, "\377gYou are healed for %d points.", i);
+			if (i > 0) msg_format(Ind, "\377gYou are healed for %d points.", i);
 		}
 		/* Nether Sap spell (Unlife) */
 		else if (p_ptr->tim_regen_pow < 0) {
@@ -5622,7 +5627,7 @@ static bool process_player_end_aux(int Ind) {
 				/* (Cannot be using Martyr as true vampire, so no need to check for regen inhibition, but hp_player_quiet() does check for it anyway.)
 				   Actually 'quiet' and give msg afterwards */
 				i = hp_player(Ind, (-p_ptr->tim_regen_pow) / 10 + (magik(((-p_ptr->tim_regen_pow) % 10) * 10) ? 1 : 0), TRUE, TRUE);
-				msg_format(Ind, "\377gYou are healed for %d points.", i);
+				if (i > 0) msg_format(Ind, "\377gYou are healed for %d points.", i);
 			} else (void)set_tim_mp2hp(Ind, 0, 0, 0);  /* End prematurely when OOM */
 		}
 	}
@@ -5800,8 +5805,8 @@ static bool process_player_end_aux(int Ind) {
 	if (p_ptr->image) {
 		int adjust = 1;
 
-		if (get_skill(p_ptr, SKILL_MIND) >= 30) adjust++;
-		if (get_skill(p_ptr, SKILL_HCURING) >= 50) adjust++;
+		if (passive(p_ptr, PV_CLEAR_HEAD)) adjust++;
+		if (passive(p_ptr, PV_QUICK_RECOVERY)) adjust++;
 		(void)set_image(Ind, p_ptr->image - adjust);
 	}
 
@@ -5809,7 +5814,7 @@ static bool process_player_end_aux(int Ind) {
 	if (p_ptr->blind) {
 		int adjust = 1 + minus_health;
 
-		if (get_skill(p_ptr, SKILL_HCURING) >= 30) adjust++;
+		if (passive(p_ptr, PV_QUICK_RECOVERY)) adjust++;
 		(void)set_blind(Ind, p_ptr->blind - adjust);
 	}
 
@@ -5847,7 +5852,7 @@ static bool process_player_end_aux(int Ind) {
 	if (p_ptr->confused) {
 		int adjust = minus + minus_combat;
 
-		if (get_skill(p_ptr, SKILL_MIND) >= 30) adjust *= 2;
+		if (passive(p_ptr, PV_CLEAR_HEAD)) adjust *= 2;
 		(void)set_confused(Ind, p_ptr->confused - adjust);
 	}
 
@@ -6098,7 +6103,7 @@ static bool process_player_end_aux(int Ind) {
 	if (p_ptr->poisoned) {
 		int adjust = (adj_con_fix[p_ptr->stat_ind[A_CON]] / 2 + minus); //0..4->1..5
 
-		if (get_skill(p_ptr, SKILL_HCURING) >= 30) adjust += 3; //1..8
+		if (passive(p_ptr, PV_QUICK_RECOVERY)) adjust += 3; //1..8
 		adjust += minus_health; //minus_health is 0..2 -> 1..10
 
 		/* Apply some healing */
@@ -6111,7 +6116,7 @@ static bool process_player_end_aux(int Ind) {
 	if (p_ptr->diseased) {
 		int adjust = (adj_con_fix[p_ptr->stat_ind[A_CON]] / 2 + minus); //0..4->1..5
 
-		if (get_skill(p_ptr, SKILL_HCURING) >= 30) adjust += 3; //1..8
+		if (passive(p_ptr, PV_QUICK_RECOVERY)) adjust += 3; //1..8
 		adjust += minus_health; //minus_health is 0..2 -> 1..10
 
 		/* Apply some healing */
@@ -6124,7 +6129,7 @@ static bool process_player_end_aux(int Ind) {
 		int adjust = minus + get_skill_scale_fine(p_ptr, SKILL_COMBAT, 1);
 
 		if (rand_int(9) < adj_con_fix[p_ptr->stat_ind[A_CON]]) adjust++;
-		if (get_skill(p_ptr, SKILL_HCURING) >= 40) adjust++;
+		if (passive(p_ptr, PV_QUICK_RECOVERY)) adjust++;
 		(void)set_stun_raw(Ind, p_ptr->stun - adjust);
 	}
 
@@ -6135,10 +6140,10 @@ static bool process_player_end_aux(int Ind) {
 		/* Hack -- Truly "mortal" wound */
 		if (p_ptr->cut >= CUT_MORTAL_WOUND) {
 			/* Holiness > worldly bandages, always helps */
-			if (get_skill(p_ptr, SKILL_HCURING) >= 40) adjust = 2;
+			if (passive(p_ptr, PV_QUICK_RECOVERY)) adjust = 2;
 			else adjust = 0;
 		} else {
-			if (get_skill(p_ptr, SKILL_HCURING) >= 40) adjust *= 2; //..which is also 2 (minus is always 1 here)
+			if (passive(p_ptr, PV_QUICK_RECOVERY)) adjust *= 2; //..which is also 2 (minus is always 1 here)
 		}
 		/* Biofeedback always helps (Draconian firestone effect) */
 		if (p_ptr->biofeedback) adjust += 5;
@@ -6498,7 +6503,7 @@ static bool process_player_end_aux(int Ind) {
 	/* let's say TY_CURSE lowers stats (occurs often) */
 	if (p_ptr->ty_curse &&
 	    (rand_int(p_ptr->wpos.wz != 0 ? 200 : (town || dungeontown ? 0 : 500)) == 1) &&
-	    (get_skill(p_ptr, SKILL_HSUPPORT) < 40)) {
+	    !passive(p_ptr, PV_FREE_OF_NEED)) {
 		if (magik(105 - p_ptr->skill_sav)) {
 			msg_print(Ind, "An ancient shock from your sabotaged gear touches you but you resist!");
 		} else {
@@ -6515,7 +6520,7 @@ static bool process_player_end_aux(int Ind) {
 	}
 	/* and DG_CURSE randomly summons a monster (non-unique) */
 	if (p_ptr->dg_curse && (rand_int(300) == 0) && !townarea && !dungeontown &&
-	    (get_skill(p_ptr, SKILL_HSUPPORT) < 40)) {
+	    !passive(p_ptr, PV_FREE_OF_NEED)) {
 		int anti_Ind = world_check_antimagic(Ind);
 
 		if (anti_Ind) {
@@ -6547,7 +6552,7 @@ static bool process_player_end_aux(int Ind) {
 	 * As per Tolkien, hobbits are resistant.
 	 */
 	if (p_ptr->black_breath &&
-	    rand_int((get_skill(p_ptr, SKILL_HCURING) >= 50) ? 250 : 150) <
+	    rand_int(passive(p_ptr, PV_QUICK_RECOVERY) ? 250 : 150) <
 	    (p_ptr->prace == RACE_HOBBIT || p_ptr->body_monster == RI_HALFLING_SLINGER || p_ptr->body_monster == RI_SLHOBBIT || p_ptr->suscep_life ? 2 : 5)) {
 		(void)do_dec_stat_time(Ind, rand_int(6), STAT_DEC_NORMAL, 25, 0, TRUE);
 		take_xp_hit(Ind, 1 + p_ptr->lev * 3 + p_ptr->max_exp / 5000L,
@@ -10667,7 +10672,10 @@ void dungeon(void) {
 	process_effects();
 
 	/* Process thrown lightsabers */
-	for (i = 1; i <= NumPlayers; i++) process_saber(i);
+	for (i = 1; i <= NumPlayers; i++) {
+		process_saber(i);
+		powers_frame(i);
+	}
 
 	/* Process projections' teleportation effects on monsters */
 	if (scan_do_dist) { /* Optimization: Only check all monsters when needed */

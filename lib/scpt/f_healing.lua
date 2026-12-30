@@ -105,7 +105,6 @@ FHEAL_III = add_spell {
 	["info"] = 	function()
 			return "heal "..get_fheal_percents(FHEAL_III).."% (max "..get_fheal_cap(FHEAL_III)..") = "..get_fheal_power(FHEAL_III)
 	end,
-	["bonus"] = 	"At level 50 you lose less when a med drone brings you back.",
 	["desc"] = 	{
 		"Heals part of your health, up to a limit that grows with its power.",
 		"Also heals players next to you for 3/4 of the amount.",
@@ -151,7 +150,6 @@ FTRANCE = add_spell {
 	["info"] = 	function()
 			return "dur "..(8 + get_level(Ind, FTRANCE, 50)).."+d10"
 	end,
-	["bonus"] = 	"From level 30 on you heal faster, and poison wears off sooner.",
 	["desc"] = 	{
 		"Your wounds keep closing by themselves for a while.",
 	}
@@ -200,7 +198,6 @@ FREVIVE = add_spell {
 	["info"] = 	function()
 			return "exp -"..get_frevive_loss().."%"
 	end,
-	["bonus"] = 	"At level 40, cuts and stuns wear off sooner.",
 	["desc"] = 	{
 		"Revives a fallen player whose med drone is right next to you.",
 		"The higher its power, the less experience they lose.",

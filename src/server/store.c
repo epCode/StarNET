@@ -978,6 +978,13 @@ static char store_will_buy_aux(int Ind, object_type *o_ptr) {
 		return(0);
 	}
 
+	/* StarNET: Those who know what a kyber crystal is worth */
+	if (o_ptr->tval == TV_JUNK && o_ptr->sval == SV_KYBER_CRYSTAL) switch (p_ptr->store_num) {
+	case STORE_BLACK: case STORE_MAGIC: case STORE_PAWN: case STORE_JEWELER: case STORE_SABERSMITH:
+	case STORE_HOLOCRONS: case STORE_RELICS: case STORE_RARE_GEAR: case STORE_HUTT_MARKET:
+		return(0);
+	}
+
 	/* Switch on the store */
 	switch (p_ptr->store_num) {
 	/* General Store */
@@ -4853,7 +4860,9 @@ void store_confirm(int Ind) {
 
 	/* The store gets that (known) item */
 //	if (sold_obj.tval != 8)	// What was it for.. ?
-	if (gettown(Ind) != -1) //DUNGEON STORES
+	/* StarNET: Nobody can buy kyber crystals. Whoever bought this one keeps it. */
+	if (sold_obj.tval == TV_JUNK && sold_obj.sval == SV_KYBER_CRYSTAL) ;
+	else if (gettown(Ind) != -1) //DUNGEON STORES
 		item_pos = store_carry(&town[gettown(Ind)].townstore[p_ptr->store_num], &sold_obj);
 #if 0 /* have dungeon shops eat the item to prevent cheezy transfers */
 	else

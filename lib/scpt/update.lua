@@ -16,6 +16,9 @@ __update_table = {
 	"scpt/f_rage.lua",
 	"scpt/f_jedimaster.lua",
 	"scpt/f_sithmaster.lua",
+	"scpt/f_found.lua",
+	"scpt/f_passive.lua",
+	"scpt/forms.lua",
 
 	"scpt/meta.lua",
 	"scpt/xml.lua",

@@ -11714,6 +11714,9 @@ int inven_carry_okay(int Ind, object_type *o_ptr, s16b tolerance) {
 	int i, r;
 	object_type *j_ptr;
 
+	/* StarNET: Nobody carries more than three kyber crystals */
+	if (o_ptr->tval == TV_JUNK && o_ptr->sval == SV_KYBER_CRYSTAL && o_ptr->number > kyber_room(Ind)) return(FALSE);
+
 #if 0 /* Allow carrying multiple redundant bags, but just don't utilize them (1/3) */
 #ifdef SUBINVEN_LIMIT_GROUP /* By having this check here, we don't need it in telekinesis_aux() actually */
 	int subinven_group = (o_ptr->tval == TV_SUBINVEN) ? get_subinven_group(o_ptr->sval) : -1;

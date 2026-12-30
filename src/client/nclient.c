@@ -2958,15 +2958,22 @@ int Receive_force(void) {
 	int n, i;
 	char ch, hex[MAX_CHARS];
 	s16b autos;
-	unsigned int b;
+	unsigned int b, forms = 0, form = 0, saves = 0, pow = 0, ranks = 0;
 
 	if ((n = Packet_scanf(&rbuf, "%c%hd%s", &ch, &autos, hex)) <= 0) return(n);
 	for (i = 0; i < FORCE_BYTES; i++) {
 		b = 0;
-		if ((int)strlen(hex) >= i * 2 + 2) sscanf(hex + i * 2, "%2x", &b);
+		if (i < FORCE_SENT && (int)strlen(hex) >= i * 2 + 2) sscanf(hex + i * 2, "%2x", &b);
 		p_ptr->force_known[i] = (byte)b;
 	}
 	p_ptr->force_auto = autos;
+	/* Lightsaber forms, and how strong our passive powers are in this armor */
+	if ((int)strlen(hex) >= FORCE_SENT * 2 + 17) sscanf(hex + FORCE_SENT * 2, "%4x%2x%2x%2x%7x", &forms, &form, &saves, &pow, &ranks);
+	for (i = 1; i < 10; i++) p_ptr->form_hits[i] = (ranks >> (3 * (i - 1))) & 7;
+	p_ptr->forms = forms;
+	p_ptr->form = form;
+	p_ptr->form_seen = saves;
+	p_ptr->passive_pow = pow;
 	return(1);
 }
 

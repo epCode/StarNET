@@ -6,6 +6,9 @@
  * learn it costs skill points, once. From then on it belongs to the character
  * and grows with the character's level. The holocron goes dark.
  *
+ * What is found in a temple is free (force_altar_*). Passive powers are only
+ * found there, and each one costs a kyber crystal. See powers.c and temples.c.
+ *
  * What a technique costs, who can learn it and at which level is decided in
  * lib/scpt/s_aux.lua (learn_cost, learn_reason), because the client needs the
  * same rules to show them. Its strength comes from lua_get_level(): the level
@@ -23,6 +26,8 @@
 
 /* Releasing minds comes for free with controlling them */
 #define TWIN(s)		((s) == __lua_MTRELEASE)
+/* The first technique that was added after the trees were given up */
+#define FORCE_FIRST_NEW	77
 
 
 /* ------------------------------ Who knows what ------------------------------ */
@@ -50,6 +55,12 @@ static void force_set(player_type *p_ptr, int s) {
 		p_ptr->force_known[__lua_MTRELEASE / 8] |= (1 << (__lua_MTRELEASE % 8));
 }
 
+/* What the scripts say */
+static cptr force_reason(int Ind, int s, int free) {
+	return(string_exec_lua(Ind, format(free ? "return learn_reason(%d, %d, %d)" : "return learn_reason(%d, %d)", Ind, s, free)));
+}
+
+#if 0 /* The side benefits of the trees are passive powers now */
 /* How far has somebody come in a tree? The best technique you know of it counts,
  * and it can't be better than your level. Side benefits of a tree depend on this. */
 static int force_tree(player_type *p_ptr, int tree) {
@@ -66,6 +77,7 @@ static int force_tree(player_type *p_ptr, int tree) {
 	}
 	return(best > p_ptr->lev ? p_ptr->lev : best);
 }
+#endif
 
 /* The trees aren't trained any more, but the rest of the game still asks for them. */
 void force_refresh(int Ind) {
@@ -76,7 +88,7 @@ void force_refresh(int Ind) {
 		if (t == TREE_SABER) continue; /* that is a weapon skill */
 		skill = schools[t].skill;
 		old = p_ptr->s_info[skill].value;
-		now = force_tree(p_ptr, t) * 1000;
+		now = 0;
 		p_ptr->s_info[skill].base_value = 0;
 		p_ptr->s_info[skill].mod = 0;
 		p_ptr->s_info[skill].flags1 |= SKF1_HIDDEN;
@@ -157,7 +169,7 @@ static int force_pick(int level, int place, int *list, int n) {
 	for (s = 0; s < max_spells && s < FORCE_BYTES * 8; s++) {
 		w[s] = 0;
 		b = school_spells[s].skill_level;
-		if (TWIN(s) || b > max) continue;
+		if (TWIN(s) || b > max || force_kind(s)) continue;
 		for (i = 0; i < n; i++) if (list[i] == s) break;
 		if (i < n) continue;
 		if (place >= 2) {
@@ -185,17 +197,6 @@ void force_holocron(object_type *o_ptr, int level, int place) {
 	force_fill(o_ptr, list, n);
 	o_ptr->name2 = o_ptr->name2b = 0;
 	o_ptr->level = force_min_level(o_ptr);
-}
-
-/* The thing on the altar of a temple */
-void force_altar(struct worldpos *wpos, int y, int x, bool sith) {
-	object_type forge;
-
-	invcopy(&forge, lookup_kind(TV_BOOK, magik(4) ? SV_GREAT_HOLOCRON : SV_SPELLBOOK));
-	forge.number = 1;
-	force_holocron(&forge, getlevel(wpos), sith ? 3 : 2);
-	object_known(&forge);
-	drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 }
 
 
@@ -244,6 +245,72 @@ void force_read(int Ind, int item) {
 	if (!can_use_verbose(Ind, o_ptr)) return;
 	force_offer(Ind, o_ptr, 0);
 }
+
+/* ------------------------------ In a temple ------------------------------ */
+
+/* How rare is a passive among the others of its level? */
+static int passive_weight(int s) {
+	if (!strcmp(school_spells[s].name, "Blur")) return(1);
+	if (!strcmp(school_spells[s].name, "Natural Speed")) return(6);
+	return(20);
+}
+
+/* Which technique or passive does this player find on this floor? -1 = he knows all that there could be.
+ * It is always something that he can learn some day and doesn't know yet. (See ALTAR_ in temples.c)
+ * The deeper, the better: a technique has a base level from half the floor up to ten more than the floor,
+ * a passive is found on the floors around its own base level. */
+int force_altar_pick(int Ind, int lev, bool sith, bool pass) {
+	int s, b, tries, lo, hi, total, w[FORCE_BYTES * 8], i, free;
+
+	for (tries = 0; tries < 6; tries++) {
+		if (pass) {
+			/* Low ones don't lie on deep floors, unless there is nothing else left for him */
+			static const int down[6] = { 6, 15, 6, 15, 200, 200 }, when[6] = { 1, 1, 2, 2, 1, 2 };
+
+			free = when[tries];
+			lo = lev - down[tries];
+			hi = lev + 4;
+		} else {
+			/* First those that he can learn right now, then those for later */
+			free = tries < 3 ? 1 : 2;
+			lo = tries % 3 == 0 ? lev / 2 : (tries % 3 == 1 ? lev / 4 : 0);
+			hi = lev + 10;
+		}
+		total = 0;
+		for (s = 0; s < max_spells && s < FORCE_BYTES * 8; s++) {
+			w[s] = 0;
+			b = school_spells[s].skill_level;
+			if (TWIN(s) || force_kind(s) != (pass ? 2 : 0) || b < lo || b > hi) continue;
+			/* What the others taught is not here */
+			if (force_side(s) == (sith ? 1 : 2)) continue;
+			if (force_reason(Ind, s, free)[0]) continue;
+			w[s] = pass ? passive_weight(s) : 5 + b;
+			total += w[s];
+		}
+		if (!total) continue;
+		i = rand_int(total);
+		for (s = 0; s < max_spells && s < FORCE_BYTES * 8; s++) if ((i -= w[s]) < 0) return(s);
+	}
+	return(-1);
+}
+
+/* Is that what lies there something for him? "" = yes */
+cptr force_altar_reason(int Ind, int s) {
+	return(force_reason(Ind, s, 1));
+}
+
+void force_altar_learn(int Ind, int s) {
+	msg_format(Ind, "\374\377GYou have learned %s!", school_spells[s].name);
+	if (force_kind(s) == 2) msg_print(Ind, "It is a part of you now. ('\377om\377w' shows all your passive powers)");
+	s_printf("FORCE_TEMPLE: %s (%d) learned %s.\n", Players[Ind]->name, Players[Ind]->lev, school_spells[s].name);
+#ifdef USE_SOUND_2010
+	sound(Ind, "force_sense", NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
+	force_teach(Ind, s);
+}
+
+
+/* ------------------------------ Holocrons from shops and loot ------------------------------ */
 
 /* The answer */
 void force_confirm(int Ind, bool yes) {
@@ -316,7 +383,8 @@ void force_learn_all(int Ind) {
 
 	p_ptr->lev = 99;
 	p_ptr->skill_points = 10000;
-	for (s = 0; s < max_spells; s++) if (!string_exec_lua(Ind, format("return learn_reason(%d, %d)", Ind, s))[0]) force_set(p_ptr, s);
+	for (s = 0; s < max_spells; s++) if (!force_reason(Ind, s, 2)[0]) force_set(p_ptr, s);
+	p_ptr->forms = (1 << FORMS) - 2;
 	p_ptr->lev = old;
 	p_ptr->skill_points = sp;
 	force_teach(Ind, -1);
@@ -333,6 +401,7 @@ void force_make(int Ind, char *names) {
 		while (*c == ' ') c++;
 		found = -1;
 		for (s = 0; s < max_spells && *c; s++) if (!TWIN(s)) {
+			if (force_kind(s)) continue; /* passives don't come in holocrons that can be carried */
 			if (!strcasecmp(school_spells[s].name, c)) { found = s; break; }
 			if (found == -1 && !strncasecmp(school_spells[s].name, c, strlen(c))) found = s;
 		}
@@ -376,7 +445,7 @@ void force_auto_command(int Ind, cptr name) {
 		return;
 	}
 	for (s = 0; s < max_spells; s++) {
-		if (!force_knows(p_ptr, s)) continue;
+		if (!force_knows(p_ptr, s) || force_kind(s)) continue;
 		if (!strcasecmp(school_spells[s].name, name)) { found = s; break; }
 		if (found == -1 && !strncasecmp(school_spells[s].name, name, len)) found = s;
 	}
@@ -457,7 +526,7 @@ void force_old_item(object_type *o_ptr) {
 		o_ptr->sval = SV_GREAT_HOLOCRON;
 		n = force_inside(o_ptr, list);
 	} else if (o_ptr->sval < TREES) {
-		for (s = 0; s < max_spells && n < 9; s++) if (spell_school[s] == o_ptr->sval) list[n++] = s;
+		for (s = 0; s < max_spells && n < 9; s++) if (spell_school[s] == o_ptr->sval && s < FORCE_FIRST_NEW) list[n++] = s;
 	} else if (o_ptr->sval >= 50 && o_ptr->sval <= 58) {
 		for (i = 0; i < 9; i++) if (old_books[o_ptr->sval - 50][i] >= 0) list[n++] = old_books[o_ptr->sval - 50][i];
 	}
@@ -520,6 +589,30 @@ static void guns_old_character(player_type *p_ptr) {
 	s_ptr->mod = m;
 	s_ptr->value = v + points * m;
 	if (s_ptr->value > SKILL_MAX) s_ptr->value = SKILL_MAX;
+}
+
+/* Before there were passives and forms (save files older than 4.9.25):
+ * The four old Forms were techniques of the Force, and everything cost much more. */
+void force_old_prices(player_type *p_ptr) {
+	static const int old[4][2] = { { 33, FORM_SHIICHO }, { 35, FORM_SORESU }, { 36, FORM_ATARU }, { 37, FORM_DJEMSO } };
+	int i, s, now = 0, c;
+
+	for (i = 0; i < 4; i++) {
+		if (!(p_ptr->force_known[old[i][0] / 8] & (1 << (old[i][0] % 8)))) continue;
+		p_ptr->forms |= 1 << old[i][1];
+		p_ptr->force_known[old[i][0] / 8] &= ~(1 << (old[i][0] % 8));
+	}
+	for (s = 0; s < max_spells && s < FORCE_BYTES * 8; s++) {
+		if (!force_knows(p_ptr, s) || TWIN(s) || force_kind(s) == 2) continue;
+		c = 1 + school_spells[s].skill_level / 20;
+		if (p_ptr->pclass == CLASS_TEMPLE_GUARD) c = (c * 3 + 1) / 2;
+		if (p_ptr->pclass == CLASS_ADVENTURER) c *= 2;
+		now += c;
+	}
+	if (now >= p_ptr->force_spent) return;
+	p_ptr->skill_points += p_ptr->force_spent - now;
+	p_ptr->skill_points_old += p_ptr->force_spent - now;
+	p_ptr->force_spent = now;
 }
 
 /* The trees are gone: Give the points back. */

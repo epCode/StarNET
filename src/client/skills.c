@@ -504,6 +504,10 @@ void do_cmd_skill() {
 	Flush_queue();
 }
 
+/* StarNET: things in this menu that no skill stands for */
+#define EXTRA_PASSIVES	-10
+#define EXTRA_FORMS	-11
+
 /*
  * Print a batch of skills.
  */
@@ -516,7 +520,9 @@ static void print_skill_batch(int *p, int start, int max, bool mode) {
 	for (i = start; i < (start + 20); i++) {
 		if (i >= max) break;
 
-		if (p[i] > 0)
+		if (p[i] <= EXTRA_PASSIVES)
+			sprintf(buff, "  %c-%3d) %-30s", I2A(j), p[i] == EXTRA_PASSIVES ? 20 : 21, p[i] == EXTRA_PASSIVES ? "Show passive powers" : "Change lightsaber form");
+		else if (p[i] > 0)
 			sprintf(buff, "  %c-%3d) %-30s", I2A(j), s_info[p[i]].action_mkey, (char*)s_info[p[i]].action_desc);
 		else
 			sprintf(buff, "  %c-%3d) %-30s", I2A(j), 1, "Change melee style");
@@ -561,6 +567,10 @@ static int do_cmd_activate_skill_aux() {
 			p[max++] = i;
 		}
 	}
+
+	/* (at the end, so that old macros still find the others where they were) */
+	if (has_passives()) p[max++] = EXTRA_PASSIVES;
+	if (p_ptr->forms) p[max++] = EXTRA_FORMS;
 
 	if (!max) {
 		c_msg_print("You don't have any activable skills.");
@@ -631,6 +641,15 @@ static int do_cmd_activate_skill_aux() {
 
 			/* Can we convert to a number? */
 			nb = atoi(buf) - 1;
+
+			if (nb + 1 == 20 || !strcasecmp(buf, "Show passive powers")) {
+				ret = EXTRA_PASSIVES;
+				break;
+			}
+			if (nb + 1 == 21 || !strcasecmp(buf, "Change lightsaber form")) {
+				ret = EXTRA_FORMS;
+				break;
+			}
 
 			/* Find the skill it is related to */
 			for (i = 1; i < MAX_SKILLS; i++) {
@@ -998,6 +1017,14 @@ void do_cmd_activate_skill() {
 
 	/* Get the skill, if available */
 	x_idx = do_cmd_activate_skill_aux();
+	if (x_idx == EXTRA_PASSIVES) {
+		show_passives();
+		return;
+	}
+	if (x_idx == EXTRA_FORMS) {
+		do_forms();
+		return;
+	}
 	if (x_idx == -1) return;
 
 	do_activate_skill(x_idx, -1);
