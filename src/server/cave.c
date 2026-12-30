@@ -2126,7 +2126,7 @@ static void get_monster_visual(int Ind, monster_type *m_ptr, monster_race *r_ptr
 
 		/* normal monster, potentially custom 'char' mapping: */
 		if (!m_ptr->special && !m_ptr->questor && p_ptr->custom_mapping
-		    && !(((p_ptr->ascii_uniques && (r_ptr->flags1 & RF1_UNIQUE)) || p_ptr->ascii_monsters)))
+		    && !((r_ptr->flags1 & RF1_UNIQUE) ? p_ptr->ascii_uniques : p_ptr->ascii_monsters))
 			c = p_ptr->r_char[m_ptr->r_idx];
 		/* player golem: r_ptr is actually already m_ptr->r_ptr: */
 		else if (m_ptr->special && r_ptr->d_char == 'g' && m_ptr->r_idx)

@@ -571,9 +571,9 @@ option_type option_info[OPT_MAX] = { // there is room for 22 options per page on
 	{ &c_cfg.ascii_items,		FALSE,	4,	0, 155, TRUE,
 	    "ascii_items",		"Disable font-specific mapping for all items" },
 	{ &c_cfg.ascii_monsters,	FALSE,	4,	0, 156, TRUE,
-	    "ascii_monsters",		"Disable font-specific mapping for all monsters" },
+	    "ascii_monsters",		"Ordinary monsters are letters instead of pictures" },
 	{ &c_cfg.ascii_uniques,		FALSE,	4,	0, 157, TRUE,
-	    "ascii_uniques",		"Disable font-specific mapping for unique monsters" },
+	    "ascii_uniques",		"Named monsters are letters instead of pictures" },
 
 	{ &c_cfg.no_flicker,		FALSE,	4,	0, 158, TRUE,
 	    "no_flicker",		"Disable all fast colour animations" },

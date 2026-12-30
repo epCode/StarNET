@@ -6203,10 +6203,10 @@ static void monster_lore(void) {
 					selected_list = i;
 
 					/* Custom font mapping? */
-					if (Client_setup.r_char[monster_list_code[i]] && !c_cfg.ascii_monsters && !(monster_list_unique[i] && c_cfg.ascii_uniques)) {
+					if (Client_setup.r_char[monster_list_code[i]] && !(monster_list_unique[i] ? c_cfg.ascii_uniques : c_cfg.ascii_monsters)) {
 						sprintf(buf, "(%4d, L%-3d, \377%c%c\377%c/\377%c%c\377%c)  %s",
 						    monster_list_code[i], monster_list_level[i], monster_list_symbol[i][0], monster_list_symbol[i][1], n == selected_line ? 'y' : 'u',
-						    monster_list_symbol[i][0], Client_setup.r_char[monster_list_code[i]], n == selected_line ? 'y' : 'u', monster_list_name[i]);
+						    monster_list_symbol[i][0], ' ', n == selected_line ? 'y' : 'u', monster_list_name[i]);
 						Term_putstr(5, 5, -1, selected_line == 0 ? TERM_YELLOW : TERM_UMBER, buf);
 						/* Hack: Custom mapping? -> Overwrite the basic font symbol with the mapped one, allowing for graphical tiles too: */
 						Term_draw(5 + 15, 5, color_char_to_attr(monster_list_symbol[i][0]), Client_setup.r_char[monster_list_code[i]]);
@@ -6241,10 +6241,10 @@ static void monster_lore(void) {
 						selected_list = i;
 					}
 
-					if (Client_setup.r_char[monster_list_code[i]] && !c_cfg.ascii_monsters && !(monster_list_unique[i] && c_cfg.ascii_uniques)) {
+					if (Client_setup.r_char[monster_list_code[i]] && !(monster_list_unique[i] ? c_cfg.ascii_uniques : c_cfg.ascii_monsters)) {
 						sprintf(buf, "(%4d, L%-3d, \377%c%c\377%c/\377%c%c\377%c)  %s",
 						    monster_list_code[i], monster_list_level[i], monster_list_symbol[i][0], monster_list_symbol[i][1], n == selected_line ? 'y' : 'u',
-						    monster_list_symbol[i][0], Client_setup.r_char[monster_list_code[i]], n == selected_line ? 'y' : 'u', monster_list_name[i]);
+						    monster_list_symbol[i][0], ' ', n == selected_line ? 'y' : 'u', monster_list_name[i]);
 						Term_putstr(5, 5 + n, -1, n == selected_line ? TERM_YELLOW : TERM_UMBER, buf);
 						/* Hack: Custom mapping? -> Overwrite the basic font symbol with the mapped one, allowing for graphical tiles too: */
 						Term_draw(5 + 15, 5 + n, color_char_to_attr(monster_list_symbol[i][0]), Client_setup.r_char[monster_list_code[i]]);
@@ -6276,10 +6276,10 @@ static void monster_lore(void) {
 					selected = monster_list_code[i];
 					selected_list = i;
 
-					if (Client_setup.r_char[monster_list_code[i]] && !c_cfg.ascii_monsters && !(monster_list_unique[i] && c_cfg.ascii_uniques)) {
+					if (Client_setup.r_char[monster_list_code[i]] && !(monster_list_unique[i] ? c_cfg.ascii_uniques : c_cfg.ascii_monsters)) {
 						sprintf(buf, "(%4d, L%-3d, \377%c%c\377%c/\377%c%c\377%c)  %s",
 						    monster_list_code[i], monster_list_level[i], monster_list_symbol[i][0], monster_list_symbol[i][1], n == selected_line ? 'y' : 'u',
-						    monster_list_symbol[i][0], Client_setup.r_char[monster_list_code[i]], n == selected_line ? 'y' : 'u', monster_list_name[i]);
+						    monster_list_symbol[i][0], ' ', n == selected_line ? 'y' : 'u', monster_list_name[i]);
 						Term_putstr(5, 5, -1, selected_line == 0 ? TERM_YELLOW : TERM_UMBER, buf);
 						/* Hack: Custom mapping? -> Overwrite the basic font symbol with the mapped one, allowing for graphical tiles too: */
 						Term_draw(5 + 15, 5, color_char_to_attr(monster_list_symbol[i][0]), Client_setup.r_char[monster_list_code[i]]);
@@ -6324,10 +6324,10 @@ static void monster_lore(void) {
 						selected_list = i;
 					}
 
-					if (Client_setup.r_char[monster_list_code[i]] && !c_cfg.ascii_monsters && !(monster_list_unique[i] && c_cfg.ascii_uniques)) {
+					if (Client_setup.r_char[monster_list_code[i]] && !(monster_list_unique[i] ? c_cfg.ascii_uniques : c_cfg.ascii_monsters)) {
 						sprintf(buf, "(%4d, L%-3d, \377%c%c\377%c/\377%c%c\377%c)  %s",
 						    monster_list_code[i], monster_list_level[i], monster_list_symbol[i][0], monster_list_symbol[i][1], n == selected_line ? 'y' : 'u',
-						    monster_list_symbol[i][0], Client_setup.r_char[monster_list_code[i]], n == selected_line ? 'y' : 'u', monster_list_name[i]);
+						    monster_list_symbol[i][0], ' ', n == selected_line ? 'y' : 'u', monster_list_name[i]);
 						Term_putstr(5, 5 + n, -1, n == selected_line ? TERM_YELLOW : TERM_UMBER, buf);
 						/* Hack: Custom mapping? -> Overwrite the basic font symbol with the mapped one, allowing for graphical tiles too: */
 						Term_draw(5 + 15, 5 + n, color_char_to_attr(monster_list_symbol[i][0]), Client_setup.r_char[monster_list_code[i]]);
@@ -6362,10 +6362,10 @@ static void monster_lore(void) {
 					selected_list = i;
 
 					if (n) Term_erase(5, 5, 80); //erase old beginning-of-line match that was shown here first
-					if (Client_setup.r_char[monster_list_code[i]] && !c_cfg.ascii_monsters && !(monster_list_unique[i] && c_cfg.ascii_uniques)) {
+					if (Client_setup.r_char[monster_list_code[i]] && !(monster_list_unique[i] ? c_cfg.ascii_uniques : c_cfg.ascii_monsters)) {
 						sprintf(buf, "(%4d, L%-3d, \377%c%c\377%c/\377%c%c\377%c)  %s",
 						    monster_list_code[i], monster_list_level[i], monster_list_symbol[i][0], monster_list_symbol[i][1], n == selected_line ? 'y' : 'u',
-						    monster_list_symbol[i][0], Client_setup.r_char[monster_list_code[i]], n == selected_line ? 'y' : 'u', monster_list_name[i]);
+						    monster_list_symbol[i][0], ' ', n == selected_line ? 'y' : 'u', monster_list_name[i]);
 						Term_putstr(5, 5, -1, selected_line == 0 ? TERM_YELLOW : TERM_UMBER, buf);
 						/* Hack: Custom mapping? -> Overwrite the basic font symbol with the mapped one, allowing for graphical tiles too: */
 						Term_draw(5 + 15, 5, color_char_to_attr(monster_list_symbol[i][0]), Client_setup.r_char[monster_list_code[i]]);
@@ -6385,10 +6385,10 @@ static void monster_lore(void) {
 						list_idx[n] = tmp;
 
 						/* redisplay the moved choice */
-						if (Client_setup.r_char[monster_list_code[list_idx[1]]] && !c_cfg.ascii_monsters && !(monster_list_unique[list_idx[1]] && c_cfg.ascii_uniques)) {
+						if (Client_setup.r_char[monster_list_code[list_idx[1]]] && !(monster_list_unique[list_idx[1]] ? c_cfg.ascii_uniques : c_cfg.ascii_monsters)) {
 							sprintf(buf, "(%4d, L%-3d, \377%c%c\377%c/\377%c%c\377%c)  %s",
 							    monster_list_code[list_idx[1]], monster_list_level[list_idx[1]], monster_list_symbol[list_idx[1]][0], monster_list_symbol[list_idx[1]][1], n == selected_line ? 'y' : 'u',
-							    monster_list_symbol[list_idx[1]][0], Client_setup.r_char[monster_list_code[list_idx[1]]], n == selected_line ? 'y' : 'u', monster_list_name[list_idx[1]]);
+							    monster_list_symbol[list_idx[1]][0], ' ', n == selected_line ? 'y' : 'u', monster_list_name[list_idx[1]]);
 							Term_putstr(5, 5 + n, -1, selected_line == n ? TERM_YELLOW : TERM_UMBER, buf);
 							/* Hack: Custom mapping? -> Overwrite the basic font symbol with the mapped one, allowing for graphical tiles too: */
 							Term_draw(5 + 15, 5 + n, color_char_to_attr(monster_list_symbol[list_idx[1]][0]), Client_setup.r_char[monster_list_code[list_idx[1]]]);
@@ -6405,10 +6405,10 @@ static void monster_lore(void) {
 					selected = monster_list_code[i];
 					selected_list = i;
 
-					if (Client_setup.r_char[monster_list_code[i]] && !c_cfg.ascii_monsters && !(monster_list_unique[i] && c_cfg.ascii_uniques)) {
+					if (Client_setup.r_char[monster_list_code[i]] && !(monster_list_unique[i] ? c_cfg.ascii_uniques : c_cfg.ascii_monsters)) {
 						sprintf(buf, "(%4d, L%-3d, \377%c%c\377%c/\377%c%c\377%c)  %s",
 						    monster_list_code[i], monster_list_level[i], monster_list_symbol[i][0], monster_list_symbol[i][1], n == selected_line ? 'y' : 'u',
-						    monster_list_symbol[i][0], Client_setup.r_char[monster_list_code[i]], n == selected_line ? 'y' : 'u', monster_list_name[i]);
+						    monster_list_symbol[i][0], ' ', n == selected_line ? 'y' : 'u', monster_list_name[i]);
 						Term_putstr(5, 5 + n, -1, selected_line == n ? TERM_YELLOW : TERM_UMBER, buf);
 						/* Hack: Custom mapping? -> Overwrite the basic font symbol with the mapped one, allowing for graphical tiles too: */
 						Term_draw(5 + 15, 5 + n, color_char_to_attr(monster_list_symbol[i][0]), Client_setup.r_char[monster_list_code[i]]);
@@ -6454,10 +6454,10 @@ static void monster_lore(void) {
 						selected_list = i;
 					}
 
-					if (Client_setup.r_char[monster_list_code[i]] && !c_cfg.ascii_monsters && !(monster_list_unique[i] && c_cfg.ascii_uniques)) {
+					if (Client_setup.r_char[monster_list_code[i]] && !(monster_list_unique[i] ? c_cfg.ascii_uniques : c_cfg.ascii_monsters)) {
 						sprintf(buf, "(%4d, L%-3d, \377%c%c\377%c/\377%c%c\377%c)  %s",
 						    monster_list_code[i], monster_list_level[i], monster_list_symbol[i][0], monster_list_symbol[i][1], n == selected_line ? 'y' : 'u',
-						    monster_list_symbol[i][0], Client_setup.r_char[monster_list_code[i]], n == selected_line ? 'y' : 'u', monster_list_name[i]);
+						    monster_list_symbol[i][0], ' ', n == selected_line ? 'y' : 'u', monster_list_name[i]);
 						Term_putstr(5, 5 + n, -1, n == selected_line ? TERM_YELLOW : TERM_UMBER, buf);
 						/* Hack: Custom mapping? -> Overwrite the basic font symbol with the mapped one, allowing for graphical tiles too: */
 						Term_draw(5 + 15, 5 + n, color_char_to_attr(monster_list_symbol[i][0]), Client_setup.r_char[monster_list_code[i]]);
@@ -6477,10 +6477,10 @@ static void monster_lore(void) {
 			selected_line = n - 1;
 			if (selected_line < 0) selected_line = 0;
 
-			if (Client_setup.r_char[monster_list_code[list_idx[selected_line]]] && !c_cfg.ascii_monsters && !(monster_list_unique[list_idx[selected_line]] && c_cfg.ascii_uniques)) {
+			if (Client_setup.r_char[monster_list_code[list_idx[selected_line]]] && !(monster_list_unique[list_idx[selected_line]] ? c_cfg.ascii_uniques : c_cfg.ascii_monsters)) {
 				sprintf(buf, "(%4d, L%-3d, \377%c%c\377%c/\377%c%c\377%c)  %s",
 				    monster_list_code[list_idx[selected_line]], monster_list_level[list_idx[selected_line]], monster_list_symbol[list_idx[selected_line]][0], monster_list_symbol[list_idx[selected_line]][1], n == selected_line ? 'y' : 'u',
-				    monster_list_symbol[list_idx[selected_line]][0], Client_setup.r_char[monster_list_code[list_idx[selected_line]]], n == selected_line ? 'y' : 'u', monster_list_name[list_idx[selected_line]]);
+				    monster_list_symbol[list_idx[selected_line]][0], ' ', n == selected_line ? 'y' : 'u', monster_list_name[list_idx[selected_line]]);
 				Term_putstr(5, 5 + selected_line, -1, TERM_YELLOW, buf);
 				/* Hack: Custom mapping? -> Overwrite the basic font symbol with the mapped one, allowing for graphical tiles too: */
 				Term_draw(5 + 15, 5 + selected_line, color_char_to_attr(monster_list_symbol[list_idx[selected_line]][0]), Client_setup.r_char[monster_list_code[list_idx[selected_line]]]);

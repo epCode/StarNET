@@ -481,6 +481,8 @@ These are worth knowing. The word in front is also what /opty and /optn want.
 | big_map | the map is twice as high. Try it. The key b in the options does the same.
 | font_map_solid_walls | walls are solid blocks. Switch it off if walls look strange with your font.
 | ascii_items | items are letters instead of pictures, with the picture fonts
+| ascii_monsters | ordinary monsters are letters. Named ones keep their pictures
+| ascii_uniques | named monsters are letters, too
 | wide_scroll_margin | the map moves early, so that nobody shoots at you from outside of the picture. Keep it on.
 | exp_bar | your experience as a bar instead of a number
 | exp_need | how much experience you still need, instead of how much you have
