@@ -2401,6 +2401,17 @@ static char *fgets_inverse(char *buf, int max, FILE *f) {
    (tools/guide/build.py checks that all of these titles exist.) */
 static cptr guide_topic[][2] = {
 	{ "about", "The story" },
+	{ "forge", "Your own lightsaber" },
+	{ "forges", "Your own lightsaber" },
+	{ "old forge", "Your own lightsaber" },
+	{ "own lightsaber", "Your own lightsaber" },
+	{ "build a lightsaber", "Your own lightsaber" },
+	{ "self-built lightsaber", "Your own lightsaber" },
+	{ "emitter for a lightsaber", "Your own lightsaber" },
+	{ "lightsaber parts", "Your own lightsaber" },
+	{ "salvaged sabers", "Your own lightsaber" },
+	{ "kyber heart", "Your own lightsaber" },
+	{ "special parts", "Your own lightsaber" },
 	{ "story", "The story" },
 	{ "win", "How to win" },
 	{ "winning", "How to win" },
