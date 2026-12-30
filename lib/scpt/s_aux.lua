@@ -107,7 +107,7 @@ function find_spell(name)
 	end
 	return -1
 end
--- How strong is a technique? It grows with the character: level minus half of its base level.
+-- How strong is a technique? It grows with the character, quickly at first and then slower: force_curve() in common.c.
 -- (see lua_get_level() in lua_bind.c, for the server and for the client)
 function get_level(i, s, max, min)
 	if not max then max = 50 end

@@ -2535,12 +2535,22 @@ you do not have to carry the holocron around.
 (5.2) How strong is it?
 -------------------------------------------------------------------------------
 
-You do not put points into a technique. It grows with you: its power is your
-level minus half of its base level, at least 1 and at most 50. A technique of
-base level 1 has power 20 when you are level 20, one of base level 40 has
-power 1 at level 20 and power 30 at level 50. The skill Potency makes
+You do not put points into a technique. It grows with you. At the level where
+you can learn it first, it has power 1. Then it gets better quickly, but after
+about 20 levels it grows slower and slower. The simple techniques slow down
+the most, the highest ones hardly at all. So look for better ones: they
+overtake the old ones. No power is higher than 50. The skill Potency makes
 everything stronger, up to 40 percent. The skill The Force gives you more
 energy.
+
+The power of a technique, by its base level and your level:
+
+    your level       1   10   20   30   40   50   75   99
+    base 1           1   10   20   28   34   37   40   40
+    base 20          -    1   11   20   28   35   44   45
+    base 40          -    -    1   10   20   29   45   50
+    base 60          -    -    -    1   10   20   41   50
+    base 80          -    -    -    -    1   10   34   50
 
 
 (5.3) Using the Force
@@ -2550,6 +2560,11 @@ energy.
     use it, or its CAPITAL letter to read about it.
   * F2 uses your basic attack on the nearest enemy: Shock for a Sith, Force
     Push for everybody else.
+  * Force Push is there to keep enemies away. It throws one back by 2 to 7
+    squares, and up to four who stand behind him. Bosses fly half as far.
+    Whoever is much stronger than you stands firm, and so does everything that
+    never moves. A wall stops them. It hurts a little, too, but Force Blast
+    and Force Hammer hurt far more.
   * /arf Force Push makes you use Force Push by yourself when an enemy is next
     to you, instead of your weapon. Every attack works. /arf - stops it. You
     can also press 'o' while you read about a technique.
@@ -2655,7 +2670,9 @@ energy.
 - Telekinesis: for everybody
 
     Force Push  (base 1, from level 1, 1 point, energy 3)
-      Shoves an enemy with the Force.
+      Throws an enemy back, away from you, and those who stand behind
+      him, too. It hurts only a little. Bosses don't fly as far, and the
+      strongest stand firm.
     Force Unlock  (base 5, from level 3, 1 point, energy 4)
       Breaks traps and pops locks open without touching them.
     Force Pull  (base 8, from level 4, 1 point, energy 6)
@@ -6544,19 +6561,23 @@ ways:
 
 WHEN YOU KILL ONE
 
-Kill one of them, and that whole planet hunts you until you die:
+Kill one of them, and that whole planet hunts you for a full day:
 
   * Nearly everybody pulls a weapon and attacks you on sight, vendors and
     dancers too. Only children, droids, patients and prisoners run away
     instead.
-  * Guards never give up. Waiting does not help, and nobody on Coruscant takes
-    your bribe.
+  * Guards do not give up earlier, and nobody on Coruscant takes your bribe.
   * Nobody talks to you, and street vendors sell you nothing. The stores stay
     open.
-  * Whoever attacks you may be killed. That is self-defence, and makes nothing
-    worse.
-  * When you die, wherever that is, you have paid for it, and they are at peace
-    with you again. /job tells you if somebody still hunts you.
+  * It is no murder if somebody attacks you first and nobody hunts you yet.
+    That is self-defence.
+  * They forgive you when a full day of the game is over, day and night, and
+    you have killed nobody else. That is 64 minutes of playing.
+  * Every citizen you kill in that time starts the day again, even if he
+    attacked you first. So run, or hide in a dungeon. Guards and police do not
+    count.
+  * When you die, wherever that is, you have paid for it at once.
+  * /job tells you who hunts you, and for how many more hours of the game.
 
 
 (8.18) Enemies

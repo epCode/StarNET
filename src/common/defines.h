@@ -1979,6 +1979,10 @@
 #define FORCE_SHOP_MAX	10	/* shops sell nothing above this base level */
 #define FORCE_FIND_MIN	12	/* temples hold nothing below this one */
 #define FORCE_GREAT_MAX	3	/* techniques in a Great Holocron, at most */
+/* How fast techniques grow, see force_curve() in common.c. This is for the simplest ones (base level 0).
+   The higher the base level, the less it matters. For base level 100 the power grows by 1 each level. */
+#define FORCE_CURVE_FIRST	25	/* at first they grow so many percent faster */
+#define FORCE_CURVE_LAST	38	/* the power that they have after 50 levels (50 = they never slow down) */
 #define SV_GREAT_HOLOCRON	SV_CUSTOM_TOME_1
 /* END PLANET IDS */
 

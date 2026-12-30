@@ -25,7 +25,8 @@
 #define PD_TOWN_HEAT	48	/* the militia on Tatooine is after you, in seconds */
 #define PD_TOWN_TURN	49
 #define PD_GANG_OUT	51	/* a gang has thrown you out: the next one wants money first */
-#define PD_MURDER	50	/* one bit for each world where you have killed a citizen, until you die */
+#define PD_MURDER	50	/* one bit for each world where you have killed a citizen, until you die or a day is over */
+#define PD_MURDER_TURN	52	/* when you killed the last one */
 
 #define PG_MAX_SPOTS	32
 

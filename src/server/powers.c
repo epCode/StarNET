@@ -1126,15 +1126,22 @@ static bool aim_grid(int Ind, int dir, int *yp, int *xp) {
 }
 
 /* Does he resist? Strong minds do. */
-static bool holds_out(int Ind, int m_idx, int bonus, bool mind) {
+static bool too_strong(int Ind, int m_idx, int bonus, bool mind) {
 	player_type *p_ptr = Players[Ind];
 	monster_type *m_ptr = &m_list[m_idx];
 	monster_race *r_ptr = race_inf(m_ptr);
-	char m_name[MNAME_LEN];
 	int power = p_ptr->lev + bonus;
 
 	if (mind && passive(p_ptr, PV_WEAK_MINDS)) power += 15;
-	if (!(mind && (mon_mindless(m_ptr) || (r_ptr->flags9 & RF9_IM_PSI))) && r_ptr->level + (mon_strong(m_ptr) ? 25 : 0) < power + rand_int(20)) return(FALSE);
+	if (mind && (mon_mindless(m_ptr) || (r_ptr->flags9 & RF9_IM_PSI))) return(TRUE);
+	return(r_ptr->level + (mon_strong(m_ptr) ? 25 : 0) >= power + rand_int(20));
+}
+/* ..and tell the player */
+static bool holds_out(int Ind, int m_idx, int bonus, bool mind) {
+	player_type *p_ptr = Players[Ind];
+	char m_name[MNAME_LEN];
+
+	if (!too_strong(Ind, m_idx, bonus, mind)) return(FALSE);
 	if (p_ptr->mon_vis[m_idx]) {
 		monster_desc(Ind, m_name, m_idx, 0);
 		msg_format(Ind, "%^s is unaffected.", m_name);
@@ -1163,6 +1170,37 @@ static void tell(int Ind, int m_idx, cptr what) {
 	if (!Players[Ind]->mon_vis[m_idx]) return;
 	monster_desc(Ind, m_name, m_idx, 0);
 	msg_format(Ind, "%^s %s", m_name, what);
+}
+
+/* Force Push: the enemy that was hit by it, see GF_FORCE in project_m() */
+static int force_hit = 0;
+void powers_force_hit(int m_idx) {
+	force_hit = m_idx;
+}
+
+/* Push an enemy one grid further, together with those who stand behind him.
+ * FALSE: there is no room, or somebody in the way does not move. */
+#define SHOVE_ROW	4	/* so many can stand behind him */
+static bool shove(int Ind, int m_idx, int dy, int dx, int row) {
+	monster_type *m_ptr = &m_list[m_idx];
+	monster_race *r_ptr = race_inf(m_ptr);
+	cave_type **zcave = getcave(&m_ptr->wpos), *c_ptr;
+	int y = m_ptr->fy + dy, x = m_ptr->fx + dx;
+
+	if (!zcave || !in_bounds(y, x) || (r_ptr->flags2 & RF2_NEVER_MOVE)) return(FALSE);
+	if (m_ptr->questor || m_ptr->special || m_ptr->pet || m_ptr->owner) return(FALSE);
+	c_ptr = &zcave[y][x];
+	/* Nobody is pushed into something where he can't live, or in or out of a vault */
+	if (!cave_floor_bold(zcave, y, x) || !monster_can_cross_terrain(c_ptr->feat, r_ptr, FALSE, c_ptr->info)) return(FALSE);
+	if (c_ptr->feat == FEAT_GLYPH || c_ptr->feat == FEAT_RUNE || ward_between(&m_ptr->wpos, m_ptr->fy, m_ptr->fx, y, x)) return(FALSE);
+	if ((c_ptr->info & CAVE_ICKY) != (zcave[m_ptr->fy][m_ptr->fx].info & CAVE_ICKY)) return(FALSE);
+	if (c_ptr->m_idx) {
+		if (c_ptr->m_idx < 0 || row >= SHOVE_ROW) return(FALSE);
+		if (npc_peace(Ind, c_ptr->m_idx) || mon_strong(&m_list[c_ptr->m_idx])) return(FALSE);
+		if (!shove(Ind, c_ptr->m_idx, dy, dx, row + 1)) return(FALSE);
+	}
+	mon_move_to(m_idx, y, x);
+	return(TRUE);
 }
 
 /* What does he resist, and what not? */
@@ -1731,6 +1769,42 @@ bool force_power(int Ind, int what, int dir, int a, int b) {
 		}
 		(void)fire_ball(Ind, GF_MANA, dir, a, b, "'s dark energy tears you apart for");
 		return(TRUE);
+
+	/* It hurts a little, but above all it keeps them away: up to b grids */
+	case FP_PUSH: {
+		int dy, dx, big;
+		char m_name[MNAME_LEN];
+		bool seen;
+
+		force_hit = 0;
+		(void)fire_bolt(Ind, GF_FORCE, dir, a, " pushes with the Force for");
+		m = force_hit;
+		force_hit = 0;
+		if (!m || Ind > NumPlayers || Players[Ind] != p_ptr) return(TRUE);
+		m_ptr = &m_list[m];
+		if (!m_ptr->r_idx || !inarea(&m_ptr->wpos, &wpos) || !inarea(&p_ptr->wpos, &wpos)) return(TRUE);
+
+		dy = m_ptr->fy - p_ptr->py;
+		dx = m_ptr->fx - p_ptr->px;
+		big = MAX(ABS(dy), ABS(dx));
+		if (!big) return(TRUE);
+		seen = p_ptr->mon_vis[m];
+		monster_desc(Ind, m_name, m, 0);
+
+		/* The strong ones don't go far, and those who are much stronger than you don't move at all */
+		if (too_strong(Ind, m, 20, FALSE) || (race_inf(m_ptr)->flags2 & RF2_NEVER_MOVE)) {
+			if (seen) msg_format(Ind, "%^s stands firm.", m_name);
+			return(TRUE);
+		}
+		n = mon_strong(m_ptr) ? (b + 1) / 2 : b;
+		for (i = 1; i <= n; i++) {
+			y = p_ptr->py + (dy * (big + i) * 2 + SGN(dy) * big) / (2 * big);
+			x = p_ptr->px + (dx * (big + i) * 2 + SGN(dx) * big) / (2 * big);
+			if (!shove(Ind, m, y - m_ptr->fy, x - m_ptr->fx, 0)) break;
+		}
+		if (i > 1 && seen) msg_format(Ind, "%^s is thrown back.", m_name);
+		return(TRUE);
+	}
 	}
 	return(FALSE);
 }

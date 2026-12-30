@@ -120,6 +120,7 @@
 #define FP_HATE                 39
 #define FP_DRAINALL             40
 #define FP_DESTRUCT             41
+#define FP_PUSH                 42
 
 /* Lightsaber forms, in the order of lib/scpt/forms.lua */
 #define FORM_NONE	0

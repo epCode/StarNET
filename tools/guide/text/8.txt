@@ -495,15 +495,19 @@ You never hit a friendly person by accident. If you want to, there are two ways:
 
 # WHEN YOU KILL ONE
 
-Kill one of them, and that whole planet hunts you until you die:
+Kill one of them, and that whole planet hunts you for a full day:
 
 * Nearly everybody pulls a weapon and attacks you on sight, vendors and dancers too. Only
   children, droids, patients and prisoners run away instead.
-* Guards never give up. Waiting does not help, and nobody on Coruscant takes your bribe.
+* Guards do not give up earlier, and nobody on Coruscant takes your bribe.
 * Nobody talks to you, and street vendors sell you nothing. The stores stay open.
-* Whoever attacks you may be killed. That is self-defence, and makes nothing worse.
-* When you die, wherever that is, you have paid for it, and they are at peace with you again.
-  /job tells you if somebody still hunts you.
+* It is no murder if somebody attacks you first and nobody hunts you yet. That is self-defence.
+* They forgive you when a full day of the game is over, day and night, and you have killed
+  nobody else. That is 64 minutes of playing.
+* Every citizen you kill in that time starts the day again, even if he attacked you first.
+  So run, or hide in a dungeon. Guards and police do not count.
+* When you die, wherever that is, you have paid for it at once.
+* /job tells you who hunts you, and for how many more hours of the game.
 
 ## Enemies
 

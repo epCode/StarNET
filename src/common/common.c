@@ -1066,3 +1066,23 @@ int sound_set(cptr name) {
 	return(0);
 }
 #endif
+
+/* StarNET: How strong is a technique of the Force at this level, in hundredths?
+ * It starts at half of its base level. At first it grows quickly, but then slower and slower.
+ * Simple techniques slow down a lot, the highest ones hardly at all, so it pays to learn
+ * something better. Server and client both need this, for what happens and for what is shown. */
+int force_curve(int lev, int base) {
+	int x = lev * 100 - base * 50, first, fade, top;
+
+	if (x < 100) x = 100;
+	if (base > 100) base = 100;
+	first = 10000 + FORCE_CURVE_FIRST * (100 - base);
+	fade = ((50 * (100 + FORCE_CURVE_FIRST) - 100 * FORCE_CURVE_LAST) / 25) * (100 - base);
+	if (fade > 0) {
+		/* It never gets weaker again */
+		top = (first / 2) * 10000 / fade;
+		if (x > top) x = top;
+	}
+	x = x * first / 10000 - (x * x / 1000) * fade / 100000;
+	return(x < 100 ? 100 : (x > 5000 ? 5000 : x));
+}

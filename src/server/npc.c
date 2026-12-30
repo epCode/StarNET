@@ -21,7 +21,7 @@
  *   npc_provoke(Ind, m_idx)	a player wants to attack him
  *   npc_hurt(Ind, m_idx, dead)	a player has hurt or killed him
  *   npc_share(m_idx)		how much of a kill is the player's own work, in percent
- *   npc_forgive(Ind)	the player has died: everything is forgotten
+ *   npc_forgive(Ind, died)	the player has died, or has killed nobody for a day: everything is forgotten
  *   npc_populate(wpos)	fill a town of Tatooine or its surroundings with people
  *
  * Only what is in the status flags and in extra, extra2 and extra3 is saved.
@@ -651,7 +651,8 @@ static bool is_jedi(player_type *p_ptr) {
 
 /* Is the police after this player, where he is now? */
 /* Has he killed a citizen of this world? Then everybody who owns a weapon attacks him, the
-   guards never give up, and nobody talks to him or sells him anything. Until he dies. */
+   guards never give up, and nobody talks to him or sells him anything. Until he dies, or
+   until he has not killed anybody else for a full day (day and night) of the game. */
 bool npc_murderer(int Ind) {
 	player_type *p_ptr = Players[Ind];
 	int w = world_at(&p_ptr->wpos);
@@ -722,6 +723,26 @@ static void npc_panic(int Ind, int y, int x) {
 	}
 }
 
+/* How many hours (of the game) until they forgive him? */
+int npc_murder_hours(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	s32b gone = turn - PD(PD_MURDER_TURN);
+
+	if (!PD(PD_MURDER)) return(0);
+	if (!PD(PD_MURDER_TURN) || gone < 0) gone = 0;
+	if (gone >= DAY) return(1);
+	return((DAY - gone + HOUR - 1) / HOUR);
+}
+
+/* He has killed somebody again: The day begins anew */
+static void npc_murder_again(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	bool tell = npc_murder_hours(Ind) < 24;
+
+	PD(PD_MURDER_TURN) = turn;
+	if (tell) msg_print(Ind, "\374\377rYou have killed again. Now it takes another full day until the people forgive you.");
+}
+
 /* A player has hurt or killed him. Called before he falls over. */
 void npc_hurt(int Ind, int m_idx, bool dead) {
 	player_type *p_ptr = Players[Ind];
@@ -735,8 +756,11 @@ void npc_hurt(int Ind, int m_idx, bool dead) {
 		m_ptr->npc_hunter = p_ptr->id;
 		return;
 	}
-	/* Somebody who attacked first: that is self-defence */
-	if (!npc_friend(Ind, m_idx) && !(m_ptr->npc_angry == p_ptr->id && m_ptr->npc_victim)) return;
+	/* Somebody who attacked first: that is self-defence. But a murderer who wants to be forgiven has to stay away from them. */
+	if (!npc_friend(Ind, m_idx) && !(m_ptr->npc_angry == p_ptr->id && m_ptr->npc_victim)) {
+		if (dead && npc_role(m_ptr->r_idx) != NPC_POLICE && npc_murderer(Ind)) npc_murder_again(Ind);
+		return;
+	}
 
 	first = m_ptr->npc_angry != p_ptr->id || !m_ptr->npc_victim;
 	if (!first && !dead) { m_ptr->npc_fear = MAX(m_ptr->npc_fear, 12); return; }
@@ -750,9 +774,11 @@ void npc_hurt(int Ind, int m_idx, bool dead) {
 	if (dead) msg_format(Ind, "\377rYou have murdered %s. People scream.", m_name);
 	else msg_format(Ind, "\377rPeople scream: \"Guards! Somebody attacks %s!\"", m_name);
 
-	if (dead && npc_role(m_ptr->r_idx) != NPC_POLICE && w >= 0 && !(PD(PD_MURDER) & (1 << w))) {
+	if (dead && npc_role(m_ptr->r_idx) != NPC_POLICE && npc_murderer(Ind)) npc_murder_again(Ind);
+	else if (dead && npc_role(m_ptr->r_idx) != NPC_POLICE && w >= 0) {
 		PD(PD_MURDER) |= 1 << w;
-		msg_format(Ind, "\374\377rNobody on %s will forget that as long as you live. Whoever has a weapon hunts you now.", coruscant ? "Coruscant" : "Tatooine");
+		PD(PD_MURDER_TURN) = turn;
+		msg_format(Ind, "\374\377rWhoever has a weapon on %s hunts you now. They will only forgive you if you kill nobody else for a full day.", coruscant ? "Coruscant" : "Tatooine");
 		s_printf("NPC: %s has murdered a %s.\n", p_ptr->name, r_name_get(m_ptr));
 	}
 	if (coruscant) planet_heat(Ind, dead ? 20 : 12);
@@ -763,9 +789,8 @@ void npc_hurt(int Ind, int m_idx, bool dead) {
 	}
 }
 
-/* Once per second or so for each player */
-/* He is dead. Then they are even. */
-void npc_forgive(int Ind) {
+/* He is dead, then they are even. Or he has killed nobody for a day. */
+void npc_forgive(int Ind, bool died) {
 	player_type *p_ptr = Players[Ind];
 	int i;
 
@@ -776,17 +801,24 @@ void npc_forgive(int Ind) {
 	PD(PD_TOWN_HEAT) = 0;
 	if (!PD(PD_MURDER)) return;
 	if (PD(PD_MURDER) & (1 << WORLD_CORUSCANT)) PD(PD_HEAT) = 0;
-	PD(PD_MURDER) = 0;
-	msg_print(Ind, "\374\377GYou have paid for the murder with your life. The people are at peace with you again.");
+	PD(PD_MURDER) = PD(PD_MURDER_TURN) = 0;
+	if (died) msg_print(Ind, "\374\377GYou have paid for the murder with your life. The people are at peace with you again.");
+	else msg_print(Ind, "\374\377GYou have killed nobody for a full day. The people have forgiven you.");
 }
 
+/* Once per second or so for each player */
 static struct worldpos hated_at[MAX_PLAYERS + 1];
 void npc_process_player(int Ind) {
 	player_type *p_ptr = Players[Ind];
 	int i, n = 0, y, x, place;
 
 	/* Dead people have paid for everything */
-	if (p_ptr->ghost) { if (PD(PD_TOWN_HEAT) || PD(PD_MURDER)) npc_forgive(Ind); return; }
+	if (p_ptr->ghost) { if (PD(PD_TOWN_HEAT) || PD(PD_MURDER)) npc_forgive(Ind, TRUE); return; }
+	/* A full day without another one */
+	if (PD(PD_MURDER)) {
+		if (!PD(PD_MURDER_TURN) || turn < PD(PD_MURDER_TURN)) PD(PD_MURDER_TURN) = turn;
+		else if (turn - PD(PD_MURDER_TURN) >= DAY) npc_forgive(Ind, FALSE);
+	}
 	if (p_ptr->wpos.wz) return;
 	place = npc_place(&p_ptr->wpos);
 	if (npc_murderer(Ind) && place >= 0) {

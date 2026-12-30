@@ -32,6 +32,7 @@ void world_pmsg_send(uint32_t id, char *name, char *pname, char *text);
 #endif
 
 /* common/common.c */
+extern int force_curve(int lev, int base);
 extern errr path_build(char *buf, int max, cptr path, cptr file);
 extern int color_char_to_attr(char c);
 extern char color_attr_to_char(byte a);
@@ -3046,6 +3047,7 @@ extern void powers_break_will(int Ind);
 extern void powers_end(int Ind);
 extern void powers_frame(int Ind);
 extern bool force_power(int Ind, int what, int dir, int a, int b);
+extern void powers_force_hit(int m_idx);
 extern int kyber_count(int Ind);
 extern int kyber_room(int Ind);
 extern bool kyber_pay(int Ind);
@@ -3131,7 +3133,8 @@ extern bool npc_wanted(int Ind);
 extern bool npc_friend(int Ind, int m_idx);
 extern bool npc_peace(int Ind, int m_idx);
 extern bool npc_murderer(int Ind);
-extern void npc_forgive(int Ind);
+extern void npc_forgive(int Ind, bool died);
+extern int npc_murder_hours(int Ind);
 extern bool planet_sought(int Ind, int r_idx);
 extern bool npc_spared(int Ind, int m_idx);
 extern void npc_provoke(int Ind, int m_idx);

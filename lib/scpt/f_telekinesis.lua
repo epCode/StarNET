@@ -3,9 +3,15 @@
 function get_push_dam(Ind, s)
 	local lev = get_level(Ind, s, 50)
 
-	if s == FPUSH_I then return 4 + lev / 3, 2 + (lev * 2) / 5 end
+	-- (this one is for keeping enemies away, the other two are for hurting them)
+	if s == FPUSH_I then return 4 + lev / 5, 3 + lev / 6 end
 	if s == FPUSH_II then return 8 + (lev * 5) / 8, 6 + (lev * 2) / 5 end
 	return 16 + (lev * 5) / 4, 10 + (lev * 2) / 5
+end
+
+-- How many squares does it push somebody?
+function get_push_dist(Ind)
+	return 2 + get_level(Ind, FPUSH_I, 5, 0)
 end
 
 FPUSH_I = add_spell {
@@ -19,16 +25,17 @@ FPUSH_I = add_spell {
 	["direction"] = TRUE,
 	["ftk"] = 	1,
 	["spell"] = 	function(args)
-			fire_bolt(Ind, GF_FORCE, args.dir, damroll(get_push_dam(Ind, FPUSH_I)), " pushes with the Force for")
+			if force_power(Ind, 42, args.dir, damroll(get_push_dam(Ind, FPUSH_I)), get_push_dist(Ind)) == FALSE then return 1 end
 	end,
 	["info"] = 	function()
 			local x, y
 			
 			x, y = get_push_dam(Ind, FPUSH_I)
-			return "dam "..x.."d"..y
+			return "push "..get_push_dist(Ind).." dam "..x.."d"..y
 	end,
 	["desc"] = 	{
-		"Shoves an enemy with the Force.",
+		"Throws an enemy back, away from you, and those who stand behind him, too.",
+		"It hurts only a little. Bosses don't fly as far, and the strongest stand firm.",
 	}
 }
 

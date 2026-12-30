@@ -87,8 +87,8 @@ s32b lua_form_saves(int Ind) {
 
 /* NOTE: KEEP CONSISTENT WITH SERVER-SIDE lua_bind.c:lua_get_level()! */
 s32b lua_get_level(int Ind, s32b s, s32b lvl, s32b max, s32b min, s32b bonus) {
-	/* StarNET: Nobody trains techniques of the Force. They grow with your level:
-	 *   power = level - base level / 2, at least 1, at most 50.
+	/* StarNET: Nobody trains techniques of the Force. They grow with your level,
+	 * at most to 50, see force_curve() in common.c.
 	 * (All of this is in hundredths. 'lvl' and 'bonus' aren't used any more.) */
 	s32b tmp, base = school_spells[s].skill_level;
 
@@ -97,9 +97,7 @@ s32b lua_get_level(int Ind, s32b s, s32b lvl, s32b max, s32b min, s32b bonus) {
 	(void) bonus;
 
 	if (p_ptr->lev * 2 < base) return(min > 0 ? min : (min < -1 ? -1 : 0)); /* too weak for it */
-	tmp = p_ptr->lev * 100 - base * 50;
-	if (tmp < 100) tmp = 100;
-	if (tmp > 5000) tmp = 5000;
+	tmp = force_curve(p_ptr->lev, base);
 
 	/* Potency */
 	if (school_spells[s].spell_power) tmp += tmp * get_skill_scale(p_ptr, SKILL_SPELL, 4000) / 10000;

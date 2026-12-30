@@ -7256,6 +7256,7 @@ static bool project_m(int Ind, int who, int y_origin, int x_origin, int r, struc
 	/* Force */
 	case GF_FORCE:
 		if (seen) obvious = TRUE;
+		if (IS_PVP) powers_force_hit(c_ptr->m_idx);
 		do_stun = randint(15) / div;
 		if (r_ptr->flags4 & RF4_BR_WALL) {
 			note = " resists";

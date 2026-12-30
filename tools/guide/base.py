@@ -167,10 +167,21 @@ bl(["Press 'b' to look into a holocron. It shows what the technique does, what i
 "Every technique has a base level. It may be up to twice as high as your own level: at level 10 you can learn techniques of base level 20, at level 20 those of base level 40.",
 "Jedi cannot learn what is for Sith, and the other way around. Temple Guards learn what Jedi learn, but no mind tricks. Adventurers learn what is for everybody, and also Healing, Protection and Lightning."])
 sub('5.2','How strong is it?')
-p("You do not put points into a technique. It grows with you: its power is your level minus half of its base level, at least 1 and at most 50. A technique of base level 1 has power 20 when you are level 20, one of base level 40 has power 1 at level 20 and power 30 at level 50. The skill Potency makes everything stronger, up to 40 percent. The skill The Force gives you more energy.")
+p("You do not put points into a technique. It grows with you. At the level where you can learn it first, it has power 1. Then it gets better quickly, but after about 20 levels it grows slower and slower. The simple techniques slow down the most, the highest ones hardly at all. So look for better ones: they overtake the old ones. No power is higher than 50. The skill Potency makes everything stronger, up to 40 percent. The skill The Force gives you more energy.")
+p("The power of a technique, by its base level and your level:")
+_d=rd('src/common/defines.h'); _first,_last=(int(re.search(r'#define FORCE_CURVE_%s\s+(\d+)'%n,_d)[1]) for n in ('FIRST','LAST'))
+def force_curve(lev,base): # the same as in src/common/common.c
+    x=max(100,lev*100-base*50); first=10000+_first*(100-base); fade=((50*(100+_first)-100*_last)//25)*(100-base)
+    if fade>0: x=min(x,(first//2)*10000//fade)
+    return max(100,min(5000,x*first//10000-(x*x//1000)*fade//100000))
+_L=(1,10,20,30,40,50,75,99)
+G.append('    your level   '+''.join('%5d'%l for l in _L))
+for b in (1,20,40,60,80): G.append('    base %-8d'%b+''.join('%5s'%('-' if 2*l<b else force_curve(l,b)//100) for l in _L))
+G.append('')
 sub('5.3','Using the Force')
 bl(["Press 'm' and choose 'Use the Force'. Press the letter of a technique to use it, or its CAPITAL letter to read about it.",
 "F2 uses your basic attack on the nearest enemy: Shock for a Sith, Force Push for everybody else.",
+"Force Push is there to keep enemies away. It throws one back by 2 to 7 squares, and up to four who stand behind him. Bosses fly half as far. Whoever is much stronger than you stands firm, and so does everything that never moves. A wall stops them. It hurts a little, too, but Force Blast and Force Hammer hurt far more.",
 "/arf Force Push makes you use Force Push by yourself when an enemy is next to you, instead of your weapon. Every attack works. /arf - stops it. You can also press 'o' while you read about a technique.",
 "Thick gloves get in the way, and nobody can use the Force while training Force Resistance.",
 "Heavy armour gets in the way very soon: a Jedi or Sith can wear 10 lb, a Temple Guard 20 lb. Every pound more takes away a tenth of your energy and of your passive powers. No training helps against that."])

@@ -1056,6 +1056,7 @@ extern bool get_item_aux(int *cp, cptr pmt, bool equip, bool inven, bool floor);
 extern int get_inven_pval(int Ind, int inven_slot);
 
 /* common/common.c */
+extern int force_curve(int lev, int base);
 extern errr path_build(char *buf, int max, cptr path, cptr file);
 extern cptr longVersion, os_version;
 extern cptr shortVersion;

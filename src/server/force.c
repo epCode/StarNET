@@ -11,8 +11,9 @@
  *
  * What a technique costs, who can learn it and at which level is decided in
  * lib/scpt/s_aux.lua (learn_cost, learn_reason), because the client needs the
- * same rules to show them. Its strength comes from lua_get_level(): the level
- * of the character minus half the base level of the technique.
+ * same rules to show them. Its strength comes from lua_get_level(), which uses
+ * force_curve() in common.c: it grows with every level since the character could
+ * learn it, quickly at first and then slower.
  */
 
 #define SERVER

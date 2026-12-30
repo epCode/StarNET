@@ -9632,7 +9632,7 @@ void player_death(int Ind) {
  #endif
 
 			/* StarNET: Now he has paid for his murders */
-			npc_forgive(Ind);
+			npc_forgive(Ind, TRUE);
 
 			/* Log it */
 			s_printf("%s%s - %s%s (%d%s) was defeated by %s for %d damage at %d, %d, %d. (INSTARES)\n", FORMATDEATH, time_str, logtitlebuf, p_ptr->name, p_ptr->lev, p_ptr->admin_dm ? " DM" : (p_ptr->admin_wiz ? " DW" : ""), p_ptr->died_from, p_ptr->deathblow, p_ptr->wpos.wx, p_ptr->wpos.wy, p_ptr->wpos.wz);
@@ -10592,7 +10592,7 @@ void player_death(int Ind) {
 #endif
 
 	/* StarNET: Now he has paid for his murders */
-	npc_forgive(Ind);
+	npc_forgive(Ind, TRUE);
 
 	/* Turn him into a ghost */
 	p_ptr->ghost = 1;
