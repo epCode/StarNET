@@ -538,7 +538,8 @@ void temple_place(struct worldpos *wpos, int rows, int cols) {
 
 /* Jedi and Jedi Temple Guards are safe in a temple of the Jedi, and Sith in one of the Sith: nobody of their own side
  * attacks them there, and they know the traps. Outside of a temple all of them are enemies as usual.
- * A fight for a lightsaber form is something else. And whoever attacks his own people has all of them against him,
+ * A fight for a lightsaber form is something else, and the champion can be challenged, too: then only he fights.
+ * And whoever attacks his own people has all of them against him,
  * as long as this floor exists. */
 
 /* Is there a temple? 0 = no, 1 = of the Jedi, 2 = of the Sith */
@@ -560,10 +561,14 @@ static int side_of_player(player_type *p_ptr) {
 	return(0);
 }
 
+static bool is_champion(int r_idx) {
+	return(r_idx >= RI_CHAMPION_FIRST && r_idx <= RI_CHAMPION_LAST);
+}
+
 static int side_of_monster(int r_idx) {
 	int i;
 
-	if (r_idx >= RI_CHAMPION_FIRST && r_idx < RI_CHAMPION_FIRST + TEMPLE_CHAMPIONS * 2) return(r_idx < RI_CHAMPION_FIRST + TEMPLE_CHAMPIONS ? 1 : 2);
+	if (is_champion(r_idx)) return(r_idx < RI_CHAMPION_FIRST + TEMPLE_CHAMPIONS ? 1 : 2);
 	for (i = 0; jedi_guards[i]; i++) if (jedi_guards[i] == r_idx) return(1);
 	for (i = 0; sith_guards[i]; i++) if (sith_guards[i] == r_idx) return(2);
 	for (i = 0; sith_named[i]; i++) if (sith_named[i] == r_idx) return(2);
@@ -596,6 +601,60 @@ bool temple_peace(int Ind, int m_idx) {
 	return(temple_at(&m_ptr->wpos, m_ptr->fy, m_ptr->fx) || temple_at(&p_ptr->wpos, p_ptr->py, p_ptr->px));
 }
 
+/* Is this a champion of his own side who can be challenged? */
+bool temple_champion(int Ind, int m_idx) {
+	return(is_champion(m_list[m_idx].r_idx) && !m_list[m_idx].fs_duel && temple_peace(Ind, m_idx));
+}
+
+/* From now on these two fight, and nobody else */
+static void temple_challenge(int Ind, int m_idx) {
+	monster_type *m_ptr = &m_list[m_idx];
+
+	m_ptr->fs_duel = Players[Ind]->id;
+	m_ptr->fs_duel_form = 0;
+	m_ptr->csleep = 0;
+	update_health(m_idx);
+	msg_print(Ind, "\377yThe champion ignites a blade. This is only between the two of you.");
+	s_printf("TEMPLES: %s (%d) has challenged %s.\n", Players[Ind]->name, Players[Ind]->lev, r_name_get(m_ptr));
+}
+
+/* He walks into one of his own people. FALSE: they only change places. */
+bool temple_bump(int Ind, int m_idx) {
+	player_type *p_ptr = Players[Ind];
+	monster_type *m_ptr = &m_list[m_idx];
+	bool asked;
+
+	if (!temple_peace(Ind, m_idx)) return(FALSE);
+	if (m_ptr->fs_duel) {
+		msg_print(Ind, "This is not your fight.");
+		return(TRUE);
+	}
+	if (p_ptr->running || !temple_champion(Ind, m_idx)) return(FALSE);
+
+	/* While he thinks about it, nothing happens. If he said no and walks on, he gets past. */
+	asked = m_ptr->npc_talker == p_ptr->id && turn >= m_ptr->npc_talk && turn - m_ptr->npc_talk < cfg.fps * 5;
+	if (asked) return(p_ptr->altar_ask < 0);
+	disturb(Ind, 1, 0);
+	m_ptr->npc_talker = p_ptr->id;
+	m_ptr->npc_talk = turn;
+	p_ptr->altar_ask = -m_idx;
+	msg_print(Ind, "\377yThis is the champion of the temple.");
+	Send_request_cfr(Ind, RID_ALTAR, "Challenge the champion to a duel?", 2);
+	return(TRUE);
+}
+
+static void temple_answer(int Ind, bool yes) {
+	int i;
+
+	/* (his number may have changed in the meantime) */
+	for (i = 1; i < m_max; i++) {
+		if (!m_list[i].r_idx || m_list[i].npc_talker != Players[Ind]->id || !temple_champion(Ind, i)) continue;
+		if (yes) temple_challenge(Ind, i);
+		else m_list[i].npc_talk = turn;
+		return;
+	}
+}
+
 /* He attacks one of them */
 void temple_betray(int Ind, int m_idx) {
 	player_type *p_ptr = Players[Ind];
@@ -603,6 +662,11 @@ void temple_betray(int Ind, int m_idx) {
 	int i, side = side_of_player(p_ptr);
 
 	if (!temple_peace(Ind, m_idx)) return;
+	/* That is a challenge, and the others only watch */
+	if (temple_champion(Ind, m_idx)) {
+		temple_challenge(Ind, m_idx);
+		return;
+	}
 	p_ptr->temple_foe = getfloor(&p_ptr->wpos)->id;
 	for (i = 1; i < m_max; i++) {
 		m_ptr = &m_list[i];
@@ -707,6 +771,10 @@ void altar_confirm(int Ind, bool yes) {
 	cave_type **zcave = getcave(&p_ptr->wpos);
 
 	p_ptr->altar_ask = 0;
+	if (o_idx < 0) {
+		if (!p_ptr->ghost && !p_ptr->death) temple_answer(Ind, yes);
+		return;
+	}
 	if (!yes || !zcave || p_ptr->ghost || p_ptr->death) return;
 
 	/* Is it still there, and he, too? */

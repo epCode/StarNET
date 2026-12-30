@@ -2599,6 +2599,9 @@ The power of a technique, by its base level and your level:
     them turn against you, for as long as this floor exists. A fight for a
     lightsaber form is something else: then only the one who steps out of the
     dark fights you, see 5.7.
+  * Some temples have a champion. In a temple of your own side you can
+    challenge him: walk into him and say yes, or just attack him. Then only he
+    fights you, and the others watch. It is worth it.
   * Stasis chambers: tiny sealed rooms with one holocron and no guards. There
     is a way in, but you have to find it.
   * What you learn from an altar is free, and it is always something that you

@@ -1372,6 +1372,7 @@ bool npc_bump(int Ind, int m_idx) {
 	int oy, ox;
 
 	if (!gang && (!n_ptr || !npc_friend(Ind, m_idx))) return(FALSE);
+	if (temple_bump(Ind, m_idx)) return(TRUE);
 
 	/* The people of your own gang do not talk, they step aside. So do your own people in a temple. */
 	again = gang || (m_ptr->npc_talker == p_ptr->id && turn - m_ptr->npc_talk < cfg.fps * NPC_WALK_AGAIN && turn >= m_ptr->npc_talk);
@@ -1414,6 +1415,7 @@ bool npc_bump(int Ind, int m_idx) {
 cptr npc_mood(int Ind, int m_idx) {
 	int role = npc_role(m_list[m_idx].r_idx);
 
+	if (temple_champion(Ind, m_idx)) return("friendly, can be challenged");
 	if (gang_peace(Players[Ind], m_list[m_idx].r_idx) || temple_peace(Ind, m_idx)) return("friendly");
 	if (role <= NPC_ENEMY || m_list[m_idx].wpos.wz) return(NULL);
 	if (!npc_friend(Ind, m_idx)) return(NULL);

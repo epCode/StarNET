@@ -280,7 +280,8 @@ void forms_duel_won(int Ind, int m_idx) {
 	monster_type *m_ptr = &m_list[m_idx];
 	player_type *p_ptr = Players[Ind];
 
-	if (!m_ptr->fs_duel) return;
+	/* (a champion of a temple teaches nothing, see temple_challenge()) */
+	if (!m_ptr->fs_duel || !m_ptr->fs_duel_form) return;
 	if (m_ptr->fs_duel != p_ptr->id) {
 		msg_print(Ind, "\377yThis was not your fight. Nobody learns anything from it.");
 		return;

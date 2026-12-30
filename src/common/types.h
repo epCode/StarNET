@@ -4055,7 +4055,7 @@ struct player_type {
 	s16b force_auto;		/* the one that hits enemies next to you by itself, + 1 */
 	byte force_ready;		/* the side benefits have been worked out once */
 	s16b force_ask;			/* the technique you were just asked about */
-	int altar_ask;			/* the thing in a temple that you were just asked about, o_idx */
+	int altar_ask;			/* the thing in a temple that you were just asked about, o_idx. Or -m_idx of a champion */
 	struct {			/* what you were just asked about lightsabers that you build, see ownsaber.c */
 		byte what, num, kind;
 		s16b item, saber, list[OWN_ASK_MAX];
