@@ -34,7 +34,7 @@ guide has a chapter about what comes after the victory, with a warning in front.
 ## Fonts and windows
 
 The game draws walls, terrain, named creatures and all items as little pictures.
-The font is Tangar's picture font with StarNET's own item pictures added. It
+The font is Tangar's picture font with StarNET's own item and monster pictures added. It
 comes with the game in 23 sizes, from `5x8tg` to `24x36tg`, so you do not have to
 install any fonts.
 
@@ -140,8 +140,9 @@ light blue. Lightsabers show their blade.
 TomeNET was made by C. Blue, Mikael, Kurzel, the_sandman, Evileye, Jir, DarkGod
 and many others, and goes back to MAngband, PernAngband, Angband and Moria. Their
 licence is in `COPYING`: you may copy and change this game, but not sell it.
-The picture font is by Tangar Igroglaz. The item pictures were drawn for StarNET;
-their source is in `tools/item-pictures`.
+The picture font is by Tangar Igroglaz. The pictures of items and
+most named monsters were drawn for StarNET; their source is in `tools/item-pictures`
+and `tools/monster-pictures`.
 
 This is a fan project. Star Wars belongs to Lucasfilm, and nobody here is
 connected to them.

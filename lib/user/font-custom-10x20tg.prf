@@ -169,256 +169,256 @@ F:295:/4 # dance floor
 
 ### Named creatures: every one gets a picture
 
-R:19:/162 # Bront the Prizefighter
-R:928:/164 # The Science Student
-R:969:/164 # The Governor's Daughter
+R:19:/1104 # Bront the Prizefighter
+R:928:/1273 # The Science Student
+R:969:/1278 # The Governor's Daughter
 R:39:/160 # The Terrible Gonk
-R:970:/175 # Merto, the Lost Ewok
-R:978:/180 # Mol, the Defenceless Mold
-R:1041:/175 # Meli, the Little Ewok
-R:53:/167 # Grip, Farmer Gav's massiff
-R:54:/167 # Wolf, Farmer Gav's massiff
-R:55:/167 # Fang, Farmer Gav's massiff
-R:57:/173 # Patches, the cantina tooka
-R:63:/187 # Nub, the Sneaking Jawa
-R:962:/176 # Simon the Weak, Blubbering Agent of the Black Market
-R:985:/175 # Bullo the Ewok
-R:112:/207 # The severed droid hand that strangled people
-R:140:/185 # Grrut, the Tusken Scavenger
+R:970:/1279 # Merto, the Lost Ewok
+R:978:/1282 # Mol, the Defenceless Mold
+R:1041:/1307 # Meli, the Little Ewok
+R:53:/1105 # Grip, Farmer Gav's massiff
+R:54:/1106 # Wolf, Farmer Gav's massiff
+R:55:/1107 # Fang, Farmer Gav's massiff
+R:57:/1108 # Patches, the cantina tooka
+R:63:/1109 # Nub, the Sneaking Jawa
+R:962:/1277 # Simon the Weak, Blubbering Agent of the Black Market
+R:985:/1288 # Bullo the Ewok
+R:112:/1110 # The severed droid hand that strangled people
+R:140:/1112 # Grrut, the Tusken Scavenger
 R:137:/187 # Garindan, the Imperial Spy
-R:169:/188 # Brod, the Swoop Ganger
-R:170:/167 # Bloodfang, the Anooba
+R:169:/1114 # Brod, the Swoop Ganger
+R:170:/1115 # Bloodfang, the Anooba
 R:138:/188 # Jodo Kast, the False Mandalorian
-R:186:/185 # Urgoth, the Tusken Thief
-R:200:/173 # Hobb, the Striped Nexu
-R:868:/187 # The Droid Maintainer
-R:1051:/200 # Jan, the Minimite
-R:180:/176 # Gibble, Son of Old Gib
-R:159:/191 # The wounded cave howler
-R:215:/185 # Harg, the Tusken Raid Leader
-R:873:/180 # The Slug Queen
-R:260:/185 # Ufgar of Fort Tusken
-R:237:/176 # Old Gib, King of the Monkey-Lizards
-R:291:/188 # Ulfas, Son of Ulgo
-R:936:/177 # Nar, the Ugnaught
-R:1006:/194 # The Womp Rat King
-R:314:/185 # Shagrr, the Tusken Captain
-R:315:/185 # Gorruk, the Tusken Captain
-R:135:/187 # Wittin, the Jawa Chief
-R:330:/185 # K'Yark, Son of A'Yark
-R:350:/185 # Ughrr, the Elite Tusken
-R:356:/185 # Lugrr, the Elite Tusken
-R:1007:/187 # Vorta, the Jawa Matriarch
-R:177:/161 # The Botched Experiment
-R:581:/198 # The Sand Ant Queen
-R:380:/188 # Anga of Mos Espa
-R:382:/177 # Kim, Son of Miggs
-R:383:/177 # Ibb, Son of Miggs
-R:384:/166 # Swiftwing the Cliff Eagle
-R:392:/188 # Sanga of Mos Espa
-R:410:/166 # Galewing, the Windlord
-R:206:/159 # Old Man Sarlaccvine
-R:409:/208 # K-0F, the Wrapped Commander
-R:413:/188 # Ulwar, Son of Ulgo
-R:419:/177 # Miggs, the Traitor
-R:451:/160 # The Ultimate Cleaning Droid
-R:467:/191 # Zam, the Shape-Changer
-R:987:/188 # Uldo the Accursed
+R:186:/1118 # Urgoth, the Tusken Thief
+R:200:/1119 # Hobb, the Striped Nexu
+R:868:/1264 # The Droid Maintainer
+R:1051:/1309 # Jan, the Minimite
+R:180:/1117 # Gibble, Son of Old Gib
+R:159:/1113 # The wounded cave howler
+R:215:/1121 # Harg, the Tusken Raid Leader
+R:873:/1266 # The Slug Queen
+R:260:/1123 # Ufgar of Fort Tusken
+R:237:/1122 # Old Gib, King of the Monkey-Lizards
+R:291:/1124 # Ulfas, Son of Ulgo
+R:936:/1275 # Nar, the Ugnaught
+R:1006:/1292 # The Womp Rat King
+R:314:/1125 # Shagrr, the Tusken Captain
+R:315:/1126 # Gorruk, the Tusken Captain
+R:135:/1111 # Wittin, the Jawa Chief
+R:330:/1127 # K'Yark, Son of A'Yark
+R:350:/1128 # Ughrr, the Elite Tusken
+R:356:/1129 # Lugrr, the Elite Tusken
+R:1007:/1293 # Vorta, the Jawa Matriarch
+R:177:/1116 # The Botched Experiment
+R:581:/1153 # The Sand Ant Queen
+R:380:/1130 # Anga of Mos Espa
+R:382:/1131 # Kim, Son of Miggs
+R:383:/1132 # Ibb, Son of Miggs
+R:384:/1133 # Swiftwing the Cliff Eagle
+R:392:/1134 # Sanga of Mos Espa
+R:410:/1136 # Galewing, the Windlord
+R:206:/1120 # Old Man Sarlaccvine
+R:409:/1135 # K-0F, the Wrapped Commander
+R:413:/1137 # Ulwar, Son of Ulgo
+R:419:/1138 # Miggs, the Traitor
+R:451:/1140 # The Ultimate Cleaning Droid
+R:467:/1141 # Zam, the Shape-Changer
+R:987:/1289 # Uldo the Accursed
 R:373:/185 # A'Yark, War Leader of the Tuskens
 R:441:/196 # Barnok the Purple Dune Tyrant
-R:1030:/181 # The Sand Borer Queen
-R:431:/162 # Lokkar, the Houk Chieftain
-R:1155:/198 # Saen, Daughter of Shelara
-R:489:/196 # Bokrr, the Water Lizard
-R:506:/162 # Fasol the Giant
-R:493:/199 # Bert the Gamorrean
-R:494:/199 # Bill the Gamorrean
-R:495:/199 # Tom the Gamorrean
-R:1009:/171 # The Burning Probe
-R:468:/166 # Thorwing, Lord of the Cliff Eagles
+R:1030:/1299 # The Sand Borer Queen
+R:431:/1139 # Lokkar, the Houk Chieftain
+R:1155:/1325 # Saen, Daughter of Shelara
+R:489:/1144 # Bokrr, the Water Lizard
+R:506:/1148 # Fasol the Giant
+R:493:/1145 # Bert the Gamorrean
+R:494:/1146 # Bill the Gamorrean
+R:495:/1147 # Tom the Gamorrean
+R:1009:/1294 # The Burning Probe
+R:468:/1142 # Thorwing, Lord of the Cliff Eagles
 R:505:/188 # Groo, the Wanderer
-R:531:/1042 # Little Boom
-R:971:/208 # The Droid General of the Dune Sea
-R:572:/193 # The Greater Exploding Cactus Beacon
-R:573:/188 # Lorgan, Chief of the Swoop Gangs
-R:1010:/187 # The Mad Slicer
-R:595:/200 # Drae, the Imperial Informer
-R:598:/188 # Castas the Usurper
-R:650:/180 # The Gargantuan Worrt
-R:616:/168 # Kavlax the Many-Headed
-R:596:/200 # Mother Hydrr
-R:627:/1042 # Big Boom
-R:629:/192 # Shadowfur, the White Eopie
-R:642:/183 # Medu, the Stone-Gaze Sluissi
-R:903:/163 # Jaws
+R:531:/1149 # Little Boom
+R:971:/1280 # The Droid General of the Dune Sea
+R:572:/1151 # The Greater Exploding Cactus Beacon
+R:573:/1152 # Lorgan, Chief of the Swoop Gangs
+R:1010:/1295 # The Mad Slicer
+R:595:/1154 # Drae, the Imperial Informer
+R:598:/1156 # Castas the Usurper
+R:650:/1165 # The Gargantuan Worrt
+R:616:/1160 # Kavlax the Many-Headed
+R:596:/1155 # Mother Hydrr
+R:627:/1161 # Big Boom
+R:629:/1163 # Shadowfur, the White Eopie
+R:642:/1164 # Medu, the Stone-Gaze Sluissi
+R:903:/1271 # Jaws
 R:946:/200 # Salacious Crumb
 R:1029:/176 # Sebulba, the Champion Racer
-R:1081:/176 # The Teras Kasi Monkey-Lizard
-R:551:/199 # Rogrog the Black Gamorrean
-R:651:/188 # Major Strygg
-R:654:/197 # Judge Pyre
-R:655:/180 # Ubbo, the Ancient Slime
-R:656:/208 # Judge Karn
-R:961:/188 # Gorl, the Sellout
-R:1011:/164 # Glarys, Imperial Spy Mistress
-R:610:/159 # Mother of the Lake
-R:669:/163 # Chary, the Whirlpool
-R:794:/188 # Eilin the Trapped
-R:606:/172 # Vargo, the Burning Storm
-R:615:/172 # Walder, the Great Flood
-R:674:/204 # Judge Dread-Mask
-R:679:/140 # Quake, the Moving Mountain
-R:686:/204 # Judge Mors
-R:687:/172 # Arielle, the Great Sandstorm
+R:1081:/1317 # The Teras Kasi Monkey-Lizard
+R:551:/1150 # Rogrog the Black Gamorrean
+R:651:/1166 # Major Strygg
+R:654:/1167 # Judge Pyre
+R:655:/1168 # Ubbo, the Ancient Slime
+R:656:/1169 # Judge Karn
+R:961:/1276 # Gorl, the Sellout
+R:1011:/1296 # Glarys, Imperial Spy Mistress
+R:610:/1158 # Mother of the Lake
+R:669:/1171 # Chary, the Whirlpool
+R:794:/1220 # Eilin the Trapped
+R:606:/1157 # Vargo, the Burning Storm
+R:615:/1159 # Walder, the Great Flood
+R:674:/1173 # Judge Dread-Mask
+R:679:/1174 # Quake, the Moving Mountain
+R:686:/1178 # Judge Mors
+R:687:/1179 # Arielle, the Great Sandstorm
 R:947:/187 # Zuckuss
-R:628:/178 # Mal the Accursed
-R:681:/192 # Chaug, Horror from the Mesas
-R:683:/162 # Utgar the Gundark King
-R:684:/208 # Dusty One
-R:990:/188 # Ulgo the Black
+R:628:/1162 # Mal the Accursed
+R:681:/1175 # Chaug, Horror from the Mesas
+R:683:/1176 # Utgar the Gundark King
+R:684:/1177 # Dusty One
+R:990:/1290 # Ulgo the Black
 R:517:/163 # The Dianoga in the Water
-R:695:/196 # The Black Uhvak
+R:695:/1181 # The Black Uhvak
 R:948:/176 # Greedo
-R:1035:/140 # Golgar, the Living Rock
-R:692:/169 # Skath the Worm
-R:706:/160 # Yibb, the Patient Machine
-R:707:/159 # Ghatan, the Stone Storm
-R:710:/169 # Ettan the Fire Krayt
-R:713:/160 # Charro, the Ferry Droid
-R:714:/133 # Quickthorn, the Walking Cactus
-R:712:/169 # Faff the Krayt
+R:1035:/1302 # Golgar, the Living Rock
+R:692:/1180 # Skath the Worm
+R:706:/1183 # Yibb, the Patient Machine
+R:707:/1184 # Ghatan, the Stone Storm
+R:710:/1185 # Ettan the Fire Krayt
+R:713:/1187 # Charro, the Ferry Droid
+R:714:/1188 # Quickthorn, the Walking Cactus
+R:712:/1186 # Faff the Krayt
 R:949:/208 # IG-88
-R:660:/178 # Eoll, the Umbaran Smith
-R:717:/167 # Garr, Guardian of the Pit
-R:872:/160 # The Walker of the Old Mines
-R:922:/163 # The White Whaladon
+R:660:/1170 # Eoll, the Umbaran Smith
+R:717:/1190 # Garr, Guardian of the Pit
+R:872:/1265 # The Walker of the Old Mines
+R:922:/1272 # The White Whaladon
 R:950:/208 # 4-LOM
 R:1144:/160 # Armoured target dummy
 R:1145:/160 # Sand-covered armoured target dummy
-R:729:/161 # Ulik the Gamorrean
-R:772:/187 # Harro the Black Hand
-R:732:/187 # Baron Gatts, the Software Smuggler
-R:733:/203 # Life Day Santhra
-R:934:/133 # Old Fangroot, Lord of the Cacti
-R:1033:/160 # The Glass Droid
-R:734:/180 # The Thing in the Maze
-R:735:/188 # The Commander in Yellow
-R:743:/166 # The Fire Eagle
-R:481:/198 # Shelara, Mother of Krykna
-R:753:/169 # Niddik, the Tunnel Krayt
-R:757:/179 # The Unspeakable
-R:980:/182 # Ar-Phaz the Golden Baron
-R:760:/180 # The Thing that Should Not Be
-R:761:/159 # Ahtu, the Living Pillar
-R:762:/177 # Fundin the Ugnaught
-R:867:/208 # The Boring Protocol Droid
+R:729:/1191 # Ulik the Gamorrean
+R:772:/1213 # Harro the Black Hand
+R:732:/1193 # Baron Gatts, the Software Smuggler
+R:733:/1194 # Life Day Santhra
+R:934:/1274 # Old Fangroot, Lord of the Cacti
+R:1033:/1301 # The Glass Droid
+R:734:/1195 # The Thing in the Maze
+R:735:/1196 # The Commander in Yellow
+R:743:/1197 # The Fire Eagle
+R:481:/1143 # Shelara, Mother of Krykna
+R:753:/1199 # Niddik, the Tunnel Krayt
+R:757:/1202 # The Unspeakable
+R:980:/1284 # Ar-Phaz the Golden Baron
+R:760:/1203 # The Thing that Should Not Be
+R:761:/1204 # Ahtu, the Living Pillar
+R:762:/1205 # Fundin the Ugnaught
+R:867:/1263 # The Boring Protocol Droid
 R:951:/188 # Dengar
-R:730:/179 # Baff, the Bull of the Arena
-R:767:/160 # The Veil Machine
-R:747:/181 # Shudda, the Great Duneworm
-R:770:/208 # Arakk, the Chaos Droid
-R:670:/187 # Jax of Shadows
-R:771:/182 # Baron Sarn of Many Colours
+R:730:/1192 # Baff, the Bull of the Arena
+R:767:/1209 # The Veil Machine
+R:747:/1198 # Shudda, the Great Duneworm
+R:770:/1211 # Arakk, the Chaos Droid
+R:670:/1172 # Jax of Shadows
+R:771:/1212 # Baron Sarn of Many Colours
 R:935:/186 # Old Ben, the Desert Hermit
-R:1042:/177 # Thrann, the Last Mine Lord
-R:764:/178 # Uriss, Blade of the Order
-R:765:/178 # Azrak, Shadow of the Order
-R:979:/208 # The Droid Instructor
-R:769:/178 # Gabrek, Voice of the Order
+R:1042:/1308 # Thrann, the Last Mine Lord
+R:764:/1206 # Uriss, Blade of the Order
+R:765:/1207 # Azrak, Shadow of the Order
+R:979:/1283 # The Droid Instructor
+R:769:/1210 # Gabrek, Voice of the Order
 R:952:/196 # Bossk
-R:777:/173 # The Tooka Lord
-R:789:/170 # T'ron, the Rebel Krayt Rider
+R:777:/1214 # The Tooka Lord
+R:789:/1217 # T'ron, the Rebel Krayt Rider
 R:1034:/188 # Moff Jerjer, the Pale Officer
-R:755:/187 # Thuri, the Hunter Messenger
-R:788:/163 # Glaaka, the Thing in the Lake
-R:1022:/187 # The Lord of Sleep Gas
-R:792:/204 # Tsellak, the Dreadlord
-R:1001:/162 # Poly, the Blind Gundark
-R:697:/169 # The Golden Krayt
-R:715:/169 # Glurr, Father of the Krayts
-R:796:/179 # The Norsa
-R:797:/198 # Rhan, the Frozen One
-R:1063:/195 # Zuss, the Thunder Rancor
-R:1066:/168 # The Five-Headed Krayt
-R:834:/162 # Yggr, the White Gundark
-R:837:/162 # Surr, the Fire Gundark
-R:878:/160 # The War Droid
-R:754:/159 # The Heart of the Sarlacc
+R:755:/1201 # Thuri, the Hunter Messenger
+R:788:/1216 # Glaaka, the Thing in the Lake
+R:1022:/1298 # The Lord of Sleep Gas
+R:792:/1219 # Tsellak, the Dreadlord
+R:1001:/1291 # Poly, the Blind Gundark
+R:697:/1182 # The Golden Krayt
+R:715:/1189 # Glurr, Father of the Krayts
+R:796:/1221 # The Norsa
+R:797:/1222 # Rhan, the Frozen One
+R:1063:/1310 # Zuss, the Thunder Rancor
+R:1066:/1311 # The Five-Headed Krayt
+R:834:/1243 # Yggr, the White Gundark
+R:837:/1245 # Surr, the Fire Gundark
+R:878:/1270 # The War Droid
+R:754:/1200 # The Heart of the Sarlacc
 R:953:/195 # The Rancor
-R:1075:/188 # Jubek, the Legendary Duelist
-R:805:/171 # Omar the Eye Tyrant
-R:809:/198 # Atlach, the Bridge Spinner
-R:806:/196 # The Sleeper of the Deep
-R:877:/160 # The Plague Droid Prime
-R:791:/170 # Maddra, Rider of the Golden Krayt
-R:810:/179 # Ygol the Headless
-R:813:/181 # The Serpent of the Deep Sand
+R:1075:/1313 # Jubek, the Legendary Duelist
+R:805:/1225 # Omar the Eye Tyrant
+R:809:/1228 # Atlach, the Bridge Spinner
+R:806:/1226 # The Sleeper of the Deep
+R:877:/1269 # The Plague Droid Prime
+R:791:/1218 # Maddra, Rider of the Golden Krayt
+R:810:/1229 # Ygol the Headless
+R:813:/1230 # The Serpent of the Deep Sand
 R:819:/187 # Count Dooku
 R:1166:/208 # General Grievous
 R:1167:/208 # IG-100 MagnaGuard
-R:859:/192 # The White Unicorn Eopie
-R:780:/187 # Vladd, the Prince of Hunters
-R:814:/181 # Yikk, Father of Serpents
-R:1036:/195 # Atta, the Great Rancor
-R:804:/208 # Feagwath, the Mad Droid Commander
-R:846:/167 # Fenn, the Great Anooba
-R:876:/160 # The Hunger Droid
+R:859:/1261 # The White Unicorn Eopie
+R:780:/1215 # Vladd, the Prince of Hunters
+R:814:/1231 # Yikk, Father of Serpents
+R:1036:/1303 # Atta, the Great Rancor
+R:804:/1224 # Feagwath, the Mad Droid Commander
+R:846:/1252 # Fenn, the Great Anooba
+R:876:/1268 # The Hunger Droid
 R:818:/187 # Darth Maul
-R:820:/170 # Lyssa, Rider of the Great Golden Krayt
-R:823:/172 # Cthugg, the Living Flame
-R:984:/162 # Hrung, the Stone Gundark
-R:1021:/162 # Thiaz, the Storm Gundark
-R:822:/193 # Qulz, the Lord of Beacons
-R:824:/170 # F'rar, Rider of the Bronze Krayt
-R:826:/171 # Cyaeg, the Great Eye
-R:875:/160 # The Executioner Droid
+R:820:/1233 # Lyssa, Rider of the Great Golden Krayt
+R:823:/1235 # Cthugg, the Living Flame
+R:984:/1287 # Hrung, the Stone Gundark
+R:1021:/1297 # Thiaz, the Storm Gundark
+R:822:/1234 # Qulz, the Lord of Beacons
+R:824:/1236 # F'rar, Rider of the Bronze Krayt
+R:826:/1238 # Cyaeg, the Great Eye
+R:875:/1267 # The Executioner Droid
 R:954:/204 # Bib Fortuna
-R:825:/178 # Maegg, the Traitor
-R:849:/162 # Nodd, Lord of the Great Pit
-R:827:/188 # Admiral Pazz
-R:828:/206 # The Windwalker
-R:1076:/164 # Lady Pirot, Spy Empress
-R:840:/167 # Drau, Sire of All Anoobas
-R:830:/197 # Cantor, the Skeletal Commander
+R:825:/1237 # Maegg, the Traitor
+R:849:/1254 # Nodd, Lord of the Great Pit
+R:827:/1239 # Admiral Pazz
+R:828:/1240 # The Windwalker
+R:1076:/1314 # Lady Pirot, Spy Empress
+R:840:/1246 # Drau, Sire of All Anoobas
+R:830:/1241 # Cantor, the Skeletal Commander
 R:832:/195 # The Zillo Beast
 R:838:/195 # The Terentatek
-R:833:/180 # Obboth, Source of the Slime
-R:835:/162 # Lokk, the Trickster
-R:853:/167 # Hoan, the Faithful Massiff
-R:850:/167 # Carch, the Red Jaws
-R:1037:/195 # Kronn, Lord of the Rancors
-R:841:/171 # Shuma, the Many-Eyed
-R:842:/172 # Tulz, the Green Flame
-R:843:/160 # Orem, the Rocket Walker Lord
-R:766:/169 # Ankalgon the Black Krayt
-R:845:/180 # The All-in-One
-R:848:/195 # The Black Ronto of the Wastes
+R:833:/1242 # Obboth, Source of the Slime
+R:835:/1244 # Lokk, the Trickster
+R:853:/1257 # Hoan, the Faithful Massiff
+R:850:/1255 # Carch, the Red Jaws
+R:1037:/1304 # Kronn, Lord of the Rancors
+R:841:/1247 # Shuma, the Many-Eyed
+R:842:/1248 # Tulz, the Green Flame
+R:843:/1249 # Orem, the Rocket Walker Lord
+R:766:/1208 # Ankalgon the Black Krayt
+R:845:/1251 # The All-in-One
+R:848:/1253 # The Black Ronto of the Wastes
 R:1291:/176 # Bannamu
-R:844:/208 # Proxy, the Emperor's Droid
+R:844:/1250 # Proxy, the Emperor's Droid
 R:1272:/162 # Gorax
-R:852:/172 # Azath, the Blind Storm
-R:855:/160 # The Destroyer
+R:852:/1256 # Azath, the Blind Storm
+R:855:/1259 # The Destroyer
 R:1292:/164 # Cassie Cryar
-R:983:/158 # The Greater Static Monster
+R:983:/1286 # The Greater Static Monster
 R:1273:/188 # Colonel Dyer
-R:1281:/160 # The Rogue Foreman Droid
+R:1281:/1327 # The Rogue Foreman Droid
 R:1293:/164 # Ione Marcy
-R:1303:/161 # The Besalisk Bruiser
-R:1151:/188 # Grand Moff Zentch
-R:858:/170 # Sorka, Rider of the First Golden Krayt
+R:1303:/1329 # The Besalisk Bruiser
+R:1151:/1324 # Grand Moff Zentch
+R:858:/1260 # Sorka, Rider of the First Golden Krayt
 R:1304:/173 # Fang, the Pit Nexu
 R:1074:/178 # Mace Windu
 R:1274:/160 # Tempest 1
 R:1294:/164 # Cato Parasitti
-R:808:/198 # The Webweaver Queen
+R:808:/1227 # The Webweaver Queen
 R:860:/189 # Boba Fett
 R:1295:/176 # Robonino
-R:1305:/188 # The Zygerrian Whipmaster
+R:1305:/1330 # The Zygerrian Whipmaster
 R:862:/180 # Jabba the Hutt
 R:1282:/189 # Lom Pyke
 R:1296:/188 # Shahan Alama
 R:1306:/195 # Bonebreaker, the Pit Reek
-R:1283:/160 # The Museum's Security Droid
+R:1283:/1328 # The Museum's Security Droid
 R:1275:/204 # The Ninth Sister
 R:1297:/188 # Rako Hardeen
 R:1307:/208 # The MagnaGuard Duelist
@@ -426,42 +426,48 @@ R:839:/188 # Commander Igar
 R:1298:/164 # Twazzi
 R:1284:/176 # Moralo Eval
 R:1308:/198 # Scythe, the Pit Acklay
-R:854:/181 # The Great Dragonsnake
+R:854:/1258 # The Great Dragonsnake
 R:1276:/188 # Grand Moff Tolruck
 R:1299:/164 # Latts Razzi
 R:856:/188 # General Veers
-R:1278:/181 # The Great Lava Eel
-R:1309:/203 # Garwa, the Pit Gundark
+R:1278:/1326 # The Great Lava Eel
+R:1309:/1331 # Garwa, the Pit Gundark
 R:1277:/196 # Garnac
 R:1285:/188 # Major Partagaz
 R:1300:/187 # Embo
-R:1310:/162 # The Dowutin Champion
+R:1310:/1332 # The Dowutin Champion
 R:1279:/187 # Ziton Moj
-R:817:/164 # Karin the Great
+R:817:/1232 # Karin the Great
 R:1286:/204 # The Fifth Brother
 R:1301:/164 # Aurra Sing
-R:1311:/195 # Old Hunger, the Pit Rancor
+R:1311:/1333 # Old Hunger, the Pit Rancor
 R:1280:/204 # The Black Bishop
 R:1302:/187 # Cad Bane
 R:831:/204 # The Grand Inquisitor
-R:1312:/177 # The Undefeated
+R:1312:/1334 # The Undefeated
 R:851:/188 # Grand Admiral Thrawn
 R:857:/204 # Darth Momin
 R:1287:/195 # The Cloned Zillo Beast
 R:1288:/179 # Mas Amedda
 R:1289:/164 # Sly Moore
 R:1290:/204 # Emperor Palpatine
-R:861:/162 # The Mighty Coder
-R:982:/162 # Maryll the Heartbreaker
-R:1032:/171 # Tik'srv
-R:1039:/180 # The Mighty Mould
-R:1078:/171 # The Evil Administrator
-R:1102:/203 # Life Day Claus
-R:1146:/169 # Bahamm, the Platinum Krayt
-R:1147:/158 # The Living Lightning
-R:1067:/188 # The Hellraiser
-R:1085:/171 # Dor
+R:861:/1262 # The Mighty Coder
+R:982:/1285 # Maryll the Heartbreaker
+R:1032:/1300 # Tik'srv
+R:1039:/1305 # The Mighty Mould
+R:1078:/1316 # The Evil Administrator
+R:1102:/1321 # Life Day Claus
+R:1146:/1322 # Bahamm, the Platinum Krayt
+R:1147:/1323 # The Living Lightning
+R:1067:/1312 # The Hellraiser
+R:1085:/1318 # Dor
 R:1097:/204 # Darth Vader
+R:8:/1103 # Farmer Gav
+R:803:/1223 # Null, the Living Void
+R:972:/1281 # Hurr, the Last Farmer of the Flats
+R:1040:/1306 # The Baron of Booby Traps
+R:1077:/1315 # The Mad Balancer
+R:1098:/1320 # Orom, the Great Hunter
 
 ### Strong creatures: a bolder letter than usual
 
@@ -506,9 +512,9 @@ R:786:/215 # E Tentacled ice beast
 R:975:/215 # E Death orb
 R:690:/217 # G Dreadmaster probe
 R:774:/217 # G Dreadlord probe
-R:1086:/134 # G The Great Hubba Gourd
-R:1087:/134 # G The Great Hubba Gourd
-R:1088:/134 # G The Great Hubba Gourd
+R:1086:/1319 # The Great Hubba Gourd
+R:1087:/1319 # The Great Hubba Gourd
+R:1088:/1319 # The Great Hubba Gourd
 R:716:/220 # H Behemoth
 R:723:/220 # H Gladiator bull
 R:746:/220 # H ISB supervisor
