@@ -2138,7 +2138,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 		    !strcmp(messagelc, "/d") || (prefix(messagelc, "/d") && isdigit(messagelc[2])) ||
 		    prefix(messagelc, "/roll") || !strcmp(message, "/r") ||
 		    prefix(messagelc, "/die"))
-		    && !prefix(messagelc, "/rollchar")) {
+		    && !prefix(messagelc, "/rollchar") && !prefix(messagelc, "/roll!char") && !prefix(messagelc, "/rollhistory")) {
 			int rn = 0, first_digit, s = 6;
 			char *d;
 
@@ -3266,7 +3266,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			return;
 		}
 #endif
-		else if (prefix(messagelc, "/invn")) { /* Set o_ptr->number for an inventory slot */
+		else if (admin && prefix(messagelc, "/invn")) { /* Set o_ptr->number for an inventory slot */
 			char slot = message3[0];
 
 			if (slot < 'a' || slot > 'w') {
@@ -3612,7 +3612,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 			recall_player(Ind, "");
 			return;
 		}
-		else if (prefix(messagelc, "/remdun")) { /* forcefully removes a dungeon or tower, even if someone is inside (gets recalled), even if there is no staircase. */
+		else if (admin && prefix(messagelc, "/remdun")) { /* forcefully removes a dungeon or tower, even if someone is inside (gets recalled), even if there is no staircase. */
 			if (!tk) {
 				msg_print(Ind, "Usage: /remdun (d/t)");
 				return;
@@ -5950,7 +5950,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 
 			do_cmd_split_stack(Ind, k, amt);
 			return;
-		} else if (prefix(messagelc, "/rest")) { /* Rest [for n turns] */
+		} else if (prefix(messagelc, "/rest") && strcmp(messagelc, "/rest1") && !prefix(messagelc, "/rest1 ") && !prefix(messagelc, "/restore_acclists")) { /* Rest [for n turns] */
 			if (tk && (k <= 0 || k >= 10000)) {
 				msg_print(Ind, "\377yUsage: /rest [1..10000 turns]");
 				return;
@@ -8210,7 +8210,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				p_ptr->skill_points = 9999;
 				return;
 			}
-			else if (prefix(messagelc, "/uncurse") || prefix(messagelc, "/unc")) {
+			/* all items, while "/uncurse <slot>" is just one, see below */
+			else if (prefix(messagelc, "/unc") && !(prefix(messagelc, "/uncurse") && tk)) {
 				remove_all_curse(Ind);
 				return;
 			}
@@ -9817,9 +9818,51 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				verify_expfact(Ind, p);
 				return;
 			}
-			/* Turn all non-everlasting items inside a house to everlasting items if the owner is everlasting */
+			/* Turn all non-everlasting items inside a house to everlasting items if the owner is everlasting.
+			   Works on the house whose door we stand on or that we are inside of. */
 			else if (prefix(messagelc, "/everhouse")) {
-				/* house_contents_chmod .. (scan_obj style) */
+				int h_idx = pick_house(&p_ptr->wpos, p_ptr->py, p_ptr->px), n = 0;
+				house_type *h_ptr;
+				object_type *o_ptr;
+				u32b mode = 0;
+
+				if (h_idx < 0) h_idx = inside_which_house(&p_ptr->wpos, p_ptr->px, p_ptr->py) - 1;
+				if (h_idx < 0) {
+					msg_print(Ind, "You must stand on the door of a house.");
+					return;
+				}
+				h_ptr = &houses[h_idx];
+
+				if (h_ptr->dna->owner) switch (h_ptr->dna->owner_type) {
+				case OT_PLAYER: mode = lookup_player_mode(h_ptr->dna->owner); break;
+				case OT_PARTY: mode = parties[h_ptr->dna->owner].cmode; break;
+				case OT_GUILD: mode = guilds[h_ptr->dna->owner].cmode; break;
+				}
+				if (!(mode & MODE_EVERLASTING)) {
+					msg_print(Ind, "The owner of this house is not everlasting.");
+					return;
+				}
+
+				/* list houses */
+				if (h_ptr->flags & HF_TRAD) {
+					for (i = 0; i < h_ptr->stock_num; i++) {
+						o_ptr = &h_ptr->stock[i];
+						if (!o_ptr->k_idx || !o_ptr->owner || (o_ptr->mode & MODE_EVERLASTING)) continue;
+						o_ptr->mode = mode;
+						n++;
+					}
+				}
+				/* items on the floor of the house */
+				else for (i = 0; i < o_max; i++) {
+					o_ptr = &o_list[i];
+					if (!o_ptr->k_idx || !o_ptr->owner || (o_ptr->mode & MODE_EVERLASTING)) continue;
+					if (o_ptr->held_m_idx || o_ptr->embed || !inarea(&o_ptr->wpos, &h_ptr->wpos)) continue;
+					if (inside_which_house(&o_ptr->wpos, o_ptr->ix, o_ptr->iy) != h_idx + 1) continue;
+					o_ptr->mode = mode;
+					n++;
+				}
+				msg_format(Ind, "%d item%s in this house %s everlasting now.", n, n == 1 ? "" : "s", n == 1 ? "is" : "are");
+				return;
 			}
 			/* Blink a player */
 			else if (prefix(messagelc, "/blink")) {
@@ -10051,8 +10094,8 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				int p = name_lookup_loose(Ind, message3, FALSE, FALSE, FALSE);
 
 				if (!p) return;
-				lua_strip_true_arts_from_present_player(Ind, 0);
-				msg_format(Ind, "Stripped arts from player %s.", Players[Ind]->name);
+				lua_strip_true_arts_from_present_player(p, 0);
+				msg_format(Ind, "Stripped arts from player %s.", Players[p]->name);
 				return;
 			}
 			/* wipe wilderness map of tournament players - mikaelh */
@@ -11090,7 +11133,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 
 				return;
 			}
-			else if (prefix(messagelc, "/season")) { /* switch through 4 seasons */
+			else if (prefix(messagelc, "/season") && !prefix(messagelc, "/seasonvars")) { /* switch through 4 seasons */
 				if (tk >= 1) {
 					if (k < 0 || k > 3) {
 						msg_print(Ind, "Usage: /season [0..3]");
@@ -13553,7 +13596,7 @@ void do_slash_cmd(int Ind, char *message, char *message_u) {
 				strcpy(account, message3);
 				strcpy(name, ca + 1);
 				for (i = 0; i < MAX_RESERVED_NAMES; i++) {
-					if (reserved_name_character[i][0]) continue;
+					if (!reserved_name_character[i][0]) continue;
 					if (strcmp(reserved_name_account[i], account)) continue;
 					if (strcmp(reserved_name_character[i], name)) continue;
 					s_printf("RESERVED_NAMES_DEL: \"%s\" (%s) for %d at #%d.\n", reserved_name_character[i], reserved_name_account[i], reserved_name_timeout[i], i);
