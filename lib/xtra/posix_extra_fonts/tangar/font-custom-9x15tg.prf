@@ -731,6 +731,39 @@ K:1255:/896 # Saddled Lava Flea
 K:1264:/284 # Kyber Heart
 K:1265:/744 # Cortosis Plate
 K:1266:/743 # Beskar Ingot
+K:1060:/476 # Self-Built Lightsaber
+K:1061:/477 # Self-Built Curved Lightsaber
+K:1062:/480 # Self-Built Crossguard Lightsaber
+K:1063:/475 # Self-Built Shoto
+K:1064:/482 # Self-Built Lightsaber Pike
+K:1065:/479 # Self-Built Double-Bladed Lightsaber
+K:1066:/598 # Lightsaber Emitter
+K:1067:/1012 # Lightsaber Lens
+K:1068:/586 # Lightsaber Grip
+K:1069:/300 # Lightsaber Power Cell
+K:1070:/284 # Lightsaber Crystal
+K:1071:/598 # Focused Emitter
+K:1072:/598 # Overcharged Emitter
+K:1073:/598 # Flicker Emitter
+K:1074:/598 # Maul's Emitter
+K:1075:/1012 # Duelist's Lens
+K:1076:/1012 # Cutting Lens
+K:1077:/1012 # Droid Lens
+K:1078:/1012 # Imperial Lens
+K:1079:/1012 # Krayt Lens
+K:1080:/586 # Wrapped Grip
+K:1081:/586 # Guard Grip
+K:1082:/586 # Quick Grip
+K:1083:/586 # Dooku's Grip
+K:1084:/300 # Long-Flight Cell
+K:1085:/300 # Calm Cell
+K:1086:/300 # Flow Cell
+K:1087:/300 # Grievous's Cell
+K:1088:/284 # Frost Crystal
+K:1089:/284 # Storm Crystal
+K:1090:/284 # Venom Crystal
+K:1091:/284 # Cracked Crystal
+K:1268:/284 # Kyber Crystal
 K:448:/305 # Grinding Tool
 K:786:/306 # Climbing Gear
 K:903:/307 # Lockpick
