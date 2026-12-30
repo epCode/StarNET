@@ -496,4 +496,8 @@ N:106:Build a lightsaber
 C:0:0:0
 I:105:0:m:0
 
+N:107:Change its shape (5000 cr)
+C:0:0:0
+I:109:0:h:0
+
 # END PLANETS

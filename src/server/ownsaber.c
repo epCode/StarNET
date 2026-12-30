@@ -32,8 +32,9 @@
 
 #define EGO_CODE	1024
 
-/* Credits for putting a part in, and for building in the Kyber Heart */
+/* Credits for putting a part in, for another shape, and for building in the Kyber Heart */
 #define INSTALL_PRICE	5000
+#define SHAPE_PRICE	5000
 #define HEART_PRICE	150000
 /* A second lightsaber: from which level on, and how many special parts it can have */
 #define SECOND_LEVEL	30
@@ -67,6 +68,8 @@
 #define ASK_INSTALL	6
 #define ASK_BREAK	7
 #define ASK_DESTROY	8
+#define ASK_SHAPE_OLD	9	/* which old lightsaber gives the new shape */
+#define ASK_SHAPE	10
 
 static cptr part_names[PARTS] = {"crystal", "emitter", "lens", "grip", "power cell"};
 static const byte plain_parts[PARTS] = {SV_KYBER_CRYSTAL, SV_PART_EMITTER, SV_PART_LENS, SV_PART_GRIP, SV_PART_CELL};
@@ -707,7 +710,7 @@ void forge_enter(int Ind) {
 	text(Ind, 4, TERM_WHITE, "An old forge. It is still warm, although nobody has been here for a long time.");
 	w = build_which(Ind, TRUE);
 	if (w == -1) {
-		text(Ind, 6, TERM_WHITE, "Here you can install parts in your lightsaber.");
+		text(Ind, 6, TERM_WHITE, "Here you can install parts in your lightsaber, or give it another shape.");
 		return;
 	}
 	row = text(Ind, 6, TERM_YELLOW, w ? "You can build a second lightsaber here, a short one for your other hand. You need:" : "You can build your own lightsaber here. You need:");
@@ -1031,6 +1034,127 @@ void own_saber_heart(int Ind) {
 	else install_start(Ind, i);
 }
 
+/* ---------- Another shape ---------- */
+
+/* Can this old lightsaber give it another shape than the one that it has? */
+static bool new_shape(player_type *p_ptr, int item, object_type *s_ptr) {
+	object_type *o_ptr = &p_ptr->inventory[item];
+
+	return(old_saber(o_ptr) && !(item >= INVEN_WIELD && cursed_p(o_ptr)) && shape_of(o_ptr->sval) != s_ptr->sval);
+}
+
+/* A long one doesn't fit when he holds something in the other hand. Tells him if so. */
+static bool shape_fits(int Ind, int item, int slot) {
+	player_type *p_ptr = Players[Ind];
+	int k_idx = lookup_kind(TV_AXE, shape_of(p_ptr->inventory[item].sval));
+
+	if (slot < INVEN_WIELD || !(k_info[k_idx].flags4 & TR4_MUST2H)) return(TRUE);
+	if (slot == INVEN_WIELD && (!p_ptr->inventory[INVEN_ARM].k_idx || item == INVEN_ARM)) return(TRUE);
+	page(Ind);
+	text(Ind, 5, TERM_YELLOW, "That shape needs both hands. Take off what you hold in your other hand first.");
+	return(FALSE);
+}
+
+static void shape_ask(int Ind);
+static void shape_start(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	object_type *s_ptr;
+	char o_name[ONAME_LEN];
+	int i, slot, row;
+
+	p_ptr->own_ask.what = ASK_NOTHING;
+	if (!at_forge(p_ptr)) return;
+	page(Ind);
+	if ((slot = find_own(p_ptr, 0)) == -1) {
+		text(Ind, 5, TERM_YELLOW, find_own(p_ptr, 1) == -1 ? "This is only for a lightsaber that you have built yourself." : "The one for your other hand always stays a short one.");
+		return;
+	}
+	s_ptr = &p_ptr->inventory[slot];
+	p_ptr->own_ask.saber = slot;
+	p_ptr->own_ask.num = 0;
+	for (i = 0; i < INVEN_TOTAL && p_ptr->own_ask.num < OWN_ASK_MAX; i++)
+		if (new_shape(p_ptr, i, s_ptr)) p_ptr->own_ask.list[p_ptr->own_ask.num++] = i;
+	if (!p_ptr->own_ask.num) {
+		row = text(Ind, 5, TERM_YELLOW, format("Your own lightsaber is %s. To change that, bring an old lightsaber that has the shape you want.", own_shape(s_ptr)->name));
+		text(Ind, row + 1, TERM_WHITE, "It is taken apart, and everything in yours moves into it. A legendary one doesn't work.");
+		return;
+	}
+	if (p_ptr->own_ask.num == 1) {
+		p_ptr->own_ask.item = p_ptr->own_ask.list[0];
+		shape_ask(Ind);
+		return;
+	}
+	text(Ind, 4, TERM_YELLOW, format("Yours is %s. Which old one gives it a new shape?", own_shape(s_ptr)->name));
+	for (i = 0; i < p_ptr->own_ask.num; i++) {
+		object_desc(Ind, o_name, &p_ptr->inventory[p_ptr->own_ask.list[i]], TRUE, 0);
+		Send_store_special_str(Ind, 6 + i, 2, TERM_WHITE, format("%2d) %-.42s", i + 1, o_name));
+		Send_store_special_str(Ind, 6 + i, 50, TERM_L_GREEN, saber_shapes[shape_of(p_ptr->inventory[p_ptr->own_ask.list[i]].sval) - SV_OWN_SINGLE].name);
+	}
+	p_ptr->own_ask.what = ASK_SHAPE_OLD;
+	Send_request_num(Ind, RID_SABER_NUM, "Which one? (0 for none): ", 0, 0, p_ptr->own_ask.num);
+}
+
+/* Only the kind changes: parts, color, sound and inscription stay */
+static void set_shape(object_type *o_ptr, byte sv, int lev) {
+	o_ptr->sval = sv;
+	o_ptr->k_idx = lookup_kind(TV_AXE, sv);
+	o_ptr->weight = k_info[o_ptr->k_idx].weight;
+	saber_grow(o_ptr, lev);
+}
+
+static void shape_ask(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	int item = p_ptr->own_ask.item, slot = p_ptr->own_ask.saber, row;
+	object_type *o_ptr = &p_ptr->inventory[item], *s_ptr = &p_ptr->inventory[slot], then;
+	char o_name[ONAME_LEN];
+
+	if (!shape_fits(Ind, item, slot)) return;
+	page(Ind);
+	if (p_ptr->au < SHAPE_PRICE) {
+		text(Ind, 5, TERM_YELLOW, format("That costs %d credits, and you don't have them.", SHAPE_PRICE));
+		return;
+	}
+	then = *s_ptr;
+	set_shape(&then, shape_of(o_ptr->sval), p_ptr->lev);
+	object_desc(Ind, o_name, o_ptr, FALSE, 256);
+	row = text(Ind, 4, TERM_WHITE, format("You take your %s apart, and it is gone. Your own lightsaber becomes %s.", o_name, own_shape(&then)->name));
+	if (o_ptr->name2) row = text(Ind, row, TERM_ORANGE, "Its powers are lost, too. If you want to keep them, break it down instead.");
+	row = text(Ind, row + 1, TERM_WHITE, format("Now: %dd%d (%+d,%+d).  Then: %dd%d (%+d,%+d).", s_ptr->dd, s_ptr->ds, s_ptr->to_h, s_ptr->to_d, then.dd, then.ds, then.to_h, then.to_d));
+	text(Ind, row, TERM_WHITE, "The crystal, all other parts and the color stay the same.");
+	p_ptr->own_ask.what = ASK_SHAPE;
+	Send_request_cfr(Ind, RID_SABER_YES, format("Change its shape for %d credits?", SHAPE_PRICE), 2);
+}
+
+static void shape_do(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	int item = p_ptr->own_ask.item, slot = p_ptr->own_ask.saber;
+	object_type *s_ptr = &p_ptr->inventory[slot];
+	byte sv;
+
+	if (!at_forge(p_ptr) || p_ptr->ghost || p_ptr->au < SHAPE_PRICE) return;
+	if (find_own(p_ptr, 0) != slot || !new_shape(p_ptr, item, s_ptr) || !shape_fits(Ind, item, slot)) return;
+	if (saber_in_air(Ind)) {
+		saber_in_air_msg(Ind);
+		return;
+	}
+	sv = shape_of(p_ptr->inventory[item].sval);
+	s_printf("OWNSABER: %s (%d) changed the shape from %d to %d.\n", p_ptr->name, p_ptr->lev, s_ptr->sval, sv);
+	set_shape(s_ptr, sv, p_ptr->lev);
+	p_ptr->au -= SHAPE_PRICE;
+	Send_gold(Ind, p_ptr->au, p_ptr->balance);
+	p_ptr->redraw |= PR_GOLD;
+	page(Ind);
+	text(Ind, 5, TERM_L_GREEN, format("Part after part finds its new place. Now you have %s.", own_shape(s_ptr)->name));
+#ifdef USE_SOUND_2010
+	sound(Ind, saber_sfx(s_ptr, "on"), NULL, SFX_TYPE_COMMAND, FALSE);
+#endif
+
+	/* (this moves things in the pack, so it is last) */
+	use_up(Ind, item);
+	p_ptr->update |= PU_BONUS;
+	p_ptr->window |= PW_INVEN | PW_EQUIP;
+}
+
 /* ---------- Breaking down excellent lightsabers ---------- */
 
 static int bits(u32b f) {
@@ -1159,7 +1283,7 @@ static void ask(int Ind) {
 	w = build_which(Ind, TRUE);
 	if (w == -1) {
 		row = text(Ind, 4, TERM_WHITE, "\"You have made your own? Good, good! Then you want special parts. We have special parts. One on level 10, one more on level 20, until it has five.\"");
-		row = text(Ind, row, TERM_WHITE, "\"I install them here, 5000 credits. The mechanic in Tosche Station does it too, and at an old forge you do it yourself.\"");
+		row = text(Ind, row, TERM_WHITE, "\"I install them here, 5000 credits. The mechanic in Tosche Station does it too, and at an old forge you do it yourself. There you can give it another shape, too.\"");
 		text(Ind, row, TERM_WHITE, "\"You have an excellent lightsaber that you don't need? I break it down, and its power goes into yours. Legendary ones I don't touch!\"");
 		return;
 	}
@@ -1176,6 +1300,7 @@ bool own_saber_action(int Ind, int act, int item) {
 	case BACT_SABER_BUILD: build_start(Ind); break;
 	case BACT_SABER_INSTALL: install_start(Ind, item); break;
 	case BACT_SABER_BREAK: break_start(Ind, item); break;
+	case BACT_SABER_SHAPE: shape_start(Ind); break;
 	case BACT_SABER_ASK: ask(Ind); break;
 	default: return(FALSE);
 	}
@@ -1197,6 +1322,11 @@ void own_saber_number(int Ind, int num) {
 		if (num > p_ptr->own_ask.num || !old_saber(&p_ptr->inventory[p_ptr->own_ask.list[num - 1]])) return;
 		p_ptr->own_ask.item = p_ptr->own_ask.list[num - 1];
 		build_color(Ind);
+		break;
+	case ASK_SHAPE_OLD:
+		if (num > p_ptr->own_ask.num || !new_shape(p_ptr, p_ptr->own_ask.list[num - 1], &p_ptr->inventory[p_ptr->own_ask.saber])) return;
+		p_ptr->own_ask.item = p_ptr->own_ask.list[num - 1];
+		shape_ask(Ind);
 		break;
 	case ASK_COLOR:
 		if (num <= 4) build_do(Ind, num);
@@ -1237,6 +1367,7 @@ void own_saber_confirm(int Ind, bool yes) {
 	switch (what) {
 	case ASK_BUILD: build_do(Ind, 5); break;
 	case ASK_INSTALL: install_do(Ind); break;
+	case ASK_SHAPE: shape_do(Ind); break;
 	case ASK_BREAK: break_do(Ind); break;
 	}
 }

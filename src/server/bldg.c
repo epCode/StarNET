@@ -2762,7 +2762,7 @@ bool bldg_process_command(int Ind, store_type *st_ptr, int action, int item, int
 		case BACT_RELICS: case BACT_STORIES: case BACT_FLATS: case BACT_UPGRADE: case BACT_SMITH: case BACT_ROUND: case BACT_CITY_MAP:
 			coruscant_action(Ind, bact, item, gold);
 			break;
-		case BACT_SABER_BUILD: case BACT_SABER_INSTALL: case BACT_SABER_BREAK: case BACT_SABER_ASK:
+		case BACT_SABER_BUILD: case BACT_SABER_INSTALL: case BACT_SABER_BREAK: case BACT_SABER_ASK: case BACT_SABER_SHAPE:
 			own_saber_action(Ind, bact, item);
 			break;
 		case BACT_FLY:

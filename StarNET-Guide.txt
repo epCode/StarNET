@@ -3367,6 +3367,10 @@ blade: blue, green, yellow or purple. The blade of a Sith is always red.
   * Nobody else can use it. You can't drop it, sell it or lose it, no thief
     takes it, nobody knocks it out of your hand, and you keep it when you die.
     A lieutenant can't break it and doesn't shrug it off.
+  * You can change its shape later. Bring another old lightsaber to a forge,
+    for example a double-bladed one, and choose 'Change its shape'. The old
+    one is used up, and it costs 5,000 credits. Everything else about yours
+    stays the same.
   * If you want to get rid of it, destroy it ('k'). It asks you once more.
     Then you can build a new one.
   * From level 30 on you can build a second, short one for your other hand, if

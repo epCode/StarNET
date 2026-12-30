@@ -270,6 +270,7 @@ bl(["A kyber crystal. You have to look for it, see 5.6. It uses up one of your t
 p("Then find an old forge. About one temple in three has one, and that makes about one dungeon floor in 18. You smell it when you walk in. Step on it and choose 'Build a lightsaber'. Jedi and Temple Guards pick the color of the blade: blue, green, yellow or purple. The blade of a Sith is always red.")
 bl(["Its damage and its to-hit go up with your level, all by themselves. It keeps growing after level 50. Upgrades do nothing on it.",
 "Nobody else can use it. You can't drop it, sell it or lose it, no thief takes it, nobody knocks it out of your hand, and you keep it when you die. A lieutenant can't break it and doesn't shrug it off.",
+"You can change its shape later. Bring another old lightsaber to a forge, for example a double-bladed one, and choose 'Change its shape'. The old one is used up, and it costs 5,000 credits. Everything else about yours stays the same.",
 "If you want to get rid of it, destroy it ('k'). It asks you once more. Then you can build a new one.",
 "From level 30 on you can build a second, short one for your other hand, if you have the skill Dual-wield. It costs another crystal and all the other parts."])
 G.append('  Shapes'); G.append('')
