@@ -11720,58 +11720,8 @@ void process_timers() {
 		}
 	}
 
-#ifndef ARCADE_SERVER /* no stables in that town.. */
-	/* With addition of horse stables in Bree, cycle horses */
-	if (((turn % (cfg.fps * 600)) / cfg.fps) <= 37) { // '<=' limit check not really needed, it's not like we're wasting much cpu cycles :-s
-		wpos.wx = 32;
-		wpos.wy = 32;
-		wpos.wz = 0;
-		if ((zcave = getcave(&wpos))) {
-			int k, l;
-			static int bree_i, bree_j;
-			static int bree_map[5];
-
-			/* Erase all existing horses */
-			switch ((turn % (cfg.fps * 600)) / cfg.fps) {
-			case 0: delete_monster(&wpos, 25, 118, TRUE); break;
-			case 6: delete_monster(&wpos, 25, 120, TRUE); break;
-			case 14: delete_monster(&wpos, 25, 122, TRUE); break;
-			case 16: delete_monster(&wpos, 25, 124, TRUE); break;
-			//case 21: delete_monster(&wpos, 27, 118, TRUE); break;
-			}
-
-			/* Randomly place 0-5 new ones */
-			switch ((turn % (cfg.fps * 600)) / cfg.fps) {
-			case 0:
-				for (i = 0; i < 5; i++) bree_map[i] = 0;
-				bree_i = 0;
-				bree_j = rand_int(3) + rand_int(4);
-				break;
-			case 23:
-			case 26:
-			case 31:
-			case 33:
-			case 37:
-				/* "split up for-loop" */
-				if (bree_i == bree_j) break;
-				k = rand_int(5 - bree_i);
-				k += bree_map[k];
-				summon_override_checks = SO_ALL;
-				switch (k) {
-				case 0: place_monster_one(&wpos, 25, 118, 1136 + rand_int(5), FALSE, FALSE, FALSE, 0, 0); break;
-				case 1: place_monster_one(&wpos, 25, 120, 1136 + rand_int(5), FALSE, FALSE, FALSE, 0, 0); break;
-				case 2: place_monster_one(&wpos, 25, 122, 1136 + rand_int(5), FALSE, FALSE, FALSE, 0, 0); break;
-				case 3: place_monster_one(&wpos, 25, 124, 1136 + rand_int(5), FALSE, FALSE, FALSE, 0, 0); break;
-				//case 4: place_monster_one(&wpos, 27, 118, 1136 + rand_int(5), FALSE, FALSE, FALSE, 0, 0); break;
-				}
-				for (l = k; l < 5; l++) bree_map[l]++;
-				summon_override_checks = SO_NONE;
-				bree_i++;
-				break;
-			}
-		}
-	}
-#endif
+	/* StarNET: Every ten minutes there are other eopies in the stables */
+	if (!(turn % (cfg.fps * 600))) npc_new_eopies();
 
 	if (!timer_falling_star) {
 		timer_falling_star = 2 + rand_int(60);

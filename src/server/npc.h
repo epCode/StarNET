@@ -58,7 +58,8 @@
 #define CAST_COOK	17
 #define CAST_VERMIN	18
 #define CAST_PILOT	19
-#define NUM_CAST	20
+#define CAST_EOPIE	20	/* no person: an animal in a stable */
+#define NUM_CAST	21
 
 typedef struct pg_role pg_role;
 struct pg_role { byte y, x, who; };

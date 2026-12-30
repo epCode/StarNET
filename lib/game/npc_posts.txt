@@ -80,7 +80,12 @@ A:eisley:33:188:guest
 A:eisley:34:124:police
 A:eisley:14:100:droid
 A:eisley:12:156:police
-A:eisley:45:9:worker
+A:eisley:44:7:eopie
+A:eisley:47:10:eopie
+A:eisley:45:13:eopie
+A:eisley:47:16:eopie
+A:eisley:44:19:eopie
+A:eisley:40:13:worker
 A:eisley:5:34:guest
 A:eisley:6:50:guest
 A:eisley:61:52:guest

@@ -1715,6 +1715,8 @@
 /* END PLANETS */
 
 /* BEGIN PLANET MONSTERS */
+#define RI_EOPIE_FIRST	1136	/* five colours of them live in the stables of Mos Eisley */
+#define RI_EOPIE_LAST	1140
 #define RI_PLANET_FIRST	1169
 #define RI_PLANET_OLD_LAST	1312	/* before there were friendly people */
 #define RI_PLANET_LAST	1473	/* RI_LAST_CORUSCANT */

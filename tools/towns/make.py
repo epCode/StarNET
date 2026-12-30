@@ -27,13 +27,14 @@ SCRAP, HULL, TREADS, PODRACER, OLDHULL, SEATS = 316, 317, 318, 319, 320, 322
 MACHINE, CRATE, LAMP, FIRE, STATUE, BARRICADE, GLOW, GLASS = 286, 287, 145, 144, 291, 310, 149, 188
 FENCE_H, FENCE_V, POST, BARS_H, BARS_V, BARS_O = 111, 112, 115, 116, 117, 120
 INN, SICKDOOR, SICKBAY, PROTECTED = 134, 231, 232, 210
+PEN = -DIRT # dirt behind bars: nobody can walk or teleport there
 WALKABLE = {STAIRS, SHOP, DOOR, SAND, DIRT, ROCKY, PAVED, GOURDS, TRACK, GRATE, SEATS, LAMP, FIRE, INN, SICKBAY, PROTECTED, 5, None}
 LETTER = {SAND: '-', DIRT: ',', ROCKY: 'r', PAVED: 'O', GOURDS: '%', TRACK: '.', GRATE: 'g', WALL: '#', WHITE: 'w', STEEL: 'H',
 	ROOF: 'X', DOME: 'U', DOMETOP: 'S', VENT: 'Y', CHIMNEY: 'c', CLIFF: '^', STONE: 'T', VAPORATOR: 't', TANK: 'W', BARREL: 'V',
 	SPEEDER: 'Q', STALL: '=', AWNING: 'A', BED: '_', BENCH: 'n', TABLE: 'I', SCRAP: ';', HULL: 'C', TREADS: 'Z', PODRACER: 'R',
 	OLDHULL: 'K', SEATS: '"', MACHINE: 'M', CRATE: 'o', LAMP: '~', FIRE: 'F', STATUE: 'J', BARRICADE: 'x', GLOW: '*', GLASS: 'G',
 	FENCE_H: '}', FENCE_V: '|', POST: 'i', BARS_H: '[', BARS_V: ']', BARS_O: '(', INN: 'q', SICKDOOR: '+', SICKBAY: 'P', PROTECTED: 'p',
-	DOOR: 'D', 5: "'"}
+	DOOR: 'D', 5: "'", PEN: 's'}
 
 
 class Town:
@@ -212,8 +213,12 @@ class Town:
 				if f in (SHOP, STAIRS) and (y, x) not in seen: sys.exit('%s: nobody can reach %d,%d (%s)' % (name, y, x, self.m[y][x]))
 				if f == SICKDOOR and not any((y + a, x + b) in seen for a in (-1, 0, 1) for b in (-1, 0, 1)): sys.exit('%s: the sickbay has no way out' % name)
 				if f in WALKABLE and f not in (INN, SICKBAY, SHOP) and (y, x) not in seen: closed.append((y, x))
+		for y, x in seen:
+			if any(self.at(y + a, x + b) == PEN for a in (-1, 0, 1) for b in (-1, 0, 1)): sys.exit('%s: the animals can get out at %d,%d' % (name, y, x))
+		for y, x, job in self.posts:
+			if (job == 'eopie') != (self.at(y, x) == PEN): sys.exit('%s: %s at %d,%d is on the wrong side of the bars' % (name, job, y, x))
 		if len(closed) > 8: print('%s: %d squares are closed in, like %d,%d' % ((name, len(closed)) + closed[0]))
-		self.posts = [p for p in self.posts if (p[0], p[1]) in seen]
+		self.posts = [p for p in self.posts if (p[0], p[1]) in seen or p[2] == 'eopie']
 
 	def write(self, file, name, stores, stairs, title):
 		self.check(name, stores)
@@ -231,6 +236,7 @@ class Town:
 			if f == SHOP and s < 9 or f == STAIRS: return ch
 			if f == SHOP: legend.append('F:%s:74:3:0:0:0:0:0:0:%d' % (ch, s))
 			elif f == INN: legend.append('F:q:134:4194323')
+			elif f == PEN: legend.append('F:%s:%d:7' % (ch, DIRT))
 			else: legend.append('F:%s:%d:3' % (ch, f))
 			return ch
 		for y in range(H): rows.append('D:' + ''.join('&' if y in (0, H - 1) or x in (0, W - 1) else char(self.m[y][x]) for x in range(W)))
@@ -419,10 +425,11 @@ def eisley():
 	for x in (164, 171, 178, 185): t.stall(35 if x < 170 else 31, x)
 	for x in (166, 180, 188): t.post(33, x, 'guest')
 	t.post(34, 124, 'police'); t.post(14, 100, 'droid'); t.post(12, 156, 'police')
-	# stables
-	t.frame(42, 4, 50, 22, BARS_H, BARS_V, BARS_O); t.rect(43, 5, 49, 21, DIRT); t.rect(42, 12, 42, 14, DIRT)
+	# stables: the gate stays closed, because nobody can push an eopie aside. The stableman is in front of it
+	t.frame(42, 4, 50, 22, BARS_H, BARS_V, BARS_O); t.rect(43, 5, 49, 21, PEN); t.put(42, 11, BARS_O); t.put(42, 15, BARS_O)
 	for x in (6, 9, 18): t.put(49, x, BARREL)
-	t.post(45, 9, 'worker')
+	for y, x in ((44, 7), (47, 10), (45, 13), (47, 16), (44, 19)): t.post(y, x, 'eopie')
+	t.post(40, 13, 'worker')
 	for y, x in ((5, 34), (6, 50), (60, 36), (61, 52), (5, 98), (59, 190), (5, 191)): t.hut(y, x, 2.6, 's' if y < 33 else 'n')
 	for y in range(18, 50, 6): t.put(y, 194, VAPORATOR)
 	t.rocks(28, 9, 1.6)

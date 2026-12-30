@@ -91,7 +91,7 @@ static const byte place_bad[NPC_PLACES] = {
 static cptr role_names[6] = {"none", "enemy", "citizen", "vendor", "fighter", "police"};
 static cptr cast_names[NUM_CAST] = {
 	"none", "vendor", "musician", "dancer", "police", "gang", "boss", "guest", "worker", "medic", "patient",
-	"scholar", "rich", "prisoner", "racer", "fighter", "droid", "cook", "vermin", "pilot"
+	"scholar", "rich", "prisoner", "racer", "fighter", "droid", "cook", "vermin", "pilot", "eopie"
 };
 /* The dungeons of Coruscant, for enemies who live there, too */
 static struct { cptr name; int type; } dungeon_names[] = {
@@ -469,7 +469,7 @@ bool npc_cast(struct worldpos *wpos, int y, int x, int job) {
 	int place = npc_place(wpos);
 	npc_kind *n_ptr;
 
-	if (place < 0) return(FALSE);
+	if (place < 0 || job == CAST_EOPIE) return(FALSE);
 	npc_census(wpos);
 	switch (job) {
 	case CAST_RICH: case CAST_SCHOLAR: case CAST_PILOT: case CAST_WORKER: case CAST_GUEST:
@@ -522,11 +522,51 @@ static bool npc_free_spot(struct worldpos *wpos, bool far, int *yp, int *xp) {
 	return(FALSE);
 }
 
+/* The stables: up to five eopies, each on its own post in npc_posts.txt. Nobody can kill
+ * one or push it aside, so whichever stands anywhere else in this town has to go. */
+static void npc_stables(struct worldpos *wpos) {
+	cave_type **zcave = getcave(wpos);
+	int i, place = npc_place(wpos);
+	u32b old = summon_override_checks;
+
+	if (!zcave || place < 0) return;
+	for (i = m_max - 1; i >= 1; i--) {
+		monster_type *m_ptr = &m_list[i];
+
+		if (m_ptr->r_idx < RI_EOPIE_FIRST || m_ptr->r_idx > RI_EOPIE_LAST || !inarea(&m_ptr->wpos, wpos)) continue;
+		if (m_ptr->owner || m_ptr->pet || m_ptr->questor || m_ptr->special) continue;
+		delete_monster_idx(i, TRUE);
+	}
+	summon_override_checks = SO_ALL;
+	for (i = 0; i < num_posts; i++) {
+		if (posts[i].place != place || posts[i].job != CAST_EOPIE || !magik(80)) continue;
+		if (!cave_empty_bold(zcave, posts[i].y, posts[i].x)) continue;
+		place_monster_one(wpos, posts[i].y, posts[i].x, RI_EOPIE_FIRST + rand_int(RI_EOPIE_LAST - RI_EOPIE_FIRST + 1), FALSE, FALSE, FALSE, 0, 0);
+	}
+	summon_override_checks = old;
+}
+
+/* From time to time some are sold and others come, but not while somebody is looking */
+void npc_new_eopies(void) {
+	struct worldpos wpos;
+	int i, k;
+
+	wpos.wz = 0;
+	for (i = 0; i < numtowns; i++) {
+		wpos.wx = town[i].x; wpos.wy = town[i].y;
+		if (!getcave(&wpos)) continue;
+		for (k = 0; k < num_posts; k++)
+			if (posts[k].job == CAST_EOPIE && posts[k].place == npc_place(&wpos) && npc_watched(&wpos, posts[k].y, posts[k].x)) break;
+		if (k == num_posts) npc_stables(&wpos);
+	}
+}
+
 /* The towns of Tatooine: so many people in the streets */
 void npc_populate(struct worldpos *wpos) {
 	static const byte crowd[6] = {16, 11, 30, 18, 30, 0};
 	int place = npc_place(wpos), n, y, x;
 
+	if (place >= NPC_AT_ANCHORHEAD && place != NPC_AT_DESERT) npc_stables(wpos);
 	if (place < NPC_AT_ANCHORHEAD || npc_count(wpos, TRUE) > (place == NPC_AT_DESERT ? 0 : 8)) return;
 	/* First those who have something to do. If nobody can do it, or somebody stands there, then not. */
 	for (n = 0; n < num_posts; n++) if (posts[n].place == place) npc_cast(wpos, posts[n].y, posts[n].x, posts[n].job);

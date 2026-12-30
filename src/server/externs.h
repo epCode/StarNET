@@ -3125,6 +3125,7 @@ extern int npc_place(struct worldpos *wpos);
 extern bool npc_cast(struct worldpos *wpos, int y, int x, int job);
 extern bool npc_add(struct worldpos *wpos, int y, int x);
 extern void npc_populate(struct worldpos *wpos);
+extern void npc_new_eopies(void);
 extern bool npc_respawn(struct worldpos *wpos);
 extern bool npc_wanted(int Ind);
 extern bool npc_friend(int Ind, int m_idx);
