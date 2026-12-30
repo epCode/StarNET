@@ -7638,7 +7638,12 @@ static void moved_player(int Ind, player_type *p_ptr, cave_type **zcave, int ox,
 
 	/* Trigger traps */
 	if (!p_ptr->ghost && !(p_ptr->prace == RACE_VAMPIRE && p_ptr->body_monster == RI_VAMPIRIC_MIST)) {
-		if ((cs_ptr = GetCS(c_ptr, CS_TRAPS))) {
+		if ((cs_ptr = GetCS(c_ptr, CS_TRAPS)) && temple_home(Ind)) {
+			/* StarNET: It is not meant for him */
+			disturb(Ind, 0, 0);
+			if (!cs_ptr->sc.trap.found) trap_found(&p_ptr->wpos, y, x);
+			msg_print(Ind, "Your own people have set this trap. You know how to step around it.");
+		} else if (cs_ptr) {
 #ifndef ARCADE_SERVER
 			bool hit = TRUE;
 #endif

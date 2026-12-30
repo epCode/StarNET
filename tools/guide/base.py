@@ -188,7 +188,9 @@ bl(["Press 'm' and choose 'Use the Force'. Press the letter of a technique to us
 sub('5.4','Where to find holocrons')
 bl(["The Holocron Dealer (9) sells simple ones, up to base level 10. What he has changes all the time.",
 "Dungeons: they lie around or are dropped like other loot, but rarely.",
-"Temples: long ago the Jedi and the Sith built temples in many places. About every fifth dungeon floor from level 5 on has one. Some are small, some have many rooms. Statues stand in them, somebody or something guards them, and holocrons float above the altars. Step on an altar to see what its holocron holds.",
+"Temples: long ago the Jedi and the Sith built temples in many places. About every fifth dungeon floor from level 5 on has one. Some are small, some have many rooms. Statues stand in them, guards still live there, and holocrons float above the altars. Step on an altar to see what its holocron holds.",
+"In a temple of their own side, nobody attacks you: Jedi and Temple Guards are safe among the Jedi, and Sith among the Sith. They step aside when you walk into them, and you know their traps. Everybody else has to fight, also a Jedi in a temple of the Sith. Outside of a temple they are enemies as always, and other enemies can follow you in.",
+"If you attack one of your own people there ('+' and a direction), all of them turn against you, for as long as this floor exists. A fight for a lightsaber form is something else: then only the one who steps out of the dark fights you, see 5.7.",
 "Stasis chambers: tiny sealed rooms with one holocron and no guards. There is a way in, but you have to find it.",
 "What you learn from an altar is free, and it is always something that you can use and don't know yet. The deeper the floor, the higher the technique. But a holocron teaches only one person. Then it falls to dust. In a party, decide who gets it.",
 "Most of the techniques in the list below are only found in dungeons and temples. No shop has them.",

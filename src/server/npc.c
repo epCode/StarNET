@@ -685,7 +685,7 @@ bool npc_friend(int Ind, int m_idx) {
 }
 
 bool npc_peace(int Ind, int m_idx) {
-	return(gang_peace(Players[Ind], m_list[m_idx].r_idx) || npc_friend(Ind, m_idx));
+	return(gang_peace(Players[Ind], m_list[m_idx].r_idx) || npc_friend(Ind, m_idx) || temple_peace(Ind, m_idx));
 }
 
 /* Friends and your own gang duck when you shoot, unless you really aim at them */
@@ -750,6 +750,8 @@ void npc_hurt(int Ind, int m_idx, bool dead) {
 	bool coruscant = world_at(&p_ptr->wpos) == WORLD_CORUSCANT, first;
 	int w = world_at(&p_ptr->wpos);
 	char m_name[MNAME_LEN];
+
+	temple_betray(Ind, m_idx);
 
 	/* Enemies remember who shot at them, see npc_damage() */
 	if (npc_role(m_ptr->r_idx) <= NPC_ENEMY || m_ptr->wpos.wz) {
@@ -1366,12 +1368,12 @@ bool npc_bump(int Ind, int m_idx) {
 	monster_type *m_ptr = &m_list[m_idx];
 	npc_kind *n_ptr = npc_get(m_ptr->r_idx);
 	cave_type **zcave;
-	bool again, gang = gang_peace(p_ptr, m_ptr->r_idx);
+	bool again, gang = gang_peace(p_ptr, m_ptr->r_idx) || temple_peace(Ind, m_idx);
 	int oy, ox;
 
 	if (!gang && (!n_ptr || !npc_friend(Ind, m_idx))) return(FALSE);
 
-	/* The people of your own gang do not talk, they step aside */
+	/* The people of your own gang do not talk, they step aside. So do your own people in a temple. */
 	again = gang || (m_ptr->npc_talker == p_ptr->id && turn - m_ptr->npc_talk < cfg.fps * NPC_WALK_AGAIN && turn >= m_ptr->npc_talk);
 
 	/* Squeeze past, right away if in a hurry */
@@ -1412,7 +1414,7 @@ bool npc_bump(int Ind, int m_idx) {
 cptr npc_mood(int Ind, int m_idx) {
 	int role = npc_role(m_list[m_idx].r_idx);
 
-	if (gang_peace(Players[Ind], m_list[m_idx].r_idx)) return("friendly");
+	if (gang_peace(Players[Ind], m_list[m_idx].r_idx) || temple_peace(Ind, m_idx)) return("friendly");
 	if (role <= NPC_ENEMY || m_list[m_idx].wpos.wz) return(NULL);
 	if (!npc_friend(Ind, m_idx)) return(NULL);
 	if (m_list[m_idx].npc_fear) return("frightened");

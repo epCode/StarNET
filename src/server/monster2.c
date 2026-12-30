@@ -4433,6 +4433,9 @@ bool alloc_monster(struct worldpos *wpos, int dis, int slp) {
 		/* Require "naked" floor grid */
 		if (!cave_naked_bold(zcave, y, x)) continue;
 
+		/* StarNET: Nobody else lives in a temple */
+		if (temple_at(wpos, y, x)) continue;
+
 		/* Accept far away grids */
 		for (i = 1; i <= NumPlayers; i++) {
 			p_ptr = Players[i];

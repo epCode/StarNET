@@ -3006,6 +3006,10 @@ extern void process_saber(int Ind);
 /* temples.c */
 extern void temple_place(struct worldpos *wpos, int rows, int cols);
 extern void temple_enter(int Ind);
+extern int temple_at(struct worldpos *wpos, int y, int x);
+extern bool temple_home(int Ind);
+extern bool temple_peace(int Ind, int m_idx);
+extern void temple_betray(int Ind, int m_idx);
 
 /* ownsaber.c */
 extern bool own_saber(object_type *o_ptr);

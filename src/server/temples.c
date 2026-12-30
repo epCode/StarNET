@@ -45,7 +45,7 @@
 
 /* The left half of each. The last column is the middle, the right half is its mirror image.
  *  % wall  # inner wall  X wall that nothing breaks  . floor  + door  s secret door  ^ trap  S statue
- *  G one of its guards  C a guard, or the champion of the temple  g somebody else  T an Imperial soldier  * a thing
+ *  G or g one of its guards  C a guard, or the champion of the temple  g elsewhere: anybody  T an Imperial soldier  * a thing
  *  H an altar  F something about a lightsaber form  = rubble  Y a kyber crystal in the rock  Z a kyber crystal in a case */
 typedef struct temple_map {
 	byte kind;
@@ -278,8 +278,13 @@ static const temple_map maps[] = {
 #define MAPS	((int)(sizeof(maps) / sizeof(maps[0])))
 
 /* Who guards them? From weak to strong */
-static const int jedi_guards[] = { 1104, 417, 456, 511, 699, 605, 661, 0 };
-static const int sith_guards[] = { 1105, 497, 597, 647, 652, 731, 0 };
+static const int jedi_guards[] = { 1104, 417, 456, 511, 699, 605, 661, 1563, 1259, 0 };
+static const int sith_guards[] = { 1105, 497, 597, 647, 652, 731, 1221, 1219, 0 };
+/* Other Sith who have a name. (The Jedi of this time don't.) */
+static const int sith_named[] = { 818, 819, 831, 1097, 1275, 1286, 1290, 0 };
+/* If all of them are much too weak for this floor: how many levels are they below it, and how much faster at most? */
+#define GUARD_BELOW	15
+#define GUARD_FASTER	15
 
 /* What can lie in this dungeon? 0 = nothing, 1 = Jedi, 2 = Sith, 3 = both */
 static int temples_in(int type) {
@@ -297,24 +302,28 @@ static int temples_in(int type) {
 /* One of the guards, if there is one for this depth */
 static void place_guard(struct worldpos *wpos, int y, int x, bool sith) {
 	const int *g = sith ? sith_guards : jedi_guards;
-	int lev = getlevel(wpos), i, n = 0, pick = 0, old = monster_level;
+	int lev = getlevel(wpos), i, pick = 0;
+	monster_type *m_ptr;
+	cave_type **zcave = getcave(wpos);
 
 	for (i = 0; g[i]; i++) {
 		if (r_info[g[i]].level > lev + 8) break;
 		/* mostly the strongest */
-		n++;
 		if (!pick || rand_int(3)) pick = g[i];
 	}
-	/* Deep down they need help */
-	if (!n || (lev > r_info[pick].level + 25 && magik(60))) {
-		monster_level = lev + 8;
-		place_monster(wpos, y, x, TRUE, FALSE);
-		monster_level = old;
-		return;
-	}
+	if (!pick) pick = g[0];
 	summon_override_checks = SO_ALL & ~SO_SURFACE;
 	(void)place_monster_one(wpos, y, x, pick, 0, 0, TRUE, 0, 0);
 	summon_override_checks = SO_NONE;
+
+	/* Deep down only the best are left */
+	if (zcave[y][x].m_idx <= 0 || lev <= r_info[pick].level + 25) return;
+	m_ptr = &m_list[zcave[y][x].m_idx];
+	if (m_ptr->r_idx != pick || m_ptr->level >= lev - GUARD_BELOW) return;
+	m_ptr->exp = MONSTER_EXP(lev - GUARD_BELOW);
+	monster_check_experience(zcave[y][x].m_idx, TRUE);
+	m_ptr->mspeed = MIN(m_ptr->mspeed, r_info[pick].speed + GUARD_FASTER);
+	m_ptr->speed = MIN(m_ptr->speed, m_ptr->mspeed);
 }
 
 /* Who guards the Emperor's things? */
@@ -444,6 +453,11 @@ static bool temple_build(struct worldpos *wpos, const temple_map *m, int by, int
 			/* Fall through */
 		case 'G': place_guard(wpos, y0 + y, x0 + x, sith); break;
 		case 'g': case 'T':
+			/* In a temple there are only its own people */
+			if (temple) {
+				place_guard(wpos, y0 + y, x0 + x, sith);
+				break;
+			}
 			monster_level = lev + (c == 'T' ? 10 : 5);
 			place_monster(wpos, y0 + y, x0 + x, c != 'T', c != 'T');
 			monster_level = lev;
@@ -517,6 +531,88 @@ void temple_place(struct worldpos *wpos, int rows, int cols) {
 	/* Only where there is real rock around */
 	if (kind == 3 && lev >= CAVE_LEVEL && !rand_int(CAVE_RATE)) (void)place_somewhere(wpos, PLACE_CAVE, rows, cols);
 	if (d_ptr->type == 2 && lev >= VAULT_LEVEL && !rand_int(VAULT_RATE)) (void)place_somewhere(wpos, PLACE_VAULT, rows, cols);
+}
+
+
+/* ------------------------------ Among your own ------------------------------ */
+
+/* Jedi and Jedi Temple Guards are safe in a temple of the Jedi, and Sith in one of the Sith: nobody of their own side
+ * attacks them there, and they know the traps. Outside of a temple all of them are enemies as usual.
+ * A fight for a lightsaber form is something else. And whoever attacks his own people has all of them against him,
+ * as long as this floor exists. */
+
+/* Is there a temple? 0 = no, 1 = of the Jedi, 2 = of the Sith */
+int temple_at(struct worldpos *wpos, int y, int x) {
+	struct dun_level *l_ptr;
+	cave_type **zcave;
+
+	if (!wpos->wz || !(l_ptr = getfloor(wpos)) || !(l_ptr->temple & 3) || !(zcave = getcave(wpos))) return(0);
+	if (x < l_ptr->temple_x1 || x > l_ptr->temple_x2 || y < l_ptr->temple_y1 || y > l_ptr->temple_y2) return(0);
+	if (!(zcave[y][x].info & CAVE_ICKY)) return(0);
+	return((l_ptr->temple & 1) ? 1 : 2);
+}
+
+static int side_of_player(player_type *p_ptr) {
+	switch (p_ptr->pclass) {
+	case CLASS_JEDI: case CLASS_TEMPLE_GUARD: return(1);
+	case CLASS_SITH: return(2);
+	}
+	return(0);
+}
+
+static int side_of_monster(int r_idx) {
+	int i;
+
+	if (r_idx >= RI_CHAMPION_FIRST && r_idx < RI_CHAMPION_FIRST + TEMPLE_CHAMPIONS * 2) return(r_idx < RI_CHAMPION_FIRST + TEMPLE_CHAMPIONS ? 1 : 2);
+	for (i = 0; jedi_guards[i]; i++) if (jedi_guards[i] == r_idx) return(1);
+	for (i = 0; sith_guards[i]; i++) if (sith_guards[i] == r_idx) return(2);
+	for (i = 0; sith_named[i]; i++) if (sith_named[i] == r_idx) return(2);
+	return(0);
+}
+
+/* Is he in a temple of his own side, and welcome there? */
+bool temple_home(int Ind) {
+	player_type *p_ptr = Players[Ind];
+	int side = side_of_player(p_ptr);
+
+	return(side && temple_at(&p_ptr->wpos, p_ptr->py, p_ptr->px) == side && p_ptr->temple_foe != getfloor(&p_ptr->wpos)->id);
+}
+
+/* Does this one leave him alone, because one of them stands in the temple that belongs to both?
+   (called often, so what is quick to find out comes first) */
+bool temple_peace(int Ind, int m_idx) {
+	player_type *p_ptr = Players[Ind];
+	monster_type *m_ptr = &m_list[m_idx];
+	struct dun_level *l_ptr;
+	int side;
+
+	if (!m_ptr->wpos.wz || !(side = side_of_player(p_ptr)) || !inarea(&m_ptr->wpos, &p_ptr->wpos)) return(FALSE);
+	if (!(l_ptr = getfloor(&m_ptr->wpos)) || (l_ptr->temple & 3) != side) return(FALSE);
+	if (p_ptr->temple_foe == l_ptr->id || m_ptr->npc_angry == p_ptr->id) return(FALSE);
+	if (m_ptr->special || m_ptr->questor || m_ptr->pet || m_ptr->owner) return(FALSE);
+
+	/* He fights only against the one who asked for it */
+	if (m_ptr->fs_duel ? m_ptr->fs_duel == p_ptr->id : side_of_monster(m_ptr->r_idx) != side) return(FALSE);
+	return(temple_at(&m_ptr->wpos, m_ptr->fy, m_ptr->fx) || temple_at(&p_ptr->wpos, p_ptr->py, p_ptr->px));
+}
+
+/* He attacks one of them */
+void temple_betray(int Ind, int m_idx) {
+	player_type *p_ptr = Players[Ind];
+	monster_type *m_ptr;
+	int i, side = side_of_player(p_ptr);
+
+	if (!temple_peace(Ind, m_idx)) return;
+	p_ptr->temple_foe = getfloor(&p_ptr->wpos)->id;
+	for (i = 1; i < m_max; i++) {
+		m_ptr = &m_list[i];
+		if (!m_ptr->r_idx || !inarea(&m_ptr->wpos, &p_ptr->wpos)) continue;
+		if (!m_ptr->fs_duel && side_of_monster(m_ptr->r_idx) != side) continue;
+		m_ptr->npc_angry = p_ptr->id;
+		m_ptr->csleep = 0;
+	}
+	msg_print(Ind, "\377rYou have attacked your own people. Now everybody in this temple is your enemy.");
+	s_printf("TEMPLES: %s has attacked his own people.\n", p_ptr->name);
 }
 
 
@@ -655,6 +751,7 @@ void temple_enter(int Ind) {
 	if (f == FEAT_TILE && (l_ptr->temple & 1)) msg_print(Ind, "\377BStatues with hoods and sabers. This was a temple of the Jedi.");
 	else if (f == FEAT_VOLCANIC && (l_ptr->temple & 2)) msg_print(Ind, "\377RBlack stone, and red runes on the walls. This was a temple of the Sith.");
 	else return;
+	if (temple_home(Ind)) msg_print(Ind, "\377GYou are among your own people here. They will not attack you.");
 	if (l_ptr->temple & 4) msg_print(Ind, "\377oThere is a smell of hot metal. An old forge must be somewhere in here.");
 	p_ptr->temple_seen = l_ptr->id;
 }

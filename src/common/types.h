@@ -4095,6 +4095,7 @@ struct player_type {
 	s16b kyber_strokes, kyber_y, kyber_x;	/* cutting a crystal out of the rock */
 	u32b kyber_floor;
 	u32b temple_seen;		/* the floor on which you have noticed the temple */
+	u32b temple_foe;		/* the floor on which you have attacked your own people in their temple */
 	s32b force_toss_id;		/* who gets the thing that you toss with the Force */
 	s16b shots10;			/* What you really get with your blaster: num_fire x its rate of fire. In tenths. */
 	s16b num_spell;			/* Number of spells */

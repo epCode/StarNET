@@ -981,7 +981,7 @@ static void health_redraw(int Ind) {
 			attr = TERM_L_UMBER;
 
 		/* StarNET: Friendly people */
-		else if (npc_friend(Ind, p_ptr->health_who)) attr = TERM_L_BLUE;
+		else if (npc_friend(Ind, p_ptr->health_who) || temple_peace(Ind, p_ptr->health_who)) attr = TERM_L_BLUE;
 
 		/* Convert percent into "health" */
 		len = (pct < 10) ? 1 : (pct < 90) ? (pct / 10 + 1) : 10;

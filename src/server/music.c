@@ -252,21 +252,10 @@ void music_fight_won(int Ind, int m_idx) {
 	}
 }
 
-/* Which temple are you in? 0 = none, 1 = Jedi, 2 = Sith */
-static int in_temple(player_type *p_ptr) {
-	struct dun_level *l_ptr;
-	cave_type **zcave;
-
-	if (!p_ptr->wpos.wz || !(l_ptr = getfloor(&p_ptr->wpos)) || !l_ptr->temple || !(zcave = getcave(&p_ptr->wpos))) return(0);
-	if (p_ptr->px < l_ptr->temple_x1 || p_ptr->px > l_ptr->temple_x2 || p_ptr->py < l_ptr->temple_y1 || p_ptr->py > l_ptr->temple_y2) return(0);
-	if (!(zcave[p_ptr->py][p_ptr->px].info & CAVE_ICKY)) return(0);
-	return((l_ptr->temple & 1) ? 1 : 2);
-}
-
 bool music_temple(int Ind) {
 	player_type *p_ptr = Players[Ind];
 
-	if (!(p_ptr->music_temple = in_temple(p_ptr))) return(FALSE);
+	if (!(p_ptr->music_temple = temple_at(&p_ptr->wpos, p_ptr->py, p_ptr->px))) return(FALSE);
 	Send_music(Ind, MUS_TEMPLE + p_ptr->music_temple, -1, -1);
 	return(TRUE);
 }
@@ -282,7 +271,7 @@ void music_turn(int Ind) {
 		if (p_ptr->music_monster >= 0) p_ptr->music_monster = -1;
 		change = TRUE;
 	}
-	if (in_temple(p_ptr) != p_ptr->music_temple) {
+	if (temple_at(&p_ptr->wpos, p_ptr->py, p_ptr->px) != p_ptr->music_temple) {
 		p_ptr->music_temple = 0;
 		change = TRUE;
 	}

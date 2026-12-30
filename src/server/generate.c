@@ -8463,6 +8463,9 @@ static void cave_gen(struct worldpos *wpos, player_type *p_ptr) {
 	int dtype = 0;
 	u32b dflags1 = 0x0, dflags2 = 0x0, dflags3 = 0x0;
 
+	/* StarNET: the temple that was on this floor before is gone (or that of a first try that wasn't good enough) */
+	if (getfloor(wpos)) getfloor(wpos)->temple = 0;
+
 	/* Death Fate: Notify DMs just in case..*/
 	if (d_ptr && d_ptr->type == DI_DEATH_FATE && p_ptr) {
 		for (i = 1; i <= NumPlayers; i++) {

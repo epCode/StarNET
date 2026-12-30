@@ -3517,6 +3517,8 @@ bool make_attack_melee(int Ind, int m_idx) {
 	int hp = p_ptr->chp;
 	bool ok;
 
+	/* He fights against somebody else, and this one is only in his way */
+	if (npc_peace(Ind, m_idx)) return(FALSE);
 	if (powers_melee_stopped(Ind, m_idx)) return(TRUE);
 	ok = make_attack_melee_aux(Ind, m_idx);
 	if (Ind <= NumPlayers && Players[Ind] == p_ptr && !p_ptr->death) powers_melee_done(Ind, m_idx, hp - p_ptr->chp);
