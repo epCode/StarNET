@@ -2578,7 +2578,7 @@ struct dun_level {
 	/* for IDDC_REFUGES */
 	byte refuge_x, refuge_y;
 
-	byte temple;		/* StarNET: 1 = there is a Jedi temple on this floor, 2 = a Sith temple */
+	byte temple;		/* StarNET: 1 = there is a Jedi temple on this floor, 2 = a Sith temple, 4 = there is a forge in it */
 	s16b temple_x1, temple_y1, temple_x2, temple_y2;	/* and where */
 
 	/* for obtaining statistical IDDC information: */
@@ -4056,6 +4056,10 @@ struct player_type {
 	byte force_ready;		/* the side benefits have been worked out once */
 	s16b force_ask;			/* the technique you were just asked about */
 	int altar_ask;			/* the thing in a temple that you were just asked about, o_idx */
+	struct {			/* what you were just asked about lightsabers that you build, see ownsaber.c */
+		byte what, num, kind;
+		s16b item, saber, list[OWN_ASK_MAX];
+	} own_ask;
 	s16b passive_pow;		/* how much of the passive powers is left in this armor, in percent */
 
 	/* StarNET: lightsaber forms, see forms.c */

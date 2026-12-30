@@ -3921,7 +3921,7 @@ bool create_artifact_aux(int Ind, int item) {
 		s_printf("ART_CREATION failed: %s (2): %s\n", p_ptr->name, o_name);
 		return(FALSE);
 	}
-	if (o_ptr->name2 || o_ptr->name2b) {
+	if (o_ptr->name2 || o_ptr->name2b || own_saber(o_ptr)) {
 		msg_print(Ind, "\376\377yThe creation fails due to the strong technology of the target object!");
 		s_printf("ART_CREATION failed: %s (3): %s\n", p_ptr->name, o_name);
 		return(FALSE);

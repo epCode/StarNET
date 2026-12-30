@@ -2983,8 +2983,10 @@ int calc_blows_obj(int Ind, object_type *o_ptr) {
 		num_blow += get_skill_scale(p_ptr, num, 2);
 
 
+	/* StarNET: his own lightsaber */
+	if (own_saber(o_ptr)) num_blow += own_saber_blows(o_ptr);
 	/* Extra Attacks from item */
-	if (f1 & TR1_BLOWS) {
+	else if (f1 & TR1_BLOWS) {
 		if (o_ptr->name1) num_blow += o_ptr->pval;
 		else {
 			if (k_info[o_ptr->k_idx].flags1 & TR1_BLOWS) num_blow += o_ptr->bpval;
@@ -3042,6 +3044,7 @@ int calc_crit_obj(object_type *o_ptr) {
 	int xcrit = 0;
 	u32b f1, f2, f3, f4, f5, f6, esp;
 
+	if (own_saber(o_ptr)) return(own_saber_crit(o_ptr));
 	object_flags(o_ptr, &f1, &f2, &f3, &f4, &f5, &f6, &esp);
 	if (f5 & TR5_CRIT) {
 		if (o_ptr->name1) xcrit += o_ptr->pval;
@@ -4069,6 +4072,9 @@ void calc_boni(int Ind) {
 		//csheet_boni[14].cb[9] |= (CB10_EEVIL | CB10_EDGRI | CB10_EGOOD | CB10_ENONL | CB10_EUNIQ);
 	}
 
+	/* StarNET: a lightsaber that he built grows with him */
+	own_saber_update(Ind);
+
 	/* Hack -- recalculate inventory weight and count */
 	p_ptr->total_weight = 0;
 	p_ptr->inven_cnt = 0;
@@ -4473,6 +4479,25 @@ void calc_boni(int Ind) {
 			a_ptr =	randart_make(o_ptr);
 			f1 &= ~(k_ptr->flags1 & TR1_PVAL_MASK & ~a_ptr->flags1);
 			f5 &= ~(k_ptr->flags5 & TR5_PVAL_MASK & ~a_ptr->flags5);
+		}
+
+		/* StarNET: each part of his own lightsaber has a number of its own */
+		if (own_saber(o_ptr)) {
+			boni_col *cs = &csheet_boni[i - INVEN_WIELD];
+
+			if ((j = own_saber_bonus(o_ptr, TR1_STR))) { p_ptr->stat_add[A_STR] += j; cs->pstr += j; }
+			if ((j = own_saber_bonus(o_ptr, TR1_INT))) { p_ptr->stat_add[A_INT] += j; cs->pint += j; }
+			if ((j = own_saber_bonus(o_ptr, TR1_WIS))) { p_ptr->stat_add[A_WIS] += j; cs->pwis += j; }
+			if ((j = own_saber_bonus(o_ptr, TR1_DEX))) { p_ptr->stat_add[A_DEX] += j; cs->pdex += j; }
+			if ((j = own_saber_bonus(o_ptr, TR1_CON))) { p_ptr->stat_add[A_CON] += j; cs->pcon += j; }
+			if ((j = own_saber_bonus(o_ptr, TR1_CHR))) { p_ptr->stat_add[A_CHR] += j; cs->pchr += j; }
+			if ((j = own_saber_bonus(o_ptr, TR1_MANA))) { p_ptr->to_m += j * 10; cs->mxmp += j; }
+			if ((j = own_saber_bonus(o_ptr, TR1_LIFE))) { p_ptr->to_l += j; cs->mxhp += j; }
+			if ((j = own_saber_bonus(o_ptr, TR1_STEALTH))) { p_ptr->skill_stl += j; cs->slth += j; }
+			if ((j = own_saber_bonus(o_ptr, TR1_SPEED))) { p_ptr->pspeed += j; cs->spd += j; }
+			cs->blow += own_saber_blows(o_ptr);
+			cs->crit += own_saber_crit(o_ptr);
+			pval = 0;
 		}
 
 		/* Affect stats */
@@ -5991,6 +6016,8 @@ void calc_boni(int Ind) {
 		case CLASS_RUNEMASTER: p_ptr->weapon_parry = (p_ptr->weapon_parry * 4 + 2) / 6; break;
 		case CLASS_MINDCRAFTER: p_ptr->weapon_parry = (p_ptr->weapon_parry * 5 + 1) / 6; break;
 		}
+		/* StarNET: what he built into his lightsaber */
+		p_ptr->weapon_parry += own_saber_parry(Ind);
 	}
 #endif
 
@@ -11688,6 +11715,9 @@ void handle_request_return_num(int Ind, int id, int num) {
 	case RID_TAXI: case RID_BET:
 		coruscant_number(Ind, id, num);
 		break;
+	case RID_SABER_NUM:
+		own_saber_number(Ind, num);
+		break;
 	case RID_NPC_TRADE:
 		npc_trade(Ind, num);
 		break;
@@ -11983,6 +12013,9 @@ void handle_request_return_cfr(int Ind, int id, bool cfr) {
 	switch (id) {
 	case RID_ALTAR:
 		altar_confirm(Ind, cfr);
+		return;
+	case RID_SABER_YES:
+		own_saber_confirm(Ind, cfr);
 		return;
 	case RID_LEARN:
 		force_confirm(Ind, cfr);

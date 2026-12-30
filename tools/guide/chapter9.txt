@@ -478,8 +478,8 @@ with airspeeders in them. You cannot fall in, but you have to find a bridge.
 - I: Jedi Temple Precinct (22,17)
     * Hidden Holocron Dealer: Holocrons up to base level 20. Every
       other shop stops at 10.
-    * Secret Lightsaber Smith: Lightsabers, and one made just for you
-      (see 9.11).
+    * Secret Lightsaber Smith: Lightsabers, and he makes your own one
+      better (see 9.11).
     * Relic Keeper: A job, and the place where the eight relics belong
       (see 9.10).
     * Speeder Taxi: Takes you to any district that you have visited
@@ -730,9 +730,10 @@ Lightsaber of the Lost Jedi, one of the best weapons in the whole game.
     the metal; so do the Klegger on Mustafar and the Treetop Market on
     Kashyyyk.
   * Secret Lightsaber Smith (Jedi Temple Precinct): bring a Kyber Heart and
-    150,000 credits. He makes a new lightsaber with special powers and at
-    least +20 to hit and damage. Kyber Hearts are found on Mustafar and
-    Coruscant, and the Component Dealer sometimes has one.
+    150,000 credits. He builds it into the lightsaber that you made yourself
+    (see 6.6): fire, ice, lightning, poison, and three more dice. There is no
+    better crystal. Kyber Hearts are found on Mustafar and Coruscant, and the
+    Component Dealer sometimes has one.
   * Sabacc Casino (Uscru District): four games. The house wins in the long
     run.
   * Clubs: buy a round for 500 credits in the Outlander Club, in 79's or in

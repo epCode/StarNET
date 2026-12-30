@@ -2260,7 +2260,7 @@ bool curse_weapon(int Ind) {
 	object_desc(Ind, o_name, o_ptr, FALSE, 3);
 
 	/* Attempt a saving throw */
-	if (indestructible_artifact_p(o_ptr)) {
+	if (indestructible_artifact_p(o_ptr) || own_saber(o_ptr)) {
 		msg_format(Ind, "A %s tries to %s, but your %s resists the effects!",
 		    "terrible black aura", "surround your weapon", o_name);
 	} else if (artifact_p(o_ptr) && (rand_int(100) < 30)) {

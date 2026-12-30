@@ -72,29 +72,30 @@ Contents
     (6.3) Making power packs
     (6.4) Demolition charges
     (6.5) Close combat
-    (6.6) The numbers on a weapon
-    (6.7) Blows per turn
-    (6.8) One hand, both hands
-    (6.9) Two weapons
-    (6.10) Shooting: range and damage
-    (6.11) Accuracy
-    (6.12) Noise of blasters
-    (6.13) Fire until it drops
-    (6.14) Fighting by itself
-    (6.15) Very fast characters
-    (6.16) Throwing things
-    (6.17) Brands and special damage
-    (6.18) Unarmed Combat in detail
-    (6.19) Weight
-    (6.20) Critical hits
-    (6.21) How enemies miss you
-    (6.22) Shield fields and burning armour
-    (6.23) Resistances
-    (6.24) Kinds of damage
-    (6.25) Life-draining weapons
-    (6.26) Cloaking and invisibility
-    (6.27) Phasing
-    (6.28) Heroism, fury and rage
+    (6.6) Your own lightsaber
+    (6.7) The numbers on a weapon
+    (6.8) Blows per turn
+    (6.9) One hand, both hands
+    (6.10) Two weapons
+    (6.11) Shooting: range and damage
+    (6.12) Accuracy
+    (6.13) Noise of blasters
+    (6.14) Fire until it drops
+    (6.15) Fighting by itself
+    (6.16) Very fast characters
+    (6.17) Throwing things
+    (6.18) Brands and special damage
+    (6.19) Unarmed Combat in detail
+    (6.20) Weight
+    (6.21) Critical hits
+    (6.22) How enemies miss you
+    (6.23) Shield fields and burning armour
+    (6.24) Resistances
+    (6.25) Kinds of damage
+    (6.26) Life-draining weapons
+    (6.27) Cloaking and invisibility
+    (6.28) Phasing
+    (6.29) Heroism, fury and rage
 (7) Items
     (7.1) Owner, level and price
     (7.2) Bags
@@ -336,7 +337,7 @@ WALKING
   s          s            search the squares around you for traps and doors
   S          #            search all the time. You are slower. Traps are shown
                           on top of the items that lie on them.
-  V          V            cloak or uncloak, see 6.26
+  V          V            cloak or uncloak, see 6.27
   R          R            rest: health, energy and stamina come back faster.
                           Not while something still hurts you, like poison.
   _          _            drink from a water tap, or see what lies under your
@@ -508,9 +509,9 @@ YOUR CHARACTER
   /know                              the same as the key ~
   /ar [t]+                           hit enemies next to you by yourself. With
                                      t only in towns. /ar - switches it off,
-                                     see 6.14.
+                                     see 6.15.
   /ftkon /ftkoff                     keep firing at a target until it is dead,
-                                     see 6.13
+                                     see 6.14
   /undos                             take back the skill points of this level,
                                      once per level, as long as you have not
                                      entered a dungeon since
@@ -666,7 +667,7 @@ what macros need. If two items have the same note, the upper one is used. With
 
   @x0       for the key X, which swaps two items
   @R        for /rec, see 0.12
-  @O        for 6.14
+  @O        for 6.15
   @S        the price in 8.9
   @I<text>  on a recharging chip: always use it on the gadget with this text in
             its name
@@ -1004,7 +1005,7 @@ THE COLOR OF THE FLOOR
 THE LINE FOR BURDENS
 
 If one of these signs appears, something is too heavy or in the way. How much
-you can carry is in 6.19.
+you can carry is in 6.20.
 
   ( brown      your armour is too heavy. You hit less often and are louder.
   ( blue       your armour is too heavy for dodging, sneaking or two weapons
@@ -1345,7 +1346,7 @@ THE HENCHMEN
 
   * An ordinary weapon does nothing to them, and it falls apart when it hits.
     You need a weapon that is good against villains or against droids (see
-    6.17). Legendary weapons last: only one hit in a thousand breaks them.
+    6.18). Legendary weapons last: only one hit in a thousand breaks them.
   * The damage from your cuffs, gloves, strength and skills still counts, even
     when the weapon itself does nothing.
   * Unarmed Combat works, but you need something with you that is good against
@@ -1785,7 +1786,7 @@ WHO CAN DO WHAT
   Sith               yes          yes      intelligence
   Demolitionist      -            -        intelligence, some dexterity
 
-See 6.9 and 4.7.
+See 6.10 and 4.7.
 
 
 (3.3) What a skill point is worth
@@ -2127,7 +2128,7 @@ FIGHTING SKILLS
 - Combat
     More armour without trouble: 0.6 lb per point before you get slow and
     clumsy, 0.3 lb before you lose energy, 0.25 lb before you lose the tricks
-    of a Smuggler (see 6.19). You hit more often and get disarmed less. Fear,
+    of a Smuggler (see 6.20). You hit more often and get disarmed less. Fear,
     stun and confusion do not last as long on you, and last longer on others.
     With 1 point or more you can press m to see your chance to parry and block.
     You judge weapons and armour better, see 7.3.
@@ -2145,7 +2146,7 @@ FIGHTING SKILLS
     much as +1 critical hits on a cuff.
 
 - Unarmed Combat
-    See 6.18.
+    See 6.19.
 
 - Interception
     You stop enemies next to you from shooting, using powers, or running away.
@@ -2179,7 +2180,7 @@ FIGHTING SKILLS
     often. Discs can bounce, and enemies who reflect shots cannot reflect them.
 
 No skill makes a bolt stronger. The damage is in the blaster, and training
-makes you hit with it: see 6.11. The rate of fire of your blaster multiplies
+makes you hit with it: see 6.12. The rate of fire of your blaster multiplies
 your shots, see 'Blasters'.
 
 SNEAKY SKILLS
@@ -2264,7 +2265,7 @@ FIGHTING: how often you hit in close combat, and how hard it is to disarm you.
 BLASTERS/THROW
 
 BLASTERS/THROW: with a blaster in your hands you see your chance to hit an
-enemy of your level who is 6 squares (60 feet) away. See 6.11. Without a
+enemy of your level who is 6 squares (60 feet) away. See 6.12. Without a
 blaster it is a word, and tells how often you hit with things that you throw.
 
 SAVING THROW
@@ -2297,7 +2298,7 @@ you activate.
 
 BLOWS/ROUND
 
-BLOWS/ROUND: how often you hit in one turn, see 6.7.
+BLOWS/ROUND: how often you hit in one turn, see 6.8.
 
 SHOTS/ROUND
 
@@ -2353,7 +2354,7 @@ faster with constitution and Health.
       enemy is. He can still block or parry it. The stamina is only used when
       you attack. Use it again to call it off.
     Berserk
-      10 ST. Battle rage, see 6.28.
+      10 ST. Battle rage, see 6.29.
     Shadow Run
       10 ST. Only for a Crime Lord. You are very fast, hard to hit and cannot
       be stopped, until you do something that needs a steady hand.
@@ -2622,9 +2623,10 @@ equipment. You can have each one only once, but it adds up with what you wear.
 -------------------------------------------------------------------------------
 
 You can carry three of them. They stay with you when you die. Nobody sells
-them, but some shops pay a lot for one. There are several ways to get one, and
-all of them are hard. People talk about them: listen to the rumours in the
-cantina, and read datachips of Rumours.
+them, but some shops pay a lot for one. One opens a passive power, and one
+goes into a lightsaber that you build, see 6.6. There are several ways to get
+one, and all of them are hard. People talk about them: listen to the rumours
+in the cantina, and read datachips of Rumours.
 
 
 (5.7) Lightsaber forms
@@ -3133,7 +3135,7 @@ depends on your class, your level, the skill The Force, and an attribute, see
 
 THINGS THAT TAKE ENERGY AWAY
 
-  * Armour that is too heavy, see 6.19.
+  * Armour that is too heavy, see 6.20.
   * Gloves, for those who really use the Force, unless the gloves give free
     movement, dexterity or energy.
   * Items that drain energy, and enemies who can do it from close by or from
@@ -3328,12 +3330,177 @@ skill of the two counts.
   * Polearms (gaffi sticks, force pikes, vibro-axes) hit hard but slowly.
   * Batons and clubs are in between, and some of them stun.
   * Lightsabers are the best weapons in the game in trained hands. Jedi, Sith
-    and Temple Guards can bat blaster bolts away with them.
+    and Temple Guards can bat blaster bolts away with them, and build their
+    own, see 6.6.
   * Unarmed Combat needs empty hands and no heavy armour, and gets better with
     your level.
 
 
-(6.6) The numbers on a weapon
+(6.6) Your own lightsaber
+-------------------------------------------------------------------------------
+
+Jedi, Sith and Jedi Temple Guards can build a lightsaber of their own. It
+grows with you, so you never have to throw it away. Lightsabers that you find
+don't grow, but some of them can do things that yours can't. The legendary
+ones are the best of these.
+
+You need six things:
+
+  * A kyber crystal. You have to look for it, see 5.6. It uses up one of your
+    three.
+  * An emitter. About 1 in 100 things that you find in the Imperial Garrison,
+    the Buried Shipwreck and the Old Mines is one. Or you buy one from the
+    Jawas for 25,000 credits.
+  * A lens (4,000 credits), a grip (1,500) and a power cell (3,000). Every
+    Gadget Shop has them.
+  * An old lightsaber. You take it apart, and yours gets its shape. Any one is
+    good enough, even your Training Lightsaber, but not a legendary one. The
+    Jawas always have some used ones.
+
+Then find an old forge. About one temple in three has one, and that makes
+about one dungeon floor in 18. You smell it when you walk in. Step on it and
+choose 'Build a lightsaber'. Jedi and Temple Guards pick the color of the
+blade: blue, green, yellow or purple. The blade of a Sith is always red.
+
+  * Its damage and its to-hit go up with your level, all by themselves. It
+    keeps growing after level 50. Upgrades do nothing on it.
+  * Nobody else can use it. You can't drop it, sell it or lose it, no thief
+    takes it, nobody knocks it out of your hand, and you keep it when you die.
+    A lieutenant can't break it and doesn't shrug it off.
+  * If you want to get rid of it, destroy it ('k'). It asks you once more.
+    Then you can build a new one.
+  * From level 30 on you can build a second, short one for your other hand, if
+    you have the skill Dual-wield. It costs another crystal and all the other
+    parts.
+
+  Shapes
+
+  * Normal: for one hand or two, and with a second weapon.
+  * Curved: hits more easily (+3) and has a few more critical hits (+2).
+  * Crossguard: hits a bit harder, and you parry 3% more.
+  * Short (shoto): weaker, but light. The only one for the second hand.
+  * Pike: for two hands. Hits harder, and you parry 5% more.
+  * Double-bladed: for two hands. Hits hardest, but is heavy.
+
+The average damage of one hit against most enemies, without what your other
+gear adds:
+
+    your level         10   20   30   40   50   75   99
+    normal, curved     21   34   55   68   90  114  138
+    crossguard         23   37   60   74   98  124  150
+    short              12   25   46   59   81  105  129
+    pike               30   43   64   77   99  123  147
+    double-bladed      39   52   73   86  108  132  156
+
+Special parts: a lightsaber has a crystal, an emitter, a lens, a grip and a
+power cell. On level 10 you can replace one plain part with a special one, on
+level 20 a second one, and so on until all five are special on level 50. (The
+short one for your other hand can have two.) Special parts are in the shop of
+the Jawas in their trading camp, Salvaged Sabers. It always has about six of
+them, and they change. Some also lie around in dungeons, but rarely.
+
+At any forge, in the shop of the Jawas and at the Master Mechanic in Tosche
+Station you can install a part. That costs 5,000 credits, and you get the old
+part back. Only the first, plain crystal stays inside.
+
+- Focused Emitter
+    The blade is thinner and hits harder. (40,000 credits)
+
+- Overcharged Emitter
+    12 more damage with every hit, but each hit costs 1 Force energy.
+    (60,000 credits)
+
+- Flicker Emitter
+    The blade blinks off for a moment. Enemies can't block or parry it.
+    (50,000 credits)
+
+- Maul's Emitter
+    It is scratched, and it still smells of smoke. The blade hits much
+    harder. (Darth Maul, 1 in 3 the first time you beat him)
+
+- Duelist's Lens
+    Many more critical hits (+5). (35,000 credits)
+
+- Cutting Lens
+    Some hits cut very deep. (70,000 credits)
+
+- Droid Lens
+    Triple dice against droids instead of double. (45,000 credits)
+
+- Imperial Lens
+    Triple dice against Imperials instead of double. (45,000 credits)
+
+- Krayt Lens
+    Triple dice against krayts instead of double. (45,000 credits)
+
+- Wrapped Grip
+    Strips of leather keep it steady in your hand. You hit more easily
+    (+10). (15,000 credits)
+
+- Guard Grip
+    A ring of metal guards your hand. You parry 5% more attacks and
+    deflect 10% more blaster bolts. (40,000 credits)
+
+- Quick Grip
+    It turns in your hand almost by itself. One more blow every turn.
+    (only in dungeons, very rare)
+
+- Dooku's Grip
+    Black, curved and very elegant. You hit more easily (+10) and get many
+    more critical hits (+5). (Count Dooku, 1 in 3 the first time you beat
+    him)
+
+- Long-Flight Cell
+    Saber Throw flies 4 squares farther, and the target takes double
+    damage instead of one and a half times. (45,000 credits)
+
+- Calm Cell
+    All Force techniques cost a tenth less energy. (60,000 credits)
+
+- Flow Cell
+    Your Force energy comes back faster. (45,000 credits)
+
+- Grievous's Cell
+    It rattles a little. You are faster (+3 speed) while you hold the
+    lightsaber. (General Grievous, 1 in 3 the first time you beat him)
+
+- Frost Crystal
+    The blade also freezes. (costs one more kyber crystal)
+
+- Storm Crystal
+    The blade also shocks. (costs one more kyber crystal)
+
+- Venom Crystal
+    The blade also poisons. (costs one more kyber crystal)
+
+- Cracked Crystal
+    A wild, sparking blade. A quarter more damage, but about 1 in 20 hits
+    burns you too. (costs one more kyber crystal)
+
+- Kyber Heart
+    All of it: fire, ice, lightning and poison, and three more dice. Only
+    after you have won, from the lightsaber smith on Coruscant, for
+    150,000 credits.
+
+In the same places you can break down an excellent lightsaber that you don't
+need. It is gone then, but you get a part that holds its power, and you can
+install it in yours. If it has two powers, you get two parts. This works with
+nearly all of them. Fiery ones can't be moved, because every lightsaber burns
+already, and neither can those that are cursed. Nobody breaks down a legendary
+lightsaber.
+
+Which part holds which power:
+
+  * Lens: Sharp, of Slay ..., of *Slay ...*
+  * Crystal: Frozen, Shocking, Venomous, Acidic, Elemental, Chaotic. These
+    cost no kyber crystal.
+  * Grip: of Extra Attacks, of Spinning, (Defender), (*Defender*), Ugnaught
+  * Power cell: of Life, Well-tuned, of Fury
+  * Emitter: of Slaying, Phasing, of the Republic, of the Admiral, of the
+    Krayt Riders, of Tosche Station
+
+
+(6.7) The numbers on a weapon
 -------------------------------------------------------------------------------
 
 A Broad Vibrosword {+,6} (2d5) (+3,+4) means:
@@ -3367,7 +3534,7 @@ and polearms.
     Repair it in a store.
 
 
-(6.7) Blows per turn
+(6.8) Blows per turn
 -------------------------------------------------------------------------------
 
 How often you hit depends on your class, on strength and dexterity, and on the
@@ -3388,7 +3555,7 @@ A weapon that is too heavy gives you one blow, and you see "You have trouble
 wielding such a heavy weapon".
 
 
-(6.8) One hand, both hands
+(6.9) One hand, both hands
 -------------------------------------------------------------------------------
 
 Look at a weapon with I:
@@ -3401,7 +3568,7 @@ Look at a weapon with I:
   nothing                          A weapon for one hand.
 
 
-(6.9) Two weapons
+(6.10) Two weapons
 -------------------------------------------------------------------------------
 
 Soldiers, Smugglers, Bounty Hunters, Adventurers, Specialists and Sith can
@@ -3420,13 +3587,13 @@ two, w changes the first one and W the second.
     better than the other one.
 
 
-(6.10) Shooting: range and damage
+(6.11) Shooting: range and damage
 -------------------------------------------------------------------------------
 
 A pack does (1d6 + its bonus + the bonus of the blaster), and the blaster
 multiplies all of that. That is all: your skills and your level do not make a
 bolt stronger. A blaster hurts as much in your hands as in those of a master.
-The question is whether it hits, see 6.11.
+The question is whether it hits, see 6.12.
 
 A little more damage comes from what you wear. A quarter of the damage bonus of
 your cuffs, gloves and other gear is added to each bolt, after the multiplier.
@@ -3448,7 +3615,7 @@ A key that shoots the nearest enemy is on F1. If you make your own, the keys
 are *tf- (find the nearest, choose, fire, at the chosen one).
 
 
-(6.11) Accuracy
+(6.12) Accuracy
 -------------------------------------------------------------------------------
 
 Accuracy is what matters most about a blaster. Blasters do a lot of damage, but
@@ -3470,7 +3637,7 @@ These help you, from the most to the least:
     block or reflect it. With less training it does less.
   * Dexterity, your class and your species.
   * An enemy who sleeps: you aim twice as well. But a bolt that misses him or
-    bounces off him wakes him up, and so may the noise of your shots, see 6.12.
+    bounces off him wakes him up, and so may the noise of your shots, see 6.13.
 
 These are against you:
 
@@ -3561,7 +3728,7 @@ LEVEL 50, BOTH SKILLS AT 50, EQUIPMENT +60
   DLT-20A (sniper)  100%  100%  100%  100%  100%
 
 
-(6.12) Noise of blasters
+(6.13) Noise of blasters
 -------------------------------------------------------------------------------
 
 Blasters are loud. Each shot can wake up enemies who sleep near you: with a
@@ -3577,7 +3744,7 @@ for example by a stun pack, does not hear anything. Lightsabers, blades and
 throwing discs wake up nobody but the one they hit.
 
 
-(6.13) Fire until it drops
+(6.14) Fire until it drops
 -------------------------------------------------------------------------------
 
 Press m and switch on 'fire till kill', or type /ftkon (and /ftkoff to stop).
@@ -3589,7 +3756,7 @@ This is also how you pick one enemy out of a group. It does not work with
 emitters, throwing or anything else.
 
 
-(6.14) Fighting by itself
+(6.15) Fighting by itself
 -------------------------------------------------------------------------------
 
 You hit whoever stands next to you without pressing anything. The game calls
@@ -3617,7 +3784,7 @@ this auto-retaliation.
     strike at once.
 
 
-(6.15) Very fast characters
+(6.16) Very fast characters
 -------------------------------------------------------------------------------
 
 The game counts in sixtieths of a second, and in each of them you can do one
@@ -3640,7 +3807,7 @@ Deep down, where it matters, nearly nobody gets there. But if you compare two
 weapons, do it without your speed items, or you see no difference between them.
 
 
-(6.16) Throwing things
+(6.17) Throwing things
 -------------------------------------------------------------------------------
 
 Press v. Anything can be thrown.
@@ -3660,7 +3827,7 @@ Press v. Anything can be thrown.
     water tap.
 
 
-(6.17) Brands and special damage
+(6.18) Brands and special damage
 -------------------------------------------------------------------------------
 
 A brand is damage of a kind, like fire. It multiplies the dice of your weapon,
@@ -3692,7 +3859,7 @@ Special weapons against one kind of enemy work the same way:
     That works only on things that can be cut.
 
 
-(6.18) Unarmed Combat in detail
+(6.19) Unarmed Combat in detail
 -------------------------------------------------------------------------------
 
   Skill  Blows
@@ -3739,7 +3906,7 @@ The game warns you with "You can't move freely due to your backpack weight" and
 backpack even makes you a bit faster. Throwing discs are fine.
 
 
-(6.19) Weight
+(6.20) Weight
 -------------------------------------------------------------------------------
 
 Things that are too heavy cost you more than speed. The line at the bottom of
@@ -3794,7 +3961,7 @@ A backpack that is too heavy for your strength makes you slower, 1 for each 10
 lb. Red numbers in the backpack tell you.
 
 
-(6.20) Critical hits
+(6.21) Critical hits
 -------------------------------------------------------------------------------
 
 Any blow and any shot can be a critical hit: a lot more damage, on top of
@@ -3808,7 +3975,7 @@ brands.
   * A stab in the back and a critical hit do not add up. The better one counts.
 
 
-(6.21) How enemies miss you
+(6.22) How enemies miss you
 -------------------------------------------------------------------------------
 
 When somebody hits at you, this happens in order:
@@ -3851,7 +4018,7 @@ A blow with nearly all of its possible damage can cut you or stun you. That
 only happens from 20 damage on, so good armour helps against it, too.
 
 
-(6.22) Shield fields and burning armour
+(6.23) Shield fields and burning armour
 -------------------------------------------------------------------------------
 
 Some items and enemies have a field that hurts whoever hits them: fire, cold or
@@ -3865,7 +4032,7 @@ If you reflect: 75% of shots and packs, 45% of bolts from powers and gadgets,
 60% of what traps shoot. It flies back to where it came from.
 
 
-(6.23) Resistances
+(6.24) Resistances
 -------------------------------------------------------------------------------
 
 Without resistance, one breath of a big enemy can kill you. This is how it
@@ -3897,7 +4064,7 @@ WHEN DO YOU NEED WHAT?
             your attributes, mind reading
 
 
-(6.24) Kinds of damage
+(6.25) Kinds of damage
 -------------------------------------------------------------------------------
 
 The second number is the most that a breath or blast can do. How hard it is
@@ -3950,7 +4117,7 @@ less.
     throw stops them.
 
 
-(6.25) Life-draining weapons
+(6.26) Life-draining weapons
 -------------------------------------------------------------------------------
 
 Some weapons and gloves drain life: a part of the damage heals you.
@@ -3963,7 +4130,7 @@ Some weapons and gloves drain life: a part of the damage heals you.
     whirlwinds.
 
 
-(6.26) Cloaking and invisibility
+(6.27) Cloaking and invisibility
 -------------------------------------------------------------------------------
 
 These are two different things.
@@ -3994,7 +4161,7 @@ It does not work with heavy armour, a shield, a big weapon or a disguise. Your
 party still sees you.
 
 
-(6.27) Phasing
+(6.28) Phasing
 -------------------------------------------------------------------------------
 
 A few weapons and one legendary item let you walk through walls for a while,
@@ -4006,7 +4173,7 @@ and one suit of armour always does. You see "You fade into a phase field!".
   * In vaults where jumping does not work, phasing stops. You can end up stuck.
 
 
-(6.28) Heroism, fury and rage
+(6.29) Heroism, fury and rage
 -------------------------------------------------------------------------------
 
 Many stims, items and techniques give one of these three. They last a short
@@ -4199,20 +4366,20 @@ Charisma helps, and so does a storekeeper who likes your species.
     Twice as fast. A second one does not help.
 
 - Reflects shots
-    See 6.22.
+    See 6.23.
 
 - Extra attacks
     More blows. It works only with real training in Unarmed Combat or with a
     weapon.
 
 - Critical hits
-    See 6.20.
+    See 6.21.
 
 - Very sharp
     Cuts deep now and then.
 
 - Drains life
-    See 6.25.
+    See 6.26.
 
 - Strange effects
     Half of the hits do something: mostly draining life or confusing, rarely an
@@ -5171,13 +5338,13 @@ CUFFS, PENDANTS AND IMPROVED ITEMS
                                      while.
   Cuff of Random Transit    once     Takes you far away and explodes.
   Frostwoven                50-170   Protects you for a while from frost.
-  Pendant of Rage           150-250  Makes you furious, see 6.28.
+  Pendant of Rage           150-250  Makes you furious, see 6.29.
   Pendant of Serpents       40-100   Sprays venom (100 to 300 damage).
   Pendant of the Twin Suns  100-200  Puts enemies to sleep.
-  Phasing                   25-100   You are phased for a while, see 6.27.
+  Phasing                   25-100   You are phased for a while, see 6.28.
   Scorching                 50-170   Protects you for a while from fire.
   Sparkling                 50-170   Protects you for a while from lightning.
-  of Fury                   50-150   Makes you furious, see 6.28.
+  of Fury                   50-150   Makes you furious, see 6.29.
   of Jumping                4-16     Takes you a few steps away.
   of Lordly Resistance      50-170   Protects you for a while from fire, cold,
                                      lightning, acid and poison.
@@ -5500,7 +5667,7 @@ strength and on the skill.
   * Bonuses below 0 are easier to repair in a store (Repair weapon, Repair
     armour).
   * A damage bonus on a blaster is multiplied. +5 on a x12 blaster is 60 more
-    for each hit. But a bolt that misses does nothing: see 6.11.
+    for each hit. But a bolt that misses does nothing: see 6.12.
 
 
 (7.21) Sabotaged items
@@ -5938,7 +6105,8 @@ north-east.
   Control Tower       Noteworthy occurances; Get a bounty contract
   Vapor Dome          Undo mutation (5,000); Get a bounty contract
   The Card Reader     Read your cards (500)
-  Master Mechanic     Upgrade weapon (37,000); Upgrade armour (26,000)
+  Master Mechanic     Upgrade weapon (37,000); Upgrade armour (26,000); Install
+                      a part (5000 cr); Break a lightsaber down
   Merchants' Guild    Deposit credits; Withdraw credits; Send item; Send
                       credits; Send item for payment
   Gadget Dome         Identify possessions (2,000); Recharge item (2,000)
@@ -5984,7 +6152,12 @@ Sandcrawlers in a ring, with a market around a fire in the middle and pens full
 of droids. The stores are in the crawlers. Two of the crawlers are open. The
 stairs are below the old wreck in the north-west.
 
+In the big crawler in the north is Salvaged Sabers (3), the only shop for
+lightsaber parts. The Jawa there tells you how to build a lightsaber. See 6.6.
+
   Seat of Ruling    Get a bounty contract; Noteworthy occurances; Town history
+  Salvaged Sabers   Install a part (5000 cr); Break a lightsaber down; Ask
+                    about lightsabers
   Merchants' Guild  Deposit credits; Withdraw credits; Send item; Send credits;
                     Send item for payment
   Tinker Tower      Recharge item (650); Identify possessions (1,900)
@@ -7697,8 +7870,8 @@ with airspeeders in them. You cannot fall in, but you have to find a bridge.
 - I: Jedi Temple Precinct (22,17)
     * Hidden Holocron Dealer: Holocrons up to base level 20. Every
       other shop stops at 10.
-    * Secret Lightsaber Smith: Lightsabers, and one made just for you
-      (see 9.11).
+    * Secret Lightsaber Smith: Lightsabers, and he makes your own one
+      better (see 9.11).
     * Relic Keeper: A job, and the place where the eight relics belong
       (see 9.10).
     * Speeder Taxi: Takes you to any district that you have visited
@@ -7949,9 +8122,10 @@ Lightsaber of the Lost Jedi, one of the best weapons in the whole game.
     the metal; so do the Klegger on Mustafar and the Treetop Market on
     Kashyyyk.
   * Secret Lightsaber Smith (Jedi Temple Precinct): bring a Kyber Heart and
-    150,000 credits. He makes a new lightsaber with special powers and at
-    least +20 to hit and damage. Kyber Hearts are found on Mustafar and
-    Coruscant, and the Component Dealer sometimes has one.
+    150,000 credits. He builds it into the lightsaber that you made yourself
+    (see 6.6): fire, ice, lightning, poison, and three more dice. There is no
+    better crystal. Kyber Hearts are found on Mustafar and Coruscant, and the
+    Component Dealer sometimes has one.
   * Sabacc Casino (Uscru District): four games. The house wins in the long
     run.
   * Clubs: buy a round for 500 credits in the Outlander Club, in 79's or in

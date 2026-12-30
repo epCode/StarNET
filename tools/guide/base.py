@@ -202,7 +202,7 @@ bl(["They are only found on altars in temples and in stasis chambers, never in s
 "Press 'm' and choose 'Show passive powers' to see yours and what they do.",
 "Adventurers can only have five, and only those that are not for Jedi or Sith alone."])
 sub('5.6','Kyber crystals')
-p("You can carry three of them. They stay with you when you die. Nobody sells them, but some shops pay a lot for one. There are several ways to get one, and all of them are hard. People talk about them: listen to the rumours in the cantina, and read datachips of Rumours.")
+p("You can carry three of them. They stay with you when you die. Nobody sells them, but some shops pay a lot for one. One opens a passive power, and one goes into a lightsaber that you build, see 6.6. There are several ways to get one, and all of them are hard. People talk about them: listen to the rumours in the cantina, and read datachips of Rumours.")
 sub('5.7','Lightsaber forms')
 p("Forms are ways to fight with a lightsaber. They have nothing to do with the Force: everybody who trains Lightsaber Combat can use them. With a lightsaber in your hands they take the place of the stances.")
 bl(["Nobody knows a form at the beginning. Look for drawings of a lightsaber fight in temples. Some teach you right away, and then they are gone. Others are guarded: you have to win a fight against an old Temple Guard or a Force ghost first. Those stay, and others can try, too.",
@@ -259,7 +259,44 @@ p("Smugglers and Gunslingers with Marksmanship 10 or more can make power packs o
 sub('6.4','Demolition charges')
 p("A Demolitionist mixes two components into a charge, then chooses how big it is and how it goes off ('m'). Every pair of components makes something different: flash and plasma burn, radiation and smoke freeze, pulse and plasma make noise that stuns. Pure thermal is the strongest and the most expensive. Your lower skill of the two counts.")
 sub('6.5','Close combat')
-bl(["Vibroblades are light and fast and good for critical hits and backstabbing.","Polearms (gaffi sticks, force pikes, vibro-axes) hit hard but slowly.","Batons and clubs are in between, and some of them stun.","Lightsabers are the best weapons in the game in trained hands. Jedi, Sith and Temple Guards can bat blaster bolts away with them.","Unarmed Combat needs empty hands and no heavy armour, and gets better with your level."])
+bl(["Vibroblades are light and fast and good for critical hits and backstabbing.","Polearms (gaffi sticks, force pikes, vibro-axes) hit hard but slowly.","Batons and clubs are in between, and some of them stun.","Lightsabers are the best weapons in the game in trained hands. Jedi, Sith and Temple Guards can bat blaster bolts away with them, and build their own, see 6.6.","Unarmed Combat needs empty hands and no heavy armour, and gets better with your level."])
+sub('6.6','Your own lightsaber')
+p("Jedi, Sith and Jedi Temple Guards can build a lightsaber of their own. It grows with you, so you never have to throw it away. Lightsabers that you find don't grow, but some of them can do things that yours can't. The legendary ones are the best of these.")
+p("You need six things:")
+bl(["A kyber crystal. You have to look for it, see 5.6. It uses up one of your three.",
+"An emitter. About 1 in 100 things that you find in the Imperial Garrison, the Buried Shipwreck and the Old Mines is one. Or you buy one from the Jawas for 25,000 credits.",
+"A lens (4,000 credits), a grip (1,500) and a power cell (3,000). Every Gadget Shop has them.",
+"An old lightsaber. You take it apart, and yours gets its shape. Any one is good enough, even your Training Lightsaber, but not a legendary one. The Jawas always have some used ones."])
+p("Then find an old forge. About one temple in three has one, and that makes about one dungeon floor in 18. You smell it when you walk in. Step on it and choose 'Build a lightsaber'. Jedi and Temple Guards pick the color of the blade: blue, green, yellow or purple. The blade of a Sith is always red.")
+bl(["Its damage and its to-hit go up with your level, all by themselves. It keeps growing after level 50. Upgrades do nothing on it.",
+"Nobody else can use it. You can't drop it, sell it or lose it, no thief takes it, nobody knocks it out of your hand, and you keep it when you die. A lieutenant can't break it and doesn't shrug it off.",
+"If you want to get rid of it, destroy it ('k'). It asks you once more. Then you can build a new one.",
+"From level 30 on you can build a second, short one for your other hand, if you have the skill Dual-wield. It costs another crystal and all the other parts."])
+G.append('  Shapes'); G.append('')
+for a,b in [('Normal','for one hand or two, and with a second weapon.'),('Curved','hits more easily (+3) and has a few more critical hits (+2).'),('Crossguard','hits a bit harder, and you parry 3% more.'),('Short (shoto)','weaker, but light. The only one for the second hand.'),('Pike','for two hands. Hits harder, and you parry 5% more.'),('Double-bladed','for two hands. Hits hardest, but is heavy.')]:
+    G.extend(textwrap.wrap(f'{a}: {b}',76,initial_indent='  * ',subsequent_indent='    '))
+G.append('')
+def own_strength(l,dd=0,ds=0): # the same as saber_grow() in src/server/ownsaber.c
+    d,plus=(1+l*7//50,l*18//50) if l<=50 else (8+(l-50)//12,18+(l-50)//4)
+    return max(1,d+dd)*(8+ds+1)+plus
+p("The average damage of one hit against most enemies, without what your other gear adds:")
+_L=(10,20,30,40,50,75,99)
+G.append('    your level      '+''.join('%5d'%l for l in _L))
+for n,a,b in (('normal, curved',0,0),('crossguard',0,1),('short',-1,0),('pike',1,0),('double-bladed',2,0)): G.append('    %-16s'%n+''.join('%5d'%own_strength(l,a,b) for l in _L))
+G.append('')
+p("Special parts: a lightsaber has a crystal, an emitter, a lens, a grip and a power cell. On level 10 you can replace one plain part with a special one, on level 20 a second one, and so on until all five are special on level 50. (The short one for your other hand can have two.) Special parts are in the shop of the Jawas in their trading camp, Salvaged Sabers. It always has about six of them, and they change. Some also lie around in dungeons, but rarely.")
+p("At any forge, in the shop of the Jawas and at the Master Mechanic in Tosche Station you can install a part. That costs 5,000 credits, and you get the old part back. Only the first, plain crystal stays inside.")
+OP={int(k['I'].split(':')[1]):k for k in K if k.get('I','').startswith('11:')}
+OW={38:'Darth Maul, 1 in 3 the first time you beat him',46:'only in dungeons, very rare',47:'Count Dooku, 1 in 3 the first time you beat him',51:'General Grievous, 1 in 3 the first time you beat him',52:'costs one more kyber crystal',53:'costs one more kyber crystal',54:'costs one more kyber crystal',55:'costs one more kyber crystal'}
+for i in range(35,56):
+    k=OP[i]; d=' '.join(k['D']).replace(' It goes into a lightsaber that you built yourself.','')
+    ent(clean(k['n']),[d+' ('+(OW.get(i) or '{:,} credits'.format(int(k['W'].split(':')[3])))+')'])
+ent('Kyber Heart',['All of it: fire, ice, lightning and poison, and three more dice. Only after you have won, from the lightsaber smith on Coruscant, for 150,000 credits.'])
+p("In the same places you can break down an excellent lightsaber that you don't need. It is gone then, but you get a part that holds its power, and you can install it in yours. If it has two powers, you get two parts. This works with nearly all of them. Fiery ones can't be moved, because every lightsaber burns already, and neither can those that are cursed. Nobody breaks down a legendary lightsaber.")
+p("Which part holds which power:")
+for a,b in [('Lens','Sharp, of Slay ..., of *Slay ...*'),('Crystal','Frozen, Shocking, Venomous, Acidic, Elemental, Chaotic. These cost no kyber crystal.'),('Grip','of Extra Attacks, of Spinning, (Defender), (*Defender*), Ugnaught'),('Power cell','of Life, Well-tuned, of Fury'),('Emitter','of Slaying, Phasing, of the Republic, of the Admiral, of the Krayt Riders, of Tosche Station')]:
+    G.extend(textwrap.wrap(f'{a}: {b}',76,initial_indent='  * ',subsequent_indent='    '))
+G.append('')
 ch('7','Items')
 names=[('Stims','you inject them. Bacta heals, others protect, speed you up or make you stronger.'),('Datachips','you read them. They map, teleport, identify, upgrade or explode.'),('Emitters','you point them at something.'),('Field generators','they work on everything around you.'),('Modules','like both of the above, but they recharge by themselves.'),('Cuffs and pendants','you wear two cuffs and one pendant.'),('Cactus fruit','you never know until you eat it.'),('Holocrons','you learn techniques of the Force from them, see 5.1.'),('Schematics','plans for custom droids that fight for you.'),('Glow rods and lamps','without light you cannot read, and you will not see it coming.')]
 for a,b in names: G.extend(textwrap.wrap(f'{a}: {b}',76,initial_indent='  * ',subsequent_indent='    '))

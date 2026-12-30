@@ -317,6 +317,8 @@ static bool do_eat_item(int Ind, int m_idx) {
 
 		/* Don't steal artifacts  -CFT */
 		if (artifact_p(o_ptr)) continue;
+		/* StarNET: ..or a lightsaber that somebody built */
+		if (own_saber(o_ptr)) continue;
 
 		/* Don't steal keys */
 		if (!mon_allowed_pickup(o_ptr->tval)) continue;
@@ -2699,6 +2701,8 @@ static bool make_attack_melee_aux(int Ind, int m_idx) {
 					/* object itself prevents getting separated? */
 					/* can never take off permanently cursed stuff */
 					if (f3 & TR3_PERMA_CURSE) break;
+					/* StarNET: your own lightsaber comes back to your hand by itself */
+					else if (own_saber(o_ptr)) break;
 					else if ((f3 & TR3_HEAVY_CURSE) && magik(90)) break;
 					else if (like_artifact_p(o_ptr) && magik(50)) break;
 
@@ -2714,7 +2718,7 @@ static bool make_attack_melee_aux(int Ind, int m_idx) {
 					/* riposte */
 					if (rand_int(p_ptr->skill_thn) * (p_ptr->heavy_wield ? 1 : 3)
 					    < (rlev + damage + UNAWARENESS(p_ptr))) {
-						if (!p_ptr->dual_wield || magik(90)) {
+						if (!p_ptr->dual_wield || magik(90) || own_saber(&p_ptr->inventory[INVEN_WIELD]) || own_saber(&p_ptr->inventory[INVEN_ARM])) {
 							/* For 'Arena Monster Challenge' event: */
 							if (safe_area(Ind)) {
 								msg_print(Ind, "\377wYou thought you'd lose the grip of your weapon but it didn't really happen.");

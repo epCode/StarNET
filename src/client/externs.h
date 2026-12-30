@@ -765,6 +765,7 @@ extern bool leave_store;
 extern void display_inventory(void);
 extern void display_store(void);
 extern void display_store_special(void);
+extern bool store_page_over;
 extern void c_store_prt_gold(void);
 extern void display_store_action(void);
 extern void do_redraw_store(void);

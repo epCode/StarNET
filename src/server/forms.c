@@ -126,7 +126,13 @@ int form_strike(int Ind, int m_idx, int k) {
 
 /* Niman: how much less do techniques cost? In percent. */
 s32b lua_form_saves(int Ind) {
-	return(Ind >= 1 && Ind <= NumPlayers && form_now(Ind) == FORM_NIMAN ? 8 + 3 * form_rank(Players[Ind], FORM_NIMAN) : 0);
+	int saves = 0;
+
+	if (Ind < 1 || Ind > NumPlayers) return(0);
+	if (form_now(Ind) == FORM_NIMAN) saves = 8 + 3 * form_rank(Players[Ind], FORM_NIMAN);
+	/* A calm cell in his lightsaber: a tenth less */
+	if (own_saber_calm(Ind)) saves = 100 - ((100 - saves) * 90) / 100;
+	return(saves);
 }
 
 /* He has hit somebody */
@@ -158,6 +164,7 @@ int form_deflect(int Ind, int chance) {
 
 	if (f == FORM_SORESU || f == FORM_SHIEN) chance += form_rank(p_ptr, f) / 2;
 	if (wielded_saber(Ind)) chance += passive_val(p_ptr, PV_NATURAL_DEFLECTION, 2);
+	chance += own_saber_deflect(Ind);
 	return(chance > 18 ? 18 : chance);
 }
 

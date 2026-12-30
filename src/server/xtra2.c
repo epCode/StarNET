@@ -8815,7 +8815,7 @@ static void inven_death_damage(int Ind, int verbose) {
 	for (i = 0; i < INVEN_PACK; i++) {
 		j = shuffle[i];
 		o_ptr = &p_ptr->inventory[j];
-		if (!o_ptr->k_idx) continue;
+		if (!o_ptr->k_idx || own_saber(o_ptr)) continue;
 
  #ifdef ENABLE_SUBINVEN
 		/* Don't destroy subinventories with items in them - too annoying to drop everything from it */
@@ -8918,7 +8918,7 @@ static void equip_death_damage(int Ind, int verbose) {
 	for (i = INVEN_WIELD; i < INVEN_TOTAL; i++) {
 		j = shuffle[i];
 		o_ptr = &p_ptr->inventory[j];
-		if (!o_ptr->k_idx) continue;
+		if (!o_ptr->k_idx || own_saber(o_ptr)) continue;
 
 		/* Maybe to think about:
 		   Should ammo and tool be treated at less probability so they aren't just extra
@@ -10028,10 +10028,13 @@ void player_death(int Ind) {
 #endif
 		/* StarNET: Kyber crystals stay with him, as long as he comes back */
 		if (o_ptr->tval == TV_JUNK && o_ptr->sval == SV_KYBER_CRYSTAL && !p_ptr->suicided && !p_ptr->ghost) continue;
+		/* .. and the lightsaber that he built, always */
+		if (own_saber(o_ptr)) continue;
 
 		death_drop_object(p_ptr, i, o_ptr);
 	}
 	C_FREE(inventory_copy, INVEN_TOTAL, object_type);
+	own_saber_death(Ind);
 
 	/* Invalidate 'item_newest' */
 	Send_item_newest(Ind, -1);

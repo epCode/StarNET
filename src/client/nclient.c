@@ -4593,6 +4593,7 @@ int Receive_store_special_str(void) {
 
 	if ((n = Packet_scanf(&rbuf, "%c%c%c%c%s", &ch, &line, &col, &attr, str)) <= 0) return(n);
 	if (!shopping) return(1);
+	store_page_over = TRUE;
 
 	c_put_str(attr, str, line, col);
 
@@ -4633,6 +4634,7 @@ int Receive_store_special_clr(void) {
 	if ((n = Packet_scanf(&rbuf, "%c%c%c", &ch, &line_start, &line_end)) <= 0)
 		return(n);
 	if (!shopping) return(1);
+	store_page_over = TRUE;
 
 	for (n = line_start; n <= line_end; n++)
 		c_put_str(TERM_WHITE, "                                                                                ", n, 0);

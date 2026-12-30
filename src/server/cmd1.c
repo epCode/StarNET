@@ -557,8 +557,9 @@ s16b brand_dam_aux(int Ind, object_type *o_ptr, int tdam, monster_type *m_ptr, b
 	if (fx & TBRAND_ICE) i--;
 
 	/* Note: Having fire+hellfire+plasma will actually cancel out a lone cold or ice brand completely. */
+	/* StarNET: ..but whoever built his own lightsaber can control it */
 	if (((f1 & TR1_BRAND_FIRE) || (fx & (TBRAND_PLASMA | TBRAND_HELLFIRE)))
-	    && ((fx & TBRAND_ICE) || (f1 & TR1_BRAND_COLD))) {
+	    && ((fx & TBRAND_ICE) || (f1 & TR1_BRAND_COLD)) && !(o_ptr && o_ptr->k_idx && own_saber(o_ptr))) {
 		if (magik(50 - i * 25)) {
 			f1 &= ~TR1_BRAND_FIRE;
 			fx &= ~TBRAND_HELLFIRE;
@@ -1116,8 +1117,9 @@ s16b brand_dam_aux_player(int Ind, object_type *o_ptr, int tdam, player_type *q_
 	if (fx & TBRAND_ICE) i--;
 
 	/* Note: Having fire+hellfire+plasma will actually cancel out a lone cold or ice brand completely. */
+	/* StarNET: ..but whoever built his own lightsaber can control it */
 	if (((f1 & TR1_BRAND_FIRE) || (fx & (TBRAND_PLASMA | TBRAND_HELLFIRE)))
-	    && ((fx & TBRAND_ICE) || (f1 & TR1_BRAND_COLD))) {
+	    && ((fx & TBRAND_ICE) || (f1 & TR1_BRAND_COLD)) && !(o_ptr && o_ptr->k_idx && own_saber(o_ptr))) {
 		if (magik(50 - i * 25)) {
 			f1 &= ~TR1_BRAND_FIRE;
 			fx &= ~TBRAND_HELLFIRE;
@@ -3216,7 +3218,7 @@ int normal_strike_dam(int Ind, int slot, int m_idx) {
 	k += o_ptr->to_d;
 
 	/* Lieutenants don't care about ordinary weapons, see do_nazgul(). It is over too quickly to harm the weapon though. */
-	if (m_ptr && (r_ptr->flags7 & RF7_NAZGUL) && !p_ptr->instakills &&
+	if (m_ptr && (r_ptr->flags7 & RF7_NAZGUL) && !p_ptr->instakills && !own_saber(o_ptr) &&
 	    !((f1 | p_ptr->slay | p_ptr->slay_melee) & (TR1_SLAY_EVIL | TR1_SLAY_UNDEAD | TR1_KILL_UNDEAD)) &&
 	    !((f4 & TR4_BLACK_BREATH) && (o_ptr->name2 || artifact_p(o_ptr)))) {
 		msg_print(Ind, "The lieutenant shrugs off that ordinary weapon.");
@@ -4926,6 +4928,8 @@ static void py_attack_mon(int Ind, int y, int x, byte old) {
 #ifdef USE_PARRYING
 		if (helpless || !magik(parry)) parry = 0;
 #endif
+		/* StarNET: a blade that blinks off for a moment */
+		if (o_ptr->k_idx && own_saber_flickers(o_ptr)) block = parry = 0;
 
 		p_ptr->test_attacks++;
 		/* Test for hit */
@@ -7135,7 +7139,9 @@ void do_nazgul(int Ind, int *k, monster_race *r_ptr, int slot) {
 			msg_print(Ind, "The lieutenant shrugs off your blows.");
 			*k = 0;
 		}
-	} else if ((!o_ptr->name2) && (!artifact_p(o_ptr))) {
+	/* StarNET: a lightsaber that you built is no ordinary weapon, and nothing breaks it */
+	} else if (own_saber(o_ptr)) ;
+	else if ((!o_ptr->name2) && (!artifact_p(o_ptr))) {
 		if (!(f1 & (TR1_SLAY_EVIL | TR1_SLAY_UNDEAD | TR1_KILL_UNDEAD))) {
 			msg_print(Ind, "The lieutenant shrugs off that ordinary weapon.");
 			*k = 0;

@@ -296,6 +296,8 @@ s64b price_item(int Ind, object_type *o_ptr, int greed, bool flip) {
 
 	/* Worthless items */
 	if (price <= 0) return(0L);
+	/* StarNET: parts for lightsabers cost what it says, everywhere */
+	if (!flip && saber_part_price(o_ptr)) return(saber_part_price(o_ptr));
 	value = price;
 
 	/* StarNET: gangs look after their own people */
@@ -963,6 +965,11 @@ static bool store_check_num(store_type *st_ptr, object_type *o_ptr) {
  */
 static char store_will_buy_aux(int Ind, object_type *o_ptr) {
 	player_type *p_ptr = Players[Ind];
+
+	/* StarNET: nobody buys a lightsaber that somebody else has built. Parts for them go to the Jawas. */
+	if (own_saber(o_ptr)) return(1);
+	if (saber_part_p(o_ptr)) return(p_ptr->store_num == STORE_SALVAGE || p_ptr->store_num == STORE_BLACK || p_ptr->store_num == STORE_SABERSMITH ? 0 : 1);
+	if (p_ptr->store_num == STORE_SALVAGE) return(o_ptr->tval == TV_AXE && !true_artifact_p(o_ptr) ? 0 : 1);
 
 #ifdef PLAYER_STORES
 	/* player stores don't buy anything */
@@ -5120,6 +5127,9 @@ void do_cmd_store(int Ind) {
 		st_ptr->last_visit = turn;
 	}
 
+	/* StarNET: parts for lightsabers that are always there */
+	saber_stock(st_ptr);
+
 	/* Save the store number */
 	p_ptr->store_num = which;
 
@@ -5203,6 +5213,9 @@ void do_cmd_store(int Ind) {
 		/* Display the store */
 		display_store(Ind);
 	}
+
+	/* StarNET: what he can do here */
+	if (which == STORE_FORGE) forge_enter(Ind);
 
 #ifdef ENABLE_ITEM_ORDER
 	if (p_ptr->item_order_store && p_ptr->item_order_store - 1 == which &&
@@ -5515,6 +5528,16 @@ void store_shuffle(store_type *st_ptr) {
 /*
  * Maintain the inventory at the stores.
  */
+/* StarNET: for stores with rules of their own, see ownsaber.c */
+void store_stock_add(store_type *st_ptr, object_type *o_ptr) {
+	o_ptr->ident |= ID_KNOWN;
+	(void)store_carry(st_ptr, o_ptr);
+}
+void store_stock_remove(store_type *st_ptr, int item) {
+	store_item_increase(st_ptr, item, -st_ptr->stock[item].number);
+	store_item_optimize(st_ptr, item);
+}
+
 static void store_maint_aux(store_type *st_ptr) {
 	int j;
 	int tries;
@@ -5657,7 +5680,8 @@ void store_maint(store_type *st_ptr) {
 
 	w = st_ptr->town >= 0 && st_ptr->town < numtowns ? world_of(town[st_ptr->town].x, town[st_ptr->town].y) : 0;
 	gen_world = w > 0 ? w : 0;
-	store_maint_aux(st_ptr);
+	if (st_ptr->st_idx == STORE_SALVAGE) salvage_stock(st_ptr);
+	else store_maint_aux(st_ptr);
 	gen_world = old;
 }
 
@@ -5734,6 +5758,13 @@ void store_kick(int Ind, bool say) {
 		}
 	}
 #endif
+
+	/* StarNET: a forge stands in a temple, and nobody is thrown out of there */
+	if (forge_leave(Ind)) {
+		handle_store_leave(Ind);
+		Send_store_kick(Ind);
+		return;
+	}
 
 	handle_store_leave(Ind);
 	Send_store_kick(Ind);
@@ -6518,6 +6549,8 @@ void home_sell(int Ind, int item, int amt) {
 			msg_print(Ind, "\377yYou cannot sell this item. Use '\377ok\377y' to destroy it. (Might abandon the quest!)");
 		return;
 	}
+
+	if (own_saber_stays(Ind, o_ptr)) return;
 
 	if (cfg.anti_arts_house && undepositable_artifact_p(o_ptr)) {
 		msg_print(Ind, "You cannot stock this legendary item.");

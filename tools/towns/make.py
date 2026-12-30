@@ -488,7 +488,7 @@ def jawas():
 			for j in (-1, 1): t.put(y1 + i + j, c + d, HULL); t.put(y1 + i + j, c + d * 2, HULL)
 	# the ring
 	crawler(9, 56, 30, 7, [(8, 0), (20, 1)], 's', -1)
-	crawler(7, 100, 36, 8, [(10, 24), (24, 56)], 's', 1)      # the clan's fortress
+	crawler(7, 100, 36, 8, [(10, 24), (17, 127), (24, 56)], 's', 1)      # the clan's fortress. 127 = parts for lightsabers
 	crawler(10, 144, 30, 7, [(8, 2), (19, 5)], 's', 1, True)
 	tall(24, 176, 14, 14, [(4, 8), (9, 25)], 'w', 1)
 	tall(44, 178, 14, 14, [(4, 16), (9, 23)], 'w', -1)
@@ -531,7 +531,7 @@ def jawas():
 	for y, x, r in ((8, 184, 4), (54, 8, 4), (28, 190, 4), (60, 118, 3), (4, 78, 3), (30, 10, 4)): t.dune(y, x, r)
 	t.strew(12, VAPORATOR, 4, 4, 61, 193, (None,), 2)
 	for y, x in ((26, 80), (26, 118), (40, 80), (40, 118)): t.put(y, x, LAMP)
-	return t, 't_lorien.txt', 'jawas', list(range(9)) + [11, 16, 21, 22, 23, 24, 25, 26, 56], 3, 'Jawa Trading Camp'
+	return t, 't_lorien.txt', 'jawas', list(range(9)) + [11, 16, 21, 22, 23, 24, 25, 26, 56, 127], 3, 'Jawa Trading Camp'
 
 
 def espa():

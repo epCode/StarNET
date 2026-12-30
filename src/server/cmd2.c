@@ -8873,6 +8873,7 @@ void do_cmd_throw(int Ind, int dir, int item, char bashing) {
 		saber_in_air_msg(Ind);
 		return;
 	}
+	if (item >= 0 && item < INVEN_TOTAL && p_ptr->inventory[item].k_idx && own_saber_stays(Ind, &p_ptr->inventory[item])) return;
 
 	/* New '+' feat in 4.4.6.2 */
 	if (dir == 11) {

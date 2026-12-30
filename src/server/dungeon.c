@@ -11513,6 +11513,7 @@ void pack_overflow(int Ind) {
 
 			if (!check_guard_inscription(o_ptr->note, 'd') &&
 			    !((f4 & TR4_CURSE_NO_DROP) && cursed_p(o_ptr)) &&
+			    !own_saber(o_ptr) &&
 			    !o_ptr->questor) {
 				j = 1;
 				break;

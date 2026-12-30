@@ -490,7 +490,7 @@ int powers_strike(int Ind, int m_idx, int slot, int k) {
 		p_ptr->last_hurt = p_ptr->last_hurt_t = 0;
 	}
 	if (p_ptr->tim_reckless) k *= 2;
-	if (p_ptr->inventory[slot].tval == TV_AXE) k = form_strike(Ind, m_idx, k);
+	if (p_ptr->inventory[slot].tval == TV_AXE) k = own_saber_strike(Ind, slot, form_strike(Ind, m_idx, k));
 	return(k);
 }
 
@@ -553,6 +553,7 @@ void powers_killed(int Ind, int m_idx) {
 
 	forms_duel_won(Ind, m_idx);
 	kyber_drop(Ind, m_idx);
+	saber_part_drop(Ind, m_idx);
 }
 
 /* Damage to a player, last of all: what does he feel now? */

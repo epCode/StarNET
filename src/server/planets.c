@@ -259,7 +259,8 @@ int planet_level(struct worldpos *wpos) {
 bool town_has_store(int type, int which) {
 	int i;
 
-	if (type < TOWN_PLANET_FIRST) return(which < STORE_PLANET_FIRST);
+	/* (the Jawas in their trading camp sell parts for lightsabers) */
+	if (type < TOWN_PLANET_FIRST) return(which < STORE_PLANET_FIRST || (which == STORE_SALVAGE && type == TOWN_LOTHLORIEN));
 	for (i = 0; planet_town_stores[type - TOWN_PLANET_FIRST][i]; i++)
 		if (planet_town_stores[type - TOWN_PLANET_FIRST][i] == which) return(TRUE);
 	return(which == STORE_GENERAL);

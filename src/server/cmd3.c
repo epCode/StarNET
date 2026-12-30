@@ -369,6 +369,8 @@ int inven_drop(bool handle_d, int Ind, int item, int amt, bool force) {
 
 	/* Access the slot to be dropped */
 	if (!get_inven_item(Ind, item, &o_ptr)) return(-1);
+	/* StarNET: whatever happens */
+	if (o_ptr->k_idx && own_saber(o_ptr)) return(-1);
 
 	/* Not too many */
 	if (amt > o_ptr->number) amt = o_ptr->number;
@@ -1644,6 +1646,7 @@ void do_cmd_drop(int Ind, int item, int quantity) {
 
 	/* Access the object from the item index */
 	if (!get_inven_item(Ind, item, &o_ptr)) return;
+	if (own_saber_stays(Ind, o_ptr)) return;
 
 	object_flags(o_ptr, &f1, &f2, &f3, &f4, &f5, &f6, &esp);
 
@@ -1958,6 +1961,7 @@ bool do_cmd_destroy(int Ind, int item, int quantity) {
 		msg_print(Ind, "The item's inscription prevents it.");
 		return(FALSE);
 	};
+	if (own_saber_destroy(Ind, item)) return(FALSE);
 
 	/* Take a turn */
 	p_ptr->energy -= level_speed(&p_ptr->wpos);

@@ -581,7 +581,7 @@
 #define MAX_RE_IDX	128	/* Max size for "re_info[]" */
 #define MAX_TR_IDX	256	/* Max size for "t_info[]" */
 #define MAX_OW_IDX	128	/* Max size for "ow_info[]" */
-#define MAX_ST_IDX	128	/* Max size for "st_info[]" */
+#define MAX_ST_IDX	160	/* Max size for "st_info[]" */
 #define MAX_BA_IDX	128	/* Max size for "ba_info[]" */
 #define MAX_D_IDX	64	/* Max size for "d_info[]" */
 #define MAX_Q_IDX	100	/* Max size for "q_info[]" */
@@ -1661,6 +1661,9 @@
 #define STORE_PYKE	124
 #define STORE_BLACK_SUN_DEN	125
 #define STORE_DAWN	126
+#define STORE_MECHANIC	30
+#define STORE_SALVAGE	127	/* lightsaber parts, see ownsaber.c */
+#define STORE_FORGE	128	/* in old temples */
 #define FEAT_TRUNK	276
 #define FEAT_ROOT	277
 #define FEAT_WALKWAY	278
@@ -1736,6 +1739,41 @@
 #define RI_DUEL_GUARD		1560
 #define RI_DUEL_GHOST		1564
 #define SV_KYBER_CRYSTAL	26	/* tval 11 */
+/* Lightsabers that somebody built (tval 24), and their parts (tval 11). See ownsaber.c */
+#define OWN_ASK_MAX	12
+#define EGO_SHARPNESS	79
+#define SV_OWN_SINGLE	40
+#define SV_OWN_CURVED	41
+#define SV_OWN_CROSS	42
+#define SV_OWN_SHORT	43
+#define SV_OWN_PIKE	44
+#define SV_OWN_DOUBLE	45
+#define SV_PART_EMITTER	30
+#define SV_PART_LENS	31
+#define SV_PART_GRIP	32
+#define SV_PART_CELL	33
+#define SV_PART_CRYSTAL	34
+#define SV_PART_FOCUSED	35
+#define SV_PART_OVERCHARGED	36
+#define SV_PART_FLICKER	37
+#define SV_PART_MAUL	38
+#define SV_PART_DUELIST	39
+#define SV_PART_CUTTING	40
+#define SV_PART_DROID	41
+#define SV_PART_IMPERIAL	42
+#define SV_PART_KRAYT	43
+#define SV_PART_WRAPPED	44
+#define SV_PART_GUARD	45
+#define SV_PART_QUICK	46
+#define SV_PART_DOOKU	47
+#define SV_PART_LONGFLIGHT	48
+#define SV_PART_CALM	49
+#define SV_PART_FLOW	50
+#define SV_PART_GRIEVOUS	51
+#define SV_PART_FROST	52
+#define SV_PART_STORM	53
+#define SV_PART_VENOM	54
+#define SV_PART_CRACKED	55
 
 /* BEGIN PLANET ITEMS */
 #define K_PLANET_FIRST	1214
@@ -1971,6 +2009,13 @@
 #define RID_NPC_TRADE	34	/* street vendors, see npc.c */
 #define RID_NPC_SELL	35
 #define RID_ALTAR	36	/* learn something in a temple */
+/* Lightsabers that somebody built, see ownsaber.c */
+#define BACT_SABER_BUILD	105
+#define BACT_SABER_INSTALL	106
+#define BACT_SABER_BREAK	107
+#define BACT_SABER_ASK	108
+#define RID_SABER_NUM	37
+#define RID_SABER_YES	38
 #define PDATA_SIZE	64
 
 /* The Force: Techniques are learned from holocrons, for skill points (server/force.c) */
@@ -8111,7 +8156,7 @@
  * Ego-Items use the "name2" field
  */
 #define is_ego_p(T, e) \
-	(((T)->name2 == (e)) || ((T)->name2b == (e)))
+	(((T)->name2 == (e)) || ((T)->name2b == (e)) || own_saber_power(T, e))
 /*	((T)->name2 == (e)) */
 
 

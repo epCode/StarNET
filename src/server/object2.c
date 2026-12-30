@@ -3862,6 +3862,8 @@ bool object_similar_tval(int Ind, object_type *o_ptr, object_type *j_ptr, s16b t
 
 	case TV_JUNK:
 		if (o_ptr->sval == SV_ENERGY_CELL) return(FALSE);
+		/* StarNET: parts of lightsabers that hold different powers */
+		if (o_ptr->name2 != j_ptr->name2 || o_ptr->name3 != j_ptr->name3 || o_ptr->pval != j_ptr->pval) return(FALSE);
 		break;
 
 	/* Various -- todo: verify if this is really correct */
@@ -8237,6 +8239,11 @@ static void place_object_aux(int Ind, struct worldpos *wpos, int y, int x, bool 
 		k_idx = debug_k_idx;
 
 		/* Prepare the object */
+		invcopy(&forge, k_idx);
+		forge.number = 1;
+	}
+	/* StarNET: parts of lightsabers */
+	else if (!good && !great && (k_idx = saber_part_loot(wpos))) {
 		invcopy(&forge, k_idx);
 		forge.number = 1;
 	}

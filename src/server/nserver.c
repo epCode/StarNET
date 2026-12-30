@@ -13753,7 +13753,7 @@ static int Receive_store_leave(int ind) {
 		if (p_ptr->store_num > -2)
 #endif
 		/* Hack -- don't stand in the way */
-		teleport_player_force(player, 1); //(note that this causes the leave-sfx too, for non-pstores)
+		if (!forge_leave(player)) teleport_player_force(player, 1); //(note that this causes the leave-sfx too, for non-pstores)
 		handle_store_leave(player);
 	}
 

@@ -468,7 +468,7 @@ N:99:Improve gear (50000 cr)
 C:0:0:0
 I:101:0:i:2
 
-N:100:Make a lightsaber (150000 cr)
+N:100:Build in a Kyber Heart (150000 cr)
 C:0:0:0
 I:102:0:m:0
 
@@ -479,5 +479,21 @@ I:103:0:r:0
 N:102:Buy the map (40000 cr)
 C:0:0:0
 I:104:0:m:0
+
+N:103:Install a part (5000 cr)
+C:0:0:0
+I:106:0:i:2
+
+N:104:Break a lightsaber down
+C:0:0:0
+I:107:0:b:2
+
+N:105:Ask about lightsabers
+C:0:0:0
+I:108:0:a:0
+
+N:106:Build a lightsaber
+C:0:0:0
+I:105:0:m:0
 
 # END PLANETS

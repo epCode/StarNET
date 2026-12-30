@@ -638,6 +638,7 @@ static void upgrade(int Ind, int item) {
 	page(Ind);
 	if (!o_ptr->k_idx) return;
 	armor = is_armour(o_ptr->tval);
+	if (own_saber(o_ptr)) { text(Ind, 5, TERM_WHITE, "\"You made that yourself? It gets better by itself. I would only ruin it.\""); return; }
 	if (!armor && !is_weapon(o_ptr->tval) && o_ptr->tval != TV_BOW) { text(Ind, 5, TERM_WHITE, "\"I can only work on weapons, blasters and armor.\""); return; }
 	metal = find_junk(p_ptr, armor ? SV_P_BESKARINGOT : SV_P_CORTOSISPLATE);
 	if (metal < 0) { text(Ind, 5, TERM_WHITE, armor ? "\"For armor I need a Beskar Ingot.\"" : "\"For a weapon I need a Cortosis Plate.\""); return; }
@@ -662,38 +663,6 @@ static void upgrade(int Ind, int item) {
 	object_desc(Ind, o_name, o_ptr, TRUE, 3);
 	text(Ind, 5, TERM_WHITE, "Sparks fly for an hour. Then the mechanic wipes his forehead and hands you:");
 	text(Ind, 7, TERM_L_GREEN, o_name);
-	Send_gold(Ind, p_ptr->au, p_ptr->balance);
-}
-
-/* The secret lightsaber smith: a kyber heart makes a new, better lightsaber */
-static void smith(int Ind) {
-	player_type *p_ptr = Players[Ind];
-	object_type forge;
-	char o_name[ONAME_LEN];
-	int heart = find_junk(p_ptr, SV_P_KYBERHEART), tries, k;
-	static const byte sv[6] = {4, 7, 11, 12, SV_P_JMSABER, SV_P_TGPIKE};
-
-	page(Ind);
-	if (heart < 0) { text(Ind, 5, TERM_WHITE, "\"Without a Kyber Heart I can only sell you what I have. They grow on Mustafar, and the Empire has a few here.\""); return; }
-	if (p_ptr->au < 150000) { text(Ind, 5, TERM_WHITE, "\"The other parts cost 150000 credits. I have to eat, too.\""); return; }
-	k = lookup_kind(TV_AXE, sv[rand_int(6)]);
-	for (tries = 0; tries < 400; tries++) {
-		invcopy(&forge, k);
-		apply_magic(&p_ptr->wpos, &forge, 125, TRUE, TRUE, TRUE, FALSE, RESF_NOART);
-		if (forge.name2 && !forge.name1) break;
-	}
-	if (forge.to_d < 20) forge.to_d = 20;
-	if (forge.to_h < 20) forge.to_h = 20;
-	forge.ident |= ID_KNOWN;
-	object_aware(Ind, &forge);
-	p_ptr->au -= 150000;
-	p_ptr->redraw |= PR_GOLD;
-	inven_item_increase(Ind, heart, -1);
-	inven_item_optimize(Ind, heart);
-	object_desc(Ind, o_name, &forge, TRUE, 3);
-	text(Ind, 5, TERM_WHITE, "He works the whole night without a word. In the morning he lights a blade that nobody has ever held before you.");
-	text(Ind, 8, TERM_L_GREEN, o_name);
-	hand_over(Ind, &forge);
 	Send_gold(Ind, p_ptr->au, p_ptr->balance);
 }
 
@@ -878,7 +847,7 @@ bool coruscant_action(int Ind, int act, int item, int gold) {
 	case BACT_STORIES: relics_talk(Ind, TRUE); break;
 	case BACT_FLATS: flats(Ind); break;
 	case BACT_UPGRADE: upgrade(Ind, item); break;
-	case BACT_SMITH: smith(Ind); break;
+	case BACT_SMITH: own_saber_heart(Ind); break;
 	case BACT_ROUND: rumor(Ind); break;
 	case BACT_CITY_MAP: city_map(Ind); break;
 	default: return(FALSE);

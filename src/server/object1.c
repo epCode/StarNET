@@ -1283,8 +1283,11 @@ void object_flags(object_type *o_ptr, u32b *f1, u32b *f2, u32b *f3, u32b *f4, u3
 		hack_comboset_f[0] = *esp & ~hack_comboset_f[0];
 	} else hack_comboset_f[1] = hack_comboset_f[2] = hack_comboset_f[3] = hack_comboset_f[4] = hack_comboset_f[5] = hack_comboset_f[6] = hack_comboset_f[0] = 0x0;
 
+	/* StarNET: a lightsaber that somebody built, and the parts for them */
+	if (own_saber(o_ptr)) own_saber_flags(o_ptr, f1, f2, f3, f4, f5, f6, esp);
+	else if (o_ptr->name2 && saber_part_p(o_ptr)) saber_part_flags(o_ptr, f1, f2, f3, f4, f5, f6, esp);
 	/* Ego-item */
-	if (o_ptr->name2) {
+	else if (o_ptr->name2) {
 		a_ptr = ego_make(o_ptr);
 
 		(*f1) |= a_ptr->flags1;
@@ -2977,7 +2980,7 @@ void object_desc(int Ind, char *buf, object_type *o_ptr, int pref, int mode) {
 	/* you cannot tell the level if not id-ed. */
 	/* XXX it's still abusable */
 	if (!known) t = object_desc_chr(t, '?');
-	else t = object_desc_num(t, o_ptr->level);
+	else t = object_desc_num(t, own_saber(o_ptr) ? o_ptr->tval2 : o_ptr->level);
 	t = object_desc_chr(t, '}');
 
 
@@ -5335,7 +5338,7 @@ void observe_aux(int Ind, object_type *o_ptr) {
 	else if (is_melee_weapon(o_ptr->tval) && o_ptr->weight <= DUAL_MAX_WEIGHT) msg_print(Ind, "\377s  It can be wielded one-handed or dual.");
 	else if (is_melee_weapon(o_ptr->tval)) msg_print(Ind, "\377s  It is wielded one-handed.");
 
-	if (is_throwing_weapon(o_ptr)) msg_print(Ind, "\377s  It can be used as an effective throwing weapon.");
+	if (is_throwing_weapon(o_ptr) && !own_saber(o_ptr)) msg_print(Ind, "\377s  It can be used as an effective throwing weapon.");
 
 	if (o_ptr->tval == TV_BOW) display_shooter_handling(Ind, &forge, NULL, Ind_target);
 	else if (is_melee_weapon(o_ptr->tval)) display_weapon_handling(Ind, &forge, NULL, Ind_target);
@@ -5495,7 +5498,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	}
 
 	/* Admin info about flipped-state of an item */
-	if (is_admin(p_ptr)) {
+	if (is_admin(p_ptr) && !own_saber(o_ptr)) {
 		if (o_ptr->pval2 == -1) fprintf(fff, "<Item failed reversal>\n");
 		else if (o_ptr->pval2) fprintf(fff, "<Item is currently reversed>\n");
 		else if (o_ptr->pval3) fprintf(fff, "<Item was reversed>\n");
@@ -5775,6 +5778,9 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	}
 #endif
 
+	/* StarNET: a lightsaber that somebody built, or a part for one */
+	own_saber_describe(o_ptr, fff);
+
 #if STARTEQ_TREATMENT >= 2
 	if (o_ptr->mode & MODE_STARTER_ITEM) {
  #if STARTEQ_TREATMENT == 3
@@ -5913,7 +5919,7 @@ bool identify_combo_aux(int Ind, object_type *o_ptr, bool full, int slot, int In
 	else if (is_melee_weapon(o_ptr->tval) && o_ptr->weight <= DUAL_MAX_WEIGHT) fprintf(fff, "It can be wielded one-handed or dual.\n");
 	else if (is_melee_weapon(o_ptr->tval)) fprintf(fff, "It is wielded one-handed.\n");
 
-	if (is_throwing_weapon(o_ptr)) fprintf(fff, "It can be used as an effective throwing weapon.\n");
+	if (is_throwing_weapon(o_ptr) && !own_saber(o_ptr)) fprintf(fff, "It can be used as an effective throwing weapon.\n");
 
 #ifdef WEAPONS_NO_AC
 	/* Optional. Shields don't say block chance, weapons don't say to-hit/to-dam either. These are assumed to be understood. */

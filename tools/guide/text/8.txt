@@ -50,6 +50,9 @@ Sandcrawlers in a ring, with a market around a fire in the middle and pens full 
 The stores are in the crawlers. Two of the crawlers are open. The stairs are below the old
 wreck in the north-west.
 
+In the big crawler in the north is Salvaged Sabers (3), the only shop for lightsaber parts.
+The Jawa there tells you how to build a lightsaber. See [[Your own lightsaber]].
+
 {{town:Jawa Trading Camp}}
 
 # MOS ESPA

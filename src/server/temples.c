@@ -26,6 +26,8 @@
 #define TEMPLE_FULL	80
 /* 1 in so many holds a passive power instead of a technique */
 #define PASSIVE_RATE	8
+/* 1 in so many temples has a forge for lightsabers */
+#define FORGE_RATE	3
 /* How many temples have a champion, in percent? */
 #define CHAMPION_CHANCE	30
 /* The first floor that is deep enough */
@@ -346,6 +348,35 @@ static void place_altar(struct worldpos *wpos, int y, int x, int what, bool sith
 	drop_near(TRUE, 0, &forge, -1, wpos, y, x);
 }
 
+/* An old forge, where somebody can build his own lightsaber (see ownsaber.c). It stands in the open, so that it is
+ * never in anybody's way: all grids around it are free. */
+static bool place_forge(struct worldpos *wpos, int y0, int x0, int hgt, int wid) {
+	cave_type **zcave = getcave(wpos), *c_ptr;
+	struct c_special *cs_ptr;
+	int tries, y, x, i;
+
+	for (tries = 0; tries < 2000; tries++) {
+		y = y0 + 1 + rand_int(hgt - 2);
+		x = x0 + 1 + rand_int(wid - 2);
+		if (!in_bounds(y, x)) continue;
+		for (i = 0; i < 9; i++) {
+			/* If it is too narrow in here, the corners may be walls */
+			if (tries > 1500 && i >= 4 && i < 8) continue;
+			c_ptr = &zcave[y + ddy_ddd[i]][x + ddx_ddd[i]];
+			if (!(c_ptr->info & CAVE_ICKY) || (c_ptr->feat != FEAT_TILE && c_ptr->feat != FEAT_VOLCANIC)) break;
+		}
+		c_ptr = &zcave[y][x];
+		if (i < 9 || c_ptr->m_idx || c_ptr->o_idx || c_ptr->special) continue;
+		if (!(cs_ptr = AddCS(c_ptr, CS_SHOP))) return(FALSE);
+		c_ptr->feat = FEAT_SHOP;
+		c_ptr->info |= CAVE_NOPK;
+		cs_ptr->sc.omni = STORE_FORGE;
+		s_printf("TEMPLES: forge at %d,%d.\n", x, y);
+		return(TRUE);
+	}
+	return(FALSE);
+}
+
 static bool temple_build(struct worldpos *wpos, const temple_map *m, int by, int bx) {
 	cave_type **zcave = getcave(wpos), *c_ptr;
 	struct dun_level *l_ptr = getfloor(wpos);
@@ -442,6 +473,7 @@ static bool temple_build(struct worldpos *wpos, const temple_map *m, int by, int
 		l_ptr->temple_x2 = x0 + wid - 1;
 		l_ptr->temple_y1 = y0;
 		l_ptr->temple_y2 = y0 + m->hgt - 1;
+		if (!rand_int(FORGE_RATE) && place_forge(wpos, y0, x0, m->hgt, wid)) l_ptr->temple |= 4;
 	}
 	s_printf("TEMPLES: place %d on %d,%d,%d (level %d) at %d,%d.\n", m->kind, wpos->wx, wpos->wy, wpos->wz, lev, x0 + wid / 2, y0 + m->hgt / 2);
 	return(TRUE);
@@ -623,5 +655,6 @@ void temple_enter(int Ind) {
 	if (f == FEAT_TILE && (l_ptr->temple & 1)) msg_print(Ind, "\377BStatues with hoods and sabers. This was a temple of the Jedi.");
 	else if (f == FEAT_VOLCANIC && (l_ptr->temple & 2)) msg_print(Ind, "\377RBlack stone, and red runes on the walls. This was a temple of the Sith.");
 	else return;
+	if (l_ptr->temple & 4) msg_print(Ind, "\377oThere is a smell of hot metal. An old forge must be somewhere in here.");
 	p_ptr->temple_seen = l_ptr->id;
 }

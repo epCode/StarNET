@@ -127,6 +127,9 @@ static void display_entry(int pos, int entries) {
 /* Similar to AU_DURING_BROWSE: Allow 'S'elling directly from browsing a subinventory,
    but the store screen needs to refresh the displayed stock accordingly, while we're still in the icky subinventory screen. */
 #define STOCK_DURING_BROWSE
+/* StarNET: the owner has shown us a page of text, on top of what he sells */
+bool store_page_over = FALSE;
+
 void display_inventory(void) {
 	int i, k, entries = 12, y = 2;
 
@@ -137,6 +140,17 @@ void display_inventory(void) {
 
 	/* BIG_MAP leads to big shops */
 	if (screen_hgt == MAX_SCREEN_HGT) entries = 26; /* we don't have 34 letters in the alphabet =p */
+
+	/* Put his page away */
+	if (store_page_over) {
+		store_page_over = FALSE;
+		for (i = y + 1; i < y + 3 + entries; i++) prt("", i, 0);
+		if (store_num != STORE_HOME && store_num != STORE_HOME_DUN) {
+			put_str("Item Description", y + 2, 3);
+			if (c_cfg.show_weights) put_str("Weight", y + 2, 60);
+			put_str("Price", y + 2, 72);
+		}
+	}
 
 	for (k = 0; k < entries; k++) {
 		/* Do not display "dead" items */
@@ -187,6 +201,9 @@ static int get_stock(int *com_val, cptr pmt, int i, int j) {
 
 	/* Paranoia XXX XXX XXX */
 	clear_topline_forced();
+
+	/* StarNET: He has to see what there is */
+	if (store_page_over) display_inventory();
 
 	/* Assume failure */
 	*com_val = (-1);
@@ -1063,6 +1080,7 @@ void display_store(void) {
 	Term_clear();
 
 	store_top = 0;
+	store_page_over = FALSE;
 
 	/* The "Home" is special */
 	if (store_num == STORE_HOME || store_num == STORE_HOME_DUN) {

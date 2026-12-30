@@ -28,7 +28,10 @@
 #define SABER_SPEED	72.0
 /* Damage in percent of a normal strike */
 #define SABER_DAM_TARGET	150
+#define SABER_DAM_FAR	200	/* with a long-flight cell in it, see ownsaber.c */
 #define SABER_DAM_OTHERS	75
+/* A long-flight cell brings it so many squares farther */
+#define SABER_FAR	4
 /* How hot the blade is for bushes, webs and things on the floor */
 #define SABER_HEAT		100
 /* Paranoia: It is back after so many seconds, no matter what */
@@ -150,7 +153,7 @@ static bool saber_cut(int Ind, int y, int x, bool items) {
 	if (p_ptr->sfx_combat) sound(Ind, saber_sfx(&p_ptr->inventory[s->slot], "hit"), NULL, SFX_TYPE_ATTACK, FALSE);
 #endif
 
-	dam = (normal_strike_dam(Ind, s->slot, m_idx) * (m_idx == s->target ? SABER_DAM_TARGET : SABER_DAM_OTHERS)) / 100;
+	dam = (normal_strike_dam(Ind, s->slot, m_idx) * (m_idx == s->target ? (own_saber_flies_far(&p_ptr->inventory[s->slot]) ? SABER_DAM_FAR : SABER_DAM_TARGET) : SABER_DAM_OTHERS)) / 100;
 
 	/* WRAITHFORM reduces damage/effect */
 	if (p_ptr->tim_wraith) dam = divide_spell_damage(dam, 2, GF_MISSILE);
@@ -506,6 +509,7 @@ bool throw_saber(int Ind, int dir, int range, char *attacker) {
 	else return(FALSE);
 
 	if (!(zcave = getcave(&p_ptr->wpos))) return(FALSE);
+	if (own_saber_flies_far(&p_ptr->inventory[slot])) range += SABER_FAR;
 	if (range > MAX_RANGE) range = MAX_RANGE;
 
 	/* Where to? */
