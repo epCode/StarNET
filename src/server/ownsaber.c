@@ -379,13 +379,13 @@ static void saber_grow(object_type *o_ptr, int lev) {
 	const saber_part *p;
 	int i, c, dd, ds = 8, plus;
 
-	/* On level 50: 8d8 (+18,+18), that is 90 against most enemies. Later it grows more slowly. */
+	/* On level 50: 7d8 (+17,+17), that is 80 against most enemies. Later it grows more slowly. */
 	if (lev <= 50) {
-		dd = 1 + (lev * 7) / 50;
-		plus = (lev * 18) / 50;
+		dd = 1 + (lev * 6) / 50;
+		plus = (lev * 17) / 50;
 	} else {
-		dd = 8 + (lev - 50) / 12;
-		plus = 18 + (lev - 50) / 4;
+		dd = 7 + (lev - 50) / 12;
+		plus = 17 + (lev - 50) / 4;
 	}
 	dd += s->dd;
 	ds += s->ds;

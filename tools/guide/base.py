@@ -277,7 +277,7 @@ for a,b in [('Normal','for one hand or two, and with a second weapon.'),('Curved
     G.extend(textwrap.wrap(f'{a}: {b}',76,initial_indent='  * ',subsequent_indent='    '))
 G.append('')
 def own_strength(l,dd=0,ds=0): # the same as saber_grow() in src/server/ownsaber.c
-    d,plus=(1+l*7//50,l*18//50) if l<=50 else (8+(l-50)//12,18+(l-50)//4)
+    d,plus=(1+l*6//50,l*17//50) if l<=50 else (7+(l-50)//12,17+(l-50)//4)
     return max(1,d+dd)*(8+ds+1)+plus
 p("The average damage of one hit against most enemies, without what your other gear adds:")
 _L=(10,20,30,40,50,75,99)

@@ -3386,11 +3386,11 @@ The average damage of one hit against most enemies, without what your other
 gear adds:
 
     your level         10   20   30   40   50   75   99
-    normal, curved     21   34   55   68   90  114  138
-    crossguard         23   37   60   74   98  124  150
-    short              12   25   46   59   81  105  129
-    pike               30   43   64   77   99  123  147
-    double-bladed      39   52   73   86  108  132  156
+    normal, curved     21   33   46   58   80  104  128
+    crossguard         23   36   50   63   87  113  139
+    short              12   24   37   49   71   95  119
+    pike               30   42   55   67   89  113  137
+    double-bladed      39   51   64   76   98  122  146
 
 Special parts: a lightsaber has a crystal, an emitter, a lens, a grip and a
 power cell. On level 10 you can replace one plain part with a special one, on
