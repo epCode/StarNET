@@ -5,7 +5,7 @@
     python3 make.py sheet.png  only make an overview picture of all of them
 
 Needs python3 with numpy and Pillow, and bdftopcf.
-Drawings: beasts.py, people.py, machines.py. new(860) starts the picture of monster 860 in r_info.txt.
+Drawings: beasts.py, people.py, machines.py. Hand-drawn PNG files and borrowed pictures: drawn.py. new(860) starts the picture of monster 860 in r_info.txt.
 Everything that is already in the fonts stays as it is. The monsters come after the last item picture, so
 run this again after new item pictures were added. Fonts less than 8 pixels wide keep their simple pictures.
 """
@@ -14,14 +14,12 @@ HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.join(HERE,'..','..
 sys.path.append(os.path.join(HERE,'..','item-pictures'))
 import pcf
 from kit import PICS,sheet
-import beasts,people,machines
+import beasts,people,machines,drawn
 FONTS=ROOT+'lib/xtra/posix_extra_fonts/tangar/'
 NAME={int(a):b for a,b in re.findall(r'(?m)^N:(\d+):(.*)$',open(ROOT+'lib/game/r_info.txt',encoding='latin1').read())}
 def last_item(prf): return max(int(c) for c in re.findall(r'(?m)^[KUF]:\d+:\d*/(\d+)',prf))
 def codes(first):
-    C={}; P={}
-    for n in sorted(PICS): C[n]=P.setdefault(id(PICS[n]),first+len(P))
-    return C
+    return {n:first+k for k,n in enumerate(sorted(PICS))} # one each, also for borrowed pictures: the game finds the monster's letter by it
 def bdf(path,name,W,H,asc,desc,old,new,copy):
     L=['STARTFONT 2.1','COMMENT Letters, terrain and creatures: Tangar Igroglaz, http://tangar.info (public domain)','COMMENT Item and monster pictures (256 and up): made for StarNET','FONT '+name,'SIZE %d 96 96'%H,'FONTBOUNDINGBOX %d %d 0 %d'%(W,H,-desc),
        'STARTPROPERTIES 4','FONT_ASCENT %d'%asc,'FONT_DESCENT %d'%desc,'COPYRIGHT "%s"'%copy,'DEFAULT_CHAR 0','ENDPROPERTIES','CHARS %d'%(len(old)+len(new))]
@@ -37,7 +35,7 @@ def main():
         if W<8: continue
         prfs=[ROOT+'lib/user/font-custom-%s.prf'%n,FONTS+'font-custom-%s.prf'%n]
         first=last_item(open(prfs[0],encoding='latin1').read())+1; C=codes(first); F={e:g for e,g in F.items() if e<first}
-        bdf(tmp+'/x.bdf',n,W,H,asc,desc,F,[(c,PICS[m].out(W,H)) for c,m in sorted({c:m for m,c in C.items()}.items())],str(dict(props).get('COPYRIGHT','')).replace('"',''))
+        bdf(tmp+'/x.bdf',n,W,H,asc,desc,F,[(c,PICS[m].out(W,H)) for m,c in C.items()],str(dict(props).get('COPYRIGHT','')).replace('"',''))
         subprocess.run(['bdftopcf','-o',f,tmp+'/x.bdf'],check=True)
         for p in prfs:
             s=open(p,encoding='latin1').read()
